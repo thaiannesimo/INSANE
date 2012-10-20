@@ -62,7 +62,7 @@ import java.io.Serializable;
  *
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
- * @version 24/09/2012, last modified August 2012
+ * @version 19/10/2012, last modified October 2012
  */                                                                                                                   
 public class Tensor implements Serializable {
 
@@ -1544,8 +1544,36 @@ public class Tensor implements Serializable {
 		return iDev;
 	}
 	
-	
-	
+//	/**
+//	 * Returns the Deviatoric part of the Fourth Order Tensor.
+//	 * 
+//	 * The Unit Testing was performed in this method. (8-OK!!!!) Its method is equal the method "deviatoricIdentity()"
+//	 * @return The Deviatoric part of the the Fourth Order Tensor.
+//	 */
+//	public Tensor deviatoricFourOrderTensor() {
+//		Tensor iDev = new Tensor(4);
+//		iDev.setZero();
+//		for (int i = 1; i <= 3; i++) {
+//			for (int j = 1; j <= 3; j++) {
+//				for (int k = 1; k <= 3; k++) {
+//					for (int l = 1; l <= 3; l++) {
+//						if (i == j & k == l & j == k) {
+//							iDev.setValue(i, j, k, l, +2.0 / 3.0);
+//						} else {
+//							if (i == j & k == l & j != k) {
+//								iDev.setValue(i, j, k, l, -1.0 / 3.0);
+//							} else {
+//								if (i == k & j == l | i == l & j == k) {
+//									iDev.setValue(i, j, k, l, 0.5);
+//								}
+//							}
+//						}
+//					}
+//				}
+//			}
+//		}
+//		return iDev;
+//	}
 	
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test didn't went to realized in next methods.
@@ -1745,9 +1773,9 @@ public class Tensor implements Serializable {
 	
 	@Override
 	public String toString() {
-		String s = "\n"; 
+		String s = "\n";
 		s += "Order: " + order + "\n";
-		s += tensor.toString() + "\n";		
-		return s;		
+		s += tensor.toString() + "\n";
+		return s;
 	}
 }

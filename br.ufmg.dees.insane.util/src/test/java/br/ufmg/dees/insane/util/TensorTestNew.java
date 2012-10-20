@@ -181,33 +181,7 @@ public class TensorTestNew extends TestCase {
 			}
 		}
 	}
-	
-	/**
-	 * Unit test deviatoricFourOrderTensor, resulting in a fourth order tensor.
-	 */
-	public void testDeviatoricFourOrderTensor() {
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						if (i == j & k == l & j == k) {
-							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
-						} else {
-							if (i == j & k == l & j != k) {
-								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
-							} else {
-								if (i == k & j == l | i == l & j == k) {
-									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
-								} else {
-									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+
 
 	// Begin of the new methods performed by Wolenski!
 	/**
@@ -318,9 +292,34 @@ public class TensorTestNew extends TestCase {
 		}
 	}
 	
+	/**
+	 * Unit test deviatoricFourOrderTensor, resulting in a fourth order tensor.
+	 */
+	public void testDeviatoricFourOrderTensor() {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						if (i == j & k == l & j == k) {
+							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+						} else {
+							if (i == j & k == l & j != k) {
+								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+							} else {
+								if (i == k & j == l | i == l & j == k) {
+									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+								} else {
+									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 	
-	
-	
+	// End of the new methods performed by Wolenski!
 	
 	/**
 	 * Unit test (ijVECkl) for tensorial product between a second order tensor with another second order tensor, resulting in a fourth order tensor.

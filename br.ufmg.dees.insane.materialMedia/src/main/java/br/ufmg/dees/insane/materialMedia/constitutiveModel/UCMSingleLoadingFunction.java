@@ -31,7 +31,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -127,18 +126,14 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		this.check(cpm, mat);
 		Tensor tangentOperator = new Tensor(4);
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
-		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KMIC)) {
-				tangentOperator = new Tensor(secantOperator);
-			} else {
-				Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-				Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
-				double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
-				Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
-				Tensor deltaL = delta.scale2(hardSoft);
-				tangentOperator = new Tensor(secantOperator.add2(deltaL));
-			}
-		}
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
+		Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
+		Tensor deltaL = new Tensor(delta.scale2(hardSoft));
+		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+//		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+//		}
 		return tangentOperator;
 	}
 

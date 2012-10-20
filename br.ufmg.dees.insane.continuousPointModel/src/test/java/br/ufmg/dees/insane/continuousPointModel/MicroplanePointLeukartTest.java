@@ -150,7 +150,7 @@ public class MicroplanePointLeukartTest extends TestCase {
 						if (i == j && k == l) {
 							assertEquals("error", 1.0 / 9.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);
 						} else {
-							assertEquals("error", 0.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);								
+							assertEquals("error", 0.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);
 						}
 					}
 				}
@@ -168,12 +168,15 @@ public class MicroplanePointLeukartTest extends TestCase {
 //					for (int l = 1; l <= 3; l++) {
 //						if (i == j & k == l & j == k) {
 //							assertEquals("error", 2.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//							System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
 //						} else {
 //							if (i == j & k == l & j != k) {
 //								assertEquals("error", -1.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//								System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
 //							} else {
 //								if (i == k & j == l | i == l & j == k) {
 //									assertEquals("error", 1.0 / 2.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//									System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
 //								}
 //							}
 //						}

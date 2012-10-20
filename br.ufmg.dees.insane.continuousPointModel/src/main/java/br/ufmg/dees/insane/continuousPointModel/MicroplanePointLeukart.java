@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 18/10/2012, last modified October 2012
+ * @version 20/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -60,7 +60,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */ 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		//EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
+		//EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
 		String[] dlabels = {"Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3"};
 		return dlabels;
 	}
@@ -68,7 +68,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */ 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
+		//SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
 		String[] tlabels =  {"Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3"};
 		// String[] tlabels =  {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
 		return tlabels;
@@ -80,10 +80,28 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return "MicroplanePointModelLeukart";
 	}
 	
-	/** 
+//	/**
+//	 * Returns the deviatoric projection third order tensor.
+//	 * 
+//	 * The Unit Testing was performed in this method. (OK!!!!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Excluir!
+//	 * @param normal A vector representing the normal of one microplane.
+//	 * @return The deviatoric projection third order tensor.
+//	 */
+//	public Tensor getDevInternalVariableOperator(IVector normal) {
+//		Tensor dev = new Tensor(3);
+//		Tensor n = new Tensor(1);
+//		n.setValue(1, normal.getElement(0));
+//		n.setValue(2, normal.getElement(1));
+//		n.setValue(3, normal.getElement(2));
+//		Tensor iDev = dev.deviatoricIdentity();
+//		dev = dev.iDOTimno(n, iDev);
+//		return dev;
+//	}
+	
+	/**
 	 * Returns the deviatoric projection third order tensor.
 	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Excluir!
+	 * The Unit Testing was performed in this method. (OK!!!!)
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -93,52 +111,34 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setValue(1, normal.getElement(0));
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
-		Tensor iDev = dev.deviatoricIdentity();
-		dev = dev.iDOTimno(n, iDev);
+		Tensor iDev = new Tensor(4);
+		dev = n.iDOTijkl(iDev.deviatoricFourOrderTensor());
 		return dev;
 	}
 	
-//	/**
-//	 * Returns the deviatoric projection third order tensor.
+//	/** 
+//	 * Returns product between two deviatoric projection tensors.
 //	 * 
-//	 * The Unit Testing was performed in this method. (OK!!!!)
-//	 * @param normal A vector representing the normal of one microplane.
-//	 * @return The deviatoric projection third order tensor.
+//	 * The Unit Testing was performed in this method. (Failure!!!!) See!!!
+//	 * @param normal A vector representing the normal to microplane.
+//	 * @return The fourth order deviatoric tensor.
 //	 */
-//	public Tensor getDevInternalVariableOperator2(IVector normal) {
-//		Tensor dev = new Tensor(3);
+//	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
 //		Tensor n = new Tensor(1);
 //		n.setValue(1, normal.getElement(0));
 //		n.setValue(2, normal.getElement(1));
 //		n.setValue(3, normal.getElement(2));
-//		Tensor iDev = new Tensor(4);
-//		dev = n.iDOTijkl(iDev.deviatoricFourOrderTensor());
-//		return dev;
+////		Tensor iDev = new Tensor(4);
+//		Tensor devT = new Tensor(3);
+//		Tensor iDev = devT.deviatoricFourOrderTensor();
+//		devT = n.iDOTijkl(iDev);
+//		Tensor dev = new Tensor(3);
+//		iDev = dev.deviatoricFourOrderTensor();
+//		dev = iDev.ijklDOTl(n);
+//		Tensor productDev = new Tensor(4);
+//		productDev = devT.pijDOTpkl(dev);
+//		return productDev;
 //	}
-	
-	/** 
-	 * Returns product between two deviatoric projection tensors.
-	 * 
-	 * The Unit Testing was performed in this method. (Failure!!!!) See!!!
-	 * @param normal A vector representing the normal to microplane.
-	 * @return The fourth order deviatoric tensor.
-	 */
-	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
-		Tensor n = new Tensor(1);
-		n.setValue(1, normal.getElement(0));
-		n.setValue(2, normal.getElement(1));
-		n.setValue(3, normal.getElement(2));
-//		Tensor iDev = new Tensor(4);
-		Tensor devT = new Tensor(3);
-		Tensor iDev = devT.deviatoricIdentity();
-		devT = n.iDOTijkl(iDev);
-		Tensor dev = new Tensor(3);
-		iDev = dev.deviatoricIdentity();
-		dev = iDev.ijklDOTl(n);
-		Tensor productDev = new Tensor(4);
-		productDev = devT.pijDOTpkl(dev);
-		return productDev;
-	}
 	
 	/** 
 	 * Returns the deviatoric projection transpose third order tensor.
@@ -237,8 +237,9 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
 		stressVector.setElement(2, stressTensor.getValue(3, 3));
-		stressVector.setElement(3, stressTensor.getValue(1, 2));
-		return stressVector;		
+		stressVector.setElement(3, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
+		// setElement(3, stressTensor.getValue(1, 2)); Com esta alteração os deslocamentos ao longo dos Nós 2 e 4 foram constantes
+		return stressVector;	
 	}
 	
 	/** {@inheritDoc} */
@@ -263,5 +264,4 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		vector.setElement(3, a.getElement(2));
 		return vector;
 	}
-
 }
