@@ -27,37 +27,29 @@ package br.ufmg.dees.insane.xyzPlotJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.OpenSequenceFiles;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 
-/**
- * This class is an implementation of the interface Command. 
- * It's unabled to undo or redo. 
- * Its "execute" opens a stored model calling a file chooser to get the file.
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
- * @since 04/07/2006
- * @see gui.command.Command
- */
+/** This class is an implementation of the interface Command. 
+ * @author Samuel Penna, Filipe Emanuel.
+ * @since October 2012.
+ * @see gui.command.Command. */
 public class LoadXYZPlotCommand implements Command {
 
 	private InsaneInterface parent;
 
-	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
+	/** Creates new LoadXYZPlotCommand.
 	 * @param parent The JFrame parent.
 	 */
 	public LoadXYZPlotCommand(InsaneInterface parent) {
 		this.parent = parent;
 	}
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.Command#execute()
-	 */
+	/** Opens a new InternalInterfaceXYZPlotJOGL and close the previous active frame. */
 	public void execute() {
-		OpenSequenceFiles note = new OpenSequenceFiles(this.parent);
-		note.init();
-		note.setAlwaysOnTop(true);		
-		note.setVisible(true);
+		
+		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();		
+		parent.addInternalFrame(xyPlotIntFrame);
+		parent.getActiveInternalFrame().dispose();
 		
 	}
 

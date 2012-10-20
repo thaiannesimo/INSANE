@@ -71,6 +71,8 @@ import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ControlSequenceDialogCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ListDataCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.OpenMaxValuesCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.OpenSequenceCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.SaveSequencesAsCommand;
 
 /**
@@ -92,6 +94,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
 	private final Command controlSeqsCmd = new ControlSequenceDialogCommand(this);
+	private final Command openSequencesCmd = new OpenSequenceCommand(this);
+	private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
 
 	// Command Zoom
 	private Command redrawCmd = new RedrawCommandJOGL(this);
@@ -114,6 +118,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
 	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
 	private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
+	private static CmdButton openSequences = new CmdButton("OpenSequences");
+	private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
 	
 	// Tool bar zoom
 	private static JToolBar zoomToolBar = new JToolBar();
@@ -191,7 +197,6 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 800.0);
-
 
 		this.view.getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		
@@ -451,6 +456,18 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		controlSeqs.setCommand(controlSeqsCmd);
 		controlSeqs.removeListeners();
 		controlSeqs.addActionListener(this);
+		
+		settingsBar.add(openSequences);
+		openSequences.setToolTipText("Open Sequences");
+		openSequences.setCommand(openSequencesCmd);
+		openSequences.removeListeners();
+		openSequences.addActionListener(this);
+		
+		settingsBar.add(openMaxValues);
+		openMaxValues.setToolTipText("Open MaxValues");
+		openMaxValues.setCommand(openMaxValuesCmd);
+		openMaxValues.removeListeners();
+		openMaxValues.addActionListener(this);
 
 		tbs.add(settingsBar);
 

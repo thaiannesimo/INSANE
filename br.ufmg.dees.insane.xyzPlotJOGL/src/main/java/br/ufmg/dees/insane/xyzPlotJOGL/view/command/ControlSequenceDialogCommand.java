@@ -31,17 +31,15 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.ControlSequenceDialog;
 
-/**
- * @author Samuel Silva Penna 
- */
+/** This class is an implementation of the interface Command. 
+ * @author Samuel Penna, Filipe Emanuel.
+ * @since October 2012. */
 public class ControlSequenceDialogCommand implements Command {
 
 	private InternalInterfaceXYZPlotJOGL intFrame;
 
-	/**
-	 * The constructor of this class.
-	 * @param parent parent interface.
-	 */
+	/** The constructor of this class.
+	 * @param parent parent interface. */
 	public ControlSequenceDialogCommand(JInternalFrame parent) {
 		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
 	}
@@ -49,7 +47,7 @@ public class ControlSequenceDialogCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		
-		ControlSequenceDialog dlg = new ControlSequenceDialog(intFrame);
+		ControlSequenceDialog dlg = new ControlSequenceDialog(((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()));
 		dlg.setVisible(true);
 		
 	}

@@ -37,7 +37,9 @@ import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 
-/** */
+/** This class interprets some sequences and creates PlotModels. 
+ * @author Samuel Penna, Filipe Emanuel.
+ * @since October 2012. */
 public class PlotModelCreator {
 
 	/**@param s A String.
