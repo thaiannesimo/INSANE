@@ -27,16 +27,16 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents the Mazars's Equivalent Strain.
+ * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 15/10/2012, last modified October 2012
+ * @version 21/10/2012, last modified October 2012
  */
 public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -47,7 +47,6 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	 */
 	public MazarsVDEquivStrain() {
 	}
-
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
@@ -62,7 +61,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux2 = (6.0 * aux1.getValue());
 
 		double aux3 = Math.sqrt(aux0 + aux2);
-		return (Double) aux3; // Implementing Unit Test
+		return aux3; // Implementing Unit Test
 	}
 	
 	/** {@inheritDoc} */
@@ -71,18 +70,19 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux0 = (27.0 * eV);
 		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
 		double aux2 = aux0 / aux1;
-		return (Double) aux2; // Implementing Unit Test
+		return aux2; // Implementing Unit Test
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(1, 2));
 		eD.setValue(2, splitStrainTensor.getValue(1, 3));
 		eD.setValue(3, splitStrainTensor.getValue(2, 3));
+		
 		Tensor aux0 = eD.scale2(6.0);
 		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
 		Tensor aux2 = aux0.scale2(1.0 / aux1);
-		return (Tensor) aux2; // Implementing Unit Test
+		return aux2; // Implementing Unit Test
 	}
 }

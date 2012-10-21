@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -35,9 +34,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents the Simo's and Ju's Equivalent Strain.
+ * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 15/10/2012, last modified October 2012
+ * @version 21/10/2012, last modified October 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -48,7 +48,6 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	 */
 	public SimoJuVDEquivStrain() {
 	}
-
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
@@ -66,7 +65,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux2 = (6.0 * gMIC * aux1.getValue());
 
 		double aux3 = Math.sqrt(aux0 + aux2);
-		return (Double) aux3; // Implementing Unit Test
+		return aux3; // Implementing Unit Test
 	}
 	
 	/** {@inheritDoc} */
@@ -80,11 +79,11 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
 
 		double aux2 = aux0 / aux1;
-		return (Double) aux2; // Implementing Unit Test
+		return aux2; // Implementing Unit Test
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 
 		Tensor eD = new Tensor(1);
@@ -97,6 +96,6 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
 
 		Tensor aux2 = aux0.scale2(1.0 / aux1);
-		return (Tensor) aux2; // Implementing Unit Test
+		return aux2; // Implementing Unit Test
 	}
 }

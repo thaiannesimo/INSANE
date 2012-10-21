@@ -31,40 +31,41 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-/** 
+/**
  * A class representing MicroplanePointModel.
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
- * @since 08/10/2007, last modified October 2007
+ * @since 08/10/2007
+ * @version 21/10/2012, last modified October 2012
  */
 public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
 		return e;
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		return this.toTensor(a); 
+		return this.toTensor(a);
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public IVector expandVector(IVector a) {
 		return a;
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
 		return a;
 	}
-	
+
 	/**
 	 * Places the tensor values into this matrix.
 	 * 
@@ -75,7 +76,7 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 		IMatrix matrix = new IMatrix(t.getTensor());
 		return matrix;
 	}
-	
+
 	/**
 	 * Places the matrix values into this tensor.
 	 * 
@@ -116,24 +117,55 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 		}
 		return t;
 	}
+
+	/**
+	 * It returns the fourth order tensor in a matrix 6 x 6.
+	 * 
+	 * @param t The fourth order tensor.
+	 * @return the fourth order tensor in a matrix 6 x 6.
+	 */
+	public IMatrix getFourthOrderTensorToMatrix6x6(Tensor t) {
+		IMatrix m = new IMatrix(6, 6);
+		int[] omj = new int[6];
+		omj[0] = 0;
+		omj[1] = 3;
+		omj[2] = 4;
+		omj[3] = 1;
+		omj[4] = 5;
+		omj[5] = 2;
+		int auxL = -1;
+		for (int a = 0; a < 3; a++) {
+			for (int b = a; b < 3; b++) {
+				auxL = auxL + 1;
+				int auxC = -1;
+				for (int c = 0; c < 3; c++) {
+					for (int d = c; d < 3; d++) {
+						auxC = auxC + 1;
+						m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
+					}
+				}
+			}
+		}
+		return m;
+	}
 	
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public abstract int getNumberOfInternalVariables();
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public abstract int getNumberOfDualInternalVariables();
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public abstract String[] getInternalVariablesLabels();
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public abstract String[] getDualInternalVariablesLabels();
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public abstract String getLabel();
 }

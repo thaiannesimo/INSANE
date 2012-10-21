@@ -322,9 +322,9 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		double g = p.getElement(3, 3);
-		double elast = p.getElement(0, 0);
-		double ni = p.getElement(0, 1);
+		double g = p.getElement(3, 3); // getShearModulus
+		double elast = p.getElement(0, 0); // (Material.ELASTICITY)
+		double ni = p.getElement(0, 1); // (Material.POISSON)
 		double lambda =  (elast * ni) / ((1.0 - 2.0 * ni) * (1.0 + ni));
 		int nNos = (e.getNumCol()) / 2;
 		for (int i = 0; i < nNos; i++) {

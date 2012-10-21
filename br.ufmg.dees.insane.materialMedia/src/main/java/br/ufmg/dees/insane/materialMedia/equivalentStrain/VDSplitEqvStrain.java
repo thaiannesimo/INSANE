@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -37,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 01/08/2012
- * @version 15/10/2012, last modified October 2012
+ * @version 21/10/2012, last modified October 2012
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements Serializable {
 
@@ -63,8 +62,7 @@ public abstract class VDSplitEqvStrain extends EquivalentStrain implements Seria
 	 * 
 	 * @param splitStrainTensor Strain Tensor.
 	 * @param mat The material.
- 	 * @param cv Constitutive Variables.
 	 * @return The derived of Equivalent Strain in relation the Ed.
 	 */
-	public abstract Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv);
+	public abstract Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat);
 }

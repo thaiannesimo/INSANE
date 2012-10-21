@@ -570,8 +570,8 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
 	 * 
-	 * @param s the scalar value
-	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
+	 * @param s The scalar value
+	 * @return The value of the scalar multiplication of the scale factor with the this tensor.
 	 */
 	public final Tensor scale(double s) {
 		this.tensor.scale(s);
@@ -581,8 +581,8 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
 	 * 
-	 * @param s the scalar value
-	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
+	 * @param s The scalar value
+	 * @return The value of the scalar multiplication of the scale factor with the this tensor.
 	 */
 	public final Tensor scale2(double s) {
 		Tensor r = new Tensor(this.getOrder());
@@ -593,6 +593,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns all the values of the tensor t1 to zero.
+	 * 
 	 * @param t1 the tensor that will be zeroed.
 	 * @return all the values of the tensor t1 to zero.
 	 */
@@ -1610,13 +1611,13 @@ public class Tensor implements Serializable {
 		Tensor m = new Tensor(2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
-				double aux = 0.0;
+				double value = 0.0;
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						aux = aux + this.getValue(i, j, k, l) * m2.getValue(k, l);
+						value += this.getValue(i, j, k, l) * m2.getValue(k, l);
 					}
 				}
-				m.setValue(i, j, aux);
+				m.setValue(i, j, value);
 			}
 		}
 		return m;
@@ -1632,13 +1633,13 @@ public class Tensor implements Serializable {
 		Tensor m = new Tensor(2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
-				double aux = 0.0;
+				double value = 0.0;
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						aux = aux + this.getValue(i, j, k, l) * m2.getValue(i, j);
+						value += this.getValue(i, j, k, l) * m2.getValue(i, j);
 					}
 				}
-				m.setValue(i, j, aux);
+				m.setValue(i, j, value);
 			}
 		}
 		return m;
@@ -1770,7 +1771,7 @@ public class Tensor implements Serializable {
 		Tensor iVol = this.volumetricIdentity();
 		return this.sub(iSym, iVol);
 	}
-	
+
 	@Override
 	public String toString() {
 		String s = "\n";

@@ -29,11 +29,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-/** 
+/**
  * A class representing MicroplanePointModel.
+ * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 20/10/2012, last modified October 2012
+ * @version 21/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -45,63 +46,63 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	public MicroplanePointLeukart() {
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 4;
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 4;
 	}
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		//EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
-		String[] dlabels = {"Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3"};
+		// EPSILONvol, EPSILONdev1, EPSILONdev2, EPSILONdev3
+		String[] dlabels = { "Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3" };
 		return dlabels;
 	}
 
-	/** {@inheritDoc} */ 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
-		String[] tlabels =  {"Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3"};
-		// String[] tlabels =  {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
+		// SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
+		String[] tlabels = { "Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3" };
+		// String[] tlabels = {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
 		return tlabels;
 	}
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "MicroplanePointModelLeukart";
 	}
-	
-//	/**
-//	 * Returns the deviatoric projection third order tensor.
-//	 * 
-//	 * The Unit Testing was performed in this method. (OK!!!!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Excluir!
-//	 * @param normal A vector representing the normal of one microplane.
-//	 * @return The deviatoric projection third order tensor.
-//	 */
-//	public Tensor getDevInternalVariableOperator(IVector normal) {
-//		Tensor dev = new Tensor(3);
-//		Tensor n = new Tensor(1);
-//		n.setValue(1, normal.getElement(0));
-//		n.setValue(2, normal.getElement(1));
-//		n.setValue(3, normal.getElement(2));
-//		Tensor iDev = dev.deviatoricIdentity();
-//		dev = dev.iDOTimno(n, iDev);
-//		return dev;
-//	}
-	
+
+	// /**
+	// * Returns the deviatoric projection third order tensor.
+	// *
+	// * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Deleting!
+	// * @param normal A vector representing the normal of one microplane.
+	// * @return The deviatoric projection third order tensor.
+	// */
+	// public Tensor getDevInternalVariableOperator(IVector normal) {
+	// Tensor dev = new Tensor(3);
+	// Tensor n = new Tensor(1);
+	// n.setValue(1, normal.getElement(0));
+	// n.setValue(2, normal.getElement(1));
+	// n.setValue(3, normal.getElement(2));
+	// Tensor iDev = dev.deviatoricIdentity();
+	// dev = dev.iDOTimno(n, iDev);
+	// return dev;
+	// }
+
 	/**
 	 * Returns the deviatoric projection third order tensor.
 	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!)
+	 * The Unit Testing was performed in this method. (OK!)
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -115,32 +116,32 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		dev = n.iDOTijkl(iDev.deviatoricFourOrderTensor());
 		return dev;
 	}
-	
-//	/** 
-//	 * Returns product between two deviatoric projection tensors.
-//	 * 
-//	 * The Unit Testing was performed in this method. (Failure!!!!) See!!!
-//	 * @param normal A vector representing the normal to microplane.
-//	 * @return The fourth order deviatoric tensor.
-//	 */
-//	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
-//		Tensor n = new Tensor(1);
-//		n.setValue(1, normal.getElement(0));
-//		n.setValue(2, normal.getElement(1));
-//		n.setValue(3, normal.getElement(2));
-////		Tensor iDev = new Tensor(4);
-//		Tensor devT = new Tensor(3);
-//		Tensor iDev = devT.deviatoricFourOrderTensor();
-//		devT = n.iDOTijkl(iDev);
-//		Tensor dev = new Tensor(3);
-//		iDev = dev.deviatoricFourOrderTensor();
-//		dev = iDev.ijklDOTl(n);
-//		Tensor productDev = new Tensor(4);
-//		productDev = devT.pijDOTpkl(dev);
-//		return productDev;
-//	}
-	
-	/** 
+
+	// /**
+	// * Returns product between two deviatoric projection tensors.
+	// *
+	// * The Unit Testing was performed in this method. (Failure!!!!) See!!!
+	// * @param normal A vector representing the normal to microplane.
+	// * @return The fourth order deviatoric tensor.
+	// */
+	// public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
+	// Tensor n = new Tensor(1);
+	// n.setValue(1, normal.getElement(0));
+	// n.setValue(2, normal.getElement(1));
+	// n.setValue(3, normal.getElement(2));
+	// // Tensor iDev = new Tensor(4);
+	// Tensor devT = new Tensor(3);
+	// Tensor iDev = devT.deviatoricFourOrderTensor();
+	// devT = n.iDOTijkl(iDev);
+	// Tensor dev = new Tensor(3);
+	// iDev = dev.deviatoricFourOrderTensor();
+	// dev = iDev.ijklDOTl(n);
+	// Tensor productDev = new Tensor(4);
+	// productDev = devT.pijDOTpkl(dev);
+	// return productDev;
+	// }
+
+	/**
 	 * Returns the deviatoric projection transpose third order tensor.
 	 * 
 	 * Unit test not realized. Its method by Fuina!
@@ -154,14 +155,14 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setElement(1, 0, normal.getElement(1));
 		n.setElement(2, 0, normal.getElement(2));
 		Tensor iDev = devt.deviatoricIdentity();
-		devt = devt.ijklDOTl(iDev, n);		
+		devt = devt.ijklDOTl(iDev, n);
 		return devt;
 	}
-	
-	/** 
+
+	/**
 	 * Returns the volumetric projection tensor.
 	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!)
+	 * The Unit Testing was performed in this method. (OK!)
 	 * @return The volumetric projection tensor.
 	 */
 	public Tensor getVolInternalVariableOperator() {
@@ -172,11 +173,11 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		v.setValue(3, 3, 1.0 / 3.0);
 		return v;
 	}
-	
-	/** 
+
+	/**
 	 * Returns the product between two volumetric projection tensors.
 	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!)
+	 * The Unit Testing was performed in this method. (OK!)
 	 * @return The fourth order volumetric tensor.
 	 */
 	public Tensor getVolFourthOrderInternalVariableOperator() {
@@ -193,58 +194,39 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
 		return productVol;
 	}
-	
-	/** {@inheritDoc} */ // Como chegar nesta reducao?????????
+
+	/** {@inheritDoc} */ // ?????????
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(4, 4);
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(0, 1));
-		s.setElement(1, 0, tensor.getElement(1, 0));
-		s.setElement(1, 1, tensor.getElement(1, 1));		
-		s.setElement(0, 3, tensor.getElement(0, 2));
-		s.setElement(3, 0, tensor.getElement(2, 0));
-		s.setElement(3, 3, tensor.getElement(2, 2));
-		s.setElement(1, 3, tensor.getElement(1, 2));
-		s.setElement(3, 1, tensor.getElement(2, 1));
-		s.setElement(2, 2, tensor.getElement(3, 3));
-		
-		s.setElement(0, 2, tensor.getElement(0, 3));
-		s.setElement(1, 2, tensor.getElement(1, 3));
-		s.setElement(3, 2, tensor.getElement(2, 3));
-		s.setElement(2, 0, tensor.getElement(3, 0));
-		s.setElement(2, 1, tensor.getElement(3, 1));
-		s.setElement(2, 3, tensor.getElement(3, 2));
-		return s;
-//		IMatrix r = new IMatrix(4, 4);
-//		r.setElement(0, 0, tensor.getValue(1, 1));
-//		r.setElement(0, 1, tensor.getValue(1, 2));
-//		r.setElement(1, 0, tensor.getValue(2, 1));
-//		r.setElement(1, 1, tensor.getValue(2, 2));		
-//		r.setElement(0, 3, tensor.getValue(1, 3));
-//		r.setElement(3, 0, tensor.getValue(3, 1));
-//		r.setElement(3, 3, tensor.getValue(3, 3));
-//		r.setElement(1, 3, tensor.getValue(2, 3));
-//		r.setElement(3, 1, tensor.getValue(3, 2));
-//		r.setElement(2, 2, tensor.getValue(4, 4));
-//		return r;
+		IMatrix r = new IMatrix(4, 4);
+		r.setElement(0, 0, tensor.getValue(1, 1));
+		r.setElement(0, 1, tensor.getValue(1, 2));
+		r.setElement(1, 0, tensor.getValue(2, 1));
+		r.setElement(1, 1, tensor.getValue(2, 2));
+		r.setElement(0, 3, tensor.getValue(1, 3));
+		r.setElement(3, 0, tensor.getValue(3, 1));
+		r.setElement(3, 3, tensor.getValue(3, 3));
+		r.setElement(1, 3, tensor.getValue(2, 3));
+		r.setElement(3, 1, tensor.getValue(3, 2));
+		r.setElement(2, 2, tensor.getValue(4, 4));
+		return r;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // Correspondente a "IVector getDualInternalVariablesVector" em PlaneStressMicroplane
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStressMicroplane
 		IVector stressVector = new IVector(6);
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
 		stressVector.setElement(2, stressTensor.getValue(3, 3));
 		stressVector.setElement(3, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
 		// setElement(3, stressTensor.getValue(1, 2)); Com esta alteração os deslocamentos ao longo dos Nós 2 e 4 foram constantes
-		return stressVector;	
+		return stressVector;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // Correspondente a "IMatrix getInternalVariablesTensor" em PlaneStressMicroplane
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // "IMatrix getInternalVariablesTensor" - PlaneStressMicroplane
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
 		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
@@ -253,10 +235,10 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		strain.setElement(2, 2, eMac.getElement(3));
 		return strain;
 	}
-	
-	/** {@inheritDoc} */ 
+
+	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a) { // Correspondente a "IVector reducedVector" em PlaneStressMicroplane
+	public IVector reducedVector(IVector a) { // "IVector reducedVector" - PlaneStressMicroplane
 		IVector vector = new IVector(4);
 		vector.setElement(0, a.getElement(0));
 		vector.setElement(1, a.getElement(1));

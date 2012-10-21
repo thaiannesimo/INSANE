@@ -36,45 +36,51 @@ import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/** 
+/**
  * A class representing Leukart's and Ramm's material.
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 18/10/2012, last modified October 2012
+ * @version 21/10/2012, last modified October 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** Parameter that represents the Evolution Damage Function.*/
+	/** Parameter that represents the Evolution Damage Function. */
 	private DamageLaw damageLaw;
-	
+
 	/**
 	 * Return the DamageLaw.
+	 * 
 	 * @return damageLaw The Evolution Damage Function.
 	 */
 	public DamageLaw getDamageLaw() {
 		return damageLaw;
 	}
+
 	/**
 	 * Set the DamageLaw to damageLaw.
+	 * 
 	 * @param damageLaw The Evolution Damage Function.
 	 */
 	public void setDamageLaw(DamageLaw damageLaw) {
 		this.damageLaw = damageLaw;
 	}
-	
+
 	/**
 	 * Return the Secant Damage.
+	 * 
 	 * @param eps strain.
 	 * @return damage
 	 */
 	public double getSecantDamage(double eps) {
 		return damageLaw.getSecantDamage(eps);
 	}
+
 	/**
 	 * Return the Tangent Damage.
+	 * 
 	 * @param eps strain.
 	 * @return damage
 	 */
@@ -104,20 +110,20 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		return this.getPt();
 	}
-	
-	/** 
+
+	/**
 	 * Returns the initial volumetric elasticity module.
 	 * 
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		double kMIC =  this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+		double kMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
 		return kMIC;
 	}
 
@@ -130,7 +136,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		double gMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
 		return gMIC;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -139,8 +145,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-//		pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
-//		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
+		// pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
+		// pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
@@ -149,16 +155,16 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-//		pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
+		// pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
-//		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
+		// pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
 		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));
 		return pt;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
