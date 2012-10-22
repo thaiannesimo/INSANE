@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 21/10/2012, last modified October 2012
+ * @version 22/10/2012, last modified October 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -87,17 +87,16 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(1, splitStrainTensor.getValue(2, 2));
 		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
 		eD.setValue(3, splitStrainTensor.getValue(3, 3));
+		double tEd = eD.pDOTp(eD).getValue();
 
-		Tensor aux2 = (eD.pDOTp(eD));
-		double aux3 = (1.5 * k2 * aux2.getValue());
-		double aux4 = aux0 * Math.sqrt(aux3 + aux1);
-		return aux4;
+		double aux2 = 1.5 * k2 * tEd;
+		double aux3 = aux0 + Math.sqrt(aux2 + aux1);
+		return aux3;
 	}
 
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat) {
 		double k0k1 = this.getk0k1(mat);
-		double k2 = this.getk2(mat);
 
 		double eV = splitStrainTensor.getValue(1, 1);
 		Tensor eD = new Tensor(1);
@@ -107,24 +106,19 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double tEd = eD.pDOTp(eD).getValue();
 
 		double aux3 = 0.0;
-		if (eV == 0.0 & tEd == 0.0) {
-			aux3 = 0.0;
+		if (eV == 0.0) {
+			aux3 = 3.0 * k0k1;
 		} else {
-			if (eV == 0.0 & tEd != 0.0) {
-				double aux0 = 3.0 * k0k1 * k2 * tEd;
-				double aux1 = (2.0 / 3.0) * k2 * tEd;
-				aux3 = aux0 / Math.sqrt(aux1);
+			if (eV != 0.0 & tEd == 0.0) {
+				double aux0 = 3.0 * k0k1;
+				double aux1 = 9.0 * k0k1 * k0k1 * eV;
+				double aux2 = 9.0 * k0k1 * k0k1 * eV * eV;
+				aux3 = aux0 + (aux1 / Math.sqrt(aux2));
 			} else {
-				if (eV != 0.0 & tEd == 0.0) {
-					double aux0 = 3.0 * k0k1 * 12.0 * k0k1 * k0k1 * eV * eV;
-					double aux2 = 4.0 * k0k1 * k0k1 * eV * eV;
-					aux3 = aux0 / Math.sqrt(aux2);
-				} else {
-					double aux0 = 3.0 * k0k1 * (k2 * tEd + 12.0 * k0k1 * k0k1 * eV * eV);
-					double aux1 = (2.0 / 3.0) * k2 * tEd;
-					double aux2 = 4.0 * k0k1 * k0k1 * eV * eV;
-					aux3 = aux0 / Math.sqrt(aux1 + aux2);
-				}
+				double aux0 = 3.0 * k0k1;
+				double aux1 = 9.0 * k0k1 * k0k1 * eV;
+				double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - 3.0 * k0k1 * eV;
+				aux3 = aux0 + (aux1 / Math.sqrt(aux2));
 			}
 		}
 		return aux3;
@@ -145,10 +139,9 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		if (eD.getValue(1) == 0.0 & eD.getValue(2) == 0.0 & eD.getValue(3) == 0.0 | eV == 0.0) {
 			aux3.setZero();
 		} else {
-			Tensor aux0 = eD.scale(9.0 * k2 * k0k1 * eV); // Building a "iVEC"
-			double aux1 = 3.0 * k0k1 * eV;
-			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat);
-			aux3 = aux0.scale(aux1 / (2.0 * aux2));
+			Tensor aux1 = eD.scale(3.0 * k2); // Building a "iVEC"
+			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - (3.0 * k0k1 * eV);
+			aux3 = aux1.scale(1.0 / (2.0 * aux2));
 		}
 		return aux3;
 	}

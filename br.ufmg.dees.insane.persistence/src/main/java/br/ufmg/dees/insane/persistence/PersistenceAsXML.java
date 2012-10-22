@@ -302,8 +302,7 @@ import br.ufmg.dees.insane.util.weightFunction.Wendland;
  * 
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
- *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
  * @version 16/10/2012, last modified October 2012
  */
@@ -404,8 +403,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api)
-	 * is used to handle the reading of the xml
+	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
 	 * 
 	 * @param fileName The output file name
 	 * @throws Exception An Exception can be thrown
@@ -3163,7 +3161,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 
-						// Read all the "<UnifiedMicroplaneDegeneration ...>"						
+						// Read all the "<UnifiedMicroplaneDegeneration ...>"
 						if (dg instanceof UnifiedMicroplaneDegeneration) {
 							// Read all the "<DegenerationMicroplanePoint ...>"
 							Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
@@ -3171,7 +3169,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								OMElement dgMPElement = (OMElement) degenerationMicroplanePointListIter.next();
 								// Read each DegenerationMicroplanePoint
 								if (!(dgMPElement == null) && (dgMPElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
-									
+
 									int numMicroplane = Integer.parseInt(dgMPElement.getAttributeValue(new QName(null, "numMicroplanes")));
 									((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
 
@@ -3180,7 +3178,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 									String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
 									((UnifiedMicroplaneDegeneration) dg).setLabel(label);
-									
+
 									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "radius"));
 									if (!(xmlElement == null)) {
 										text = xmlElement.getText().trim();
@@ -3214,8 +3212,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									} // end of Read "<nMaxMatPoint...>"
 								} // end of Read "<DegenerationMicroplanePoint...>"
 							} // end of while (degenerationMicroplanePointListIter.hasNext())
-						} // end of Read "<UnifiedMicroplaneDegeneration ...>"		
-
+						} // end of Read "<UnifiedMicroplaneDegeneration ...>"
 
 						// Read all the "<DegenerationPoint ...>"
 						Iterator<OMElement> degenerationPointListIter = degenerationNode.getChildElements();
@@ -5186,8 +5183,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	// ***********************************************************************************************************
 
 	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
-	 * is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModelInputData() {
 		fillFileFromSolution();
@@ -5209,8 +5205,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
-	 * is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModelOutputData() {
 		fillFileFromSolution();
@@ -8361,9 +8356,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 										// "GeneralizedStresses"
 										OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
 										fmt.applyPattern("0.000E00");
-										IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
+										IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
 										for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-											elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
+											elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualIntVar.getElement(i)))));
 											if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
 												elmSectionStress.addChild(fac.createOMText(" "));
 											}
@@ -8773,8 +8768,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	} // end of serializeTreeIntoXMLDocument
 
 	/**
-	 * This method is actioned by Observable class when any insane parameters
-	 * changes. The "newdir" indicates the full path to the result file.
+	 * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
 	 * 
 	 * @param o observable
 	 * @param arg object

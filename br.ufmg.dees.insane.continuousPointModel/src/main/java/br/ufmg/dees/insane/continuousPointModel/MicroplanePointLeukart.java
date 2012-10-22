@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 21/10/2012, last modified October 2012
+ * @version 22/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -220,7 +220,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
 		stressVector.setElement(2, stressTensor.getValue(3, 3));
 		stressVector.setElement(3, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-		// setElement(3, stressTensor.getValue(1, 2)); Com esta alteração os deslocamentos ao longo dos Nós 2 e 4 foram constantes
+//		stressVector.setElement(3, stressTensor.getValue(1, 2)); // Com esta alteração os deslocamentos ao longo dos Nós 2 e 4 foram constantes
 		return stressVector;
 	}
 

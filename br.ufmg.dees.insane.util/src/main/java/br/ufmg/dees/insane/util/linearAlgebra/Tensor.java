@@ -1354,7 +1354,7 @@ public class Tensor implements Serializable {
 
 
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// New tensorial operations used for Microplanes Unified Models. The Unit Test went to realized in all methods.
+	// New tensorial operations used for Microplanes Unified Models.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	/**
 	 * Returns the contractions between a third order tensor with another third order tensor, resulting in a fourth order tensor.
@@ -1405,7 +1405,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a first order tensor with another third order tensor, resulting in a second order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!) VER!!!!!!
+	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t3 The third order tensor.
 	 * @return The second order tensor.
 	 */

@@ -37,13 +37,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 21/10/2012, last modified October 2012
+ * @version 22/10/2012, last modified October 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** 
+	/**
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
 	 */
 	public SimoJuVDEquivStrain() {
@@ -51,51 +51,54 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
+		double kMIC = ((LeukartRammMaterial) mat).getEvo(); // Generalizar para MicroplaneMaterial
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 
 		double eV = splitStrainTensor.getValue(1, 1);
-		double aux0 = (3.0 * kMIC * eV * eV);
-
+		double aux0 = 3.0 * kMIC * eV * eV;
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrainTensor.getValue(1, 2));
-		eD.setValue(2, splitStrainTensor.getValue(1, 3));
-		eD.setValue(3, splitStrainTensor.getValue(2, 3));
-		Tensor aux1 = (eD.pDOTp(eD));
-		double aux2 = (6.0 * gMIC * aux1.getValue());
+		eD.setValue(1, splitStrainTensor.getValue(2, 2));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(3, splitStrainTensor.getValue(3, 3));
+		double tEd = eD.pDOTp(eD).getValue();
 
-		double aux3 = Math.sqrt(aux0 + aux2);
-		return aux3; // Implementing Unit Test
+		double aux1 = 6.0 * gMIC * tEd;
+		double aux2 = Math.sqrt(aux1 + aux0);
+		return aux2;
 	}
-	
+
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat) {
 		double kMIC = ((LeukartRammMaterial) mat).getEvo();
-
 		double eV = splitStrainTensor.getValue(1, 1);
 
-		double aux0 = (3.0 * kMIC * eV);
-
-		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
-
-		double aux2 = aux0 / aux1;
-		return aux2; // Implementing Unit Test
+		double aux2 = 0.0;
+		if (eV == 0.0) {
+			aux2 = 0.0;
+		} else {
+			double aux0 = 3.0 * kMIC * eV;
+			double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
+			aux2 = aux0 / aux1;
+		}
+		return aux2;
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
-
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrainTensor.getValue(1, 2));
-		eD.setValue(2, splitStrainTensor.getValue(1, 3));
-		eD.setValue(3, splitStrainTensor.getValue(2, 3));
+		eD.setValue(1, splitStrainTensor.getValue(2, 2));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(3, splitStrainTensor.getValue(3, 3));
 
-		Tensor aux0 = eD.scale2(6.0 * gMIC);
-		
-		double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
-
-		Tensor aux2 = aux0.scale2(1.0 / aux1);
-		return aux2; // Implementing Unit Test
+		Tensor aux2 = new Tensor(1);
+		if (eD.getValue(1) == 0.0 & eD.getValue(2) == 0.0 & eD.getValue(3) == 0.0) {
+			aux2.setZero();
+		} else {
+			Tensor aux0 = eD.scale(6.0 * gMIC);
+			double aux1 = this.getEquivalentStrain(splitStrainTensor, mat);
+			aux2 = aux0.scale(1.0 / aux1);
+		}
+		return aux2;
 	}
 }
