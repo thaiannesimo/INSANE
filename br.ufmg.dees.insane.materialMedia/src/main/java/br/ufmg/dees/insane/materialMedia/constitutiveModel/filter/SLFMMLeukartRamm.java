@@ -191,12 +191,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-//		if (tDamage == 0.0) {
-//			h.setZero();
-//		} else {
-//			double dkdfiMIC = (1.0 / tDamage);
-			h.setValue(tDamage);
-//		}
+		if (tDamage == 0.0) {
+			h.setZero();
+		} else {
+			double dkdfiMIC = (1.0 / tDamage);
+			h.setValue(dkdfiMIC);
+		}
 		return h;
 	}
 
