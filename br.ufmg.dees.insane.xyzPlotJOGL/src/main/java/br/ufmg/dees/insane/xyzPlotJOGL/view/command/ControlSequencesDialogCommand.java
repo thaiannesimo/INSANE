@@ -47,7 +47,7 @@ public class ControlSequencesDialogCommand implements Command {
 		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void execute() {
 
 		if (((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()).getModel() != null) {
