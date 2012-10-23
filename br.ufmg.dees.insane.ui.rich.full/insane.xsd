@@ -198,6 +198,7 @@
                 <xs:element ref="DegenerationList"/>
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
                 <xs:element minOccurs="0" ref="PenaltyParameter"/>
+		<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
                 <xs:element minOccurs="0" ref="KappaParameter"/>
                 <xs:element minOccurs="0" ref="NodeList"/>
                 <xs:element minOccurs="0" ref="ElementList"/>
@@ -253,6 +254,10 @@
 <!-- XML Schema for PENALTY_PARAMETER -->
 
 	<xs:element name="PenaltyParameter" type="xs:string"/>
+
+<!-- XML Schema for CONSTRAINT_IMPOSITION_METHOD -->
+
+	<xs:element name="ConstraintImpositionMethod" type="xs:string"/>
 	
 <!-- XML Schema for KAPPA_PARAMETER -->
 

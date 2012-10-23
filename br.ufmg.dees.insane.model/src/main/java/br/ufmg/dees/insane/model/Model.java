@@ -104,10 +104,10 @@ public abstract class Model extends Observable {
 	private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 	
 	/** This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method . */
-	private String constraintImpositionMethod = "PENALTY_METHOD";
+	private String constraintImpositionMethod = "";
 	
 	/** A Model's possible constraint imposition method. */
-	public static final String PENALTY_METHOD = "PENALTY_METHOD";
+	public static final String PENALTY_METHOD = "PENALTY";
 
 	/** A Model's possible constraint imposition method. */
 	public static final String LAGRANGE_MULTIPLIERS = "LAGRANGE_MULTIPLIERS";

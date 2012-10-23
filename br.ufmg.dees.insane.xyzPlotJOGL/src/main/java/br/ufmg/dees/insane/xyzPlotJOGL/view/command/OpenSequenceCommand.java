@@ -55,7 +55,7 @@ public class OpenSequenceCommand implements Command {
 		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void execute() {
 		
 		String filename = File.separator + mainFolderS;
@@ -102,11 +102,11 @@ public class OpenSequenceCommand implements Command {
 		
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void redo() {
 	}
 
