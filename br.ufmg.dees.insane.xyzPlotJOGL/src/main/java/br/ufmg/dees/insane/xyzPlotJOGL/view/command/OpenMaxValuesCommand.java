@@ -93,6 +93,9 @@ public class OpenMaxValuesCommand implements Command {
 				
 				intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 				
+				ControlSequencesDialogCommand c = new ControlSequencesDialogCommand(xyPlotIntFrame);
+				c.execute();
+				
 			} catch (Exception e1) {
 				System.err.println("Error: " + e1.getMessage());
 			}			

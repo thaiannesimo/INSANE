@@ -526,11 +526,10 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		if (mat.getMaterialValues(VonMises.HARDENING_MODULUS) == 0.0) {
 			this.numHardeningInternalVar = 0;
 		}
-		Tensor strp = new Tensor(2);
 		IVector aux = new IVector(getNumHardeningInternalVariables());
 		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-		previous.put(SLFEPCMVonMises.STRESS_TENSOR, strp);
-		previous.put(SLFEPCMVonMises.PLASTIC_STRAIN, strp);
+		previous.put(SLFEPCMVonMises.STRESS_TENSOR, new Tensor(2));
+		previous.put(SLFEPCMVonMises.PLASTIC_STRAIN, new Tensor(2));
 		previous.put(SLFEPCMVonMises.INTERNAL_VARIABLES, aux);
 		previous.put(SLFEPCMVonMises.ALPHA, aux);
 		previous.put(SLFEPCMVonMises.PLASTIC_MULTIPLIER, 0.0);
@@ -539,8 +538,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		previous.put(SLFEPCMVonMises.KAPPA, k0);
 
 		cv.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(SLFEPCMVonMises.STRESS_TENSOR, strp);
-		cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, strp);
+		cv.put(SLFEPCMVonMises.STRESS_TENSOR, new Tensor(2));
+		cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, new Tensor(2));
 		cv.put(SLFEPCMVonMises.INTERNAL_VARIABLES, aux);
 		cv.put(SLFEPCMVonMises.ALPHA, aux);
 		cv.put(SLFEPCMVonMises.PLASTIC_MULTIPLIER, 0.0);
@@ -558,9 +557,9 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		previous.put(SLFEPCMVonMises.PLASTIC_MULTIPLIER, cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER));
 		previous.put(SLFEPCMVonMises.ALPHA, cv.get(SLFEPCMVonMises.ALPHA));
 		previous.put(SLFEPCMVonMises.INTERNAL_VARIABLES, cv.get(SLFEPCMVonMises.INTERNAL_VARIABLES));
-		previous.put(SLFEPCMVonMises.PLASTIC_STRAIN, cv.get(SLFEPCMVonMises.PLASTIC_STRAIN));
-		previous.put(SLFEPCMVonMises.STRESS_TENSOR, cv.get(SLFEPCMVonMises.STRESS_TENSOR));
-		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, cv.get(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR));
+		previous.put(SLFEPCMVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SLFEPCMVonMises.PLASTIC_STRAIN)));
+		previous.put(SLFEPCMVonMises.STRESS_TENSOR, new Tensor((Tensor) cv.get(SLFEPCMVonMises.STRESS_TENSOR)));
+		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR)));
 	}
 
 }

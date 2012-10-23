@@ -69,7 +69,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ControlSequenceDialogCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ControlSequencesDialogCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.OpenMaxValuesCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.OpenSequenceCommand;
@@ -93,7 +93,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
 	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
-	private final Command controlSeqsCmd = new ControlSequenceDialogCommand(this);
+	private final Command controlSeqsCmd = new ControlSequencesDialogCommand(this);
 	private final Command openSequencesCmd = new OpenSequenceCommand(this);
 	private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
 
@@ -160,6 +160,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @throws Exception An Exception can be thrown
 	 */
 	private void init() throws Exception {
+		
 		setUpFormat();
 		this.setFonts();
 		this.setTitle("INSANE XYZPLOT " + InsaneProperties.getVersion());
@@ -173,6 +174,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.setInitialInterface();
 		((XYZPlotControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		
 	}
 
 	/**
@@ -180,6 +182,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param mdl The Model to be set.
 	 */
 	public void setModel(PlotModel mdl) {
+		
 		this.model = mdl;
 		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setPlotModel(mdl);
 		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setView(view);

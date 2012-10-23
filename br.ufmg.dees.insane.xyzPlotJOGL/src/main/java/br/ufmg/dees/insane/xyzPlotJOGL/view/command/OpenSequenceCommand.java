@@ -90,7 +90,10 @@ public class OpenSequenceCommand implements Command {
 				xyPlotIntFrame.show();
 				xyPlotIntFrame.setTitle("Values for: " + name);
 				
-				intFrame.getOwner().addInternalFrame(xyPlotIntFrame);				
+				intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+				
+				ControlSequencesDialogCommand c = new ControlSequencesDialogCommand(xyPlotIntFrame);
+				c.execute();
 				
 			} catch (Exception e1) {
 				System.err.println("Error: " + e1.getMessage());

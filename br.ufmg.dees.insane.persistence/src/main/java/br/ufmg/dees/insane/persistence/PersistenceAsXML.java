@@ -8121,7 +8121,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				IMatrix intDamageVar = null;
 
 				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoshenkoSpaceFrame)) {
-					if (model instanceof GFemModel || model instanceof MfreeModel) {
+					if (model instanceof GFemModel || model instanceof MfreeModel || model instanceof BemModel) {
 						intVar = elm.getNodalPointInternalVariables();
 						intDualVar = elm.getNodalPointDualInternalVariables();
 					} else {

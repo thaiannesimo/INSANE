@@ -41,12 +41,13 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewJOGL;
 
 
 /** This JFrame controls which the sequence(s) of a PlotModel is/are to be displayed. 
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012. */
-public class ControlSequenceDialog extends JFrame {
+public class ControlSequencesDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
@@ -55,7 +56,7 @@ public class ControlSequenceDialog extends JFrame {
 
 	/** The constructor of this class.
 	 * @param intFrame a InternalInterfaceXYZPlotJOGL. */
-	public ControlSequenceDialog(InternalInterfaceXYZPlotJOGL intFrame) {
+	public ControlSequencesDialog(InternalInterfaceXYZPlotJOGL intFrame) {
 		this.intFrame = intFrame;
 		this.originalSeqs = intFrame.getModel().getSequencesList();
 		init();
@@ -66,16 +67,21 @@ public class ControlSequenceDialog extends JFrame {
 
 		this.setLocationRelativeTo(intFrame);
 		final PlotModel model = intFrame.getModel();
-
 		int size = model.getSequencesList().size();
 
+		Object[] columnNames = { "Models Sequences" };
 		Object[][] rowData = new Object[size][1];
 		for (int i = 0; i < size; i++) {
-			rowData[i][0] = model.getSequencesList().get(i).getLabel();
+			rowData[i][0] = " " + model.getSequencesList().get(i).getLabel();
 		}
-		Object[] columnNames = { "Models Sequences" };
 
-		final JTable table = new JTable(rowData, columnNames);
+		final JTable table = new JTable(rowData, columnNames) {
+			private static final long serialVersionUID = 1L;
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}			
+		};
 
 		table.setShowGrid(false);
 		table.setRowHeight(table.getRowHeight() + 10);
@@ -92,34 +98,29 @@ public class ControlSequenceDialog extends JFrame {
 			public void valueChanged(ListSelectionEvent e) {
 				if (!e.getValueIsAdjusting()) {
 
-					String selectedData = "";
-
 					int[] selectedRow = table.getSelectedRows();
-					
+
 					ArrayList<ISequence> currentSeqs = new ArrayList<ISequence>();
 
 					for (int i = 0; i < selectedRow.length; i++) {
-						selectedData += " " + selectedRow[i];
-						currentSeqs.add(originalSeqs.get(i));
+						currentSeqs.add(originalSeqs.get(selectedRow[i]));
 					}
 
-					model.setSequencesList(currentSeqs);
-					System.out.println("Selected: " + selectedData);
-					
+					model.setSequencesList(currentSeqs);					
+					((XYZPlotViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+
 				}
 			}
 		});
 
-
-		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);		
+		this.setDefaultCloseOperation(HIDE_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent evt) {
+				model.setSequencesList(originalSeqs);
 				System.out.println("OUT: ");
 				System.exit(0);
 			}
 		});
-
-
 
 	}
 

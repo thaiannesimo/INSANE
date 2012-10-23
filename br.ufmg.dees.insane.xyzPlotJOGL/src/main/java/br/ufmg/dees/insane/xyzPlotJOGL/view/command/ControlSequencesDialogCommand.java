@@ -25,31 +25,44 @@
  */
 package br.ufmg.dees.insane.xyzPlotJOGL.view.command;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.ControlSequenceDialog;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.ControlSequencesDialog;
 
 /** This class is an implementation of the interface Command. 
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012. */
-public class ControlSequenceDialogCommand implements Command {
+public class ControlSequencesDialogCommand implements Command {
 
 	private InternalInterfaceXYZPlotJOGL intFrame;
 
 	/** The constructor of this class.
 	 * @param parent parent interface. */
-	public ControlSequenceDialogCommand(JInternalFrame parent) {
+	public ControlSequencesDialogCommand(JInternalFrame parent) {
 		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void execute() {
-		
-		ControlSequenceDialog dlg = new ControlSequenceDialog(((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()));
-		dlg.setVisible(true);
-		
+
+		if (((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()).getModel() != null) {
+			
+			ControlSequencesDialog dlg = new ControlSequencesDialog(((InternalInterfaceXYZPlotJOGL) intFrame.getOwner().getActiveInternalFrame()));
+			dlg.setAlwaysOnTop(true);
+			dlg.setVisible(true);
+			
+		} else {
+
+			DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");		
+			System.out.println(dateFormat.format(System.currentTimeMillis()) + " >> Select a PlotModel first.");
+
+		}
+
 	}
 
 	/** {@inheritDoc} */

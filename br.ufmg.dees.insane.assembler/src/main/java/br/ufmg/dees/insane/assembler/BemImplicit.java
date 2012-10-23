@@ -33,6 +33,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -127,7 +128,7 @@ public class BemImplicit extends BemAssembler {
 			if (node.isActive()) {
 
 				IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
-				vXu.add(nodalEn,  node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) - 1);
+				vXu.add2(nodalEn,  node.getNodeValues(Node.EQUATIONS).getIntPointValue().get(0) - 1);
 
 			}
 		}
@@ -138,7 +139,7 @@ public class BemImplicit extends BemAssembler {
 
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
-		
+
 		// strain 2ndBIE with initial stress Mukherjee (22)
 
 		IMatrix mC = getmC();
@@ -155,11 +156,11 @@ public class BemImplicit extends BemAssembler {
 		IMatrix auxII = mMs.mul2(auxI);
 
 		IMatrix c = auxII.sub2(mI);
-		
+
 		return c;
 
 	}
-	
+
 	/** This method returns the assembler mE matrix (initial stiffness matrix).
 	 * @return mE Matrix. */
 	public IMatrix getmC() {
@@ -199,15 +200,15 @@ public class BemImplicit extends BemAssembler {
 		IVector vDEn = getDEn();
 
 		IVector vSo = getSo();
-				
+
 		IMatrix mMs = getmMs();
 
 		IVector fp = (mMs.mul(vSo)).add2(vDEn);
 
 		fp.scale(-1.0);
-		
+
 		return fp;
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -215,12 +216,11 @@ public class BemImplicit extends BemAssembler {
 		IVector vDEn = new IVector(getSizeOfXu());
 		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			BemNode node;
-			node = (BemNode) nodes.next();
+			BemNode node = (BemNode) nodes.next();
 			IVector nodalEnn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
 			IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
 			IVector nodalDEn = nodalEnn.sub2(nodalEn);
-			vDEn.add(nodalDEn , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+			vDEn.add2(nodalDEn , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 		}
 		return vDEn;
 	}
@@ -230,40 +230,36 @@ public class BemImplicit extends BemAssembler {
 
 		IVector vSo = new IVector(getSizeOfXu());
 
-		ListIterator<Element> elements = getModel().getElementsList().listIterator();
-		while (elements.hasNext()) {
+		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
 
-			BemElement element = (BemElement) elements.next();
+			BemNode node = (BemNode) nodes.next();
 
-			if (element.isActive()) {
+			if (node.isActive()) {
+				
+				// (* Attention! If the field value is not in the ElementNode map, the same field is searched in the BemNode map.
+				// So mind to erased unwanted fields in the BemNode map. *)
 
-				if (element.isInternal()) {
+				IVector nodalEnn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+				IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+				IVector nodalDEn = nodalEnn.sub2(nodalEn);
 
-					for (int i = 0; i < element.getIncidence().size(); i++) {
-						ElementNode elmnode = element.getIncidence().get(i);
-						BemNode node = (BemNode) elmnode.getNode();
+				IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
 
-						// (* Attention! If the field value is not in the ElementNode map, the same field is searched in the BemNode map.
-						// So mind to erased unwanted fields in the BemNode map. *)
+				IVector nodalSnn = (IVector) node.getDgn().mountDualInternalVariableVector(nodalEnn);
+				
+				IVector nodalSn = ((BemAnalysisModel) getModel().getGlobalAnalysisModel()).reduceToVector((Tensor) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.STRESS_TENSOR));
+				IVector nodalDSn = nodalSnn.sub2(nodalSn);
 
-						IVector nodalEnn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
-						IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
-						IVector nodalDEn = nodalEnn.sub2(nodalEn);
+				IVector nodalSo = nodalDSn.sub2(nodalC.mul(nodalDEn));
 
-						IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
+				vSo.add2(nodalSo , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+				
+				node.getDgn().getRepresentation().getPreviousVariables().put(Degeneration.DIVAR, nodalSnn);
+				node.getDgn().getRepresentation().getPreviousVariables().put(Degeneration.IVAR, nodalEnn);
 
-						IVector nodalSnn = (IVector) node.getDgn().mountDualInternalVariableVector(nodalEnn);
-						
-						IVector nodalSn = ((BemAnalysisModel) getModel().getGlobalAnalysisModel()).reduceToVector((Tensor) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.STRESS_TENSOR));
-						IVector nodalDSn = nodalSnn.sub2(nodalSn);
-
-						IVector nodalSo = nodalDSn.add2(nodalC.mul(nodalDEn));
-
-						vSo.add(nodalSo , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-
-					}
-				}
 			}
+
 		}
 
 		return vSo;
@@ -335,7 +331,7 @@ public class BemImplicit extends BemAssembler {
 
 				// (* Loop over elements. Boundary and internal elements, cells. *).
 				ListIterator<Element> elementslist = getModel().getElementsList().listIterator();
-				while (elementslist.hasNext()) {	
+				while (elementslist.hasNext()) {
 
 					BemElement element = (BemElement) elementslist.next();
 
@@ -662,14 +658,14 @@ public class BemImplicit extends BemAssembler {
 
 										for (int k = 0; k < ccpEquations.size(); k++) {
 											if (ccp.isInternal()) {
-												mBidisp.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mRijk.getElement(k, cenDIVEquations.size() * i + r));
+												mQidisp.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mRijk.getElement(k, cenDIVEquations.size() * i + r));
 											} else {
-												mBdisp.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, -mRijk.getElement(k, cenDIVEquations.size() * i + r));
+												mQdisp.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, -mRijk.getElement(k, cenDIVEquations.size() * i + r));
 											}
 										}
 
 										for (int k = 0; k < ccpDIVEquations.size(); k++) {
-											mBs.addElement(ccpDIVEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mVeijkl.getElement(k, cenDIVEquations.size() * i + r));								
+											mQs.addElement(ccpDIVEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mVeijkl.getElement(k, cenDIVEquations.size() * i + r));								
 										}
 									}
 								}
@@ -726,7 +722,7 @@ public class BemImplicit extends BemAssembler {
 
 							for (int i = 0; i < ccpDIVEquations.size(); i++) {
 								for (int k = 0; k < cenDIVEquations.size(); k++) {
-									mBs.addElement(ccpDIVEquations.get(i) - 1, cenDIVEquations.get(k) - 1, aux * mFreeTerm.getElement(i, k) / cppInternalElements.size());
+									mQs.addElement(ccpDIVEquations.get(i) - 1, cenDIVEquations.get(k) - 1, aux * mFreeTerm.getElement(i, k) / cppInternalElements.size());
 								}
 							}
 						}
@@ -813,7 +809,7 @@ public class BemImplicit extends BemAssembler {
 		mMs.add(mQs);		
 		setmMs(mMs);
 		endSecondTimer();
-		
+
 		//		int iDIV = getModel().getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		//		int mReducedSize = ((BemModel) getModel()).getNumberOfActiveNodesWhichBelongToAInternalElement() * iDIV;
 		//		startSecondTimer("Allocating reduced BIE variables' in Mreduced matrix...");
@@ -857,8 +853,6 @@ public class BemImplicit extends BemAssembler {
 		int nunBoundaryAndInternalDIV = 0;
 
 		int nunEqInternalDoF = 0;
-
-		//int nunEqinitialFieldNodes = 0;
 
 		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {

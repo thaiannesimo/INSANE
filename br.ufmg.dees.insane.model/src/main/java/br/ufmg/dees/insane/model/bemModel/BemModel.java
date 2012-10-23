@@ -385,8 +385,10 @@ public class BemModel extends Model implements java.io.Serializable {
 					int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
 					double s = vINcrementalSolution.getElement(tempRow);
 					vNodalVariables.addElement(j, s);
-				}
+				}			
+				
 			}
+			
 		}		
 	}
 

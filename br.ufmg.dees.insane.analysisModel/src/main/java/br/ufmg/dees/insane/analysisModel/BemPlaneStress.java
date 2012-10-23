@@ -81,7 +81,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		d.setElement(1, 2, 0.0);
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, 2 * k * (1.0 - vxy * vyx) * gxy);
+		d.setElement(2, 2, 2 * gxy);
 		return d;
 	}
 	
@@ -103,10 +103,10 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		s.setElement(1, 1, k * vxy * ex);
 		s.setElement(3, 3, k * vyx * ey);
 		s.setElement(4, 4, k * ey);
-		s.setElement(0, 4, 2 * gxy);
-		s.setElement(1, 3, 2 * gxy);
-		s.setElement(4, 0, 2 * gxy);
-		s.setElement(3, 1, 2 * gxy);
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
 		return s;
 	}
 	
@@ -137,7 +137,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		c.setElement(1, 0, -vxy / ex);
 		c.setElement(1, 1, 1.0 / ey);
 		
-		c.setElement(2, 2, 1.0 / gxy);	
+		c.setElement(2, 2, 1.0 / (2.0 * gxy));	
 
 		return c;
 	}
@@ -156,7 +156,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		
 		s.setElement(2, 0, tensor.getElement(0, 3));
 		s.setElement(2, 1, tensor.getElement(1, 4));
-		s.setElement(2, 2, tensor.getElement(0, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4) + tensor.getElement(4, 0));
 		
 		return s;
 	}
