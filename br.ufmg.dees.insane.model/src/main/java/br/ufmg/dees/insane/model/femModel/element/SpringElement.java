@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -40,6 +41,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a frame element.
@@ -370,5 +372,12 @@ public class SpringElement extends Element {
 	public boolean isCombinable(AnalysisModel a) {
 		// TODO Auto-generated method stub
 		return false;
+	}
+
+
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
 	}
 }

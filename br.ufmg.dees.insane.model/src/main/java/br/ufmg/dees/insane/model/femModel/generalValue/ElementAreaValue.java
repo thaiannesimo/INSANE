@@ -85,4 +85,9 @@ public class ElementAreaValue extends ElementValue implements java.io.Serializab
 		}
 	}
 
+	@Override
+	public String getMfreeElementRestType() {
+		String et = "ParametricElement.QuadrilateralCell";
+		return et;
+	}
 }

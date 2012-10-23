@@ -103,6 +103,15 @@ public abstract class Model extends Observable {
 	/** This Model's ConstitutiveModel list.*/
 	private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 	
+	/** This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method . */
+	private String constraintImpositionMethod = "PENALTY_METHOD";
+	
+	/** A Model's possible constraint imposition method. */
+	public static final String PENALTY_METHOD = "PENALTY_METHOD";
+
+	/** A Model's possible constraint imposition method. */
+	public static final String LAGRANGE_MULTIPLIERS = "LAGRANGE_MULTIPLIERS";
+	
 	/**
 	 * Returns the label.
 	 * @return the label
@@ -119,6 +128,23 @@ public abstract class Model extends Observable {
 		this.label = label;
 	}
 
+	/**
+	 * Returns the constraintImpositionMethod.
+	 * @return the constraintImpositionMethod
+	 */
+	public String getConstraintImpositionMethod() {
+		return constraintImpositionMethod;
+	}
+
+	/**
+	 * Sets the constraintImpositionMethod;.
+	 * @param c The constraintImpositionMethod to set.
+	 */
+	public void setConstraintImpositionMethod(String c) {
+		this.constraintImpositionMethod = c;
+	}
+
+	
 	/**
 	 * Returns the number of LoadCombinations of this Model.
 	 * @return The number of LoadCombinations of this Model.

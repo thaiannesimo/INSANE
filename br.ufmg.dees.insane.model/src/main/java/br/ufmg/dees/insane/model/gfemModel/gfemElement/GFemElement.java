@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.gfemModel.gfemElement;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -49,6 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a generalized finite element method.
@@ -1341,6 +1343,12 @@ public class GFemElement extends ParametricElement {
 			}
 		}
 		return answer;
+	}
+
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	// /**

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -53,6 +54,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a frame element.
@@ -865,5 +867,11 @@ public class FrameElement extends Element {
 			forces.setElement(i, 1, initialForces.getElement(i + nDOF));
 		}
 		return forces;
+	}
+
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
 	}
 }

@@ -528,7 +528,27 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	public IMatrix getTotalC() throws Exception {
 		return this.problemDriver.getTotalC(this);
 	}
+	
+	/**
+	 * Returns the matrix Cpm (C of the Penalty Method) of this Element in the global coords.
+	 * 
+	 * @return The matrix Cpm (C of the Penalty Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getCpm() throws Exception {
+		return this.problemDriver.getCpm(this);
+	}
 
+	/**
+	 * Returns the matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
+	 * 
+	 * @return The matrix Glm (G of the Lagrange Multipliers Method) of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getGlm() throws Exception {
+		return this.problemDriver.getGlm(this);
+	}
+	
 	/**
 	 * Return the number of degress of freedom of this Element.
 	 * 
@@ -1402,6 +1422,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.QuadrilateralCell")) {
 			return new QuadrilateralCell();
 		}
+		if (s.equals("ParametricElement.BarCell")) {
+			return new BarCell();
+		}
 		if (s.equals("ParametricElement.Triangular")) {
 			return new Triangular();
 		}
@@ -1481,6 +1504,13 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	public void setMfreeShape(MfreeShape mfShape) {
 		this.mfShape = mfShape;
 	}
+	
+	/**
+	 * Sets the list of inner boundaries.
+	 * 
+	 * @param listOfSegments segments
+	 */
+	public abstract void setListOfSegments(List<Segment> listOfSegments);
 
 	/**
 	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
@@ -1748,5 +1778,26 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return this.getLabel().compareToIgnoreCase(x.getLabel());
 		// return this.hashCode() - x.hashCode();
 	}
-
+	
+	/**
+	 * Returns the vector Rpm (force vector R of the Penalty Method) of 
+	 * this Element in the global coords.
+	 * @return The vector Rpm (force vector R of the Penalty Method) of 
+	 * this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getRpm() throws Exception {
+		return this.problemDriver.getRpm(this);
+	}
+	
+	/**
+	 * Returns the vector Qlm (force vector Q of the Lagrange Multipliers Method) of 
+	 * this Element in the global coords.
+	 * @return The vector Qlm (force vector Q of the Lagrange Multipliers Method) of 
+	 * this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getQlm() throws Exception {
+		return this.problemDriver.getQlm(this);
+	}
 }

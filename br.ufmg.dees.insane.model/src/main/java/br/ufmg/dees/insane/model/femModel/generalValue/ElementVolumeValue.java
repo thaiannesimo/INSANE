@@ -77,4 +77,9 @@ public class ElementVolumeValue extends ElementValue implements java.io.Serializ
 		}
 	}
 
+	@Override
+	public String getMfreeElementRestType() {
+		String et = "ParametricElement.HexahedralCell";
+		return et;
+	}
 }

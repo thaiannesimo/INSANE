@@ -115,34 +115,49 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IVector getF(Element e) throws Exception;
 	
 	/** 
-	 * Mounts the problem equation's matrix R (restraits'matrix for penalty method implemented in GFemParametric).
-	 * @param e The element for which the matrix will be mounted
-	 * @return a matrix with the R values
+	 * Mounts the problem equation's force vector R (force restraints' vector for penalty method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
 	 */
 	public abstract IVector getRpm(Element e); 
 	
 	/** 
-	 * Mounts the problem equation's matrix R (restraits'matrix for penalty method implemented in GFemParametric).
-	 * @param e The element for which the matrix will be mounted
-	 * @return a matrix with the R values
+	 * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the R values
 	 */
 	public abstract IVector getRpmCauchy(Element e); 
 	
 	/** 
-	 * Mounts the problem equation's matrix C (restraits'matrix for penalty method implemented in GFemParametric).
+	 * Mounts the problem equation's vector force Q (restraints' vector for Lagrange Multipliers method).
+	 * @param e The element for which the vector will be mounted
+	 * @return a vector with the Q values
+	 */
+	public abstract IVector getQlm(Element e);
+	
+	/** 
+	 * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty Method).
 	 * @param e The element for which the matrix will be mounted
-	 * @return a matrix with the R values
+	 * @return a matrix with the Cpm values
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCpm(Element e) throws Exception;
 	
 	/** 
-	 * Mounts the problem equation's matrix C (restraits'matrix for penalty method - cauchy implemented in GFemParametric).
+	 * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in GFemParametric).
 	 * @param e The element for which the matrix will be mounted
-	 * @return a matrix with the R values
+	 * @return a matrix with the C values
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCpmCauchy(Element e) throws Exception;
+	
+	/** 
+	 * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange Multipliers method).
+	 * @param e The element for which the matrix will be mounted
+	 * @return a matrix with the Glm values
+	 * @throws Exception exception for this method
+	 */
+	public abstract IMatrix getGlm(Element e) throws Exception;
 	
 	/** 
 	 * Mounts the problem equation's incremental matrix A.

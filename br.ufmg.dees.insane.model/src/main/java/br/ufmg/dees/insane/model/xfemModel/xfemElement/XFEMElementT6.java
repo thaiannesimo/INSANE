@@ -385,4 +385,9 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return false;
 	}
 
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
+	}
 }

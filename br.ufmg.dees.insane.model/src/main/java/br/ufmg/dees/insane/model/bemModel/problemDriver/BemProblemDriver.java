@@ -534,6 +534,18 @@ public class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 
+	@Override
+	public IMatrix getGlm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getQlm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
 
 }

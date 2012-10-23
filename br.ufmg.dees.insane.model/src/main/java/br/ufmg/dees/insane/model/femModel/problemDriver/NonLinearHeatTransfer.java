@@ -236,5 +236,17 @@ public class NonLinearHeatTransfer extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+	@Override
+	public IMatrix getGlm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getQlm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

@@ -119,10 +119,19 @@ public abstract class ElementValue implements java.io.Serializable {
 	protected void setShape(Shape shape) {
 		this.function = shape;
 	}
-	
+
 	/**
 	 * Sets the function that describes the variation of this ElementValue.
 	 */
 	public abstract void initShape();
+
+	/**
+	 * Verify the instance of this object and return the corresponding type of MfreeElement.
+	 * The MfreeElement of this type will be created to serve as Restraint Element.  Attention 
+	 * may have be paid to the fact that the incidence of the new MfreeElement will be on the 
+	 * points restraints. 
+	 * @return et the String with the type of instance of this object.
+	 */
+	public abstract String getMfreeElementRestType();
 
 }

@@ -768,11 +768,11 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * Computes the outer product of the two vectors; multiplies the the first vector by the
 	 * transpose of the second vector and places the matrix result into this matrix.
-	 * @param v1 the first vector, treated as a row vector
-	 * @param v2 the second vector, treated as a column vector
+	 * @param v1 the first vector, treated as a column vector
+	 * @param v2 the second vector, treated as a row vector
 	 */
 	public final void mul(IVector v1, IVector v2) {
-		if (v1.getSize() != v2.getSize() || v1.getSize() != this.numRow || v2.getSize() != this.numCol) {
+		if (v1.getSize() != this.numRow || v2.getSize() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
 		for (int i = 0; i < this.numRow; i++) {

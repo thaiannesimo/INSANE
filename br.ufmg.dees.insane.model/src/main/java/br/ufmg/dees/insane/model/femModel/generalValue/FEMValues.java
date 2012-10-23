@@ -52,6 +52,10 @@ public class FEMValues implements Serializable {
 	private HashMap<Element, ArrayList<ElementValue>> elmAreaValues;
 	private HashMap<Element, ArrayList<ElementValue>> elmVolumeValues;
 	private HashMap<Element, DoublePointValues> elmThermalValue;
+	
+	private HashMap<String, ArrayList<ElementValue>> restLineValues;
+	private HashMap<String, ArrayList<ElementValue>> restAreaValues;
+	private HashMap<String, ArrayList<ElementValue>> restVolumeValues;
 
 	/**
 	 * Constructor method.
@@ -64,6 +68,10 @@ public class FEMValues implements Serializable {
 		this.elmAreaValues = new HashMap<Element, ArrayList<ElementValue>>(2);
 		this.elmVolumeValues = new HashMap<Element, ArrayList<ElementValue>>(2);
 		this.elmThermalValue = new HashMap<Element, DoublePointValues>(2);
+		
+		this.restLineValues = new HashMap<String, ArrayList<ElementValue>>(2);
+		this.restAreaValues = new HashMap<String, ArrayList<ElementValue>>(2);
+		this.restVolumeValues = new HashMap<String, ArrayList<ElementValue>>(2);
 	}
 
 	/**
@@ -425,4 +433,181 @@ public class FEMValues implements Serializable {
 		this.elmThermalValue.put(key, obj);
 	}
 
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<String, ArrayList<ElementValue>> getRestLineValues() {
+		return this.restLineValues;
+	}
+
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<String, ArrayList<ElementValue>> getRestAreaValues() {
+		return this.restAreaValues;
+	}
+
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<String, ArrayList<ElementValue>> getRestVolumeValues() {
+		return this.restVolumeValues;
+	}
+
+	/**
+	 * The method set the field restLineValues from the parameter restLineValues.
+	 * @param restLineValues The restLineValues to set.
+	 */
+	public void setRestLineValues(HashMap<String, ArrayList<ElementValue>> restLineValues) {
+		this.restLineValues = restLineValues;
+	}
+
+	/** 
+	 * Returns the restraint line loads list.
+	 * @param key A String.
+	 * @return The corresponding line loads list.
+	 */
+	public ArrayList<ElementValue> getRestLineValue(String key) {
+		return restLineValues.get(key);
+	}
+
+	/** 
+	 * Returns true if the restLineValues has the String as key.
+	 * @param key A String.
+	 * @return True if the map has the String as key.
+	 */
+	public boolean restLineValueContainsKey(String key) {
+		return restLineValues.containsKey(key);
+	}
+
+	/** 
+	 * Sets an ArrayList of ElementValue at a key of restValues.
+	 * @param key A String.
+	 * @param obj The ArrayList of ElementValue to set.
+	 */
+	public void setRestLineValue(String key, ArrayList<ElementValue> obj) {
+		this.restLineValues.put(key, obj);
+	}
+
+	/**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addLineValue(String key, ElementValue value) {
+		ArrayList<ElementValue> list;
+		if (restLineValues.containsKey(key)) {
+			list = restLineValues.get(key);
+		} else {
+			list = new ArrayList<ElementValue>();
+		}
+		list.add(value);
+		restLineValues.put(key, list);
+	}
+
+	/**
+	 * The method set the field restAreaValues from the parameter restAreaValues.
+	 * @param restAreaValues The restAreaValues to set.
+	 */
+	public void setRestAreaValues(HashMap<String, ArrayList<ElementValue>> restAreaValues) {
+		this.restAreaValues = restAreaValues;
+	}
+
+	/** 
+	 * Returns the restraint Area loads list.
+	 * @param key A String.
+	 * @return The corresponding Area loads list.
+	 */
+	public ArrayList<ElementValue> getRestAreaValue(String key) {
+		return restAreaValues.get(key);
+	}
+
+	/** 
+	 * Returns true if the restAreaValues has the String as key.
+	 * @param key A String.
+	 * @return True if the map has the String as key.
+	 */
+	public boolean restAreaValueContainsKey(String key) {
+		return restAreaValues.containsKey(key);
+	}
+
+	/** 
+	 * Sets an ArrayList of ElementValue at a key of restValues.
+	 * @param key A String.
+	 * @param obj The ArrayList of ElementValue to set.
+	 */
+	public void setRestAreaValue(String key, ArrayList<ElementValue> obj) {
+		this.restAreaValues.put(key, obj);
+	}
+
+	/**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addAreaValue(String key, ElementValue value) {
+		ArrayList<ElementValue> list;
+		if (restAreaValues.containsKey(key)) {
+			list = restAreaValues.get(key);
+		} else {
+			list = new ArrayList<ElementValue>();
+		}
+		list.add(value);
+		restAreaValues.put(key, list);
+	}
+
+	/**
+	 * The method set the field restVolumeValues from the parameter restVolumeValues.
+	 * @param restVolumeValues The restVolumeValues to set.
+	 */
+	public void setRestVolumeValues(HashMap<String, ArrayList<ElementValue>> restVolumeValues) {
+		this.restVolumeValues = restVolumeValues;
+	}
+
+	/** 
+	 * Returns the restraint Volume loads list.
+	 * @param key A String.
+	 * @return The corresponding Volume loads list.
+	 */
+	public ArrayList<ElementValue> getRestVolumeValue(String key) {
+		return restVolumeValues.get(key);
+	}
+
+	/** 
+	 * Returns true if the restVolumeValues has the String as key.
+	 * @param key A String.
+	 * @return True if the map has the String as key.
+	 */
+	public boolean restVolumeValueContainsKey(String key) {
+		return restVolumeValues.containsKey(key);
+	}
+
+	/** 
+	 * Sets an ArrayList of ElementValue at a key of restValues.
+	 * @param key A String.
+	 * @param obj The ArrayList of ElementValue to set.
+	 */
+	public void setRestVolumeValue(String key, ArrayList<ElementValue> obj) {
+		this.restVolumeValues.put(key, obj);
+	}
+
+	/**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addVolumeValue(String key, ElementValue value) {
+		ArrayList<ElementValue> list;
+		if (restVolumeValues.containsKey(key)) {
+			list = restVolumeValues.get(key);
+		} else {
+			list = new ArrayList<ElementValue>();
+		}
+		list.add(value);
+		restVolumeValues.put(key, list);
+	}
+	
 }

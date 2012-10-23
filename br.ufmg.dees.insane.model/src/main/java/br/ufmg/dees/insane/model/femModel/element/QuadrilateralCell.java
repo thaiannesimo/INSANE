@@ -65,7 +65,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
-
+	
 	/**
 	 * 
 	 * @return A list of inner boundaries.

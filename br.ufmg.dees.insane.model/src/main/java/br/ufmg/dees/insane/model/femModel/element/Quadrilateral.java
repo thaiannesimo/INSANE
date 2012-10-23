@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
@@ -51,6 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a Quadrilateral Parametric Element.
@@ -213,6 +215,12 @@ public class Quadrilateral extends ParametricElement {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

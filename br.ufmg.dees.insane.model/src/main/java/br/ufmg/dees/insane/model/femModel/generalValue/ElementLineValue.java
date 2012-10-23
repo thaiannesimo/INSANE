@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.model.femModel.shape.L4;
 public class ElementLineValue extends ElementValue implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/**
 	 * Constructs a new ElementValue.
 	 */
@@ -52,7 +52,7 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 		super(el);
 		this.initShape();
 	}
-	
+
 	/**
 	 * Return the shape for line values. 
 	 */
@@ -71,6 +71,10 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 			break;
 		}
 	}
-	
 
+	@Override
+	public String getMfreeElementRestType() {
+		String et = "ParametricElement.BarCell";
+		return et;
+	}
 }

@@ -421,6 +421,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
+		fillConstraintImpositionMethodFromFile(fileName);
 
 		if (model instanceof BemModel) {
 			fillBemNodesListFromFile(fileName);
@@ -431,6 +432,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
+			fillPenaltyParameterFromFile(fileName);
 		}
 		fillMaterialsListFromFile(fileName);
 		fillDegenerationListFromFile(fileName);
@@ -452,8 +454,35 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			fillInfluenceLineLoadingsFromFile(fileName);
 		}
 
-		if (model instanceof GFemModel) {
+		if (model instanceof MfreeModel || model instanceof GFemModel) {
 			fillRestraintsFromFile(fileName);
+		}
+	}
+
+	/**
+	 * This method fills a String that identifies the constraint imposition method of the model,
+	 * like Lagrange Multipliers or Penalty Method, if any is used.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillConstraintImpositionMethodFromFile(String fileName) throws Exception {
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String c;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ConstraintImpositionMethod"));
+			if (!(xmlElement == null)) {
+				c = xmlElement.getText().trim();
+				model.setConstraintImpositionMethod(c);
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Constraint Imposition Method!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
 	}
 
@@ -984,7 +1013,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								int domain = 2;
 								int degree = 1;
 								boolean lagrange = false; // default type is
-															// Pascal
+								// Pascal
 								boolean shifted = false; // default no shift
 								// double alphaS = 2;
 								// Read Domain dimension
@@ -1260,7 +1289,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 							node.setPoint(coord);
 						} // end of Read "<Coord ...>"
-							// Read all the Node children
+						// Read all the Node children
 						Iterator<OMElement> nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
 							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
@@ -4383,8 +4412,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 							// Read each "<LineRestraint ...>"
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineRestraint"))) {
+								String restElem = "";
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elm = null;
+								if (model instanceof MfreeModel) {
+									restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								} else {
+									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								}
 								elmRestraint = new ElementLineValue();
 								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
@@ -4416,6 +4451,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 								}
 								elmRestraint.initShape();
+								if (this.model instanceof MfreeModel) {
+									((MfreeModel) this.model).addMfreeRestElement(elmRestraint, restElem);
+									elm = ((MfreeModel) model).getMfreeRestElement(restElem);
+								}
 								restraint.addLineValue(elm, elmRestraint);
 							} // end of Read each "<LineRestraint ...>"
 
@@ -4496,7 +4535,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} // end of Read each "<VolumeRestraint ...>"
 
 						} // end of while (loadIter.hasNext())
-						((GFemModel) model).add(restraint);
+						if (model instanceof GFemModel) {
+							((GFemModel) model).add(restraint);
+						}
+						if (model instanceof MfreeModel) {
+							((MfreeModel) model).add(restraint);
+						}
 					} // end of each Restraint
 				} // end of while (LoadingListIter.hasNext())
 			} // end of RestraintsListElement
@@ -4838,7 +4882,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				penaltyParameter = Double.parseDouble(text);
-				((GFemModel) model).setPenaltyParameter(penaltyParameter);
+				if (model instanceof GFemModel) {
+					((GFemModel) model).setPenaltyParameter(penaltyParameter);
+				}
+				if (model instanceof MfreeModel) {
+					((MfreeModel) model).setPenaltyParameter(penaltyParameter);
+				}
 			} // end of if (!(xmlElement==null))
 		} catch (Exception e) {
 			System.out.println("Error fill Penalty Parameter!");

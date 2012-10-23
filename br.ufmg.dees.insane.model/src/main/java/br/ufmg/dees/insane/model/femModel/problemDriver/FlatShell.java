@@ -228,4 +228,16 @@ public class FlatShell extends SolidMech {
 		this.membraneProblemDriver = membraneProblemDriver;
 	}
 
+	@Override
+	public IMatrix getGlm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getQlm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

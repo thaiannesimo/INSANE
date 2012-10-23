@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.bemModel.element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -63,6 +64,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /** A class representing a BEM elements (Domain or boundary).
  * @author Filipe Emanuel
@@ -1124,6 +1126,12 @@ public class BemElement extends ParametricElement {
 		}
 		s += "\n";
 		return s;
+	}
+
+	@Override
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
