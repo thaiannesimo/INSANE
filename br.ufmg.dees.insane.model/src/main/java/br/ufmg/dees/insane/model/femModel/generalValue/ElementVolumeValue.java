@@ -78,8 +78,24 @@ public class ElementVolumeValue extends ElementValue implements java.io.Serializ
 	}
 
 	@Override
-	public String getMfreeElementRestType() {
-		String et = "ParametricElement.HexahedralCell";
-		return et;
+	public String getRestElementType(String modelLabel) {
+		String elementRestType = "";
+		
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			elementRestType = "ParametricElement.HexahedralCell";
+		}
+		
+		return elementRestType;
+	}
+
+	@Override
+	public String getRestElementAnalysisModelLabel(String modelLabel, int dominion) {
+		String elementRestAnalysisModelLabel = "";
+		
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			elementRestAnalysisModelLabel = "SolidMfree";
+		}
+		
+		return elementRestAnalysisModelLabel;
 	}
 }

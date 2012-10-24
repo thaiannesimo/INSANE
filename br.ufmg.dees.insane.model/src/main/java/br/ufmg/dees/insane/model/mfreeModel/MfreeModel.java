@@ -31,6 +31,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -236,16 +237,19 @@ public class MfreeModel extends FemModel {
 	 */
 	public void addMfreeRestElement(ElementValue a, String label) {
 		Element elm;
-		String elemetType = a.getMfreeElementRestType();
+		String restElemetType = a.getRestElementType(MfreeModel.class.getSimpleName());
+		String restElementAnalysisModelLabel = a.getRestElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
 
 		int[] io = new int[3];
 		for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
 			io[i] = a.getShape().getIntegrationOrder();
 		}
 		
-		elm = Element.createInstance(elemetType);
+		elm = Element.createInstance(restElemetType);
 		elm.setShape(a.getShape());
-		elm.setAnalysisModel(this.getGlobalAnalysisModel());
+		AnalysisModel restElementAnalysisModel = AnalysisModel.createInstance(restElementAnalysisModelLabel);
+		elm.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+		elm.setAnalysisModel(restElementAnalysisModel);
 		elm.setMyProblemDriver(this.getProblemDriver());
 		elm.setLabel(label);
 		ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);

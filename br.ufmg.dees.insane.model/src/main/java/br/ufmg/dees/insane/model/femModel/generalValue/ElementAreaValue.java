@@ -86,8 +86,30 @@ public class ElementAreaValue extends ElementValue implements java.io.Serializab
 	}
 
 	@Override
-	public String getMfreeElementRestType() {
-		String et = "ParametricElement.QuadrilateralCell";
-		return et;
+	public String getRestElementType(String modelLabel) {
+		String elementRestType = "";
+		
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			elementRestType = "ParametricElement.QuadrilateralCell";
+		}
+		
+		return elementRestType;
+	}
+
+	@Override
+	public String getRestElementAnalysisModelLabel(String modelLabel, int dominion) {
+		String elementRestAnalysisModelLabel = "";
+
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			switch (dominion) {
+			case 2:
+				elementRestAnalysisModelLabel = "PlaneStressMfree";
+				break;
+			default:
+				break;
+			}
+		}
+		
+		return elementRestAnalysisModelLabel;
 	}
 }

@@ -73,8 +73,36 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	}
 
 	@Override
-	public String getMfreeElementRestType() {
-		String et = "ParametricElement.BarCell";
-		return et;
+	public String getRestElementType(String modelLabel) {
+		String elementRestType = "";
+		
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			elementRestType = "ParametricElement.BarCell";
+		}
+		
+		return elementRestType;
+	}
+
+	@Override
+	public String getRestElementAnalysisModelLabel(String modelLabel, int dominion) {
+		String elementRestAnalysisModelLabel = "";
+
+		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			switch (dominion) {
+			case 1:	
+				elementRestAnalysisModelLabel = "Line_1D";
+				break;
+			case 2:
+				elementRestAnalysisModelLabel = "Line_2D";
+				break;
+			case 3:
+				elementRestAnalysisModelLabel = "Line_3D";
+				break;
+			default:
+				break;
+			}
+		}
+		
+		return elementRestAnalysisModelLabel;
 	}
 }

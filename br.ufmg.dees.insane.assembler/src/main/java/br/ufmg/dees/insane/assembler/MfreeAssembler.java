@@ -173,7 +173,7 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
-		
+
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 			int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
 			IMatrix glm = this.getGlm();
@@ -1099,23 +1099,18 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
-
-		/*  EM DÚVIDA SOBRE ESTA PARTE.  AINDA NÃO SEI QUEM PREENCHE DUAL_VARIABLE OU SE SÃO FORÇAS PRESCRITAS OU EQUIVALENTES.
-		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-			ListIterator<MfreeNode> restNodes = ((MfreeModel) getModel()).getMfreeRestNodesList().listIterator();
-			while (restNodes.hasNext()) {
-				node = restNodes.next();
-				if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-							pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1, pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-						}
-					}
-				}
+		
+		try {
+			if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				pr.add(this.getQlm());
+			} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+				pr.add(this.getRpm());
 			}
+		} catch (Exception e) {
+			e.printStackTrace();
 		}
-		*/
-		return (pr);
+
+		return pr;
 	}
 
 	//	/** {@inheritDoc} */
@@ -1414,11 +1409,12 @@ public class MfreeAssembler extends FemAssembler {
 
 		while (restElements.hasNext()) {
 			Element element = restElements.next();
+			int nDOF = element.getNumberOfDegreesOfFreedom();
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix cpm = element.getCpm();
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+			for (int i = 0; i < nDOF; i++) {
 				int a = redEquations[i];
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < nDOF; j++) {
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kpm.setElement(a - 1, b - 1, kpm.getElement(a - 1, b - 1) + cpm.getElement(i, j));
@@ -1475,18 +1471,18 @@ public class MfreeAssembler extends FemAssembler {
 	 * @throws Exception An exception can be trown.
 	 */
 	public IVector getQlm() throws Exception {
-		int lambdaSize = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeRestNodesList().size());
-		int nodeListSize = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeNodesList().size());
-		IVector qlm = new IVector(lambdaSize);
+		IVector qlm = new IVector(this.getSizeOfXu());
 		qlm.zero();
 		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeRestElementList().listIterator();
 
 		while (restElements.hasNext()) {
 			Element restElement = restElements.next();
+			int nDOF = restElement.getAnalysisModel().getNumberOfDOF(restElement.getShape().getNumberOfNodes());
 			int[] redRestEquations = getRestElementEquations(restElement);
 			IVector q = restElement.getQlm();
-			for (int i = 0; i < lambdaSize; i++) {
-				int a = redRestEquations[i] - nodeListSize;
+
+			for (int i = 0; i < nDOF; i++) {
+				int a = redRestEquations[i];
 				if (a > 0) {
 					qlm.setElement(a - 1, qlm.getElement(a - 1) + q.getElement(i));
 				}
@@ -1494,7 +1490,7 @@ public class MfreeAssembler extends FemAssembler {
 		}
 		return (qlm);
 	}
-	
+
 	/**
 	 * Mounts the problem equation's vector Rpm (force vector Rpm from Penalty Method).
 	 * In Mesh Free Methods this method must loop over Restraints Elements List.
@@ -1509,10 +1505,11 @@ public class MfreeAssembler extends FemAssembler {
 
 		while (restElements.hasNext()) {
 			Element restElement = restElements.next();
+			int nDOF = restElement.getNumberOfDegreesOfFreedom();
 			int[] redEquations = getElementEquations(restElement);
 			IVector r = restElement.getRpm();
-			
-			for (int i = 0; i < this.getSizeOfXu(); i++) {
+
+			for (int i = 0; i < nDOF; i++) {
 				int a = redEquations[i];
 				if (a > 0) {
 					rpm.setElement(a - 1, rpm.getElement(a - 1) + r.getElement(i));

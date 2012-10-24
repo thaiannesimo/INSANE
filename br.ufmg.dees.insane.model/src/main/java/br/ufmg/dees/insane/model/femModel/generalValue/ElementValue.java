@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.generalValue;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -126,12 +127,23 @@ public abstract class ElementValue implements java.io.Serializable {
 	public abstract void initShape();
 
 	/**
-	 * Verify the instance of this object and return the corresponding type of MfreeElement.
-	 * The MfreeElement of this type will be created to serve as Restraint Element.  Attention 
-	 * may have be paid to the fact that the incidence of the new MfreeElement will be on the 
-	 * points restraints. 
-	 * @return et the String with the type of instance of this object.
+	 * Verify the instance of this object and return the corresponding type of Element to be
+	 * created to serve as Restraint Element.  Attention may have be paid to the fact 
+	 * that the incidence of the new Element will be at the points of restraints.
+	 * @param modelLabel The model's name.  
+	 * @return The String with the instance type of this object.
 	 */
-	public abstract String getMfreeElementRestType();
-
+	public abstract String getRestElementType(String modelLabel);
+	
+	/**
+	 * This method returns the label of the appropriated Analysis Model of the Restraint 
+	 * Element. The creation of this Analysis Model is required because of Jacobian 
+	 * Transformations carried out at line and surface integrals on bigger dimensions
+	 * dominions.
+	 * @param modelLabel The model's name.
+	 * @param dominion The Global Analysis Model dominion.
+	 * @return The label of the Restraint Element particular Analysis Model. 
+	 */
+	public abstract String getRestElementAnalysisModelLabel(String modelLabel, int dominion); 
+		
 }
