@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 22/10/2012, last modified October 2012
+ * @version 25/10/2012, last modified October 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -82,7 +82,8 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 
 		double eV = splitStrainTensor.getValue(1, 1);
 		double aux0 = 3.0 * k0k1 * eV;
-		double aux1 = 9.0 * k0k1 * k0k1 * eV * eV;
+		double aux1 = aux0 * aux0;
+		//		double aux1 = 9.0 * k0k1 * k0k1 * eV * eV;
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(2, 2));
 		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
@@ -108,18 +109,19 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double aux3 = 0.0;
 		if (eV == 0.0) {
 			aux3 = 3.0 * k0k1;
+//		if (eV < 0.0000001) {
+//			aux3 = 3.0 * k0k1;
+		} else if (eV != 0.0 & tEd == 0.0) {
+//		} else if (eV != 0.0 & tEd < 0.0000001) {
+			double aux0 = 3.0 * k0k1;
+			double aux1 = aux0 * aux0 * eV;
+			double aux2 = aux1 * eV;
+			aux3 = aux0 + (aux1 / Math.sqrt(aux2));
 		} else {
-			if (eV != 0.0 & tEd == 0.0) {
-				double aux0 = 3.0 * k0k1;
-				double aux1 = 9.0 * k0k1 * k0k1 * eV;
-				double aux2 = 9.0 * k0k1 * k0k1 * eV * eV;
-				aux3 = aux0 + (aux1 / Math.sqrt(aux2));
-			} else {
-				double aux0 = 3.0 * k0k1;
-				double aux1 = 9.0 * k0k1 * k0k1 * eV;
-				double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - 3.0 * k0k1 * eV;
-				aux3 = aux0 + (aux1 / Math.sqrt(aux2));
-			}
+			double aux0 = 3.0 * k0k1;
+			double aux1 = aux0 * aux0 * eV;
+			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - 3.0 * k0k1 * eV;
+			aux3 = aux0 + (aux1 / Math.sqrt(aux2));
 		}
 		return aux3;
 	}
@@ -140,7 +142,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale(3.0 * k2); // Building a "iVEC"
-			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - (3.0 * k0k1 * eV);
+			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - 3.0 * k0k1 * eV;
 			aux3 = aux1.scale(1.0 / (2.0 * aux2));
 		}
 		return aux3;

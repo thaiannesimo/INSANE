@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 24/10/2012, last modified October 2012
+ * @version 25/10/2012, last modified October 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -80,6 +80,9 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** The tangent material properties. */
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
+	/** The value of used zero to verify the loading.*/
+	private final double zero = 1.0e-10;
+	
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
 	 */
@@ -98,8 +101,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
 		Tensor splitStrainTensor = new Tensor(2);
 		splitStrainTensor.setValue(1, 1, eV.getValue());
-		splitStrainTensor.setValue(2, 2, eD.getValue(1));
 		splitStrainTensor.setValue(1, 2, eD.getValue(2) / 2.0);
+		splitStrainTensor.setValue(2, 2, eD.getValue(1));
 		splitStrainTensor.setValue(2, 1, eD.getValue(2) / 2.0);
 		splitStrainTensor.setValue(3, 3, eD.getValue(3));
 
@@ -132,7 +135,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		}
 		// Computing the Evolution Damage Function.
 		this.unLoadLaw(eMac, cpm, mat, cv, previous);
-
+		
 		// V-D Split of the Stress Tensor
 		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		double kMIC = ((LeukartRammMaterial) mat).getEvo();
@@ -228,60 +231,58 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	 * @param previous Constitutive Variables.
 	 */
 	protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double cvEquivalentStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-		double cvSDAMAGE = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		double cvTDAMAGE = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-		double previousSDAMAGE = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
-
-		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-		double cvKmic = (Double) cv.get(SLFMMLeukartRamm.KMIC);
-		double previusKmic = (Double) previous.get(SLFMMLeukartRamm.KMIC);
-
-		double f = cvEquivalentStrain - cvKmic;
-		double deltaKmic = cvKmic - previusKmic;
-		double fp = f - ((Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION));
-
-		if (f <= 0.0 && deltaKmic == 0.0 && fp >= 0.0 && cvKmic == kappa0) {
-			// Elastic behavior
-			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
-			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
-		} else if (f == 0.0 && deltaKmic >= 0.0 && fp == 0.0 || f == 0.0 && deltaKmic >= 0.0 && fp > 0.0) {
-			// Loading with damage
-			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
-			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
-		} else if (f <= 0.0 && deltaKmic == 0.0 && fp < 0.0) {
-			// Unloading
-			cvSDAMAGE = previousSDAMAGE;
-			cvTDAMAGE = previousSDAMAGE;
-		} else if (f <= 0.0 && deltaKmic == 0.0 && fp > 0.0 && cvKmic != kappa0) {
-			// Reloading
-			cvSDAMAGE = previousSDAMAGE;
-			cvTDAMAGE = previousSDAMAGE;
-		} else {
-			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
-			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
-		}
-//		double deltaKmic = ((Double) cv.get(SLFMMLeukartRamm.KMIC) - (Double) previous.get(SLFMMLeukartRamm.KMIC));
-//		double cvEquivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double cvEquivalentStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double cvSDAMAGE = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
+//		double cvTDAMAGE = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
+//		double previousSDAMAGE = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
+//
 //		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-//		if (cvEquivStrain < kappa0) {
-//			cv.put(SLFMMLeukartRamm.SDAMAGE, (Double) 0.0);
+//		double cvKmic = (Double) cv.get(SLFMMLeukartRamm.KMIC);
+//		double previusKmic = (Double) previous.get(SLFMMLeukartRamm.KMIC);
+//
+//		double f = cvEquivalentStrain - cvKmic;
+//		double deltaKmic = cvKmic - previusKmic;
+//		double fp = f - ((Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION));
+//
+//		if (f <= 0.0 && deltaKmic == 0.0 && fp >= 0.0 && cvKmic == kappa0) {
+//			// Elastic behavior
+//			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
+//			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
+//		} else if (f == 0.0 && deltaKmic >= 0.0 && fp == 0.0 || f == 0.0 && deltaKmic >= 0.0 && fp > 0.0) {
+//			// Loading with damage
+//			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
+//			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
+//		} else if (f <= 0.0 && deltaKmic == 0.0 && fp < 0.0) {
+//			// Unloading
+//			cvSDAMAGE = previousSDAMAGE;
+//			cvTDAMAGE = previousSDAMAGE;
+//		} else if (f <= 0.0 && deltaKmic == 0.0 && fp > 0.0 && cvKmic != kappa0) {
+//			// Reloading
+//			cvSDAMAGE = previousSDAMAGE;
+//			cvTDAMAGE = previousSDAMAGE;
 //		} else {
-//			if (deltaKmic > 0.0) {
-//				cv.put(SLFMMLeukartRamm.SDAMAGE, ((Damagable) mat).getSecantDamage(cvEquivStrain));
-//			} else {
-//				if (deltaKmic <= (Double) 1.0e-10) {
-//					cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
-//				}
-//			}
+//			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
+//			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
 //		}
-		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, f);
-		cv.put(SLFMMLeukartRamm.SDAMAGE, cvSDAMAGE);
-		cv.put(SLFMMLeukartRamm.TDAMAGE, cvTDAMAGE);
-		double[] dv = new double[1];
-		dv[0] = cvSDAMAGE;
-		IVector damage = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		
+		double deltaKmic = ((Double) cv.get(SLFMMLeukartRamm.KMIC) - (Double) previous.get(SLFMMLeukartRamm.KMIC));
+		double cvEquivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
+		if (cvEquivStrain < kappa0) {
+			cv.put(SLFMMLeukartRamm.SDAMAGE, (Double) 0.0);
+		} else if (deltaKmic > 0.0) {
+			cv.put(SLFMMLeukartRamm.SDAMAGE, ((Damagable) mat).getSecantDamage(cvEquivStrain));
+		} else if (Math.abs(deltaKmic) <= (Double) this.zero) {
+			cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
+		}
+
+//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, f);
+//		cv.put(SLFMMLeukartRamm.SDAMAGE, cvSDAMAGE);
+//		cv.put(SLFMMLeukartRamm.TDAMAGE, cvTDAMAGE);
+//		double[] dv = new double[1];
+//		dv[0] = cvSDAMAGE;
+//		IVector damage = new IVector(dv);
+//		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
 	/** {@inheritDoc} */
