@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 22/10/2012, last modified October 2012
+ * @version 24/10/2012, last modified October 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -172,10 +172,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor(2);
-//		if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KMIC)) {
-//			n.setZero();
-//			return n;
-//		} else {
 			Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 			Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 			double derEqvStrainEv = (Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV);
@@ -183,7 +179,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 			derEqvStrainEd = (Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED);
 			n = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev));
 			return n;
-//		}
 	}
 
 	/** {@inheritDoc} */

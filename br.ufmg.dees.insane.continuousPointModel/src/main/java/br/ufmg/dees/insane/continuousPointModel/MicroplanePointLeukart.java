@@ -195,7 +195,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return productVol;
 	}
 
-	/** {@inheritDoc} */ // ?????????
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix r = new IMatrix(4, 4);
@@ -215,12 +215,16 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStressMicroplane
-		IVector stressVector = new IVector(6);
+		IVector stressVector = new IVector(4);
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(3, 3));
-		stressVector.setElement(3, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-//		stressVector.setElement(3, stressTensor.getValue(1, 2)); // Com esta alteração os deslocamentos ao longo dos Nós 2 e 4 foram constantes
+		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
+		stressVector.setElement(3, stressTensor.getValue(3, 3));
+//		IVector stressVector = new IVector(6);
+//		stressVector.setElement(0, stressTensor.getValue(1, 1));
+//		stressVector.setElement(1, stressTensor.getValue(2, 2));
+//		stressVector.setElement(2, stressTensor.getValue(3, 3));
+//		stressVector.setElement(3, stressTensor.getValue(1, 2));
 		return stressVector;
 	}
 
@@ -229,8 +233,8 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // "IMatrix getInternalVariablesTensor" - PlaneStressMicroplane
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
-		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 1, eMac.getElement(1));
+		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
 		strain.setElement(2, 2, eMac.getElement(3));
 		return strain;

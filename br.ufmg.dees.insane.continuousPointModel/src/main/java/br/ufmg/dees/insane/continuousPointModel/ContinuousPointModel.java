@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing an analysis model for a material point.
  * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina, Anderson Wolenski
  * @since September 2006
- * @version 04/10/2012, last modified October 2012
+ * @version 24/10/2012, last modified October 2012
  */
 public abstract class ContinuousPointModel {
 
@@ -143,15 +143,15 @@ public abstract class ContinuousPointModel {
 	/**
 	 * This method return the Dual Internal Variables Vector.
 	 * 
-	 * @param strain The internal variable tensor.
-	 * @return The dual internal variable vector.
+	 * @param stress The internal variable tensor.
+	 * @return The active dual internal variable vector.
 	 */
-	public IVector getActiveDualInternalVariablesVector(Tensor strain) {
+	public IVector getActiveDualInternalVariablesVector(Tensor stress) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/**
-	 * This method active the InternalVariablesVector.
+	 * This method active the Internal Variables Vector.
 	 * 
 	 * @param a The internal variable vector.
 	 * @return The active internal variable tensor.
