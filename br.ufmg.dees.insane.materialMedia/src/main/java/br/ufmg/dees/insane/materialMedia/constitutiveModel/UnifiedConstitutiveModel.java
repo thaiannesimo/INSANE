@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 20/10/2012, last modified October 2012
+ * @version 26/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -222,11 +222,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			Tensor stressTensor = new Tensor(2);
 			stressTensor = (Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR);
-			stress = new IVector(4);
-			stress.setElement(0, stressTensor.getValue(1, 1));
-			stress.setElement(1, stressTensor.getValue(2, 2));
-			stress.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-			stress.setElement(3, stressTensor.getValue(3, 3));
+			IVector stressVector = new IVector(4);
+			stressVector.setElement(0, stressTensor.getValue(1, 1));
+			stressVector.setElement(1, stressTensor.getValue(2, 2));
+			stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
+			stressVector.setElement(3, stressTensor.getValue(3, 3));
+			stress = stressVector;
 //			stress = cpm.getActiveDualInternalVariablesVector(stressTensor);
 //			stress = cpm.reducedVector((cpm.getActiveDualInternalVariablesVector(stressTensor)));
 		} else if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {

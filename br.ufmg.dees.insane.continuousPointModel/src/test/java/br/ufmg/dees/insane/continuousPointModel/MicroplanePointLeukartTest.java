@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A test of class MicroplanePointLeukartTest.
  * @author Anderson Renato Vobornik Wolenski
  * @since 31/08/2012
- * @version 17/10/2012, last modified October 2012
+ * @version 26/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukartTest extends TestCase {
 
@@ -157,33 +157,5 @@ public class MicroplanePointLeukartTest extends TestCase {
 			}
 		}
 	}
-	
-//	/**
-//	 * Test getDeviatoricFourthOrderOperator. See!!!!!!!!
-//	 */
-//	public void testGetDeviatoricFourthOrderOperator() {
-//		for (int i = 1; i <= 3; i++) {
-//			for (int j = 1; j <= 3; j++) {
-//				for (int k = 1; k <= 3; k++) {
-//					for (int l = 1; l <= 3; l++) {
-//						if (i == j & k == l & j == k) {
-//							assertEquals("error", 2.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
-//							System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
-//						} else {
-//							if (i == j & k == l & j != k) {
-//								assertEquals("error", -1.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
-//								System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
-//							} else {
-//								if (i == k & j == l | i == l & j == k) {
-//									assertEquals("error", 1.0 / 2.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
-//									System.out.println(micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l));
-//								}
-//							}
-//						}
-//					}
-//				}
-//			}
-//		}
-//	}
 	
 }

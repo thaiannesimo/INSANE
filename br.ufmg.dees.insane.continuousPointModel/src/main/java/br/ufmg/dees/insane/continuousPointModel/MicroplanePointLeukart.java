@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 25/10/2012, last modified October 2012
+ * @version 26/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -117,30 +117,6 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return dev;
 	}
 
-	// /**
-	// * Returns product between two deviatoric projection tensors.
-	// *
-	// * The Unit Testing was performed in this method. (Failure!!!!) See!!!
-	// * @param normal A vector representing the normal to microplane.
-	// * @return The fourth order deviatoric tensor.
-	// */
-	// public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
-	// Tensor n = new Tensor(1);
-	// n.setValue(1, normal.getElement(0));
-	// n.setValue(2, normal.getElement(1));
-	// n.setValue(3, normal.getElement(2));
-	// // Tensor iDev = new Tensor(4);
-	// Tensor devT = new Tensor(3);
-	// Tensor iDev = devT.deviatoricFourOrderTensor();
-	// devT = n.iDOTijkl(iDev);
-	// Tensor dev = new Tensor(3);
-	// iDev = dev.deviatoricFourOrderTensor();
-	// dev = iDev.ijklDOTl(n);
-	// Tensor productDev = new Tensor(4);
-	// productDev = devT.pijDOTpkl(dev);
-	// return productDev;
-	// }
-
 	/**
 	 * Returns the deviatoric projection transpose third order tensor.
 	 * 
@@ -215,16 +191,16 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStressMicroplane
-//		IVector stressVector = new IVector(4);
-//		stressVector.setElement(0, stressTensor.getValue(1, 1));
-//		stressVector.setElement(1, stressTensor.getValue(2, 2));
-//		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-//		stressVector.setElement(3, stressTensor.getValue(3, 3));
-		IVector stressVector = new IVector(6);
+		IVector stressVector = new IVector(4);
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(3, 3));
-		stressVector.setElement(3, stressTensor.getValue(1, 2));
+		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
+		stressVector.setElement(3, stressTensor.getValue(3, 3));
+//		IVector stressVector = new IVector(6);
+//		stressVector.setElement(0, stressTensor.getValue(1, 1));
+//		stressVector.setElement(1, stressTensor.getValue(2, 2));
+//		stressVector.setElement(2, stressTensor.getValue(3, 3));
+//		stressVector.setElement(3, stressTensor.getValue(1, 2));
 		return stressVector;
 	}
 

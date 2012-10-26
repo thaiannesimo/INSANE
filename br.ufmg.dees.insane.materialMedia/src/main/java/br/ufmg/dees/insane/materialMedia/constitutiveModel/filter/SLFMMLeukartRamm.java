@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 25/10/2012, last modified October 2012
+ * @version 26/10/2012, last modified October 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -81,7 +81,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-10;
+	private final double zero = 1.0e-15;
 	
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
@@ -175,13 +175,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor(2);
-			Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-			Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-			double derEqvStrainEv = (Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV);
-			Tensor derEqvStrainEd = new Tensor(1);
-			derEqvStrainEd = (Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED);
-			n = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev));
-			return n;
+		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
+		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
+		double derEqvStrainEv = (Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV);
+		Tensor derEqvStrainEd = new Tensor(1);
+		derEqvStrainEd = (Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED);
+		n = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev));
+		return n;
 	}
 
 	/** {@inheritDoc} */
@@ -206,8 +206,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor aux1 = productVol.scale(((LeukartRammMaterial) mat).getEvo());
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 		Tensor aux2 = (dev.pijDOTpkl(dev)).scale(((LeukartRammMaterial) mat).getEdo());
-		// Tensor productDev = ((MicroplanePointLeukart) cpm).getDeviatoricFourthOrderOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-		// Tensor aux2 = productDev.scale(((LeukartRammMaterial) mat).getEdo());
 		secantTensor = (aux1.add2(aux2)).scale(1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		return secantTensor;
 	}
@@ -264,7 +262,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
 //			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
 //		}
-		
+//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, f);
+//		cv.put(SLFMMLeukartRamm.SDAMAGE, cvSDAMAGE);
+//		cv.put(SLFMMLeukartRamm.TDAMAGE, cvTDAMAGE);
+//		double[] dv = new double[1];
+//		dv[0] = cvSDAMAGE;
+//		IVector damage = new IVector(dv);
+//		cv.put(Degeneration.DAMAGE_VALUES, damage);
 		double deltaKmic = ((Double) cv.get(SLFMMLeukartRamm.KMIC) - (Double) previous.get(SLFMMLeukartRamm.KMIC));
 		double cvEquivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
 		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
@@ -275,14 +279,10 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		} else if (Math.abs(deltaKmic) <= (Double) this.zero) {
 			cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
 		}
-
-//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, f);
-//		cv.put(SLFMMLeukartRamm.SDAMAGE, cvSDAMAGE);
-//		cv.put(SLFMMLeukartRamm.TDAMAGE, cvTDAMAGE);
-//		double[] dv = new double[1];
-//		dv[0] = cvSDAMAGE;
-//		IVector damage = new IVector(dv);
-//		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		double[] dv = new double[1];
+		dv[0] = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
+		IVector damage = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
 	/** {@inheritDoc} */
