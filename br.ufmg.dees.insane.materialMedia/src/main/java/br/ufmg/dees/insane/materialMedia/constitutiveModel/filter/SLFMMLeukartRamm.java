@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 27/10/2012, last modified October 2012
+ * @version 28/10/2012, last modified October 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -146,8 +146,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		sigmaD = eD.scale((1.0 - sDamage) * gMIC);
 		Tensor splitStressTensor = new Tensor(2);
 		splitStressTensor.setValue(1, 1, sigmaV.getValue());
-		splitStressTensor.setValue(2, 2, sigmaD.getValue(1));
 		splitStressTensor.setValue(1, 2, sigmaD.getValue(2) / 2.0);
+		splitStressTensor.setValue(2, 2, sigmaD.getValue(1));
 		splitStressTensor.setValue(2, 1, sigmaD.getValue(2) / 2.0);
 		splitStressTensor.setValue(3, 3, sigmaD.getValue(3));
 		cv.put(SLFMMLeukartRamm.STRESS_TENSOR, splitStressTensor);
@@ -189,7 +189,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-		if (tDamage == 0.0) {
+		if (tDamage <= this.zero) {
 			h.setZero();
 		} else {
 			double dkdfiMIC = (1.0 / tDamage);
@@ -210,6 +210,31 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		return secantTensor;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		double lambda = (v * e0) / ((1.0 + v) * (1.0 - 2.0 * v));
+		double g = e0 / (2.0 * (1.0 + v));
+		Tensor elasticOperator = new Tensor(4);
+		Tensor delta = new Tensor(2);
+		delta.setValue(1, 1, 1.0);
+		delta.setValue(2, 2, 1.0);
+		delta.setValue(3, 3, 1.0);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double aux = lambda * delta.getValue(i, j) * delta.getValue(k, l) + g * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k));
+						elasticOperator.setValue(i, j, k, l, aux);
+					}
+				}
+			}
+		}
+		return elasticOperator;
+	}
+	
 	/**
 	 * Returns the label of this Constitutive Model.
 	 * 
@@ -220,7 +245,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	}
 
 	/**
-	 * The method computes the unload law.
+	 * Its method computes the unload law.
 	 * 
 	 * @param e Strain Vector.
 	 * @param cpm ContinuousPointModel.
@@ -285,6 +310,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		dv[0] = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		IVector damage = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		
+//		double eqvs = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
+//		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
+//		cv.put(SLFMMLeukartRamm.SDAMAGE, cW1);
+//		cv.put(SLFMMLeukartRamm.TDAMAGE, cDW1);
 	}
 
 	/** {@inheritDoc} */

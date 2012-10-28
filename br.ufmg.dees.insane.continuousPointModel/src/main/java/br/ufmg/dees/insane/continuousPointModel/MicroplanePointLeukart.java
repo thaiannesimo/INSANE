@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 26/10/2012, last modified October 2012
+ * @version 28/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -219,11 +219,12 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) { // "IVector reducedVector" - PlaneStressMicroplane
-		IVector vector = new IVector(4);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(3));
-		vector.setElement(3, a.getElement(2));
-		return vector;
+//		IVector vector = new IVector(4);
+//		vector.setElement(0, a.getElement(0));
+//		vector.setElement(1, a.getElement(1));
+//		vector.setElement(2, a.getElement(3));
+//		vector.setElement(3, a.getElement(2));
+//		return vector;
+		return null;
 	}
 }
