@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.mfreeModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
@@ -92,11 +93,27 @@ public class MfreeModel extends FemModel {
 	/** This MfreeModel's restraints list. */
 	private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
 
-	/** This MfreeModel's MfreeElementsRestraints list. */
-	private ArrayList<Element> mfRestElements = new ArrayList<Element>();
+	/** The Mesh Free Boundary Elements. */
+	private HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
 
-	/** This MfreeModel's Restraints Nodes list. */
-	private ArrayList<MfreeNode> mfRestNodes = new ArrayList<MfreeNode>();
+	/** The Mesh Free Boundary Nodes. */
+	private HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
+
+	/**
+	 * The key for essential boundaries conditions, like prescribed displacements.
+	 */
+	public static final String ESSENTIAL_BOUNDARIES = "ESSENTIAL_BOUNDARIES";
+	
+	/**
+	 * The key for natural boundaries conditions, like prescribed forces.
+	 */
+	public static final String NATURAL_BOUNDARIES = "NATURAL_BOUNDARIES";
+	
+	//** This MfreeModel's MfreeElementsRestraints list. */
+	//private ArrayList<Element> mfBoundaryElements = new ArrayList<Element>();
+
+	//** This MfreeModel's Restraints Nodes list. */
+	//private ArrayList<MfreeNode> mfBoundaryNodes = new ArrayList<MfreeNode>();
 
 	/**
 	 * 
@@ -115,21 +132,41 @@ public class MfreeModel extends FemModel {
 	}
 
 	/**
-	 * 
-	 * @return A list of Restraint Nodes.
+	 * @param key The type of Boundary Condition.
+	 * @return A list of Boundary Nodes with the specified key.
 	 */
-	public ArrayList<MfreeNode> getMfreeRestNodesList() {
-		return mfRestNodes;
+	public ArrayList<MfreeNode> getMfreeBoundaryNodesList(String key) {
+		return mfBoundaryNodes.get(key);
+	}
+	
+	/**
+	 * Sets the list of Mfree Boundary Nodes with the specified key.
+	 * @param key The type of Boundary Condition.
+	 * @param mfBoundaryNode The Boundary Node to be added.
+	 */
+	public void setMfreeBoundaryNodesList(String key, MfreeNode mfBoundaryNode) {
+		ArrayList<MfreeNode> boundaryNodes = this.mfBoundaryNodes.get(key);
+		boundaryNodes.add(mfBoundaryNode);
 	}
 
 	/**
-	 * Sets the list of Restraint Nodes.
-	 * @param mfRestNodes Restraint Nodes.
+	 * @param key The type of Boundary Condition.
+	 * @return A list of Boundary Elements with the specified key.
 	 */
-	public void setMfreeRestNodesList(ArrayList<MfreeNode> mfRestNodes) {
-		this.mfRestNodes = mfRestNodes;
+	public ArrayList<Element> getMfreeBoundaryElementsList(String key) {
+		return mfBoundaryElements.get(key);
 	}
-
+	
+	/**
+	 * Sets the list of Mfree Boundary Elements with the specified key.
+	 * @param key The type of Boundary Condition.
+	 * @param mfBoundaryElement The Boundary Element to be added.
+	 */
+	public void setMfreeBoundaryElementsList(String key, Element mfBoundaryElement) {
+		ArrayList<Element> boundaryElements = this.mfBoundaryElements.get(key);
+		boundaryElements.add(mfBoundaryElement);
+	}
+	
 	//	/** This MfreeModel's weight. */
 	//	private MfreeWeight weight;
 
@@ -231,25 +268,30 @@ public class MfreeModel extends FemModel {
 
 	/** 
 	 * Creates an MfreeElement with the ElementValue parameter and adds
-	 * this new MfreeElement to the MfreeRestraintsElements list.
-	 * @param a The MfreeElement to be added to the MfreeRestraints list.
+	 * this new MfreeElement to the MfreeBoundaryElements list with
+	 * the adequate Boundary Condition type.
+	 * @param a The MfreeElement to be added to the MfreeBoundary list.
 	 * @param label The title for this new MfreeElement.
+	 * @param type The type of boundary condition.  True if essential 
+	 * condition, false if not.
+	 * @return The Boundary Element just created.
 	 */
-	public void addMfreeRestElement(ElementValue a, String label) {
+	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type) {
 		Element elm;
-		String restElemetType = a.getRestElementType(MfreeModel.class.getSimpleName());
-		String restElementAnalysisModelLabel = a.getRestElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
+		String boundaryConditionType = "";
+		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
+		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
 
 		int[] io = new int[3];
 		for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
 			io[i] = a.getShape().getIntegrationOrder();
 		}
-		
-		elm = Element.createInstance(restElemetType);
+
+		elm = Element.createInstance(boundaryElemetType);
 		elm.setShape(a.getShape());
-		AnalysisModel restElementAnalysisModel = AnalysisModel.createInstance(restElementAnalysisModelLabel);
+		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
 		elm.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
-		elm.setAnalysisModel(restElementAnalysisModel);
+		elm.setAnalysisModel(boundaryElementAnalysisModel);
 		elm.setMyProblemDriver(this.getProblemDriver());
 		elm.setLabel(label);
 		ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
@@ -264,42 +306,53 @@ public class MfreeModel extends FemModel {
 			node = new Node(pvList.get(i).getCoord());
 			String lab = label + " " + i;
 			node.setLabel(lab);
-			node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getValues());
+			if (type) {
+				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getValues());
+				boundaryConditionType = ESSENTIAL_BOUNDARIES;
+			} else {
+				node.setNodeValues(Node.PRE_DUAL_VARIABLE, pvList.get(i).getValues());
+				boundaryConditionType = NATURAL_BOUNDARIES;
+			}
 			ElementNode elNode = new ElementNode(node);
 			MfreeNode mfNode = new MfreeNode(node);
 			nodeList.add(elNode);
-			mfRestNodes.add(mfNode);
+			
+			if (mfBoundaryNodes.containsKey(boundaryConditionType)) {
+				this.getMfreeBoundaryNodesList(boundaryConditionType).add(mfNode);
+			} else {
+				mfBoundaryNodes.put(boundaryConditionType, new ArrayList<MfreeNode>());
+				mfBoundaryNodes.get(boundaryConditionType).add(mfNode);
+			}
 		}
-
+		
 		elm.setIncidence(nodeList);
 		((ParametricElement) elm).setIntegrationOrder(io);
 
-		mfRestElements.add(elm);
+		if (mfBoundaryElements.containsKey(boundaryConditionType)) {
+			this.getMfreeBoundaryElementsList(boundaryConditionType).add(elm);;
+		} else {
+			mfBoundaryElements.put(boundaryConditionType, new ArrayList<Element>());
+			mfBoundaryElements.get(boundaryConditionType).add(elm);
+		}
+		return elm;
 	}
 
 	/**
-	 * Serch inside the vector of Mfree Restraint Elements by an element with
-	 * the parameter label.
-	 * @param label The title of the wanted Restraint Element.
-	 * @return The Restraint Mfree Element with the label.
+	 * Serch inside the vector of Mfree Boundary Elements by an element with
+	 * the specified label.
+	 * @param key The type of Boundary Condition.
+	 * @param label The title of the wanted Boundary Element.
+	 * @return The Boundary Mfree Element with the label.
 	 */
-	public Element getMfreeRestElement(String label) {
-		ListIterator<Element> mfRestElemIter = mfRestElements.listIterator();
-		while (mfRestElemIter.hasNext()) {
-			Element mfRestActualElem = mfRestElemIter.next();
-			if (mfRestActualElem.getLabel().equalsIgnoreCase(label)) {
-				return mfRestActualElem;
+	public Element getMfreeBoundaryElement(String key, String label) {
+		ListIterator<Element> mfBoundaryElemIter = mfBoundaryElements.get(key).listIterator();
+		while (mfBoundaryElemIter.hasNext()) {
+			Element mfBoundaryActualElem = mfBoundaryElemIter.next();
+			if (mfBoundaryActualElem.getLabel().equalsIgnoreCase(label)) {
+				return mfBoundaryActualElem;
 			}
 		}
 		return null;
-	}
-
-	/**
-	 * Return the vector of Mfree Restraint Elements.
-	 * @return The list of Restraint Mfree Element.
-	 */
-	public ArrayList<Element> getMfreeRestElementList() {
-		return mfRestElements;
 	}
 
 	/** 
@@ -472,21 +525,27 @@ public class MfreeModel extends FemModel {
 		MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
 		MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
 		MfreeNode.setNodeLabels(MfreeNode.ACTIVE, "ACTIVE");
-		MfreeNode.setNodeLabels(MfreeNode.MLS_PARAMETERS, this.getProblemDriver().getStateVariableLabel() + " Parameters");
+		MfreeNode.setNodeLabels(MfreeNode.MLS_PARAMETERS, this.getProblemDriver().getStateVariableLabel() + " Parameters");	
 	}
 
 	/** {@inheritDoc} */
 	@Override	
 	public void init() {
 		this.initKeys();
-
+				
 		ListIterator<Node> i = getNodesList().listIterator();
 		while (i.hasNext()) {
 			Node node = i.next();
 			node.clearDOFLables();
 		}
 
-		ListIterator<MfreeNode> rn = getMfreeRestNodesList().listIterator();
+		ListIterator<MfreeNode> rn = getMfreeBoundaryNodesList(ESSENTIAL_BOUNDARIES).listIterator();
+		while (rn.hasNext()) {
+			Node node = rn.next();
+			node.clearDOFLables();
+		}
+		
+		rn = getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).listIterator();
 		while (rn.hasNext()) {
 			Node node = rn.next();
 			node.clearDOFLables();
@@ -517,10 +576,16 @@ public class MfreeModel extends FemModel {
 			//			node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
 		}
 
-		Iterator<MfreeNode> kr = getMfreeRestNodesList().iterator();
+		Iterator<MfreeNode> kr = getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).iterator();
 		while (kr.hasNext()) {
-			MfreeNode restNode = new MfreeNode(kr.next());
-			restNode.setSupportDomain(restNode.findNodeSupportDomain(mfNodes, this.listOfSegments));
+			MfreeNode boundaryNode = new MfreeNode(kr.next());
+			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, this.listOfSegments));
+		}
+		
+		kr = getMfreeBoundaryNodesList(ESSENTIAL_BOUNDARIES).iterator();
+		while (kr.hasNext()) {
+			MfreeNode boundaryNode = new MfreeNode(kr.next());
+			boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, this.listOfSegments));
 		}
 
 		ListIterator<Element> j = getElementsList().listIterator();
@@ -607,15 +672,24 @@ public class MfreeModel extends FemModel {
 			}
 		} // end while jm
 
-		ListIterator<Element> jmr = getMfreeRestElementList().listIterator();
+		ListIterator<Element> jmr = this.getMfreeBoundaryElementsList(ESSENTIAL_BOUNDARIES).listIterator();
 		while (jmr.hasNext()) {
-			Element restCell = jmr.next();
-			restCell.setMfreeShape(this.getMfreeShape());
-			restCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
-			restCell.setListOfSegments(listOfSegments);
-			restCell.setSupportDomain(restCell.findCellSupportDomain(mfNodes, this.listOfSegments));	
-			restCell.init();
-		} 
+			Element boundaryCell = jmr.next();
+			boundaryCell.setMfreeShape(this.getMfreeShape());
+			boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
+			boundaryCell.setListOfSegments(listOfSegments);
+			boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));	
+			boundaryCell.init();
+		}
+		jmr = this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES).listIterator();
+		while (jmr.hasNext()) {
+			Element boundaryCell = jmr.next();
+			boundaryCell.setMfreeShape(this.getMfreeShape());
+			boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
+			boundaryCell.setListOfSegments(listOfSegments);
+			boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));	
+			boundaryCell.init();
+		}
 
 		// begin debug
 		//		int nx = 20;

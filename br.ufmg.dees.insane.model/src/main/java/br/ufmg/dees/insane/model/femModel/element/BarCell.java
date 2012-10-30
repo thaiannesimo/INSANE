@@ -66,7 +66,6 @@ public class BarCell extends Bar {
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
 
-	
 	/**
 	 * 
 	 * @return A list of inner boundaries.
@@ -157,7 +156,7 @@ public class BarCell extends Bar {
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
+				MfreeNode mfNode = new MfreeNode(incidence.get(i).getNode());
 				if (mfNode.isInside(node)) {
 					sn.add(node);
 				}
@@ -297,6 +296,29 @@ public class BarCell extends Bar {
 			}
 			i++;
 		}
+		
+		/*
+		ArrayList<ElementNode> femIncidence = this.getIncidence();
+		nodalDOFlabels = this.getAnalysisModel().getDOFLabels(femIncidence.size());
+		Iterator<ElementNode> femNodes = femIncidence.iterator();
+		i = 0;
+		oldDOFs = new StringPointValues();
+		newDOFs = new StringPointValues();
+		while (femNodes.hasNext()) {
+			MfreeNode node = new MfreeNode(femNodes.next());
+			newDOFs = nodalDOFlabels.get(i);
+			node.setDofLables(newDOFs);
+			if ((node.getNodeValues(Node.DOF_LABELS) == null) || (node.getNodeValues(MfreeNode.MLS_PARAMETERS) == null)) {
+				this.getNode(i).init(newDOFs);
+			} else {
+				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+				if (newDOFs.getSize() > oldDOFs.getSize()) {
+					this.getNode(i).init(newDOFs);
+				}
+			}
+			i++;
+		}
+		*/
 	}
 
 	/**

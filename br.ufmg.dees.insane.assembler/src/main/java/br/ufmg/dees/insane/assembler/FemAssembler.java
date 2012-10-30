@@ -467,6 +467,11 @@ public class FemAssembler implements Assembler, Serializable {
 	/** {@inheritDoc} */
 	
 	public IVector getNu() {
+		if (this.getSizeOfXp() == 0){
+			IVector pr0 = new IVector(1);
+			pr0.zero();
+			return pr0;
+		}
 		IVector pr = new IVector(this.getSizeOfXp());
 		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
@@ -525,6 +530,11 @@ public class FemAssembler implements Assembler, Serializable {
 
 	/** {@inheritDoc} */
 	public IVector getEu() {
+		if (this.getSizeOfXp() == 0){
+			IVector refv0 = new IVector(1);
+			refv0.zero();
+			return refv0;
+		}
 		IVector refv = new IVector(this.getSizeOfXp());
 		refv.zero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();

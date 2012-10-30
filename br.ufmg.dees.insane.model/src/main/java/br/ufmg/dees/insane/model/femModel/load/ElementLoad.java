@@ -28,6 +28,10 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 
@@ -125,5 +129,24 @@ public abstract class ElementLoad implements java.io.Serializable {
 	 * Sets the function that describes the variation of this ElementLoad.
 	 */
 	public abstract void initShape();
-
+	
+	/**
+	 * A method to transform this ElementLoad to a respective 
+	 * ElementValue, returning a new ElementValue.
+	 * @return The ElementValue just created.
+	 */
+	public ElementValue toElementValue(){
+	ElementValue elmValue = null;
+	if (this instanceof ElementLineLoad){
+		elmValue = new ElementLineValue(this);
+	}
+	if (this instanceof ElementAreaLoad){
+		elmValue = new ElementAreaValue(this);
+	}
+	if (this instanceof ElementVolumeLoad){
+		elmValue = new ElementVolumeValue(this);
+	}
+	return elmValue;
+	}
+	
 }

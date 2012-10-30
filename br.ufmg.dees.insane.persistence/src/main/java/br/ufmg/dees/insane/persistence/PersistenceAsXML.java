@@ -3922,10 +3922,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								load.addPointLoad(elm, ptLoad);
 							} // end of Read each "<PointLoad ...>"
 
-							// Read each "<LineLoad ...>"
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
+								String boundaryElem = "";
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elm = null;
+								if (model instanceof MfreeModel && (model.getConstraintImpositionMethod().equals("") == false)) {
+									boundaryElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								} else {
+									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								}
 								elmLoad = new ElementLineLoad();
 								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
@@ -3957,6 +3962,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 								}
 								elmLoad.initShape();
+								if (model instanceof MfreeModel && (model.getConstraintImpositionMethod().equals("") == false)) {
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false);
+								}
 								load.addLineLoad(elm, elmLoad);
 							} // end of Read each "<LineLoad ...>"
 
@@ -4452,8 +4460,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								}
 								elmRestraint.initShape();
 								if (this.model instanceof MfreeModel) {
-									((MfreeModel) this.model).addMfreeRestElement(elmRestraint, restElem);
-									elm = ((MfreeModel) model).getMfreeRestElement(restElem);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true);
 								}
 								restraint.addLineValue(elm, elmRestraint);
 							} // end of Read each "<LineRestraint ...>"

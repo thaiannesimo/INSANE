@@ -28,8 +28,9 @@ package br.ufmg.dees.insane.model.femModel.generalValue;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
@@ -66,6 +67,25 @@ public abstract class ElementValue implements java.io.Serializable {
 			PointValue pl = new PointValue(pls.next());
 			pointValues.add(pl);
 		}
+	}
+	
+	/**
+	 * Constructs a new ElementValue from an ElementLoad.
+	 * @param el the ElementLoad to be copied.
+	 */
+	public ElementValue(ElementLoad el) {
+		ArrayList<PointLoad> pointLoad = new ArrayList<PointLoad>();
+		pointLoad = el.getPointLoadsList();
+		pointValues = new ArrayList<PointValue>();
+		ListIterator<PointLoad> pls = pointLoad.listIterator();
+		while (pls.hasNext()) {
+			PointLoad pl = pls.next();
+			PointValue pv = new PointValue();
+			pv.setCoord(pl.getCoord());
+			pv.setValue(pl.getLoads());
+			pointValues.add(pv);
+		}
+		function = el.getShape();
 	}
 
 	/** 
@@ -128,22 +148,22 @@ public abstract class ElementValue implements java.io.Serializable {
 
 	/**
 	 * Verify the instance of this object and return the corresponding type of Element to be
-	 * created to serve as Restraint Element.  Attention may have be paid to the fact 
+	 * created to serve as Boundary Element.  Attention may have be paid to the fact 
 	 * that the incidence of the new Element will be at the points of restraints.
 	 * @param modelLabel The model's name.  
 	 * @return The String with the instance type of this object.
 	 */
-	public abstract String getRestElementType(String modelLabel);
+	public abstract String getBoundaryElementType(String modelLabel);
 	
 	/**
-	 * This method returns the label of the appropriated Analysis Model of the Restraint 
+	 * This method returns the label of the appropriated Analysis Model of the Boundary 
 	 * Element. The creation of this Analysis Model is required because of Jacobian 
 	 * Transformations carried out at line and surface integrals on bigger dimensions
 	 * dominions.
 	 * @param modelLabel The model's name.
 	 * @param dominion The Global Analysis Model dominion.
-	 * @return The label of the Restraint Element particular Analysis Model. 
+	 * @return The label of the Boundary Element particular Analysis Model. 
 	 */
-	public abstract String getRestElementAnalysisModelLabel(String modelLabel, int dominion); 
+	public abstract String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion); 
 		
 }

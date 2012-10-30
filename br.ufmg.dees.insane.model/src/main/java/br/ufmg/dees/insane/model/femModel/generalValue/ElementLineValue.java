@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.generalValue;
 
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
@@ -54,6 +55,15 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	}
 
 	/**
+	 * Constructs a new ElementValue from an ElementLoad.
+	 * @param el the ElementLoad to be copied.
+	 */
+	public ElementLineValue(ElementLoad el) {
+		super(el);
+		this.initShape();
+	}
+	
+	/**
 	 * Return the shape for line values. 
 	 */
 	public void initShape() {
@@ -73,7 +83,7 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	}
 
 	@Override
-	public String getRestElementType(String modelLabel) {
+	public String getBoundaryElementType(String modelLabel) {
 		String elementRestType = "";
 		
 		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
@@ -84,7 +94,7 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	}
 
 	@Override
-	public String getRestElementAnalysisModelLabel(String modelLabel, int dominion) {
+	public String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion) {
 		String elementRestAnalysisModelLabel = "";
 
 		if (modelLabel.equalsIgnoreCase("MfreeModel")) {

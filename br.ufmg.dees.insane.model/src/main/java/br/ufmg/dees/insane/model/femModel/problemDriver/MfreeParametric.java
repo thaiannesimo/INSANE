@@ -34,15 +34,10 @@ import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
-import br.ufmg.dees.insane.model.femModel.generalValue.AreaEquivalentNodalGeneralValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.EquivalentNodalGeneralValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.LineEquivalentNodalGeneralValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.PointEquivalentNodalGeneralValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.VolumeEquivalentNodalGeneralValue;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
@@ -56,7 +51,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class defining a mesh free parametric-based solid mechanic problem driver.
@@ -359,51 +353,56 @@ public class MfreeParametric extends SolidMech {
 		// }
 
 		IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
-		// add Point Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
-			ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-			Iterator<PointLoad> it = dualVariables.iterator();
-			while (it.hasNext()) {
-				PointLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
-				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
-			}
-		}
 
-		// add Line Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
-			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()) {
-				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
-			}
-		}
+		if (e instanceof BarCell || e instanceof QuadrilateralCell || e instanceof HexahedralCell){
+			e1.add(getN(e));	
+		} else {
 
-		// add Area Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
-			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()) {
-				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
-				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			// add Point Equivalent Node Values
+			if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+				ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+				Iterator<PointLoad> it = dualVariables.iterator();
+				while (it.hasNext()) {
+					PointLoad el = it.next();
+					EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+					e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+				}
 			}
-		}
 
-		// add Volume Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
-			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()) {
-				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
-				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			// add Line Equivalent Node Values
+			if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+				ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+				Iterator<ElementLoad> it = dualVariables.iterator();
+				while (it.hasNext()) {
+					ElementLoad el = it.next();
+					EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+					e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+				}
+			}
+
+			// add Area Equivalent Node Values
+			if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+				ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+				Iterator<ElementLoad> it = dualVariables.iterator();
+				while (it.hasNext()) {
+					ElementLoad el = it.next();
+					EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+					e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+				}
+			}
+
+			// add Volume Equivalent Node Values
+			if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
+				ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+				Iterator<ElementLoad> it = dualVariables.iterator();
+				while (it.hasNext()) {
+					ElementLoad el = it.next();
+					EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
+					e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+				}
 			}
 		}
 		return e1;
-
 	}
 
 	/** {@inheritDoc} */
@@ -419,7 +418,7 @@ public class MfreeParametric extends SolidMech {
 
 		for (int dir = 0; dir < d; ++dir) {
 			for (int node = 0; node < nod; ++node) {
-				prescribedX.addElement(node, dir, e.getNode(node).getElementNodeValues(Node.RESTRAINTS).getDoublePointValue(dir));
+				prescribedX.addElement(node, dir, e.getNode(node).getNode().getNodeValues(Node.RESTRAINTS).getDoublePointValue(dir));
 			}
 		}
 
@@ -1005,7 +1004,7 @@ public class MfreeParametric extends SolidMech {
 				}
 			}	
 
-			for (int i = 0; i < mFreeDOF; i++) {
+			for (int i = 0; i < dgDOF; i++) {
 				for (int j = 0; j < lambdaDOF; j++) {
 					cellG.setElement(degLocalEqn[i], j, gLM.getElement(i, j));
 				}
@@ -1128,5 +1127,100 @@ public class MfreeParametric extends SolidMech {
 			cellRPM.zero();
 		}
 		return (finalRPM);
+	}
+
+	/**
+	 * Calculates the force vector N due to prescribed points forces.
+	 * @param e The Boundary Element at the Natural Boundaries.
+	 * @return The force vector N for this Boundary Element.
+	 */
+	@SuppressWarnings("unchecked")
+	protected IVector getN(Element e) {
+		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+		AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
+		Shape shapeFEM = e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		ArrayList<MfreeNode> sd = e.getSupportDomain();
+
+		int nod = e.getShape().getNumberOfNodes();
+		int d = globalAnalysisModel.getDominion();
+		IMatrix prescribedT = new IMatrix(nod, d);
+		for (int dir = 0; dir < d; ++dir) {
+			for (int node = 0; node < nod; ++node) {
+				Node n = e.getNode(node).getNode();
+				prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
+			}
+		}
+
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		Iterator<MfreeNode> sdNodes = sd.iterator();
+		IVector cellN = new IVector(numberOfDegreesOfFreedom);
+		IVector finalN = new IVector(numberOfDegreesOfFreedom);
+		ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());		
+		int eqn = 0;		
+		int k = 0;	
+
+		while (sdNodes.hasNext()) {
+			MfreeNode node = sdNodes.next();	
+			int nDOF = node.getNumberOfDegreesOfFreedom();	
+			IntPointValues nodeEq = new IntPointValues();	
+			for (int j = 0; j < nDOF; j++) {
+				nodeEq.addPointValue(eqn);
+				eqn++;
+			}
+			cellEq.add(k, nodeEq);	
+			k++;	
+		}
+
+		while (gns.hasNext()) {
+			Degeneration degeneration = gns.next();
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
+			prescribedForces.mult(shapeFunction, prescribedT);
+			IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
+			IVector phi = new IVector(aux.getNumCol());
+			IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
+			aux.getRow(0, phi);
+			aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+			IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
+			stateVariableOperator.transpose();
+			IVector prescribedN = new IVector(stateVariableOperator.getNumRow());
+
+			prescribedN.mul(stateVariableOperator, prescribedForces);
+
+			double weight = degeneration.getRepresentation().getWeight();
+			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double coeff = e.getElmCoefficient() * integrationFactor;
+			prescribedN.scale(weight * jac * coeff);
+
+			Iterator<MfreeNode> dgNodes = degsd.iterator();
+			int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+			int[] degLocalEqn = new int[dgDOF];
+			k = 0;
+			int n = 0;
+
+			while (dgNodes.hasNext()) {			
+				MfreeNode node = dgNodes.next();		
+				n = lookup(node.getLabel(), sd);		
+				int nDOF = node.getNumberOfDegreesOfFreedom();		
+				for (int i = 0; i < nDOF; i++) {		
+					degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);	
+					k++;	
+				}		
+			}		
+
+			for (int i = 0; i < dgDOF; i++) {				
+				cellN.setElement(degLocalEqn[i], prescribedN.getElement(i));			
+			}			
+
+			finalN.add(cellN);
+			cellN.zero();
+		}
+		return (finalN);
 	}
 }
