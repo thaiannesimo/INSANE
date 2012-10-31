@@ -3926,7 +3926,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								String boundaryElem = "";
 								text = xmlElement.getText().trim();
 								elm = null;
-								if (model instanceof MfreeModel && (model.getConstraintImpositionMethod().equals("") == false)) {
+								if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
 									boundaryElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());

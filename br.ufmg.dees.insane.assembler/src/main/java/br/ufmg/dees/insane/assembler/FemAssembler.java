@@ -467,7 +467,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/** {@inheritDoc} */
 	
 	public IVector getNu() {
-		if (this.getSizeOfXp() == 0){
+		if (this.getSizeOfXp() == 0) {
 			IVector pr0 = new IVector(1);
 			pr0.zero();
 			return pr0;
@@ -530,7 +530,7 @@ public class FemAssembler implements Assembler, Serializable {
 
 	/** {@inheritDoc} */
 	public IVector getEu() {
-		if (this.getSizeOfXp() == 0){
+		if (this.getSizeOfXp() == 0) {
 			IVector refv0 = new IVector(1);
 			refv0.zero();
 			return refv0;

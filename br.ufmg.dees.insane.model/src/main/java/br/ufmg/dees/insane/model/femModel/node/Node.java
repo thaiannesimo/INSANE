@@ -64,23 +64,23 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
 
 	/* The possible keys for the Map. */
-	
+
 	/** The stateVariables of this Node. */
 	public static final String STATE_VARIABLE = "STATE_VARIABLE";
-	
+
 	/** The stateVariables derivatives of this Node. */
 	public static final String DERIVED_STATE_VARIABLE = "DERIVED_STATE_VARIABLE";
-	
+
 	/** The stateVariables derivatives of this Node. */
 	public static final String SECOND_DERIVED_STATE_VARIABLE = "SECOND_DERIVED_STATE_VARIABLE";
-	
+
 	/** 
 	 * The key for six possible dualVariables on this Node.<br>
 	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
 	 * <i><b>It must be informed in this node's local axis.</b></i>
 	 */
 	public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
-	
+
 	/** 
 	 * Variables related with Penalty Method.<br>
 	 * They are stored in this order: <i>u, v, w, fi(x), fi(y), fi(z)</i><p>
@@ -110,10 +110,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
 	/** The prescribed stateVariables of this Node. */
 	public static final String PRE_DERIVED_STATE_VARIABLE = "PRE_DERIVED_STATE_VARIABLE";
-		
+
 	/** The key for prescribed dualVariables of this Node.*/
 	public static final String PRE_DUAL_VARIABLE = "PRE_DUAL_VARIABLE";
-	
+
 	/** 
 	 * The key for six possible unknow dualVariables on this Node.<br>
 	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
@@ -138,10 +138,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
 	/** The scaling factor "h". */
 	public static final String SCALING_FACTOR = "SCALING_FACTOR";
-	
+
 	/** localEnricher. */
 	public static final String LOCAL_ENRICHER = "LOCAL_ENRICHER";
-	
+
 
 	public static final String DIVEQUATIONS = "DIVEQUATIONS";
 
@@ -256,7 +256,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public void setNodeValues(String key, Object o) {
 		this.nodeValues.put(key, o);
 	}
-	
+
 	/** 
 	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
@@ -265,7 +265,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public void setNodeValues(String key, ArrayList<EnrichmentType> enrichmentType) {
 		this.nodeValues.put(key, enrichmentType);
 	}
-	
+
 	/** 
 	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
@@ -275,7 +275,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public ArrayList<EnrichmentType> getArrayNodeValues(String key) {
 		return (ArrayList<EnrichmentType>) this.nodeValues.get(key);	
 	}
-	
+
 	/** 
 	 * Sets a hashMap at a key of Node Values.
 	 * @param key The key to set the point values.
@@ -339,7 +339,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public double[] getCoords() {
 		return this.getPoint().getCoords();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public double getX() {
@@ -375,7 +375,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public void setZ(double z) {
 		this.getPoint().setZ(z);
 	}
-	
+
 	/**
 	 * The method return the nodeValues.
 	 * @return  Returns The nodeValues.
@@ -416,14 +416,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		int numberOfEnrichedDOF = numberOfEnrichmentParameters;
 		return numberOfEnrichedDOF;
 	}
-	
+
 	/**
 	 * The method reset the node DOF_LABELS as null.
 	 */
 	public void clearDOFLables() {
 		this.setNodeValues(DOF_LABELS, new StringPointValues());
 	}
-	
+
 	/** 
 	 * The method initilizes the unknown variables of the node.
 	 * @param dofLabels The labels of the degrees of freedom of this Node.
@@ -451,7 +451,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
 	}
-	
+
 	/**
 	 * Assigns initial state.
 	 */
@@ -471,7 +471,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
 		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
 	}
-	
+
 	/**
 	 * @return the nodeLabels
 	 */
@@ -485,7 +485,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public static void setNodeLabels(HashMap<String, String> nodeLabels) {
 		Node.nodeLabels = nodeLabels;
 	}
-	
+
 	/**
 	 * @param stream stream
 	 * @throws IOException IOException
@@ -538,5 +538,4 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
 		stream.defaultReadObject();
 	}
-
 }

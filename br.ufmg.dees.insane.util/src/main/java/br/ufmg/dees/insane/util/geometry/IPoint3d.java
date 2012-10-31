@@ -30,6 +30,8 @@ import java.awt.geom.Point2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**A 3 element point that is represented by double precision floating point x,y,z coordinates.
  * @author Fonseca, Flavio & Pitangueira, Roque
@@ -291,5 +293,4 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		return dR;
 	}
-	
 }
