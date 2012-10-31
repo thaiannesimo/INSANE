@@ -33,6 +33,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
@@ -193,7 +194,13 @@ public class BemElement extends ParametricElement {
 	 * @return The first BIE fundamental solution key for the current field. */
 	private int getFirstBIEFundamentalSolutionsKeys() {
 
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.U; }
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
+			if (getAnalysisModel() instanceof BemPlateReissnerMindlin) {
+				return FundamentalSolution.U;
+			} else {
+				return FundamentalSolution.U;
+			}
+		}
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.E; }
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.R; }
 		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
@@ -1122,7 +1129,16 @@ public class BemElement extends ParametricElement {
 				}
 			}
 		} else {
-			s += "\n"; for (int i = 0; i < this.getIncidence().size(); i++) {	s += this.getIncidence().get(i).getNode().getLabel() + " "; }
+			for (int i = 0; i < this.getIncidence().size(); i++) {
+				s += "\n" + this.getIncidence().get(i).getNode().getLabel();
+				s += "\tDIVEqs: ";
+				if (this.getIncidence().get(i).getNode().getNodeValues().containsKey(Node.DIVEQUATIONS)) {
+					ArrayList<Integer> ipv = this.getIncidence().get(i).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+					for (int j = 0; j < ipv.size(); j++) {
+						s +=  "\t" + ipv.get(j);
+					}					
+				}
+			}
 		}
 		s += "\n";
 		return s;
@@ -1131,7 +1147,7 @@ public class BemElement extends ParametricElement {
 	@Override
 	public void setListOfSegments(List<Segment> listOfSegments) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

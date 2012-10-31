@@ -85,7 +85,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 						ElementNode cen = nbnElements.get(t).getIncidence().get(iNodeLocId);
 						ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();						
 						
-						mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, coefficient);
+						mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, -coefficient);
 						
 					}
 

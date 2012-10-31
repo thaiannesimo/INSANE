@@ -208,11 +208,17 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 		case FundamentalSolution.S:
 
-			IMatrix statBCC = new IMatrix(3, 1);
+			IMatrix statBCC = new IMatrix(3, 3);
 
-			statBCC.getMatrix()[0][0] = cons1 * (2.0 * Math.log1p(z) - 1.0) * dR * r1 - con10 * (-4.0 * cons1 * r1 / dR);
-			statBCC.getMatrix()[1][0] = cons1 * (2.0 * Math.log1p(z) - 1.0) * dR * r2  - con10 * (-4.0 * cons1 * r2 / dR);
-			statBCC.getMatrix()[2][0] = cons3 * (cons2 * Math.pow(z, 2) * (Math.log(z) - 1.0) - 8.0 * Math.log(z)) - con10 * (-4.0 * cons1 * Math.log(z));
+			statBCC.getMatrix()[0][0] = 0.0;
+			statBCC.getMatrix()[0][1] = 0.0;
+			statBCC.getMatrix()[0][2] = 0.0;
+			statBCC.getMatrix()[1][0] = 0.0;
+			statBCC.getMatrix()[1][1] = 0.0;
+			statBCC.getMatrix()[1][2] = 0.0;
+			statBCC.getMatrix()[2][0] = -cons6 / (dM * cons2 * dR) * ((4.0 * aZ + 4.0 * z * k1z + cons2) * r1 - (16.0 * aZ + 4.0 * z * k1z + cons4) * (r1 * r1 * r1 + r1 * r2 * r2) + (4.0 * aZ + cons2) * 3.0 * r1);
+			statBCC.getMatrix()[2][1] = -cons6 / (dM * cons2 * dR) * ((4.0 * aZ + 4.0 * z * k1z + cons2) * r2 - (16.0 * aZ + 4.0 * z * k1z + cons4) * (r2 * r1 * r1 + r2 * r2 * r2) + (4.0 * aZ + cons2) * 3.0 * r2);
+			statBCC.getMatrix()[2][2] = -cons1 * (2.0 * (2.0 * Math.log(z) - 1.0) + 2.0 * (r1 * r1 + r2 * r2));
 
 			return statBCC;
 

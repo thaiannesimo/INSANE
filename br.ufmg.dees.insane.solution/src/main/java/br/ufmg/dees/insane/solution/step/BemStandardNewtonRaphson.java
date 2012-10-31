@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since March 2005, last modified August 2012
  */
-public class StandardNewtonRaphsonBEM extends Observable implements Step, Cloneable, Serializable {
+public class BemStandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -74,12 +75,12 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 	private ToleranceControl toleranceControl = new ToleranceControl();
 	private SolverAdapter solverAdapter;
 	
-	private static int stepCount = 0;
+	private int stepCount = 0;
 	
 	/**
 	 * Constructor method.
 	 */
-	public StandardNewtonRaphsonBEM() {
+	public BemStandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
 	}    
@@ -90,7 +91,7 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 	 * @param tolerance tolerance
 	 * @param convType convType
 	 */
-	public StandardNewtonRaphsonBEM(int numMaxIterations, double tolerance, byte convType) {
+	public BemStandardNewtonRaphson(int numMaxIterations, double tolerance, byte convType) {
 		this.numMaxIterations = numMaxIterations;
 		this.tolerance = tolerance;
 		this.convType = convType;
@@ -424,7 +425,9 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 			System.out.print(" --- Evaluating (Q) vector [may use a return algorithm]... ");
 			this.f = assembler.getFp();
 			q.sub(r, this.f);
-			System.out.print(" Ok!\n");			
+			System.out.print(" Ok!\n");
+			
+			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal);
 			
 			
 			// (* C e D*)
@@ -435,9 +438,8 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 				currentIteration++;				
 			} else {
 				System.out.print(" ...Converged!\n");
-				this.initialLoadFactor = this.loadFactorTotal;
+				this.loadFactorTotal += this.is.getPredictor();
 				this.initialX = this.x;
-				
 				return;
 			}
 			
@@ -450,7 +452,7 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 			
 			// (* G *)
 			System.out.print(" --- Evaluating and strain increment (dE) solution vector... ");
-			dxq = this.solverAdapter.getXP(this.cuu, this.q);
+			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
 			System.out.print(" Ok!\n");
 			
 			
@@ -468,6 +470,7 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 			
 
 		}
+		
 	}
 	
 	/** {@inheritDoc} */

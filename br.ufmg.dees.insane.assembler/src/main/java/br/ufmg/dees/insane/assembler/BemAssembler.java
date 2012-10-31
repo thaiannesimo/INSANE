@@ -93,6 +93,11 @@ public abstract class BemAssembler implements Assembler {
 
 	/** Temporary. For timing tests.*/
 	private long secondStartingTime;
+	
+	
+	/** The vector vXp. */
+	private IVector vXp;
+	
 
 	/** {@inheritDoc} */
 	public boolean isSingular() { return isSingular; }	
@@ -137,35 +142,101 @@ public abstract class BemAssembler implements Assembler {
 	
 	
 	/** {@inheritDoc}. */
-	public IMatrix getCpu() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
+	public IMatrix getCpu() { return null; }
 
 	/** {@inheritDoc}. */
-	public IMatrix getCpp() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
+	public IMatrix getCpp() { return null; }
 
 	/** {@inheritDoc}. */
-	public IVector getNp() { return new IVector(getSizeOfXu()); }
+	public IVector getNp() { return null; }
 
 	/** {@inheritDoc} */
-	public IVector getEp() { return new IVector(getSizeOfXu()); }
+	public IVector getEp() { return null; }
 
 	/** {@inheritDoc}. */
-	public IVector getEu() { return new IVector(getSizeOfXu()); }
+	public IVector getEu() { return null; }
 
 	/** {@inheritDoc}. */
-	public IVector getNu() { return new IVector(getSizeOfXu()); }
-
-	/** {@inheritDoc}. */
-	public IVector getXu() { return new IVector(getSizeOfXu()); }
+	public IVector getNu() { return null; }
 	
-	/** {@inheritDoc} */
-	public IVector getXp() { return new IVector(getSizeOfXu()); }
-
+	
 	/** {@inheritDoc}. */
-	public IMatrix getCup() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
-
+	public void update() throws Exception {
+		bemModel.update();		
+	}
+	
 	/** {@inheritDoc}. */
-	public IMatrix getCuu() { return null; }
+	public IVector getXp() {
+		mountXp();
+		return vXp;
+	}	
+	
+	/** This method sets up the assembler Xp vector which holds all prescribed boundary and domain values.
+	 <p> Also sets up:
+	 <p> - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
+	 <p> - the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system. */
+	public void mountXp() {
+		
+		IVector vXp = new IVector(getiSizeExpEqElementNodes());
 
+		ListIterator<Element> elements = getModel().getElementsList().listIterator();
+		while (elements.hasNext()) {
+
+			BemElement element = (BemElement) elements.next();
+			
+			element.setElementPrescribedConditionsOnMapElementNodesMap();
+
+			if (element.isActive()) {
+				if (!element.isInternal()) {
+					
+					for (int i = 0; i < element.getIncidence().size(); i++) {
+						ElementNode elmnode = element.getIncidence().get(i);
+						BemNode node = (BemNode) elmnode.getNode();
+
+						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+							
+							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vXp.setElement(tempRow - 1, dt);
+							}
+							
+							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+								double du = 0.0;
+								if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {										
+									du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);									
+								}
+								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+								
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vXp.setElement(tempRow - 1, du);
+								
+							}
+						}
+					}
+
+				} else {
+
+					for (int i = 0; i < element.getIncidence().size(); i++) {
+						ElementNode elmnode = element.getIncidence().get(i);
+						ArrayList<Double> dpv = element.getElementNodeInternalElementField(elmnode);
+						if (dpv != null) {
+							for (int j = 0; j < dpv.size(); j++) {
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vXp.setElement(tempRow - 1, dpv.get(j));
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		this.vXp = vXp;
+		
+	}
+
+	
 	
 	
 	/** {@inheritDoc} */
@@ -199,12 +270,10 @@ public abstract class BemAssembler implements Assembler {
 	
 	/** Assemble the matrix system. */
 	public abstract void assembleMatrices();
-
-	/** {@inheritDoc}. */
-	public void update() throws Exception {		
-		this.bemModel.update();
-	}
 	
+	/**@param f A double. */
+	public abstract void evaluateVariables(double f);
+
 	/** Instantiate the diagonal term of this assembler. */
 	private void setDiagonalTerms() {
 		
@@ -250,72 +319,6 @@ public abstract class BemAssembler implements Assembler {
 		long end = System.currentTimeMillis();
 		float seconds = (end - secondStartingTime) / 1000F;				
 		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
-	}
-	
-	/** This method sets up the assembler y vector which holds all prescribed boundary and domain values.
-	 <p> Also sets up:
-	 <p> - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
-	 <p> - the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
-	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system.
-	 @return The IVector to be populated with the prescribed values. */
-	protected IVector getvY() {
-
-		IVector vY = new IVector(getiSizeExpEqElementNodes());
-
-		ListIterator<Element> elements = getModel().getElementsList().listIterator();
-		while (elements.hasNext()) {
-
-			BemElement element = (BemElement) elements.next();
-			
-			element.setElementPrescribedConditionsOnMapElementNodesMap();
-
-			if (element.isActive()) {
-				if (!element.isInternal()) {
-					
-					for (int i = 0; i < element.getIncidence().size(); i++) {
-						ElementNode elmnode = element.getIncidence().get(i);
-						BemNode node = (BemNode) elmnode.getNode();
-
-						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-							
-							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
-								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vY.setElement(tempRow - 1, dt);
-							}
-							
-							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-								double du = 0.0;
-								if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {										
-									du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);									
-								}
-								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
-								
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vY.setElement(tempRow - 1, du);
-								
-							}
-						}
-					}
-
-				} else {
-
-					for (int i = 0; i < element.getIncidence().size(); i++) {
-						ElementNode elmnode = element.getIncidence().get(i);
-						ArrayList<Double> dpv = element.getElementNodeInternalElementField(elmnode);
-						if (dpv != null) {
-							for (int j = 0; j < dpv.size(); j++) {
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vY.setElement(tempRow - 1, dpv.get(j));
-							}
-						}
-					}
-				}
-			}
-		}
-		
-		return vY;
-		
 	}
 
 	/** {@inheritDoc}. */

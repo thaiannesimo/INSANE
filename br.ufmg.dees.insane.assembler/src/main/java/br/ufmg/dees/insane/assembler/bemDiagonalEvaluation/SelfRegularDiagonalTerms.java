@@ -69,7 +69,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
 						ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
 						ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, -coefficient);
+						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
 					}
 
 				} else {

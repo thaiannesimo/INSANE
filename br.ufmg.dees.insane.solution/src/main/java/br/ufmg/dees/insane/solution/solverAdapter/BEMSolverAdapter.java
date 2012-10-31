@@ -46,7 +46,9 @@ public class BEMSolverAdapter extends SolverAdapter {
 
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
-		throw new UnsupportedOperationException();
+		LinearEquationSystems sel = this.getLinearEquationSystems();
+		IVector res = sel.croutSolver(c, p);
+		return res;
 	}
 
 	@Override

@@ -222,6 +222,7 @@ import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
+import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
@@ -8901,7 +8902,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-			} else if (solution instanceof SteadyState) {
+			} else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {

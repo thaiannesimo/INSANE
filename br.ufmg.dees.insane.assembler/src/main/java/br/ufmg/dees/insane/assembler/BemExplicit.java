@@ -71,29 +71,28 @@ public class BemExplicit extends BemAssembler {
 	public IMatrix getCup() { return mCup; }
 	
 	/** {@inheritDoc}. */
-	public IVector getXp() { return super.getvY(); }
-	
-	/** {@inheritDoc}. */
 	public IVector getXu() { return vXu; }
-
+	
 	/** {@inheritDoc}. */
 	public void setCuu(IMatrix mCuu) { this.mCuu = mCuu; }
 
 	/** {@inheritDoc}. */
 	public void setCup(IMatrix mCup) { this.mCup = mCup; }
+
 	
 	/** {@inheritDoc}. */
 	public void setXu(IVector vXu) {
-
-		BemModel model = ((BemModel) this.getModel());
-
-		// --------------------------------------------------------------------------------
-		// (* Setting on model the boundary solution (unknown state and dual variable). *)
-		// --------------------------------------------------------------------------------
-
-		model.setBoundarySolutionOnNodes(vXu);
+		
+		((BemModel) this.getModel()).setBoundarySolutionOnNodes(vXu);
 		this.vXu = vXu;
 
+	}
+	
+	@Override
+	public void evaluateVariables(double f) {
+		
+		BemModel model = ((BemModel) this.getModel());
+		
 		// --------------------------------------------------------------------------------
 		// (* Evaluating and setting on model the state variable at all internal nodes. *)
 		// --------------------------------------------------------------------------------
@@ -109,6 +108,8 @@ public class BemExplicit extends BemAssembler {
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
 		if (pd.getSecondBieChoice() != BemProblemDriver.NONE) {
+			
+			String secondBIEvariable = pd.getSecondBIEVariableLabel();
 
 			if (pd.getSecondBieChoice().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)
 					|| pd.getSecondBieChoice().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
@@ -122,10 +123,10 @@ public class BemExplicit extends BemAssembler {
 
 			}
 
-			model.evaluateThirdBIEUsingElasticRelationship();
+			model.evaluateThirdBIEUsingElasticRelationship(secondBIEvariable);
 
 		}
-
+		
 	}
 
 
@@ -572,7 +573,7 @@ public class BemExplicit extends BemAssembler {
 	 * 
 	 * */	
 	public void assembleMatrices() {
-
+		
 		startFirstTimer();
 
 		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
@@ -644,7 +645,7 @@ public class BemExplicit extends BemAssembler {
 
 						// >> (* DISPLACEMENT PRESCRIBED. *)
 						if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-							mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mTij.getElement(k, cenExpEquations.size() * alpha + r));
+							mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, -mTij.getElement(k, cenExpEquations.size() * alpha + r));
 						}
 
 						// >> (* DISPLACEMENT NOT PRESCRIBED. *)
@@ -659,7 +660,7 @@ public class BemExplicit extends BemAssembler {
 						// >> (* TRACTION PRESCRIBED. *)
 						if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 							if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-								mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, -mUij.getElement(k, cenExpEquations.size() * alpha + r));
+								mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mUij.getElement(k, cenExpEquations.size() * alpha + r));
 							}
 						}
 
@@ -687,7 +688,7 @@ public class BemExplicit extends BemAssembler {
 
 				for (int k = 0; k < ccpEquations.size(); k++) {
 					for (int r = 0; r < ccnExpEquations.size(); r++) {
-						mCup.addElement(ccpEquations.get(k) - 1, ccnExpEquations.get(r) - 1, -mEijk.getElement(k, ccnExpEquations.size() * alpha + r));
+						mCup.addElement(ccpEquations.get(k) - 1, ccnExpEquations.get(r) - 1, mEijk.getElement(k, ccnExpEquations.size() * alpha + r));
 					}
 				}
 			}				
@@ -774,4 +775,5 @@ public class BemExplicit extends BemAssembler {
 		this.setiSizeExpEqElementNodesDoF(nunExpEqElementNodes);
 
 	}
+
 }

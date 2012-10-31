@@ -396,31 +396,31 @@ public class BemModel extends Model implements java.io.Serializable {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/** Evaluates the third BIE using the linear elastic relationship. */
-	public void evaluateThirdBIEUsingElasticRelationship() {
+	/**Evaluates the third BIE using the linear elastic relationship.
+	 * @param variable The known second variable. */
+	public void evaluateThirdBIEUsingElasticRelationship(String variable) {
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
 			if (node.isActive()) {
-				evaluateThirdBIEUsingElasticRelationship(node);
+				evaluateThirdBIEUsingElasticRelationship(node, variable);
 			}
 		}
 	}
 
 	/** Evaluates the third BIE using the linear elastic relationship.
-	 *  @param node A BemNode.*/
-	public void evaluateThirdBIEUsingElasticRelationship(BemNode node) {
+	 *  @param node A BemNode.
+	 *  @param variable The known second variable. */
+	public void evaluateThirdBIEUsingElasticRelationship(BemNode node, String variable) {
 
 		Material m = node.getDgn().getMaterial();
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();		
-		String secondBIE = pd.getSecondBIEVariableLabel();
 
 		IMatrix mE = this.getGlobalAnalysisModel().getDualInternalVariablesOperator(m.getPs());
 
 		String thirdBIE = "";
 		IVector vThirdVariableVector = null;
 
-		if (secondBIE.equals(Degeneration.DIVAR)) {
+		if (variable.equals(Degeneration.DIVAR)) {
 
 			thirdBIE = Degeneration.IVAR;
 			IVector stress = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
@@ -429,7 +429,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		}
 
-		if (secondBIE.equals(Degeneration.IVAR)) {
+		if (variable.equals(Degeneration.IVAR)) {
 
 			thirdBIE = Degeneration.DIVAR;
 			IVector strain = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
@@ -791,6 +791,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		s +=  this.getLabel() + "\n\n";
 		s += "1st: " + pd.getFirstBieChoice() + "\t2nd: " + pd.getSecondBieChoice();
 		if (pd.getInitialFieldLabel() != null) { s += "\tInitialField: " + pd.getInitialFieldLabel(); }
+		s += "\n" + this.getGlobalAnalysisModel().getClass().getSimpleName();
 		s += "\n\n";
 		s += "Nodes: " + this.getNodesList().size() + "\n";
 		s += " - Boundary: " + this.getNumberOfActiveAndInactiveBoundaryNodes() + " (" + this.getNumberOfActiveBoundaryNodes() + " active)\n";

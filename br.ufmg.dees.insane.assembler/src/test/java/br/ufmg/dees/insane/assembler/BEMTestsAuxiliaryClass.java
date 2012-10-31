@@ -159,14 +159,14 @@ public class BEMTestsAuxiliaryClass {
 			iAssembler.init();
 			iAssembler.setLoading(loadCase);	
 
-			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getvY());			
+			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getXp());			
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
-				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getvY());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getXp());
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {				
-				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getXp());
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
@@ -176,7 +176,7 @@ public class BEMTestsAuxiliaryClass {
 				iAssembler.init();
 				iAssembler.setLoading(loadCase);
 
-				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getXp());
 			}
 
 		}
@@ -227,7 +227,6 @@ public class BEMTestsAuxiliaryClass {
 	public static IVector evaluateSolutionVector(BemExplicit eAssembler) {
 		IVector fed = new IVector(eAssembler.getCup().getNumRow());
 		fed.mul(eAssembler.getCup(), eAssembler.getXp());
-		fed.negate();
 		LinearEquationSystems sel = new LinearEquationSystems();
 		sel.croutSolver(eAssembler.getCuu(), fed);
 		return sel.getXVector();

@@ -277,7 +277,7 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
 		Object[] setA = new Object[7]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; sets.add(setA);
-		Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
+		//Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
 		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
 		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
 		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
