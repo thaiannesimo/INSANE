@@ -308,7 +308,7 @@ public class MfreeModel extends FemModel {
 			node = new Node(pvList.get(i).getCoord());
 			String lab = label + " " + i;
 			node.setLabel(lab);
-			
+
 			if (type) {
 				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getValues());
 				boundaryConditionType = ESSENTIAL_BOUNDARIES;
@@ -316,7 +316,7 @@ public class MfreeModel extends FemModel {
 				node.setNodeValues(Node.PRE_DUAL_VARIABLE, pvList.get(i).getValues());
 				boundaryConditionType = NATURAL_BOUNDARIES;
 			}
-			
+
 			ElementNode elNode = new ElementNode(node);
 			MfreeNode mfNode = new MfreeNode(node);
 			nodeList.add(elNode);
@@ -552,11 +552,13 @@ public class MfreeModel extends FemModel {
 	@Override	
 	public void init() {
 		this.initKeys();
-		
-		mfBoundaryNodes.put(NATURAL_BOUNDARIES, new ArrayList<MfreeNode>());
-		mfBoundaryNodes.put(ESSENTIAL_BOUNDARIES, new ArrayList<MfreeNode>());
-		mfBoundaryElements.put(NATURAL_BOUNDARIES, new ArrayList<Element>());
-		mfBoundaryElements.put(ESSENTIAL_BOUNDARIES, new ArrayList<Element>());
+
+		if ((getConstraintImpositionMethod().equals(""))) {
+			mfBoundaryNodes.put(NATURAL_BOUNDARIES, new ArrayList<MfreeNode>());
+			mfBoundaryNodes.put(ESSENTIAL_BOUNDARIES, new ArrayList<MfreeNode>());
+			mfBoundaryElements.put(NATURAL_BOUNDARIES, new ArrayList<Element>());
+			mfBoundaryElements.put(ESSENTIAL_BOUNDARIES, new ArrayList<Element>());
+		}
 		
 		ListIterator<Node> i = getNodesList().listIterator();
 		while (i.hasNext()) {

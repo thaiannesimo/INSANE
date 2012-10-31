@@ -3963,7 +3963,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 								}
 								elmLoad.initShape();
-								if (model instanceof MfreeModel && (model.getConstraintImpositionMethod().equals("") == false)) {
+								if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
 									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false);
 								}
 								load.addLineLoad(elm, elmLoad);
