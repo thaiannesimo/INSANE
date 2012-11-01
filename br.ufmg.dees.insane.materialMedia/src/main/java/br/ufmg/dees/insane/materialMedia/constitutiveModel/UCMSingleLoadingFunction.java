@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 28/10/2012, last modified October 2012
+ * @version 01/11/2012, last modified November 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 

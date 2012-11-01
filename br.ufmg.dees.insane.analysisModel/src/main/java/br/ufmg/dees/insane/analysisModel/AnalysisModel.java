@@ -160,7 +160,7 @@ public abstract class AnalysisModel implements Serializable {
 	public abstract IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps);
 
 	/**
-	 * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
+	 * Modifies vector of the Dual Internal Variable Operator for the analysis model type.
 	 * 
 	 * @param s The Dual Internal Variable Vector.
 	 * @param gps The GeometricProperties of Degeneration.

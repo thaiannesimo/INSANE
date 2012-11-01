@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 08/10/2007
- * @version 21/10/2012, last modified October 2012
+ * @version 30/10/2012, last modified October 2012
  */
 public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable {
 

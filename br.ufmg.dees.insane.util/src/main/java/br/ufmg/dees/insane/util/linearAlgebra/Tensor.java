@@ -1028,6 +1028,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Return the IMatrix.
+	 * 
 	 * @return the tensor the IMatrix.
 	 */
 	public IMatrix getTensor() {

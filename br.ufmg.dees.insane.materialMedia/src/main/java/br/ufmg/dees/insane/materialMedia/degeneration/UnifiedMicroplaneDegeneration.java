@@ -36,12 +36,10 @@ import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -58,7 +56,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 28/10/2012, last modified October 2012
+ * @version 01/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -183,27 +181,15 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public IMatrix mountC() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
-//		IMatrix c = new IMatrix(repr.getAnalysisModel().getNumberOfDualInternalVariables(), repr.getAnalysisModel().getNumberOfInternalVariables());
-//		Tensor aux = new Tensor(4);
-//		double factor = 6.0 / this.getRadius();
-//		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
-//		while (materialPointList.hasNext()) {
-//			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
-//			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getElasticTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-//			Tensor aux2 = aux1.scale(mp.getWgt());
-//			aux.add(aux2);
-//		}
-//		Tensor aux3 = aux.scale(factor);
-//		IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
-//		c = am.getDualInternalVariablesOperator(aux4);
-//		return c;
+		IMatrix c = repr.getAnalysisModel().getDualInternalVariablesOperator(this.getMaterial().getPs());
+		return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
+//		return ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
-		IMatrix cs = new IMatrix(9, 9);
+		Representation repr = this.getRepresentation();
 		Tensor aux = new Tensor(4);
 		double factor = 6.0 / this.getRadius();
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -215,7 +201,15 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			aux.add(aux2);
 		}
 		Tensor aux3 = aux.scale(factor);
-		cs = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+//		IMatrix cs = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+
+//		IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+//		IMatrix cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux4), this.getGeometricProperties());
+		
+//		IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+//		IMatrix cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reducedMatrix(aux4), this.getGeometricProperties());	
+		
+		IMatrix cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reduceToMatrix(aux3), this.getGeometricProperties());
 		return cs;
 	}
 
@@ -224,7 +218,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public IMatrix mountCt() throws Exception {
 		if (this.iterationFirst != 1) {
 			Representation repr = this.getRepresentation();
-			IMatrix ct = new IMatrix(repr.getAnalysisModel().getNumberOfDualInternalVariables(), repr.getAnalysisModel().getNumberOfInternalVariables());
 			Tensor aux = new Tensor(4);
 			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -236,10 +229,16 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 				aux.add(aux2);
 			}
 			Tensor aux3 = aux.scale(factor);
-			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getFourthOrderTensorToMatrix6x6(aux3);
-			// Reduz um Tensor(4) para Matrix (6, 6).
-			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux4); // Ver Método!!!!!
-			// Reduz para Matrix (4, 4).
+//			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+//			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reducedMatrix(aux4), this.getGeometricProperties());
+			
+//			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux3);
+//			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux4), this.getGeometricProperties());
+
+			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(repr.getAnalysisModel().reduceToMatrix(aux3), this.getGeometricProperties());
+
+//			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getFourthOrderTensorToMatrix6x6(aux3);
+//			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux4);
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -259,11 +258,19 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			this.getMPInternalVariables(mp.getLabel(), eMac);
 		}
 		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveInternalVariablesTensor(eMac));
+		strainTensor.setTensor(repr.getAnalysisModel().getActiveInternalVariablesTensor(eMac));
 		Tensor tensorSecant = new Tensor(4);
 		tensorSecant.setTensor(this.mountCs());
 		Tensor stressTensor = tensorSecant.ijklDOTkl(strainTensor);
-		stressVector = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveDualInternalVariablesVector(stressTensor);
+		IVector stress = repr.getAnalysisModel().getActiveDualInternalVariablesVector(stressTensor.getTensor());
+		stressVector = repr.getAnalysisModel().modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+		
+//		IVector stress = repr.getAnalysisModel().getDualInternalVariablesVector(stressTensor.getTensor(), this.getMaterial().getPs());
+//		stressVector = repr.getAnalysisModel().reducedVector(stress);
+		
+//		stressVector = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveDualInternalVariablesVector(stressTensor);
+//		IVector aux = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveDualInternalVariablesVector(stressTensor);
+//		stressVector = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).reducedVector(aux);
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, eMac);
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, stressVector);
 		return stressVector;
@@ -276,12 +283,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		IVector strainTensor = new IVector(4);
 		strainTensor = (IVector) mp.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRAINS);
 		return strainTensor;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
 	}
 
 	/** {@inheritDoc} */
@@ -350,7 +351,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PlaneStrain || am instanceof PlaneStressMicroplane || am instanceof PlaneStress || am instanceof PolarPlaneStress || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
+		if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
 			return true;
 		}
 		return false;

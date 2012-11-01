@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 28/10/2012, last modified October 2012
+ * @version 01/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -174,45 +174,34 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix r = new IMatrix(4, 4);
-		r.setElement(0, 0, tensor.getValue(1, 1));
-		r.setElement(0, 1, tensor.getValue(1, 2));
-		r.setElement(1, 0, tensor.getValue(2, 1));
-		r.setElement(1, 1, tensor.getValue(2, 2));
-		r.setElement(0, 3, tensor.getValue(1, 3));
-		r.setElement(3, 0, tensor.getValue(3, 1));
-		r.setElement(3, 3, tensor.getValue(3, 3));
-		r.setElement(1, 3, tensor.getValue(2, 3));
-		r.setElement(3, 1, tensor.getValue(3, 2));
-		r.setElement(2, 2, tensor.getValue(4, 4));
-		return r;
+		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStressMicroplane
-		IVector stressVector = new IVector(4);
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStress
+		IVector stressVector = new IVector(3);
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-		stressVector.setElement(3, stressTensor.getValue(3, 3));
+		stressVector.setElement(2, stressTensor.getValue(1, 2));
+//		stressVector.setElement(3, stressTensor.getValue(3, 3));
 //		IVector stressVector = new IVector(6);
 //		stressVector.setElement(0, stressTensor.getValue(1, 1));
 //		stressVector.setElement(1, stressTensor.getValue(2, 2));
 //		stressVector.setElement(2, stressTensor.getValue(3, 3));
-//		stressVector.setElement(3, stressTensor.getValue(1, 2));
+//		stressVector.setElement(3, (stressTensor.getValue(1, 2)));
 		return stressVector;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // "IMatrix getInternalVariablesTensor" - PlaneStressMicroplane
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // "IMatrix getActiveInternalVariablesTensor" - PlaneStress
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
-		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
+		strain.setElement(0, 1, eMac.getElement(2));
 		strain.setElement(1, 1, eMac.getElement(1));
-		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
-		strain.setElement(2, 2, eMac.getElement(3));
+		strain.setElement(1, 0, eMac.getElement(2));
+//		strain.setElement(2, 2, eMac.getElement(3));
 		return strain;
 	}
 	

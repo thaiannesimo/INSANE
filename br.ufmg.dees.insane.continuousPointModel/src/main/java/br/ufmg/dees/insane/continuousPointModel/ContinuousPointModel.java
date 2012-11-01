@@ -61,6 +61,7 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Modifies the internal variable operator accordingly the material properties.
+	 * 
 	 * @param e The material properties
 	 * @param p The geometric properties
 	 * @return The modified internal variable operator accordingly the material properties

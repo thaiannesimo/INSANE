@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 28/10/2012, last modified October 2012
+ * @version 01/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -189,7 +189,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-		if (tDamage <= this.zero) {
+		if (tDamage == 0.0) {
 			h.setZero();
 		} else {
 			double dkdfiMIC = (1.0 / tDamage);
@@ -316,6 +316,10 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
 //		cv.put(SLFMMLeukartRamm.SDAMAGE, cW1);
 //		cv.put(SLFMMLeukartRamm.TDAMAGE, cDW1);
+//		double[] dv = new double[1];
+//		dv[0] = cW1;
+//		IVector damage = new IVector(dv);
+//		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
 	/** {@inheritDoc} */

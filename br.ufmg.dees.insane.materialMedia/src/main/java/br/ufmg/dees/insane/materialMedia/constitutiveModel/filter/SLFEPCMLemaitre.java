@@ -637,6 +637,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected IMatrix getD2QDYDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) { 
 		Tensor d2qdydq = new Tensor(0);
+//		return d2qdydq.getTensor();
 		return am.reduceToMatrix(d2qdydq);
 	}
 

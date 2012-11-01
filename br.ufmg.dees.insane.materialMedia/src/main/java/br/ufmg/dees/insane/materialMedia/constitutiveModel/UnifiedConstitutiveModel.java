@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 28/10/2012, last modified October 2012
+ * @version 30/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -111,12 +111,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			return am.getDualInternalVariablesOperator(mat.getPs());
-		} else {
+//		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+//			return am.getDualInternalVariablesOperator(mat.getPs());
+//		} else {
 			Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 			return am.reduceToMatrix(secantOperator);
-		}
+//		}
 	}
 
 	/** {@inheritDoc} */
