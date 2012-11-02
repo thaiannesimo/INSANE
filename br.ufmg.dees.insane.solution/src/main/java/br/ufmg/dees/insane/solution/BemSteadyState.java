@@ -39,9 +39,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-/** A class representing a Linear Solver.
+/**
+ * A class representing a Linear Solver.
+ * 
  * @author Filipe Emanuel, Roque Pitangueira
- * @since October 2012. */
+ * @since October 2012.
+ */
 public class BemSteadyState extends Solution implements Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -50,62 +53,75 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 	private BemAssembler assembler;
 	private LoadCombination loadCombination;
 	private int solverType;
-	
+
 	@Override
 	public void execute() throws Exception {
-		
+
 		if (assembler.getSizeOfXu() != 0) {
 
 			assembler.addLoading(loadCombination);
-			
+
 			sel.setBVector(getCupXp());
 			sel.setAMatrix(assembler.getCuu());
-			
+
 			solve();
 
 			assembler.setXu(sel.getXVector());
-			
-			assembler.evaluateVariables(1.0);			
+
+			assembler.evaluateVariables(1.0);
 			assembler.update();
-			
+
 		}
 
 	}
-	
-	/**Returns the Cup*Xp of the assembler.
+
+	/**
+	 * Returns the Cup*Xp of the assembler.
+	 * 
 	 * @return The Cup*Xp of the assembler.
-	 * @throws Exception */
+	 * @throws Exception Exception
+	 */
 	private IVector getCupXp() throws Exception {
 		IMatrix cup = assembler.getCup();
 		IVector fed = new IVector(cup.getNumRow());
 		fed.mul(cup, assembler.getXp());
 		return (fed);
 	}
-	
+
 	/** Solves linear system using the chosen solver. */
 	private void solve() {
-		
+
 		switch (solverType) {
-		case 1: sel.choleskySolver(sel.getAMatrix(), sel.getBVector()); break;
-		case 2: sel.croutSolver(sel.getAMatrix(), sel.getBVector()); break;
-		case 3: sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector()); break;
-		case 4: sel.babuskaSolverWithPCCGDiag(sel.getAMatrix(), sel.getBVector()); break;
-		default: sel.croutSolver(); break;			
+		case 1:
+			sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
+			break;
+		case 2:
+			sel.croutSolver(sel.getAMatrix(), sel.getBVector());
+			break;
+		case 3:
+			sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
+			break;
+		case 4:
+			sel.babuskaSolverWithPCCGDiag(sel.getAMatrix(), sel.getBVector());
+			break;
+		default:
+			sel.croutSolver();
+			break;
 		}
-		
+
 	}
-	
+
 	@Override
 	public void setAssembler(Assembler asb) {
 		this.assembler = (BemAssembler) asb;
 		asb.init();
 	}
-	
+
 	@Override
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
-	
+
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof BemAnalysisModel) {
@@ -113,17 +129,17 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 		}
 		return false;
 	}
-	
-	/**@return int. */
+
+	/** @return int. */
 	public int getSolverType() {
 		return solverType;
 	}
 
-	/**@param solverType int. */
+	/** @param solverType int. */
 	public void setSolverType(int solverType) {
 		this.solverType = solverType;
 	}
-	
+
 	@Override
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
@@ -134,8 +150,13 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
 		this.loadCombination = lc;
 	}
-	
-	@Override
+
+	/**
+	 * Returns....
+	 * 
+	 * @param o o
+	 * @param arg arg
+	 */
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();
@@ -146,17 +167,14 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 	public void addObserver(Observer arg0) {
 		super.addObserver(arg0);
 	}
-	
+
 	@Override
 	public ValueCombination getRestraintCombination() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public void setRestraintCombination(ValueCombination rc) {
-		// TODO Auto-generated method stub
-		
 	}
 
 }

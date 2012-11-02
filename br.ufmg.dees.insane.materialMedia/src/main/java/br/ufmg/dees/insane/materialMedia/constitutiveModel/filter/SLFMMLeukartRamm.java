@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 01/11/2012, last modified November 2012
+ * @version 02/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -105,7 +105,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		splitStrainTensor.setValue(2, 2, eD.getValue(1));
 		splitStrainTensor.setValue(2, 1, eD.getValue(2) / 2.0);
 		splitStrainTensor.setValue(3, 3, eD.getValue(3));
-
+		
 		// V-D Split of the Strain Vector
 		IVector mpIntVar = new IVector(4);
 		mpIntVar.setElement(0, splitStrainTensor.getValue(1, 1));
@@ -284,9 +284,9 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //			cvSDAMAGE = previousSDAMAGE;
 //			cvTDAMAGE = 0.0;
 //		} else {
-//			System.out.println("Tilt");
-////			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
-////			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
+////			System.out.println("Tilt");
+//			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
+//			cvTDAMAGE = ((Damagable) mat).getTangentDamage(cvEquivalentStrain);
 //		}
 //		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, f);
 //		cv.put(SLFMMLeukartRamm.SDAMAGE, cvSDAMAGE);

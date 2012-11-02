@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 01/11/2012, last modified November 2012
+ * @version 02/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -103,6 +103,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	 * Returns the deviatoric projection third order tensor.
 	 * 
 	 * The Unit Testing was performed in this method. (OK!)
+	 * 
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -121,6 +122,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	 * Returns the deviatoric projection transpose third order tensor.
 	 * 
 	 * Unit test not realized. Its method by Fuina!
+	 * 
 	 * @param normal A vector representing the normal to microplane.
 	 * @return The deviatoric projection transpose third order tensor.
 	 */
@@ -139,6 +141,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	 * Returns the volumetric projection tensor.
 	 * 
 	 * The Unit Testing was performed in this method. (OK!)
+	 * 
 	 * @return The volumetric projection tensor.
 	 */
 	public Tensor getVolInternalVariableOperator() {
@@ -154,6 +157,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	 * Returns the product between two volumetric projection tensors.
 	 * 
 	 * The Unit Testing was performed in this method. (OK!)
+	 * 
 	 * @return The fourth order volumetric tensor.
 	 */
 	public Tensor getVolFourthOrderInternalVariableOperator() {
@@ -179,41 +183,35 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // "IVector getDualInternalVariablesVector" - PlaneStress
-		IVector stressVector = new IVector(3);
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
+		IVector stressVector = new IVector(6);
 		stressVector.setElement(0, stressTensor.getValue(1, 1));
 		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(1, 2));
-//		stressVector.setElement(3, stressTensor.getValue(3, 3));
-//		IVector stressVector = new IVector(6);
-//		stressVector.setElement(0, stressTensor.getValue(1, 1));
-//		stressVector.setElement(1, stressTensor.getValue(2, 2));
-//		stressVector.setElement(2, stressTensor.getValue(3, 3));
-//		stressVector.setElement(3, (stressTensor.getValue(1, 2)));
+		stressVector.setElement(2, stressTensor.getValue(3, 3));
+		stressVector.setElement(3, (stressTensor.getValue(1, 2)));
 		return stressVector;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // "IMatrix getActiveInternalVariablesTensor" - PlaneStress
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
-		strain.setElement(0, 1, eMac.getElement(2));
+		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 1, eMac.getElement(1));
-		strain.setElement(1, 0, eMac.getElement(2));
+		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
 //		strain.setElement(2, 2, eMac.getElement(3));
 		return strain;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a) { // "IVector reducedVector" - PlaneStressMicroplane
-//		IVector vector = new IVector(4);
-//		vector.setElement(0, a.getElement(0));
-//		vector.setElement(1, a.getElement(1));
-//		vector.setElement(2, a.getElement(3));
-//		vector.setElement(3, a.getElement(2));
-//		return vector;
-		return null;
+	public IVector reducedVector(IVector a) {
+		IVector vector = new IVector(4);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(3));
+		vector.setElement(3, a.getElement(2));
+		return vector;
 	}
 }

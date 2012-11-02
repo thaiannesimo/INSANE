@@ -31,12 +31,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-/** 
+/**
  * A class representing PlaneStress.
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 05/05/2005
- * @version 01/11/2012, last modified November 2012
+ * @version 02/11/2012, last modified November 2012
  */
 public class PlaneStress extends Plane implements Serializable {
 
@@ -60,11 +60,11 @@ public class PlaneStress extends Plane implements Serializable {
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(3, 3);
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 
 		double gxy = e.getElement(3, 3);
 
@@ -76,17 +76,17 @@ public class PlaneStress extends Plane implements Serializable {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 
 		double gxy = e.getElement(3, 3);
 
@@ -101,16 +101,16 @@ public class PlaneStress extends Plane implements Serializable {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 		double gxy = e.getElement(3, 3);
 
 		double k = 1.0 / (1.0 - vxy * vyx);
@@ -125,7 +125,7 @@ public class PlaneStress extends Plane implements Serializable {
 		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
 		return d;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
@@ -151,34 +151,34 @@ public class PlaneStress extends Plane implements Serializable {
 		s.setElement(3, 1, gxy);
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) { /// VER!!!
+	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
-		
+
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(0, 1));
-		
+
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
 		s.setElement(1, 2, tensor.getElement(3, 4));
-		
+
 		s.setElement(2, 0, tensor.getElement(0, 3));
 		s.setElement(2, 1, tensor.getElement(1, 4));
 		s.setElement(2, 2, tensor.getElement(0, 4));
-		
+
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {
 
-		//                	[   c*c       s*s      s*c   ]
-		// transformation = [   s*s       c*c     -s*c   ]
-		// 				  	[ -2*s*c     2*s*c   c*c-s*s ]
+		// [ c*c s*s s*c ]
+		// transformation = [ s*s c*c -s*c ]
+		// [ -2*s*c 2*s*c c*c-s*s ]
 
 		double c = Math.cos(angle);
 		double s = Math.sin(angle);
@@ -189,7 +189,7 @@ public class PlaneStress extends Plane implements Serializable {
 		if (Math.abs(s) < Plane.ZERO) {
 			s = 0.0;
 		}
-		
+
 		IMatrix te = new IMatrix(3, 3);
 		te.setElement(0, 0, c * c);
 		te.setElement(0, 1, s * s);
@@ -202,10 +202,10 @@ public class PlaneStress extends Plane implements Serializable {
 		te.setElement(2, 0, -2 * c * s);
 		te.setElement(2, 1, 2 * c * s);
 		te.setElement(2, 2, c * c - s * s);
-		
+
 		return te;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
@@ -215,7 +215,7 @@ public class PlaneStress extends Plane implements Serializable {
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
-		return tensor;	
+		return tensor;
 	}
 
 	/** {@inheritDoc} */
@@ -249,7 +249,7 @@ public class PlaneStress extends Plane implements Serializable {
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
@@ -259,7 +259,7 @@ public class PlaneStress extends Plane implements Serializable {
 		vec.setElement(2, a.getElement(0, 1) * 2.0);
 		return vec;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
@@ -270,10 +270,10 @@ public class PlaneStress extends Plane implements Serializable {
 		tensor.setElement(1, 0, a.getElement(2));
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IVector getActiveDualInternalVariablesVector(IMatrix a) { // VER!!!
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
 		vec.setElement(0, a.getElement(0, 0));
 		vec.setElement(1, a.getElement(1, 1));
@@ -293,7 +293,7 @@ public class PlaneStress extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
+	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) { // VER!!!
 		IVector vector = new IVector(6);
 		vector.setElement(0, a.getElement(0, 0));
 		vector.setElement(1, a.getElement(1, 1));
@@ -301,7 +301,7 @@ public class PlaneStress extends Plane implements Serializable {
 		vector.setElement(3, a.getElement(0, 1) * 2.0);
 		return vector;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) { // VER!!!
@@ -311,7 +311,7 @@ public class PlaneStress extends Plane implements Serializable {
 		vector.setElement(3, a.getElement(0, 1));
 		return vector;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix expandMatrix(IMatrix a) {
@@ -327,26 +327,25 @@ public class PlaneStress extends Plane implements Serializable {
 		tensor.setElement(3, 3, a.getElement(2, 2));
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedMatrix(IMatrix a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		
+
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(0, 2, a.getElement(0, 3));
-		
+
 		tensor.setElement(1, 0, a.getElement(1, 0));
 		tensor.setElement(1, 1, a.getElement(1, 1));
 		tensor.setElement(1, 2, a.getElement(1, 3));
-		
+
 		tensor.setElement(2, 0, a.getElement(3, 0));
 		tensor.setElement(2, 1, a.getElement(3, 1));
 		tensor.setElement(2, 2, a.getElement(3, 3));
 		return tensor;
 	}
-
 
 	/** {@inheritDoc} */
 	@Override
@@ -386,9 +385,9 @@ public class PlaneStress extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {	
+	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
 		IVector deviatoric = new IVector(4);
-		double p = (e.getElement(0) + e.getElement(1) + (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) / 3.0;	
+		double p = (e.getElement(0) + e.getElement(1) + (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (e.getElement(0) + e.getElement(1))) / 3.0;
 		deviatoric.setElement(0, e.getElement(0) - p);
 		deviatoric.setElement(1, e.getElement(1) - p);
 		deviatoric.setElement(2, e.getElement(2));
@@ -400,7 +399,7 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public double getJ2(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j2  = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+		double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
 		return j2;
 	}
 
@@ -412,13 +411,13 @@ public class PlaneStress extends Plane implements Serializable {
 		derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0)) / 3.0);
 		derivate.setElement(2, (2.0 * s.getElement(2)));
 		return derivate;
-	}    
+	}
 
 	/** {@inheritDoc} */
 	@Override
 	public double getJ3(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j3  = dev.getElement(0) * dev.getElement(1) * dev.getElement(2) - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
+		double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(2) - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
 		return j3;
 	}
 
@@ -477,7 +476,7 @@ public class PlaneStress extends Plane implements Serializable {
 	public IVector getdI3dSIG(IVector s) {
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
@@ -511,8 +510,8 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-		String[] dLabels = { "Strain_Exx", "Strain_Eyy", "Strain_Exy"};
-//		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
+		String[] dLabels = { "Strain_Exx", "Strain_Eyy", "Strain_Exy" };
+		// String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
 		return dLabels;
 	}
 
@@ -520,11 +519,11 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy"};
-//		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy" };
+		// String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
 		return dLabels;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
@@ -533,11 +532,11 @@ public class PlaneStress extends Plane implements Serializable {
 		IMatrix b = new IMatrix(3, (2 * nNos));
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
-		
+
 		IMatrix l = new IMatrix(2, 2);
 		l.mul(dG, u);
 		l.transpose();
-		
+
 		for (int i = 0; i < nNos; i++) {
 			b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
 			b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
@@ -562,5 +561,5 @@ public class PlaneStress extends Plane implements Serializable {
 		mat.setElement(3, 3, a.getElement(1));
 		mat.setElement(3, 2, a.getElement(2));
 		return mat;
-	}	
+	}
 }

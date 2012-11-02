@@ -30,10 +30,10 @@ import java.awt.geom.Point2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/**A 3 element point that is represented by double precision floating point x,y,z coordinates.
+/**
+ * A 3 element point that is represented by double precision floating point x,y,z coordinates.
+ * 
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since May 2004
  * @version 06/09/2007
@@ -42,24 +42,25 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**The x coordinate.*/
+	/** The x coordinate. */
 	private double x = 0;
 
-	/**The y coordinate.*/
+	/** The y coordinate. */
 	private double y = 0;
 
-	/**The z coordinate.*/
+	/** The z coordinate. */
 	private double z = 0;
 
-	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	/** Constructs and initializes a IPoint3d to (0,0,0). */
 	public IPoint3d() {
 		x = 0;
 		y = 0;
 		z = 0;
 	}
 
-	/** 
+	/**
 	 * Constructs and initializes a IPoint3d to (0,0,0).
+	 * 
 	 * @param p the base Point2D
 	 */
 	public IPoint3d(Point2D p) {
@@ -70,6 +71,7 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	/**
 	 * Constructs and initializes a IPoint3d to (0,0,0).
+	 * 
 	 * @param p the base Point
 	 */
 	public IPoint3d(Point p) {
@@ -80,11 +82,12 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	/**
 	 * Constructs and initializes a IPoint3d from the array of length 3.
+	 * 
 	 * @param p the array of length 3 containing xyz in order
 	 */
-	public IPoint3d(double[] p) {		
+	public IPoint3d(double[] p) {
 		x = p[0];
-		y = p[1];		
+		y = p[1];
 		if (p.length > 2) {
 			z = p[2];
 		}
@@ -92,6 +95,7 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	/**
 	 * Constructs and initializes a IPoint3d from the specified xyz coordinates.
+	 * 
 	 * @param x the x coordinate
 	 * @param y the y coordinate
 	 * @param z the z coordinate
@@ -104,6 +108,7 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	/**
 	 * Constructs and initializes a IPoint3d from the specified xy coordinates.
+	 * 
 	 * @param x the x coordinate
 	 * @param y the y coordinate
 	 */
@@ -111,20 +116,22 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.x = x;
 		this.y = y;
 		this.z = 0;
-	}	
+	}
 
 	/**
 	 * Constructs and initializes a IPoint3d from the specified x coordinates.
+	 * 
 	 * @param x the x coordinate
 	 */
 	public IPoint3d(double x) {
 		this.x = x;
 		this.y = 0;
 		this.z = 0;
-	}	
+	}
 
 	/**
 	 * Constructs and initializes a IPoint3d from the specified IPoint3d.
+	 * 
 	 * @param p1 the IPoint3d containing the initialization x y z data
 	 */
 	public IPoint3d(IPoint3d p1) {
@@ -133,8 +140,9 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = p1.z;
 	}
 
-	/** 
+	/**
 	 * Returns the coord x of this point.
+	 * 
 	 * @return The coord x of this point.
 	 */
 	public double getX() {
@@ -143,8 +151,9 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	}
 
-	/** 
+	/**
 	 * Returns the coord y of this point.
+	 * 
 	 * @return The coord y of this point.
 	 */
 	public double getY() {
@@ -153,8 +162,9 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	}
 
-	/** 
+	/**
 	 * Returns the coord z of this point.
+	 * 
 	 * @return The coord z of this point.
 	 */
 	public double getZ() {
@@ -163,25 +173,28 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	}
 
-	/** 
+	/**
 	 * Returns the coords of this point.
+	 * 
 	 * @return The coords x, y, z of this point.
 	 */
 	public double[] getCoords() {
-		double[] coords = {this.getX(), this.getY(), this.getZ()};
+		double[] coords = { this.getX(), this.getY(), this.getZ() };
 		return coords;
 	}
 
-	/** 
+	/**
 	 * Returns the coords of this point.
+	 * 
 	 * @return The coords x, y, z of this point.
 	 */
 	public IVector toVector() {
 		return new IVector(this.getCoords());
 	}
-	
+
 	/**
 	 * Returns the distance between this point and point p1.
+	 * 
 	 * @param p1 the other point
 	 * @return the distance
 	 */
@@ -195,6 +208,7 @@ public class IPoint3d implements Serializable, Cloneable {
 
 	/**
 	 * Returns the square of the distance between this point and point p1.
+	 * 
 	 * @param p1 the other point
 	 * @return the square of the distance
 	 */
@@ -228,7 +242,7 @@ public class IPoint3d implements Serializable, Cloneable {
 		hash = 31 * hash + (int) this.getZ();
 		return hash;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Object clone() {
@@ -248,7 +262,7 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.y = this.y * s;
 		this.z = this.z * s;
 	}
-	
+
 	/**
 	 * @param x the x to set
 	 */
@@ -269,11 +283,10 @@ public class IPoint3d implements Serializable, Cloneable {
 	public void setZ(double z) {
 		this.z = z;
 	}
-	
+
 	/**
-	 * Returns a double with the distance between the two points and evaluates the
-	 * direction cosines of the vector defined with this point, as an initial point,
-	 * to point p1, as the ending point, saving its values in rDirectionCos.
+	 * Returns a double with the distance between the two points and evaluates the direction cosines of the vector defined with this point, as an initial point, to point p1, as the ending point, saving its values in rDirectionCos.
+	 * 
 	 * @param p1 The ending point.
 	 * @param rDirectionCos The direction cosines.
 	 * @return dR The distance.
@@ -285,11 +298,11 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		if (dR > 0.0001) {
 			for (int i = 0; i < rDirectionCos.getSize(); i++) {
-				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));			
+				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));
 			}
 		} else {
 			throw new Error("Integration point extremely close to Node or at the same coordinates - This should never happen!");
-		}		
+		}
 
 		return dR;
 	}
