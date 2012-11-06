@@ -34,12 +34,9 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.Line_3D;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -56,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 02/11/2012, last modified November 2012
+ * @version 06/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -222,15 +219,15 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 				aux.add(aux2);
 			}
 			Tensor aux3 = aux.scale(factor);
-			IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
-			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
+//			IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
+//			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 
 //			IMatrix aux4 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux3.getTensor());
 //			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 			
-//			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getFourthOrderTensorToMatrix6x6(aux3);
-//			IMatrix aux5 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux4);
-//			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux5, this.getGeometricProperties());
+			IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getFourthOrderTensorToMatrix6x6(aux3);
+			IMatrix aux5 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux4);
+			IMatrix ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux5, this.getGeometricProperties());
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -256,10 +253,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		Tensor stressTensor = tensorSecant.ijklDOTkl(strainTensor);
 		IVector stress = repr.getAnalysisModel().getDualInternalVariablesVector(stressTensor.getTensor(), this.getMaterial().getPs());
 		stressVector = repr.getAnalysisModel().reducedVector(stress);
-		
-//		stressVector = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveDualInternalVariablesVector(stressTensor);
-//		IVector aux = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getActiveDualInternalVariablesVector(stressTensor);
-//		stressVector = ((MicroplanePointLeukart) this.getMaterialPoint(0).getContinuousPointModel()).reducedVector(aux);
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, eMac);
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, stressVector);
 		return stressVector;
@@ -340,7 +333,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
+		if (am instanceof Plane || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof Solid || am instanceof Axisymmetric) {
 			return true;
 		}
 		return false;

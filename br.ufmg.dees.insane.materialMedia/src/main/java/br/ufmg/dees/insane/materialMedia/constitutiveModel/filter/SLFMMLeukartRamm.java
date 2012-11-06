@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 02/11/2012, last modified November 2012
+ * @version 06/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -80,8 +80,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** The tangent material properties. */
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
-	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-10;
+//	/** The value of used zero to verify the loading.*/
+//	private final double zero = 1.0e-10;
 	
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
@@ -101,8 +101,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
 		Tensor splitStrainTensor = new Tensor(2);
 		splitStrainTensor.setValue(1, 1, eV.getValue());
-		splitStrainTensor.setValue(1, 2, eD.getValue(2) / 2.0);
 		splitStrainTensor.setValue(2, 2, eD.getValue(1));
+		splitStrainTensor.setValue(1, 2, eD.getValue(2) / 2.0);
 		splitStrainTensor.setValue(2, 1, eD.getValue(2) / 2.0);
 		splitStrainTensor.setValue(3, 3, eD.getValue(3));
 		
@@ -296,30 +296,30 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //		IVector damage = new IVector(dv);
 //		cv.put(Degeneration.DAMAGE_VALUES, damage);
 		
-		double deltaKmic = ((Double) cv.get(SLFMMLeukartRamm.KMIC) - (Double) previous.get(SLFMMLeukartRamm.KMIC));
-		double cvEquivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-		if (cvEquivStrain < kappa0) {
-			cv.put(SLFMMLeukartRamm.SDAMAGE, (Double) 0.0);
-		} else if (deltaKmic > 0.0) {
-			cv.put(SLFMMLeukartRamm.SDAMAGE, ((Damagable) mat).getSecantDamage(cvEquivStrain));
-		} else if (Math.abs(deltaKmic) <= (Double) this.zero) {
-			cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
-		}
-		double[] dv = new double[1];
-		dv[0] = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		IVector damage = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, damage);
-		
-//		double eqvs = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-//		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
-//		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
-//		cv.put(SLFMMLeukartRamm.SDAMAGE, cW1);
-//		cv.put(SLFMMLeukartRamm.TDAMAGE, cDW1);
+//		double deltaKmic = ((Double) cv.get(SLFMMLeukartRamm.KMIC) - (Double) previous.get(SLFMMLeukartRamm.KMIC));
+//		double cvEquivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
+//		if (cvEquivStrain < kappa0) {
+//			cv.put(SLFMMLeukartRamm.SDAMAGE, (Double) 0.0);
+//		} else if (deltaKmic > 0.0) {
+//			cv.put(SLFMMLeukartRamm.SDAMAGE, ((Damagable) mat).getSecantDamage(cvEquivStrain));
+//		} else if (Math.abs(deltaKmic) <= (Double) this.zero) {
+//			cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
+//		}
 //		double[] dv = new double[1];
-//		dv[0] = cW1;
+//		dv[0] = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 //		IVector damage = new IVector(dv);
 //		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		
+		double eqvs = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
+		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
+		cv.put(SLFMMLeukartRamm.SDAMAGE, cW1);
+		cv.put(SLFMMLeukartRamm.TDAMAGE, cDW1);
+		double[] dv = new double[1];
+		dv[0] = cW1;
+		IVector damage = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
 	/** {@inheritDoc} */

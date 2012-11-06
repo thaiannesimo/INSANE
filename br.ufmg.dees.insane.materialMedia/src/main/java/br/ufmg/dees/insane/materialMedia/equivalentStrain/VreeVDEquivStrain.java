@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 28/10/2012, last modified October 2012
+ * @version 05/11/2012, last modified November 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -83,7 +83,6 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double eV = splitStrainTensor.getValue(1, 1);
 		double aux0 = 3.0 * k0k1 * eV;
 		double aux1 = aux0 * aux0;
-		// double aux1 = 9.0 * k0k1 * k0k1 * eV * eV;
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(2, 2));
 		eD.setValue(2, (splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1)));
@@ -91,7 +90,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double tEd = eD.pDOTp(eD).getValue();
 
 		double aux2 = 1.5 * k2 * tEd;
-		double aux3 = aux0 + Math.sqrt(aux2 + aux1);
+		double aux3 = aux0 + Math.sqrt(aux1 + aux2);
 		return aux3;
 	}
 
@@ -117,8 +116,8 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		} else {
 			double aux0 = 3.0 * k0k1;
 			double aux1 = aux0 * aux0 * eV;
-			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - 3.0 * k0k1 * eV;
-			aux3 = aux0 + (aux1 / Math.sqrt(aux2));
+			double aux2 = this.getEquivalentStrain(splitStrainTensor, mat) - (3.0 * k0k1 * eV);
+			aux3 = aux0 + (aux1 / aux2);
 		}
 		return aux3;
 	}

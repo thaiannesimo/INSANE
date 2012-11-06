@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 22/10/2012, last modified October 2012
+ * @version 06/11/2012, last modified November 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -58,7 +58,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double aux0 = 3.0 * kMIC * eV * eV;
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(2, 2));
-		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1)));
 		eD.setValue(3, splitStrainTensor.getValue(3, 3));
 		double tEd = eD.pDOTp(eD).getValue();
 
@@ -88,7 +88,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(2, 2));
-		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1)));
 		eD.setValue(3, splitStrainTensor.getValue(3, 3));
 
 		Tensor aux2 = new Tensor(1);
