@@ -296,6 +296,29 @@ public class BarCell extends Bar {
 			}
 			i++;
 		}
+
+		ArrayList<ElementNode> shapeIncidence = getIncidence();
+		nodalDOFlabels = getAnalysisModel().getDOFLabels(shapeIncidence.size());
+		oldDOFs = new StringPointValues();
+		newDOFs = new StringPointValues();
+		Iterator<ElementNode> elmNodes = shapeIncidence.iterator();
+		i = 0;
+		while (elmNodes.hasNext()) {
+			MfreeNode mfNode = elmNodes.next().getMfreeNode();
+			if (!(mfNode == null)) {
+				newDOFs = nodalDOFlabels.get(i);
+				mfNode.setDofLables(newDOFs);
+				if ((mfNode.getNodeValues(Node.DOF_LABELS) == null) || (mfNode.getNodeValues(MfreeNode.MLS_PARAMETERS) == null)) {
+					this.getNode(i).getMfreeNode().init(newDOFs);
+				} else {
+					oldDOFs = (StringPointValues) mfNode.getNodeValues(Node.DOF_LABELS);
+					if (newDOFs.getSize() > oldDOFs.getSize()) {
+						this.getNode(i).getMfreeNode().init(newDOFs);
+					}
+				}
+				i++;
+			}
+		}
 	}
 
 	/**
@@ -310,6 +333,19 @@ public class BarCell extends Bar {
 		Iterator<MfreeNode> nodes = getSupportDomain().iterator();
 		while (nodes.hasNext()) {
 			node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			IntPointValues indexes = new IntPointValues();
+			for (int j = 0; j < nDOF; j++) {
+				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				indexes.addPointValue(index);
+			}
+			node.setGlobalDOFIndexes(indexes);
+		}
+		
+		Iterator<ElementNode> elmNodes = getIncidence().iterator();
+		while (elmNodes.hasNext()) {
+			node = elmNodes.next().getMfreeNode();
 			StringPointValues dofLabels = node.getDofLables();
 			int nDOF = dofLabels.getSize();
 			IntPointValues indexes = new IntPointValues();

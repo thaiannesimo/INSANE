@@ -216,7 +216,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
 	/**
 	 * Gets the node's mesh free shape functions and their first derivatives.
-	 * @return The support domain for this node.
+	 * @return The node's mesh free shape functions and their first derivatives.
 	 */
 	public IMatrix getShapeFunctions() {
 		return shapeFunctions;

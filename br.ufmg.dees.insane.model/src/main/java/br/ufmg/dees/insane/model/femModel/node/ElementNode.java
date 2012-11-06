@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.node;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -44,6 +45,9 @@ public class ElementNode extends Node implements java.io.Serializable {
 
 	/** The label of this Node. */
 	private Node node;
+	
+	/** The MfreeNode of this Node. */
+	private MfreeNode mFreeNode;	
 
 	/** The values of this Node. */
 	private HashMap<String, Object> elementNodeValues;
@@ -86,6 +90,14 @@ public class ElementNode extends Node implements java.io.Serializable {
 	public Node getNode() {
 		return (node);
 	}
+	
+	/**
+	 * Returns the MfreeNode of this Node.
+	 * @return  The MfreeNode of this Node.
+	 */
+	public MfreeNode getMfreeNode() {
+		return (mFreeNode);
+	}
 
 	/**
 	 * Sets the node of this Node.
@@ -93,6 +105,14 @@ public class ElementNode extends Node implements java.io.Serializable {
 	 */
 	public void setNode(Node a) {
 		node = a;
+	}
+	
+	/**
+	 * Sets the MfreeNode of this Node.
+	 * @param a  The MfreeNode of this Node.
+	 */
+	public void setMfreeNode(MfreeNode a) {
+		mFreeNode = a;
 	}
 
 	/** {@inheritDoc} */

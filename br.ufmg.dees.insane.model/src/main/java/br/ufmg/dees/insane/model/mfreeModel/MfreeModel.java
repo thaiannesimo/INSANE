@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -88,9 +87,6 @@ public class MfreeModel extends FemModel {
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
 
-	/** The Penalty Parameter to enforce boundary conditions by this method. */
-	private double penaltyParameter;
-
 	/** This MfreeModel's restraints list. */
 	private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
 
@@ -109,12 +105,6 @@ public class MfreeModel extends FemModel {
 	 * The key for natural boundaries conditions, like prescribed forces.
 	 */
 	public static final String NATURAL_BOUNDARIES = "NATURAL_BOUNDARIES";
-
-	//** This MfreeModel's MfreeElementsRestraints list. */
-	//private ArrayList<Element> mfBoundaryElements = new ArrayList<Element>();
-
-	//** This MfreeModel's Restraints Nodes list. */
-	//private ArrayList<MfreeNode> mfBoundaryNodes = new ArrayList<MfreeNode>();
 
 	/**
 	 * 
@@ -279,7 +269,6 @@ public class MfreeModel extends FemModel {
 	 */
 	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type) {
 		Element elm;
-		int n = 0;
 		String boundaryConditionType = "";
 		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
 		String boundaryElementAnalysisModelLabel = a.getBoundaryElementAnalysisModelLabel(MfreeModel.class.getSimpleName(), this.getGlobalAnalysisModel().getDominion());
@@ -308,9 +297,10 @@ public class MfreeModel extends FemModel {
 			node = new Node(pvList.get(i).getCoord());
 			String lab = label + " " + i;
 			node.setLabel(lab);
-
+			
 			if (type) {
-				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getValues());
+				node.setNodeValues(Node.PRE_STATE_VARIABLE, pvList.get(i).getValues());
+				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getNatures());
 				boundaryConditionType = ESSENTIAL_BOUNDARIES;
 			} else {
 				node.setNodeValues(Node.PRE_DUAL_VARIABLE, pvList.get(i).getValues());
@@ -319,22 +309,8 @@ public class MfreeModel extends FemModel {
 
 			ElementNode elNode = new ElementNode(node);
 			MfreeNode mfNode = new MfreeNode(node);
+			elNode.setMfreeNode(mfNode);
 			nodeList.add(elNode);
-
-			ArrayList<StringPointValues> nodalDOFlabels = elm.getAnalysisModel().getDOFLabels(elm.getShape().getNumberOfNodes());
-			StringPointValues oldDOFs = new StringPointValues();
-			StringPointValues newDOFs = new StringPointValues();
-			newDOFs = nodalDOFlabels.get(n);
-			mfNode.setDofLables(newDOFs);
-			if ((mfNode.getNodeValues(Node.DOF_LABELS) == null) || (mfNode.getNodeValues(MfreeNode.MLS_PARAMETERS) == null)) {
-				mfNode.init(newDOFs);
-			} else {
-				oldDOFs = (StringPointValues) mfNode.getNodeValues(Node.DOF_LABELS);
-				if (newDOFs.getSize() > oldDOFs.getSize()) {
-					mfNode.init(newDOFs);
-				}
-			}
-			n++;
 
 			if (mfBoundaryNodes.containsKey(boundaryConditionType)) {
 				this.getMfreeBoundaryNodesList(boundaryConditionType).add(mfNode);
@@ -358,7 +334,7 @@ public class MfreeModel extends FemModel {
 	}
 
 	/**
-	 * Serch inside the vector of Mfree Boundary Elements by an element with
+	 * Search inside the vector of Mfree Boundary Elements by an element with
 	 * the specified label.
 	 * @param key The type of Boundary Condition.
 	 * @param label The title of the wanted Boundary Element.
@@ -559,7 +535,7 @@ public class MfreeModel extends FemModel {
 			mfBoundaryElements.put(NATURAL_BOUNDARIES, new ArrayList<Element>());
 			mfBoundaryElements.put(ESSENTIAL_BOUNDARIES, new ArrayList<Element>());
 		}
-		
+
 		ListIterator<Node> i = getNodesList().listIterator();
 		while (i.hasNext()) {
 			Node node = i.next();
@@ -750,22 +726,6 @@ public class MfreeModel extends FemModel {
 			cell.update();
 		}
 
-	}
-
-	/**
-	 * Sets the penalty parameter.
-	 * @param penaltyParameter penalty parameter
-	 */
-	public void setPenaltyParameter(double penaltyParameter) {
-		this.penaltyParameter = penaltyParameter;
-	}
-
-	/**
-	 * Gets the penalty parameter.
-	 * @return penalty parameter
-	 */
-	public double getPenaltyParameter() {
-		return penaltyParameter;
 	}
 
 	/** 

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.util.values;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 
@@ -44,12 +45,16 @@ public class PointValue implements java.io.Serializable {
 
 	/** The six possible forces of this PointValue.<br>*/
 	private DoublePointValues value;
+	
+	/** The six possible restraint nature of this PointValue.<br>*/
+	private BooleanPointValues nature;	
 
 	/**
 	 * Constructs a new PointValue.
 	 */
 	public PointValue() {
 		value = new DoublePointValues();
+		nature = new BooleanPointValues();
 	}
 
 	/**
@@ -59,6 +64,7 @@ public class PointValue implements java.io.Serializable {
 	public PointValue(PointValue pl) {
 		this.setCoord(pl.getCoord().getX(), pl.getCoord().getY(), pl.getCoord().getZ());
 		this.setValue(new DoublePointValues(pl.getValues()));
+		this.setNature(new BooleanPointValues(pl.getNatures()));
 	}
 
 	/**
@@ -77,11 +83,26 @@ public class PointValue implements java.io.Serializable {
 		return (value.getDoublePointValue(a));
 	}
 
+	/** Returns the restraint nature of this PointValue at the specified position.
+	 *@param a The position of the nature.
+	 *@return The nature at the specified position.
+	 */
+	public boolean getNature(int a) {
+		return (nature.getBooleanPointValue(a));
+	}
+	
 	/** Return the force of this PointValue.
 	 *@return The DoublePointValues with the all forces of this PointValue.
 	 */
 	public DoublePointValues getValues()	{
 		return value;
+	}
+	
+	/** Return the restraint nature of this PointValue.
+	 *@return The BooleanPointValues with all the natures of this PointValue.
+	 */
+	public BooleanPointValues getNatures()	{
+		return nature;
 	}
 
 	/** Sets the force of this PointValue at the specified position.
@@ -92,12 +113,28 @@ public class PointValue implements java.io.Serializable {
 		value.setPointValueAsDouble(a, b);
 	}
 
+	/** Sets the restraint nature of this PointValue at the specified position.
+	 *@param a The position of the nature.
+	 *@param b The nature at the specified position.
+	 */
+	public void setNature(int a, boolean b) {
+		nature.setPointValueAsBoolean(a, b);
+	}
+	
 	/**
 	 * Set the force of this PointValue.
 	 * @param a  The DoublePointValues with all possible forces of this PointValue.
 	 */
 	public void setValue(DoublePointValues a) {
 		value = a;
+	}
+	
+	/**
+	 * Set the restraint nature of this PointValue.
+	 * @param a  The BooleanPointValues with all possible natures of this PointValue.
+	 */
+	public void setNature(BooleanPointValues a) {
+		nature = a;
 	}
 
 	/** Set the value of force to the sum of itself and a.
@@ -106,7 +143,7 @@ public class PointValue implements java.io.Serializable {
 	public void addValue(DoublePointValues a) {
 		value.add(a);
 	}
-
+	
 	/**
 	 * Returns the application point of this PointValue.
 	 * @return  The application point of this PointValue.

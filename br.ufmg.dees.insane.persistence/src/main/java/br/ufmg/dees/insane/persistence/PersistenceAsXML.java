@@ -4456,6 +4456,17 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											}
 											ptRestraint.setValue(dpv);
 										}
+										OMElement restraintNature = xmlElement2.getFirstChildWithName(new QName(ns, "Nature"));
+										if (!(restraintNature == null)) {
+											text = restraintNature.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											BooleanPointValues bpv = new BooleanPointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+											}
+											ptRestraint.setNature(bpv);
+										}
 										elmRestraint.add(ptRestraint);
 									}
 								}
@@ -4896,7 +4907,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				if (model instanceof MfreeModel) {
 					((MfreeModel) model).setPenaltyParameter(penaltyParameter);
 				}
-			} // end of if (!(xmlElement==null))
+			}
 		} catch (Exception e) {
 			System.out.println("Error fill Penalty Parameter!");
 			System.out.println(e.getLocalizedMessage());

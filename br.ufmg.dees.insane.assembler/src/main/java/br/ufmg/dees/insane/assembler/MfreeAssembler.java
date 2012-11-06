@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Map;
@@ -315,21 +314,10 @@ public class MfreeAssembler extends FemAssembler {
 		int i = 0;
 
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-			ElementNode boundaryNode;
+			MfreeNode boundaryMfreeNode;
 			Iterator<ElementNode> boundaryNodes = e.getIncidence().iterator();
 			while (boundaryNodes.hasNext()) {
-				boundaryNode = boundaryNodes.next();
-				MfreeNode boundaryMfreeNode = new MfreeNode(boundaryNode.getNode());
-	
-					ArrayList<String> dofLabels = boundaryMfreeNode.getNodeValues(Node.DOF_LABELS).getStringPointValue();
-					int nDOF = dofLabels.size();
-					IntPointValues indexes = new IntPointValues();
-					for (int j = 0; j < nDOF; j++) {
-						int index = e.getGlobalAnalysisModel().getDOFindex(dofLabels.get(j));
-						indexes.addPointValue(index);
-					}
-					boundaryMfreeNode.setGlobalDOFIndexes(indexes);
-				
+				boundaryMfreeNode = boundaryNodes.next().getMfreeNode();
 				int dOF = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
 				for (int j = 0; j < dOF; j++) {
 					if (dOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
@@ -1607,25 +1595,25 @@ public class MfreeAssembler extends FemAssembler {
 	 * @throws Exception  An exception can be thrown
 	 */
 	protected IMatrix getGlm() throws Exception {
-		int lambdaSize = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
-		int nodeListSize = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeNodesList().size());
-		IMatrix glm = new IMatrix(nodeListSize, lambdaSize);
+		int femDOF = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size());
+		int mfDOF = ((MfreeModel) this.getModel()).getGlobalAnalysisModel().getNumberOfDOF(((MfreeModel) this.getModel()).getMfreeNodesList().size());
+		IMatrix glm = new IMatrix(mfDOF, femDOF);
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
 
 		while (elements.hasNext()) {
-			Element restElement = elements.next();
-			int[] redEquations = this.getElementEquations(restElement);
-			int[] restElementEquations = this.getFEMElementEquations(restElement);
-			int lambdaDOF = restElement.getAnalysisModel().getNumberOfDOF(restElement.getShape().getNumberOfNodes());
-			int dOF = restElement.getNumberOfDegreesOfFreedom();
-			IMatrix g = restElement.getGlm();
+			Element boundaryElement = elements.next();
+			int[] redEquations = this.getElementEquations(boundaryElement);
+			int[] boundaryElementEquations = this.getFEMElementEquations(boundaryElement);
+			int femElementDOF = boundaryElement.getAnalysisModel().getNumberOfDOF(boundaryElement.getShape().getNumberOfNodes());
+			int mFreeElementdOF = boundaryElement.getNumberOfDegreesOfFreedom();
+			IMatrix g = boundaryElement.getGlm();
 
-			for (int i = 0; i < dOF; i++) {
+			for (int i = 0; i < mFreeElementdOF; i++) {
 				int a = redEquations[i];
-				for (int j = 0; j < lambdaDOF; j++) {
-					int b = restElementEquations[j] - nodeListSize;
+				for (int j = 0; j < femElementDOF; j++) {
+					int b = boundaryElementEquations[j] - mfDOF;
 					if (a > 0 && b > 0) {
-						glm.setElement(a - 1, b - 1, glm.getElement(a - 1, b - 1) + g.getElement(i, j));
+						glm.setElement(a - 1, b - 1, glm.getElement(a - 1, b - 1) - g.getElement(i, j));
 					}
 				}
 			}
@@ -1633,7 +1621,7 @@ public class MfreeAssembler extends FemAssembler {
 
 		return glm;
 	}
-
+	
 	/**
 	 * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange Multipliers Method).
 	 * In Mesh Free Methods this method must loop over Essential Boundary Elements List.

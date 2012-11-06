@@ -112,6 +112,9 @@ public abstract class Model extends Observable {
 	/** A Model's possible constraint imposition method. */
 	public static final String LAGRANGE_MULTIPLIERS = "LAGRANGE_MULTIPLIERS";
 	
+	/** The Penalty Parameter to enforce boundary conditions by this method. */
+	private double penaltyParameter = 0.0;
+	
 	/**
 	 * Returns the label.
 	 * @return the label
@@ -874,4 +877,19 @@ public abstract class Model extends Observable {
 	 * */
 	public abstract void update() throws Exception;
 
+	/**
+	 * Sets the penalty parameter.
+	 * @param penaltyParameter The penalty parameter to set
+	 */
+	public void setPenaltyParameter(double penaltyParameter) {
+		this.penaltyParameter = penaltyParameter;
+	}
+
+	/**
+	 * Gets the penalty parameter.
+	 * @return The penalty parameter
+	 */
+	public double getPenaltyParameter() {
+		return penaltyParameter;
+	}
 }
