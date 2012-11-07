@@ -349,9 +349,9 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor t = this.getStressBasedLoadingFunctionPotential(am, mat, cv); 
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
-		// O método getYieldGradStress(...) tem que ser reduzido pelo getActiveInternalVariablesVector(...)
+		// O mï¿½todo getYieldGradStress(...) tem que ser reduzido pelo getActiveInternalVariablesVector(...)
 		// para ser coerente com o algoritmo de retorno em relaï¿½ï¿½o ï¿½s componentes de
-		// deformação.
+		// deformaï¿½ï¿½o.
 		// Sigma12 = G*Epsilon12
 		// Tau12 = G*Gamma12
 		// onde: Gamma12 = 2*Epsilon12
@@ -844,6 +844,17 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 //		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
+	/**
+	 * @param e strain
+	 * @param am analysis model
+	 * @param mat material
+	 * @param cv constitutive variables
+	 * @param previous previous variables
+	 * @throws ReturnNotAchieved exception.
+	 */
+	public void returnMapping(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+		
+	}
 
 	/**
 	 * The method computes the unload law. // Lei de descarregamento
@@ -859,13 +870,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfPreviousVariables() { // verificar quais e quantas são as variáveis prévias do modelo 9
+	public int getNumberOfPreviousVariables() { // verificar quais e quantas sï¿½o as variï¿½veis prï¿½vias do modelo 9
 		return 9;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfVariables() { // verificar quais e quantas são as variáveis do modelo 9
+	public int getNumberOfVariables() { // verificar quais e quantas sï¿½o as variï¿½veis do modelo 9
 		return 9;
 	}
 

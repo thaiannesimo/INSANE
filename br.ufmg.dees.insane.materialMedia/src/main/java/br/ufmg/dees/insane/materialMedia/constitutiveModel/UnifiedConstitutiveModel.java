@@ -200,8 +200,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
 		IVector stress = null;
-		if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+		if (this.getFilter() instanceof SLFEPCMVonMises) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		} else if (this.getFilter() instanceof SLFEPCMLemaitre) {
+			((SLFEPCMLemaitre) this.getFilter()).returnMapping(e, am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
