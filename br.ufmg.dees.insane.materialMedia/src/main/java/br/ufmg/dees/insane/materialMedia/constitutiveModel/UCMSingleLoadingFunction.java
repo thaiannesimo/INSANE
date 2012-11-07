@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 01/11/2012, last modified November 2012
+ * @version 06/11/2012, last modified November 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -123,7 +123,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	@Override
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(cpm, mat);
-		Tensor tangentOperator = new Tensor(4);
+		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));

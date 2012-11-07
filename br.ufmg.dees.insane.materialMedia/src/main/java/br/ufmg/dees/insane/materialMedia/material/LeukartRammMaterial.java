@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 21/10/2012, last modified October 2012
+ * @version 07/11/2012, last modified November 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -145,8 +145,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		// pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
-		// pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
@@ -155,10 +153,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		// pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
-		// pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
 		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));

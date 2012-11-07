@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 06/11/2012, last modified November 2012
+ * @version 07/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -74,7 +74,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** The tangent material properties. */
 	public static final String TDAMAGE = "TDAMAGE";
 
-	/** Parameter that represents the damage threshold. */
+	/** Parameter that represents the historical variable damage. */
 	public static final String KMIC = "KMIC";
 
 	/** The tangent material properties. */
@@ -94,45 +94,38 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public void updateConstitutivesVariables(IVector eMac, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		// V-D Split of the Strain Tensor
 		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(eMac));
+		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(eMac)); // Restrito ao Modelo de Análise do tipo PlaneStress. 
 		Tensor eV = new Tensor(0);
 		eV = this.getVolumetricStrain(strainTensor, cpm);
 		Tensor eD = new Tensor(1);
 		eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
-		Tensor splitStrainTensor = new Tensor(2);
-		splitStrainTensor.setValue(1, 1, eV.getValue());
-		splitStrainTensor.setValue(2, 2, eD.getValue(1));
-		splitStrainTensor.setValue(1, 2, eD.getValue(2) / 2.0);
-		splitStrainTensor.setValue(2, 1, eD.getValue(2) / 2.0);
-		splitStrainTensor.setValue(3, 3, eD.getValue(3));
-		
 		// V-D Split of the Strain Vector
-		IVector mpIntVar = new IVector(4);
-		mpIntVar.setElement(0, splitStrainTensor.getValue(1, 1));
-		mpIntVar.setElement(1, splitStrainTensor.getValue(2, 2));
-		mpIntVar.setElement(2, splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1));
-		mpIntVar.setElement(3, splitStrainTensor.getValue(3, 3));
-		cv.put(SLFMMLeukartRamm.STRAINS, mpIntVar);
-
+		IVector splitStrain = new IVector(4);
+		splitStrain.setElement(0, eV.getValue());
+		splitStrain.setElement(1, eD.getValue(1));
+		splitStrain.setElement(2, eD.getValue(2));
+		splitStrain.setElement(3, eD.getValue(3));
+		cv.put(SLFMMLeukartRamm.STRAINS, splitStrain);
+		
 		// Computing the Equivalent Strain.
 		VDSplitEqvStrain eqvStrain = (VDSplitEqvStrain) this.getEquivalentStrain();
-		double equivalentStrain = eqvStrain.getEquivalentStrain(splitStrainTensor, mat);
+		double equivalentStrain = eqvStrain.getEquivalentStrain(splitStrain, mat);
 		cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, equivalentStrain);
 
 		// Computing the derivatives of Equivalent Strain.
-		double derEqvStrainEv = eqvStrain.getDerEqvStrainEv(splitStrainTensor, mat);
+		double derEqvStrainEv = eqvStrain.getDerEqvStrainEv(splitStrain, mat);
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, derEqvStrainEv);
-		Tensor derEqvStrainEd = eqvStrain.getDerEqvStrainEd(splitStrainTensor, mat);
+		Tensor derEqvStrainEd = eqvStrain.getDerEqvStrainEd(splitStrain, mat);
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, derEqvStrainEd);
 
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFMMLeukartRamm.KMIC);
-		double curEQVS = equivalentStrain;
-		if (curEQVS > preMaxStrain) {
-			cv.put(SLFMMLeukartRamm.KMIC, curEQVS);
+		if (preMaxStrain <= equivalentStrain) {
+			cv.put(SLFMMLeukartRamm.KMIC, equivalentStrain);
 		} else {
 			cv.put(SLFMMLeukartRamm.KMIC, preMaxStrain);
 		}
+		
 		// Computing the Evolution Damage Function.
 		this.unLoadLaw(eMac, cpm, mat, cv, previous);
 		
@@ -144,43 +137,48 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		sigmaV = eV.scale((1.0 - sDamage) * kMIC);
 		Tensor sigmaD = new Tensor(1);
 		sigmaD = eD.scale((1.0 - sDamage) * gMIC);
-		Tensor splitStressTensor = new Tensor(2);
-		splitStressTensor.setValue(1, 1, sigmaV.getValue());
-		splitStressTensor.setValue(1, 2, sigmaD.getValue(2) / 2.0);
-		splitStressTensor.setValue(2, 2, sigmaD.getValue(1));
-		splitStressTensor.setValue(2, 1, sigmaD.getValue(2) / 2.0);
-		splitStressTensor.setValue(3, 3, sigmaD.getValue(3));
-		cv.put(SLFMMLeukartRamm.STRESS_TENSOR, splitStressTensor);
+		IVector splitStress = new IVector(4);
+		splitStress.setElement(0, sigmaV.getValue());
+		splitStress.setElement(1, sigmaD.getValue(1));
+		splitStress.setElement(2, sigmaD.getValue(2));
+		splitStress.setElement(3, sigmaD.getValue(3));
+		cv.put(SLFMMLeukartRamm.STRESS, splitStress);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		// Parcel Volumetric
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-		double sVol = 0.0;
-		sVol = ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 1);
-		Tensor aux0 = (vol.scale(sVol));
+		double sigmaVol = ((IVector) cv.get(SLFMMLeukartRamm.STRESS)).getElement(0);
+		Tensor aux0 = (vol.scale(sigmaVol));
+		// Parcel Deviatoric
 		Tensor devT = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-		Tensor sDev = new Tensor(1);
-		sDev.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 2));
-		sDev.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 2) + ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 1));
-		sDev.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(3, 3));
-		Tensor aux1 = devT.pijDOTp(sDev);
-		Tensor aux2 = (aux0.add2(aux1)).scale(1.0 / (1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE))));
-		aux2.scale(-1.0);
-		return aux2;
+		Tensor sigmaDev = new Tensor(1);
+		sigmaDev.setValue(1, ((IVector) cv.get(SLFMMLeukartRamm.STRESS)).getElement(1));
+		sigmaDev.setValue(2, ((IVector) cv.get(SLFMMLeukartRamm.STRESS)).getElement(2));
+		sigmaDev.setValue(3, ((IVector) cv.get(SLFMMLeukartRamm.STRESS)).getElement(3));
+		Tensor aux1 = devT.pijDOTp(sigmaDev);
+		// Product between Parcels Volumetric and Deviatoric
+		Tensor m = (aux0.add2(aux1)).scale(1.0 / (1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE))));
+		m.scale(-1.0);
+		return m;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		Tensor n = new Tensor(2);
+		// Parcel Volumetric
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 		double derEqvStrainEv = (Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV);
+		Tensor aux0 = vol.scale(derEqvStrainEv);
+		// Parcel Deviatoric
+		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 		Tensor derEqvStrainEd = new Tensor(1);
 		derEqvStrainEd = (Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED);
-		n = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev));
+		Tensor aux1 = derEqvStrainEd.pDOTpkl(dev);
+		// Product between Parcels Volumetric and Deviatoric
+		Tensor n = aux0.add2(aux1);
 		return n;
 	}
 
@@ -189,50 +187,30 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-		if (tDamage == 0.0) {
-			h.setZero();
-		} else {
-			double dkdfiMIC = (1.0 / tDamage);
-			h.setValue(dkdfiMIC);
-		}
+//		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
+//		if (sDamage == 0.0) {
+//			h.setZero();
+//		} else {
+//			double dkdfiMIC = (1.0 / tDamage);
+			h.setValue(tDamage);
+//		}
 		return h;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		Tensor secantTensor = new Tensor(4);
+		// Parcel Volumetric
+		double kMic = ((LeukartRammMaterial) mat).getEvo();
 		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolFourthOrderInternalVariableOperator();
-		Tensor aux1 = productVol.scale(((LeukartRammMaterial) mat).getEvo());
+		Tensor aux0 = productVol.scale(kMic);
+		// Parcel Deviatoric
+		double gMic = ((LeukartRammMaterial) mat).getEdo();
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-		Tensor aux2 = (dev.pijDOTpkl(dev)).scale(((LeukartRammMaterial) mat).getEdo());
-		secantTensor = (aux1.add2(aux2)).scale(1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
+		Tensor aux1 = (dev.pijDOTpkl(dev)).scale(gMic);
+		// Product between Parcels Volumetric and Deviatoric		
+		Tensor secantTensor = (aux0.add2(aux1)).scale(1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		return secantTensor;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		double e0 = mat.getMaterialValues(Material.ELASTICITY);
-		double v = mat.getMaterialValues(Material.POISSON);
-		double lambda = (v * e0) / ((1.0 + v) * (1.0 - 2.0 * v));
-		double g = e0 / (2.0 * (1.0 + v));
-		Tensor elasticOperator = new Tensor(4);
-		Tensor delta = new Tensor(2);
-		delta.setValue(1, 1, 1.0);
-		delta.setValue(2, 2, 1.0);
-		delta.setValue(3, 3, 1.0);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						double aux = lambda * delta.getValue(i, j) * delta.getValue(k, l) + g * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k));
-						elasticOperator.setValue(i, j, k, l, aux);
-					}
-				}
-			}
-		}
-		return elasticOperator;
 	}
 	
 	/**
@@ -278,11 +256,11 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //		} else if (f <= 0.0 & deltaKmic == 0.0 & fp < 0.0) {
 //			// Unloading
 //			cvSDAMAGE = previousSDAMAGE;
-//			cvTDAMAGE = 0.0;
+//			cvTDAMAGE = previousSDAMAGE;
 //		} else if (f <= 0.0 & deltaKmic == 0.0 & fp > 0.0 & cvKmic != kappa0) {
 //			// Reloading
 //			cvSDAMAGE = previousSDAMAGE;
-//			cvTDAMAGE = 0.0;
+//			cvTDAMAGE = previousSDAMAGE;
 //		} else {
 ////			System.out.println("Tilt");
 //			cvSDAMAGE = ((Damagable) mat).getSecantDamage(cvEquivalentStrain);
@@ -341,7 +319,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
-		previous.put(SLFMMLeukartRamm.STRESS_TENSOR, new Tensor(2));
+		previous.put(SLFMMLeukartRamm.STRESS, new IVector(4));
 		previous.put(SLFMMLeukartRamm.STRAINS, new IVector(4));
 		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFMMLeukartRamm.KMIC, k0);
@@ -351,7 +329,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFMMLeukartRamm.STRESS_TENSOR, new Tensor(2));
+		cv.put(SLFMMLeukartRamm.STRESS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.STRAINS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, new Tensor(1));
@@ -368,7 +346,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		previous.put(SLFMMLeukartRamm.SDAMAGE, cv.get(SLFMMLeukartRamm.SDAMAGE));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, cv.get(SLFMMLeukartRamm.TDAMAGE));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, cv.get(SLFMMLeukartRamm.LOADING_FUNCTION));
-		previous.put(SLFMMLeukartRamm.STRESS_TENSOR, cv.get(SLFMMLeukartRamm.STRESS_TENSOR));
+		previous.put(SLFMMLeukartRamm.STRESS, cv.get(SLFMMLeukartRamm.STRESS));
 		previous.put(SLFMMLeukartRamm.STRAINS, cv.get(SLFMMLeukartRamm.STRAINS));
 	}
 }

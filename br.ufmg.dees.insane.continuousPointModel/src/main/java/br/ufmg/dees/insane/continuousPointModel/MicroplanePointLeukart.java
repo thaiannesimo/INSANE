@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 02/11/2012, last modified November 2012
+ * @version 07/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -177,41 +177,29 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
-		IVector stressVector = new IVector(6);
-		stressVector.setElement(0, stressTensor.getValue(1, 1));
-		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(3, 3));
-		stressVector.setElement(3, (stressTensor.getValue(1, 2)));
-		return stressVector;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // Verificar modo para alocação do Vetor de deformação no microplano.
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
-		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 1, eMac.getElement(1));
+		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
-//		strain.setElement(2, 2, eMac.getElement(3));
 		return strain;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a) {
-		IVector vector = new IVector(4);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(3));
-		vector.setElement(3, a.getElement(2));
-		return vector;
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
+		IVector stressVector = new IVector(4);
+		stressVector.setElement(0, stressTensor.getValue(1, 1));
+		stressVector.setElement(1, stressTensor.getValue(2, 2));
+		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
+		stressVector.setElement(3, stressTensor.getValue(3, 3));
+		return stressVector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		return null;
 	}
 }

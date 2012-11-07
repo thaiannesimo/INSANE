@@ -178,6 +178,7 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * This method is a factory of the ContinuousPointModel.
+	 * 
 	 * @param continuousPModel The label of the Continuous Point Model.
 	 * @return The Continuous Point Model.
 	 */

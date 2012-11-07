@@ -723,6 +723,7 @@ public class IVector implements Serializable, Cloneable {
 
 	/**
 	 * Modifies the value at the specified index of this vector.
+	 * 
 	 * @param index the index if the element to modify (zero indexed)
 	 * @param value the new vector element value
 	 */

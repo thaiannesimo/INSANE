@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 05/05/2005
- * @version 02/11/2012, last modified November 2012
+ * @version 07/11/2012, last modified November 2012
  */
 public class PlaneStress extends Plane implements Serializable {
 
@@ -107,11 +107,11 @@ public class PlaneStress extends Plane implements Serializable {
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
-		double gxy = e.getElement(3, 3);
+		double ex = e.getElement(0, 0); // Material.ELASTICITY
+		double vxy = e.getElement(0, 1); // Material.POISSON
+		double vyx = e.getElement(1, 0); // Material.POISSON
+		double ey = e.getElement(1, 1); // Material.ELASTICITY
+		double gxy = e.getElement(3, 3); // this.getShearModulus
 
 		double k = 1.0 / (1.0 - vxy * vyx);
 		d.setElement(0, 0, k * ex);
@@ -133,14 +133,11 @@ public class PlaneStress extends Plane implements Serializable {
 
 		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
-
 		double vyx = e.getElement(1, 0);
 		double ey = e.getElement(1, 1);
-
 		double gxy = e.getElement(3, 3);
 
 		double k = 1.0 / (1.0 - vxy * vyx);
-
 		s.setElement(0, 0, k * ex);
 		s.setElement(1, 1, k * vxy * ex);
 		s.setElement(3, 3, k * vyx * ey);
@@ -283,16 +280,6 @@ public class PlaneStress extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a) { // VER!!!
-		IVector vector = new IVector(3);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(3));
-		return vector;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IVector getInternalVariablesVector(IMatrix a, IMatrix b) { // VER!!!
 		IVector vector = new IVector(6);
 		vector.setElement(0, a.getElement(0, 0));
@@ -309,6 +296,16 @@ public class PlaneStress extends Plane implements Serializable {
 		vector.setElement(0, a.getElement(0, 0));
 		vector.setElement(1, a.getElement(1, 1));
 		vector.setElement(3, a.getElement(0, 1));
+		return vector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector reducedVector(IVector a) { // VER!!!
+		IVector vector = new IVector(3);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(3));
 		return vector;
 	}
 
