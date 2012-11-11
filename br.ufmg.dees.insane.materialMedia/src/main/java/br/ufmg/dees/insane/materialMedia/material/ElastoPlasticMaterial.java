@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  *
  * @author Jamile Fuina
  * @since 12/06/2008
+ * @version 11/11/2012, Anelize Monteiro
  */
 public abstract class ElastoPlasticMaterial extends Material {
 	
@@ -77,5 +78,12 @@ public abstract class ElastoPlasticMaterial extends Material {
 		}
 		return false;
 	}
+
+	/**
+	 * @return The Bulk Modulus - Módulo Volumétrico
+	 */
+	public abstract double getBulkModulus();
+
+
 	
 }

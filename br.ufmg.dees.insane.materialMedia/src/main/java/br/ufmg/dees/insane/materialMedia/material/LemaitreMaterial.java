@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing the Lemaitre's material.
  * @author Anelize Borges Monteiro
  * @since 03/07/2012
+ * @version 11/11/2012
  */
 public class LemaitreMaterial extends ElastoPlasticMaterial {
 
@@ -44,9 +45,9 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
 	//According to Neto (2008), the damage evolution constants r and s can be identified by integrating 
 	//the damage evolution law for particular cases of (constant) stress triaxiality rate as described
-	//in section 7.4 of Lemaitre and Chaboche (1990) >>> Mechanics of Solid Materials.
-	public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
-	public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
+	//in section 7.4 of the book Mechanics of Solid Materials (Lemaitre and Chaboche, 1990).
+	public static final String CONSTANT_R = "r"; 
+	public static final String CONSTANT_S = "s"; 
 
 	/**
 	 * It constructs a Lemaitre's material and sets its type to "Lemaitre".
@@ -55,6 +56,15 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		this.setLabel("LemaitreMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 	}
+	
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico 
+		double bulkModulus =  this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
+		return bulkModulus;
+	}
+
 
 	/**
 	 * Constructs a Lemaitre's material and sets its type to "LemaitreMaterial";
@@ -66,10 +76,11 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	 * @param hardening hardening
 	 * @param ni ni
 	 * @param fy fy
-	 * @param r 
-	 * @param s 
+	 * @param r Constant
+	 * @param s Constant
+	 * @param g Shear Modulus 
 	 */
-	public LemaitreMaterial(double elast, double hardening, double ni, double fy, double r, double s) {
+	public LemaitreMaterial(double elast, double hardening, double ni, double fy, double r, double s, double g) {
 		this.setLabel("Lemaitre");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elast); // general parameter
@@ -78,6 +89,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy); //general parameter
 		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); // specific material parameter
 		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); // specific material parameter
+		this.setMaterialValues(Material.SHEAR_MODULUS, g);
 
 	}
 

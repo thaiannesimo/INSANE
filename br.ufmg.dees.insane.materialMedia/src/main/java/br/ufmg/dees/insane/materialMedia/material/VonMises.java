@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing Material's Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 04/10/2005, last modified June 2008
+ * @version 11/11/2012, Anelize Monteiro
  */
 public class VonMises extends ElastoPlasticMaterial {
 
@@ -374,5 +375,10 @@ public class VonMises extends ElastoPlasticMaterial {
 		return false;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico
+		return 0;
+	}
 
 }
