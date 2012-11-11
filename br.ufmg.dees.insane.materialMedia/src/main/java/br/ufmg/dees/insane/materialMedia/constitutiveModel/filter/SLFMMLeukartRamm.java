@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 11/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -304,7 +304,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfVariables() {
-		return 19;
+		return 17;
 	}
 
 	/** {@inheritDoc} */
@@ -334,8 +334,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(SLFMMLeukartRamm.STRAINS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, new Tensor(1));
-		cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables()));
-		cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables()));
+//		cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables())); // Estava inicializando as chaves IVAR e DIVAR com tamanho 4.
+//		cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
