@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 07/11/2012, last modified November 2012
+ * @version 09/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -177,24 +177,15 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // Verificar modo para alocação do Vetor de deformação no microplano.
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
 		IMatrix strain = new IMatrix(3, 3);
 		strain.setElement(0, 0, eMac.getElement(0));
 		strain.setElement(1, 1, eMac.getElement(1));
 		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
+//		strain.setElement(0, 1, eMac.getElement(2));
+//		strain.setElement(1, 0, eMac.getElement(2));
 		return strain;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
-		IVector stressVector = new IVector(4);
-		stressVector.setElement(0, stressTensor.getValue(1, 1));
-		stressVector.setElement(1, stressTensor.getValue(2, 2));
-		stressVector.setElement(2, stressTensor.getValue(1, 2) + stressTensor.getValue(2, 1));
-		stressVector.setElement(3, stressTensor.getValue(3, 3));
-		return stressVector;
 	}
 	
 	/** {@inheritDoc} */

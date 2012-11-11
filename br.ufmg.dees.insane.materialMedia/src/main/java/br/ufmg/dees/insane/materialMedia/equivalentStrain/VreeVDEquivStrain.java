@@ -138,9 +138,9 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		if (eD.getValue(1) == 0.0 & eD.getValue(2) == 0.0 & eD.getValue(3) == 0.0 | eV == 0.0) {
 			aux3.setZero();
 		} else {
-			Tensor aux1 = eD.scale(3.0 * k2);
+			Tensor aux1 = eD.scale2(3.0 * k2);
 			double aux2 = this.getEquivalentStrain(splitStrain, mat) - 3.0 * k0k1 * eV;
-			aux3 = aux1.scale(1.0 / (2.0 * aux2));
+			aux3 = aux1.scale2(1.0 / (2.0 * aux2));
 		}
 		return aux3;
 	}

@@ -35,9 +35,10 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a Microplane as a Material Point.
+ * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
- * @version 30/09/2012, last modified September 2012
+ * @version 09/11/2012, last modified November 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
@@ -168,10 +169,10 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
 	/** {@inheritDoc} */
 	@Override
-	public void init() { /////////// VER?????????????????????
+	public void init() {
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
-		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this); // Está especializada para MicroplaneConstModel!!! Ver????
+		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
 		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.MICROPLANE, this);
 		this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
 	}

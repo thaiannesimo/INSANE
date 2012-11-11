@@ -141,15 +141,15 @@ public abstract class ContinuousPointModel {
 	 */
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 	
-	/**
-	 * This method return the Dual Internal Variables Vector.
-	 * 
-	 * @param stress The internal variable tensor.
-	 * @return The active dual internal variable vector.
-	 */
-	public IVector getActiveDualInternalVariablesVector(Tensor stress) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
+//	/**
+//	 * This method return the Dual Internal Variables Vector.
+//	 * 
+//	 * @param stress The internal variable tensor.
+//	 * @return The active dual internal variable vector.
+//	 */
+//	public IVector getActiveDualInternalVariablesVector(Tensor stress) {
+//		throw new UnsupportedOperationException("Operation not supported");
+//	}
 	
 	/**
 	 * This method active the Internal Variables Vector.
