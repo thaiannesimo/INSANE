@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 11/11/2012, last modified November 2012
+ * @version 12/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -235,7 +235,9 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
-			mp.getCm().mountDualInternalVariableVector(eMac, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariablesMap(), mp.getPreviousVariablesMap());		
+			mp.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.NORMAL, mp.getNormal());
+			((UnifiedConstitutiveModel) mp.getCm()).getFilter().updateConstitutivesVariables(eMac, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables(), mp.getPreviousVariables());
+//			mp.getCm().mountDualInternalVariableVector(eMac, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariablesMap(), mp.getPreviousVariablesMap());		
 		}
 		IVector stressVector = this.mountCs().mul(eMac);
 		Representation repr = this.getRepresentation();

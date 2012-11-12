@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 11/11/2012, last modified November 2012
+ * @version 12/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -79,9 +79,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 	/** The tangent material properties. */
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
-
-//	/** The value of used zero to verify the loading.*/
-//	private final double zero = 1.0e-10;
 	
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
@@ -131,12 +128,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		
 		// V-D Split of the Stress Tensor
 		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
-		double gMIC = ((LeukartRammMaterial) mat).getEdo();
+		double eVo = ((LeukartRammMaterial) mat).getEvo();
+		double eDo = ((LeukartRammMaterial) mat).getEdo();
 		Tensor sigmaV = new Tensor(0);
-		sigmaV = eV.scale2((1.0 - sDamage) * kMIC);
+		sigmaV = eV.scale2((1.0 - sDamage) * eVo);
 		Tensor sigmaD = new Tensor(1);
-		sigmaD = eD.scale2((1.0 - sDamage) * gMIC);
+		sigmaD = eD.scale2((1.0 - sDamage) * eDo);
 		IVector splitStress = new IVector(4);
 		splitStress.setElement(0, sigmaV.getValue());
 		splitStress.setElement(1, sigmaD.getValue(1));
@@ -282,7 +279,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 //			cv.put(SLFMMLeukartRamm.SDAMAGE, (Double) 0.0);
 //		} else if (deltaKmic > 0.0) {
 //			cv.put(SLFMMLeukartRamm.SDAMAGE, ((Damagable) mat).getSecantDamage(cvEquivStrain));
-//		} else if (Math.abs(deltaKmic) <= (Double) this.zero) {
+//		} else if (Math.abs(deltaKmic) <= (Double) 1.0e-10) {
 //			cv.put(SLFMMLeukartRamm.SDAMAGE, previous.get(SLFMMLeukartRamm.SDAMAGE));
 //		}
 //		double[] dv = new double[1];
@@ -334,8 +331,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(SLFMMLeukartRamm.STRAINS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, new Tensor(1));
-//		cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables())); // Estava inicializando as chaves IVAR e DIVAR com tamanho 4.
-//		cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
