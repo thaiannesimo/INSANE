@@ -58,7 +58,9 @@ public class InfluenceLineVisualizable implements Visualizable, Serializable {
 	private int diagramSize = 10;
 	private float width = 1.0f;
 	private boolean isDiagramOnOff = false;
-
+	private String elementLabel = "";
+	private double sectionCoord = 0.0; 
+	
 	/**
 	 * The class constructor.
 	 */
@@ -343,6 +345,34 @@ public class InfluenceLineVisualizable implements Visualizable, Serializable {
 	 */
 	public void setFillOn(boolean isFillOn) {
 		this.isFillOn = isFillOn;
+	}
+
+	/** Used in influence line.
+	 * @return element label.
+	 */
+	public String getElementLabel() {
+		return elementLabel;
+	}
+
+	/** Used in influence line.
+	 * @param elementLabel element label
+	 */
+	public void setElementLabel(String elementLabel) {
+		this.elementLabel = elementLabel;
+	}
+
+	/** Used in influence line.
+	 * @return section coord
+	 */
+	public double getSectionCoord() {
+		return sectionCoord;
+	}
+
+	/** Used in influence line.
+	 * @param sectionCoord section coord
+	 */
+	public void setSectionCoord(double sectionCoord) {
+		this.sectionCoord = sectionCoord;
 	}
 
 }

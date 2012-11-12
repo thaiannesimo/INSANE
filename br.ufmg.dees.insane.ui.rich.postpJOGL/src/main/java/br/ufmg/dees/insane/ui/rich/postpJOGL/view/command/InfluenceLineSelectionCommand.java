@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import javax.swing.JOptionPane;
 
@@ -78,7 +79,19 @@ public class InfluenceLineSelectionCommand implements Command {
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
 			}
+			
+			@SuppressWarnings("unchecked")
+			HashMap<String, String[]> sectionsMap = (HashMap<String, String[]>) this.getModel().getValue("InfluenceLineSections");
+			String[] keysElmLabelsString = new String[sectionsMap.size()];
+			for (int k = 0; k < sectionsMap.size(); k++) {
+				keysElmLabelsString[k] = (String) sectionsMap.keySet().toArray()[k];
+			}
+			
+			
+			
 			InfluenceLineSelectionDialog dlg = new InfluenceLineSelectionDialog(parent, keysString);
+			dlg.setSectionsMap(sectionsMap);
+			dlg.setKeysElmLabelsList(keysElmLabelsString);
 			dlg.setPostpModel(this.postpModel);
 		} else {
 			String message = "Select a Frame!";

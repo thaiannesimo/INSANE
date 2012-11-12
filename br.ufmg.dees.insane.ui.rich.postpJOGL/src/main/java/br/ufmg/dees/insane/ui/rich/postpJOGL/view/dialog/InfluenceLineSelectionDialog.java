@@ -33,9 +33,11 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import javax.swing.AbstractListModel;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -61,30 +63,36 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
  * @author Samuel Silva Penna.
- *
+ * 
  */
 public class InfluenceLineSelectionDialog extends JFrame {
-	
+
 	private static final long serialVersionUID = 1L;
 
-//	private ResourceBundle bundle;
+	// private ResourceBundle bundle;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private HalfEdgeDataStructure model;
 	private DiagramVisualizable visualizable;
 	private GeneralInternalInterfacePostpJOGL intFrame;
-	private String[] keysList;
+	private String[] keysEffortsList;
+	private String[] keysElmLabelsList;
+	private String[] keysNodesList;
+	private String[] keysSectionsList;
+	private HashMap<String, String[]> sectionsMap = new HashMap<String, String[]>();
 	private int pixelSize;
 	private InnerListInfluenceLineModel listModel = new InnerListInfluenceLineModel();
-	
-	
+	private final JComboBox<String> comboBox3 = new JComboBox<String>();
+	private final JComboBox<Double> comboBox4 = new JComboBox<Double>();
+
 	private final JPanel panel = new JPanel();
 	private JList<Object> valuesList;
-	private JList<Object> selectedValuesList; 
+	private JList<Object> selectedValuesList;
 	private JCheckBox openNewWindowJCheckBox;
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
@@ -95,14 +103,16 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		visualizable = this.state.getDiagramViewState();
 		this.setTitle("Influence Line View Dialog");
-		this.keysList = new String[keys.length + 1];
-		for (int i = 0; i < this.keysList.length - 1; i++) {
-			this.keysList[i] = keys[i];
+		this.keysEffortsList = new String[keys.length + 1];
+		for (int i = 0; i < this.keysEffortsList.length - 1; i++) {
+			this.keysEffortsList[i] = keys[i];
 		}
-		this.keysList[keysList.length - 1] = "";
+		this.keysEffortsList[keysEffortsList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
-//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+		// this.bundle =
+		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
+		// parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 			public void run() {
 				initComponents();
@@ -110,33 +120,34 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			}
 		}).start();
 	}
-	
+
 	/**
 	 * Create the frame.
 	 */
 	public InfluenceLineSelectionDialog() {
 		initComponents();
 	}
-	
+
 	/**
 	 * Initializes the dialog.
 	 */
 	/**
 	 * 
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private void initComponents() {
 		Dimension dim = new Dimension(519, 356);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
-		
+
 		setResizable(false);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 519, 354);
 		getContentPane().add(panel, BorderLayout.CENTER);
 		panel.setLayout(null);
-		
+
 		JButton btnCopy = new JButton("Copy >>");
 		btnCopy.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnCopy.setBounds(198, 23, 117, 25);
@@ -166,7 +177,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			}
 		});
 		panel.add(btnReset);
-		
+
 		JButton btnReplace = new JButton("Replace");
 		btnReplace.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnReplace.setBounds(198, 134, 117, 25);
@@ -194,7 +205,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		panel1.setLayout(new BorderLayout(0, 0));
 
 		JScrollPane valueListScrollPane = new JScrollPane();
-		valuesList = new JList<Object>(keysList);
+		valuesList = new JList<Object>(keysEffortsList);
 		valuesList.setBackground(new Color(0, 0, 0));
 		valuesList.setForeground(new Color(0, 255, 0));
 		valueListScrollPane.setViewportView(valuesList);
@@ -225,15 +236,23 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		panel.add(panel3);
 		panel3.setLayout(null);
 
-		JComboBox<String> comboBox3 = new JComboBox<String>();
-		comboBox3.setFont(new Font("Dialog", Font.PLAIN, 12));
-		comboBox3.setBounds(101, 34, 73, 24);
-		panel3.add(comboBox3);
-
-		JComboBox<String> comboBox4 = new JComboBox<String>();
 		comboBox4.setFont(new Font("Dialog", Font.PLAIN, 12));
 		comboBox4.setBounds(8, 34, 73, 24);
+		comboBox4.setModel(new DefaultComboBoxModel(keysElmLabelsList));
+		comboBox4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String label = (String) comboBox4.getSelectedItem();
+				String[] sections = sectionsMap.get(label);
+				comboBox3.setModel(new DefaultComboBoxModel(sections));
+			}
+		});
 		panel3.add(comboBox4);
+
+		comboBox3.setFont(new Font("Dialog", Font.PLAIN, 12));
+		comboBox3.setBounds(101, 34, 73, 24);
+		comboBox4.setSelectedIndex(0);
+		comboBox3.setModel(new DefaultComboBoxModel(sectionsMap.get((String) comboBox4.getSelectedItem())));
+		panel3.add(comboBox3);
 
 		JCheckBox checkBox = new JCheckBox("Internal Values");
 		checkBox.setFont(new Font("Dialog", Font.PLAIN, 12));
@@ -274,7 +293,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		influenceLineScaleSliderder.setValue(visualizable.getDiagramSize());
 		influenceLineScaleSliderder.setBounds(8, 25, 155, 16);
 		panel5.add(influenceLineScaleSliderder);
-		
+
 		JButton btnOk = new JButton("Ok");
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent evt) {
@@ -285,7 +304,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		btnOk.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnOk.setBounds(259, 285, 117, 25);
 		panel.add(btnOk);
-		
+
 		JButton btnCancel = new JButton("cancel");
 		btnCancel.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent evt) {
@@ -295,25 +314,25 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		btnCancel.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnCancel.setBounds(382, 285, 117, 25);
 		panel.add(btnCancel);
-		
+
 		pack();
 		this.setVisible(true);
 		this.repaint();
 	}
-	
+
 	/**
 	 * Sets the inicial dialog values.
 	 */
 	private void setUp() {
-//		this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
-//		this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
-//		if (visualizable.getKeyValues().size() != 0) {
-//			this.listModel = new InnerListInfluenceLineModel();
-//			listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
-//			this.selectedValuesList.setModel(this.listModel);
-//		}
+		// this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
+		// this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
+		// if (visualizable.getKeyValues().size() != 0) {
+		// this.listModel = new InnerListInfluenceLineModel();
+		// listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
+		// this.selectedValuesList.setModel(this.listModel);
+		// }
 	}
-	
+
 	/**
 	 * Close the dialog.
 	 */
@@ -384,14 +403,15 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.model);
-			//intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+			// intFrame.setModel(((StepPostp)
+			// this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
 
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
-			
+
 			visualizable.setIsOn(true);
 			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
@@ -401,6 +421,9 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 
+			visualizable.setElementLabel((String) comboBox4.getSelectedItem());
+			visualizable.setSectionCoord(Double.parseDouble((String) comboBox3.getSelectedItem()));
+			
 			visualizable.setIsOn(true);
 			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
@@ -408,9 +431,10 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		}
 	}
-	
+
 	/**
 	 * The method return the postpModel.
+	 * 
 	 * @return the postpModel.
 	 */
 	public PostpModel getPostpModel() {
@@ -419,16 +443,75 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
 	/**
 	 * Set the postpModel to postpModel.
+	 * 
 	 * @param postpModel the postpModel to set
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
-	
+
+	/**
+	 * @return Labels of elements which contains at least one sections of interest.
+	 */
+	public String[] getKeysElmLabelsList() {
+		return keysElmLabelsList;
+	}
+
+	/**
+	 * Sets labels of elements which contains at least one sections of interest.
+	 * @param keysElmLabelsList labels list.
+	 */
+	public void setKeysElmLabelsList(String[] keysElmLabelsList) {
+		this.keysElmLabelsList = keysElmLabelsList;
+	}
+
+	/**
+	 * @return Nodes labels list.
+	 */
+	public String[] getKeysNodesList() {
+		return keysNodesList;
+	}
+
+	/**
+	 * @param keysNodesList nodes labels list
+	 */
+	public void setKeysNodesList(String[] keysNodesList) {
+		this.keysNodesList = keysNodesList;
+	}
+
+	/**
+	 * @return Sections of interest.
+	 */
+	public String[] getKeysSectionsList() {
+		return keysSectionsList;
+	}
+
+	/**
+	 * @param keysSectionsList sections.
+	 */
+	public void setKeysSectionsList(String[] keysSectionsList) {
+		this.keysSectionsList = keysSectionsList;
+	}
+
+	/**
+	 * @return sections map.
+	 */
+	public HashMap<String, String[]> getSectionsMap() {
+		return sectionsMap;
+	}
+
+	/**
+	 * @param sectionMap sections map.
+	 */
+	public void setSectionsMap(HashMap<String, String[]> sectionMap) {
+		this.sectionsMap = sectionMap;
+	}
+
 }
 
 /**
  * A class to specialize a abstract list.
+ * 
  * @author Samuel Silva Penna
  */
 class InnerListInfluenceLineModel extends AbstractListModel<Object> {
@@ -439,6 +522,7 @@ class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param strings strings.
 	 */
 	public InnerListInfluenceLineModel(String[] strings) {
@@ -524,6 +608,7 @@ class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 
 	/**
 	 * The method return the strings.
+	 * 
 	 * @return the strings.
 	 */
 	public String[] getStrings() {
@@ -532,6 +617,7 @@ class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 
 	/**
 	 * Set the strings to strings.
+	 * 
 	 * @param strings the strings to set
 	 */
 	public void setStrings(String[] strings) {
@@ -539,4 +625,3 @@ class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 	}
 
 }
-

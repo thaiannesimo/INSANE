@@ -291,12 +291,36 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			// Read "<CurrentPath ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "CurrentPath"));
 			if (!(xmlElement == null)) {
-
 				String aux = xmlElement.getAttributeValue(new QName(null, "elmLabel"));
 				heModel.setValue("CurrentPath-Element", aux.trim());
 				aux = xmlElement.getAttributeValue(new QName(null, "loadingCoord"));
 				heModel.setValue("CurrentPath-LoadingCoord", Double.parseDouble(aux.trim()));
 			}
+			
+			// Read "<ElementSectionsList ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ElementSectionsList"));
+			Iterator<OMElement> elementSectionsListIter = xmlElement.getChildElements();
+			HashMap<String, String[]> sectionsMap = new HashMap<String, String[]>();
+			while (elementSectionsListIter.hasNext()) {
+				OMElement isNode = elementSectionsListIter.next();
+				if (!(isNode == null) && (isNode.getLocalName().trim().equals("ElementSections"))) {
+					String elementLabel = isNode.getAttributeValue(new QName(null, "elmLabel"));
+					
+					OMElement positionElement = isNode.getFirstChildWithName(new QName(ns, "PositionSections"));
+					
+					text = positionElement.getText().trim();
+					StringTokenizer stk = new StringTokenizer(text, " ");
+					int cont = stk.countTokens();
+					String[] sections = new String[cont];
+					for (int i = 0; i < cont; i++) {
+						sections[i] = stk.nextToken();
+					}
+					sectionsMap.put(elementLabel, sections);
+					heModel.setValue("InfluenceLineSections", sectionsMap);
+				}
+			
+			
+				}
 
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));

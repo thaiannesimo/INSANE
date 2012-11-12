@@ -106,8 +106,8 @@ public class InfluenceLineComposer implements Composable {
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
 
-		String element = "3";
-		double xs = 2.1;
+		String element = influenceLineVisualizable.getElementLabel();
+		double xs = influenceLineVisualizable.getSectionCoord();
 		double ys = 0.0;
 
 		for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
@@ -139,7 +139,7 @@ public class InfluenceLineComposer implements Composable {
 
 				for (int j = 0; j < diagram.getPointsList().size(); j++) {
 					IPoint3d p = diagram.getPointsList().get(j);
-					if (Math.abs(p.getX() - xs) < 0.0001) {
+					if (Math.abs(p.getX() - xs) < 0.01) {
 						ys = p.getY();
 						IPoint3d newP = new IPoint3d(x, ys, 0.0);
 						influenceLine[index].add(newP);
