@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing Leukart's material.
- * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
+ * @author Jamile Fuina
  * @since 15/04/2008
  * @version 18/10/2012, last modified October 2012
  */

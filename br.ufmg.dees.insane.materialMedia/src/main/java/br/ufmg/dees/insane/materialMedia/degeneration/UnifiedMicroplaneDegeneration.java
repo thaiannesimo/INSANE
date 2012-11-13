@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 12/11/2012, last modified November 2012
+ * @version 13/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -196,9 +196,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			aux.add(aux2);
 		}
 		Tensor aux3 = aux.scale2(factor);
-		cs = repr.getAnalysisModel().reduceToMatrix(aux3);
-//		IMatrix aux4 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux3.getTensor());
-//		cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
+		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
+		cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return cs;
 	}
 
@@ -218,11 +217,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			aux.add(aux2);
 		}
 		Tensor aux3 = aux.scale2(factor);
-		ct = repr.getAnalysisModel().reduceToMatrix(aux3);
-
-//		IMatrix aux4 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux3.getTensor());
-//		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
-
+		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
+		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 //		IMatrix aux4 = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).getFourthOrderTensorToMatrix6x6(aux3);
 //		IMatrix aux5 = repr.getAnalysisModel().reducedDualInternalVariablesOperator(aux4);
 //		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux5, this.getGeometricProperties());
@@ -237,7 +233,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			mp.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.NORMAL, mp.getNormal());
 			((UnifiedConstitutiveModel) mp.getCm()).getFilter().updateConstitutivesVariables(eMac, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables(), mp.getPreviousVariables());
-//			mp.getCm().mountDualInternalVariableVector(eMac, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariablesMap(), mp.getPreviousVariablesMap());		
 		}
 		IVector stressVector = this.mountCs().mul(eMac);
 		Representation repr = this.getRepresentation();
