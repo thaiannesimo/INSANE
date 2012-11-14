@@ -44,11 +44,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertexFace;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -259,18 +259,18 @@ public class MeshJOGLController extends ControllerJOGL {
 		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
 
 		if (obj instanceof Vertex) {
-			OpEulerKV op1 = new OpEulerKV(mdlDataStructure);
+			DeleteVertex op1 = new DeleteVertex(mdlDataStructure);
 			op1.removeVertex((Vertex) obj);
 
 		}
 
 		if (obj instanceof Edge) {
-			OpEulerKE op2 = new OpEulerKE(mdlDataStructure);
+			DeleteEdge op2 = new DeleteEdge(mdlDataStructure);
 			op2.removeEdge((Edge) obj);
 		}
 
 		if (obj instanceof Face) {
-			OpEulerKF op3 = new OpEulerKF(mdlDataStructure);
+			DeleteFace op3 = new DeleteFace(mdlDataStructure);
 			op3.removeFace((Face) obj);
 		}
 
@@ -299,7 +299,7 @@ public class MeshJOGLController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					OpEulerKVF opKVF = new OpEulerKVF(this.getDataStructure());
+					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}

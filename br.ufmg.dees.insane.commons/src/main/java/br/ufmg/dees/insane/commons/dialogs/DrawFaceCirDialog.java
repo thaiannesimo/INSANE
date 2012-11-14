@@ -53,12 +53,12 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -399,7 +399,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 				center = new IPoint3d(coordX, coordY, coordZ); 
 
 				if ((center != null) & (ray != 0)) {
-					EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
+					ConstructVertex opMVc = new ConstructVertex(dataStructure);
 					opMVc.addVertex(center);
 					
 					dataStructure.getVertex(center).setCtrlVertex(true);
@@ -603,7 +603,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		IPoint3d p = new IPoint3d();
 		if (pos == 0) {
 			p.setX(center.getX() + ray);
@@ -630,7 +630,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		Circle curve = new Circle(center, p);
 		Vertex vertex = dataStructure.getVerticesList().getLast();
 		
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, curve);
 		
 		this.edge = dataStructure.getEdgesList().getLast();
@@ -668,7 +668,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 			heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
 			
 			if (dataStructure.verifyFaceHE(heList)) {
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				ConstructFace opMF = new ConstructFace(dataStructure);
 				opMF.addFace(heList);
 				
 				dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);

@@ -51,11 +51,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -438,7 +438,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 			coefZ = -1;
 		}
 
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 		// Creates the dome
 		double dangV = (Math.toRadians(angleVer)) / (subTropic);
@@ -456,7 +456,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 
 		for (int i = 1; i <= subTropic; i++) {
 			for (int j = 1; j <= subMeridian; j++) {
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				IPoint3d p1 = new IPoint3d(x + ray * Math.cos(dangV + auxDangV) * Math.cos(dangH), y + ray * Math.cos(dangV + auxDangV) * Math.sin(dangH), z + coefZ * ray * Math.sin(dangV + auxDangV));
 				IPoint3d p2 = new IPoint3d(x + ray * Math.cos(dangV) * Math.cos(dangH), y + ray * Math.cos(dangV) * Math.sin(dangH), z + coefZ * ray * Math.sin(dangV));
 				IPoint3d p3 = new IPoint3d(x + ray * Math.cos(dangV) * Math.cos(dangH + auxDangH), y + ray * Math.cos(dangV) * Math.sin(dangH + auxDangH), z + coefZ * ray * Math.sin(dangV));
@@ -479,7 +479,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 				if ((i == 1) & (j == 1)) {
 
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(p1);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {

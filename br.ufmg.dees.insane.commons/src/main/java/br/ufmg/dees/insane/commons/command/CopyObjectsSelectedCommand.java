@@ -35,15 +35,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -188,7 +188,7 @@ public class CopyObjectsSelectedCommand implements Command {
 
 		IPoint3d coords = new IPoint3d(x, y, z);
 
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		opMV.addVertex(coords);
 		newV = opMV.getVertex();
 
@@ -232,7 +232,7 @@ public class CopyObjectsSelectedCommand implements Command {
 				end = copyVertex(e.getVEnd().getId());
 			}
 			// make a new straight edge
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end);
 			edge = dataStructure.getEdgesList().getLast();
 		} else if (curve instanceof Circle) {
@@ -252,7 +252,7 @@ public class CopyObjectsSelectedCommand implements Command {
 			}
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, start, center, circle);
 			edge = dataStructure.getEdgesList().getLast();
 		} else if (curve instanceof Arc) {
@@ -280,7 +280,7 @@ public class CopyObjectsSelectedCommand implements Command {
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, center, arc);
 			edge = dataStructure.getEdgesList().getLast();
 		} else if (curve instanceof QuadraticCurve) {
@@ -307,7 +307,7 @@ public class CopyObjectsSelectedCommand implements Command {
 			}
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, control, null, quad);
 			edge = dataStructure.getEdgesList().getLast();
 		} else if (curve instanceof CubicCurve) {
@@ -341,7 +341,7 @@ public class CopyObjectsSelectedCommand implements Command {
 			}
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, control1, control2, cubic);
 			edge = dataStructure.getEdgesList().getLast();
 		}
@@ -397,7 +397,7 @@ public class CopyObjectsSelectedCommand implements Command {
 			// composing the face
 			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 			if (i == 0) { // if external loop, create new face
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				ConstructFace opMF = new ConstructFace(dataStructure);
 				opMF.addFace(heList);
 				if (isCircle) {
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
@@ -424,11 +424,11 @@ public class CopyObjectsSelectedCommand implements Command {
 
 				} else {			
 
-					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					ConstructFace opMF = new ConstructFace(dataStructure);
 					opMF.addFace(heList);
 					Face faceHole = dataStructure.getFacesList().getLast();			
 
-					EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+					CreateHole opKFME = new CreateHole(dataStructure);
 					opKFME.makeHole(face, faceHole);
 
 				}

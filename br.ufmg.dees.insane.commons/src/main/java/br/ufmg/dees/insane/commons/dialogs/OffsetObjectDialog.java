@@ -53,15 +53,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -396,7 +396,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 				IPoint3d p = new IPoint3d(x, y, z);
 
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(p);
 
 				if (v.isCtrlVertex()) {
@@ -434,7 +434,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(e.getVEnd());
 			// make a new straight edge
 			for (int k = 0; k < numberOfCopies; k++) {
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				// opME.addEdge(start, end);
 				opME.addEdge(vertexStart.get(k), vertexEnd.get(k));
 			}
@@ -449,7 +449,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			// make a new circle
 			for (int k = 0; k < numberOfCopies; k++) {
 				Circle circle = new Circle(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(vertexStart.get(k), vertexStart.get(k), vertexCenter.get(k), circle);
 			}
 
@@ -467,7 +467,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			for (int k = 0; k < numberOfCopies; k++) {
 				IPoint3d aux = new IPoint3d(vertexCenter.get(k).getCoords().getX() + 10, vertexCenter.get(k).getCoords().getY(), vertexCenter.get(k).getCoords().getZ());
 				Arc arc = new Arc(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords(), vertexEnd.get(k).getCoords(), aux);
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexCenter.get(k), arc);
 			}
 
@@ -484,7 +484,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			// make a new quadratic curve
 			for (int k = 0; k < numberOfCopies; k++) {
 				QuadraticCurve quad = new QuadraticCurve(vertexStart.get(k).getCoords(), vertexControl.get(k).getCoords(), vertexEnd.get(k).getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(vertexStart.get(k), vertexEnd.get(k), vertexControl.get(k), null, quad);
 			}
 
@@ -505,7 +505,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 			for (int i = 0; i < numberOfCopies; i++) {
 				CubicCurve cubic = new CubicCurve(vertexStart.get(i).getCoords(), vertexControl1.get(i).getCoords(), vertexControl2.get(i).getCoords(), vertexEnd.get(i).getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(vertexStart.get(i), vertexEnd.get(i), vertexControl1.get(i), vertexControl2.get(i), cubic);
 			}
 		}
@@ -545,7 +545,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		IPoint3d p = new IPoint3d(x, y, z);
 
 		if (dataStructure.getVertex(p) == null) {
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			opMV.addVertex(p);
 
 			if (v.isCtrlVertex()) {
@@ -582,7 +582,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			Vertex end = this.offsetVertex2(e.getVEnd());
 			this.verticesList.remove((Vertex) e.getVEnd());
 			// make a new straight edge
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end);
 			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
@@ -597,7 +597,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, start, circle);
 			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
@@ -616,7 +616,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, arc);
 			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
@@ -634,7 +634,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, quad);
 			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
@@ -658,7 +658,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, cubic);
 			edge = opME.getEdge();
 		}
@@ -724,7 +724,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			// composing the face
 			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 			if (i == 0) { // if external loop, create new face
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				ConstructFace opMF = new ConstructFace(dataStructure);
 				opMF.addFace(heList);
 				if (isCircle) {
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
@@ -744,11 +744,11 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 				} else {
 
-					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					ConstructFace opMF = new ConstructFace(dataStructure);
 					opMF.addFace(heList);
 					Face faceHole = dataStructure.getFacesList().getLast();
 
-					EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+					CreateHole opKFME = new CreateHole(dataStructure);
 					opKFME.makeHole(face, faceHole);
 
 				}

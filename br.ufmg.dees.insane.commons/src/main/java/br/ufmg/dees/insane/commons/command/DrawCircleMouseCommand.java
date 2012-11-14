@@ -32,11 +32,11 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -119,7 +119,7 @@ public class DrawCircleMouseCommand implements Command {
 			}
 
 			if (!aux) {
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 
 				if (clicks == 1) {
@@ -133,7 +133,7 @@ public class DrawCircleMouseCommand implements Command {
 		} else {
 
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				if (clicks == 1) {
 					center = dataStructure.getVerticesList().getLast();
@@ -152,7 +152,7 @@ public class DrawCircleMouseCommand implements Command {
 					}
 				}
 
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				if (clicks == 1) {
 					center = dataStructure.getVerticesList().getLast();
@@ -199,7 +199,7 @@ public class DrawCircleMouseCommand implements Command {
 
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, center, curve);
 		controller.setDataStructure(dataStructure);
 		da.recompose();

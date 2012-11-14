@@ -34,12 +34,12 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -112,7 +112,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
 				
@@ -131,7 +131,7 @@ public class DrawFaceCirMouseCommand implements Command {
 					}	
 				}
 			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
 
@@ -203,12 +203,12 @@ public class DrawFaceCirMouseCommand implements Command {
 		
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v, v, curve);
 				
 		Edge edge = dataStructure.getEdgesList().getLast();
 				
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addCircularFace(edge);
 		
 		controller.setDataStructure(dataStructure);

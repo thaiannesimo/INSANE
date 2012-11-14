@@ -51,11 +51,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -295,7 +295,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
 				if ((v1Coords.getX() != v2Coords.getX()) & (v1Coords.getY() != v2Coords.getY()) & (subHorizontal > 0) & (subVertical > 0)) {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(v1Coords);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -305,7 +305,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 						}
 					}
 					if (dataStructure.verifyVertex(v1Coords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(v1Coords);
 						v1 = dataStructure.getVerticesList().getLast();
 					} else {
@@ -319,7 +319,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 					}
 
 					if (dataStructure.verifyVertex(v2Coords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(v2Coords);
 						v2 = dataStructure.getVerticesList().getLast();
 					} else {
@@ -384,8 +384,8 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
 					// Creates the vertices of the rectangles of the wall.
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					EulerOperatorME opME = new EulerOperatorME(dataStructure);
+					ConstructVertex opMV = new ConstructVertex(dataStructure);
+					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
 					Vertex a1, a2, a3, a4;
 

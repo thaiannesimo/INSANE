@@ -48,11 +48,11 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -324,9 +324,9 @@ public class DrawHoweTrussDialog extends JDialog implements ActionListener {
 		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
 		// creates the planar subdivision before the loop
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(vCoords);
 		} else {
 			opMV.addVertex(vCoords);
@@ -339,7 +339,7 @@ public class DrawHoweTrussDialog extends JDialog implements ActionListener {
 		}
 
 		// Create the truss
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		double dy = height / (sub / 2);
 		double dx = length / sub;
 

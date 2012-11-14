@@ -29,8 +29,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -77,7 +77,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 		
 		// Generates the points
 						
-		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
+		ConstructVertex mv = new ConstructVertex(this.getDataStructure());
 		for (int i = 0; i < pointList.size(); i++) {
 			mv.addVertex(pointList.get(i));
 		}

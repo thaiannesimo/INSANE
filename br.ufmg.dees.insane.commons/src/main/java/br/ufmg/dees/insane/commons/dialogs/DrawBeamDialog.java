@@ -51,11 +51,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -376,12 +376,12 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 								dataStructure.getPlanarSubdivision().getEdgeList().clear();
 								dataStructure.getPlanarSubdivision().getVertexList().clear();
 							} else {
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+								InitHEDS opMVFS = new InitHEDS(dataStructure);
 								opMVFS.addVertex(vCoords);
 							}
 
 							if (dataStructure.verifyVertex(vCoords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(vCoords);
 								v = dataStructure.getVerticesList().getLast();
 							} else {
@@ -438,12 +438,12 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 								dataStructure.getPlanarSubdivision().getEdgeList().clear();
 								dataStructure.getPlanarSubdivision().getVertexList().clear();
 							} else {
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+								InitHEDS opMVFS = new InitHEDS(dataStructure);
 								opMVFS.addVertex(vCoords);
 							}
 
 							if (dataStructure.verifyVertex(vCoords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(vCoords);
 								v = dataStructure.getVerticesList().getLast();
 							} else {
@@ -527,8 +527,8 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 
 				idList.add(v.getId());
 
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				IPoint3d p2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), v.getCoords().getZ());
 				opMV.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
@@ -536,8 +536,8 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				idList.add(dataStructure.getVerticesList().getLast().getId());
 
 			} else {
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				Vertex v1 = dataStructure.getVertex(idList.getLast());
 				IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
 				opMV.addVertex(p2);
@@ -575,8 +575,8 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		for (int j = 1; j <= sub; j++) {
 
 			// Creates the vertices of the rectangles
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructVertex opMV = new ConstructVertex(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			IPoint3d p1, p2;
 			Vertex a1, a2;
 

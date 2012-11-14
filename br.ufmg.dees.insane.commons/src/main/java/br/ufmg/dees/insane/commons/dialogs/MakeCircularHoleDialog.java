@@ -51,12 +51,12 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -440,7 +440,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
 				if ((center != null) & (ray != 0)) {
 					if (faceOriginal.getId() != null) {
-						EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMVc = new ConstructVertex(dataStructure);
 						opMVc.addVertex(center);
 						
 						dataStructure.getVertex(center).setCtrlVertex(true);
@@ -636,7 +636,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		IPoint3d p = new IPoint3d();
 		if (pos == 0) {
 			p.setX(center.getX() + ray);
@@ -676,12 +676,12 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		Circle curve = new Circle(center, p);
 		Vertex vertex = dataStructure.getVerticesList().getLast();
 		
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, curve);
 		Edge edge = dataStructure.getEdgesList().getLast();
 		
 		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+		CreateHole opKFME = new CreateHole(dataStructure);
 		opKFME.makeCircularHole(faceOriginal, edge);
 		
 		controller.setDataStructure(dataStructure);

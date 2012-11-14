@@ -49,11 +49,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -369,12 +369,12 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 						}
 					} else {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vCoords);
 					}
 
 					if (dataStructure.verifyVertex(vCoords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(vCoords);
 						v = dataStructure.getVerticesList().getLast();
 					} else {
@@ -446,8 +446,8 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 
 						// Creates the vertices of the rectangles
 						LinkedList<Vertex> vList = new LinkedList<Vertex>();
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						EulerOperatorME opME = new EulerOperatorME(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
+						ConstructEdge opME = new ConstructEdge(dataStructure);
 						IPoint3d p1, p2, p3, p4, p5, p6, p7, p8;
 						Vertex a1, a2, a3, a4, a5, a6, a7, a8;
 

@@ -53,10 +53,10 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -558,7 +558,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 				IPoint3d coords = new IPoint3d(x, y, z);
 				if (!coords.equals(v.getCoords())) {
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+					ConstructVertex opMV = new ConstructVertex(dataStructure);
 					opMV.addVertex(coords);
 					v = dataStructure.getVerticesList().getLast();
 				}
@@ -665,7 +665,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				// copy the end point
 				Vertex end = rotateVertexId(e.getVEnd().getId());
 				// make a new straight edge
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, end);
 				edge = opME.getEdge();
 			} else if (curve instanceof Circle) {
@@ -676,7 +676,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				Vertex start = rotateVertexId(e.getVStart().getId());
 				// make a new circle
 				Circle circle = new Circle(center.getCoords(), start.getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, start, center, circle);
 				edge = opME.getEdge();
 			} else if (curve instanceof Arc) {
@@ -690,7 +690,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				// make a new arc
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 				Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, end, center, arc);
 				edge = opME.getEdge();
 			} else if (curve instanceof QuadraticCurve) {
@@ -703,7 +703,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				Vertex end = rotateVertexId(e.getVEnd().getId());
 				// make a new quadratic curve
 				QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, end, control, null, quad);
 				edge = opME.getEdge();
 			} else if (curve instanceof CubicCurve) {
@@ -719,7 +719,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				Vertex end = rotateVertexId(e.getVEnd().getId());
 				// make a new quadratic curve
 				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, end, control1, control2, cubic);
 				edge = opME.getEdge();
 			}

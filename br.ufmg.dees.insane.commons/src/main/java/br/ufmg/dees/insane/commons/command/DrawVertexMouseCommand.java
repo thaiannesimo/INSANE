@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -76,7 +76,7 @@ public class DrawVertexMouseCommand implements Command {
 		}
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(vertex);
 			dataStructure.getVertex(vertex).setCtrlVertex(false);
 			dataStructure.getVertex(vertex).setNotMovable(false);
@@ -91,7 +91,7 @@ public class DrawVertexMouseCommand implements Command {
 				}	
 			}
 
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			opMV.addVertex(vertex);
 			dataStructure.getVertex(vertex).setCtrlVertex(false);
 			dataStructure.getVertex(vertex).setNotMovable(false);

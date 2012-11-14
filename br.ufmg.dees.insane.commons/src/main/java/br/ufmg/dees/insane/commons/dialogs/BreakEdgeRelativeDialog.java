@@ -56,14 +56,14 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -378,17 +378,17 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 						}
 
 						IPoint3d p = new IPoint3d(x, y, z);
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(p);
 						Vertex v = dataStructure.getVerticesList().getLast();
 
 						// removing the original edge
 						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
-						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						RemoveEdge opKE = new RemoveEdge(dataStructure);
 						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
 
 						// making the two new edges
-						EulerOperatorME opME = new EulerOperatorME(dataStructure);
+						ConstructEdge opME = new ConstructEdge(dataStructure);
 						opME.addEdge(vS, v);
 						Edge e1 = dataStructure.getEdgesList().getLast();
 						opME.addEdge(v, vE);
@@ -418,7 +418,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 							// recreating the old face
 							LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 							heList = dataStructure.getHalfEdgesToFace(eList);
-							EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+							ConstructFace opMF = new ConstructFace(dataStructure);
 							opMF.addFace(heList);
 							dataStructure.getFacesList().getLast().setIndex(id);
 

@@ -60,13 +60,13 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -1306,7 +1306,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 								}
 
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								if (newVStartRadioButton.isSelected()) {
 									opMV.addVertex(vStartCoords);
 									vStart = dataStructure.getVerticesList().getLast();
@@ -1346,7 +1346,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 									}
 								}
 							} else {
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+								InitHEDS opMVFS = new InitHEDS(dataStructure);
 
 								if (newVStartRadioButton.isSelected()) {
 									opMVFS.addVertex(vStartCoords);
@@ -1360,7 +1360,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 									}
 								}
 
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								if (newVEndRadioButton.isSelected()) {
 									opMV.addVertex(vEndCoords);
 									vEnd = dataStructure.getVerticesList().getLast();
@@ -1744,7 +1744,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
@@ -1755,7 +1755,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			}
 
 			if (dataStructure.verifyVertex(point)) {
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {
@@ -1779,7 +1779,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 			vEnd.setCoords(curve.getEnd().getCoords());
 
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vCenter, curve);
 			controller.setDataStructure(dataStructure);
 
@@ -1871,8 +1871,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 */
 	private void closePoly() {
 
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		opMV.addVertex(vCenter.getCoords());
 		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
 		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
@@ -1891,7 +1891,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
 
 		if (dataStructure.verifyEdge(vStart, vCenter) && dataStructure.verifyEdge(vEnd, vCenter)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vCenter);
 			opME.addEdge(vEnd, vCenter);
 			controller.setDataStructure(dataStructure);
@@ -1912,7 +1912,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		heList = dataStructure.getHalfEdgesToFace(eList);
 
 		if (dataStructure.verifyFaceHE(heList)) {
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFace(heList);
 			controller.setDataStructure(dataStructure);
 			da.recompose();

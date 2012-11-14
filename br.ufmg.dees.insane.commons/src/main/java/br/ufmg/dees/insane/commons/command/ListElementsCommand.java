@@ -35,12 +35,12 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 
 /**
  * A command to join edges using a common vertex.
@@ -180,11 +180,11 @@ public class ListElementsCommand implements Command {
 			}
 			
 			// deleting the common vertex
-			EulerOperatorKV opKV = new EulerOperatorKV(controller.getDataStructure());
+			RemoveVertex opKV = new RemoveVertex(controller.getDataStructure());
 			opKV.removeVertex(controller.getDataStructure().getPlanarSubdivision(), vDelete.getId());
 			
 			// creating the new joined edge
-			EulerOperatorME opME = new EulerOperatorME(controller.getDataStructure());
+			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
 			opME.addEdge(v1, v2);
 			Edge edge = controller.getDataStructure().getEdgesList().getLast();
 			
@@ -212,7 +212,7 @@ public class ListElementsCommand implements Command {
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					EulerOperatorMF opMF = new EulerOperatorMF(controller.getDataStructure());
+					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
 					opMF.addFace(heList);
 					controller.getDataStructure().getFacesList().getLast().setIndex(id);
 					

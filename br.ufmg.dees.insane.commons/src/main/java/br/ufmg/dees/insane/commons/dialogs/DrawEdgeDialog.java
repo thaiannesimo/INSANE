@@ -52,11 +52,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -462,7 +462,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						} else {
 							if (dataStructure.verifyVertex(v1Coords)) {
 								aux = false;
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+								InitHEDS opMVFS = new InitHEDS(dataStructure);
 								opMVFS.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							}
@@ -470,12 +470,12 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 						if (aux) {
 							if (newV1RadioButton.isSelected()) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							} else {
 								if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
-									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+									ConstructVertex opMV = new ConstructVertex(dataStructure);
 									opMV.addVertex(v1Coords);
 									v1 = dataStructure.getVerticesList().getLast();
 								} else {
@@ -485,12 +485,12 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						}
 
 						if (newV2RadioButton.isSelected()) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(v2Coords);
 							v2 = dataStructure.getVerticesList().getLast();
 						} else {
 							if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v2Coords);
 								v2 = dataStructure.getVerticesList().getLast();
 							} else {
@@ -503,7 +503,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						}
-						EulerOperatorME opME = new EulerOperatorME(dataStructure);
+						ConstructEdge opME = new ConstructEdge(dataStructure);
 						opME.addEdge(v1, v2);
 						controller.setDataStructure(dataStructure);
 						da.recompose();

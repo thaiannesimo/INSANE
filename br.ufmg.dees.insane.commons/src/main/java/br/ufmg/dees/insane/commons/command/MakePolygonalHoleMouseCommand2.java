@@ -31,10 +31,10 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 
 /**
  * A command to make polygonal holes using the mouse.
@@ -77,7 +77,7 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 	 */
 	private void makeHole() {
 		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFMH = new EulerOperatorKFMH(dataStructure);
+		CreateHole opKFMH = new CreateHole(dataStructure);
 		opKFMH.makeHoleByVertices(faceOriginal, vList);
 		
 		controller.setDataStructure(dataStructure);

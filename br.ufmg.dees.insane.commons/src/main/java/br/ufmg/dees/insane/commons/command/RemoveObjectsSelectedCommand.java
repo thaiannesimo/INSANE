@@ -33,12 +33,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 
 /**
  * A command to remove the selected vertices, edges, and faces.
@@ -77,7 +77,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		
 		while (fList.size() != 0) {
 			for (int i = 0; i < fList.size(); i++) {
-				EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+				RemoveFace opKF = new RemoveFace(dataStructure);
 				opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(i).getId());
 				fList.remove(fList.get(i));
 			}
@@ -85,7 +85,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		
 		while (eList.size() != 0) {
 			for (int i = 0; i < eList.size(); i++) {
-				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+				RemoveEdge opKE = new RemoveEdge(dataStructure);
 				opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
 				eList.remove(eList.get(i));
 			}
@@ -93,7 +93,7 @@ public class RemoveObjectsSelectedCommand implements Command {
 		
 		while (vList.size() != 0) {
 			for (int i = 0; i < vList.size(); i++) {
-				EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+				RemoveVertex opKV = new RemoveVertex(dataStructure);
 				opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
 				vList.remove(vList.get(i));
 			}

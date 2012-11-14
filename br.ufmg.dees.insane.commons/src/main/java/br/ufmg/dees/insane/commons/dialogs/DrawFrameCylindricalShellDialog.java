@@ -48,11 +48,11 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -380,7 +380,7 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 
 		dy = size / subHor;
 
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		for (int i = 1; i <= subHor; i++) {
 			for (int j = 1; j <= subVer; j++) {
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -400,11 +400,11 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 					p3 = new IPoint3d(x + dy * (i), y, z + ray);
 				}
 
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 				if ((j == 1) & (i == 1)) {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(p1);
 						vList.add(dataStructure.getVerticesList().getLast());
 					} else {

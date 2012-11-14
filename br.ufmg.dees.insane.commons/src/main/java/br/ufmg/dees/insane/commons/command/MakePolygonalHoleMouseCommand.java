@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -100,7 +100,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				
 				//if Z is locked, get its value;
@@ -123,7 +123,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
@@ -174,7 +174,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 					da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					newP = null;
 				}
@@ -209,7 +209,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 					controller.getComposer("VERTEX_COMPOSER").deSelectAll();
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					newP = null;
 				}

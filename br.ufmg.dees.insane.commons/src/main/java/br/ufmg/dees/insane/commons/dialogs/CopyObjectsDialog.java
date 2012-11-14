@@ -60,16 +60,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -789,7 +789,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 					if (createNewVertexBaseCheckBox.isSelected()) {
 						if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-							EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+							InitHEDS opMVFS = new InitHEDS(dataStructure);
 							opMVFS.addVertex(v1Coords);
 						} else {
 							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -799,7 +799,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 							}
 
 							if (dataStructure.verifyVertex(v1Coords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v1Coords);
 							} else {
 								// JOptionPane.showMessageDialog(intFrame,
@@ -819,7 +819,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 					if (createNewVertexFinalCheckBox.isSelected()) {
 						if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-							EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+							InitHEDS opMVFS = new InitHEDS(dataStructure);
 							opMVFS.addVertex(v2Coords);
 						} else {
 							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -829,7 +829,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 							}
 
 							if (dataStructure.verifyVertex(v2Coords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v2Coords);
 							} else {
 								// JOptionPane.showMessageDialog(intFrame,
@@ -1476,7 +1476,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 		IPoint3d coords = new IPoint3d(x, y, z);
 
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		opMV.addVertex(coords);
 		newV = opMV.getVertex();
 
@@ -1509,7 +1509,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			Vertex end = this.copyVertex(e.getVEnd());
 			this.verticesList.remove((Vertex) e.getVEnd());
 			// make a new straight edge
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end);
 			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
@@ -1524,7 +1524,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, start, circle);
 			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
@@ -1543,7 +1543,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, arc);
 			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
@@ -1561,7 +1561,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, quad);
 			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
@@ -1585,7 +1585,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, cubic);
 			edge = opME.getEdge();
 		}
@@ -1648,7 +1648,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				// composing the face
 				LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 				if (i == 0) { // if external loop, create new face
-					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					ConstructFace opMF = new ConstructFace(dataStructure);
 					opMF.addFace(heList);
 					if (isCircle) {
 						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
@@ -1680,11 +1680,11 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 					} else {
 
-						EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+						ConstructFace opMF = new ConstructFace(dataStructure);
 						opMF.addFace(heList);
 						Face faceHole = dataStructure.getFacesList().getLast();
 
-						EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+						CreateHole opKFME = new CreateHole(dataStructure);
 						opKFME.makeHole(face, faceHole);
 
 					}

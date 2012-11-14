@@ -48,12 +48,12 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -179,7 +179,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (vertex != null) {
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
 
 					da.recompose();
@@ -234,7 +234,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (edge != null) {
-					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+					RemoveEdge opKE = new RemoveEdge(dataStructure);
 					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
 
 					da.recompose();
@@ -289,7 +289,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (face != null) {
-					EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+					RemoveFace opKF = new RemoveFace(dataStructure);
 					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 
 					da.recompose();
@@ -315,7 +315,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
 						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+						RemoveFace opKF = new RemoveFace(dataStructure);
 						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					}
 				}
@@ -323,7 +323,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getEdgeList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						RemoveEdge opKE = new RemoveEdge(dataStructure);
 						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), edge.getId());
 					}
 				}
@@ -331,7 +331,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+						RemoveVertex opKV = new RemoveVertex(dataStructure);
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vertex.getId());
 					}
 				}
@@ -427,7 +427,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (aux != null) {
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vID);
 
 					da.recompose();
@@ -491,7 +491,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (aux != null) {
-					EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+					RemoveEdge opKE = new RemoveEdge(dataStructure);
 					opKE.removeEdge(dataStructure.getPlanarSubdivision(), eID);
 
 					da.recompose();
@@ -522,7 +522,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
 						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-						EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
+						RemoveFace opKF = new RemoveFace(dataStructure);
 						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
 					}
 				}
@@ -530,7 +530,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getEdgeList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+						RemoveEdge opKE = new RemoveEdge(dataStructure);
 						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), edge.getId());
 					}
 				}
@@ -538,7 +538,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-						EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+						RemoveVertex opKV = new RemoveVertex(dataStructure);
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vertex.getId());
 					}
 				}

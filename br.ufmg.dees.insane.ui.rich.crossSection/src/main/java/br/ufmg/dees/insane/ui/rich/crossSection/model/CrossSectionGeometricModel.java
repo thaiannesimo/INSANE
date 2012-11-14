@@ -33,13 +33,13 @@ import java.util.HashMap;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -82,7 +82,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	 */
 	public void createEdges() {
 		// Creates the edges.
-		EulerOperatorME me = new EulerOperatorME(dataStructure);
+		ConstructEdge me = new ConstructEdge(dataStructure);
 		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getVertexList().size() - 1); i++) {
 			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
 		}
@@ -104,7 +104,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 			}
 		}
 		// Creates the face.
-		EulerOperatorMF mf = new EulerOperatorMF(this.getDataStructure());
+		ConstructFace mf = new ConstructFace(this.getDataStructure());
 		mf.addFace(dataStructure.getHalfEdgesToFace(edgesList));
 	}
 

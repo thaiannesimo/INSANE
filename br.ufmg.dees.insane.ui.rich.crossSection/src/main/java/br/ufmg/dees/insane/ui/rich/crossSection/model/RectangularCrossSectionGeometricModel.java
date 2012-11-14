@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -77,7 +77,7 @@ public class RectangularCrossSectionGeometricModel extends CrossSectionGeometric
 		IPoint3d p2 = new IPoint3d(b / 2, h / 2, 0);
 		IPoint3d p3 = new IPoint3d(-b / 2, h / 2, 0);
 				
-		EulerOperatorMV mv = new EulerOperatorMV(this.getDataStructure());
+		ConstructVertex mv = new ConstructVertex(this.getDataStructure());
 		mv.addVertex(p0);
 		mv.addVertex(p1);
 		mv.addVertex(p2);

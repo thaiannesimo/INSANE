@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -92,17 +92,17 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			if (intersects(edge1, edge2)) {
 				// making the intersection point
 				IPoint3d p = getIntersection(edge1, edge2);
-				EulerOperatorMV opMV = new EulerOperatorMV(controller.getDataStructure());
+				ConstructVertex opMV = new ConstructVertex(controller.getDataStructure());
 				opMV.addVertex(p);
 				Vertex vertex = controller.getDataStructure().getVerticesList().getLast();
 
 				// removing the original edges
-				EulerOperatorKE opKE = new EulerOperatorKE(controller.getDataStructure());
+				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
 				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), edge1.getId());
 				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), edge2.getId());
 
 				// creating the new edges
-				EulerOperatorME opME = new EulerOperatorME(controller.getDataStructure());
+				ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
 				opME.addEdge(edge1.getVStart(), vertex);
 				Edge e1 = controller.getDataStructure().getEdgesList().getLast();
 				opME.addEdge(vertex, edge1.getVEnd());
@@ -136,7 +136,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					EulerOperatorMF opMF = new EulerOperatorMF(controller.getDataStructure());
+					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
 					opMF.addFace(heList);
 					controller.getDataStructure().getFacesList().getLast().setIndex(id);
 
@@ -166,7 +166,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					EulerOperatorMF opMF = new EulerOperatorMF(controller.getDataStructure());
+					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
 					opMF.addFace(heList);
 					controller.getDataStructure().getFacesList().getLast().setIndex(id);
 

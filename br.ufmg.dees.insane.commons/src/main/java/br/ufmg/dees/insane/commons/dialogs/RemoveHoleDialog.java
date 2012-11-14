@@ -51,11 +51,11 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKHMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveHoleCreateFace;
 
 /**
  * A dialog to remove holes from faces.
@@ -257,7 +257,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 		removeHoleButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				EulerOperatorKHMF opKHMF = new EulerOperatorKHMF(dataStructure);
+				RemoveHoleCreateFace opKHMF = new RemoveHoleCreateFace(dataStructure);
 				opKHMF.removeHole(face, loop);
 				updateLists();
 				repaintAll();

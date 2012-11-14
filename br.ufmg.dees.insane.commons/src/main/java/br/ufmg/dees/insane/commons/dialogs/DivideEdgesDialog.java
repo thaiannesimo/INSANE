@@ -50,14 +50,14 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -185,7 +185,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 				if (aux1 & (segments > 0)) {
 					if (segments > 1) {
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						// for each selected edge
 						for (int i = 0; i < eList.size(); i++) {
 							edge = eList.get(i);
@@ -296,13 +296,13 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 							String idEdge = edge.getId();
 
 							// removing the original edge
-							EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
+							RemoveEdge opKE = new RemoveEdge(dataStructure);
 							opKE.removeEdge(dataStructure.getPlanarSubdivision(), idEdge);
 
 							// creating the new edges
 							LinkedList<Edge> newEdges = new LinkedList<Edge>();
 							for (int j = 0; j < (vList.size() - 1); j++) {
-								EulerOperatorME opME = new EulerOperatorME(dataStructure);
+								ConstructEdge opME = new ConstructEdge(dataStructure);
 								opME.addEdge(vList.get(j), vList.get(j + 1));
 								newEdges.add(opME.getEdge());
 							}
@@ -332,7 +332,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 								// recreating the old face
 								LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 								heList = dataStructure.getHalfEdgesToFace(eList);
-								EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+								ConstructFace opMF = new ConstructFace(dataStructure);
 								opMF.addFace(heList);
 								dataStructure.getFacesList().getLast().setIndex(id);
 

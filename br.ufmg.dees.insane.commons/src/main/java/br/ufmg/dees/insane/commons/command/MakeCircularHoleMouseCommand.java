@@ -36,15 +36,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -110,7 +110,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				
 				//if Z is locked, get its value;
@@ -133,7 +133,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
@@ -180,7 +180,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 					da.setMovedCommand(pc);
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					center = null;
 				}
@@ -218,7 +218,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					vertex = null;
 					ray = 0;
@@ -253,12 +253,12 @@ public class MakeCircularHoleMouseCommand implements Command {
 		
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v, v, curve);
 		Edge edge = dataStructure.getEdgesList().getLast();
 		
 		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+		CreateHole opKFME = new CreateHole(dataStructure);
 		opKFME.makeCircularHole(faceOriginal, edge);
 		
 		controller.setDataStructure(dataStructure);

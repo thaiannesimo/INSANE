@@ -56,10 +56,10 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
@@ -647,7 +647,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		if (verticesList.size() > 2) {
 		
 			if (dataStructure.verifyFaceV(verticesList)) {
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				ConstructFace opMF = new ConstructFace(dataStructure);
 				opMF.addFaceByVertices(verticesList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
@@ -669,7 +669,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	 */
 	private void createCircle(Edge edge) {
 		if (dataStructure.verifyFaceE(edge)) {
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addCircularFace(edge);
 			controller.setDataStructure(dataStructure);
 			da.recompose();
@@ -691,7 +691,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			heList = dataStructure.getHalfEdgesToFace(eList);
 			
 			if (dataStructure.verifyFaceHE(heList)) {
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				ConstructFace opMF = new ConstructFace(dataStructure);
 				opMF.addFace(heList);
 				controller.setDataStructure(dataStructure);
 				da.recompose();

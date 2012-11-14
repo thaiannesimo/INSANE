@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertexFace;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -183,7 +183,7 @@ public class AttributesController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					OpEulerKVF opKVF = new OpEulerKVF(this.getDataStructure());
+					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}

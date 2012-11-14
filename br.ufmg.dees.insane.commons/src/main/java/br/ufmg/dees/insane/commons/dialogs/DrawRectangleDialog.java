@@ -54,11 +54,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -463,7 +463,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 						} else {
 							if (dataStructure.verifyVertex(v1Coords)) {
 								aux = false;
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+								InitHEDS opMVFS = new InitHEDS(dataStructure);
 								opMVFS.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							}
@@ -471,17 +471,17 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 						if (aux) {
 							if (dataStructure.verifyVertex(v1Coords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							} else {
 								if (newV1RadioButton.isSelected()) {
-									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+									ConstructVertex opMV = new ConstructVertex(dataStructure);
 									opMV.addVertex(v1Coords);
 									v1 = dataStructure.getVerticesList().getLast();
 								} else {
 									if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
-										EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+										ConstructVertex opMV = new ConstructVertex(dataStructure);
 										opMV.addVertex(v1Coords);
 										v1 = dataStructure.getVerticesList().getLast();
 									} else {
@@ -492,17 +492,17 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 						}
 
 						if (dataStructure.verifyVertex(v2Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(v2Coords);
 							v2 = dataStructure.getVerticesList().getLast();
 						} else {
 							if (newV2RadioButton.isSelected()) {
-								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(v2Coords);
 								v2 = dataStructure.getVerticesList().getLast();
 							} else {
 								if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
-									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+									ConstructVertex opMV = new ConstructVertex(dataStructure);
 									opMV.addVertex(v2Coords);
 									v2 = dataStructure.getVerticesList().getLast();
 								} else {
@@ -700,7 +700,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	private void create() {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		IPoint3d p2, p4;
 
 		if (z1 == z2) {
@@ -812,7 +812,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		}
 
 		// creates the edges
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vList.get(0), vList.get(1));
 		opME.addEdge(vList.get(1), vList.get(2));
 		opME.addEdge(vList.get(2), vList.get(3));

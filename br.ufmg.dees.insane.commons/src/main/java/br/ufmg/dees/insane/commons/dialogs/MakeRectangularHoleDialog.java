@@ -50,13 +50,13 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -337,7 +337,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 					v1Coords = new IPoint3d(x1, y1, z1);
 
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(v1Coords);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -347,7 +347,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 						}
 
 						if (dataStructure.verifyVertex(v1Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(v1Coords);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
@@ -363,7 +363,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 					v2Coords = new IPoint3d(x2, y2, z2);
 
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(v2Coords);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -373,7 +373,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 						}
 
 						if (dataStructure.verifyVertex(v2Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(v2Coords);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
@@ -567,7 +567,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			// creates the vertices of the rectangle
 			LinkedList<Vertex> vList = new LinkedList<Vertex>();
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			
 			vList.add(dataStructure.getVertex(v1.getCoords()));
 			
@@ -582,12 +582,12 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 			vList.add(dataStructure.getVerticesList().getLast());
 			
 			// creates the edges and the rectangular face
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFaceByVertices(vList);
 			faceHole = dataStructure.getFacesList().getLast();
 			
 			// kills the internal face and creates the hole on the original face
-			EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+			CreateHole opKFME = new CreateHole(dataStructure);
 			opKFME.makeHole(faceOriginal, faceHole);
 			
 			controller.setDataStructure(dataStructure);

@@ -36,15 +36,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -108,7 +108,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				
 				//if Z is locked, get its value;
@@ -131,7 +131,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 				
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				controller.setDataStructure(dataStructure);
 				da.recompose();
@@ -181,7 +181,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					v1 = null;
 				}
@@ -211,7 +211,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 				} else {
 					clicks--;
-					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
+					RemoveVertex opKV = new RemoveVertex(dataStructure);
 					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
 					v2 = null;
 				}
@@ -231,7 +231,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	private void makeRectangularHole() {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		
 		vList.add(dataStructure.getVertex(v1.getCoords()));
 		
@@ -246,12 +246,12 @@ public class MakeRectangularHoleMouseCommand implements Command {
 		vList.add(dataStructure.getVertex(p2));
 		
 		// creates the edges and the rectangular face
-		EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addFaceByVertices(vList);
 		faceHole = dataStructure.getFacesList().getLast();
 		
 		// kills the internal face and creates the hole on the original face
-		EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+		CreateHole opKFME = new CreateHole(dataStructure);
 		opKFME.makeHole(faceOriginal, faceHole);
 		
 		controller.setDataStructure(dataStructure);

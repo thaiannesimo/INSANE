@@ -56,13 +56,13 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
@@ -417,7 +417,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					vStartCoords = new IPoint3d(x, y, z);
 
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vStartCoords);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -427,7 +427,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 						if (dataStructure.verifyVertex(vStartCoords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vStartCoords);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
@@ -443,7 +443,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					vEndCoords = new IPoint3d(x, y, z);
 
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vEndCoords);
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -453,7 +453,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 						if (dataStructure.verifyVertex(vEndCoords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vEndCoords);
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
@@ -468,7 +468,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 					vControlCoords = new IPoint3d(x, y, z);
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vControlCoords);
 						dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 						dataStructure.getVertex(vControlCoords).setNotMovable(true);
@@ -480,7 +480,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 						if (dataStructure.verifyVertex(vControlCoords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vControlCoords);
 							dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 							dataStructure.getVertex(vControlCoords).setNotMovable(true);
@@ -1198,7 +1198,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							.removeFirst();
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						if (newVStartRadioButton.isSelected()) {
 							opMV.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
@@ -1239,7 +1239,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 					} else {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
+						InitHEDS opMVFS = new InitHEDS(
 								dataStructure);
 
 						if (newVStartRadioButton.isSelected()) {
@@ -1254,7 +1254,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						if (newVEndRadioButton.isSelected()) {
 							opMV.addVertex(vEndCoords);
 							vEnd = dataStructure.getVerticesList().getLast();
@@ -1530,7 +1530,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
 
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vControl, null, curve);
 			controller.setDataStructure(dataStructure);
 			if (dataStructure.getPlanarSubdivision().getFaceList()
@@ -1618,8 +1618,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	private void closePoly() {
 		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 
-		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		ConstructEdge opME = new ConstructEdge(dataStructure);
+		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		opMV.addVertex(vControl.getCoords());
 		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
 		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
@@ -1635,7 +1635,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 
 		if (dataStructure.verifyEdge(vStart, vControl) && dataStructure.verifyEdge(vEnd, vControl)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vControl);
 			opME.addEdge(vEnd, vControl);
 			controller.setDataStructure(dataStructure);
@@ -1655,7 +1655,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		heList = dataStructure.getHalfEdgesToFace(eList);
 
 		if (dataStructure.verifyFaceHE(heList)) {
-			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFace(heList);
 			controller.setDataStructure(dataStructure);
 			da.recompose();

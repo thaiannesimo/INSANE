@@ -55,11 +55,11 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -1115,7 +1115,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(v1, v2);
 
 				Edge edge = dataStructure.getEdgesList().getLast();
@@ -1140,7 +1140,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
@@ -1151,7 +1151,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 			}
 
 			if (dataStructure.verifyVertex(point)) {
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {

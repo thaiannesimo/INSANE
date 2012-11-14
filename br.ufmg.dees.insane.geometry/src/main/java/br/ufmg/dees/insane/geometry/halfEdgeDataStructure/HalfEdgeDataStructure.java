@@ -36,6 +36,9 @@ import java.util.ListIterator;
 import java.util.Locale;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -1937,7 +1940,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		IPoint3d coords = new IPoint3d(p.getX(), p.getY(), p.getZ());
 
 		if (newDataStructure.verifyVertex(coords)) {
-			EulerOperatorMV opMV = new EulerOperatorMV(newDataStructure);
+			ConstructVertex opMV = new ConstructVertex(newDataStructure);
 			opMV.addVertex(coords);
 			newV = opMV.getVertex();
 			newV.setId(v.getId());
@@ -1966,7 +1969,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			Vertex end = this.copyVertex(e.getVEnd());
 			newVerticesList.remove((Vertex) e.getVEnd());
 			// make a new straight edge
-			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			ConstructEdge opME = new ConstructEdge(newDataStructure);
 			opME.addEdge(start, end);
 			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
@@ -1981,7 +1984,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			newVerticesList.remove(this.getVertex(((Circle) e.getShapeCurve()).getPStart()));
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			ConstructEdge opME = new ConstructEdge(newDataStructure);
 			opME.addEdge(start, start, circle);
 			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
@@ -2000,7 +2003,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			ConstructEdge opME = new ConstructEdge(newDataStructure);
 			opME.addEdge(start, end, arc);
 			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
@@ -2018,7 +2021,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			newVerticesList.remove(this.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			ConstructEdge opME = new ConstructEdge(newDataStructure);
 			opME.addEdge(start, end, quad);
 			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
@@ -2042,7 +2045,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			newVerticesList.remove(this.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(newDataStructure);
+			ConstructEdge opME = new ConstructEdge(newDataStructure);
 			opME.addEdge(start, end, cubic);
 			edge = opME.getEdge();
 		}
@@ -2106,7 +2109,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			// composing the face
 			LinkedList<HalfEdge> heList = newDataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 			if (i == 0) { // if external loop, create new face
-				EulerOperatorMF opMF = new EulerOperatorMF(newDataStructure);
+				ConstructFace opMF = new ConstructFace(newDataStructure);
 				opMF.addFace(heList);
 				if (isCircle) {
 					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);

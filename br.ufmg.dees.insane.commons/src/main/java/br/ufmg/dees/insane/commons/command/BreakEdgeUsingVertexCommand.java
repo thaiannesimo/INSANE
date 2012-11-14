@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 
 /**
  * A command to break edges (at a selected vertex).
@@ -71,12 +71,12 @@ public class BreakEdgeUsingVertexCommand implements Command {
 
 		if (v && e) {
 			// creating the new edges
-			EulerOperatorME opME = new EulerOperatorME(controller.getDataStructure());
+			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
 			opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
 			opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
 			
 			//remove the old edge
-			EulerOperatorKE opKE = new EulerOperatorKE(controller.getDataStructure());
+			RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
 			opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), controller.getSelectedEdgesList().get(0).getId());
 			
 			da.recompose();
