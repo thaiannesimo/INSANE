@@ -1,0 +1,131 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
+
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Curve;
+
+/**
+ * This class  constructs an Edge.
+ * @author Vilela, Carlos Henrique Belem
+ * @since 15 out 2008
+ */
+public class ConstructEdge {
+
+	private HalfEdgeDataStructure dataStructure;
+	private Edge edge;
+		
+	/**
+	 * This class constructor.
+	 * @param dataStructure the half-edge data structure
+	 */
+	public ConstructEdge(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+	}
+
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 */
+	public void addEdge(Vertex v1, Vertex v2) {
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();	
+		this.edge = new Edge(v1, v2);
+		this.edge.setId((max + 1) + "");
+		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+	
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param center the central vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.edge.setCenter(center);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+	
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param control1 the first control vertex
+	 * @param control2 the second control vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.edge.setControl1(control1);
+		this.edge.setControl2(control2);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+	
+	/**
+	 * @return the edge
+	 */
+	public Edge getEdge() {
+		return edge;
+	}
+
+	/**
+	 * @param edge the edge
+	 */
+	public void setEdge(Edge edge) {
+		this.edge = edge;
+	}
+
+}
