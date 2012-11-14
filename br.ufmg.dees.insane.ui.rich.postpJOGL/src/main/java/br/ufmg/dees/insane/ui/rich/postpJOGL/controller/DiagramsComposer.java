@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.drawJOGL.DiagramDraw;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -100,10 +100,10 @@ public class DiagramsComposer implements Composable {
 	 */
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
-		LinkedList<PlanarSubdivision> solids = this.modelFemMesh.getSolidList();
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidList();
 
 		for (int i = 0; i < diagramVisualizable.getKeyValues().size(); i++) {
-			Iterator<PlanarSubdivision> it = solids.iterator();
+			Iterator<Solid> it = solids.iterator();
 			String key = diagramVisualizable.getKeyValues().get(i);
 			
 			Color color = diagramVisualizable.getColorsMap().get(key);
@@ -114,7 +114,7 @@ public class DiagramsComposer implements Composable {
 			}
 			if (!key.equals("DeformedShape")) {
 				while (it.hasNext()) {
-					PlanarSubdivision solid = it.next();
+					Solid solid = it.next();
 					Vertex vi = solid.getVertexList().getFirst();
 					Vertex vf = solid.getVertexList().getLast();
 					ISequence diagram = ((ISequence) solid.getValue(key));
@@ -131,7 +131,7 @@ public class DiagramsComposer implements Composable {
 				}
 			} else {
 				while (it.hasNext()) {
-					PlanarSubdivision solid = it.next();
+					Solid solid = it.next();
 					Vertex vi = solid.getVertexList().getFirst();
 					Vertex vf = solid.getVertexList().getLast();
 					Increment deformedShape = ((Increment) solid.getValue(key));
@@ -156,9 +156,9 @@ public class DiagramsComposer implements Composable {
 		double maxAbsValue = 0.0;
 		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
 		
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
+		Iterator<Solid> it = this.modelFemMesh.getSolidList().iterator();
 		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
+			Solid solid = it.next();
 			ISequence seq = ((ISequence) solid.getValue(key));
 			for (int j = 0; j < seq.getPointsList().size(); j++) {
 				double y = Math.abs(seq.getPointsList().get(j).getY());

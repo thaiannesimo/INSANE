@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -299,7 +299,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public boolean contains(IPoint3d p3d) {
 		IPoint3d pt;
-		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+		Solid plnSub = dataStructure.getPlanarSubdivision();
 		ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
 		while (itr.hasNext()) {
 			pt = (itr.next()).getCoords();

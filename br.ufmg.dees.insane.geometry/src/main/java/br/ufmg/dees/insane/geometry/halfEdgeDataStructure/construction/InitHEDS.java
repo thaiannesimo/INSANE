@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -77,14 +77,14 @@ public class InitHEDS {
 	/**
 	 * @return planarSubdivision the planar subdivision
 	 */
-	public PlanarSubdivision getPlanarSubdivision() {
+	public Solid getPlanarSubdivision() {
 		return dataStructure.getPlanarSubdivision();
 	}
 
 	/**
 	 * @param planarSubdivision the planar subdivision
 	 */
-	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
+	public void setPlanarSubdivision(Solid planarSubdivision) {
 		this.dataStructure.setPlanarSubdivision(planarSubdivision);
 	}
 	

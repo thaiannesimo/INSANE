@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -80,7 +80,7 @@ public class RideSelectionCommand implements Command {
 				if (!state.getFaceVisualizable().getInvisibleList().contains(obj)) {
 					state.getFaceVisualizable().getInvisibleList().add(obj);
 				}
-				PlanarSubdivision pln = ((Face) obj).getPlanarSubdivision();
+				Solid pln = ((Face) obj).getPlanarSubdivision();
 				HalfEdgeDataStructure dtSt = new HalfEdgeDataStructure();
 				dtSt.setPlanarSubdivision(pln);
 				LinkedList<Edge> edges = dtSt.getEdges((Face) obj);

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ContoursElementsResultsVisualizable;
@@ -134,7 +134,7 @@ public class ContoursElementResultsComposer implements Composable {
 		}
 
 		for (int i = 0; i < modelFemMesh.getSolidList().size(); i++) {
-			PlanarSubdivision solid = modelFemMesh.getSolidList().get(i);
+			Solid solid = modelFemMesh.getSolidList().get(i);
 			polygons = solid.getFaceList();
 			
 			for (int k = 0; k < polygons.size(); k++) {
@@ -909,7 +909,7 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMax = 0;
 
 		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
-			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(k);
+			Solid solid = this.modelFemMesh.getSolidList().get(k);
 			for (int i = 0; i < solid.getFaceList().size(); i++) {
 				Face face = solid.getFaceList().get(i);
 				if (face.getValues().containsKey(key)) {
@@ -936,7 +936,7 @@ public class ContoursElementResultsComposer implements Composable {
 	private double findMinDiscontinuosGlobalValue() {
 		double vMin = 0;
 		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
-			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(k);
+			Solid solid = this.modelFemMesh.getSolidList().get(k);
 
 			for (int i = 0; i < solid.getFaceList().size(); i++) {
 				Face face = solid.getFaceList().get(i);
@@ -963,7 +963,7 @@ public class ContoursElementResultsComposer implements Composable {
 	private double findMaxDiscontinuosValue() {
 		double vMax = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
-			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
+			Solid solid = this.modelFemMesh.getSolidList().get(i);
 			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
@@ -987,7 +987,7 @@ public class ContoursElementResultsComposer implements Composable {
 	private double findMinDiscontinuosValue() {
 		double vMin = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
-			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
+			Solid solid = this.modelFemMesh.getSolidList().get(i);
 			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);

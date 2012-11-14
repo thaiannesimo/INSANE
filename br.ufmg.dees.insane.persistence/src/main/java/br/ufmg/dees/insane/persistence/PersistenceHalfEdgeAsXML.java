@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
@@ -109,7 +109,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/** The Model of this persistence. */
 	private HalfEdgeDataStructure heModel;
-	private LinkedList<PlanarSubdivision> solidsList = new LinkedList<PlanarSubdivision>();
+	private LinkedList<Solid> solidsList = new LinkedList<Solid>();
 	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
@@ -1992,7 +1992,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillElementsListFromFile(OMElement elementListElement, String ns) throws Exception {
-		PlanarSubdivision solid;
+		Solid solid;
 		String label = "";
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
@@ -2023,7 +2023,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					} // end of Read "<Incidence ...>"
 
 					// read each Element
-					solid = new PlanarSubdivision(label);
+					solid = new Solid(label);
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
 						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4")
 								|| elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
@@ -3817,7 +3817,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 * @param faceId The identification of this face.
 	 * @param planarSubdivision heds.
 	 */
-	public void createFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision planarSubdivision) {
+	public void createFace(LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
 		int i;
 		Edge edge;
 		HalfEdge he;
@@ -3888,7 +3888,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
-	public Vertex getVertex(String id, PlanarSubdivision solid) {
+	public Vertex getVertex(String id, Solid solid) {
 		Vertex v = new Vertex();
 		for (int i = 0; i < solid.getVertexList().size(); i++) {
 			if (id.equals((solid.getVertexList().get(i)).getId())) {

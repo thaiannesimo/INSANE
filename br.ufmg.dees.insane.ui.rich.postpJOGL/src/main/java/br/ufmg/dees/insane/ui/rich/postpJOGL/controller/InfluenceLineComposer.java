@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -129,12 +129,12 @@ public class InfluenceLineComposer implements Composable {
 				String elm = (String) step.getModel().getValue("CurrentPath-Element");
 				double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
 
-				LinkedList<PlanarSubdivision> solids = step.getModel().getSolidList();
+				LinkedList<Solid> solids = step.getModel().getSolidList();
 
-				PlanarSubdivision currentSolid = this.getSolid(solids, element);
+				Solid currentSolid = this.getSolid(solids, element);
 				ISequence diagram = ((ISequence) currentSolid.getValue(key));
 
-				PlanarSubdivision solidAux = this.getSolid(solids, elm);
+				Solid solidAux = this.getSolid(solids, elm);
 				int index = this.getIndexOf(loadingPath, solidAux.getId());
 
 				for (int j = 0; j < diagram.getPointsList().size(); j++) {
@@ -150,7 +150,7 @@ public class InfluenceLineComposer implements Composable {
 
 			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
-				PlanarSubdivision solid = stepAux.getModel().getSolid(solidLabel);
+				Solid solid = stepAux.getModel().getSolid(solidLabel);
 				Vertex vi = solid.getVertexList().getFirst();
 				Vertex vf = solid.getVertexList().getLast();
 
@@ -185,10 +185,10 @@ public class InfluenceLineComposer implements Composable {
 	 * @param label id of the specified solid
 	 * @return the specified solid
 	 */
-	private PlanarSubdivision getSolid(LinkedList<PlanarSubdivision> solids, String label) {
-		PlanarSubdivision aux = null;
+	private Solid getSolid(LinkedList<Solid> solids, String label) {
+		Solid aux = null;
 		for (int i = 0; i < solids.size(); i++) {
-			PlanarSubdivision s = solids.get(i);
+			Solid s = solids.get(i);
 			if (s.getId().equals(label)) {
 				aux = s;
 				break;

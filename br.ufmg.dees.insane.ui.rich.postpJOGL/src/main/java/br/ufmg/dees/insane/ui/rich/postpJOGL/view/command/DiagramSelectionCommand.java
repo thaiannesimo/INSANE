@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.DiagramSelectionDialog;
@@ -63,7 +63,7 @@ public class DiagramSelectionCommand implements Command {
 			this.model = this.parent.getModel();
 			int numberOfBars = this.model.getSolidList().size();
 			for (int i = 0; i < numberOfBars; i++) {
-				PlanarSubdivision solid = this.getModel().getSolidList().get(i);
+				Solid solid = this.getModel().getSolidList().get(i);
 				for (int j = 0; j < solid.getValues().size(); j++) {
 					String key = (String) (solid.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.

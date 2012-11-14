@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -63,7 +63,7 @@ public class RemoveEdge {
 	 * @param planarSubdivision the planar subdivision
 	 * @param edgeId the id of the edge
 	 */
-	public void removeEdge(PlanarSubdivision planarSubdivision, String edgeId) {
+	public void removeEdge(Solid planarSubdivision, String edgeId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
 			// picking the edge
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
@@ -109,7 +109,7 @@ public class RemoveEdge {
 	 * @param planarSubdivision the planar subdivision
 	 * @param edgeId the id of the edge
 	 */
-	public void removeEdgeOnly(PlanarSubdivision planarSubdivision, String edgeId) {
+	public void removeEdgeOnly(Solid planarSubdivision, String edgeId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeId)) {

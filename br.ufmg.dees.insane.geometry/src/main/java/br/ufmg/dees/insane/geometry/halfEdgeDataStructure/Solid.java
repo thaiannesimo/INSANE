@@ -36,7 +36,7 @@ import java.util.LinkedList;
  * @author Samuel Penna, Roque Pitangueira, Carlos Belem
  * @since august 2005
  */
-public class PlanarSubdivision implements Serializable {
+public class Solid implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private LinkedList<Face> faceList = new LinkedList<Face>();
@@ -55,7 +55,7 @@ public class PlanarSubdivision implements Serializable {
 	/**
 	 * The constructor of this class.
 	 */
-	public PlanarSubdivision() {
+	public Solid() {
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
 		maxNumOfVertices = 0;
@@ -67,7 +67,7 @@ public class PlanarSubdivision implements Serializable {
 	 * The constructor of this class.
 	 * @param id The planar subdivison identification.
 	 */
-	public PlanarSubdivision(String id) {
+	public Solid(String id) {
 		this.id = id;
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();

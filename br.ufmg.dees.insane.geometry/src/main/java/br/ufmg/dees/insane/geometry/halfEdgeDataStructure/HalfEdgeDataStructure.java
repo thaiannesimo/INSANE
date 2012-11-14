@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
-	private PlanarSubdivision planarSubdivision = new PlanarSubdivision();
-	private LinkedList<PlanarSubdivision> solidList;
+	private Solid planarSubdivision = new Solid();
+	private LinkedList<Solid> solidList;
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Edge> edges;
 	private LinkedList<Face> faces;
@@ -78,7 +78,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * The constructor of this class.
 	 */
 	public HalfEdgeDataStructure() {
-		solidList = new LinkedList<PlanarSubdivision>();
+		solidList = new LinkedList<Solid>();
 		vertices = new LinkedList<Vertex>();
 		edges = new LinkedList<Edge>();
 		faces = new LinkedList<Face>();
@@ -93,7 +93,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 */
 	public HalfEdgeDataStructure(String id) {
 		this.id = id;
-		solidList = new LinkedList<PlanarSubdivision>();
+		solidList = new LinkedList<Solid>();
 		vertices = new LinkedList<Vertex>();
 		edges = new LinkedList<Edge>();
 		faces = new LinkedList<Face>();
@@ -111,79 +111,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * 
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
-	 */
-	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId) {
-		int i;
-		Edge edge;
-		HalfEdge he;
-		// a loop is created
-		Loop loop = new Loop(faceId);
-		// this for creates the edges and halfeEdges and add them to the model.
-		for (i = 0; i < vertices.size(); i++) {
-			// Check if the vertice was added. If it does, search the respective
-			// vertex and put it
-			// on the list.
-			// If it doesn't just put it on the list.
-			if (this.checkVertex(vertices.get(i), this.planarSubdivision.getVertexList())) {
-				Vertex v = (this.searchVertex(vertices.get(i), this.planarSubdivision.getVertexList()));
-				int cont = vertices.indexOf(vertices.get(i));
-				vertices.remove(vertices.get(i));
-				vertices.add(cont, v);
-			} else {
-				this.planarSubdivision.getVertexList().add(vertices.get(i));
-			}
-			// Starts creeating the data structure
-			if ((i + 1) == vertices.size()) {
-				// A edge is create.
-				edge = new Edge(vertices.get(i), vertices.getFirst());
-				// Check if the edge exist. If it does, search the respective
-				// edge and put it on the
-				// list.
-				// If it doesn't create the edge and put it on the list.
-				if (this.checkEdge(edge, this.planarSubdivision.getEdgeList())) {
-					edge = this.searchEdge(edge, this.planarSubdivision.getEdgeList());
-					he = new HalfEdge(vertices.get(i), loop, edge);
-					// The halfEdegs are created and add in the loop list of
-					// this face.
-					loop.getHalfEdgeList().add(he);
-				} else {
-					he = new HalfEdge(vertices.get(i), loop, edge);
-					loop.getHalfEdgeList().add(he);
-					this.planarSubdivision.getEdgeList().add(edge);
-					this.edges.add(edge);
-				}
-			} else {
-				edge = new Edge(vertices.get(i), vertices.get(i + 1));
-				if (this.checkEdge(edge, this.planarSubdivision.getEdgeList())) {
-					edge = this.searchEdge(edge, this.planarSubdivision.getEdgeList());
-					he = new HalfEdge(vertices.get(i), loop, edge);
-					loop.getHalfEdgeList().add(he);
-				} else {
-					he = new HalfEdge(vertices.get(i), loop, edge);
-					loop.getHalfEdgeList().add(he);
-					this.planarSubdivision.getEdgeList().add(edge);
-					this.edges.add(edge);
-				}
-			}
-
-		}
-		Face face = new Face(faceId, loop);
-		loop.setFace(face);
-		this.planarSubdivision.getFaceList().add(new Face(faceId, loop));
-		this.faces.add(face);
-	}
-
-	/**
-	 * The method fill a face through their vertices and the face id and put it
-	 * in the planar subdivision. Edges list of the face are filled, as well as
-	 * the half-Edges list and Loops list. At last the face is added in the
-	 * model.
-	 * 
-	 * @param vertices The List of vertices of this face.
-	 * @param faceId The identification of this face.
 	 * @param planarSubdivision heds
 	 */
-	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision planarSubdivision) {
+	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
 		int i;
 		Edge edge;
 		HalfEdge he;
@@ -338,20 +268,20 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return null;
 	}
 
-	/**
-	 * The method initialize the planar subdivision.
-	 * 
-	 * @param id The identification of the planar subdivision.
-	 * @return The planarSubdivision.
-	 */
-	public PlanarSubdivision initModel(String id) {
-		planarSubdivision.setId(id);
-		// Setting the edges ID
-		for (int i = 0; i < this.planarSubdivision.getEdgeList().size(); i++) {
-			(this.planarSubdivision.getEdgeList().get(i)).setId(i + 1 + "");
-		}
-		return planarSubdivision;
-	}
+//	/**
+//	 * The method initialize the planar subdivision.
+//	 * 
+//	 * @param id The identification of the planar subdivision.
+//	 * @return The planarSubdivision.
+//	 */
+//	public PlanarSubdivision initModel(String id) {
+//		planarSubdivision.setId(id);
+//		// Setting the edges ID
+//		for (int i = 0; i < this.planarSubdivision.getEdgeList().size(); i++) {
+//			(this.planarSubdivision.getEdgeList().get(i)).setId(i + 1 + "");
+//		}
+//		return planarSubdivision;
+//	}
 
 	/**
 	 * Returns a face with specified id from a planar subdivision passed as
@@ -361,7 +291,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * @param plnSub The planar subdivision.
 	 * @return The face.
 	 */
-	public Object getFace(String idFace, PlanarSubdivision plnSub) {
+	public Object getFace(String idFace, Solid plnSub) {
 		for (int i = 0; i < plnSub.getFaceList().size(); i++) {
 			if ((plnSub.getFaceList().get(i)).getId().equals(idFace)) {
 				return plnSub.getFaceList().get(i);
@@ -377,7 +307,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * @param face The face.
 	 * @param plnSub The planar subdivision.
 	 */
-	public void setPlanSubFace(Face face, PlanarSubdivision plnSub) {
+	public void setPlanSubFace(Face face, Solid plnSub) {
 		for (int i = 0; i < plnSub.getFaceList().size(); i++) {
 			if ((plnSub.getFaceList().get(i)).getId().equals(face.getId())) {
 				plnSub.getFaceList().set(i, face);
@@ -545,7 +475,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * @param ps The planarSubdivison.
 	 * @return The LinkedList of faces.
 	 */
-	public LinkedList<Face> getFaces(Vertex vertex, PlanarSubdivision ps) {
+	public LinkedList<Face> getFaces(Vertex vertex, Solid ps) {
 		LinkedList<Face> faces = new LinkedList<Face>();
 		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 		for (int i = 0; i < ps.getFaceList().size(); i++) {
@@ -570,7 +500,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 
 		for (int k = 0; k < this.getSolidList().size(); k++) {
-			PlanarSubdivision ps = this.getSolidList().get(k);
+			Solid ps = this.getSolidList().get(k);
 			for (int i = 0; i < ps.getFaceList().size(); i++) {
 				aux = this.getVerticesFace(this.planarSubdivision.getFaceList().get(i));
 				for (int j = 0; j < aux.size(); j++) {
@@ -814,7 +744,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * @param solid The heds.
 	 * @return the specified vertex
 	 */
-	public Vertex getVertex(String id, PlanarSubdivision solid) {
+	public Vertex getVertex(String id, Solid solid) {
 		Vertex v = new Vertex();
 		for (int i = 0; i < solid.getVertexList().size(); i++) {
 			if (id.equals((solid.getVertexList().get(i)).getId())) {
@@ -954,14 +884,14 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	/**
 	 * @return Returns the planarSubdivision.
 	 */
-	public PlanarSubdivision getPlanarSubdivision() {
+	public Solid getPlanarSubdivision() {
 		return planarSubdivision;
 	}
 
 	/**
 	 * @param planarSubdivision The planarSubdivision to set.
 	 */
-	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
+	public void setPlanarSubdivision(Solid planarSubdivision) {
 		this.planarSubdivision = planarSubdivision;
 	}
 
@@ -2137,11 +2067,11 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * @param id the id.
 	 * @return the solid.
 	 */
-	public PlanarSubdivision getSolid(String id) {
-		PlanarSubdivision solid = null;
-		Iterator<PlanarSubdivision> it = this.getSolidList().iterator();
+	public Solid getSolid(String id) {
+		Solid solid = null;
+		Iterator<Solid> it = this.getSolidList().iterator();
 		while (it.hasNext()) {
-			PlanarSubdivision aux = it.next();
+			Solid aux = it.next();
 			if (aux.getId().equals(id)) {
 				solid = aux;
 			}
@@ -2155,7 +2085,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * 
 	 * @return the solidList the LinkedList<PlanarSubdivision>.
 	 */
-	public LinkedList<PlanarSubdivision> getSolidList() {
+	public LinkedList<Solid> getSolidList() {
 		return solidList;
 	}
 
@@ -2164,7 +2094,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * 
 	 * @param solidList the solidList to set
 	 */
-	public void setSolidList(LinkedList<PlanarSubdivision> solidList) {
+	public void setSolidList(LinkedList<Solid> solidList) {
 		this.solidList = solidList;
 	}
 

@@ -43,7 +43,7 @@ public class Face implements Serializable {
 	private LinkedList<Loop> loopList = new LinkedList<Loop>();
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
-	private PlanarSubdivision planarSubdivision;
+	private Solid planarSubdivision;
 	private String id;
 
 	
@@ -70,14 +70,14 @@ public class Face implements Serializable {
 	/**
 	 * @return Returns the planarSubdivision.
 	 */
-	public PlanarSubdivision getPlanarSubdivision() {
+	public Solid getPlanarSubdivision() {
 		return planarSubdivision;
 	}
 
 	/**
 	 * @param planarSubdivision The planarSubdivision to set.
 	 */
-	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
+	public void setPlanarSubdivision(Solid planarSubdivision) {
 		this.planarSubdivision = planarSubdivision;
 	}
 

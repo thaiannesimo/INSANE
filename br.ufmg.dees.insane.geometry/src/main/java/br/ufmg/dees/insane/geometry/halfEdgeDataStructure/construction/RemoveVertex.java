@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 
@@ -56,7 +56,7 @@ public class RemoveVertex {
 	 * @param planarSubdivision the planar subdivision
 	 * @param vertexId the id of the vertex
 	 */
-	public void removeVertex(PlanarSubdivision planarSubdivision, String vertexId) {
+	public void removeVertex(Solid planarSubdivision, String vertexId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
 			// picking the vertex
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
@@ -85,7 +85,7 @@ public class RemoveVertex {
 	 * @param planarSubdivision the planar subdivision
 	 * @param vertexId the id of the edge
 	 */
-	public void removeVertexOnly(PlanarSubdivision planarSubdivision, String vertexId) {
+	public void removeVertexOnly(Solid planarSubdivision, String vertexId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
 			for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 				if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexId)) {

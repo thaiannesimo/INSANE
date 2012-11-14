@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.VertexDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -63,7 +63,7 @@ public class DegenerationComposer implements Composable {
 	private PostpJOGLController controller;
 	private ArrayList<Draw> degenerationDraw = new ArrayList<Draw>();
 	public static final String DEGENERATION_COMPOSER = "DEGENERATION_COMPOSER";
-	private LinkedList<PlanarSubdivision> solidsList;
+	private LinkedList<Solid> solidsList;
 	private DegenerationVisualizable degenerationVisualizable;
 	private GLUT glut = new GLUT();
 
@@ -108,7 +108,7 @@ public class DegenerationComposer implements Composable {
 	private void composeDegenenrationDraw() {
 		degenerationDraw = new ArrayList<Draw>();
 		for (int i = 0; i < solidsList.size(); i++) {
-			PlanarSubdivision solid = solidsList.get(i);
+			Solid solid = solidsList.get(i);
 			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 			for (int j = 0; j < vList.size(); j++) {
 				Vertex v = vList.get(j);
@@ -125,7 +125,7 @@ public class DegenerationComposer implements Composable {
 	private void composeDegenenrationSelection() {
 		degenerationDraw = new ArrayList<Draw>();
 		for (int i = 0; i < solidsList.size(); i++) {
-			PlanarSubdivision solid = solidsList.get(i);
+			Solid solid = solidsList.get(i);
 			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 			for (int j = 0; j < vList.size(); j++) {
 				Vertex v = vList.get(j);

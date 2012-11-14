@@ -57,7 +57,7 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
@@ -486,9 +486,9 @@ public class AddGraphicDialog extends JDialog {
 				}
 			} else {
 				String nid = nodeLabelField.getText();
-				LinkedList<PlanarSubdivision> fList = step.getSolidList();
+				LinkedList<Solid> fList = step.getSolidList();
 				for (int k = 0; k < fList.size(); k++) {
-					PlanarSubdivision solid = fList.get(k);
+					Solid solid = fList.get(k);
 					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 					for (int m = 0; m < gaussPoints.size(); m++) {
 						Vertex v = gaussPoints.get(m);

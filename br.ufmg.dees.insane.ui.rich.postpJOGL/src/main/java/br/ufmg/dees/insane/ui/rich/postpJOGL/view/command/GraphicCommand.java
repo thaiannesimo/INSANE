@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
@@ -98,9 +98,9 @@ public class GraphicCommand implements Command {
 			}
 
 			// degenerations list
-			LinkedList<PlanarSubdivision> fList = this.model.getSolidList();
+			LinkedList<Solid> fList = this.model.getSolidList();
 			for (int k = 0; k < fList.size(); k++) {
-				PlanarSubdivision solid = fList.get(k);
+				Solid solid = fList.get(k);
 				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 				for (int m = 0; m < gaussPoints.size(); m++) {
 					Vertex v = gaussPoints.get(m);
