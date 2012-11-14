@@ -311,30 +311,26 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 		// erases the geometry
-		dataStructure.getPlanarSubdivision().getVertexList().clear();
-		dataStructure.getPlanarSubdivision().getEdgeList().clear();
-		dataStructure.getPlanarSubdivision().getFaceList().clear();
+		dataStructure.getVerticesList().clear();
+		dataStructure.getEdgesList().clear();
+		dataStructure.getFacesList().clear();
 
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
 
-		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
-		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
-		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
-
 		// creates the planar subdivision before the loop
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(vCoords);
 		} else {
 			opMV.addVertex(vCoords);
 		}
 
-		if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-				dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+		if (dataStructure.getFacesList().size() != 0) {
+			if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+				dataStructure.getFacesList().removeFirst();
 			}
 		}
 

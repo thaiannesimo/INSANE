@@ -97,7 +97,7 @@ public class MeshTriangleComposer implements Composable {
 			tfaces = triangulation.getFacesList();
 			for (int k = 0; k < tfaces.size(); k++) {
 				verticesList = new LinkedList<Vertex>();
-				verticesList = triangulation.getVerticesFace(tfaces.get(k));
+				verticesList = triangulation.getVertices(tfaces.get(k));
 				facePoints = new ArrayList<IPoint3d>();
 				for (int j = 0; j < verticesList.size(); j++) {
 					facePoints.add(verticesList.get(j).getCoords());

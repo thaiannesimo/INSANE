@@ -172,15 +172,15 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				int vertexIDNum = (int) (Double.parseDouble(fieldVertexID.getText()));
 				String vertexID = (String) (vertexIDNum + "");
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+						vertex = dataStructure.getVerticesList().get(i);
 					} 
 				}
 
 				if (vertex != null) {
 					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vertex.getId());
+					opKV.removeVertex(vertex.getId());
 
 					da.recompose();
 					da.display();
@@ -227,15 +227,15 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				int edgeIDNum = (int) (Double.parseDouble(fieldEdgeID.getText()));
 				String edgeID = (String) (edgeIDNum + "");
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+					if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+						edge = dataStructure.getEdgesList().get(i);
 					} 
 				}
 
 				if (edge != null) {
 					RemoveEdge opKE = new RemoveEdge(dataStructure);
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+					opKE.removeEdge(edge.getId());
 
 					da.recompose();
 					da.display();
@@ -282,15 +282,15 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 				int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
 				String faceID = (String) (faceIDNum + "");
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceID.trim())) {
-						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+				for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+					if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceID.trim())) {
+						face = dataStructure.getFacesList().get(i);
 					} 
 				}
 
 				if (face != null) {
 					RemoveFace opKF = new RemoveFace(dataStructure);
-					opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
+					opKF.removeFace(face.getId());
 
 					da.recompose();
 					da.display();
@@ -312,36 +312,32 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+				while (dataStructure.getFacesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+						face = dataStructure.getFacesList().get(i);
 						RemoveFace opKF = new RemoveFace(dataStructure);
-						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
+						opKF.removeFace(face.getId());
 					}
 				}
 
-				while (dataStructure.getPlanarSubdivision().getEdgeList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				while (dataStructure.getEdgesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+						edge = dataStructure.getEdgesList().get(i);
 						RemoveEdge opKE = new RemoveEdge(dataStructure);
-						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), edge.getId());
+						opKE.removeEdgeOnly(edge.getId());
 					}
 				}
 
-				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+				while (dataStructure.getVerticesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						vertex = dataStructure.getVerticesList().get(i);
 						RemoveVertex opKV = new RemoveVertex(dataStructure);
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vertex.getId());
+						opKV.removeVertexOnly(vertex.getId());
 					}
 				}
 
 				da.recompose();
 				da.display();
-
-				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
-				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
-				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 			}
 		});
 
@@ -428,7 +424,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 				if (aux != null) {
 					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), vID);
+					opKV.removeVertex(vID);
 
 					da.recompose();
 					da.display();
@@ -492,7 +488,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 				if (aux != null) {
 					RemoveEdge opKE = new RemoveEdge(dataStructure);
-					opKE.removeEdge(dataStructure.getPlanarSubdivision(), eID);
+					opKE.removeEdge(eID);
 
 					da.recompose();
 					da.display();
@@ -519,36 +515,32 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				while (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+				while (dataStructure.getFacesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+						face = dataStructure.getFacesList().get(i);
 						RemoveFace opKF = new RemoveFace(dataStructure);
-						opKF.removeFace(dataStructure.getPlanarSubdivision(), face.getId());
+						opKF.removeFace(face.getId());
 					}
 				}
 
-				while (dataStructure.getPlanarSubdivision().getEdgeList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				while (dataStructure.getEdgesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+						edge = dataStructure.getEdgesList().get(i);
 						RemoveEdge opKE = new RemoveEdge(dataStructure);
-						opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), edge.getId());
+						opKE.removeEdgeOnly(edge.getId());
 					}
 				}
 
-				while (dataStructure.getPlanarSubdivision().getVertexList().size() != 0) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+				while (dataStructure.getVerticesList().size() != 0) {
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						vertex = dataStructure.getVerticesList().get(i);
 						RemoveVertex opKV = new RemoveVertex(dataStructure);
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), vertex.getId());
+						opKV.removeVertexOnly(vertex.getId());
 					}
 				}
 
 				da.recompose();
 				da.display();
-
-				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
-				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
-				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 			}
 		});
 

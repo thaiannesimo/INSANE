@@ -94,7 +94,7 @@ public class FacesStateComposer implements Composable {
 		this.faceStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceStateVisualizable();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
-		this.faces = model.getFaces();
+		this.faces = model.getFacesList();
 	}
 
 	/** {@inheritDoc} */
@@ -151,7 +151,7 @@ public class FacesStateComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 			for (int j = 0; j < verticesList.size(); j++) {
 				Vertex v = verticesList.get(j);
@@ -243,7 +243,7 @@ public class FacesStateComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 			for (int j = 0; j < verticesList.size(); j++) {
 				Vertex v = verticesList.get(j);
@@ -442,7 +442,7 @@ public class FacesStateComposer implements Composable {
 	 */
 	public double[] center(Face f) {
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-		verticesList = this.modelFemMesh.getVerticesFace(f);
+		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;
 		for (int i = 0; i < verticesList.size(); i++) {

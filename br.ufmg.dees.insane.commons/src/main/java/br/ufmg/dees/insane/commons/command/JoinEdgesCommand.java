@@ -46,18 +46,20 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.Construct
 
 /**
  * A command to join edges using a common vertex.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 28 abr 2009
  */
 public class JoinEdgesCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
-	private ResourceBundle		bundle;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private ResourceBundle bundle;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public JoinEdgesCommand(InternalInterface parent) {
@@ -88,8 +90,7 @@ public class JoinEdgesCommand implements Command {
 					da.recompose();
 					da.display();
 				} else {
-					JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdJEMsg1") + bundle.getString("cmdJEMsg1_1")
-							+ bundle.getString("cmdJEMsg1_2") + bundle.getString("cmdJEMsg1_3"), "Ooops...", 1);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdJEMsg1") + bundle.getString("cmdJEMsg1_1") + bundle.getString("cmdJEMsg1_2") + bundle.getString("cmdJEMsg1_3"), "Ooops...", 1);
 				}
 			} else {
 				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdJEMsg2"), "Ooops...", 1);
@@ -113,7 +114,9 @@ public class JoinEdgesCommand implements Command {
 	}
 
 	/**
-	 * A method to check if the two edges have one, and only one, common vertex (on the tip of the edges).
+	 * A method to check if the two edges have one, and only one, common vertex
+	 * (on the tip of the edges).
+	 * 
 	 * @param e1 the first edge
 	 * @param e2 the second edge
 	 * @return the result
@@ -158,9 +161,11 @@ public class JoinEdgesCommand implements Command {
 
 	/**
 	 * A method to join two edges, using its common vertex.
+	 * 
 	 * @param e1 the first edge to join
 	 * @param e2 the second edge to join
-	 * @param type the type of vertex that unites the edges (see the method "verify(Edge, Edge)")
+	 * @param type the type of vertex that unites the edges (see the method
+	 *        "verify(Edge, Edge)")
 	 */
 	public void join(Edge e1, Edge e2, int type) {
 		Vertex v1 = null;
@@ -199,10 +204,20 @@ public class JoinEdgesCommand implements Command {
 			ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
 			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
-				for (int j = 0; j < f2.size(); j++) { // for each face of the edge 2
+				for (int j = 0; j < f2.size(); j++) { // for each face of the
+														// edge 2
 					if (f1.get(i) == f2.get(j)) { // if the faces are common
-						if (!commonFacesList.contains((Face) f1.get(i))) { // if the list doesn't have the face yet
-							commonFacesList.add(f1.get(i)); // add the face to the common faces list
+						if (!commonFacesList.contains((Face) f1.get(i))) { // if
+																			// the
+																			// list
+																			// doesn't
+																			// have
+																			// the
+																			// face
+																			// yet
+							commonFacesList.add(f1.get(i)); // add the face to
+															// the common faces
+															// list
 						}
 					}
 				}
@@ -211,11 +226,11 @@ public class JoinEdgesCommand implements Command {
 			// deleting the common vertex
 			RemoveVertex opKV = new RemoveVertex(controller.getDataStructure());
 			if (controller.getDataStructure().getEdgesByVertexId(vDelete.getId()).size() <= 2) {
-				opKV.removeVertex(controller.getDataStructure().getPlanarSubdivision(), vDelete.getId());
+				opKV.removeVertex(vDelete.getId());
 			} else {
 				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
-				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), e1.getId());
-				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), e2.getId());
+				opKE.removeEdge(e1.getId());
+				opKE.removeEdge(e2.getId());
 			}
 
 			// creating the new joined edge

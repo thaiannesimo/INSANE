@@ -330,10 +330,10 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 				vertexID = fieldForCenterV.getText().trim();
 				ray = Double.parseDouble(fieldForRay1.getText());
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-						dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+						center = dataStructure.getVerticesList().get(i).getCoords();
+						dataStructure.getVerticesList().get(i).setCtrlVertex(true);
 					}
 				}
 

@@ -165,9 +165,9 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 					int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
 					String edgeID = (String) (edgeIDNum + "");
 
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-							edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+					for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+						if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+							edge = dataStructure.getEdgesList().get(i);
 							labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
 							labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
 							labelVStart.repaint();
@@ -220,17 +220,17 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
 				String edgeID = (String) (edgeIDNum + "");
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+					if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+						edge = dataStructure.getEdgesList().get(i);
 						Vertex auxVS = edge.getVEnd();
 						Vertex auxVE = edge.getVStart();
 						HalfEdge auxHeR = edge.getLeftHalfEdge();
 						HalfEdge auxHeL = edge.getRightHalfEdge();
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVEnd(auxVE);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVStart(auxVS);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeL);
-						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeR);
+						dataStructure.getEdgesList().get(i).setVEnd(auxVE);
+						dataStructure.getEdgesList().get(i).setVStart(auxVS);
+						dataStructure.getEdgesList().get(i).setLeftHalfEdge(auxHeL);
+						dataStructure.getEdgesList().get(i).setLeftHalfEdge(auxHeR);
 					}
 				}
 
@@ -300,15 +300,15 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 					String vEndID = fieldEnterVEnd.getText().trim();
 
 					int f = 0;
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-						if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim()) & (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
-								| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim()) & (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
+					for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+						if (((dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vStartID.trim()) & (dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
+								| ((dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vStartID.trim()) & (dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
 							if (f == 0) {
-								id += dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+								id += dataStructure.getEdgesList().get(i).getId();
 								f = 1;
 								aux = true;
 							} else {
-								id += ", " + dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+								id += ", " + dataStructure.getEdgesList().get(i).getId();
 							}
 						}
 					}

@@ -243,14 +243,14 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 				if (ac) {
 					coords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(coords);
 						controller.setDataStructure(dataStructure);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}	
 						}
 						ConstructVertex opMV = new ConstructVertex(dataStructure);

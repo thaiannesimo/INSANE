@@ -164,7 +164,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		// Renumerate Vertex
 		Vertex v;
 		cont = 1;
-		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+		ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 		while (itrV.hasNext()) {
 			v = itrV.next();
 			v.setId("" + cont);
@@ -174,7 +174,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		// Renumerate Edges
 		Edge edge;
 		cont = 1;
-		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
 		while (itrE.hasNext()) {
 			edge = itrE.next();
 			edge.setId("" + cont);
@@ -186,7 +186,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		// Renumerate Faces
 		Face face;
 		cont = 1;
-		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+		ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
 		while (itrF.hasNext()) {
 			face = itrF.next();
 			face.setIndex("E" + cont);
@@ -212,7 +212,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		if (obj instanceof Vertex) {
 			Vertex v;
 			cont = 1;
-			ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+			ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 			while (itrV.hasNext()) {
 				v = itrV.next();
 				v.setId("" + cont);
@@ -224,7 +224,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		if (obj instanceof Edge) {
 			Edge edge;
 			cont = 1;
-			ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+			ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
 			while (itrE.hasNext()) {
 				edge = itrE.next();
 				edge.setId("" + cont);
@@ -238,7 +238,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		if (obj instanceof Face) {
 			Face face;
 			cont = 1;
-			ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+			ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
 			while (itrF.hasNext()) {
 				face = itrF.next();
 				face.setIndex("E" + cont);

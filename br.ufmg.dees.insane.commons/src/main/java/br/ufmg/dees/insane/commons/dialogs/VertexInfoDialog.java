@@ -288,13 +288,13 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					IPoint3d coords = new IPoint3d(x, y, z);
 
 					int f = 0;
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords()).equals(coords)) {
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						if ((dataStructure.getVerticesList().get(i).getCoords()).equals(coords)) {
 							if (f == 0) {
-								id += dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+								id += dataStructure.getVerticesList().get(i).getId();
 								f = 1;
 							} else {
-								id += ", " + dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+								id += ", " + dataStructure.getVerticesList().get(i).getId();
 							}
 						}
 					}

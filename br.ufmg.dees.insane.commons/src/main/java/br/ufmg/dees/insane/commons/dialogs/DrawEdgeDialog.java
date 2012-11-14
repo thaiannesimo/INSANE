@@ -455,9 +455,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						boolean aux = true;
 						v1Coords = new IPoint3d(x1, y1, z1);
 						v2Coords = new IPoint3d(x2, y2, z2);
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						} else {
 							if (dataStructure.verifyVertex(v1Coords)) {
@@ -498,9 +498,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 						ConstructEdge opME = new ConstructEdge(dataStructure);

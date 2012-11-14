@@ -412,7 +412,7 @@ public class PostpJOGLController extends ControllerJOGL {
 			}
 		}
 		// this.gaussVertex = modelDegenerationMesh.getVerticesList();
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		this.init();
 	}

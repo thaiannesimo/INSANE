@@ -98,8 +98,8 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 				// removing the original edges
 				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
-				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), edge1.getId());
-				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), edge2.getId());
+				opKE.removeEdge(edge1.getId());
+				opKE.removeEdge(edge2.getId());
 
 				// creating the new edges
 				ConstructEdge opME = new ConstructEdge(controller.getDataStructure());

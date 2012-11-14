@@ -787,13 +787,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					v1Coords = new IPoint3d(x1, y1, z1);
 
 					if (createNewVertexBaseCheckBox.isSelected()) {
-						if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						if (dataStructure.getVerticesList().size() == 0) {
 							InitHEDS opMVFS = new InitHEDS(dataStructure);
 							opMVFS.addVertex(v1Coords);
 						} else {
-							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							if (dataStructure.getFacesList().size() != 0) {
+								if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+									dataStructure.getFacesList().removeFirst();
 								}
 							}
 
@@ -817,13 +817,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					v2Coords = new IPoint3d(x2, y2, z2);
 
 					if (createNewVertexFinalCheckBox.isSelected()) {
-						if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						if (dataStructure.getVerticesList().size() == 0) {
 							InitHEDS opMVFS = new InitHEDS(dataStructure);
 							opMVFS.addVertex(v2Coords);
 						} else {
-							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							if (dataStructure.getFacesList().size() != 0) {
+								if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+									dataStructure.getFacesList().removeFirst();
 								}
 							}
 

@@ -60,7 +60,7 @@ public class DeleteFace {
 	public void removeFace(Face fc) {
 		face = fc;
 		objectsRemoved.add(face);
-		dataStructure.removeFaceList(face);
+		dataStructure.removeFace(face);
 	}
 
 	/** 

@@ -79,8 +79,8 @@ public class ModalAnalysisComposer implements Composable {
 	 */
 	public ModalAnalysisComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = (IViewJOGL) view;
-		this.edges = model.getEdges();
-		this.vertices = model.getVertices();
+		this.edges = model.getEdgesList();
+		this.vertices = model.getVerticesList();
 		// this.postpViewState = ((PostpViewState) view.getViewState());
 		this.meshVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getMeshVisualizable();
 	}

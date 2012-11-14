@@ -74,7 +74,7 @@ public class EdegesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		edgesList = new ArrayList<LineDraw>();
-		eList = this.meshModel.getEdges();
+		eList = this.meshModel.getEdgesList();
 		for (int i = 0; i < eList.size(); i++) {
 			if (!edgeVisualizable.getInvisibleList().contains(eList.get(i))) {
 				// defines the type of edge to be composed

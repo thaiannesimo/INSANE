@@ -83,10 +83,10 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 	public void createEdges() {
 		// Creates the edges.
 		ConstructEdge me = new ConstructEdge(dataStructure);
-		for (int i = 0; i < (dataStructure.getPlanarSubdivision().getVertexList().size() - 1); i++) {
-			me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().get(i), dataStructure.getPlanarSubdivision().getVertexList().get(i + 1));
+		for (int i = 0; i < (dataStructure.getVerticesList().size() - 1); i++) {
+			me.addEdge(dataStructure.getVerticesList().get(i), dataStructure.getVerticesList().get(i + 1));
 		}
-		me.addEdge(dataStructure.getPlanarSubdivision().getVertexList().getLast(), dataStructure.getPlanarSubdivision().getVertexList().getFirst());
+		me.addEdge(dataStructure.getVerticesList().getLast(), dataStructure.getVerticesList().getFirst());
 	}
 
 	/**
@@ -97,8 +97,8 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 		// Creates an ArrayList from the linkedList;
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
 
-		for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-			Edge edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+			Edge edge = dataStructure.getEdgesList().get(i);
 			if (edge.getId() != null) {
 				edgesList.add(edge);
 			}
@@ -494,11 +494,11 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
 						Face b = dataStructure.getFacesList().get(j);
 
-						for (int k = 0; k < dataStructure.getVerticesFace(a).size(); k++) {
-							for (int k2 = 0; k2 < dataStructure.getVerticesFace(b).size(); k2++) {
-								if (dataStructure.getVerticesFace(a).get(k).equals(dataStructure.getVerticesFace(b).get(k2))) {
+						for (int k = 0; k < dataStructure.getVertices(a).size(); k++) {
+							for (int k2 = 0; k2 < dataStructure.getVertices(b).size(); k2++) {
+								if (dataStructure.getVertices(a).get(k).equals(dataStructure.getVertices(b).get(k2))) {
 									control++;
-									k = dataStructure.getVerticesFace(a).size();
+									k = dataStructure.getVertices(a).size();
 									k2 = k;
 								}
 							}

@@ -66,7 +66,7 @@ public class DeleteVertexFace {
 	public void removeVertex(Vertex v) {
 		// Verifying if any edge contains this vertex.
 		Edge edge;
-		ListIterator<Edge> itr1 = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr1 = dataStructure.getEdgesList().listIterator();
 		while (itr1.hasNext()) {
 			edge = itr1.next();
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v))) {
@@ -78,7 +78,7 @@ public class DeleteVertexFace {
 
 		// Verifying if this vertex is inside of any face.
 		Face face;
-		LinkedList<Face> allFaces = dataStructure.getPlanarSubdivision().getFaceList();
+		LinkedList<Face> allFaces = dataStructure.getFacesList();
 		for (int i = 0; i < allFaces.size(); i++) {
 			face = allFaces.get(i);
 
@@ -87,7 +87,7 @@ public class DeleteVertexFace {
 			if (internalVertex.contains(v)) {
 				faceIntVer = face;
 				objectsRemoved.add(face);
-				dataStructure.removeFaceList(faceIntVer);
+				dataStructure.removeFace(faceIntVer);
 				i = allFaces.size();
 			}
 		}
@@ -114,7 +114,7 @@ public class DeleteVertexFace {
 		for (int i = 0; i < edgesToRemove.size(); i++) {
 			edge = edgesToRemove.get(i);
 			objectsRemoved.add(edge);
-			dataStructure.removeEdgeList(edge);
+			dataStructure.removeEdge(edge);
 		}
 
 		// Finally removes the vertex.
@@ -128,7 +128,7 @@ public class DeleteVertexFace {
 	 */
 	private void verifyEdgesToRemove(String id) {
 
-		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itr = dataStructure.getEdgesList().listIterator();
 		while (itr.hasNext()) {
 			Edge edge = itr.next();
 			if ((edge.getVStart().getId().equalsIgnoreCase(id)) || (edge.getVEnd().getId().equalsIgnoreCase(id))) {
@@ -151,7 +151,7 @@ public class DeleteVertexFace {
 		Face face;
 
 		// Verifying if the edge is in any face.
-		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
+		List<Face> listFace = dataStructure.getFacesList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
@@ -175,7 +175,7 @@ public class DeleteVertexFace {
 
 		// Removing faces of the dataStructure.
 		for (int i = 0; i < facesToRemove.size(); i++) {
-			dataStructure.removeFaceList(facesToRemove.get(i));
+			dataStructure.removeFace(facesToRemove.get(i));
 		}
 
 		// Verifying if the faces removed from dataStructure, had boundary's

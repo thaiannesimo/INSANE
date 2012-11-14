@@ -117,21 +117,15 @@ public class DrawRegionSelectedCommand implements Command {
 	}
 	
 	/**
-	 * Creates the face using the list of vertices. 
+	 * Creates the face using the list of vertices.
 	 */
 	private void createByVertices() {
 		if (verticesList.size() > 2) {
-		
-			if (dataStructure.verifyFaceV(verticesList)) {
-				ConstructFace opMF = new ConstructFace(dataStructure);
-				opMF.addFaceByVertices(verticesList);
-				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
-			
+			ConstructFace opMF = new ConstructFace(dataStructure);
+			opMF.addFaceByVertices(verticesList);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg3"), "Ooops...", 1);
 		}
@@ -139,18 +133,15 @@ public class DrawRegionSelectedCommand implements Command {
 	
 	/**
 	 * Creates a circular face.
+	 * 
 	 * @param edge the circular edge
 	 */
 	private void createCircle(Edge edge) {
-		if (dataStructure.verifyFaceE(edge)) {
-			ConstructFace opMF = new ConstructFace(dataStructure);
-			opMF.addCircularFace(edge);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-		}
+		ConstructFace opMF = new ConstructFace(dataStructure);
+		opMF.addCircularFace(edge);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
 	}
 	
 	/**
@@ -160,22 +151,19 @@ public class DrawRegionSelectedCommand implements Command {
 	private void create(ArrayList<Edge> eList) {
 		if (closedPolygon) {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			
+
 			if ((dataStructure.areVerticesAligned(eList))) {
 				heList = dataStructure.get2HalfEdges(eList);
 			} else {
 				heList = dataStructure.getHalfEdgesToFace(eList);
 			}
-						
-			if (dataStructure.verifyFaceHE(heList)) {
-				ConstructFace opMF = new ConstructFace(dataStructure);
-				opMF.addFace(heList);
-				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
+
+			ConstructFace opMF = new ConstructFace(dataStructure);
+			opMF.addFace(heList);
+			controller.setDataStructure(dataStructure);
+			da.recompose();
+			da.display();
+
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdDReMsg2"), "Ooops...", 1);
 		}

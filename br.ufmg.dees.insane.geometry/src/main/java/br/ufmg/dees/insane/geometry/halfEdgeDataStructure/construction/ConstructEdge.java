@@ -54,13 +54,11 @@ public class ConstructEdge {
 	 * @param v2 the second vertex
 	 */
 	public void addEdge(Vertex v1, Vertex v2) {
-		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();	
 		this.edge = new Edge(v1, v2);
-		this.edge.setId((max + 1) + "");
+		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
 		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+		this.dataStructure.getEdgesList().add(edge);
 	}
 
 	/**
@@ -71,11 +69,9 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-		this.edge.setId((max + 1) + "");
-		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
-		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
+		edge.setShapeCurve(curve);
+		this.dataStructure.getEdgesList().add(edge);
 	}
 	
 	/**
@@ -87,12 +83,10 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-		this.edge.setId((max + 1) + "");
+		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.setCenter(center);
-		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
-		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+		edge.setShapeCurve(curve);
+		this.dataStructure.getEdgesList().add(edge);
 	}
 	
 	/**
@@ -105,13 +99,11 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
-		this.edge.setId((max + 1) + "");
+		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.setControl1(control1);
 		this.edge.setControl2(control2);
-		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
-		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
-		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+		edge.setShapeCurve(curve);
+		this.dataStructure.getEdgesList().add(edge);
 	}
 	
 	/**

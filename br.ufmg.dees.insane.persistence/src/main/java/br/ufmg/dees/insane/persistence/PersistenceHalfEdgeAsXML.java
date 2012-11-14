@@ -222,10 +222,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
 				heModel.setId(text);
 			}
-			heModel.setSolidList(solidsList);
-			heModel.setVertices(vertices);
-			heModel.setEdges(edges);
-			heModel.setFaces(faces);
+			heModel.setSolidsList(solidsList);
+			heModel.setVerticesList(vertices);
+			heModel.setEdgesList(edges);
+			heModel.setFacesList(faces);
 		} catch (Exception e) {
 			System.out.println("Error fill model");
 		}
@@ -299,28 +299,26 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			
 			// Read "<ElementSectionsList ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ElementSectionsList"));
-			Iterator<OMElement> elementSectionsListIter = xmlElement.getChildElements();
-			HashMap<String, String[]> sectionsMap = new HashMap<String, String[]>();
-			while (elementSectionsListIter.hasNext()) {
-				OMElement isNode = elementSectionsListIter.next();
-				if (!(isNode == null) && (isNode.getLocalName().trim().equals("ElementSections"))) {
-					String elementLabel = isNode.getAttributeValue(new QName(null, "elmLabel"));
-					
-					OMElement positionElement = isNode.getFirstChildWithName(new QName(ns, "PositionSections"));
-					
-					text = positionElement.getText().trim();
-					StringTokenizer stk = new StringTokenizer(text, " ");
-					int cont = stk.countTokens();
-					String[] sections = new String[cont];
-					for (int i = 0; i < cont; i++) {
-						sections[i] = stk.nextToken();
+			if (!(xmlElement == null)) {
+				Iterator<OMElement> elementSectionsListIter = xmlElement.getChildElements();
+				HashMap<String, String[]> sectionsMap = new HashMap<String, String[]>();
+				while (elementSectionsListIter.hasNext()) {
+					OMElement isNode = elementSectionsListIter.next();
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("ElementSections"))) {
+						String elementLabel = isNode.getAttributeValue(new QName(null, "elmLabel"));
+						OMElement positionElement = isNode.getFirstChildWithName(new QName(ns, "PositionSections"));
+						text = positionElement.getText().trim();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						String[] sections = new String[cont];
+						for (int i = 0; i < cont; i++) {
+							sections[i] = stk.nextToken();
+						}
+						sectionsMap.put(elementLabel, sections);
+						heModel.setValue("InfluenceLineSections", sectionsMap);
 					}
-					sectionsMap.put(elementLabel, sections);
-					heModel.setValue("InfluenceLineSections", sectionsMap);
 				}
-			
-			
-				}
+			}
 
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
@@ -3268,7 +3266,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 				} // end of while (ElementListIter.hasNext())
 
-				this.heModel.setSolidList(solidsList);
+				this.heModel.setSolidsList(solidsList);
 
 				// Smoothing node internal variables and dual variables by node
 				// average.
@@ -3829,15 +3827,15 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			// vertex and put it
 			// on the list.
 			// If it doesn't just put it on the list.
-			if (this.checkVertex(vertices.get(i), planarSubdivision.getVertexList())) {
-				Vertex v = (this.searchVertex(vertices.get(i), planarSubdivision.getVertexList()));
+			if (this.checkVertex(vertices.get(i), planarSubdivision.getVerticesList())) {
+				Vertex v = (this.searchVertex(vertices.get(i), planarSubdivision.getVerticesList()));
 				// this.addVertex(v);
 				// Vertex v = this.verticesMap.get(vertices.get(i).getId());
 				int cont = vertices.indexOf(vertices.get(i));
 				vertices.remove(vertices.get(i));
 				vertices.add(cont, v);
 			} else {
-				planarSubdivision.getVertexList().add(vertices.get(i));
+				planarSubdivision.getVerticesList().add(vertices.get(i));
 			}
 			// Starts creating the data structure
 			if ((i + 1) == vertices.size()) {
@@ -3847,8 +3845,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				// edge and put it on the
 				// list.
 				// If it doesn't create the edge and put it on the list.
-				if (this.checkEdge(edge, planarSubdivision.getEdgeList())) {
-					edge = this.searchEdge(edge, planarSubdivision.getEdgeList());
+				if (this.checkEdge(edge, planarSubdivision.getEdgesList())) {
+					edge = this.searchEdge(edge, planarSubdivision.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					// The halfEdegs are created and add in the loop list of
 					// this face.
@@ -3856,19 +3854,19 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				} else {
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
-					planarSubdivision.getEdgeList().add(edge);
+					planarSubdivision.getEdgesList().add(edge);
 					this.edges.add(edge);
 				}
 			} else {
 				edge = new Edge(vertices.get(i), vertices.get(i + 1));
-				if (this.checkEdge(edge, planarSubdivision.getEdgeList())) {
-					edge = this.searchEdge(edge, planarSubdivision.getEdgeList());
+				if (this.checkEdge(edge, planarSubdivision.getEdgesList())) {
+					edge = this.searchEdge(edge, planarSubdivision.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
 				} else {
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
-					planarSubdivision.getEdgeList().add(edge);
+					planarSubdivision.getEdgesList().add(edge);
 					this.edges.add(edge);
 				}
 			}
@@ -3877,7 +3875,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		Face face = new Face(faceId, loop);
 		face.setPlanarSubdivision(planarSubdivision);
 		loop.setFace(face);
-		planarSubdivision.getFaceList().add(face);
+		planarSubdivision.getFacesList().add(face);
 		this.faces.add(face);
 	}
 
@@ -3890,9 +3888,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 */
 	public Vertex getVertex(String id, Solid solid) {
 		Vertex v = new Vertex();
-		for (int i = 0; i < solid.getVertexList().size(); i++) {
-			if (id.equals((solid.getVertexList().get(i)).getId())) {
-				v = (solid.getVertexList().get(i));
+		for (int i = 0; i < solid.getVerticesList().size(); i++) {
+			if (id.equals((solid.getVerticesList().get(i)).getId())) {
+				v = (solid.getVerticesList().get(i));
 			}
 		}
 		return v;

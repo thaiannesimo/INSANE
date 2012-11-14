@@ -39,19 +39,21 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add vertices using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 17 dez 2008
  */
 public class DrawVertexMouseCommand implements Command {
 
-	private InternalInterface		intFrame;
-	private ControllerJOGL			controller;
-	private DrawingAreaJOGL			da;
-	private HalfEdgeDataStructure	dataStructure;
-	private ResourceBundle			bundle;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawVertexMouseCommand(InternalInterface parent) {
@@ -70,12 +72,12 @@ public class DrawVertexMouseCommand implements Command {
 	 */
 	public void execute() {
 		IPoint3d vertex = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			vertex.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
 
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(vertex);
 			dataStructure.getVertex(vertex).setCtrlVertex(false);
@@ -85,10 +87,10 @@ public class DrawVertexMouseCommand implements Command {
 			da.recompose();
 			da.display();
 		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-				}	
+			if (dataStructure.getFacesList().size() != 0) {
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
+				}
 			}
 
 			ConstructVertex opMV = new ConstructVertex(dataStructure);

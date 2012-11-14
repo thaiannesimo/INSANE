@@ -44,17 +44,19 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.Construct
 
 /**
  * A command to join edges using a common vertex.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 12 mai 2009
  */
 public class ListElementsCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public ListElementsCommand(InternalInterface parent) {
@@ -68,7 +70,7 @@ public class ListElementsCommand implements Command {
 	 */
 	public void execute() {
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(controller.getDataStructure().getSummary());
-    	new TextAreaDialog(intFrame.getOwner(), true, ((InsaneInterface) intFrame.getOwner()).getStatusBar().getTextArea().getTextArea());
+		new TextAreaDialog(intFrame.getOwner(), true, ((InsaneInterface) intFrame.getOwner()).getStatusBar().getTextArea().getTextArea());
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		da.setCursor();
 		da.setShape(null);
@@ -82,16 +84,18 @@ public class ListElementsCommand implements Command {
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-	
+
 	/**
-	 * A method to check if the two edges have one, and only one, common vertex (on the tip of the edges).
+	 * A method to check if the two edges have one, and only one, common vertex
+	 * (on the tip of the edges).
+	 * 
 	 * @param e1 the first edge
 	 * @param e2 the second edge
 	 * @return the result
 	 */
 	public int verify(Edge e1, Edge e2) {
 		int control = 0;
-		
+
 		if (e1.getVStart().getId().trim() == e2.getVEnd().getId().trim()) {
 			if (e1.getVStart().getId().trim() != e2.getVStart().getId().trim()) {
 				if (e1.getVEnd().getId().trim() != e2.getVStart().getId().trim()) {
@@ -99,7 +103,7 @@ public class ListElementsCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e1.getVStart().getId().trim() == e2.getVStart().getId().trim()) {
 			if (e1.getVStart().getId().trim() != e2.getVEnd().getId().trim()) {
 				if (e1.getVEnd().getId().trim() != e2.getVEnd().getId().trim()) {
@@ -107,7 +111,7 @@ public class ListElementsCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e2.getVStart().getId().trim() == e1.getVEnd().getId().trim()) {
 			if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
 				if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
@@ -115,7 +119,7 @@ public class ListElementsCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e2.getVEnd().getId().trim() == e1.getVEnd().getId().trim()) {
 			if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
 				if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
@@ -123,21 +127,23 @@ public class ListElementsCommand implements Command {
 				}
 			}
 		}
-		
+
 		return control;
 	}
-	
+
 	/**
 	 * A method to join two edges, using its common vertex.
+	 * 
 	 * @param e1 the first edge to join
 	 * @param e2 the second edge to join
-	 * @param type the type of vertex that unites the edges (see the method "verify(Edge, Edge)")
+	 * @param type the type of vertex that unites the edges (see the method
+	 *        "verify(Edge, Edge)")
 	 */
 	public void join(Edge e1, Edge e2, int type) {
 		Vertex v1 = null;
 		Vertex v2 = null;
 		Vertex vDelete = null;
-		
+
 		switch (type) {
 		case 1:
 			v1 = e1.getVEnd();
@@ -162,36 +168,46 @@ public class ListElementsCommand implements Command {
 		default:
 			break;
 		}
-		
+
 		if (v1 != null && v2 != null && vDelete != null) {
 			// getting the common faces
 			ArrayList<Face> f1 = controller.getDataStructure().getFacesWithTheEdge(e1);
 			ArrayList<Face> f2 = controller.getDataStructure().getFacesWithTheEdge(e2);
 			ArrayList<Face> commonFacesList = new ArrayList<Face>();
-			
+
 			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
-				for (int j = 0; j < f2.size(); j++) { // for each face of the edge 2
+				for (int j = 0; j < f2.size(); j++) { // for each face of the
+														// edge 2
 					if (f1.get(i) == f2.get(j)) { // if the faces are common
-						if (!commonFacesList.contains((Face) f1.get(i))) { // if the list doesn't have the face yet
-							commonFacesList.add(f1.get(i)); // add the face to the common faces list
+						if (!commonFacesList.contains((Face) f1.get(i))) { // if
+																			// the
+																			// list
+																			// doesn't
+																			// have
+																			// the
+																			// face
+																			// yet
+							commonFacesList.add(f1.get(i)); // add the face to
+															// the common faces
+															// list
 						}
 					}
 				}
 			}
-			
+
 			// deleting the common vertex
 			RemoveVertex opKV = new RemoveVertex(controller.getDataStructure());
-			opKV.removeVertex(controller.getDataStructure().getPlanarSubdivision(), vDelete.getId());
-			
+			opKV.removeVertex(vDelete.getId());
+
 			// creating the new joined edge
 			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
 			opME.addEdge(v1, v2);
 			Edge edge = controller.getDataStructure().getEdgesList().getLast();
-			
+
 			// recreating the faces (if they exist)
 			if (commonFacesList.size() != 0) {
 				for (int j = 0; j < commonFacesList.size(); j++) {
-					
+
 					// getting the original edges, without the divided edge
 					ArrayList<Edge> eList = new ArrayList<Edge>();
 					String id = commonFacesList.get(j).getId();
@@ -208,21 +224,21 @@ public class ListElementsCommand implements Command {
 
 					// adding the edge
 					eList.add(edge);
-					
+
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
 					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
 					opMF.addFace(heList);
 					controller.getDataStructure().getFacesList().getLast().setIndex(id);
-					
+
 				} // end of "for j"
 			}
 		} else {
 			System.out.println("ERROR: THIS SHOULD NEVER HAPPEN!");
 			System.exit(0);
 		}
-		
+
 	}
 
 } // end of this class

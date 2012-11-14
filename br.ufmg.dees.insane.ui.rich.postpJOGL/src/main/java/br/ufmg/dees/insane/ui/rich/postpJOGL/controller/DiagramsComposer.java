@@ -100,7 +100,7 @@ public class DiagramsComposer implements Composable {
 	 */
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
-		LinkedList<Solid> solids = this.modelFemMesh.getSolidList();
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidsList();
 
 		for (int i = 0; i < diagramVisualizable.getKeyValues().size(); i++) {
 			Iterator<Solid> it = solids.iterator();
@@ -115,8 +115,8 @@ public class DiagramsComposer implements Composable {
 			if (!key.equals("DeformedShape")) {
 				while (it.hasNext()) {
 					Solid solid = it.next();
-					Vertex vi = solid.getVertexList().getFirst();
-					Vertex vf = solid.getVertexList().getLast();
+					Vertex vi = solid.getVerticesList().getFirst();
+					Vertex vf = solid.getVerticesList().getLast();
 					ISequence diagram = ((ISequence) solid.getValue(key));
 					DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());
@@ -132,8 +132,8 @@ public class DiagramsComposer implements Composable {
 			} else {
 				while (it.hasNext()) {
 					Solid solid = it.next();
-					Vertex vi = solid.getVertexList().getFirst();
-					Vertex vf = solid.getVertexList().getLast();
+					Vertex vi = solid.getVerticesList().getFirst();
+					Vertex vf = solid.getVerticesList().getLast();
 					Increment deformedShape = ((Increment) solid.getValue(key));
 					DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());
@@ -154,9 +154,9 @@ public class DiagramsComposer implements Composable {
 	 */
 	private double findMaxAbsValue(String key) {
 		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
+		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidsList().get(0).getValue(key)).getMax());
 		
-		Iterator<Solid> it = this.modelFemMesh.getSolidList().iterator();
+		Iterator<Solid> it = this.modelFemMesh.getSolidsList().iterator();
 		while (it.hasNext()) {
 			Solid solid = it.next();
 			ISequence seq = ((ISequence) solid.getValue(key));

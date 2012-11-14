@@ -114,23 +114,17 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public DrawGridDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-						.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -139,11 +133,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-								.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(330, 190);
@@ -162,10 +152,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDGVertex"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 150, 100);
 		getContentPane().add(panelVertex);
 
@@ -217,10 +204,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 		// panel distances
 		panelDistances = new JPanel();
 		panelDistances.setLayout(null);
-		panelDistances.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDGPanelDist"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDistances.setBounds(160, 5, 165, 50);
 		getContentPane().add(panelDistances);
 
@@ -255,10 +239,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 		// panel subdivisions
 		panelSubdivisions = new JPanel();
 		panelSubdivisions.setLayout(null);
-		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDGSub"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDGSub"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSubdivisions.setBounds(160, 55, 165, 50);
 		getContentPane().add(panelSubdivisions);
 
@@ -332,57 +313,39 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 					subZ = 0;
 				}
 
-				if ((vCoords != null) & (dx > 0) & (dz > 0) & (subX > 0)
-						& (subZ > 0)) {
-					
+				if ((vCoords != null) & (dx > 0) & (dz > 0) & (subX > 0) & (subZ > 0)) {
+
 					// erases the geometry
-					dataStructure.getPlanarSubdivision().getVertexList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.clear();
-					
+					dataStructure.getVerticesList().clear();
+					dataStructure.getEdgesList().clear();
+					dataStructure.getFacesList().clear();
+
 					controller.getSelectedVerticesList().clear();
 					controller.getSelectedEdgesList().clear();
 					controller.getSelectedFacesList().clear();
-					
-					dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
-					dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
-					dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
-						dataStructure.getPlanarSubdivision().getEdgeList()
-								.clear();
-						dataStructure.getPlanarSubdivision().getVertexList()
-								.clear();
+						dataStructure.getEdgesList().clear();
+						dataStructure.getVerticesList().clear();
 					} else {
-						InitHEDS opMVFS = new InitHEDS(
-								dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vCoords);
 					}
 
 					if (dataStructure.verifyVertex(vCoords)) {
-						ConstructVertex opMV = new ConstructVertex(
-								dataStructure);
+						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(vCoords);
 						v = dataStructure.getVerticesList().getLast();
 					} else {
 						v = dataStructure.getVertex(vCoords);
 					}
 
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 					}
 
@@ -390,12 +353,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDGError1")
-									+ bundle.getString("dlgDGError2")
-									+ bundle.getString("dlgDGError3"),
-							bundle.getString("dlgDGError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDGError1") + bundle.getString("dlgDGError2") + bundle.getString("dlgDGError3"), bundle.getString("dlgDGError"), 2);
 				}
 
 			}
@@ -453,7 +411,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
 					Vertex a1, a2, a3, a4;
-					
+
 					p1 = new IPoint3d(x + (dx) * (j - 1), y, z + (dz) * (i - 1));
 					p2 = new IPoint3d(p1.getX() + dx, y, p1.getZ() + dz);
 					p3 = new IPoint3d(p2.getX(), y, p1.getZ());
@@ -537,7 +495,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 						opME.addEdge(vList.get(1), vList.get(2));
 
 						opME.addEdge(vList.get(2), vList.get(3));
-						
+
 						opME.addEdge(vList.get(0), vList.get(1));
 					}
 

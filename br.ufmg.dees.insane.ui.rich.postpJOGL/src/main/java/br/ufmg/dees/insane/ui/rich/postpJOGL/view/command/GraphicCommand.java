@@ -69,8 +69,8 @@ public class GraphicCommand implements Command {
 			ArrayList<String> keysDG = new ArrayList<String>();
 			this.model = this.intFrame.getModel();
 
-			for (int i = 0; i < this.model.getVertices().size(); i++) {
-				Vertex v = this.model.getVertices().get(i);
+			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
+				Vertex v = this.model.getVerticesList().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
 					String key = v.getKeys().get(j);
 					if (v.getValue(key) instanceof Double) {
@@ -98,7 +98,7 @@ public class GraphicCommand implements Command {
 			}
 
 			// degenerations list
-			LinkedList<Solid> fList = this.model.getSolidList();
+			LinkedList<Solid> fList = this.model.getSolidsList();
 			for (int k = 0; k < fList.size(); k++) {
 				Solid solid = fList.get(k);
 				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");

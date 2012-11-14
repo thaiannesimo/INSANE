@@ -265,12 +265,12 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				if (ac) {
 					coords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(coords);
 						controller.setDataStructure(dataStructure);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if (dataStructure.getFacesList().size() != 0) {
 							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
 								dataStructure.getFacesList().removeFirst();
 							}	
@@ -522,13 +522,13 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				if (ac) {
 					coords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(coords);
 						vList.add(dataStructure.getVerticesList().getLast());
 						controller.setDataStructure(dataStructure);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if (dataStructure.getFacesList().size() != 0) {
 							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
 								dataStructure.getFacesList().removeFirst();
 							}	

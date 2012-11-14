@@ -74,9 +74,9 @@ public class RemoveHoleCreateFace {
 			if (face.getLoopList().get(i).equals(loop)) {
 				for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
 					Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
-					opKE.removeEdgeOnly(dataStructure.getPlanarSubdivision(), e.getId());
+					opKE.removeEdgeOnly(e.getId());
 					Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
-					opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), v.getId());
+					opKV.removeVertexOnly(v.getId());
 				}
 				face.getLoopList().remove(i);
 			}

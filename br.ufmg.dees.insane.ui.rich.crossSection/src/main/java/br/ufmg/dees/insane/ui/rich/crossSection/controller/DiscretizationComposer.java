@@ -83,7 +83,7 @@ public class DiscretizationComposer implements Composable {
 		faceList = new ArrayList<FaceDraw>();
 		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-			LinkedList<Vertex> verticesList = dataStructure.getVerticesFace(dataStructure.getFacesList().get(i));
+			LinkedList<Vertex> verticesList = dataStructure.getVertices(dataStructure.getFacesList().get(i));
 			FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFacesList().get(i));
 			faceList.add(fD);
 			Vertex v1 = verticesList.get(0);

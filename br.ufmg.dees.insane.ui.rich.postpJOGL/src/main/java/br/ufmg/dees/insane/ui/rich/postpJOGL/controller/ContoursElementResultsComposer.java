@@ -133,9 +133,9 @@ public class ContoursElementResultsComposer implements Composable {
 			max = this.findMaxDiscontinuosValue();
 		}
 
-		for (int i = 0; i < modelFemMesh.getSolidList().size(); i++) {
-			Solid solid = modelFemMesh.getSolidList().get(i);
-			polygons = solid.getFaceList();
+		for (int i = 0; i < modelFemMesh.getSolidsList().size(); i++) {
+			Solid solid = modelFemMesh.getSolidsList().get(i);
+			polygons = solid.getFacesList();
 			
 			for (int k = 0; k < polygons.size(); k++) {
 				Face t = polygons.get(k);
@@ -908,10 +908,10 @@ public class ContoursElementResultsComposer implements Composable {
 	private double findMaxDiscontinuosGlobalValue() {
 		double vMax = 0;
 
-		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
-			Solid solid = this.modelFemMesh.getSolidList().get(k);
-			for (int i = 0; i < solid.getFaceList().size(); i++) {
-				Face face = solid.getFaceList().get(i);
+		for (int k = 0; k < this.modelFemMesh.getSolidsList().size(); k++) {
+			Solid solid = this.modelFemMesh.getSolidsList().get(k);
+			for (int i = 0; i < solid.getFacesList().size(); i++) {
+				Face face = solid.getFacesList().get(i);
 				if (face.getValues().containsKey(key)) {
 					for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
 						double value = ((ArrayList<Double>) face.getValue(key)).get(j);
@@ -935,11 +935,11 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMinDiscontinuosGlobalValue() {
 		double vMin = 0;
-		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
-			Solid solid = this.modelFemMesh.getSolidList().get(k);
+		for (int k = 0; k < this.modelFemMesh.getSolidsList().size(); k++) {
+			Solid solid = this.modelFemMesh.getSolidsList().get(k);
 
-			for (int i = 0; i < solid.getFaceList().size(); i++) {
-				Face face = solid.getFaceList().get(i);
+			for (int i = 0; i < solid.getFacesList().size(); i++) {
+				Face face = solid.getFacesList().get(i);
 				if (face.getValues().containsKey(key)) {
 					for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
 						double value = ((ArrayList<Double>) face.getValue(key)).get(j);
@@ -962,8 +962,8 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMaxDiscontinuosValue() {
 		double vMax = 0;
-		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
-			Solid solid = this.modelFemMesh.getSolidList().get(i);
+		for (int i = 0; i < this.modelFemMesh.getSolidsList().size(); i++) {
+			Solid solid = this.modelFemMesh.getSolidsList().get(i);
 			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
@@ -986,8 +986,8 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMinDiscontinuosValue() {
 		double vMin = 0;
-		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
-			Solid solid = this.modelFemMesh.getSolidList().get(i);
+		for (int i = 0; i < this.modelFemMesh.getSolidsList().size(); i++) {
+			Solid solid = this.modelFemMesh.getSolidsList().get(i);
 			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);

@@ -47,24 +47,26 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to make polygonal holes using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Face						faceOriginal;
-	private int							clicks = 0;
-	private LinkedList<Vertex>			vList;
-	private Vertex						newP;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Face faceOriginal;
+	private int clicks = 0;
+	private LinkedList<Vertex> vList;
+	private Vertex newP;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public MakePolygonalHoleMouseCommand(InternalInterface parent) {
@@ -86,43 +88,43 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
+
 			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
+
 		} else {
-			
-			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+
+			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
-				
-				//if Z is locked, get its value;
+
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
-				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+				if (dataStructure.getFacesList().size() != 0) {
+					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+						dataStructure.getFacesList().removeFirst();
+					}
 				}
-			
-				//if Z is locked, get its value;
+
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-						dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				controller.setDataStructure(dataStructure);
@@ -131,7 +133,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -153,16 +155,16 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 			}
 		}
-		
+
 		if (clicks == 2) {
 			da.recompose();
 			da.display();
 			getVertex();
-			
+
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
 			newP.setNotMovable(false);
-			
+
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(newP, faceOriginal)) {
 					vList.add(newP);
@@ -175,7 +177,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				} else {
 					clicks--;
 					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
 					newP = null;
 				}
 			} else {
@@ -188,16 +190,16 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
 			}
 		}
-		
+
 		if (clicks > 2) {
 			da.recompose();
 			da.display();
 			getVertex();
-			
+
 			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
 			newP.setNotMovable(false);
-			
+
 			if (this.hasOnlyStraightEdges(faceOriginal)) {
 				if (dataStructure.isVertexOnFace(newP, faceOriginal)) {
 					vList.add(newP);
@@ -210,7 +212,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 				} else {
 					clicks--;
 					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVerticesList().getLast().getId());
+					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
 					newP = null;
 				}
 			} else {
@@ -224,19 +226,20 @@ public class MakePolygonalHoleMouseCommand implements Command {
 			}
 		}
 	}
-	
+
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 	/**
 	 * Return the vList.
+	 * 
 	 * @return the vList
 	 */
 	public LinkedList<Vertex> getVList() {
@@ -245,36 +248,38 @@ public class MakePolygonalHoleMouseCommand implements Command {
 
 	/**
 	 * Return the faceOriginal.
+	 * 
 	 * @return the faceOriginal
 	 */
 	public Face getFaceOriginal() {
 		return faceOriginal;
 	}
-	
+
 	/**
 	 * Verifies if the face contains only straight edges.
+	 * 
 	 * @param f the face to verify
 	 * @return true if the face contains only straight edges
 	 */
 	public boolean hasOnlyStraightEdges(Face f) {
 		boolean control = true;
-		
+
 		LinkedList<Edge> eList = new LinkedList<Edge>();
-		
+
 		for (int i = 0; i < f.getLoopList().size(); i++) {
 			Loop loop = f.getLoopList().get(i);
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				eList.add(loop.getHalfEdgeList().get(j).getEdge());
 			}
 		}
-		
+
 		for (int i = 0; i < eList.size(); i++) {
 			if (eList.get(i).getShapeCurve() != null) {
 				control = false;
 			}
 		}
-		
+
 		return control;
 	}
-	
+
 }

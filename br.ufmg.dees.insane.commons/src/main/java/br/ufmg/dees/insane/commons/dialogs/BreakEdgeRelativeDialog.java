@@ -385,7 +385,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 						// removing the original edge
 						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
 						RemoveEdge opKE = new RemoveEdge(dataStructure);
-						opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
+						opKE.removeEdge(edge.getId());
 
 						// making the two new edges
 						ConstructEdge opME = new ConstructEdge(dataStructure);

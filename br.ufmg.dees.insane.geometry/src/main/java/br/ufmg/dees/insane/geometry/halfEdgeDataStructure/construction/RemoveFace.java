@@ -25,9 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 
 /**
  * This class remove a face.
@@ -37,7 +35,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 public class RemoveFace {
 
 	private HalfEdgeDataStructure dataStructure;
-	private Face face;
 			
 	/**
 	 * This class constructor.
@@ -50,18 +47,10 @@ public class RemoveFace {
 
 	/**
 	 * Removes a face the planar subdivision by its id.
-	 * @param planarSubdivision the planar subdivision
 	 * @param faceId the id of the face
 	 */
-	public void removeFace(Solid planarSubdivision, String faceId) {
-		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
-			for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceId)) {
-					face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-					dataStructure.getPlanarSubdivision().getFaceList().remove(face);
-				}
-			}
-		}
+	public void removeFace(String faceId) {
+		this.dataStructure.removeFace(faceId);
 	}
 }
 

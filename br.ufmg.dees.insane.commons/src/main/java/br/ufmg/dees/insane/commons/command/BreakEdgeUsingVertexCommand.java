@@ -38,19 +38,21 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.Construct
 
 /**
  * A command to break edges (at a selected vertex).
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 27 abr 2009
  */
 public class BreakEdgeUsingVertexCommand implements Command {
 
-	private InternalInterface		intFrame;
-	private ControllerJOGL			controller;
-	private DrawingAreaJOGL			da;
-	private ResourceBundle			bundle;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private ResourceBundle bundle;
 
 	/**
 	 * 
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public BreakEdgeUsingVertexCommand(InternalInterface parent) {
@@ -66,7 +68,7 @@ public class BreakEdgeUsingVertexCommand implements Command {
 	public void execute() {
 		boolean v = controller.getSelectedVerticesList().size() == 1;
 		boolean e = controller.getSelectedEdgesList().size() == 1;
-		
+
 		da.removeAllCommands();
 
 		if (v && e) {
@@ -74,15 +76,15 @@ public class BreakEdgeUsingVertexCommand implements Command {
 			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
 			opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
 			opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
-			
-			//remove the old edge
+
+			// remove the old edge
 			RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
-			opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), controller.getSelectedEdgesList().get(0).getId());
-			
+			opKE.removeEdge(controller.getSelectedEdgesList().get(0).getId());
+
 			da.recompose();
 			da.display();
 			controller.deSelectAll();
-			
+
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEUVMsg"), "Ooops...", 1);
 		}

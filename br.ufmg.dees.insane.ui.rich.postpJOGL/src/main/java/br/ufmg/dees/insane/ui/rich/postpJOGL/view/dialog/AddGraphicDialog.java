@@ -443,7 +443,7 @@ public class AddGraphicDialog extends JDialog {
 			step = this.postpModel.getModelList().get(i).getModel();
 			// on nodes list
 			if (onNodes.isSelected()) {
-				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
+				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVerticesList());
 				if (v != null) {
 					pointModel = v;
 					IPoint3d seqPoint = new IPoint3d();
@@ -486,7 +486,7 @@ public class AddGraphicDialog extends JDialog {
 				}
 			} else {
 				String nid = nodeLabelField.getText();
-				LinkedList<Solid> fList = step.getSolidList();
+				LinkedList<Solid> fList = step.getSolidsList();
 				for (int k = 0; k < fList.size(); k++) {
 					Solid solid = fList.get(k);
 					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");

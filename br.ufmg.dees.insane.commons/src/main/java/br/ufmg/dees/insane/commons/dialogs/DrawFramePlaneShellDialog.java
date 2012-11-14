@@ -411,13 +411,13 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 				}
 
 				if ((subHor >= 1) & (subVer >= 1) & (ac1) & (ac2)) {
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(v1Coords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 					}
@@ -429,9 +429,9 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 						v1 = dataStructure.getVertex(v1Coords);
 					}
 
-					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 					}
 

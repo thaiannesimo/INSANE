@@ -92,7 +92,7 @@ public class FacesComposer implements Composable {
 	public FacesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = (AttributesView) view;
 		this.modelFemMesh = model;
-		this.faces = model.getFaces();
+		this.faces = model.getFacesList();
 		this.faceVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getFaceVisualizable();
 	}
 
@@ -146,7 +146,7 @@ public class FacesComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
 					Vertex v1 = verticesList.get(0);
@@ -239,7 +239,7 @@ public class FacesComposer implements Composable {
 	 */
 	public double[] center(Face f) {
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-		verticesList = this.modelFemMesh.getVerticesFace(f);
+		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;
 		double z = 0;

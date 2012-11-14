@@ -297,7 +297,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 							// removing the original edge
 							RemoveEdge opKE = new RemoveEdge(dataStructure);
-							opKE.removeEdge(dataStructure.getPlanarSubdivision(), idEdge);
+							opKE.removeEdge(idEdge);
 
 							// creating the new edges
 							LinkedList<Edge> newEdges = new LinkedList<Edge>();

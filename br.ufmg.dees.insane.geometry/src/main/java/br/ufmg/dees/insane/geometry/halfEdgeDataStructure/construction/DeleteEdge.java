@@ -67,7 +67,7 @@ public class DeleteEdge {
 		ArrayList<Face> facesToRemove = new ArrayList<Face>();
 
 		// Make a list of the faces that have the same edge.
-		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
+		List<Face> listFace = dataStructure.getFacesList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
@@ -80,12 +80,12 @@ public class DeleteEdge {
 		// Remove the faces from the planar subdivision.
 		for (int j = 0; j < facesToRemove.size(); j++) {
 			objectsRemoved.add(facesToRemove.get(j));
-			dataStructure.removeFaceList(facesToRemove.get(j));
+			dataStructure.removeFace(facesToRemove.get(j));
 		}
 
 		// Remove the edge from  the planar subdivision.
 		objectsRemoved.add(edge);
-		dataStructure.removeEdgeList(edge);
+		dataStructure.removeEdge(edge);
 	}
 
 	/** 

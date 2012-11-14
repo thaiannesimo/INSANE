@@ -1139,14 +1139,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 		IPoint3d point = p;
 		Vertex v;
 
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+			if (dataStructure.getFacesList().size() != 0) {
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
 				}
 			}
 

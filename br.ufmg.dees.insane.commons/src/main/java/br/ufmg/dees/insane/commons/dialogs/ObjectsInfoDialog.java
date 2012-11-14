@@ -126,21 +126,21 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 		// number of vertices label
 		labelVertices = new JLabel();
-		labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getPlanarSubdivision().getVertexList().size());
+		labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getVerticesList().size());
 		labelVertices.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelVertices);
 		labelVertices.setBounds(10, 5, 120, 25);
 
 		// number of edges label
 		labelEdges = new JLabel();
-		labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getPlanarSubdivision().getEdgeList().size());
+		labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getEdgesList().size());
 		labelEdges.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelEdges);
 		labelEdges.setBounds(10, 35, 120, 25);
 
 		// number of faces label
 		labelFaces = new JLabel();
-		labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getPlanarSubdivision().getFaceList().size());
+		labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getFacesList().size());
 		labelFaces.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelFaces);
 		labelFaces.setBounds(10, 65, 120, 25);
@@ -198,11 +198,11 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		refreshButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getPlanarSubdivision().getVertexList().size());
+				labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getVerticesList().size());
 				labelVertices.repaint();
-				labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getPlanarSubdivision().getEdgeList().size());
+				labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getEdgesList().size());
 				labelEdges.repaint();
-				labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getPlanarSubdivision().getFaceList().size());
+				labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getFacesList().size());
 				labelFaces.repaint();
 			}
 		});
@@ -231,19 +231,15 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getVertexList().get(i).setId((i + 1) + "");
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					dataStructure.getVerticesList().get(i).setId((i + 1) + "");
 				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getEdgeList().get(i).setId((i + 1) + "");
+				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+					dataStructure.getEdgesList().get(i).setId((i + 1) + "");
 				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getFaceList().get(i).setIndex((i + 1) + "");
+				for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+					dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
 				}
-
-				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
-				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
-				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
 			}
 		});
 	} // end of initComponents1
@@ -278,14 +274,14 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 		// number of vertices label
 		labelVertices = new JLabel();
-		labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getPlanarSubdivision().getVertexList().size());
+		labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getVerticesList().size());
 		labelVertices.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelVertices);
 		labelVertices.setBounds(10, 5, 165, 25);
 
 		// number of edges label
 		labelEdges = new JLabel();
-		labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getPlanarSubdivision().getEdgeList().size());
+		labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getEdgesList().size());
 		labelEdges.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelEdges);
 		labelEdges.setBounds(10, 35, 165, 25);
@@ -328,11 +324,11 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		refreshButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getPlanarSubdivision().getVertexList().size());
+				labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getVerticesList().size());
 				labelVertices.repaint();
-				labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getPlanarSubdivision().getEdgeList().size());
+				labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getEdgesList().size());
 				labelEdges.repaint();
-				labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getPlanarSubdivision().getFaceList().size());
+				labelFaces.setText(bundle.getString("dlgOINumberF") + dataStructure.getFacesList().size());
 				labelFaces.repaint();
 			}
 		});
@@ -361,19 +357,15 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getVertexList().get(i).setId((i + 1) + "");
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					dataStructure.getVerticesList().get(i).setId((i + 1) + "");
 				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getEdgeList().get(i).setId((i + 1) + "");
+				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+					dataStructure.getEdgesList().get(i).setId((i + 1) + "");
 				}
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-					dataStructure.getPlanarSubdivision().getFaceList().get(i).setIndex((i + 1) + "");
+				for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+					dataStructure.getFacesList().get(i).setIndex((i + 1) + "");
 				}
-
-				dataStructure.getPlanarSubdivision().setMaxNumOfVertices(dataStructure.getPlanarSubdivision().getVertexList().size());
-				dataStructure.getPlanarSubdivision().setMaxNumOfEdges(dataStructure.getPlanarSubdivision().getEdgeList().size());
-				dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getFaceList().size());
 			}
 		});
 	} // end of initComponents2

@@ -456,9 +456,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 						v1Coords = new IPoint3d(x1, y1, z1);
 						v2Coords = new IPoint3d(x2, y2, z2);
 						boolean aux = true;
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						} else {
 							if (dataStructure.verifyVertex(v1Coords)) {
@@ -511,9 +511,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 						create();

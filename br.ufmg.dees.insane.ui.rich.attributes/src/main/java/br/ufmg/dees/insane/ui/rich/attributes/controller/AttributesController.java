@@ -111,7 +111,7 @@ public class AttributesController extends ControllerJOGL {
 		preDiscplacementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preDiscplacementsComposer);
 
-		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdges());
+		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 
@@ -152,7 +152,7 @@ public class AttributesController extends ControllerJOGL {
 				composable.setDataStructure(model);
 			}
 		}
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		this.init();
 	}
@@ -297,7 +297,7 @@ public class AttributesController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		this.setBarycenter(ComputationalGeometry.barycentre(this.getDataStructure().getVertices()));
+		this.setBarycenter(ComputationalGeometry.barycentre(this.getDataStructure().getVerticesList()));
 		return this.getBarycenter();
 	}
 

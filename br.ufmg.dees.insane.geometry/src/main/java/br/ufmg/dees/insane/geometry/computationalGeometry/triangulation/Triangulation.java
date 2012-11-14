@@ -94,7 +94,7 @@ public class Triangulation {
 			vertices.add(v1);
 			vertices.add(v2);
 			vertices.add(v3);
-			he.fillModelFromAFace(vertices, "T" + (i + 1), he.getPlanarSubdivision());
+			he.fillModelFromAFace(vertices, "T" + (i + 1));
 		}
 		he.setId("DelaunayHalfEdgeModel");
 		return he;

@@ -68,6 +68,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a quadratic curve. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 12 dez 2008
  */
@@ -109,7 +110,6 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	private DecimalField fieldVControl2CoordX;
 	private DecimalField fieldVControl2CoordY;
 	private DecimalField fieldVControl2CoordZ;
-
 
 	// buttons
 	private JButton okButton;
@@ -158,6 +158,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
@@ -337,7 +338,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		panelVertex2.add(fieldVEndCoordZ);
 		fieldVEndCoordZ.setBounds(80, 135, 50, 25);
 
-		// ************************************************************************************************************************************		
+		// ************************************************************************************************************************************
 
 		// panel vertex 3
 		panelVertex3 = new JPanel();
@@ -485,24 +486,24 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (existingVStartRadioButton.isSelected()) {
-					//vStart = null;
+					// vStart = null;
 					vStartID = fieldVStartID.getText().trim();
 					vStart = dataStructure.getVertex(vStartID);
 				}
 				if (existingVEndRadioButton.isSelected()) {
-					//vEnd = null;
+					// vEnd = null;
 					vEndID = fieldVEndID.getText().trim();
 					vEnd = dataStructure.getVertex(vEndID);
 				}
 				if (existingVControl1RadioButton.isSelected()) {
-					//vControl1 = null;
+					// vControl1 = null;
 					vControl1ID = fieldVControl1ID.getText().trim();
 					vControl1 = dataStructure.getVertex(vControl1ID);
 					dataStructure.getVertex(vControl1ID).setCtrlVertex(true);
 					dataStructure.getVertex(vControl1ID).setNotMovable(false);
 				}
 				if (existingVControl2RadioButton.isSelected()) {
-					//vControl2 = null;
+					// vControl2 = null;
 					vControl2ID = fieldVControl2ID.getText().trim();
 					vControl2 = dataStructure.getVertex(vControl2ID);
 					dataStructure.getVertex(vControl2ID).setCtrlVertex(true);
@@ -515,13 +516,13 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 					vStartCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vStartCoords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -529,7 +530,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vStartCoords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vStart = dataStructure.getVertex(vStartCoords);
@@ -541,13 +544,13 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 					vEndCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vEndCoords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -555,7 +558,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vEndCoords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vEnd = dataStructure.getVertex(vEndCoords);
@@ -566,15 +571,15 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					double z = Double.parseDouble(fieldVControl1CoordZ.getText());
 
 					vControl1Coords = new IPoint3d(x, y, z);
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vControl1Coords);
 						dataStructure.getVertex(vControl1Coords).setCtrlVertex(true);
 						dataStructure.getVertex(vControl1Coords).setNotMovable(false);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -582,7 +587,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vControl1Coords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vControl1 = dataStructure.getVertex(vControl1Coords);
@@ -594,15 +601,15 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					double z = Double.parseDouble(fieldVControl2CoordZ.getText());
 
 					vControl2Coords = new IPoint3d(x, y, z);
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vControl2Coords);
 						dataStructure.getVertex(vControl2Coords).setCtrlVertex(true);
 						dataStructure.getVertex(vControl2Coords).setNotMovable(false);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -610,7 +617,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vControl2Coords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vControl2 = dataStructure.getVertex(vControl2Coords);
@@ -885,7 +894,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		panelVertex4.add(newVControl2RadioButton);
 		newVControl2RadioButton.setBounds(5, 65, 130, 20);
 
-		// ************************************************************************************************************************************	
+		// ************************************************************************************************************************************
 
 		// initial selection on "existing vertices"
 		newVStartRadioButton.setSelected(false);
@@ -939,7 +948,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 	} // end of initComponents1
 
-	// ************************************************************************************************************************************	
+	// ************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog if the model has not faces.
@@ -993,9 +1002,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate X
@@ -1020,9 +1029,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Y
@@ -1047,9 +1056,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Z
@@ -1077,9 +1086,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ************************************************************************************************************************************
@@ -1113,9 +1122,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate X
@@ -1140,9 +1149,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Y
@@ -1167,9 +1176,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Z
@@ -1197,12 +1206,12 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
-		// ************************************************************************************************************************************		
+		// ************************************************************************************************************************************
 
 		// panel vertex 3
 		panelVertex3 = new JPanel();
@@ -1233,9 +1242,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 3 coordinate X
@@ -1260,9 +1269,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 3 coordinate Y
@@ -1287,9 +1296,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 3 coordinate Z
@@ -1317,9 +1326,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ************************************************************************************************************************************
@@ -1353,9 +1362,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 4 coordinate X
@@ -1380,9 +1389,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 4 coordinate Y
@@ -1407,9 +1416,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 4 coordinate Z
@@ -1437,9 +1446,9 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ************************************************************************************************************************************
@@ -1523,18 +1532,10 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					aux2 = false;
 				}
 
-				if (aux1 & aux2 & (!vEndCoords.equals(vStartCoords)) 
-						& (!vEndCoords.equals(vControl1Coords)) 
-						& (!vEndCoords.equals(vControl2Coords)) 
-						& (!vStartCoords.equals(vControl1Coords))
-						& (!vStartCoords.equals(vControl2Coords))
-						& (!vControl1Coords.equals(vControl2Coords))) {
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+				if (aux1 & aux2 & (!vEndCoords.equals(vStartCoords)) & (!vEndCoords.equals(vControl1Coords)) & (!vEndCoords.equals(vControl2Coords)) & (!vStartCoords.equals(vControl1Coords)) & (!vStartCoords.equals(vControl2Coords)) & (!vControl1Coords.equals(vControl2Coords))) {
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
@@ -1592,8 +1593,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							}
 						}
 					} else {
-						InitHEDS opMVFS = new InitHEDS(
-								dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 
 						if (newVStartRadioButton.isSelected()) {
 							opMVFS.addVertex(vStartCoords);
@@ -1655,12 +1655,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDCCError1") 
-							+ bundle.getString("dlgDCCError2") 
-							+ bundle.getString("dlgDCCError3"),
-							bundle.getString("dlgDCCError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDCCError1") + bundle.getString("dlgDCCError2") + bundle.getString("dlgDCCError3"), bundle.getString("dlgDCCError"), 2);
 				}
 			}
 		});
@@ -1898,7 +1893,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		panelVertex4.add(newVControl2RadioButton);
 		newVControl2RadioButton.setBounds(5, 65, 130, 20);
 
-		// ************************************************************************************************************************************	
+		// ************************************************************************************************************************************
 
 		// initial selection on "existing vertices"
 		newVStartRadioButton.setSelected(false);
@@ -1967,16 +1962,12 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			CubicCurve curve = new CubicCurve(vStart.getCoords(), vControl1.getCoords(), vControl2.getCoords(), vEnd.getCoords());
 
-
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vControl1, vControl2, curve);
 			controller.setDataStructure(dataStructure);
-			if (dataStructure.getPlanarSubdivision().getFaceList()
-					.size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList()
-						.getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.removeFirst();
+			if (dataStructure.getFacesList().size() != 0) {
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
 				}
 			}
 		}
@@ -2045,7 +2036,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		vStartCoords = null;
@@ -2098,12 +2089,8 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = dataStructure.getHalfEdgesToFace(eList);
 
-		if (dataStructure.verifyFaceHE(heList)) {
-			ConstructFace opMF = new ConstructFace(dataStructure);
-			opMF.addFace(heList);
-			controller.setDataStructure(dataStructure);
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-		}
+		ConstructFace opMF = new ConstructFace(dataStructure);
+		opMF.addFace(heList);
+		controller.setDataStructure(dataStructure);
 	}
 } // end

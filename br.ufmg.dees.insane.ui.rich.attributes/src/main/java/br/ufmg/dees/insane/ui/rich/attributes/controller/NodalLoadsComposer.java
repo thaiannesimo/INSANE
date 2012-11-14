@@ -75,7 +75,7 @@ public class NodalLoadsComposer implements Composable {
 		this.view = view;
 		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
 		this.nodalLoadsVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getNodalLoadVisualizable();
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */

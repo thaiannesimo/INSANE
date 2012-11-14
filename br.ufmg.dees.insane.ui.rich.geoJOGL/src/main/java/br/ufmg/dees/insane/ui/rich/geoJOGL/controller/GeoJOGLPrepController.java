@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -176,7 +175,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		// Renumerate Vertex
 		Vertex v;
 		cont = 1;
-		ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+		ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 		while (itrV.hasNext()) {
 			v = itrV.next();
 			v.setId("" + cont);
@@ -186,7 +185,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		// Renumerate Edges
 		Edge edge;
 		cont = 1;
-		ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+		ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
 		while (itrE.hasNext()) {
 			edge = itrE.next();
 			edge.setId("" + cont);
@@ -198,7 +197,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		// Renumerate Faces
 		Face face;
 		cont = 1;
-		ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+		ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
 		while (itrF.hasNext()) {
 			face = itrF.next();
 			face.setIndex("R" + cont);
@@ -222,7 +221,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		if (obj instanceof Vertex) {
 			Vertex v;
 			cont = 1;
-			ListIterator<Vertex> itrV = mdlDataStructure.getPlanarSubdivision().getVertexList().listIterator();
+			ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 			while (itrV.hasNext()) {
 				v = itrV.next();
 				v.setId("" + cont);
@@ -234,7 +233,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		if (obj instanceof Edge) {
 			Edge edge;
 			cont = 1;
-			ListIterator<Edge> itrE = mdlDataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+			ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
 			while (itrE.hasNext()) {
 				edge = itrE.next();
 				edge.setId("" + cont);
@@ -248,7 +247,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		if (obj instanceof Face) {
 			Face face;
 			cont = 1;
-			ListIterator<Face> itrF = mdlDataStructure.getPlanarSubdivision().getFaceList().listIterator();
+			ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
 			while (itrF.hasNext()) {
 				face = itrF.next();
 				face.setIndex("F" + cont);
@@ -299,8 +298,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public boolean contains(IPoint3d p3d) {
 		IPoint3d pt;
-		Solid plnSub = dataStructure.getPlanarSubdivision();
-		ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
+		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
 		while (itr.hasNext()) {
 			pt = (itr.next()).getCoords();
 			if ((pt.getX() == p3d.getX()) & (pt.getY() == p3d.getY()) & (pt.getZ() == p3d.getZ())) {

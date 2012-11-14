@@ -99,7 +99,7 @@ public class FacesComposer implements Composable {
 	public FacesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.modelFemMesh = model;
-		this.faces = model.getFaces();
+		this.faces = model.getFacesList();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}
@@ -155,7 +155,7 @@ public class FacesComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
 					if (verticesList.size() > 1) {
@@ -190,7 +190,7 @@ public class FacesComposer implements Composable {
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
-				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+				LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
 			}
@@ -408,7 +408,7 @@ public class FacesComposer implements Composable {
 	 */
 	public double[] center(Face f) {
 		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-		verticesList = this.modelFemMesh.getVerticesFace(f);
+		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;
 		double z = 0;

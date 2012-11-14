@@ -86,7 +86,7 @@ public class CreateHole {
 		// Adding the internal loop to the main face.
 		faceOriginal.getLoopList().add(intLoop);
 		RemoveFace opKF = new RemoveFace(dataStructure);
-		opKF.removeFace(dataStructure.getPlanarSubdivision(), faceHole.getId());
+		opKF.removeFace(faceHole.getId());
 
 		return faceOriginal;
 	}
@@ -101,7 +101,6 @@ public class CreateHole {
 			
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFaceByVertices(vList);
-			dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
 			this.faceHole = dataStructure.getFacesList().getLast();
 			
 			this.makeHole(faceOriginal, this.faceHole);
@@ -118,7 +117,6 @@ public class CreateHole {
 	public Face makeCircularHole(Face faceOriginal, Edge edge) {
 		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addCircularFace(edge);
-		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
 		faceHole = dataStructure.getFacesList().getLast();
 		
 		//this.makeHole(faceOriginal, this.faceHole);
@@ -139,7 +137,7 @@ public class CreateHole {
 		// Adding the internal loop to the main face.
 		faceOriginal.getLoopList().add(intLoop);
 		RemoveFace opKF = new RemoveFace(dataStructure);
-		opKF.removeFace(dataStructure.getPlanarSubdivision(), faceHole.getId());
+		opKF.removeFace(faceHole.getId());
 
 		return faceOriginal;
 	}

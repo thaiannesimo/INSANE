@@ -47,7 +47,6 @@ public class ConstructFace {
 	private HalfEdgeDataStructure dataStructure;
 	private Face face;
 	private Loop loop;
-//	private String message;
 			
 	/**
 	 * This class constructor.
@@ -63,22 +62,12 @@ public class ConstructFace {
 	 * @param heList the list of half-edges of the loop
 	 */
 	public void addFace(LinkedList<HalfEdge> heList) {
-//		boolean control = true;
-//		message = null;
-
 		this.loop = new Loop();
 		this.loop.setHalfEdgeList(heList);
-		
-//		if (control) {
-			int  max = dataStructure.getPlanarSubdivision().getMaxNumOfFaces();
-			this.face = new Face((max + 1) + "", loop);
-			this.loop.setFace(face);
-			this.dataStructure.getPlanarSubdivision().getFaceList().add(face);
-			this.dataStructure.getPlanarSubdivision().setMaxNumOfFaces(max + 1);	
-//		} else {
-//			message = "This face already exists!";	
-//		}
-		
+
+		this.face = new Face((dataStructure.getVerticesList().size() + 1) + "", loop);
+		this.loop.setFace(face);
+		this.dataStructure.getFacesList().add(face);
 	}
 
 	/**

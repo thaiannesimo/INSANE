@@ -85,7 +85,7 @@ public class DegenerationComposer implements Composable {
 		this.view = view;
 		da = this.view.getDrawingAreaJOGL();
 		controller = (PostpJOGLController) this.view.getControllerJOGL();
-		this.solidsList = model.getSolidList();
+		this.solidsList = model.getSolidsList();
 		this.degenerationVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getDegenerationVisualizable();
 	}
 

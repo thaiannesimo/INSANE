@@ -80,7 +80,7 @@ public class VerticesStateComposer implements Composable {
 	 */
 	public VerticesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 		this.vertexStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getVertexStateVisualizable();
 		this.vertexVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getVertexVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();

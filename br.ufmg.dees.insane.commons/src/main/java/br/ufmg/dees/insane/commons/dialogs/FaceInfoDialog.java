@@ -169,14 +169,14 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 				int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
 				String faceID = (String) (faceIDNum + "");
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceID.trim())) {
-						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
+				for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+					if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceID.trim())) {
+						face = dataStructure.getFacesList().get(i);
 					}
 				}
 
 				if (face != null) {
-					verticesList = dataStructure.getVerticesFace(dataStructure.getFace(face.getId()));
+					verticesList = dataStructure.getVertices(dataStructure.getFace(face.getId()));
 					for (int j = 0; j < face.getLoopList().size(); j++) {
 						edgesList.addAll(dataStructure.getEdgesFromLoop(face.getLoopList().get(j)));
 					}

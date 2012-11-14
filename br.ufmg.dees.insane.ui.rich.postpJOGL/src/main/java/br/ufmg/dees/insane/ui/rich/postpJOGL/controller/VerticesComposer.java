@@ -85,7 +85,7 @@ public class VerticesComposer implements Composable {
 		this.view = (IViewJOGL) view;
 		da = this.view.getDrawingAreaJOGL();
 		controller = (PostpJOGLController) this.view.getControllerJOGL();
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 		this.vertexVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getVertexVisualizable();
 	}
 

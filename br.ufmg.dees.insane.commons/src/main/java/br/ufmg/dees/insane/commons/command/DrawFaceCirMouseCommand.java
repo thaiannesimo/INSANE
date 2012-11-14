@@ -45,26 +45,28 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add circles using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 18 dez 2008
  * @version 16 April 2009
  */
 public class DrawFaceCirMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						vertex;
-	private Vertex						center;
-	private double 						ray;
-	private int							clicks = 0;
-	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
-	
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex vertex;
+	private Vertex center;
+	private double ray;
+	private int clicks = 0;
+	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
+
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawFaceCirMouseCommand(InternalInterface parent) {
@@ -88,65 +90,65 @@ public class DrawFaceCirMouseCommand implements Command {
 		if ((center != null) && (vertex != null) && (ray != 0)) {
 			makeCircularFace();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
-			  point = controller.getSelectedVerticesList().get(0).getCoords();
-			  
-			  	//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-				}
-					  
+
+			point = controller.getSelectedVerticesList().get(0).getCoords();
+
+			// if Z is locked, get its value;
+			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			}
+
 		} else {
-			
-			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+
+			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
+
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
-				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+				if (dataStructure.getFacesList().size() != 0) {
+					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+						dataStructure.getFacesList().removeFirst();
+					}
 				}
-			
+
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
 
-				//if Z is locked, get its value;
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -172,9 +174,9 @@ public class DrawFaceCirMouseCommand implements Command {
 			dataStructure.getVertex(point).setCtrlVertex(false);
 			dataStructure.getVertex(point).setNotMovable(false);
 			dataStructure.getVertex(point).getCoords().setZ(center.getCoords().getZ());
-			
+
 			vertex = dataStructure.getVertex(point);
-			
+
 			ray = (center.getCoords()).distance(vertex.getCoords());
 			da.setMovedCommand(null);
 			da.setShape(null);
@@ -182,9 +184,9 @@ public class DrawFaceCirMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1") + bundle.getString("cmdOR"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes a circular face.
 	 */
@@ -192,42 +194,42 @@ public class DrawFaceCirMouseCommand implements Command {
 		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
 			double x = ray * Math.cos(a) + center.getCoords().getX();
 			double y = ray * Math.sin(a) + center.getCoords().getY();
-			
+
 			IPoint3d point = new IPoint3d();
 			point.setX(x);
 			point.setY(y);
 			point.setZ(center.getCoords().getZ());
-			
-			pList.add(point);	
+
+			pList.add(point);
 		}
-		
+
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 		Vertex v = dataStructure.getVertex(vertex.getCoords());
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v, v, curve);
-				
+
 		Edge edge = dataStructure.getEdgesList().getLast();
-				
+
 		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addCircularFace(edge);
-		
+
 		controller.setDataStructure(dataStructure);
 		da.recompose();
 		da.display();
-	
+
 		pList.clear();
 		clicks = 0;
-		
+
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

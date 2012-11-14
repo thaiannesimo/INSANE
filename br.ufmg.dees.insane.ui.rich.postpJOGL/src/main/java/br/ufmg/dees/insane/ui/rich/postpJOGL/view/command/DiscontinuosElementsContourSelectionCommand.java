@@ -61,8 +61,8 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
 			
-			for (int i = 0; i < this.model.getVertices().size(); i++) {
-				Vertex v = this.model.getVertices().get(i);
+			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
+				Vertex v = this.model.getVerticesList().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
 					String key = v.getKeys().get(j);
 					if (v.getValue(key) instanceof Double) {

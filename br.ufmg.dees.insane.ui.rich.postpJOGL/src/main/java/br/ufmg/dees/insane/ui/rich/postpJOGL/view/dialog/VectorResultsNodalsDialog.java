@@ -343,7 +343,7 @@ public class VectorResultsNodalsDialog extends JDialog {
 		PostpModel postp = (this.intFrame).getPostpModel();
 		for (int i = 0; i < postp.getModelList().size(); i++) {
 			StepPostp step = postp.getModelList().get(i);
-			LinkedList<Vertex> points = step.getModel().getVertices();
+			LinkedList<Vertex> points = step.getModel().getVerticesList();
 			for (int j = 0; j < points.size(); j++) {
 				Vertex point = points.get(j);
 				double s1 = (Double) point.getValue(vectoV1TextField.getText());

@@ -151,8 +151,8 @@ public class TriangulateCommand implements Command {
 	private LinkedList<Vertex> computeVertices(Face face) {
 		LinkedList<Vertex> res = new LinkedList<Vertex>();
 		HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-		he.addFaceInPSList(face);
-		LinkedList<Vertex> aux = he.getVerticesFace(face);
+		he.addFace(face);
+		LinkedList<Vertex> aux = he.getVertices(face);
 		LinkedList<Vertex> vrts = new LinkedList<Vertex>();
 		for (int i = 0; i < aux.size(); i++) {
 			Vertex vAux = aux.get(i);
@@ -264,7 +264,7 @@ public class TriangulateCommand implements Command {
 		Iterator<Face> it = heFaces.iterator();
 		while (it.hasNext()) {
 			Face faceTemp = it.next();
-			LinkedList<Vertex> aux = he.getVerticesFace(faceTemp);
+			LinkedList<Vertex> aux = he.getVertices(faceTemp);
 			Vertex[] verticesList = new Vertex[aux.size()];
 			for (int i = 0; i < aux.size(); i++) {
 				verticesList[i] = aux.get(i);

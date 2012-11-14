@@ -129,7 +129,7 @@ public class InfluenceLineComposer implements Composable {
 				String elm = (String) step.getModel().getValue("CurrentPath-Element");
 				double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
 
-				LinkedList<Solid> solids = step.getModel().getSolidList();
+				LinkedList<Solid> solids = step.getModel().getSolidsList();
 
 				Solid currentSolid = this.getSolid(solids, element);
 				ISequence diagram = ((ISequence) currentSolid.getValue(key));
@@ -151,8 +151,8 @@ public class InfluenceLineComposer implements Composable {
 			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
 				Solid solid = stepAux.getModel().getSolid(solidLabel);
-				Vertex vi = solid.getVertexList().getFirst();
-				Vertex vf = solid.getVertexList().getLast();
+				Vertex vi = solid.getVerticesList().getFirst();
+				Vertex vf = solid.getVerticesList().getLast();
 
 				LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view, solid);
 				lineDraw.add(line);

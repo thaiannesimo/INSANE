@@ -89,7 +89,7 @@ public class VerticesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		pointsDrawList = new ArrayList<PointDraw>();
-		LinkedList<Vertex> vList = meshModel.getVertices();
+		LinkedList<Vertex> vList = meshModel.getVerticesList();
 		
 		for (int i = 0; i < vList.size(); i++) {
 			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {

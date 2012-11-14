@@ -134,7 +134,7 @@ public class DrawEdgeMouseCommand implements Command {
 
 		} else {
 
-			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 
@@ -148,9 +148,9 @@ public class DrawEdgeMouseCommand implements Command {
 				da.recompose();
 				da.display();
 			} else {
-				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+				if (dataStructure.getFacesList().size() != 0) {
+					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+						dataStructure.getFacesList().removeFirst();
 					}
 				}
 

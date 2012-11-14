@@ -68,6 +68,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to draw a quadratic curve. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 09 dez 2008
  */
@@ -143,6 +144,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
@@ -416,13 +418,13 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 					vStartCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vStartCoords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -430,7 +432,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vStartCoords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vStart = dataStructure.getVertex(vStartCoords);
@@ -442,13 +446,13 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 					vEndCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vEndCoords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -456,7 +460,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							ConstructVertex opMV = new ConstructVertex(dataStructure);
 							opMV.addVertex(vEndCoords);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vEnd = dataStructure.getVertex(vEndCoords);
@@ -467,15 +473,15 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					double z = Double.parseDouble(fieldVControlCoordZ.getText());
 
 					vControlCoords = new IPoint3d(x, y, z);
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(vControlCoords);
 						dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 						dataStructure.getVertex(vControlCoords).setNotMovable(true);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 
@@ -485,7 +491,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 							dataStructure.getVertex(vControlCoords).setNotMovable(true);
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							// JOptionPane.showMessageDialog(intFrame,
+							// bundle.getString("dlgVertexExists"), "Ooops...",
+							// 2);
 						}
 					}
 					vControl = dataStructure.getVertex(vControlCoords);
@@ -793,9 +801,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate X
@@ -820,9 +828,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Y
@@ -847,9 +855,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Z
@@ -877,11 +885,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
-			}
-			
-		});
 
+			}
+
+		});
 
 		// panel vertex 2
 		panelVertex2 = new JPanel();
@@ -912,9 +919,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate X
@@ -939,9 +946,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Y
@@ -966,9 +973,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Z
@@ -996,9 +1003,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// panel vertex 3
@@ -1014,7 +1021,6 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		labelVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVControlID);
 		labelVControlID.setBounds(10, 38, 85, 25);
-		
 
 		// field vertex 3 ID
 		fieldVControlID = new DecimalField();
@@ -1031,11 +1037,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
-		
 
 		// label vertex 3 coordinate X
 		labelVControlCoordX = new JLabel();
@@ -1059,9 +1064,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 3 coordinate Y
@@ -1086,9 +1091,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 3 coordinate Z
@@ -1116,9 +1121,9 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ok button
@@ -1187,15 +1192,10 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					aux2 = false;
 				}
 
-				if (aux1 & aux2 & (!vEndCoords.equals(vStartCoords)) 
-						& (!vEndCoords.equals(vControlCoords)) 
-						& (!vStartCoords.equals(vControlCoords))) {
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+				if (aux1 & aux2 & (!vEndCoords.equals(vStartCoords)) & (!vEndCoords.equals(vControlCoords)) & (!vStartCoords.equals(vControlCoords))) {
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
@@ -1239,8 +1239,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 					} else {
-						InitHEDS opMVFS = new InitHEDS(
-								dataStructure);
+						InitHEDS opMVFS = new InitHEDS(dataStructure);
 
 						if (newVStartRadioButton.isSelected()) {
 							opMVFS.addVertex(vStartCoords);
@@ -1287,12 +1286,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDQError1") 
-							+ bundle.getString("dlgDQError2") 
-							+ bundle.getString("dlgDQError3"),
-							bundle.getString("dlgDQError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDQError1") + bundle.getString("dlgDQError2") + bundle.getString("dlgDQError3"), bundle.getString("dlgDQError"), 2);
 				}
 			}
 		});
@@ -1533,16 +1527,13 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vControl, null, curve);
 			controller.setDataStructure(dataStructure);
-			if (dataStructure.getPlanarSubdivision().getFaceList()
-					.size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList()
-						.getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.removeFirst();
+			if (dataStructure.getFacesList().size() != 0) {
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
 				}
 			}
 			da.recompose();
-			da.display();	
+			da.display();
 		}
 
 		if (hasFaces) {
@@ -1601,7 +1592,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		vStartCoords = null;
@@ -1642,7 +1633,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			da.recompose();
 			da.display();
 		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+			// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+			// "Ooops...", 2);
 		}
 
 		ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -1661,7 +1653,8 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			da.recompose();
 			da.display();
 		} else {
-			//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+			// JOptionPane.showMessageDialog(intFrame, opMF.getMessage(),
+			// "Ooops...", 2);
 		}
 	}
 

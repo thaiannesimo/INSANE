@@ -42,23 +42,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add rectangles using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawFaceRecMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						v1;
-	private Vertex						v2;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex v1;
+	private Vertex v2;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawFaceRecMouseCommand(InternalInterface parent) {
@@ -82,65 +84,65 @@ public class DrawFaceRecMouseCommand implements Command {
 		if ((v1 != null) && (v2 != null)) {
 			makeRecFace();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
+
 			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
-			//if Z is locked, get its value;
+
+			// if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 			}
-			
+
 		} else {
-			
-			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+
+			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
+
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
-				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+				if (dataStructure.getFacesList().size() != 0) {
+					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+						dataStructure.getFacesList().removeFirst();
+					}
 				}
-			
+
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
 
-				//if Z is locked, get its value;
+				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -158,7 +160,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			da.setMovedCommand(pr);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFRMsg2"));
 		}
-		
+
 		if (clicks == 2) {
 			da.recompose();
 			da.display();
@@ -172,9 +174,9 @@ public class DrawFaceRecMouseCommand implements Command {
 			da.setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdOR") + bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes a rectangular face using the two selected vertices.
 	 */
@@ -182,41 +184,37 @@ public class DrawFaceRecMouseCommand implements Command {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
-		
+
 		vList.add(dataStructure.getVertex(v1.getCoords()));
-		
-		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ()); 
+
+		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
 		opMV.addVertex(p1);
 		vList.add(dataStructure.getVertex(p1));
-		
+
 		vList.add(dataStructure.getVertex(v2.getCoords()));
-		
-		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v1.getCoords().getZ()); 
+
+		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v1.getCoords().getZ());
 		opMV.addVertex(p2);
 		vList.add(dataStructure.getVertex(p2));
-		
+
 		// creates the edges and the rectangular face
-		if (dataStructure.verifyFaceV(vList)) {
-			ConstructFace opMF = new ConstructFace(dataStructure);
-			opMF.addFaceByVertices(vList);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
-		
+		ConstructFace opMF = new ConstructFace(dataStructure);
+		opMF.addFaceByVertices(vList);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
+
 		clicks = 0;
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

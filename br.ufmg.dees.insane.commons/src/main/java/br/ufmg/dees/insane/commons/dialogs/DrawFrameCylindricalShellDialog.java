@@ -123,8 +123,6 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 		initComponents();
 	}
 
-	// ****************************************************************************
-
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -362,17 +360,13 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 	 */
 	private void create() {
 		// erases the geometry
-		dataStructure.getPlanarSubdivision().getVertexList().clear();
-		dataStructure.getPlanarSubdivision().getEdgeList().clear();
-		dataStructure.getPlanarSubdivision().getFaceList().clear();
+		dataStructure.getVerticesList().clear();
+		dataStructure.getEdgesList().clear();
+		dataStructure.getFacesList().clear();
 
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
-
-		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
-		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
-		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
 		// Creates the cylinder
 		double dangle = (Math.toRadians(angle)) / subVer;
@@ -403,14 +397,14 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 				if ((j == 1) & (i == 1)) {
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(p1);
 						vList.add(dataStructure.getVerticesList().getLast());
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 					}
@@ -419,9 +413,9 @@ public class DrawFrameCylindricalShellDialog extends JDialog implements ActionLi
 						vList.add(dataStructure.getVerticesList().getLast());
 					}
 
-					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 					}
 

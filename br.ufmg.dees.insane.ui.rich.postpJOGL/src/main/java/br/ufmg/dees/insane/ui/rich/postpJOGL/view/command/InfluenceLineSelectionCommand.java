@@ -62,9 +62,9 @@ public class InfluenceLineSelectionCommand implements Command {
 		if (this.parent != null) {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.parent.getModel();
-			int numberOfBars = this.model.getSolidList().size();
+			int numberOfBars = this.model.getSolidsList().size();
 			for (int i = 0; i < numberOfBars; i++) {
-				Solid solid = this.getModel().getSolidList().get(i);
+				Solid solid = this.getModel().getSolidsList().get(i);
 				for (int j = 0; j < solid.getValues().size(); j++) {
 					String key = (String) (solid.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.

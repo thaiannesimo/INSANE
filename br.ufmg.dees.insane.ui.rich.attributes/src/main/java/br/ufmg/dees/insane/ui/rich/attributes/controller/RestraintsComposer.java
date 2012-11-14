@@ -75,7 +75,7 @@ public class RestraintsComposer implements Composable {
 		this.view = view;
 		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
 		this.restraintsVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getRestraintsVisualizable();
-		this.vertices = model.getVertices();
+		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */

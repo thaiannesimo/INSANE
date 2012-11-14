@@ -39,18 +39,15 @@ import java.util.LinkedList;
 public class Solid implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private LinkedList<Face> faceList = new LinkedList<Face>();
-	private LinkedList<Edge> edgeList = new LinkedList<Edge>();
-	private LinkedList<Vertex> vertexList = new LinkedList<Vertex>();
+	private LinkedList<Face> facesList = new LinkedList<Face>();
+	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
 	
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
 	
 	private String id;
-	private int maxNumOfVertices;
-	private int maxNumOfEdges;
-	private int maxNumOfFaces;
 
 	/**
 	 * The constructor of this class.
@@ -58,9 +55,6 @@ public class Solid implements Serializable {
 	public Solid() {
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
-		maxNumOfVertices = 0;
-		maxNumOfEdges = 0;
-		maxNumOfFaces = 0;
 	}
 
 	/**
@@ -71,23 +65,20 @@ public class Solid implements Serializable {
 		this.id = id;
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
-		maxNumOfVertices = 0;
-		maxNumOfEdges = 0;
-		maxNumOfFaces = 0;
 	}
 
 	/**
 	 * @return Returns the edgeList.
 	 */
-	public LinkedList<Edge> getEdgeList() {
-		return edgeList;
+	public LinkedList<Edge> getEdgesList() {
+		return edgesList;
 	}
 
 	/**
 	 * @param edgeList The edgeList to set.
 	 */
 	public void setEdgeList(LinkedList<Edge> edgeList) {
-		this.edgeList = edgeList;
+		this.edgesList = edgeList;
 	}
 
 	/**
@@ -169,15 +160,15 @@ public class Solid implements Serializable {
 	/**
 	 * @return Returns the vertexList.
 	 */
-	public LinkedList<Vertex> getVertexList() {
-		return vertexList;
+	public LinkedList<Vertex> getVerticesList() {
+		return verticesList;
 	}
 
 	/**
 	 * @param vertexList The vertexList to set.
 	 */
 	public void setVertexList(LinkedList<Vertex> vertexList) {
-		this.vertexList = vertexList;
+		this.verticesList = vertexList;
 	}
 	
 	/**
@@ -198,63 +189,15 @@ public class Solid implements Serializable {
 	/**
 	 * @return Returns the faceList.
 	 */
-	public LinkedList<Face> getFaceList() {
-		return faceList;
+	public LinkedList<Face> getFacesList() {
+		return facesList;
 	}
 
 	/**
-	 * @param faceList The faceList to set.
+	 * @param facesList The faceList to set.
 	 */
-	public void setFaceList(LinkedList<Face> faceList) {
-		this.faceList = faceList;
-	}
-
-	/**
-	 * Sets the biggest number of vertices already created.
-	 * @param maxNumOfVertices the biggest number of vertices
-	 */
-	public void setMaxNumOfVertices(int maxNumOfVertices) {
-		this.maxNumOfVertices = maxNumOfVertices;
-	}
-
-	/**
-	 * Sets the biggest number of edges already created.
-	 * @param maxNumOfEdges the biggest number of edges
-	 */
-	public void setMaxNumOfEdges(int maxNumOfEdges) {
-		this.maxNumOfEdges = maxNumOfEdges;
-	}
-
-	/**
-	 * Sets the biggest number of faces already created.
-	 * @param maxNumOfFaces the biggest number of faces
-	 */
-	public void setMaxNumOfFaces(int maxNumOfFaces) {
-		this.maxNumOfFaces = maxNumOfFaces;
-	}
-
-	/**
-	 * Gets The biggest number of vertices already created.
-	 * @return maxNumOfVertices
-	 */
-	public int getMaxNumOfVertices() {
-		return maxNumOfVertices;
-	}
-
-	/**
-	 * Gets the biggest number of edges already created.
-	 * @return maxNumOfEdges
-	 */
-	public int getMaxNumOfEdges() {
-		return maxNumOfEdges;
-	}
-
-	/**
-	 * Gets the biggest number of faces already created.
-	 * @return maxNumOfFaces
-	 */
-	public int getMaxNumOfFaces() {
-		return maxNumOfFaces;
+	public void setFacesList(LinkedList<Face> facesList) {
+		this.facesList = facesList;
 	}
 
 }

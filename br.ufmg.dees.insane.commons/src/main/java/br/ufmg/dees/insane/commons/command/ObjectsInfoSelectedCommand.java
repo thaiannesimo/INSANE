@@ -142,8 +142,8 @@ public class ObjectsInfoSelectedCommand implements Command {
 			if (fList.size() != 0) {
 				for (int f = 0; f < fList.size(); f++) {
 					String vID = "";
-					for (int a = 0; a < dataStructure.getVerticesFace(fList.get(f)).size(); a++) {
-						String temp = dataStructure.getVerticesFace(fList.get(f)).get(a).getId();
+					for (int a = 0; a < dataStructure.getVertices(fList.get(f)).size(); a++) {
+						String temp = dataStructure.getVertices(fList.get(f)).get(a).getId();
 						if (temp != null) {
 							vID = vID + temp + ", ";
 						}

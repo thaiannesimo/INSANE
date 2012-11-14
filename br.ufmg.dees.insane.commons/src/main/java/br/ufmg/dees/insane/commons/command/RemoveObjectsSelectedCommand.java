@@ -42,21 +42,23 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVer
 
 /**
  * A command to remove the selected vertices, edges, and faces.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 10 fev 2009
  */
 public class RemoveObjectsSelectedCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private ArrayList<Vertex>			vList;
-	private ArrayList<Edge>				eList;
-	private ArrayList<Face>				fList;
-	
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private ArrayList<Vertex> vList;
+	private ArrayList<Edge> eList;
+	private ArrayList<Face> fList;
+
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public RemoveObjectsSelectedCommand(InternalInterface parent) {
@@ -74,46 +76,46 @@ public class RemoveObjectsSelectedCommand implements Command {
 		fList = controller.getSelectedFacesList();
 		eList = controller.getSelectedEdgesList();
 		vList = controller.getSelectedVerticesList();
-		
+
 		while (fList.size() != 0) {
 			for (int i = 0; i < fList.size(); i++) {
 				RemoveFace opKF = new RemoveFace(dataStructure);
-				opKF.removeFace(dataStructure.getPlanarSubdivision(), fList.get(i).getId());
+				opKF.removeFace(fList.get(i).getId());
 				fList.remove(fList.get(i));
 			}
 		}
-		
+
 		while (eList.size() != 0) {
 			for (int i = 0; i < eList.size(); i++) {
 				RemoveEdge opKE = new RemoveEdge(dataStructure);
-				opKE.removeEdge(dataStructure.getPlanarSubdivision(), eList.get(i).getId());
+				opKE.removeEdge(eList.get(i).getId());
 				eList.remove(eList.get(i));
 			}
 		}
-		
+
 		while (vList.size() != 0) {
 			for (int i = 0; i < vList.size(); i++) {
 				RemoveVertex opKV = new RemoveVertex(dataStructure);
-				opKV.removeVertex(dataStructure.getPlanarSubdivision(), vList.get(i).getId());
+				opKV.removeVertex(vList.get(i).getId());
 				vList.remove(vList.get(i));
 			}
 		}
-		
+
 		controller.setDataStructure(dataStructure);
 		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().display();
-		
+
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdROSMsg"));
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

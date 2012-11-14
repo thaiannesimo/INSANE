@@ -433,13 +433,13 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 					ac = false;
 				}
 				if ((ac) & (length > 0) & (breadth > 0) & (height > 0) & (subHor > 0) & (subVer > 0) & (subHeight > 0) & (subVer % 2 == 0)) {
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(v1Coords);
 					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (dataStructure.getFacesList().size() != 0) {
+							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+								dataStructure.getFacesList().removeFirst();
 							}
 						}
 					}
@@ -447,9 +447,9 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(v1Coords);
 					}
-					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+					if (dataStructure.getFacesList().size() != 0) {
+						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+							dataStructure.getFacesList().removeFirst();
 						}
 					}
 

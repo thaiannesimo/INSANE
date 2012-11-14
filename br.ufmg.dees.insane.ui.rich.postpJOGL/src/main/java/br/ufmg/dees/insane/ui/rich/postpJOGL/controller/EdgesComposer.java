@@ -72,7 +72,7 @@ public class EdgesComposer implements Composable {
 	 */
 	public EdgesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.edges = model.getEdges();
+		this.edges = model.getEdgesList();
 		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}

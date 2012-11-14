@@ -293,11 +293,11 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 				vertexID = fieldForCenterV.getText().trim();
 				ray = Double.parseDouble(fieldForRay1.getText());
 
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-						dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
-						dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+						center = dataStructure.getVerticesList().get(i).getCoords();
+						dataStructure.getVerticesList().get(i).setCtrlVertex(true);
+						dataStructure.getVerticesList().get(i).setNotMovable(true);
 					}
 				}
 
@@ -663,22 +663,18 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		circleEdgesList.add(aux);
 		
 		if (circleEdgesList.size() > 2) {
-			
+
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			heList = dataStructure.getHalfEdgesToFace(circleEdgesList);
-			
-			if (dataStructure.verifyFaceHE(heList)) {
-				ConstructFace opMF = new ConstructFace(dataStructure);
-				opMF.addFace(heList);
-				
-				dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
-				dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
-				dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
-				
-				controller.setDataStructure(dataStructure);
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
-			}
+
+			ConstructFace opMF = new ConstructFace(dataStructure);
+			opMF.addFace(heList);
+
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
+			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
+			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
+
+			controller.setDataStructure(dataStructure);
 		}
 	}
 	

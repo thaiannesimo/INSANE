@@ -221,9 +221,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				edgeID = fieldEdgeID.getText().trim();
 				edgesIDsList.add(edgeID);
 						
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+					if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+						edge = dataStructure.getEdgesList().get(i);
 						if (edge.getId() != null) {
 							edgesList.add(edge);
 							if (!controller.getSelectedEdgesList().contains(edge)) {
@@ -358,8 +358,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				vertexID = fieldVertexID.getText().trim();
 				verticesIDsList.add(vertexID);
 						
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
+				for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+					if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
 						//vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 						vertex = dataStructure.getVertex(vertexID.trim());
 						verticesList.add(vertex);

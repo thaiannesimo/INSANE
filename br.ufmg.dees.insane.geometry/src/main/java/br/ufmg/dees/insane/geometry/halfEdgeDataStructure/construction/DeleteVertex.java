@@ -85,7 +85,7 @@ public class DeleteVertex {
 		}
 
 		for (int i = 0; i < edgesToRemove.size(); i++) {
-			dataStructure.removeEdgeList(edgesToRemove.get(i));
+			dataStructure.removeEdge(edgesToRemove.get(i));
 		}
 
 	}
@@ -96,10 +96,10 @@ public class DeleteVertex {
 	 */
 	private void verifyFacesToRemove(Vertex v) {
 		Face face;
-		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
+		List<Face> listFace = dataStructure.getFacesList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
-			LinkedList<Vertex> vertexFace = dataStructure.getVerticesFace(face);
+			LinkedList<Vertex> vertexFace = dataStructure.getVertices(face);
 			if (vertexFace.contains(v)) {
 				objectsRemoved.add(face);
 				facesToRemove.add(face);
@@ -107,7 +107,7 @@ public class DeleteVertex {
 		}
 
 		for (int i = 0; i < facesToRemove.size(); i++) {
-			dataStructure.removeFaceList(facesToRemove.get(i));
+			dataStructure.removeFace(facesToRemove.get(i));
 		}
 
 	}

@@ -419,9 +419,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					vStart = null;
 					vStartID = fieldVStartID.getText().trim();
 
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vStartID.trim())) {
-							vStart = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vStartID.trim())) {
+							vStart = dataStructure.getVerticesList().get(i);
 							vStartCoords = vStart.getCoords();
 						}
 					}
@@ -430,9 +430,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					vEnd = null;
 					vEndID = fieldVEndID.getText().trim();
 
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vEndID.trim())) {
-							vEnd = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vEndID.trim())) {
+							vEnd = dataStructure.getVerticesList().get(i);
 							vEndCoords = vEnd.getCoords();
 						}
 					}
@@ -441,11 +441,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					vCenter = null;
 					vCenterID = fieldVCenterID.getText().trim();
 
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vCenterID.trim())) {
-							vCenter = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-							dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
-							dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
+					for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+						if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vCenterID.trim())) {
+							vCenter = dataStructure.getVerticesList().get(i);
+							dataStructure.getVerticesList().get(i).setCtrlVertex(true);
+							dataStructure.getVerticesList().get(i).setNotMovable(true);
 							vCenterCoords = vCenter.getCoords();
 						}
 					}
@@ -459,14 +459,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 					/*
 					 * if
-					 * (dataStructure.getPlanarSubdivision().getVertexList().size
+					 * (dataStructure.getVerticesList().size
 					 * () == 0) { EulerOperatorMVFS opMVFS = new
 					 * EulerOperatorMVFS(dataStructure);
 					 * opMVFS.addVertex(vStartCoords); } else { if
 					 * (dataStructure
-					 * .getPlanarSubdivision().getFaceList().size() != 0) { if
+					 * .getFacesList().size() != 0) { if
 					 * ((
-					 * dataStructure.getPlanarSubdivision().getFaceList().getFirst
+					 * dataStructure.getFacesList().getFirst
 					 * ().getId()) == null) {
 					 * dataStructure.getPlanarSubdivision(
 					 * ).getFaceList().removeFirst(); } }
@@ -492,7 +492,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 					/*
 					 * if
-					 * (dataStructure.getPlanarSubdivision().getVertexList().size
+					 * (dataStructure.getVerticesList().size
 					 * () == 0) { EulerOperatorMVFS opMVFS = new
 					 * EulerOperatorMVFS(dataStructure);
 					 * opMVFS.addVertex(vEndCoords); } else { if
@@ -501,7 +501,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					 * ((dataStructure.getPlanarSubdivision
 					 * ().getFaceList().getFirst().getId()) == null) {
 					 * dataStructure
-					 * .getPlanarSubdivision().getFaceList().removeFirst(); } }
+					 * .getFacesList().removeFirst(); } }
 					 * 
 					 * if (dataStructure.verifyVertex(vEndCoords)) {
 					 * EulerOperatorMV opMV = new
@@ -525,7 +525,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					vCenterCoords = new IPoint3d(x, y, z);
 					/*
 					 * if
-					 * (dataStructure.getPlanarSubdivision().getVertexList().size
+					 * (dataStructure.getVerticesList().size
 					 * () == 0) { //v = new Vertex("", vCenterCoords);
 					 * //v.setCtrlVertex(true); //v.setNotMovable(true);
 					 * EulerOperatorMVFS opMVFS = new
@@ -540,7 +540,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					 * ((dataStructure.getPlanarSubdivision
 					 * ().getFaceList().getFirst().getId()) == null) {
 					 * dataStructure
-					 * .getPlanarSubdivision().getFaceList().removeFirst(); } }
+					 * .getFacesList().removeFirst(); } }
 					 * 
 					 * if (dataStructure.verifyVertex(vCenterCoords)) {
 					 * EulerOperatorMV opMV = new
@@ -1301,9 +1301,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					if ((!vEndCoords.equals(vStartCoords)) & (!vEndCoords.equals(vCenterCoords)) & (!vStartCoords.equals(vCenterCoords))) {
 						verify();
 						if (verify) {
-							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							if (dataStructure.getFacesList().size() != 0) {
+								if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+									dataStructure.getFacesList().removeFirst();
 								}
 
 								ConstructVertex opMV = new ConstructVertex(dataStructure);
@@ -1743,14 +1743,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		IPoint3d point = p;
 		Vertex v;
 
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
 			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+			if (dataStructure.getFacesList().size() != 0) {
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
 				}
 			}
 
@@ -1784,8 +1784,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			controller.setDataStructure(dataStructure);
 
 			try {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+					dataStructure.getFacesList().removeFirst();
 				}
 			} catch (NoSuchElementException nsee) {
 			}
