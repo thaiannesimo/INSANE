@@ -395,6 +395,17 @@ public class PlaneStress extends Plane implements Serializable {
 		tensor.setElement(2, 2, a.getElement(3, 3));
 		return tensor;
 	}
+//	tensor.setElement(0, 0, a.getElement(0, 0));
+//	tensor.setElement(0, 1, a.getElement(0, 1));
+//	tensor.setElement(1, 0, a.getElement(1, 0));
+//	tensor.setElement(1, 1, a.getElement(1, 1));		
+//	tensor.setElement(0, 3, a.getElement(0, 2));
+//	tensor.setElement(3, 0, a.getElement(2, 0));
+//	tensor.setElement(3, 3, a.getElement(2, 2));
+//	tensor.setElement(1, 3, a.getElement(1, 2));
+//	tensor.setElement(3, 1, a.getElement(2, 1));
+//	tensor.setElement(2, 2, a.getElement(3, 3));
+
 
 	/** {@inheritDoc} */
 	@Override

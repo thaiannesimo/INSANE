@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 09/11/2012, last modified November 2012
+ * @version 14/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -183,8 +183,6 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		strain.setElement(1, 1, eMac.getElement(1));
 		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
 		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
-//		strain.setElement(0, 1, eMac.getElement(2));
-//		strain.setElement(1, 0, eMac.getElement(2));
 		return strain;
 	}
 	

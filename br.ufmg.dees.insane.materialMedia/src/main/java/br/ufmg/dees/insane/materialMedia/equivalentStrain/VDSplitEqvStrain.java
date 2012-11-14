@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 01/08/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 14/11/2012, last modified November 2012
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements Serializable {
 

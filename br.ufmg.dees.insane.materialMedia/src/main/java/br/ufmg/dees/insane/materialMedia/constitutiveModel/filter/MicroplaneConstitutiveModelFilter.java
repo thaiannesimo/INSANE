@@ -34,14 +34,14 @@ import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 14/11/2012, last modified November 2012
  */
 public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** Represents one microplane this constitutive model. */
-	public static final String MICROPLANE = "MICROPLANE";
+//	/** Represents one microplane this constitutive model. */
+//	public static final String MICROPLANE = "MICROPLANE";
 
 	/** The Stress Vector of a microplane. */
 	public static final String STRESS = "STRESS";

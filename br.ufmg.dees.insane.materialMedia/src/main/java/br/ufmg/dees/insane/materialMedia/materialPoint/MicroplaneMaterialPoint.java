@@ -30,7 +30,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -38,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
- * @version 09/11/2012, last modified November 2012
+ * @version 14/11/2012, last modified November 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
@@ -173,7 +172,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
 		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
-		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.MICROPLANE, this);
+//		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.MICROPLANE, this);
 		this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
 	}
 

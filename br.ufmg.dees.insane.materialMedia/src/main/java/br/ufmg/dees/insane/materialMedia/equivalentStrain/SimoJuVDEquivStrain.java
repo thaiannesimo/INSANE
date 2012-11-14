@@ -38,11 +38,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 14/11/2012, last modified November 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** The value of used zero to verify the loading. */
+	private final double zero = 1.0e-15;
 
 	/**
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -74,7 +77,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		double eV = splitStrain.getElement(0);
 
 		double aux2 = 0.0;
-		if (eV == 0.0) {
+		if (eV <= this.zero) {
 			aux2 = 0.0;
 		} else {
 			double aux0 = 3.0 * kMIC * eV;
@@ -93,7 +96,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(3, splitStrain.getElement(3));
 
 		Tensor aux2 = new Tensor(1);
-		if (eD.getValue(1) == 0.0 & eD.getValue(2) == 0.0 & eD.getValue(3) == 0.0) {
+		if (eD.getValue(1) <= this.zero & eD.getValue(2) <= this.zero & eD.getValue(3) <= this.zero) {
 			aux2.setZero();
 		} else {
 			Tensor aux0 = eD.scale(6.0 * gMIC);
