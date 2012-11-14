@@ -31,21 +31,21 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-//import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+//import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 
 /**
  * This class represents the Lemaitre's Elastoplastic Damage Constitutive Model (1985). 
  * The papers "A continuous damage mechanics model for ductile fracture" and "Coupled elasto-plasticity and damage constitutive equations" (Lemaitre 1985 a,b) are used.
  * The book "Computational Methods for Plasticity: Theory and Applications" (Neto et al., 2008) describes this model (chapter 12). The item 12.4 - A simplified version of Lemaitre's model - presents the "Two-equation system" (Return Mapping Algorithm).
- * The Section 6.14 - Isotropic and Anisotropic Damage Law of Evolution (Lemaitre and Desmorat, 2001) - of the Handbook of Materials Behavior Models presents the  Lemaitre's parameters r and s to concrete
+ * The Section 6.14 - Isotropic and Anisotropic Damage Law of Evolution (Lemaitre and Desmorat, 2001) - of the Handbook of Materials Behavior Models presents the  Lemaitre's parameters r and s to concrete.
  * The paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) presents the matrix scheme and the Newton-Raphson iteration.
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
- * @since 25/06/2012; last modified 09/11/2012
+ * @since 25/06/2012; last modified 14/11/2012
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
@@ -55,6 +55,14 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   //public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 	private int numHardeningInternalVar = 1; 
 	private int numDamageInternalVar = 1; 
+	
+
+
+	/** The tolerance used to verify plastification. */
+//	private final double tol = 0.00000001;
+	/** The number maximum of iteractions. */
+//	private final int maxIte = 1000;
+	private boolean conv = false;
 
 	/** Constructs this Constitutive Model. */
 	public SLFEPCMLemaitre() {
@@ -206,10 +214,10 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		return nb; 
 	}
 
-	//..........................................................................................
+	//....................................
 	// Hardening/softening potential H
 	// 05/09/2012
-	//..........................................................................................
+	//....................................
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -858,26 +866,29 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @throws ReturnNotAchieved exception.
 	 */
 	public void returnMapping(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
-//				Tensor totalStrain = new Tensor(2);
-//				totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
-//
-//				// 1. - Initializing the variables
-//				int k = 0;
-//				Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-//				IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-//              double dGamma = 0.0;
-//		        double d = new Double ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE));  
+				Tensor totalStrain = new Tensor(2);
+				totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+
+				// 1. - Initializing the variables
+				//int k = 0;
+                //double dGamma = 0.0;
+                //double d = new Double ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
+				//Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+				//IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+ 
 //				
 //
-//				do {
-//					// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
-//					// hardening law
-//					// computing the elastic stresses
+				do {
+					// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
+					// hardening law
+					// computing the elastic stresses
 //					Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+					//double elasticStrainVol = this.getVolElasticStrainTrial(e, am, previous);
+					//Tensor elasticStrainDev = this.getDevElasticStrainTrial(e, am, previous);
 //					Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-//                  double d = ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // verificar cv/previous
-//                  Tensor s = (1 - d) * 2 * g * ed
-//					//double dam = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
+
+//                  Tensor  
+
 //					Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
 //					//Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain).scale((1.0 - dam));
 //					cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
@@ -947,14 +958,248 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 //					cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
 //					
 //					k++;
-//				} while (!conv);
+				} while (!conv);
 //
 //				cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 //				cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 //
 //		 // end of "return mapping" method	
 	}
+	
 
+	//...................................................
+	//         RETURN MAPPING ALGORITHM'S METHODS
+	//...................................................
+	
+	//.................................................................................................
+	// Effective elastic trial von Mises equivalent stress (q~). Equation (12.32) (Neto et. al., 2008)
+	// 13/11/2012
+	//.................................................................................................
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return Effective elastic trial von Mises equivalent stress
+	 */
+	private double getEffectiveElastTrial(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double j2 = this.getJ2(cv);
+		double v1 = 1.0 / (1.0 - (Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); //verificar o dano
+		double qt = (Math.sqrt(3.0 * j2) * v1); 
+		return qt; 
+	}
+	
+	//..................
+	// Elastic strain 
+	// 13/11/2012
+	//..................
+	/**
+	 * @param e e 
+	 * @param am am
+	 * @param previous pr
+	 * @return The elastic strain - it will be performed the deviatoric/volumetric split
+	 */
+	private Tensor getElasticStrainTrial(IVector e, AnalysisModel am, HashMap<Object, Object> previous) {
+		Tensor totalStrain = new Tensor(2);
+		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+		Tensor elasticStrainTrial = totalStrain.sub3(plasticStrain);
+		return elasticStrainTrial;
+	}
+	
+	
+	//........................................
+	// Elastic strain's TRIAL volumetric part
+	// 13/11/2012
+	//........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param previous pr
+	 * @return The trial volumetric elastic strain
+	 * Equation (12.34) (Neto et. al., 2008)
+	 */
+	private double getVolElasticStrainTrial(IVector e, AnalysisModel am, HashMap<Object, Object> previous) {
+		double tr = this.getElasticStrainTrial(e, am, previous).getElement(0, 0) + this.getElasticStrainTrial(e, am, previous).getElement(1, 1) + this.getElasticStrainTrial(e, am, previous).getElement(2, 2);
+		double volElasticStrainTrial = ((1.0 / 3.0) * tr);
+		return volElasticStrainTrial;
+	}
+	
+	//........................................
+	// Elastic strain's TRIAL deviatoric part
+	// 13/11/2012
+	//........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param previous pr
+	 * @return The trial deviatoric elastic strain
+	 * Equation (12.34) (Neto et. al., 2008)
+	 */
+	private Tensor getDevElasticStrainTrial(IVector e, AnalysisModel am, HashMap<Object, Object> previous) {
+		Tensor volElasticStrainTrial = new Tensor(2);
+		volElasticStrainTrial.setElement(0, 0, this.getVolElasticStrainTrial(e, am, previous));
+		volElasticStrainTrial.setElement(1, 1, this.getVolElasticStrainTrial(e, am, previous));
+		volElasticStrainTrial.setElement(2, 2, this.getVolElasticStrainTrial(e, am, previous));
+		Tensor devElasticStrainTrial = this.getElasticStrainTrial(e, am, previous).sub3(volElasticStrainTrial); 
+		return devElasticStrainTrial;
+	}
+		
+	
+	
+	//........................................
+	// Elastic strain's volumetric part
+	// 14/11/2012
+	// Não utilizado (verificar protected)
+	//........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param previous pr
+	 * @return The volumetric elastic strain: equals to the volumetric elastic strain trial
+	 * Equation (12.34) (Neto et. al., 2008)
+	 */
+	public double getVolElasticStrain(IVector e, AnalysisModel am, HashMap<Object, Object> previous) { //private
+		double volElasticStrain = this.getVolElasticStrainTrial(e, am, previous);
+		return volElasticStrain;
+	}
+	
+	//........................................
+	// Elastic strain's deviatoric part
+	// 14/11/2012
+	// Não utilizado (verificar protected)
+	//........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param previous pr
+	 * @param cv cv
+	 * @param mat mat
+	 * @return The deviatoric elastic strain
+	 * Equation (12.34) (Neto et. al., 2008)
+	 */
+	public Tensor getDevElasticStrain(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> cv) { // private
+		double dGamma = 0.0; //verificar
+		Tensor devElasticStrain = this.getDevElasticStrainTrial(e, am, previous).sub3((this.getStressBasedLoadingFunctionPotential(am, mat, cv)).scale(dGamma));
+		return devElasticStrain;
+	}
+	
+	
+		
+	//............................................
+	// Stress tensor's TRIAL volumetric part (p~). 
+	// 14/11/2012
+	//...........................................
+	/** 
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param previous pr
+	 * @return The trial volumetric stress
+	 * Equation (12.36) (Neto et. al., 2008)
+	 * 
+	 */
+	private double getVolStressTrial(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous) { 
+		double volStressTrial = mat.getMaterialValues(LemaitreMaterial.BULK_MODULUS) * this.getVolElasticStrainTrial(e, am, previous);
+		return volStressTrial;	
+	}
+	
+	//............................................
+	// Stress tensor's TRIAL deviatoric part (s~). 
+	// 14/11/2012
+	//...........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param previous pr
+	 * @return The trial deviatoric stress
+	 * Equation (12.38) (Neto et. al., 2008)
+	 */
+	private Tensor getDevStressTrial(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous) {
+		Tensor devStressTrial = this.getDevElasticStrainTrial(e, am, previous).scale(mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS) * 2);
+		return devStressTrial;
+	}
+	
+	
+	
+	//............................................
+	// Stress tensor's volumetric part (p). 
+	// 14/11/2012
+	//...........................................
+	/** 
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param previous pr
+	 * @param cv cv
+	 * @return The volumetric stress: será calculado/atualizado com dano e dgamma
+	 * Equation (12.35) (Neto et. al., 2008)
+	 * 
+	 */
+	private double getVolStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // verificar
+		double volStress = (1 - d) * this.getVolStressTrial(e, am, mat, previous);
+		return volStress;	// DANO
+	}
+	
+	//............................................
+	// Stress tensor's deviatoric part (s). 
+	// 14/11/2012
+	//...........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param previous pr
+	 * @param cv cv
+	 * @return The deviatoric stress: será calculado/atualizado com dano e dgamma
+	 * Equation (12.40) (Neto et. al., 2008)
+	 */
+	private Tensor getDevStress(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		double dGamma = 0.0; // verificar
+		double v1 = ((1 - ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE))) - (3 * mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS) * dGamma / this.getEffectiveElastTrial(am, mat, cv, previous)));
+		Tensor devStress = this.getDevStressTrial(e, am, mat, previous).scale(v1); //scale ou scale2
+		return devStress; //DANO E DGAMMA
+	}
+	
+	
+	
+	//........................................
+	// Stress tensor
+	// 14/11/2012
+	//........................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return The stress tensor updated
+	 * Equation (3.113) (Neto et. al., 2008)
+	 */
+	public Tensor getStressTensor(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> cv) { //private
+		Tensor volElasticStrain = new Tensor(2);
+		volElasticStrain.setElement(0, 0, this.getVolStress(e, am, mat, previous, cv));
+		volElasticStrain.setElement(1, 1, this.getVolStress(e, am, mat, previous, cv));
+		volElasticStrain.setElement(2, 2, this.getVolStress(e, am, mat, previous, cv));
+		Tensor stressTensor = this.getDevStress(e, am, mat, previous, cv).sub3(volElasticStrain); 
+		return stressTensor; // verificar
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	/**

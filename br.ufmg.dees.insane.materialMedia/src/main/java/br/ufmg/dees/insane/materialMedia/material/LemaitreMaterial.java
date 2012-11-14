@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing the Lemaitre's material.
  * @author Anelize Borges Monteiro
  * @since 03/07/2012
- * @version 11/11/2012
+ * @version 12/11/2012
  */
 public class LemaitreMaterial extends ElastoPlasticMaterial {
 
@@ -47,14 +47,15 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	//the damage evolution law for particular cases of (constant) stress triaxiality rate as described
 	//in section 7.4 of the book Mechanics of Solid Materials (Lemaitre and Chaboche, 1990).
 	public static final String CONSTANT_R = "r"; 
-	public static final String CONSTANT_S = "s"; 
+	public static final String CONSTANT_S = "s";
+	public static final String BULK_MODULUS = "bulkModulus";
 
 	/**
 	 * It constructs a Lemaitre's material and sets its type to "Lemaitre".
 	 */
 	public LemaitreMaterial() {
 		this.setLabel("LemaitreMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4));
+		this.setMaterialValues(new HashMap<String, Double>(3));
 	}
 	
 	
@@ -78,18 +79,20 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	 * @param fy fy
 	 * @param r Constant
 	 * @param s Constant
-	 * @param g Shear Modulus 
+	 * @param shearModulus Shear Modulus
+	 * @param bulkModulus Bulk Modulus
 	 */
-	public LemaitreMaterial(double elast, double hardening, double ni, double fy, double r, double s, double g) {
+	public LemaitreMaterial(double elast, double hardening, double ni, double fy, double r, double s, double shearModulus, double bulkModulus) {
 		this.setLabel("Lemaitre");
 		this.setMaterialValues(new HashMap<String, Double>(4));
-		this.setMaterialValues(Material.ELASTICITY, elast); // general parameter
-		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening); //general parameter
-		this.setMaterialValues(Material.POISSON, ni); //general parameter
-		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy); //general parameter
-		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); // specific material parameter
-		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); // specific material parameter
-		this.setMaterialValues(Material.SHEAR_MODULUS, g);
+		this.setMaterialValues(Material.ELASTICITY, elast); 
+		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening); 
+		this.setMaterialValues(Material.POISSON, ni); 
+		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy); 
+		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); 
+		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); 
+		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
+		this.setMaterialValues(LemaitreMaterial.BULK_MODULUS, bulkModulus);
 
 	}
 
