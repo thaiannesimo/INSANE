@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 14/11/2012, last modified November 2012
+ * @version 16/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -172,12 +172,11 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC() throws Exception {
-//		Representation repr = this.getRepresentation();
-//		IMatrix c = new IMatrix(repr.getAnalysisModel().getNumberOfDualInternalVariables(), repr.getAnalysisModel().getNumberOfInternalVariables());
-//		AnalysisModel am = repr.getAnalysisModel();
-//		c = ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
-//		return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
-		return this.mountCs();
+		Representation repr = this.getRepresentation();
+		AnalysisModel am = repr.getAnalysisModel();
+		IMatrix c = ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
+		return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
+//		return this.mountCs();
 	}
 
 	/** {@inheritDoc} */

@@ -62,7 +62,7 @@ import java.io.Serializable;
  *
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
- * @version 19/10/2012, last modified October 2012
+ * @version 16/11/2012, last modified November 2012
  */                                                                                                                   
 public class Tensor implements Serializable {
 
@@ -415,27 +415,6 @@ public class Tensor implements Serializable {
 		iAntiSym.setElement(8, 0, 0.5);
 		iAntiSym.setElement(8, 4, 0.5);
 		return iAntiSym;
-	}
-
-	/**
-	 * Returns the volumetric part of the fourth order identity tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!)
-	 * @return The volumetric part of the fourth order identity tensor.
-	 */
-	public Tensor volumetricIdentity() {
-		Tensor iVol = new Tensor(4);
-		iVol.setZero();
-		iVol.setValue(1, 1, 1, 1, 1.0 / 3.0);
-		iVol.setValue(1, 1, 2, 2, 1.0 / 3.0);
-		iVol.setValue(1, 1, 3, 3, 1.0 / 3.0);
-		iVol.setValue(2, 2, 1, 1, 1.0 / 3.0);
-		iVol.setValue(2, 2, 2, 2, 1.0 / 3.0);
-		iVol.setValue(2, 2, 3, 3, 1.0 / 3.0);
-		iVol.setValue(3, 3, 1, 1, 1.0 / 3.0);
-		iVol.setValue(3, 3, 2, 2, 1.0 / 3.0);
-		iVol.setValue(3, 3, 3, 3, 1.0 / 3.0);
-		return iVol;
 	}
 
 	/**
@@ -1546,36 +1525,26 @@ public class Tensor implements Serializable {
 		return iDev;
 	}
 	
-//	/**
-//	 * Returns the Deviatoric part of the Fourth Order Tensor.
-//	 * 
-//	 * The Unit Testing was performed in this method. (8-OK!!!!) Its method is equal the method "deviatoricIdentity()"
-//	 * @return The Deviatoric part of the the Fourth Order Tensor.
-//	 */
-//	public Tensor deviatoricFourOrderTensor() {
-//		Tensor iDev = new Tensor(4);
-//		iDev.setZero();
-//		for (int i = 1; i <= 3; i++) {
-//			for (int j = 1; j <= 3; j++) {
-//				for (int k = 1; k <= 3; k++) {
-//					for (int l = 1; l <= 3; l++) {
-//						if (i == j & k == l & j == k) {
-//							iDev.setValue(i, j, k, l, +2.0 / 3.0);
-//						} else {
-//							if (i == j & k == l & j != k) {
-//								iDev.setValue(i, j, k, l, -1.0 / 3.0);
-//							} else {
-//								if (i == k & j == l | i == l & j == k) {
-//									iDev.setValue(i, j, k, l, 0.5);
-//								}
-//							}
-//						}
-//					}
-//				}
-//			}
-//		}
-//		return iDev;
-//	}
+	/**
+	 * Returns the volumetric part of the fourth order identity tensor.
+	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!)
+	 * @return The volumetric part of the fourth order identity tensor.
+	 */
+	public Tensor volumetricIdentity() {
+		Tensor iVol = new Tensor(4);
+		iVol.setZero();
+		iVol.setValue(1, 1, 1, 1, 1.0 / 3.0);
+		iVol.setValue(1, 1, 2, 2, 1.0 / 3.0);
+		iVol.setValue(1, 1, 3, 3, 1.0 / 3.0);
+		iVol.setValue(2, 2, 1, 1, 1.0 / 3.0);
+		iVol.setValue(2, 2, 2, 2, 1.0 / 3.0);
+		iVol.setValue(2, 2, 3, 3, 1.0 / 3.0);
+		iVol.setValue(3, 3, 1, 1, 1.0 / 3.0);
+		iVol.setValue(3, 3, 2, 2, 1.0 / 3.0);
+		iVol.setValue(3, 3, 3, 3, 1.0 / 3.0);
+		return iVol;
+	}
 	
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test didn't went to realized in next methods.

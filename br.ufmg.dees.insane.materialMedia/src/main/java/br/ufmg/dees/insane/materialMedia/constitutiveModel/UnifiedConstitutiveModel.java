@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 07/11/2012, last modified November 2012
+ * @version 16/11/2012, last modified November 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -112,7 +112,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			return am.getDualInternalVariablesOperator(mat.getPs());
+			Tensor elasticTensor = this.filter.getElasticTensor(am, mat, cv);
+			return am.reduceToMatrix(elasticTensor);
 		} else {
 			Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 			return am.reduceToMatrix(secantOperator);
@@ -409,8 +410,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	}
 
 	/**
-	 * Checks the ContinuousPointModel and Material of the constitutiveModel
-	 * owner, and throws the exception, if necessary.
+	 * Checks the ContinuousPointModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
 	 * 
 	 * @param cpm The ContinuousPointModel to check.
 	 * @param mat The Material to check.
