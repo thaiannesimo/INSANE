@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 13/11/2012, last modified November 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -123,8 +123,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		double kMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
-		return kMIC;
+		double eVo = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+		return eVo;
 	}
 
 	/**
@@ -133,8 +133,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial deviatoric elasticity module.
 	 */
 	public double getEdo() {
-		double gMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
-		return gMIC;
+		double eDo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
+		return eDo;
 	}
 
 	/** {@inheritDoc} */
