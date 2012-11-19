@@ -97,7 +97,7 @@ public class DamageLawPotentialSimplified extends DamageLaw implements Serializa
 				dw = 0.0;
 			}
 			if (eps > k0) {
-				dw = (k0 / Math.pow(eps, 2.0)) * Math.pow((kf - eps) / (kf - k0), a) - (k0 / eps) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (1.0 / (kf - k0));
+				dw = (k0 / Math.pow(eps, 2.0)) * Math.pow((kf - eps) / (kf - k0), a) - (k0 / eps) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
 			}
 			if (eps >= kf) {
 				dw = DamageLaw.ZERO;

@@ -95,7 +95,7 @@ public class DamageLawExponentialGeers extends DamageLaw implements Serializable
 				dw = 0.0;
 			}
 			if (eps > k0) {
-				dw = (k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1) + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0)) + -n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0)) - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
+				dw = -(k0 / Math.pow(eps, 2.0)) * Math.pow(cg * k0 / eps, n1) + (-1.0 + k0 / eps) * n1 * Math.pow(cg * k0 / eps, n1 - 1.0) * (-cg * k0 / Math.pow(eps, 2.0)) + (-n2 * Math.pow(k0 / eps, n2 - 1.0) * (-k0 / Math.pow(eps, 2.0)) * Math.exp(-n * (eps - k0))) - Math.pow(k0 / eps, n2) * (-n) * Math.exp(-n * (eps - k0));
 			}
 		}
 		if (eps < 0.0) {

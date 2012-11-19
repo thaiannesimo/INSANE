@@ -98,7 +98,7 @@ public class DamageLawPotential extends DamageLaw implements Serializable {
 				dw = 0.0;
 			}
 			if (eps > k0) {
-				dw = -b * Math.pow(kf * eps, b - 1.0) * Math.pow(-kf / (eps * eps), 2.0) * Math.pow((kf - eps) / (kf - k0), a) - Math.pow(kf / eps, b) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
+				dw = -b * Math.pow(k0 / eps, b - 1.0) * (-k0 / (eps * eps)) * Math.pow((kf - eps) / (kf - k0), a) - Math.pow(k0 / eps, b) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
 			}
 		}
 		if (eps < 0.0) {
