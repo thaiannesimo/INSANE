@@ -508,7 +508,7 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-		String[] dLabels = { "Strain_Exx", "Strain_Eyy", "Strain_Exy" };
+		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_exy" };
 		// String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
 		return dLabels;
 	}
