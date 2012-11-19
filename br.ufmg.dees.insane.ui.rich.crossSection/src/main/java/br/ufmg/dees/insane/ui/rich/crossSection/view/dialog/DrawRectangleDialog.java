@@ -163,7 +163,7 @@ public class DrawRectangleDialog extends JDialog {
 				RectangularCrossSectionGeometricModel cS = new RectangularCrossSectionGeometricModel(b, h);
 				
 				if (state.isZLocked()) {
-					for (int i = 0; i < cS.getDataStructure().getNumberOfVertex(); i++) {
+					for (int i = 0; i < cS.getDataStructure().getVerticesList().size(); i++) {
 						cS.getDataStructure().getVerticesList().get(i).getCoords().setZ(state.getZ());
 					}					
 				}

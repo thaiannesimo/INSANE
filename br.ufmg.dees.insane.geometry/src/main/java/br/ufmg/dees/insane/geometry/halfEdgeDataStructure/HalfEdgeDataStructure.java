@@ -362,24 +362,6 @@ public class HalfEdgeDataStructure implements Serializable {
 	}
 
 	/**
-	 * Returns a LinkedList of edges that contains an specified vertex.
-	 * 
-	 * @param v The vertex
-	 * @return The ArrayList of edges
-	 */
-	public ArrayList<Edge> getEdgesArray(Vertex v) {
-		ArrayList<Edge> edgesWithVertex = new ArrayList<Edge>();
-		Iterator<Edge> it1 = this.getEdgesList().iterator();
-		while (it1.hasNext()) {
-			Edge edge = it1.next();
-			if (edge.getVStart().getId().trim().equals(v.getId().trim()) || edge.getVEnd().getId().trim().equals(v.getId())) {
-				edgesWithVertex.add(edge);
-			}
-		}
-		return edgesWithVertex;
-	}
-
-	/**
 	 * Return the vertices of a face.
 	 * 
 	 * @param f the face.
@@ -489,21 +471,12 @@ public class HalfEdgeDataStructure implements Serializable {
 	 */
 	public Edge getEdge(String id) {
 		Edge e = new Edge();
-		for (int i = 0; i < this.getNumberOfEdge(); i++) {
+		for (int i = 0; i < this.getEdgesList().size(); i++) {
 			if (id.equals((this.getEdgesList().get(i)).getId())) {
 				e = (this.getEdgesList().get(i));
 			}
 		}
 		return e;
-	}
-
-	/**
-	 * Returns the size the edge's list.
-	 * 
-	 * @return The number of edges.
-	 */
-	public int getNumberOfEdge() {
-		return this.getEdgesList().size();
 	}
 
 	/**
@@ -731,15 +704,6 @@ public class HalfEdgeDataStructure implements Serializable {
 	}
 
 	/**
-	 * Returns the size the vertex's list.
-	 * 
-	 * @return The number of vertices.
-	 */
-	public int getNumberOfVertex() {
-		return this.getVerticesList().size();
-	}
-
-	/**
 	 * This method adds one vertex to the vertex's list.
 	 * 
 	 * @param v The vertex.
@@ -793,7 +757,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		// ----------------------------------------------------------------------
 		// Summarize Vertices
 		Vertex v;
-		for (int i = 0; i < this.getNumberOfVertex(); i++) {
+		for (int i = 0; i < this.getVerticesList().size(); i++) {
 			v = (this.getVerticesList().get(i));
 			summary += "\n Vertex" + v.getId() + " ( " + numberFormat.format(v.getCoords().getX()) + " , " + numberFormat.format(v.getCoords().getY()) + " , " + numberFormat.format(v.getCoords().getZ()) + " )";
 		}
@@ -805,7 +769,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		Edge ed;
 		Vertex vI, vF;
-		for (int j = 0; j < this.getNumberOfEdge(); j++) {
+		for (int j = 0; j < this.getEdgesList().size(); j++) {
 			ed = (this.getEdgesList().get(j));
 			vI = ed.getVStart();
 			vF = ed.getVEnd();

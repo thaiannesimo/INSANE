@@ -245,9 +245,9 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 							ArrayList<Edge> vStartEdges = new ArrayList<Edge>();
 							ArrayList<Edge> vEndEdges = new ArrayList<Edge>();
 
-							for (int j = 0; j < dataStructure.getEdgesArray(vList.get(i)).size(); j++) {
-								if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof Circle) {
-									Circle circle = (Circle) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
+							for (int j = 0; j < dataStructure.getEdges(vList.get(i)).size(); j++) {
+								if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof Circle) {
+									Circle circle = (Circle) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
 
 									IPoint3d newCenter = new IPoint3d(circle.getCenter().getX() + deltaX, circle.getCenter().getY() + deltaY, circle.getCenter().getZ() + deltaZ);
 
@@ -263,7 +263,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 									circle.makeAuxiliarPoints();
 									vCtrlList.remove(dataStructure.getVertex(newCenter));
-								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof Arc) {
+								} else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof Arc) {
 
 									Arc arc = (Arc) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
 
@@ -499,9 +499,9 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 									 */
 									// arc.setNParts(arc.getNParts());
 
-								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof QuadraticCurve) {
+								} else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof QuadraticCurve) {
 
-									QuadraticCurve quadCurve = (QuadraticCurve) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
+									QuadraticCurve quadCurve = (QuadraticCurve) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
 
 									vCtrlList.remove(dataStructure.getVertex(quadCurve.getControlPoint()));
 
@@ -526,9 +526,9 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 									quadCurve.discrete();
 
-								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof CubicCurve) {
+								} else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() instanceof CubicCurve) {
 
-									CubicCurve cubicCurve = (CubicCurve) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
+									CubicCurve cubicCurve = (CubicCurve) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
 
 									vCtrlList.remove(dataStructure.getVertex(cubicCurve.getControlPoint1()));
 									vCtrlList.remove(dataStructure.getVertex(cubicCurve.getControlPoint2()));
@@ -553,21 +553,21 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 									}
 									cubicCurve.discrete();
 
-								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() == null) {
+								} else if (dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve() == null) {
 
 									// int a =
 									// dataStructure.getEdgesArray(vList.get(i)).size();
 
-									Vertex test1 = dataStructure.getEdgesArray(vList.get(i)).get(j).getVStart();
-									Vertex test2 = dataStructure.getEdgesArray(vList.get(i)).get(j).getVEnd();
+									Vertex test1 = dataStructure.getEdges(vList.get(i)).get(j).getVStart();
+									Vertex test2 = dataStructure.getEdges(vList.get(i)).get(j).getVEnd();
 
 									if (test1 == vList.get(i)) {
-										vStartEdges.add(dataStructure.getEdgesArray(vList.get(i)).get(j));
+										vStartEdges.add(dataStructure.getEdges(vList.get(i)).get(j));
 									} else if (test2 == vList.get(i)) {
-										vEndEdges.add(dataStructure.getEdgesArray(vList.get(i)).get(j));
+										vEndEdges.add(dataStructure.getEdges(vList.get(i)).get(j));
 									}
 
-									if (j == dataStructure.getEdgesArray(vList.get(i)).size() - 1) {
+									if (j == dataStructure.getEdges(vList.get(i)).size() - 1) {
 
 										for (int l = 0; l < vStartEdges.size(); l++) {
 											vStartEdges.get(l).setVStart(prov);
