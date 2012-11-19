@@ -111,13 +111,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			Tensor elasticTensor = this.filter.getElasticTensor(am, mat, cv);
-			return am.reduceToMatrix(elasticTensor);
-		} else {
-			Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-			return am.reduceToMatrix(secantOperator);
-		}
+		Tensor elasticTensor = this.filter.getElasticTensor(am, mat, cv);
+		return am.reduceToMatrix(elasticTensor);
 	}
 
 	/** {@inheritDoc} */

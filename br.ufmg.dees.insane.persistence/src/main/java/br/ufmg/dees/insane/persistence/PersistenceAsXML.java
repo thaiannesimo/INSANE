@@ -661,6 +661,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							step.setEquilibriumType((byte) 1);
 						} else if (text.equals("secant")) {
 							step.setEquilibriumType((byte) 2);
+						} else if (text.equals("initial")) {
+							step.setEquilibriumType((byte) 3);
 						} else {
 							throw new Exception("Invalid Direction Control");
 						}

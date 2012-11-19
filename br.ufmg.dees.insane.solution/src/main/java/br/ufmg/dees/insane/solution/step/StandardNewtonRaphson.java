@@ -413,6 +413,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
+				this.cuu = assembler.getTotalCuu();
+			} else if (equilibriumType == (byte) 3) {
 				this.cuu = assembler.getCuu();
 			} else {
 				this.cuu = assembler.getIncrementalCuu();

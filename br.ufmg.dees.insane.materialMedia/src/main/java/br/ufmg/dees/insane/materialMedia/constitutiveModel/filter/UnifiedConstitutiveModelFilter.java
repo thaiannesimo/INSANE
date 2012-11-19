@@ -50,16 +50,18 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModelFilter() {
+	
 	}
 
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return The elastic tensor for Analysis Model.
+	 * @return the secant tensor.
 	 */
 	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+		return secantOperator;
 	}
 
 	/**
