@@ -37,7 +37,8 @@ public class ColorSelection {
 	 * @return color list.
 	 */
 	public static Color[] colorList() {
-		Color[] colors = new Color[20];
+		Color[] colors = new Color[30];
+		
 		colors[0] = new Color(0, 255, 0);
 		colors[1] = new Color(255, 255, 0);
 		colors[2] = new Color(255, 51, 255);
@@ -48,6 +49,7 @@ public class ColorSelection {
 		colors[7] = new Color(255, 153, 0);
 		colors[8] = new Color(153, 255, 255);
 		colors[9] = new Color(255, 153, 153);
+		
 		colors[10] = new Color(0, 0, 204);
 		colors[11] = new Color(153, 153, 153);
 		colors[12] = new Color(255, 204, 204);
@@ -58,6 +60,18 @@ public class ColorSelection {
 		colors[17] = new Color(85, 203, 145);
 		colors[18] = new Color(147, 88, 62);
 		colors[19] = new Color(100, 100, 100);
+		
+		colors[20] = new Color(0, 0, 102);
+		colors[21] = new Color(153, 153, 53);
+		colors[22] = new Color(255, 4, 204);
+		colors[23] = new Color(2, 255, 204);
+		colors[24] = new Color(204, 0, 102);
+		colors[25] = new Color(153, 53, 0);
+		colors[26] = new Color(0, 153, 25);
+		colors[27] = new Color(8, 203, 145);
+		colors[28] = new Color(147, 88, 62);
+		colors[29] = new Color(100, 10, 10);
+		
 		return colors;
 	}
 	

@@ -427,7 +427,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			q.sub(r, this.f);
 			System.out.print(" Ok!\n");
 			
-			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal);
+			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal + this.is.getPredictor());
 			
 			
 			// (* C e D*)

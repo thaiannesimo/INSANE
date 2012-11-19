@@ -56,10 +56,15 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	}
 	
 	@Override
-	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements) {
+	public void contributionForDiagonalTermsImplicitBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 		contributionForBoundaryDiagonalTerms(model, mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
+	}
+	
+	@Override
+	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+		contributionForBoundaryDiagonalTerms(model, mAidisp, mBidisp, ccp, bemElement, coefficients, nbnElements);
 	}
 
 	@Override
@@ -137,7 +142,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				double dTheta2 = Math.atan2(vNormal2.getElement(1), vNormal2.getElement(0));
 				double dTheta = dTheta2 - dTheta1;
 
-				if ((Math.abs(dTheta) - Math.PI) > 1.0E-6) {
+				if ((Math.abs(dTheta) - Math.PI) > 1.0E-5) {
 					if (dTheta >= 0.0) {
 						dTheta = dTheta - 2.0 * Math.PI;
 					} else {
@@ -178,7 +183,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				double dTheta2 = Math.atan2(vNormal2.getElement(1), vNormal2.getElement(0));
 				double dTheta = dTheta2 - dTheta1;
 
-				if ((Math.abs(dTheta) - Math.PI) > 1.0E-6) {
+				if ((Math.abs(dTheta) - Math.PI) > 1.0E-5) {
 					if (dTheta >= 0.0) {
 						dTheta = dTheta - 2.0 * Math.PI;
 					} else {

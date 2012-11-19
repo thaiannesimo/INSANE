@@ -85,7 +85,7 @@ public class Bem2DProblemsTest extends TestCase {
 		mat.setMaterialValues(Material.POISSON, 0.245);
 
 		BemElement e1 = new BemElement(); e1.setLabel("E1"); e1.addNode(n1); e1.addNode(n3); model.add(e1);
-		BemElement e2 = new BemElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n2); model.add(e2);
+		BemElement e2 = new BemElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n2); model.add(e2);		
 		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); c1.setInternal(true); model.add(c1);
 		BemElement c2 = new BemElement(); c2.setLabel("C2"); c2.addNode(n2); c2.addNode(n1); c2.addNode(n4); c2.addNode(n5); c2.addNode(n6); c2.addNode(n7); c2.addNode(n8); c2.addNode(n9); c2.setInternal(true); model.add(c2);			
 
@@ -93,6 +93,16 @@ public class Bem2DProblemsTest extends TestCase {
 		e2.setShape(new BL3());
 		c1.setShape(new BQ4());
 		c2.setShape(new BQ8());
+
+		BemElement e1d = new BemElement(); e1d.setLabel("E1D"); e1d.addNode(n1); e1d.addNode(n3); model.add(e1d);
+		double[] lblN1 = new double[2]; lblN1[0] = 0.8; lblN1[1] = 0.8;
+		e1d.setElementValues(BemElement.LAMBDA, lblN1);
+		e1d.setShape(new BL2());
+
+		BemElement e2d = new BemElement(); e2d.setLabel("E2D"); e2d.addNode(n1); e2d.addNode(n3); e2d.addNode(n2); model.add(e2d);
+		double[] lbqN1 = new double[2]; lbqN1[0] = 0.7; lbqN1[1] = 0.3;
+		e2d.setElementValues(BemElement.LAMBDA, lbqN1);
+		e2d.setShape(new BL3());
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
@@ -116,10 +126,12 @@ public class Bem2DProblemsTest extends TestCase {
 	/**  */
 	public void testRegularIntegrationIn1D() {
 
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
 		BemNode cp;
 		BemElement e;
+		
+		double diff = 1e-7;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("T", new int[] {FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL});
@@ -138,87 +150,58 @@ public class Bem2DProblemsTest extends TestCase {
 
 		m = coefficients.get("U");
 
-		assertEquals("error", 1.0, -9.06238e-005 / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -7.64236e-006 / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0, -9.0317e-005  / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -7.79941e-006 / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -7.64236e-006 / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -9.38942e-005 / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -7.79941e-006 / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0, -9.11111e-005 / m.getElement(1, 3), 1e-5);
+		assertEquals("error", 1.0, -0.00009062381532 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000007642361628 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00009031695146 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.000007799405675 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.000007642361628 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00009389421218 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.000007799405675 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00009111106845 / m.getElement(1, 3), diff);
 
 		m = coefficients.get("T");
 
-		assertEquals("error", 1.0,  0.0205428    / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -0.00762699   / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0,  0.0205526    / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -0.00939661   / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -0.015756     / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0,  0.0157318    / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -0.0168764    / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  0.0194162    / m.getElement(1, 3), 1e-5);
+		assertEquals("error", 1.0, 0.02054275849 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.007626986254 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.02055263376 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.009396608486 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.01575599578 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.0157317715 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.0168763624 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.01941618447 / m.getElement(1, 3), diff);
 
 		// --------------------------------------------------------
 
 		cp = (BemNode) model.getNode("CP2");
 
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 16, fs);
 
 		m = coefficients.get("U");
 
-		assertEquals("error", 1.0, -3.71207e-005 / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0,  3.77324e-006 / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0, -1.88806e-005 / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0,  3.13071e-006 / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0,  3.77324e-006 / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -5.08984e-005 / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0,  3.13071e-006 / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0, -3.32267e-005 / m.getElement(1, 3), 1e-5);
+		assertEquals("error", 1.0, -0.00003712066957 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000003773236677 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00001888056346 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000003130706767 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000003773236677 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00005089839694 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000003130706767 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00003322664974 / m.getElement(1, 3), diff);
 
 		m = coefficients.get("T");
 
-		assertEquals("error", 1.0, 0.010504      / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, 0.0377002     / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0, 0.038451      / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, 0.070759      / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -0.033902     / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0,  0.00267542   / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -0.0609388    / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  0.00886045   / m.getElement(1, 3), 1e-5);		
+		assertEquals("error", 1.0, 0.01050374145 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.03770032438 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.03845262478 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.0707581919 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.03390186434 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.00267535836 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.06093965874 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.008860934414 / m.getElement(1, 3), diff);
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N2");
-
-		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
-
-		m = coefficients.get("U");
-
-		assertEquals("error", 1.0, -2.61758e-005 / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -4.77839e-006 / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0, -2.57732e-005 / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -1.58781e-006 / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -4.77839e-006 / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -3.15557e-005 / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -1.58781e-006 / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0, -1.86306e-005 / m.getElement(1, 3), 1e-5);
-
-		m = coefficients.get("T");
-
-		assertEquals("error", 1.0,  0.128376     / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -0.0251956    / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0,  0.109926     / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -0.0311177    / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -0.0801162    / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0,  0.121        / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -0.0237854    / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  0.238608     / m.getElement(1, 3), 1e-5);
-
-		// --------------------------------------------------------
-
-		e = (BemElement) model.getElement("E2");
+		e = (BemElement) model.getElement("E1D");
 
 		// --------------------------------------------------------
 
@@ -229,70 +212,212 @@ public class Bem2DProblemsTest extends TestCase {
 
 		m = coefficients.get("U");
 
-		assertEquals("error", 1.0, -5.78363e-005 / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -4.78393e-006 / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0, -3.08719e-005 / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -2.76339e-006 / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -0.000137054  / m.getElement(0, 4), 1e-5);
-		assertEquals("error", 1.0, -1.20256e-005 / m.getElement(0, 5), 1e-5);
-		assertEquals("error", 1.0, -4.78393e-006 / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -6.1399e-005  / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -2.76339e-006 / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0, -2.99866e-005 / m.getElement(1, 3), 1e-5);
-		assertEquals("error", 1.0, -1.20256e-005 / m.getElement(1, 4), 1e-5);
-		assertEquals("error", 1.0, -0.000141227  / m.getElement(1, 5), 1e-5);
+		assertEquals("error", 1.0, -0.0000906621733 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000007622731122 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00009027859348 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.000007819036181 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.000007622731122 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00009424210515 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.000007819036181 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00009076317548 / m.getElement(1, 3), diff);
 
 		m = coefficients.get("T");
 
-		assertEquals("error", 1.0,  0.00475289   / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0,  0.00298089   / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0,  0.00752349   / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0, -0.00824201   / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0,  0.028819     / m.getElement(0, 4), 1e-5);
-		assertEquals("error", 1.0, -0.0117625    / m.getElement(0, 5), 1e-5);
-		assertEquals("error", 1.0, -0.00751522   / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0,  0.00260357   / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0, -0.0023467    / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  0.00841842   / m.getElement(1, 3), 1e-5);
-		assertEquals("error", 1.0, -0.0227704    / m.getElement(1, 4), 1e-5);
-		assertEquals("error", 1.0,  0.024126     / m.getElement(1, 5), 1e-5);
+		assertEquals("error", 1.0, 0.02054152408 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.007405783475 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.02055386817 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.009617811265 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.01561594996 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.01527121988 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.01701640822 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.01987673609 / m.getElement(1, 3), diff);
 
 		// --------------------------------------------------------
 
 		cp = (BemNode) model.getNode("CP2");
 
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 16, fs);
 
 		m = coefficients.get("U");
 
-		assertEquals("error", 1.0, -3.14929e-005 / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0,  3.53549e-006 / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0,  2.5689e-006  / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0,  2.24231e-006 / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -5.24183e-005 / m.getElement(0, 4), 1e-5);
-		assertEquals("error", 1.0,  1.13791e-005 / m.getElement(0, 5), 1e-5);
-		assertEquals("error", 1.0,  3.53549e-006 / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -3.89962e-005 / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0,  2.24231e-006 / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  1.65508e-006 / m.getElement(1, 3), 1e-5);
-		assertEquals("error", 1.0,  1.13791e-005 / m.getElement(1, 4), 1e-5);
-		assertEquals("error", 1.0, -5.566e-005   / m.getElement(1, 5), 1e-5);
+		assertEquals("error", 1.0, -0.00003940068284 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000003853552916 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.0000166005502 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000003050390528 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000003853552916 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00005310736534 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000003050390528 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00003101768134 / m.getElement(1, 3), diff);
 
 		m = coefficients.get("T");
 
-		assertEquals("error", 1.0, -0.0627813    / m.getElement(0, 0), 1e-5);
-		assertEquals("error", 1.0, -0.0136886    / m.getElement(0, 1), 1e-5);
-		assertEquals("error", 1.0,  0.154096     / m.getElement(0, 2), 1e-5);
-		assertEquals("error", 1.0,  0.080354     / m.getElement(0, 3), 1e-5);
-		assertEquals("error", 1.0, -0.0427402    / m.getElement(0, 4), 1e-5);
-		assertEquals("error", 1.0,  0.0413193    / m.getElement(0, 5), 1e-5);
-		assertEquals("error", 1.0, -0.0331781    / m.getElement(1, 0), 1e-5);
-		assertEquals("error", 1.0, -0.0289293    / m.getElement(1, 1), 1e-5);
-		assertEquals("error", 1.0,  0.0258503    / m.getElement(1, 2), 1e-5);
-		assertEquals("error", 1.0,  0.0723753    / m.getElement(1, 3), 1e-5);
-		assertEquals("error", 1.0, -0.0879521    / m.getElement(1, 4), 1e-5);
-		assertEquals("error", 1.0, -0.0318269    / m.getElement(1, 5), 1e-5);
+		assertEquals("error", 1.0, 0.007010131031 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.03356809094 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.0419462352 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.07489042534 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.03052214004 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.001902161353 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.06431938304 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.009634131421 / m.getElement(1, 3), diff);
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E2");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		coefficients.clear();
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 12, fs);
+
+		m = coefficients.get("U");
+
+		assertEquals("error", 1.0, -0.00005783618978 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000004783928729 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.0000308716359 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.000002763372946 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.0001370541266 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.00001202570027 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.000004783928729 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00006139892608 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.000002763372946 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00002998639842 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.00001202570027 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.0001412273986 / m.getElement(1, 5), diff);
+
+		m = coefficients.get("T");
+
+		assertEquals("error", 1.0, 0.00475289203 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.00298089327 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.007523494582 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.008242010365 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.02881900564 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.01176247764 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.007515217579 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.002603566563 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.002346697536 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.008418422452 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.02277044307 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.02412596696 / m.getElement(1, 5), diff);
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP2");
+
+		coefficients.clear();
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 24, fs);
+
+		m = coefficients.get("U");
+
+		assertEquals("error", 1.0, -0.00003149309979 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000003535918701 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.000002574488948 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000002245828104 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.00005241807974 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.0000113773499 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, 0.000003535918701 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00003899576581 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000002245828104 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.0000016542705 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.0000113773499 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.00005566176948 / m.getElement(1, 5), diff);
+
+		m = coefficients.get("T");
+
+		assertEquals("error", 1.0, -0.06283999068 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.0136699979 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.1543179806 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.08090346137 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.04252162365 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.04122505281 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.03317112615 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.0288873839 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.0263285085 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.0724186821 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.08799890544 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.03199500542 / m.getElement(1, 5), diff);
+		
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E2D");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		coefficients.clear();
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 12, fs);
+
+		m = coefficients.get("U");
+
+		assertEquals("error", 1.0, -0.0001382817026 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.00001164781201 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.0002327754599 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.00002044304209 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.0001452952102 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.00001251785216 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.00001164781201 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.0001440129754 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.00002044304209 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.0002313218505 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.00001251785216 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.0001427221028 / m.getElement(1, 5), diff);
+
+		m = coefficients.get("T");
+
+		assertEquals("error", 1.0, 0.01635029407 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.002706065721 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.047386028 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.04372383213 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.02264092981 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.02940630311 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.01630353018 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.0132536175 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.02081317028 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.05030796046 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.004484342281 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.02841362198 / m.getElement(1, 5), diff);
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP2");
+
+		coefficients.clear();
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 24, fs);
+
+		m = coefficients.get("U");
+
+		assertEquals("error", 1.0, -0.00005591269638 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000008812534263 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00001690432908 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.00001626227796 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.000008519665121 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.000007915715514 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, 0.000008812534263 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00007076643743 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.00001626227796 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00002962156631 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.000007915715514 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.000007384738946 / m.getElement(1, 5), diff);
+
+		m = coefficients.get("T");
+
+		assertEquals("error", 1.0, 0.03761514072 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.0555163224 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.8116285658 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.4447829499 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.8002873402 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.391840756 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.03527501149 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.01877068343 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.1160237554 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.381485148 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.175590267 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.3887195386 / m.getElement(1, 5), diff);
+		
+		// --------------------------------------------------------
 
 	}
 
@@ -746,33 +871,33 @@ public class Bem2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N1");
+		cp = (BemNode) e.getIncidence().get(0).getNode();
 
 		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
-		assertEquals("error", 1.0, 0.00000299968718896 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(0, 1), diff);
-		assertEquals("error", 1.0, -0.0000287648242883 / m.getElement(0, 2), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(0, 3), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(1, 0), diff);
-		assertEquals("error", 1.0, -0.00000992560576536 / m.getElement(1, 1), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(1, 2), diff);
-		assertEquals("error", 1.0, -0.0000416901172426 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.0000029996871 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00002876482405 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.000009925605881 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00004169011703 / m.getElement(1, 3), diff);
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N3");
+		cp = (BemNode) e.getIncidence().get(1).getNode();
 
 		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
-		assertEquals("error", 1.0, -0.0000287648242883 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(0, 1), diff);
-		assertEquals("error", 1.0, 0.00000299968718896 / m.getElement(0, 2), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(0, 3), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(1, 0), diff);
-		assertEquals("error", 1.0, -0.0000416901172426 / m.getElement(1, 1), diff);
-		assertEquals("error", 1.0, 0.00000447807449549 / m.getElement(1, 2), diff);
-		assertEquals("error", 1.0, -0.00000992560576536 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.00002876482405 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.0000029996871 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00004169011703 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.000009925605881 / m.getElement(1, 3), diff);
 
 		// --------------------------------------------------------
 
@@ -780,60 +905,157 @@ public class Bem2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N1");
+		cp = (BemNode) e.getIncidence().get(0).getNode();
 
 		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
-		assertEquals("error", 1.0, 0.0000124932435172 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, -0.00000364320090335 / m.getElement(0, 1), diff);
-		assertEquals("error", 1.0, -0.0000184005356615 / m.getElement(0, 2), diff);
-		assertEquals("error", 1.0, 0.00000160179581855 / m.getElement(0, 3), diff);
-		assertEquals("error", 1.0, -0.000042149770304 / m.getElement(0, 4), diff);
-		assertEquals("error", 1.0, -0.0000039128252315 / m.getElement(0, 5), diff);
-		assertEquals("error", 1.0, -0.00000364320090335 / m.getElement(1, 0), diff);
-		assertEquals("error", 1.0, 0.00000488902063462 / m.getElement(1, 1), diff);
-		assertEquals("error", 1.0, 0.00000160179581855 / m.getElement(1, 2), diff);
-		assertEquals("error", 1.0, -0.0000237288604827 / m.getElement(1, 3), diff);
-		assertEquals("error", 1.0, -0.0000039128252315 / m.getElement(1, 4), diff);
-		assertEquals("error", 1.0, -0.0000642664698666 / m.getElement(1, 5), diff);
+		assertEquals("error", 1.0, 0.00001249332792 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000003643190252 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00001840045608 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000001601794954 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.00004215020913 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.000003912861841 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.000003643190252 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.000004889113494 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000001601794954 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00002372873119 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.000003912861841 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.00006426702082 / m.getElement(1, 5), diff);
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N3");
+		cp = (BemNode) e.getIncidence().get(1).getNode();
 
 		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
-		assertEquals("error", 1.0, -0.0000284798411491 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, 0.0000043655771778 / m.getElement(0, 1), diff);
-		assertEquals("error", 1.0, 0.0000106877096391 / m.getElement(0, 2), diff);
-		assertEquals("error", 1.0, -0.00000045653670181 / m.getElement(0, 3), diff);
-		assertEquals("error", 1.0, -0.0000457363749205 / m.getElement(0, 4), diff);
-		assertEquals("error", 1.0, 0.00000880104323647 / m.getElement(0, 5), diff);
-		assertEquals("error", 1.0, 0.0000043655771778 / m.getElement(1, 0), diff);
-		assertEquals("error", 1.0, -0.0000355693438376 / m.getElement(1, 1), diff);
-		assertEquals("error", 1.0, -0.00000045653670181 / m.getElement(1, 2), diff);
-		assertEquals("error", 1.0, 0.0000183855171218 / m.getElement(1, 3), diff);
-		assertEquals("error", 1.0, 0.00000880104323647 / m.getElement(1, 4), diff);
-		assertEquals("error", 1.0, -0.000037785621233 / m.getElement(1, 5), diff);
+		assertEquals("error", 1.0, -0.00002847986595 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.00000436556287 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.00001068790365 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, -0.0000004565331169 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, -0.00004573661135 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.000008801097762 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, 0.00000436556287 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00003556936851 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, -0.0000004565331169 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.00001838565405 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.000008801097762 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, -0.00003778574671 / m.getElement(1, 5), diff);
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("N2");
+		cp = (BemNode) e.getIncidence().get(2).getNode();
 
 		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);	
 
-		assertEquals("error", 1.0, -0.0000138176795735 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, -0.00000143613450844 / m.getElement(0, 1), diff);
-		assertEquals("error", 1.0, -0.00000690354166392 / m.getElement(0, 2), diff);
-		assertEquals("error", 1.0, 0.0000034154060198 / m.getElement(0, 3), diff);
-		assertEquals("error", 1.0, 0.0000203371240497 / m.getElement(0, 4), diff);
-		assertEquals("error", 1.0, 0.00000533721422923 / m.getElement(0, 5), diff);
-		assertEquals("error", 1.0, -0.00000143613450844 / m.getElement(1, 0), diff);
-		assertEquals("error", 1.0, -0.0000248045180303 / m.getElement(1, 1), diff);
-		assertEquals("error", 1.0, 0.0000034154060198 / m.getElement(1, 2), diff);
-		assertEquals("error", 1.0, -0.00000364577241792 / m.getElement(1, 3), diff);
-		assertEquals("error", 1.0, 0.00000533721422923 / m.getElement(1, 4), diff);
-		assertEquals("error", 1.0, 0.0000031974467505 / m.getElement(1, 5), diff);
+		assertEquals("error", 1.0, -0.00001381768179 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000001436124895 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.0000069035123 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000003415356084 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.00002033707384 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, 0.000005337260045 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.000001436124895 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00002480445848 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000003415356084 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.000003645720858 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, 0.000005337260045 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.000003197152071 / m.getElement(1, 5), diff);
+		
+		// --------------------------------------------------------
+		
+		e = (BemElement) model.getElement("E1D");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) e.getIncidence().get(0).getNode();
+
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+
+		assertEquals("error", 1.0, 0.00002117758754 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00002629052139 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, 0.000008252294556 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00003921581412 / m.getElement(1, 3), diff);
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) e.getIncidence().get(1).getNode();
+
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		
+		assertEquals("error", 1.0, -0.00002629052094 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.00002117758754 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00003921581412 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.000004478074504 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.000008252294556 / m.getElement(1, 3), diff);
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E2D");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) e.getIncidence().get(0).getNode();
+
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		
+		assertEquals("error", 1.0, 0.00001908949224 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, -0.000003431278559 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00008738171395 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.00001178000006 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.00006345253635 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.00001048782102 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, -0.000003431278559 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.0000005502249533 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.00001178000006 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.0001177418333 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.00001048782102 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.0000785037487 / m.getElement(1, 5), diff);
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) e.getIncidence().get(1).getNode();
+
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		
+		assertEquals("error", 1.0, -0.00003847920368 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.000002608242775 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00001001301182 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.0000142648506 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.00003893593261 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.000006524369939 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, 0.000002608242775 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00005380167368 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.0000142648506 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, 0.00001283263758 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.000006524369939 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.00001487429984 / m.getElement(1, 5), diff);
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) e.getIncidence().get(2).getNode();
+
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		
+		assertEquals("error", 1.0, -0.0000325649216 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, 0.0000007482669926 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, -0.00005293758428 / m.getElement(0, 2), diff);
+		assertEquals("error", 1.0, 0.00001791755958 / m.getElement(0, 3), diff);
+		assertEquals("error", 1.0, 0.00008511838591 / m.getElement(0, 4), diff);
+		assertEquals("error", 1.0, -0.00001134933534 / m.getElement(0, 5), diff);
+		assertEquals("error", 1.0, 0.0000007482669926 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, -0.00004971114461 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, 0.00001791755958 / m.getElement(1, 2), diff);
+		assertEquals("error", 1.0, -0.00004546354312 / m.getElement(1, 3), diff);
+		assertEquals("error", 1.0, -0.00001134933534 / m.getElement(1, 4), diff);
+		assertEquals("error", 1.0, 0.00006992166042 / m.getElement(1, 5), diff);
+		
+		// --------------------------------------------------------
 
 	}
 
@@ -2406,7 +2628,7 @@ public class Bem2DProblemsTest extends TestCase {
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.FIRST_BIE_CONTRIBUTION);
 		IMatrix mEijk = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.FIRST_BIE_CONTRIBUTION);
 		IMatrix mRijk = c.getInternalElementContribution(cp);
@@ -2414,15 +2636,15 @@ public class Bem2DProblemsTest extends TestCase {
 		IVector sol1 = mEijk.mul(residualStress);
 		IVector sol2 = mRijk.mul(residualStrain);		
 		compareTwoVectors(sol1, sol2, 1e-8);
-		
+
 		//-------------------------------------------------------------------------		
-		
+
 		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		IMatrix mWijkl = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		IMatrix mVijkl = c.getInternalElementContribution(cp);
@@ -2430,15 +2652,15 @@ public class Bem2DProblemsTest extends TestCase {
 		IVector sol3 = mWijkl.mul(residualStress);
 		IVector sol4 = mVijkl.mul(residualStrain);		
 		compareTwoVectors(sol3, sol4, 1e-8);
-		
+
 		//-------------------------------------------------------------------------
-		
+
 		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		IMatrix mWeijkl = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		IMatrix mVeijkl = c.getInternalElementContribution(cp);
@@ -2471,7 +2693,7 @@ public class Bem2DProblemsTest extends TestCase {
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.FIRST_BIE_CONTRIBUTION);
 		mEijk = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.FIRST_BIE_CONTRIBUTION);
 		mRijk = c.getInternalElementContribution(cp);
@@ -2479,15 +2701,15 @@ public class Bem2DProblemsTest extends TestCase {
 		sol1 = mEijk.mul(residualStress);
 		sol2 = mRijk.mul(residualStrain);		
 		compareTwoVectors(sol1, sol2, 1e-8);
-		
+
 		//-------------------------------------------------------------------------		
-		
+
 		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		mWijkl = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		mVijkl = c.getInternalElementContribution(cp);
@@ -2495,15 +2717,15 @@ public class Bem2DProblemsTest extends TestCase {
 		sol3 = mWijkl.mul(residualStress);
 		sol4 = mVijkl.mul(residualStrain);		
 		compareTwoVectors(sol3, sol4, 1e-8);
-		
+
 		//-------------------------------------------------------------------------
-		
+
 		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		mWeijkl = c.getInternalElementContribution(cp);
-		
+
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
 		mVeijkl = c.getInternalElementContribution(cp);

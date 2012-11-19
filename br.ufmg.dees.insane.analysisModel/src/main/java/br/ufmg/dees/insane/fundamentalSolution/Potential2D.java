@@ -90,11 +90,11 @@ public class Potential2D extends FundamentalSolution {
 	}
 	
 	@Override
-	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double dNonSing) {
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double gXi) {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = (1.0 / (2 * Math.PI * matValues.get("CONDUCTIVITY"))) * dNonSing;
+			kernelPart.getMatrix()[0][0] = -(1.0 / (2 * Math.PI * matValues.get("CONDUCTIVITY"))) * Math.log(gXi);
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
@@ -106,7 +106,7 @@ public class Potential2D extends FundamentalSolution {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = 1.0 / (Math.PI * matValues.get("CONDUCTIVITY"));
+			kernelPart.getMatrix()[0][0] = 1.0 / (2.0 * Math.PI * matValues.get("CONDUCTIVITY"));
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");

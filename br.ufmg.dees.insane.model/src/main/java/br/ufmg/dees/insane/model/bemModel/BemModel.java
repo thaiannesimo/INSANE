@@ -199,11 +199,13 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** Checks and removes nodes which don't belong to any element. */
 	public void removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions() {
-		for (int i = 0; i < this.getNodesList().size(); i++) {
-			BemNode node = (BemNode) this.getNodesList().get(i);
+		
+		ListIterator<Node> nodesList = this.getNodesList().listIterator();
+		while (nodesList.hasNext()) {
+			BemNode node = (BemNode) nodesList.next();
 			if (!node.isInternal()) {
 				ArrayList<BemElement> nodeElements = getNodeBoundaryElements(node);
-				if (nodeElements.size() == 0) { this.getNodesList().remove(i); }
+				if (nodeElements.size() == 0) { nodesList.remove(); }
 				if (nodeElements.size() == 1) {
 					BemElement be = nodeElements.get(0);
 					int loc = be.whichNode(node);
@@ -212,8 +214,8 @@ public class BemModel extends Model implements java.io.Serializable {
 							setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.whichNode(node)));		
 						}
 					}					
-				}				
-			}					
+				}						
+			}			
 		}
 	}
 

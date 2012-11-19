@@ -59,19 +59,15 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			for (int k = 0; k < ccpDoF; k++) {
 
 				double coefficient = mTijSR.getElement(k, j);
-
 				if (model.isInfiniteDomain()) { coefficient *= -1.0; }
 
 				if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-
-					coefficient = coefficient / nbnElements.size();
 					for (int t = 0; t < nbnElements.size(); t++) {
 						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
 						ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
 						ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
+						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient / nbnElements.size());
 					}
-
 				} else {
 					mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, -coefficient);
 				}
@@ -80,9 +76,44 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
-	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements) {
+	public void contributionForDiagonalTermsImplicitBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+
+		if (bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		}
+		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
+		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
+		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+		ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();
+
+		for (int r = 0; r < ccpDoF; r++) {
+			for (int k = 0; k < ccpDoF; k++) {
+
+				double coefficient = mTijSR.getElement(k, r);
+				if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+
+				if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+					for (int t = 0; t < nbnElements.size(); t++) {
+						ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
+						ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+						mBdisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
+					}
+				} else {
+					mAdisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, -coefficient);
+
+				}
+
+
+			}
+		}
+	}
+
+	@Override
+	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
@@ -97,6 +128,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 		ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 		for (int r = 0; r < ccpDoF; r++) {
+
 			if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 
 				for (int t = 0; t < nbnElements.size(); t++) {
@@ -104,48 +136,34 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 					ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
 					ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
-					for (int k = 0; k < ccpDoF; k++) {								
+					for (int k = 0; k < ccpDoF; k++) {
 						double coefficient = mTijSR.getElement(k, r);
 
 						if (model.isInfiniteDomain()) { coefficient *= -1.0; }
 
-						if (ccp.isInternal()) {
+						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
+						mAux.setIdentity();
+						mAux.scale(1.0 / nElements);
+						coefficient = coefficient + mAux.getElement(k, r);
+						mBidisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());							
 
-							IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
-							mAux.setIdentity();
-							mAux.scale(1.0 / nElements);
-
-							coefficient = coefficient + mAux.getElement(k, r);
-
-							mBidisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
-							
-						} else {
-
-							mBdisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, -coefficient / nbnElements.size());												
-						}											
 					}
 				}
+
 			} else {
 
-				
+
 				for (int k = 0; k < ccpDoF; k++) {
 					double coefficient = mTijSR.getElement(k, r);
 
 					if (model.isInfiniteDomain()) { coefficient *= -1.0; }
 
-					if (ccp.isInternal()) {
+					IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
+					mAux.setIdentity();
+					mAux.scale(1.0 / nElements);
+					coefficient = coefficient + mAux.getElement(k, r);											
+					mAidisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, coefficient);
 
-						
-						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
-						mAux.setIdentity();
-						mAux.scale(1.0 / nElements);
-						coefficient = coefficient + mAux.getElement(k, r);											
-						mAidisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, coefficient);
-					} else {
-
-						
-						mAdisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, -coefficient);
-					}
 				}
 
 			}

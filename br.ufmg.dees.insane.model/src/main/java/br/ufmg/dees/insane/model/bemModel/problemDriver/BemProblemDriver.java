@@ -225,6 +225,7 @@ public class BemProblemDriver extends ProblemDriver {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
 		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
+		
 
 	}
 
@@ -251,24 +252,6 @@ public class BemProblemDriver extends ProblemDriver {
 		} else {
 			throw new UnsupportedOperationException("Operation not supported");
 		}
-	}
-
-	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
-	 * @param n A BemNode.
-	 * @param vNormal Outward normal.
-	 * @param am A BemAnalysisModel.
-	 * @return The correspondent matrix. */ 	
-	public IMatrix getRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal, BemAnalysisModel am) {
-
-		if (secondBIEKey.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
-			return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-		}
-		if (secondBIEKey.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
-			return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-		}
-
-		throw new UnsupportedOperationException("Operation not supported");
-
 	}
 
 	/** @return The problemdriver's fundamental solution */	

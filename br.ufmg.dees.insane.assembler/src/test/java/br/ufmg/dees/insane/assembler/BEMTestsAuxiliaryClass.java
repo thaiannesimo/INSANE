@@ -69,13 +69,13 @@ public class BEMTestsAuxiliaryClass {
 
 		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];		
 		for (int i = 0; i < sets.size(); i++) {
-			
+
 			try {
-				solveSet(solutions, solutionKeys, sets.get(i), i, loadCase, print);
+				solveSet(solutions, solutionKeys, sets.get(i), i, loadCase, e, print);
 			} catch (Exception e1) {
 				e1.printStackTrace();
 			}
-			
+
 		}
 
 		for (int i = 0; i < solutionKeys.size(); i++) {
@@ -97,21 +97,22 @@ public class BEMTestsAuxiliaryClass {
 			sets.get(i)[4] = BemProblemDriver.INTERNAL_VARIABLE_BIE;
 		}
 	}
-	
+
 	/** Compares multiple solutions.
 	 * @param solutions temp.
 	 * @param solutionKeys temp.
 	 * @param set temp.
 	 * @param setKey temp.
 	 * @param loadCase temp.
+	 * @param e precision [unit].
 	 * @param print display on console, true or false. 
 	 * @throws Exception */
-	public static void solveSet(IVector[][] solutions, ArrayList<String> solutionKeys, Object[] set, int setKey, LoadCase loadCase, boolean print) throws Exception {
+	public static void solveSet(IVector[][] solutions, ArrayList<String> solutionKeys, Object[] set, int setKey, LoadCase loadCase, double e, boolean print) throws Exception {
 
 		BemModel model = (BemModel) ((Assembler) set[0]).getModel();
 		BemProblemDriver problemDriver = (BemProblemDriver) ((Assembler) set[0]).getModel().getProblemDriver();		
 		problemDriver.setFormulation((String) set[1]);		
-		
+
 		if (set.length > 5 && set[5] != null) {
 			applySetInitialField(set);
 		}
@@ -184,20 +185,20 @@ public class BEMTestsAuxiliaryClass {
 		if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS) && solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
 
 			if (print) { System.out.print("C" + setKey + "- "); }
-			
+
 			if (set[0] instanceof BemImplicit) {
 
-			model.setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
-			model.setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
-			
+				model.setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
+				model.setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
+
 			}
 
-			BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), 1e-9, print);
+			BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), e, print);
 
 		}
 
 	}
-	
+
 	/** @param set temp.*/
 	private static void applySetInitialField(Object[] set) {
 		@SuppressWarnings("unchecked")
@@ -258,7 +259,7 @@ public class BEMTestsAuxiliaryClass {
 		if (model.getLoadingList().get(0).elmLineLoadContainsKey(element)) {
 			model.getLoadingList().get(0).getElmLineLoad(element).clear();
 		}
-		
+
 		ElementLoad eLoad = new ElementLineLoad();		
 		int size = element.getNumberOfEquationsForInternalElementNodes();
 
@@ -288,17 +289,51 @@ public class BEMTestsAuxiliaryClass {
 
 	}
 
+	/** Sets the initial field.
+	 * @param initialFieldNodesMap temp.
+	 * @param model temp.
+	 * @param field temp. */	
+	public static void applyConstantDomainFieldOverCell(HashMap<String, DoublePointValues> initialFieldNodesMap, BemModel model, String field) {
+
+		for (int i = 0; i < initialFieldNodesMap.size(); i++) {
+
+			BemElement element = (BemElement) model.getElement((String) initialFieldNodesMap.keySet().toArray()[i]);
+			element.setFieldLabel(field);
+			element.setActive(true);
+
+			if (model.getLoadingList().get(0).elmLineLoadContainsKey(element)) {
+				model.getLoadingList().get(0).getElmLineLoad(element).clear();
+			}
+
+			ElementLoad eLoad = new ElementLineLoad();
+
+			for (int j = 0; j < element.getIncidence().size(); j++) {
+
+				eLoad.add(new PointLoad());
+				DoublePointValues dpv = initialFieldNodesMap.get(element.getLabel());
+				eLoad.getPointLoadsList().get(j).setLoad(dpv);
+				
+			}
+
+			eLoad.initShape();		
+			model.getLoadingList().get(0).addLineLoad(element, eLoad);
+		}
+
+	}
+
 	/** Check Stress-Strain elastic relation on all nodes a given model.
 	 * @param model A BemModel.
 	 * @param tol Tolerance.
 	 * @param print display on console, true or false.*/
 	public static void checkElasticStressStrainRelation(BemModel model, double tol, boolean print) {
-		if (print) { System.out.print("STRESS-STRAIN ELASTIC RELATION "); }
+		if (print) { System.out.print("STRESS-STRAIN ELASTIC RELATION\t"); }
 		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 			BemNode node = (BemNode) nodeslist.next();
 			if (node.isActive()) {
+				if (print) { System.out.print(node.getLabel() + ":\t"); }
 				checkElasticStressStrainRelation(node.getLabel(), model, tol, print);
+				if (print) { System.out.print("\t"); }
 			}
 		}
 		if (print) { System.out.println(); }
@@ -373,9 +408,18 @@ public class BEMTestsAuxiliaryClass {
 			double d1 = v1.getElement(i);
 			double d2 = v2.getElement(i);
 			if (print) {
-				DecimalFormat exp = new DecimalFormat("0E00"); if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+				DecimalFormat exp = new DecimalFormat("0E00");
+				if (Math.abs(d1) > 1e-10) {
+					System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t");
+				} else {
+					System.out.print(exp.format(0) + "\t");
+				}
 			}
-			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+			if (Math.abs(d1) > 1e-10) {
+				TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e);
+			} else {
+				TestCase.assertEquals("error", 0.0, d2, 1e-10);
+			}
 		}
 	}
 

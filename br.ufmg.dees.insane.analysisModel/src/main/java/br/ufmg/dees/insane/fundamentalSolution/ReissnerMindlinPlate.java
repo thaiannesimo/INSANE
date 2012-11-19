@@ -286,6 +286,7 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 		case FundamentalSolution.U:			
 			IMatrix statU1 = getKernel(ReissnerMindlinPlate.U1, nodeP, nodeQ, vNormal, matValues);
 			statU1.scale(dNonSing);
+			statU1.scale(-1.0);
 			IMatrix statU2 = getKernel(ReissnerMindlinPlate.U2, nodeP, nodeQ, vNormal, matValues);
 			return statU1.add2(statU2);
 
@@ -301,6 +302,7 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix statU1 = getKernel(ReissnerMindlinPlate.U1, nodeP, nodeQ, vNormal, matValues);
+			statU1.scale(0.5);
 			return statU1;
 			
 		default:

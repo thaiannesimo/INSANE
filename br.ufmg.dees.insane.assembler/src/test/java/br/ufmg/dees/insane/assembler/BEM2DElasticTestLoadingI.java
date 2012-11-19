@@ -60,9 +60,11 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
-/** A test for some BemAssembler classes.
+/** A test for the BemAssembler classes.
+ * Tests the results of a problem with prescribed displacement different from zero and with a domain load.
+ * With the three formulations: ICPV, DCPV and SR.
  * @author Filipe Emanuel
- * @since October 2011 */
+ * @since October 2012 */
 public class BEM2DElasticTestLoadingI extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -208,7 +210,7 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		// ------------------------------------	
 
-		DoublePointValues dpvF = new DoublePointValues(); dpvF.addPointValue(8000.0); dpvF.addPointValue(0);
+		DoublePointValues dpvF = new DoublePointValues(); dpvF.addPointValue(80000.0); dpvF.addPointValue(0.0);
 
 		// ------------------------------------	
 
@@ -277,11 +279,11 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
 		Object[] setA = new Object[7]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; sets.add(setA);
-		//Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
-		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
-		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
+		Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
 		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
 		Object[] setF = new Object[7]; setF[0] = iAssembler; setF[1] = BemProblemDriver.INDIRECTCPV; sets.add(setF);
+		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
+		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-5, print);
 
@@ -296,18 +298,18 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		v.setElement(1, -0.117132946111441);
 		v.setElement(2, -231.503481786516);
 		v.setElement(3, -1.18185868794037E-14);
-		v.setElement(4, -253.11958959446);
+		v.setElement(4, -253.119589594461);
 		v.setElement(5, 0.117132946111441);
 		v.setElement(6, 1.57318681558743);
-		v.setElement(7, 0.236611631165263);
-		v.setElement(8, 38.0802123459726);
-		v.setElement(9, -0.227237080990528);
-		v.setElement(10, -140.169305391604);
-		v.setElement(11, -4.3478138711233E-15);
-		v.setElement(12, 38.0802123459716);
-		v.setElement(13, 0.227237080990517);
+		v.setElement(7, 0.236611631165264);
+		v.setElement(8, 38.0802123459721);
+		v.setElement(9, -0.227237080990526);
+		v.setElement(10, -140.169305391603);
+		v.setElement(11, -3.55730225819179E-15);
+		v.setElement(12, 38.0802123459706);
+		v.setElement(13, 0.227237080990519);
 		v.setElement(14, 1.57318681558743);
-		v.setElement(15, -0.236611631165267);
+		v.setElement(15, -0.236611631165266);
 		
 		return v;
 		

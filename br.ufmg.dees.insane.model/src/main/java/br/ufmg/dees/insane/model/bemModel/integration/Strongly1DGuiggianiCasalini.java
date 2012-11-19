@@ -94,7 +94,7 @@ public class Strongly1DGuiggianiCasalini extends BemSingularIntegrator {
 
 				// (* Singular node. Evaluation using sub-element coordinate transformation.*)
 
-				for (int n = 0; n < iNumSubReg; n++) {
+				for (int region = 0; region < iNumSubReg; region++) {
 
 					for (int i = 0; i < iIntegrationOrder; i++) {
 
@@ -107,7 +107,7 @@ public class Strongly1DGuiggianiCasalini extends BemSingularIntegrator {
 							dTransformedGaussCoord  = currentXsiGaussPoint;
 						} else if (iSingularNode == 2) {
 							dXdXb = 0.5;
-							if (n == 1) { dTransformedGaussCoord  = (currentXsiGaussPoint - 1.0) * 0.5;
+							if (region == 1) { dTransformedGaussCoord  = (currentXsiGaussPoint - 1.0) * 0.5;
 							} else { dTransformedGaussCoord  = (currentXsiGaussPoint + 1.0) * 0.5; }
 						}
 

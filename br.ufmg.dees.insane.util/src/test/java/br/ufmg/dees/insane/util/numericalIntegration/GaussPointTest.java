@@ -51,10 +51,10 @@ public class GaussPointTest extends TestCase {
 	 */
 	public void testGetCoord() {
 		assertEquals("ERROR!!", 0.0, gp.getCoord(0, 0), 0.0000000001);
-//		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 3), 0.0000000001);
+		//		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 3), 0.0000000001);
 		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 5), 0.0000000001);
 		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 4), 0.0000000001);
-//		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 7), 0.0000000001);
+		//		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 7), 0.0000000001);
 
 	}
 
@@ -63,12 +63,12 @@ public class GaussPointTest extends TestCase {
 	 */
 	public void testGetWeight() {
 		assertEquals("ERROR!!", 2.0, gp.getWeight(0, 0), 0.0000000001);
-//		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 3), 0.0000000001);
+		//		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 3), 0.0000000001);
 		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 5), 0.0000000001);
 		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 4), 0.0000000001);
-//		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 7), 0.0000000001);
+		//		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 7), 0.0000000001);
 	}
-	
+
 	/** 	 */	
 	public void testWith4Points() {		
 		testvalue = 0;		
@@ -79,7 +79,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-4);
 	}
-	
+
 	/** 	 */	
 	public void testWith5Points() {		
 		testvalue = 0;		
@@ -90,7 +90,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-5);
 	}
-	
+
 	/** 	 */	
 	public void testWith6Points() {		
 		testvalue = 0;		
@@ -101,7 +101,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-6);
 	}
-	
+
 	/** 	 */	
 	public void testWith7Points() {		
 		testvalue = 0;		
@@ -112,7 +112,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-7);
 	}
-	
+
 	/** 	 */	
 	public void testWith8Points() {		
 		testvalue = 0;		
@@ -123,7 +123,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-8);
 	}
-	
+
 	/** 	 */	
 	public void testWith9Points() {		
 		testvalue = 0;		
@@ -134,7 +134,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-9);
 	}
-	
+
 	/** 	 */	
 	public void testWith10Points() {		
 		testvalue = 0;		
@@ -145,7 +145,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-10);
 	}
-	
+
 	/** 	 */	
 	public void testWith11Points() {		
 		testvalue = 0;		
@@ -156,7 +156,7 @@ public class GaussPointTest extends TestCase {
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-12);
 	}
-	
+
 	/** 	 */	
 	public void testWith12Points() {		
 		testvalue = 0;		
@@ -166,6 +166,19 @@ public class GaussPointTest extends TestCase {
 			testvalue = testvalue + ((3 * (zi * zi) * Math.cos(zi) * Math.cos(zi)) / (2 + zi)) * wi;
 		}		
 		assertEquals("error", analyticalvalue, testvalue, 1e-13);
+	}
+
+	/** 	 */	
+	public void testWith13to25Points() {
+		for (int io = 13; io <= 25; io++) {
+			testvalue = 0;
+			for (int i = 0; i < io; i++) {
+				double zi = gp.getGaussCoords()[io - 1][i];
+				double wi = gp.getGaussWeights()[io - 1][i];
+				testvalue = testvalue + ((3 * (zi * zi) * Math.cos(zi) * Math.cos(zi)) / (2 + zi)) * wi;
+			}
+			assertEquals("error", analyticalvalue, testvalue, 1e-13);
+		}
 	}
 
 }

@@ -52,26 +52,22 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
 
 				IMatrix mTij = coefficients.get(coefficientsId);
+				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();				
 
-				for (int j = 0; j < ccp.getNumberOfDegreesOfFreedom(); j++) {
-					for (int k = 0; k < ccp.getNumberOfDegreesOfFreedom(); k++) {
+				for (int j = 0; j < ccpDoF; j++) {
+					for (int k = 0; k < ccpDoF; k++) {
 
-						double coefficient = mTij.getElement(k, ccp.getNumberOfDegreesOfFreedom() * en + j);
-						
+						double coefficient = mTij.getElement(k, ccpDoF * en + j);						
 						if (model.isInfiniteDomain()) { coefficient *= -1.0; }
 						
 						if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-							coefficient = coefficient / nbnElements.size();
 							for (int t = 0; t < nbnElements.size(); t++) {
-								int iNodeLocId = nbnElements.get(t).whichNode(ccp);
-								ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
+								ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(ccp));
 								ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-								mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
+								mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient / nbnElements.size());
 							}
-
-						} else {
-							
+						} else {							
 							mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, -coefficient);
 						}				
 					}
@@ -82,11 +78,15 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
-	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements) {
-		if (!ccp.isInternal()) { contributionForBoundaryDiagonalTerms(model, mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements); }
-		if (ccp.isInternal()) { contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements); }
+	public void contributionForDiagonalTermsImplicitBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+		contributionForBoundaryDiagonalTerms(model, mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);		
+	}
+	
+	@Override
+	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+		contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
 	}
 	
 	@Override

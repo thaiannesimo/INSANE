@@ -728,7 +728,7 @@ public class BemElement extends ParametricElement {
 		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 		IVector normal = this.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-		IMatrix mAkmi = analysisModel.getDisplacementGradientAMatrix(matValues);		
+		IMatrix mAkmi = analysisModel.getDisplacementGradientAMatrix(matValues);
 		IMatrix mBkmia = analysisModel.getDisplacementGradientBMatrix(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 		IMatrix mLij = analysisModel.getLocalSystemRotationLMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix, normal);
@@ -971,6 +971,29 @@ public class BemElement extends ParametricElement {
 	 * @return The contribution of this (internal) element. */
 	public IMatrix getInternalElementContribution(BemNode cp) {
 		return ((BemProblemDriver) this.getProblemDriver()).getInternalElementContribution(this, cp);
+	}
+	
+	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
+	 * @param n A BemNode.
+	 * @param vNormal Outward normal.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getInternalElementContributionToRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal) {
+
+		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
+		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		String secondBIELabel = pd.getSecondBIEVariableLabel();
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
+		}
+		
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
+			if (secondBIELabel.equals(Degeneration.DIVAR)) { return null; }
+			if (secondBIELabel.equals(Degeneration.IVAR)) { return null; }			
+		}
+
+		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
 	}
 
 	/** {@inheritDoc} */

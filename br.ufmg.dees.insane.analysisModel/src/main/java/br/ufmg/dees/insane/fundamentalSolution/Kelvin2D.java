@@ -344,23 +344,26 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	}
 
 	@Override
-	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double dNonSing) {
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double gXi) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 
-		IVector vDrDx = new  IVector(2);
-		@SuppressWarnings("unused")
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);	
+		IVector ri = new  IVector(2);
+		nodeP.computeRadiusAndDirectionData(nodeQ, ri);
+		
+		double r1 = ri.getElement(0);
+		double r2 = ri.getElement(1);
 
 		switch (key) {
-		case FundamentalSolution.U:			
+		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(2, 2);
-			kernelPart.getMatrix()[0][0] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * ((3.0 - 4.0 * dNu) * dNonSing + (vDrDx.getElement(0) * vDrDx.getElement(0)));
-			kernelPart.getMatrix()[0][1] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * (vDrDx.getElement(0) * vDrDx.getElement(1));
-			kernelPart.getMatrix()[1][0] = kernelPart.getElement(0, 1);
-			kernelPart.getMatrix()[1][1] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * ((3.0 - 4.0 * dNu) * dNonSing + (vDrDx.getElement(1) * vDrDx.getElement(1)));
+			kernelPart.getMatrix()[0][0] = r1 * r1 - (3.0 - 4.0 * dNu) * Math.log(gXi);
+			kernelPart.getMatrix()[0][1] = r1 * r2;
+			kernelPart.getMatrix()[1][0] = r2 * r1;
+			kernelPart.getMatrix()[1][1] = r2 * r2 - (3.0 - 4.0 * dNu) * Math.log(gXi);
+			kernelPart.scale(1.0 / (8.0 * Math.PI * dG * (1.0 - dNu)));
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
@@ -378,10 +381,11 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(2, 2);
-			kernelPart.getMatrix()[0][0] = (3.0 - 4.0 * dNu) / (4.0 * Math.PI * dG * (1.0 - dNu));
+			kernelPart.getMatrix()[0][0] = 1.0;
 			kernelPart.getMatrix()[0][1] = 0.0;
 			kernelPart.getMatrix()[1][0] = 0.0;
-			kernelPart.getMatrix()[1][1] = kernelPart.getElement(0, 0);
+			kernelPart.getMatrix()[1][1] = 1.0;
+			kernelPart.scale((3.0 - 4.0 * dNu) / (8.0 * Math.PI * dG * (1.0 - dNu)));
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");

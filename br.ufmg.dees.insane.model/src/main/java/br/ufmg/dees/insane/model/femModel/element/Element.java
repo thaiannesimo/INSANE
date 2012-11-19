@@ -261,10 +261,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Returns the Node with the specified label.
+	 * Returns the ElementNode which contains a Node with the specified label.
 	 * 
-	 * @param a The label of the desired Node.
-	 * @return The Node with the specified label.
+	 * @param a The label of the Node of the desired ElementNode.
+	 * @return A ElementNode.
 	 */
 	public ElementNode getNode(String a) {
 		ElementNode node;

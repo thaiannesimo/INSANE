@@ -118,7 +118,6 @@ public class ControlSequencesDialog extends JFrame {
 			public void windowClosing(WindowEvent evt) {
 				model.setSequencesList(originalSeqs);
 				System.out.println("OUT: ");
-				System.exit(0);
 			}
 		});
 

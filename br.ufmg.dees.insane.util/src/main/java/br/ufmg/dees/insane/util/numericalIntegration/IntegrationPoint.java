@@ -141,7 +141,7 @@ public class IntegrationPoint {
 		switch (iNumberNaturalCoords) {
 		
 		case 0:
-			for (int i = 0; i < integrationOrder; i++) {
+			for (int i = 0; i < 1; i++) {
 				double[] point = new double[1];
 				point[0] = 1.0;
 				gaussPoints.add(point);
