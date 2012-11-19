@@ -123,14 +123,13 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	@Override
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(cpm, mat);
-		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
 		Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
-		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+		Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		return tangentOperator;
 	}
 

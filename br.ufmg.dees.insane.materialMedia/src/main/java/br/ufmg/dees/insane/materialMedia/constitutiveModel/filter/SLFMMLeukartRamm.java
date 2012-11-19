@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 16/11/2012, last modified November 2012
+ * @version 18/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -95,11 +95,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public void updateConstitutivesVariables(IVector eMac, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		// V-D Split of the Strain Tensor
 		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(eMac)); // Restrito ao Modelo de Analise PlaneStress. 
+		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(eMac)); // Restrito ao Modelo de Analise PlaneStrain e PlaneStress. 
 		Tensor eV = new Tensor(0);
 		eV = this.getVolumetricStrain(strainTensor, cpm);
 		Tensor eD = new Tensor(1);
 		eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
+		
 		// V-D Split of the Strain Vector
 		IVector splitStrain = new IVector(4);
 		splitStrain.setElement(0, eV.getValue());
@@ -189,7 +190,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		if (sDamage == 0.0) {
+		if (sDamage <= this.zero) {
 			h.setZero();
 		} else {
 			double dkdfiMIC = (1.0 / tDamage);
@@ -221,7 +222,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		// Parcel Volumetric
 		double kMic = ((LeukartRammMaterial) mat).getEvo();
 		Tensor iVol = new Tensor(4);
-//		iVol.volumetricIdentity();
 		Tensor aux0 = iVol.volumetricIdentity().scale2(kMic);
 		// Parcel Deviatoric
 		double gMic = ((LeukartRammMaterial) mat).getEdo();
@@ -286,7 +286,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 			sDAMAGEcv = sDAMAGEprevious;
 			tDAMAGEcv = tDAMAGEprevious;
 			System.out.print("Reloading >>>>>>>>> >>>> >>>\n");
-		} else if (Math.abs(kMICPoint) <= this.zero) {
+		} else if (Math.abs(kMICPoint) >= this.zero | Math.abs(kMICPoint) <= this.zero) {
 			// Numerical Error
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);

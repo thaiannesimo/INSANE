@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 14/11/2012, last modified November 2012
+ * @version 18/11/2012, last modified November 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** The value of used zero to verify the loading. */
-	private final double zero = 1.0e-15;
+	private final double zero = 1.0e-10;
 
 	/**
 	 * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -110,9 +110,9 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double tEd = eD.pDOTp(eD).getValue();
 
 		double aux3 = 0.0;
-		if (eV <= this.zero) {
+		if (eV < this.zero) {
 			aux3 = 3.0 * k0k1;
-		} else if (eV > this.zero & tEd <= this.zero) {
+		} else if (eV > this.zero & tEd < this.zero) {
 			double aux0 = 3.0 * k0k1;
 			double aux1 = aux0 * aux0 * eV;
 			double aux2 = aux1 * eV;
@@ -138,7 +138,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(3, splitStrain.getElement(3));
 
 		Tensor aux3 = new Tensor(1);
-		if (eD.getValue(1) <= this.zero & eD.getValue(2) <= this.zero & eD.getValue(3) <= this.zero | eV <= this.zero) {
+		if (eD.getValue(1) < this.zero & eD.getValue(2) < this.zero & eD.getValue(3) < this.zero || eV < this.zero) {
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale2(3.0 * k2);

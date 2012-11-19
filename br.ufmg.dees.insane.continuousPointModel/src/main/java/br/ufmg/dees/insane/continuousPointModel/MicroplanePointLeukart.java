@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 16/11/2012, last modified November 2012
+ * @version 18/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -177,12 +177,18 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
+	public IMatrix getActiveInternalVariablesTensor(IVector e) {
 		IMatrix strain = new IMatrix(3, 3);
-		strain.setElement(0, 0, eMac.getElement(0));
-		strain.setElement(1, 1, eMac.getElement(1));
-		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
-		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
+		strain.setElement(0, 0, e.getElement(0));
+		strain.setElement(0, 1, e.getElement(2) / 2.0);
+		strain.setElement(1, 1, e.getElement(1));
+		strain.setElement(1, 0, e.getElement(2) / 2.0);
+		strain.setElement(2, 2, e.getElement(3));
+//		IMatrix strain = new IMatrix(3, 3);
+//		strain.setElement(0, 0, e.getElement(0));
+//		strain.setElement(1, 1, e.getElement(1));
+//		strain.setElement(0, 1, e.getElement(2) / 2.0);
+//		strain.setElement(1, 0, e.getElement(2) / 2.0);
 		return strain;
 	}
 	

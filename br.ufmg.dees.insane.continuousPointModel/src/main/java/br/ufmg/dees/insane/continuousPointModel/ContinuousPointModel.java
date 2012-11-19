@@ -31,14 +31,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing an analysis model for a material point.
+ * 
  * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina, Anderson Wolenski
  * @since September 2006
- * @version 24/10/2012, last modified October 2012
+ * @version 18/11/2012, last modified November 2012
  */
 public abstract class ContinuousPointModel {
 
 	/**
-	 * Obtains the matrix that transform the state variable to internal variable.  
+	 * Obtains the matrix that transform the state variable to internal variable.
+	 * 
 	 * @param d The matrix with the first derivatives of the shape function
 	 * @param d2 The matrix with the second derivatives of the shape function
 	 * @param n The vector with the shape functions
@@ -51,9 +53,9 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Obtains the matrix that transform the internal variable to dual internal variable.
-	 *  
+	 * 
 	 * @param e The material properties.
-	 * @return The matrix that transform the internal variable to dual internal variable. 
+	 * @return The matrix that transform the internal variable to dual internal variable.
 	 */
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");
@@ -70,24 +72,28 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Returns the number of internal variables.
+	 * 
 	 * @return The number of internal variables
 	 */
 	public abstract int getNumberOfInternalVariables();
 
 	/**
 	 * Returns the number of dual internal variables.
+	 * 
 	 * @return The number of dual internal variables
 	 */
 	public abstract int getNumberOfDualInternalVariables();
 
 	/**
 	 * Returns the labels of the internal variables.
+	 * 
 	 * @return The labels of the internal variables
 	 */
 	public abstract String[] getInternalVariablesLabels();
 
 	/**
 	 * Returns the labels of the dual internal variables.
+	 * 
 	 * @return The labels of the dual internal variables
 	 */
 	public abstract String[] getDualInternalVariablesLabels();
@@ -103,7 +109,7 @@ public abstract class ContinuousPointModel {
 	/**
 	 * Put a variable into a Tensor format.
 	 * 
-	 * @param a A variable in the vector format 
+	 * @param a A variable in the vector format
 	 * @return The values of a tensor allocated on a vector.
 	 */
 	public IMatrix toTensor(IVector a) {
@@ -120,7 +126,8 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Put a variable into a Vector format.
-	 * @param a A variable in the Tensor format 
+	 * 
+	 * @param a A variable in the Tensor format
 	 * @return The vector format
 	 */
 	public IVector toVector(IMatrix a) {
@@ -129,28 +136,20 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Returns the Label of the point model.
+	 * 
 	 * @return The Label of the point model
 	 */
 	public abstract String getLabel();
 
 	/**
 	 * Obtains the internal variable in tensor format.
+	 * 
 	 * @param a The vector containing internal variables of the point.
 	 * @param b The Material that will be used to obtain material properties.
 	 * @return The internal variable tensor
 	 */
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-	
-//	/**
-//	 * This method return the Dual Internal Variables Vector.
-//	 * 
-//	 * @param stress The internal variable tensor.
-//	 * @return The active dual internal variable vector.
-//	 */
-//	public IVector getActiveDualInternalVariablesVector(Tensor stress) {
-//		throw new UnsupportedOperationException("Operation not supported");
-//	}
-	
+
 	/**
 	 * This method active the Internal Variables Vector.
 	 * 
@@ -160,16 +159,17 @@ public abstract class ContinuousPointModel {
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @param eigenVectors vectors
-	 * @return The strain transformation matrix. 
+	 * @return The strain transformation matrix.
 	 */
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
-	/** Reduce a tensor to a matrix.
+
+	/**
+	 * Reduce a tensor to a matrix.
 	 * 
 	 * @param tensor the tensor to be reduced.
 	 * @return the matrix correspondent to tensor

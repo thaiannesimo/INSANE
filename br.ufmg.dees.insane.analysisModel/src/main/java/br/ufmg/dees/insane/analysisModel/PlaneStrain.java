@@ -33,9 +33,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing PlaneStress.
- * @author Jamile Fuina, Samuel Penna
+ * 
+ * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 06/05/2005
- * @version 17/05/2010
+ * @version 17/11/2012, last modified November 2012
  */
 public class PlaneStrain extends Plane implements Serializable {
 
@@ -249,10 +250,10 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {
 
-		// 				  [ c*c s*s s*c 0.0 ]
+		// [ c*c s*s s*c 0.0 ]
 		// eigenvectors = [ s*s c*c -s*c 0.0 ]
-		// 				  [ -2*s*c 2*s*c c*c-s*s 0.0 ]
-		// 				  [ 0.0 0.0 0.0 1.0 ]
+		// [ -2*s*c 2*s*c c*c-s*s 0.0 ]
+		// [ 0.0 0.0 0.0 1.0 ]
 
 		double c = Math.cos(angle);
 		double s = Math.sin(angle);
@@ -285,14 +286,14 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
-		//                [ l1 m1 n1 ] eigenvector 1
+		// [ l1 m1 n1 ] eigenvector 1
 		// eigenVectors = [ l2 m2 n2 ] eigenvector 2
-		//                [ l3 m3 n3 ] eigenvector 3
+		// [ l3 m3 n3 ] eigenvector 3
 
-		// transfomation =  [   l1*l1		m1*m1		   l1*m1			n1*n1 ]
-		// 					[   l2*l2		m2*m2		   l2*m2			n2*n2 ]
-		// 					[ 2*l1*l2	  2*m1*m2		l1*m2+l2*m1		  2*n1*n2 ]
-		// 				    [   l3*l3		m3*m3		   l3*m3			n3*n3 ]
+		// transformation = [ l1*l1 m1*m1 l1*m1 n1*n1 ]
+		// [ l2*l2 m2*m2 l2*m2 n2*n2 ]
+		// [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 2*n1*n2 ]
+		// [ l3*l3 m3*m3 l3*m3 n3*n3 ]
 
 		IMatrix te = new IMatrix(4, 4);
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
@@ -377,7 +378,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector a) { // VER!!!
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
@@ -684,8 +685,8 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_2exy", "Strain_ezz" };
-//		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
+		String[] dLabels = { "Strain_Exx", "Strain_Eyy", "Strain_Exy", "Strain_Ezz" };
+		// String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz"
 		return dLabels;
 	}
 
@@ -694,7 +695,7 @@ public class PlaneStrain extends Plane implements Serializable {
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
 		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy", "Stress_Szz" };
-//		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
+		// String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz"
 		return dLabels;
 	}
 
@@ -721,5 +722,4 @@ public class PlaneStrain extends Plane implements Serializable {
 		}
 		return b;
 	}
-
 }
