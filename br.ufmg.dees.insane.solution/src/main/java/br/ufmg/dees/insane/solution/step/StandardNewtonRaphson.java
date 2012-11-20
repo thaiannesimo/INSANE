@@ -35,8 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** 
- * A class defining a Standard Newton-Rapson.
+/**
+ * A class defining a Standard Newton-Raphson.
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since March 2005, last modified August 2012
  */
@@ -44,7 +45,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	private static final long serialVersionUID = 1L;
 
-	private Assembler assembler; 
+	private Assembler assembler;
 	private int numMaxIterations;
 	private int currentIteration;
 	private double currentError;
@@ -73,17 +74,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
 	private SolverAdapter solverAdapter;
-	
+
 	/**
 	 * Constructor method.
 	 */
 	public StandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
-	}    
+	}
 
 	/**
 	 * Constructor method.
+	 * 
 	 * @param numMaxIterations numMaxIterations
 	 * @param tolerance tolerance
 	 * @param convType convType
@@ -94,14 +96,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.convType = convType;
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
-	}    
+	}
 
 	/** {@inheritDoc} */
 	public IVector getXP() {
 		dxp = this.solverAdapter.getXP(this.cuu, this.p);
 		return dxp;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
 		dxq = this.solverAdapter.getXP(this.cuu, this.q);
@@ -141,7 +143,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public int getCurrentIteration() {
-		return currentIteration;	
+		return currentIteration;
 	}
 
 	/** {@inheritDoc} */
@@ -153,7 +155,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
-	
+
 	/**
 	 * @return the initialX
 	 */
@@ -167,7 +169,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setInitialX(IVector initialX) {
 		this.initialX = initialX;
 	}
-	
+
 	/**
 	 * @return the x
 	 */
@@ -181,7 +183,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setX(IVector x) {
 		this.x = x;
 	}
-	
+
 	/**
 	 * @return the dx
 	 */
@@ -335,7 +337,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setConvResult(boolean convResult) {
 		this.convResult = convResult;
 	}
-	
+
 	/**
 	 * @param currentIteration the currentIteration to set
 	 */
@@ -374,7 +376,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	/** {@inheritDoc} */
 	public void setTolerance(double tol) {
 		tolerance = tol;
-	}    
+	}
 
 	/** {@inheritDoc} */
 	public void setIterativeStrategy(IterativeStrategy itestr) {
@@ -386,7 +388,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return this.is;
 	}
 
-	
 	/** {@inheritDoc} */
 	public void execute() throws Exception {
 		this.numEq = assembler.getSizeOfXu();
@@ -396,7 +397,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		
+
 		this.x = this.assembler.getXu();
 		this.initialX = this.x;
 
@@ -405,7 +406,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 		dxq.zero();
 		currentIteration = 1;
-		
+
 		for (int j = 0; j < numMaxIterations; j++) {
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -419,7 +420,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
-			
+
 			this.getXP();
 			this.getXQ();
 			double lf;
@@ -444,7 +445,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getLabel() {
 		return this.label;
@@ -476,7 +477,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getInitialLoadFactor() {
 		return initialLoadFactor;
 	}
@@ -518,14 +519,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.notifyObservers();
 	}
 
-	/**The method return the getToleranceControl.
+	/**
+	 * The method return the getToleranceControl.
+	 * 
 	 * @return the toleranceControl
 	 */
 	public ToleranceControl getToleranceControl() {
 		return toleranceControl;
 	}
 
-	/**The method sets the ToleranceControl.
+	/**
+	 * The method sets the ToleranceControl.
+	 * 
 	 * @param toleranceControl the toleranceControl to set
 	 */
 	public void setToleranceControl(ToleranceControl toleranceControl) {
@@ -552,15 +557,19 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.equilibriumType = eqlType;
 	}
 
-	/** (non-Javadoc).
+	/**
+	 * (non-Javadoc).
+	 * 
 	 * @see br.ufmg.dees.insane.solution.step.Step#getSolverAdapter()
-	 * @return solver adapter. 
+	 * @return solver adapter.
 	 */
 	public SolverAdapter getSolverAdapter() {
 		return solverAdapter;
 	}
 
-	/** (non-Javadoc).
+	/**
+	 * (non-Javadoc).
+	 * 
 	 * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter)
 	 * @param solverAdapter solverAdapter.
 	 */

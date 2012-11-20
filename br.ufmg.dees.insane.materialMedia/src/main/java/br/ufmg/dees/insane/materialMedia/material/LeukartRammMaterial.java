@@ -124,6 +124,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 */
 	public double getEvo() {
 		double eVo = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+//		double eVo = 43750.000;
 		return eVo;
 	}
 

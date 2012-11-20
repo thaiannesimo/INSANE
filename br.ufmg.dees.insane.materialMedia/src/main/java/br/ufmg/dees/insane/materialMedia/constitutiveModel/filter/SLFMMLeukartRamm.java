@@ -286,11 +286,11 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 			sDAMAGEcv = sDAMAGEprevious;
 			tDAMAGEcv = tDAMAGEprevious;
 			System.out.print("Reloading >>>>>>>>> >>>> >>>\n");
-		} else if (Math.abs(kMICPoint) >= this.zero | Math.abs(kMICPoint) <= this.zero) {
-			// Numerical Error
-			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-			System.out.print("Numerical Error!!!!!!!!!!!!!!!!!!!!!!! \n");
+//		} else if (Math.abs(kMICPoint) >= this.zero | Math.abs(kMICPoint) <= this.zero) {
+//			// Numerical Error
+//			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
+//			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+//			System.out.print("Numerical Error!!!!!!!!!!!!!!!!!!!!!!! \n");
 		}
 		System.out.print("End New Microplane \n \n");
 		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
@@ -300,6 +300,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		dv[0] = sDAMAGEcv;
 		IVector damage = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		
+//		double eqvs = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
+//		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
+//		cv.put(SLFMMLeukartRamm.SDAMAGE, cW1);
+//		cv.put(SLFMMLeukartRamm.TDAMAGE, cDW1);
 	}
 	
 	/** {@inheritDoc} */

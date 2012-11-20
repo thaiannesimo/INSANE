@@ -184,6 +184,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		strain.setElement(1, 1, e.getElement(1));
 		strain.setElement(1, 0, e.getElement(2) / 2.0);
 		strain.setElement(2, 2, e.getElement(3));
+
 //		IMatrix strain = new IMatrix(3, 3);
 //		strain.setElement(0, 0, e.getElement(0));
 //		strain.setElement(1, 1, e.getElement(1));
