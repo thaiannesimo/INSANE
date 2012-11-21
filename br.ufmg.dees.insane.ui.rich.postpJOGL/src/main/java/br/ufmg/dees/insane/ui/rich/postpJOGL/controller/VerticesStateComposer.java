@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -188,6 +189,7 @@ public class VerticesStateComposer implements Composable {
 	 */
 	private synchronized void verticesStateDraw(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
+		Color color = this.view.getViewStateJOGL().getEdgeStateVisualizable().getColor();
 		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
 		for (int i = 0; i < verticesStateDraw.size(); i++) {
 			PointDraw pD = (PointDraw) verticesStateDraw.get(i);
@@ -195,11 +197,11 @@ public class VerticesStateComposer implements Composable {
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
 				pD.setSize(5);
-				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+				pD.setColor(color);
 				pD.draw(gl);
 			} else {
-				pD.setColor(vertexVisualizable.getColor());
-				pD.setSize(1);
+				pD.setColor(color);
+				pD.setSize(2);
 				pD.draw(gl);
 			}
 

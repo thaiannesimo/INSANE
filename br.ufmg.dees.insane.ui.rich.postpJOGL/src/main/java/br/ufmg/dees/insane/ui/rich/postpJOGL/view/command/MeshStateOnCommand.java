@@ -73,15 +73,9 @@ public class MeshStateOnCommand implements Command {
 			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 		} else {
-//			state.getMeshVisualizable().setMeshOnOff(false);
-//			state.getVertexVisualizable().setIsOn(false);
-//			state.getEdgeVisualizable().setIsOn(false);
-//			state.getFaceVisualizable().setIsOn(false);
-//			state.getRestraintsVisualizable().setIsOn(false);
-			
 			state.setDeformedOn(true);
 			state.getMeshVisualizable().setMeshStateOnOff(true);
-			state.getVertexStateVisualizable().setIsOn(false);
+			state.getVertexStateVisualizable().setIsOn(true);
 			state.getEdgeStateVisualizable().setIsOn(true);
 			state.getFaceStateVisualizable().setIsOn(true);
 			state.getRestraintsStateVisualizable().setIsOn(true);
