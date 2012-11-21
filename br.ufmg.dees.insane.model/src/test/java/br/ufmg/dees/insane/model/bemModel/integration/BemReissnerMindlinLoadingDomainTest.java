@@ -1,0 +1,217 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.bemModel.integration;
+
+import java.util.HashMap;
+
+import junit.framework.TestCase;
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BU1;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/** A test of the integrations for ReissnerMindlin solutions.
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
+public class BemReissnerMindlinLoadingDomainTest extends TestCase {
+
+	private BemModel model = new BemModel();
+	private FundamentalSolution fs = new ReissnerMindlinPlate();
+
+	/**  */
+	public void setUp() {
+
+		BemNode n1 = new BemNode(new IPoint3d(5.0, 3.5)); n1.setLabel("N1"); model.add(n1);
+		BemNode n2 = new BemNode(new IPoint3d(7.0, 3.5)); n2.setLabel("N2"); model.add(n2);
+		BemNode n3 = new BemNode(new IPoint3d(7.0, 5.5)); n3.setLabel("N3"); model.add(n3);
+		BemNode n4 = new BemNode(new IPoint3d(5.0, 5.5)); n4.setLabel("N4"); model.add(n4);
+
+		BemNode cp1 = new BemNode(new IPoint3d(1.0, 0.5)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+
+		AnalysisModel am = new BemPlateReissnerMindlin();
+
+		ConstitutiveModel cm = new LinearElasticConstModel();
+
+		Material m = new LinearElasticIsotropic();
+
+		m.setMaterialValues(Material.ELASTICITY, 25000.0);
+		m.setMaterialValues(Material.POISSON, 0.25);
+		m.setMaterialValues("THICKNESS", 0.10);
+
+		BemElement cell1 = new BemElement(); cell1.setLabel("E1"); cell1.addNode(n3); cell1.setInternal(true); model.add(cell1);
+		BemElement cell2 = new BemElement(); cell2.setLabel("E2"); cell2.addNode(n2); cell2.addNode(n3); cell2.setInternal(true); model.add(cell2);
+		BemElement cell3 = new BemElement(); cell3.setLabel("E3"); cell3.addNode(n1); cell3.addNode(n2); cell3.addNode(n3); cell3.addNode(n4); cell3.setInternal(true); model.add(cell3);
+
+		cell1.setShape(new BU1());
+		cell2.setShape(new BL2());
+		cell3.setShape(new BQ4());
+
+		BemProblemDriver problemDriver = new BemProblemDriver();
+		problemDriver.setFundamentalSolution(fs);
+		problemDriver.setSecondBIE(BemProblemDriver.NONE);
+
+		for (int i = 0; i < model.getElementsList().size(); i++) {
+			BemElement e =  ((BemElement) model.getElementsList().get(i));
+			e.setAnalysisModel(am);
+			e.setProblemDriver(problemDriver);
+			e.setActive(true);
+			e.setFieldLabel(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+		}
+
+		model.setProblemDriver(problemDriver);
+		model.setGlobalAnalysisModel(am);
+		model.add(cm);
+		model.add(m);
+		model.init();
+
+	}
+
+	/** Concentrated Load(n4) Regular Integral (cp1).
+	 * @throws Exception   */
+	public void testGetConcentratedLoad1() throws Exception {
+
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		IMatrix m;
+		BemNode cp;
+		BemElement e;
+
+		IVector p1Load = new IVector(3);
+		p1Load.setElement(2, -10.0);
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put("U3", new int[] {ReissnerMindlinPlate.U3, BemRegularIntegrator.SHAPE_KERNEL});
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E1");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		coefficients.clear();		
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		m = coefficients.get("U3");
+		
+		IVector displacement = m.mul(p1Load);
+		
+		assertEquals("error", 1.0, -10.76299505 / displacement.getElement(0), 1e-6);
+		assertEquals("error", 1.0, -8.969162540 / displacement.getElement(1), 1e-6);
+		assertEquals("error", 1.0, -49.24156155 / displacement.getElement(2), 1e-6);
+		
+	}
+
+//	/** Linear Element Load(n3,n4) Regular Integral (cp1).
+//	 * @throws Exception   */
+//	public void testGetCLineLoad1() throws Exception {
+//
+//		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+//		IMatrix m;
+//		BemNode cp;
+//		BemElement e;
+//
+//		IVector p2Load = new IVector(6);
+//		p2Load.setElement(2, -10.0);
+//		p2Load.setElement(5, -10.0);
+//		
+//		// ------------------------------------
+//
+//		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+//		integrations.put("U3", new int[] {ReissnerMindlinPlate.U3, BemRegularIntegrator.SHAPE_KERNEL});
+//
+//		// --------------------------------------------------------
+//
+//		e = (BemElement) model.getElement("E2");
+//
+//		// --------------------------------------------------------
+//
+//		cp = (BemNode) model.getNode("CP1");
+//
+//		coefficients.clear();		
+//		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+//
+//		m = coefficients.get("U3");
+//		
+//		IVector displacement = m.mul(p2Load);
+//		
+//		assertEquals("error", 1.0, 0.1 / displacement.getElement(0), 1e-4);
+//
+//	}
+
+	/** Cell Load(n1, n2, n3,n4) Regular Integral (cp1).
+	 * @throws Exception   */
+	public void testGetCCellLoad1() throws Exception {
+
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		IMatrix m;
+		BemNode cp;
+		BemElement e;
+		
+		IVector p3Load = new IVector(12);
+		p3Load.setElement(2, -10.0);
+		p3Load.setElement(5, -10.0);
+		p3Load.setElement(8, -10.0);
+		p3Load.setElement(11, -10.0);
+
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put("U3", new int[] {ReissnerMindlinPlate.U3, BemRegularIntegrator.SHAPE_KERNEL});
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E3");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		coefficients.clear();		
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		m = coefficients.get("U3");
+		
+		IVector displacement = m.mul(p3Load);
+		
+		assertEquals("error", 1.0, -34.51203800 / displacement.getElement(0), 1e-6);
+		assertEquals("error", 1.0, -27.60976070 / displacement.getElement(1), 1e-6);
+		assertEquals("error", 1.0, -129.0791992 / displacement.getElement(2), 1e-6);
+	}
+}

@@ -66,7 +66,7 @@ public class BesselEquation {
 					- 0.0108241775 * Math.pow(s, 12));
 		}
 
-		double[] values = { k0z + (2.0 / z) * (k1z - (1.0 / z)), k0z + (1.0 / z) * (k1z - (1.0 / z)) , k1z};
+		double[] values = { k0z + (2.0 / z) * (k1z - (1.0 / z)), k0z + (1.0 / z) * (k1z - (1.0 / z)) , k1z, k0z};
 
 		return values;
 	}

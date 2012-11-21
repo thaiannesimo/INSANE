@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
@@ -196,7 +197,7 @@ public class BemElement extends ParametricElement {
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
 			if (getAnalysisModel() instanceof BemPlateReissnerMindlin) {
-				return FundamentalSolution.U;
+				return ReissnerMindlinPlate.U3;
 			} else {
 				return FundamentalSolution.U;
 			}

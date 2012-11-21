@@ -96,7 +96,7 @@ public class BemReissnerMindlinTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.NONE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
@@ -503,23 +503,23 @@ public class BemReissnerMindlinTest extends TestCase {
 	}
 
 	/**  */
-	public void testWeaklySingularIntegrationIn1D() {
-
-		IMatrix m;
-		BemNode cp;
-		BemElement e;
-
-		// --------------------------------------------------------
-
-		e = (BemElement) model.getElement("E2");
-
-		// --------------------------------------------------------
-
-		cp = (BemNode) model.getNode("N1");
-
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
-
-		assertEquals("error", 0.0, m.getElement(0, 0), 1e-15);
+//	public void testWeaklySingularIntegrationIn1D() {
+//
+//		IMatrix m;
+//		BemNode cp;
+//		BemElement e;
+//
+//		// --------------------------------------------------------
+//
+//		e = (BemElement) model.getElement("E2");
+//
+//		// --------------------------------------------------------
+//
+//		cp = (BemNode) model.getNode("N1");
+//
+//		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+//
+//		assertEquals("error", 0.0, m.getElement(0, 0), 1e-15);
 //		assertEquals("error", 1.0, -0.248837423856895668 / m.getElement(0, 1), 1e-5);
 //		assertEquals("error", 1.0, -0.201023178379244938 / m.getElement(0, 2), 1e-5);
 //		assertEquals("error", 1.0, +0.183832796928453196 / m.getElement(1, 0), 1e-5);
@@ -548,13 +548,13 @@ public class BemReissnerMindlinTest extends TestCase {
 //		assertEquals("error", 0.0, m.getElement(2, 6), 1e-15);
 //		assertEquals("error", 1.0, -7.744350999368935007 / m.getElement(2, 7), 1e-5);
 //		assertEquals("error", 1.0, 24.898675778212595588 / m.getElement(2, 8), 1e-4);
-
-		// --------------------------------------------------------
-
-		cp = (BemNode) model.getNode("N2");
-
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
-
+//
+//		// --------------------------------------------------------
+//
+//		cp = (BemNode) model.getNode("N2");
+//
+//		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+//
 //		assertEquals("error", 0.0, m.getElement(0, 0), 1e-15);
 //		assertEquals("error", 1.0, -0.372079343398897089 / m.getElement(0, 1), 1e-5);
 //		assertEquals("error", 1.0, -1.756703256224460441 / m.getElement(0, 2), 1e-5);
@@ -584,13 +584,13 @@ public class BemReissnerMindlinTest extends TestCase {
 //		assertEquals("error", 0.0, m.getElement(2, 6), 1e-15);
 //		assertEquals("error", 0.0, m.getElement(2, 7), 1e-15);
 //		assertEquals("error", 1.0, +3.415940656200901149 / m.getElement(2, 8), 1e-3);
-
-		// --------------------------------------------------------
-
-		cp = (BemNode) model.getNode("N3");
-
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
-
+//
+//		// --------------------------------------------------------
+//
+//		cp = (BemNode) model.getNode("N3");
+//
+//		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+//
 //		assertEquals("error", 0.0, m.getElement(0, 0), 1e-15);
 //		assertEquals("error", 1.0, -0.455041678805981287 / m.getElement(0, 1), 1e-5);
 //		assertEquals("error", 1.0, -4.273709419841097201 / m.getElement(0, 2), 1e-5);
@@ -620,5 +620,5 @@ public class BemReissnerMindlinTest extends TestCase {
 //		assertEquals("error", 0.0, m.getElement(2, 6), 1e-15);
 //		assertEquals("error", 1.0, +7.744350999368937671 / m.getElement(2, 7), 1e-5);
 //		assertEquals("error", 1.0, 24.898675778212609799 / m.getElement(2, 8), 1e-4);
-	}
+//	}
 }
