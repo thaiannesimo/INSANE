@@ -26,22 +26,23 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a Microplane Constitutive Model Filter.
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 14/11/2012, last modified November 2012
+ * @version 22/11/2012, last modified November 2012
  */
-public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
+public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-//	/** Represents one microplane this constitutive model. */
-//	public static final String MICROPLANE = "MICROPLANE";
 
 	/** The Stress Vector of a microplane. */
 	public static final String STRESS = "STRESS";
@@ -50,7 +51,7 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	public static final String STRAINS = "STRAINS";
 
 	/** The normal vector of a microplane. */
-	public static final String NORMAL = "NORMAL";
+	public static final String NORMAL = "NORMAL"; // Mover esta chave para o ponto Material (MaterialPointLeukart)
 
 	/** The Equivalent Strain of a microplane. */
 	private EquivalentStrain equivalentStrain;
@@ -78,4 +79,36 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	public void setEquivalentStrain(EquivalentStrain equivalentStrain) {
 		this.equivalentStrain = equivalentStrain;
 	}
+	
+	/** 
+	 * This method split the Strain Tensor, and throws the exception, if necessary.
+	 * 
+	 * @param cpm The Continuous Point Model.
+	 * @param strainTensor The Second Order Strain Tensor.
+	 * @param cv Constitutive Variables.
+	 * @return splitStrain Returns the split of the Strain Tensor.
+	 * @throws Exception - An Exception can be thrown.
+	 */
+	public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
+
+//	/** 
+//	 * This method calculated the Volumetric Parcel of the Strain Tensor, and throws the exception, if necessary.
+//	 * 
+//	 * @param cpm The ContinuousPointModel.
+//	 * @param strainTensor The Second Order Strain Tensor.
+//	 * @return eV Returns the Volumetric Parcel of the Zero Order Strain Tensor.
+//	 * @throws Exception - An Exception can be thrown.
+//	 */
+//	public abstract Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception;
+
+//	/** 
+//	 * This method calculated the Deviatoric Parcel of the Strain Tensor, and throws the exception, if necessary.
+//	 * 
+//	 * @param cpm The Continuous Point Model.
+//	 * @param strainTensor The Second Order Strain Tensor.
+//	 * @param cv Constitutive Variables.
+//	 * @return eD Returns the Deviatoric Parcel of the First Order Strain Tensor.
+//	 * @throws Exception - An Exception can be thrown.
+//	 */
+//	public abstract Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
 }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 04/10/2012, last modified October 2012
+ * @version 22/11/2012, last modified November 2012
  */
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
@@ -245,4 +245,17 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public void setSymmetrized(boolean isSymmetrized) {
 		this.isSymmetrized = isSymmetrized;
 	}
+	
+//	/** 
+//	 * This method split the Strain Tensor, and throws the exception, if necessary.
+//	 * 
+//	 * @param cpm The Continuous Point Model.
+//	 * @param strainTensor The Second Order Strain Tensor.
+//	 * @param cv Constitutive Variables.
+//	 * @return splitStrain Returns the split of the Strain Tensor.
+//	 * @throws Exception - An Exception can be thrown.
+//	 */
+//	public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception { // Mover Método para classe filha MicroplaneConstitutiveModelFilter
+//		throw new UnsupportedOperationException("Constituive model not valid!");
+//	}
 }

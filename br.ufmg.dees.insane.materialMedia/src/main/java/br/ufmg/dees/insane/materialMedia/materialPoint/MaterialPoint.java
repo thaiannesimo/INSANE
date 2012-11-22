@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * 
  * @author CENOURA!!!, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 04/05/2005
- * @version 14/11/2012, last modified November 2012
+ * @version 22/11/2012, last modified November 2012
  */
 public class MaterialPoint implements Cloneable, Serializable {
 
@@ -71,6 +71,27 @@ public class MaterialPoint implements Cloneable, Serializable {
 	/** The map with previous variables of this MaterialPoint used in nonlinear analysis. */
 	private HashMap<Object, Object> previousVariables;
 
+	
+	
+//	/** The MicroplaneConstitutiveModelFilter of this MaterialPoint. */
+//	private MicroplaneConstitutiveModelFilter mpCMFilter;
+//
+//	/**
+//	 * @return the mpMPFilter
+//	 */
+//	public MicroplaneConstitutiveModelFilter getMPFilter() {
+//		return mpCMFilter;
+//	}
+//
+//	/**
+//	 * @param mpFilter The mpMPFilter to set
+//	 */
+//	public void setMPFilter(MicroplaneConstitutiveModelFilter mpFilter) {
+//		this.mpCMFilter = mpFilter;
+//	}
+
+	
+	
 	/**
 	 * Constructs a MaterialPoint and sets its Ipoint3d.
 	 * 
@@ -112,14 +133,14 @@ public class MaterialPoint implements Cloneable, Serializable {
 	 * 
 	 * @param p The IPoint3d of this MaterialPoint.
 	 * @param constm The constitutiveModel of this MaterialPoint.
-	 * @param am The AnalysisModel of this MaterialPoint.
+	 * @param cpm The ContinuousPointModel of this MaterialPoint.
 	 * @param mat The material of this MaterialPoint.
 	 */
-	public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel am, Material mat) {
+	public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel cpm, Material mat) {
 		this.point = p;
 		this.cm = constm;
 		this.material = mat;
-		this.continuousPointModel = am;
+		this.continuousPointModel = cpm;
 		this.volume = new IVolume();
 	}
 
@@ -170,17 +191,17 @@ public class MaterialPoint implements Cloneable, Serializable {
 	 * 
 	 * @param p The IPoint3d of this MaterialPoint.
 	 * @param constm The constitutiveModel of this MaterialPoint.
-	 * @param am The AnalysisModel of this MaterialPoint.
+	 * @param cpm The ContinuousPointModel of this MaterialPoint.
 	 * @param d1 One side of this MaterialPoint area.
 	 * @param d2 Other side of this MaterialPoint area.
 	 * @param mat The material of this MaterialPoint.
 	 */
-	public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel am, Material mat, double d1, double d2) {
+	public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel cpm, Material mat, double d1, double d2) {
 		this.point = p;
 		this.cm = constm;
 		this.setArea(d1, d2);
 		this.material = mat;
-		this.continuousPointModel = am;
+		this.continuousPointModel = cpm;
 	}
 
 	/** Constructs a MaterialPoint without fields. */

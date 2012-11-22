@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 05/05/2005
- * @version 17/11/2012, last modified November 2012
+ * @version 21/11/2012, last modified November 2012
  */
 public class PlaneStress extends Plane implements Serializable {
 
@@ -241,8 +241,8 @@ public class PlaneStress extends Plane implements Serializable {
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
+		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		return tensor;
 	}
@@ -254,7 +254,6 @@ public class PlaneStress extends Plane implements Serializable {
 		vec.setElement(0, a.getElement(0, 0));
 		vec.setElement(1, a.getElement(1, 1));
 		vec.setElement(2, a.getElement(0, 1));
-		// vec.setElement(2, a.getElement(0, 1) + a.getElement(1, 0));
 		return vec;
 	}
 

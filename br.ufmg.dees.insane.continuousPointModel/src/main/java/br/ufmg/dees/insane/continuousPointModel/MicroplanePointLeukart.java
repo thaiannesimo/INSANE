@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 18/11/2012, last modified November 2012
+ * @version 21/11/2012, last modified November 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -178,38 +178,25 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector e) {
-		IMatrix strain = new IMatrix(3, 3);
-		strain.setElement(0, 0, e.getElement(0));
-		strain.setElement(0, 1, e.getElement(2) / 2.0);
-		strain.setElement(1, 1, e.getElement(1));
-		strain.setElement(1, 0, e.getElement(2) / 2.0);
-		strain.setElement(2, 2, e.getElement(3));
+//		IMatrix strain = new IMatrix(3, 3);
+//		strain.setElement(0, 0, e.getElement(0));
+//		strain.setElement(0, 1, e.getElement(2) / 2.0);
+//		strain.setElement(1, 1, e.getElement(1));
+//		strain.setElement(1, 0, e.getElement(2) / 2.0);
+//		strain.setElement(2, 2, e.getElement(3));
 
 //		IMatrix strain = new IMatrix(3, 3);
 //		strain.setElement(0, 0, e.getElement(0));
 //		strain.setElement(1, 1, e.getElement(1));
 //		strain.setElement(0, 1, e.getElement(2) / 2.0);
 //		strain.setElement(1, 0, e.getElement(2) / 2.0);
-		return strain;
+//		return strain;
+		return null;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(3, 3);
-
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(1, 1));
-		s.setElement(0, 2, tensor.getElement(0, 1));
-
-		s.setElement(1, 0, tensor.getElement(3, 3));
-		s.setElement(1, 1, tensor.getElement(4, 4));
-		s.setElement(1, 2, tensor.getElement(3, 4));
-
-		s.setElement(2, 0, tensor.getElement(0, 3));
-		s.setElement(2, 1, tensor.getElement(1, 4));
-		s.setElement(2, 2, tensor.getElement(0, 4));
-
-		return s;
+		return null;
 	}
 }
