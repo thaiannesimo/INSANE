@@ -140,42 +140,44 @@ public class BemReissnerMindlinLoadingDomainTest extends TestCase {
 		
 	}
 
-//	/** Linear Element Load(n3,n4) Regular Integral (cp1).
-//	 * @throws Exception   */
-//	public void testGetCLineLoad1() throws Exception {
-//
-//		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
-//		IMatrix m;
-//		BemNode cp;
-//		BemElement e;
-//
-//		IVector p2Load = new IVector(6);
-//		p2Load.setElement(2, -10.0);
-//		p2Load.setElement(5, -10.0);
-//		
-//		// ------------------------------------
-//
-//		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-//		integrations.put("U3", new int[] {ReissnerMindlinPlate.U3, BemRegularIntegrator.SHAPE_KERNEL});
-//
-//		// --------------------------------------------------------
-//
-//		e = (BemElement) model.getElement("E2");
-//
-//		// --------------------------------------------------------
-//
-//		cp = (BemNode) model.getNode("CP1");
-//
-//		coefficients.clear();		
-//		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
-//
-//		m = coefficients.get("U3");
-//		
-//		IVector displacement = m.mul(p2Load);
-//		
-//		assertEquals("error", 1.0, 0.1 / displacement.getElement(0), 1e-4);
-//
-//	}
+	/** Linear Element Load(n3,n4) Regular Integral (cp1).
+	 * @throws Exception   */
+	public void testGetCLineLoad1() throws Exception {
+
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		IMatrix m;
+		BemNode cp;
+		BemElement e;
+
+		IVector p2Load = new IVector(6);
+		p2Load.setElement(2, -10.0);
+		p2Load.setElement(5, -10.0);
+		
+		// ------------------------------------
+
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put("U3", new int[] {ReissnerMindlinPlate.U3, BemRegularIntegrator.SHAPE_KERNEL});
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E2");
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		coefficients.clear();		
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		m = coefficients.get("U3");
+		
+		IVector displacement = m.mul(p2Load);
+
+		assertEquals("error", 1.0, -21.1883507622406 / displacement.getElement(0), 1e-6);
+		assertEquals("error", 1.0, -14.1438177884556 / displacement.getElement(1), 1e-6);
+		assertEquals("error", 1.0, -83.0891719125211 / displacement.getElement(2), 1e-5);
+
+	}
 
 	/** Cell Load(n1, n2, n3,n4) Regular Integral (cp1).
 	 * @throws Exception   */
