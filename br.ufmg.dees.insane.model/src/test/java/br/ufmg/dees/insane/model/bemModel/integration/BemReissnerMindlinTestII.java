@@ -339,7 +339,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 	}
 	
 	/**  */
-	public void testRegularIntegration() {
+	public void testRegularIntegrationEL1() {
 
 		double diff = 1e-8;
 

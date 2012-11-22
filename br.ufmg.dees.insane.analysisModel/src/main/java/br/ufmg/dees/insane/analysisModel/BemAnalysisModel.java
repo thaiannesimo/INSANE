@@ -147,7 +147,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public boolean containsDOFlabel(String d) {
 		// TODO Auto-generated method stub
 		return false;
-	}	
+	}
 	
 	/** Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
@@ -184,6 +184,8 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	// (* Displacement gradient evaluation methods. *) //
 
 	/** Get the displacement gradient A matrix in local coordinates.
 	 * @param matValues A HashMap containing the material properties values.
@@ -237,11 +239,13 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
+	// (* ------------------------------------------------- *) //
+	
 	/** Reduce the given tensor to the vector format.
 	 * @param e The tensor to be reduced.
 	 * @return A vector. */
 	public IVector reduceToVector(Tensor e) {
 		throw new UnsupportedOperationException("Operation not supported");
-	}	
+	}
 
 }
