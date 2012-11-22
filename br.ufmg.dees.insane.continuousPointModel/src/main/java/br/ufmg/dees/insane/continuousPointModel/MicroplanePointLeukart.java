@@ -30,18 +30,18 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * A class representing MicroplanePointModel.
+ * A class representing Leukart's Microplane Point Model.
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
  * @version 21/11/2012, last modified November 2012
  */
-public class MicroplanePointLeukart extends MicroplanePoint {
+public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da clase para MicroplanePointModelLeukart
 
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a Microplane Point Analysis Model.
+	 * Constructs a Analysis Model of the Leukart's Microplane Point Model.
 	 */
 	public MicroplanePointLeukart() {
 	}
@@ -71,7 +71,6 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAvol, SIGMAdev1, SIGMAdev2, SIGMAdev3
 		String[] tlabels = { "Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3" };
-		// String[] tlabels = {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
 		return tlabels;
 	}
 

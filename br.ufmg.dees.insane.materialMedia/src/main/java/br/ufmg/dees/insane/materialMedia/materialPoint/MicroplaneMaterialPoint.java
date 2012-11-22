@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
- * @version 21/11/2012, last modified November 2012
+ * @version 22/11/2012, last modified November 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
@@ -172,7 +172,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
 //		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
-		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.NORMAL, this.getNormal());
+		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.NORMAL, this.getNormal()); // Mover a chave NORMAL para esta Classe MicroplaneMaterialPoint
 		this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
 	}
 

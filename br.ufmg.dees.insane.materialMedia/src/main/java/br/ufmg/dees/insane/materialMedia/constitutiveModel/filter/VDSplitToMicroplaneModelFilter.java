@@ -70,22 +70,4 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 		cv.put(SLFMMLeukartRamm.STRAINS, splitStrain);
 		return splitStrain;
 	}
-
-//	/** {@inheritDoc} */
-//	@Override
-//	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception {
-//		Tensor vol = new Tensor(2);
-//		vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-//		Tensor eV = vol.ijDOTji(strainTensor);
-//		return eV;
-//	}
-//
-//	/** {@inheritDoc} */
-//	@Override
-//	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-//		Tensor dev = new Tensor(3);
-//		dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-//		Tensor eD = dev.ijkDOTji(strainTensor);
-//		return eD;
-//	}
 }

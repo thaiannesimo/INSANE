@@ -34,22 +34,22 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
- * This class represents a filter of the constitutive model. 
- * It can be applied to select the correct characteristic of the respective constitutive model.
+ * This class represents a filter of the constitutive model. It can be applied to select the correct characteristic of the respective constitutive model.
+ * 
  * @author Samuel Silva Penna
- *
+ * 
  */
 public abstract class ConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/**
 	 * The default constructor.
 	 */
-	public  ConstitutiveModelFilter() {
-		
+	public ConstitutiveModelFilter() {
+
 	}
-	
+
 	/**
 	 * @param am the analysis model.
 	 * @param mat the material.
@@ -59,7 +59,7 @@ public abstract class ConstitutiveModelFilter implements Serializable {
 	public IMatrix getConstitutiveMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
-	
+
 	/**
 	 * @param am the analysis model.
 	 * @param mat the material.

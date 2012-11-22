@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * This class represents a unified constitutive model filter.
  * 
- * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
+ * @author Samuel Silva Penna
  * @since 12/05/2010
  * @version 22/11/2012, last modified November 2012
  */
@@ -50,7 +50,6 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModelFilter() {
-	
 	}
 
 	/**
@@ -171,8 +170,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception {
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -187,8 +185,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception {
+	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -232,6 +229,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return The isSymmetrized the boolean.
 	 */
 	public boolean isSymmetrized() {
@@ -240,22 +238,10 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/**
 	 * Set the boolean to isSymmetrized.
+	 * 
 	 * @param isSymmetrized the isSymmetrized to set
 	 */
 	public void setSymmetrized(boolean isSymmetrized) {
 		this.isSymmetrized = isSymmetrized;
 	}
-	
-//	/** 
-//	 * This method split the Strain Tensor, and throws the exception, if necessary.
-//	 * 
-//	 * @param cpm The Continuous Point Model.
-//	 * @param strainTensor The Second Order Strain Tensor.
-//	 * @param cv Constitutive Variables.
-//	 * @return splitStrain Returns the split of the Strain Tensor.
-//	 * @throws Exception - An Exception can be thrown.
-//	 */
-//	public IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception { // Mover Método para classe filha MicroplaneConstitutiveModelFilter
-//		throw new UnsupportedOperationException("Constituive model not valid!");
-//	}
 }

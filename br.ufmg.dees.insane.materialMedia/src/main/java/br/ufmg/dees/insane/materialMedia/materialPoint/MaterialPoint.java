@@ -70,27 +70,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 
 	/** The map with previous variables of this MaterialPoint used in nonlinear analysis. */
 	private HashMap<Object, Object> previousVariables;
-
-	
-	
-//	/** The MicroplaneConstitutiveModelFilter of this MaterialPoint. */
-//	private MicroplaneConstitutiveModelFilter mpCMFilter;
-//
-//	/**
-//	 * @return the mpMPFilter
-//	 */
-//	public MicroplaneConstitutiveModelFilter getMPFilter() {
-//		return mpCMFilter;
-//	}
-//
-//	/**
-//	 * @param mpFilter The mpMPFilter to set
-//	 */
-//	public void setMPFilter(MicroplaneConstitutiveModelFilter mpFilter) {
-//		this.mpCMFilter = mpFilter;
-//	}
-
-	
 	
 	/**
 	 * Constructs a MaterialPoint and sets its Ipoint3d.

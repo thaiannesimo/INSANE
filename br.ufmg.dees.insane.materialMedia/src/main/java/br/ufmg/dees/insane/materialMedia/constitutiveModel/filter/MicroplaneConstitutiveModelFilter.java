@@ -90,25 +90,4 @@ public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitut
 	 * @throws Exception - An Exception can be thrown.
 	 */
 	public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
-
-//	/** 
-//	 * This method calculated the Volumetric Parcel of the Strain Tensor, and throws the exception, if necessary.
-//	 * 
-//	 * @param cpm The ContinuousPointModel.
-//	 * @param strainTensor The Second Order Strain Tensor.
-//	 * @return eV Returns the Volumetric Parcel of the Zero Order Strain Tensor.
-//	 * @throws Exception - An Exception can be thrown.
-//	 */
-//	public abstract Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception;
-
-//	/** 
-//	 * This method calculated the Deviatoric Parcel of the Strain Tensor, and throws the exception, if necessary.
-//	 * 
-//	 * @param cpm The Continuous Point Model.
-//	 * @param strainTensor The Second Order Strain Tensor.
-//	 * @param cv Constitutive Variables.
-//	 * @return eD Returns the Deviatoric Parcel of the First Order Strain Tensor.
-//	 * @throws Exception - An Exception can be thrown.
-//	 */
-//	public abstract Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
 }

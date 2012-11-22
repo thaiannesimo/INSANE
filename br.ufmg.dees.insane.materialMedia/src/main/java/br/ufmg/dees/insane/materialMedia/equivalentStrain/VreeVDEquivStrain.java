@@ -110,9 +110,9 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double tEd = eD.pDOTp(eD).getValue();
 
 		double aux3 = 0.0;
-		if (eV < this.zero) {
+		if (eV < this.zero) {  // Avaliar este if com eD == 0.0
 			aux3 = 3.0 * k0k1;
-		} else if (eV > this.zero & tEd < this.zero) {
+		} else if (eV > this.zero & tEd < this.zero) {  // Avaliar este if com eD == 0.0
 			double aux0 = 3.0 * k0k1;
 			double aux1 = aux0 * aux0 * eV;
 			double aux2 = aux1 * eV;
@@ -138,7 +138,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(3, splitStrain.getElement(3));
 
 		Tensor aux3 = new Tensor(1);
-		if (eD.getValue(1) < this.zero & eD.getValue(2) < this.zero & eD.getValue(3) < this.zero || eV < this.zero) {
+		if (eD.getValue(1) < this.zero & eD.getValue(2) < this.zero & eD.getValue(3) < this.zero || eV < this.zero) { // Avaliar este if com eD == 0.0
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale2(3.0 * k2);

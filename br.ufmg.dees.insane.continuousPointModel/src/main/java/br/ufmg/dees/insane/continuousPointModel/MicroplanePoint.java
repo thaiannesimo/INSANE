@@ -32,13 +32,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * A class representing MicroplanePointModel.
+ * A class representing Microplane Point Model.
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 08/10/2007
- * @version 14/11/2012, last modified November 2012
+ * @version 21/11/2012, last modified November 2012
  */
-public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable {
+public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable { // Mudar o nome desta classe - MicroplanePointModel
 
 	private static final long serialVersionUID = 1L;
 
