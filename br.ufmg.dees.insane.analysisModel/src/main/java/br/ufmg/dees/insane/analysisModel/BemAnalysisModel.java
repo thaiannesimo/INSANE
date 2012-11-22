@@ -185,7 +185,9 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
+	// ----------------------------------------------- //
 	// (* Displacement gradient evaluation methods. *) //
+	// ----------------------------------------------- //
 
 	/** Get the displacement gradient A matrix in local coordinates.
 	 * @param matValues A HashMap containing the material properties values.
@@ -239,7 +241,9 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	// (* ------------------------------------------------- *) //
+	// ----------------------------------------------- //
+	// ----------------------------------------------- //
+	// ----------------------------------------------- //
 	
 	/** Reduce the given tensor to the vector format.
 	 * @param e The tensor to be reduced.

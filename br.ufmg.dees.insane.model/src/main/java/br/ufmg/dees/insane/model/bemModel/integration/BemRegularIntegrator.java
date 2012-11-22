@@ -114,11 +114,11 @@ public abstract class BemRegularIntegrator {
 
 			switch (typekey) {
 
-			case BemRegularIntegrator.KERNEL:	
+			case BemRegularIntegrator.KERNEL:
 				break;
 
 			case BemRegularIntegrator.SHAPE_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());				
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());
 				break;
 
 			case BemRegularIntegrator.NORMAL_KERNEL:

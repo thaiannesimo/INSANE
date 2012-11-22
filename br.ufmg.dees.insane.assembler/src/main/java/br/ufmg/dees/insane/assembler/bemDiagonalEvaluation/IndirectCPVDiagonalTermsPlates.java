@@ -32,7 +32,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -47,30 +46,49 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 	@Override
 	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
+		boolean singular = bemElement.containNode(ccp);
+
+		if (singular) {
+
 			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
-
 			FundamentalSolution fs = pd.getFundamentalSolution();
-			boolean singular = bemElement.containNode(ccp);
 
-			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			
-			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});			
-			if (singular) { integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL}); }
+			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 
 			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
 
-			if (singular) {
-				cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
-				cancelStronglySingularContribution(bemElement, ccp, coefficients, "TD");
-				}
-			
+			cancelStronglySingularContribution(bemElement, ccp, coefficients, "TD");
+			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
 
 			IMatrix mTDij = coefficients.get("TD");
 
 			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
-			
+
 			return "TD";
+
+		} else {
+
+			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
+			FundamentalSolution fs = pd.getFundamentalSolution();
+
+			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);			
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			
+			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});
+			
+			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
+
+			IMatrix mTDij = coefficients.get("TD");
+
+			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
+
+			return "TD";
+			
+		}
 
 	}
 
@@ -80,44 +98,26 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 	 * @param bemElement A BemElement.
 	 * @param nbnElements A ArrayList with BemElement. */
 	private void diagPlateTransformation(IMatrix mTij, BemNode ccp, BemElement bemElement, ArrayList<BemElement> nbnElements) {
+		
+		int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();		
+		BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
+		FundamentalSolution fs = pd.getFundamentalSolution();
 
-		int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();
-
-		IVector vNormal = new IVector(2);
-
-		vNormal.add(nbnElements.get(0).getNodeNormal(ccp));
-
-		double n1 = vNormal.getElement(0);
-		double n2 = vNormal.getElement(1);
-
-		vNormal.scale(1.0 / vNormal.norm());
-
+        IVector vNormal = new IVector(2);        
+        for (int i = 0; i < nbnElements.size(); i++) {
+            vNormal.add(nbnElements.get(i).getNodeNormal(ccp));   
+        }
+        vNormal.scale(1.0 / vNormal.norm());
+        
 		for (int i = 0; i < bemElement.getIncidence().size(); i++) {
 
-			IMatrix target = new IMatrix(iDoF, iDoF);
-
-			mTij.copySubMatrix(0, iDoF * i, iDoF, iDoF, 0, 0, target);
-
-			// Computation of local system into global system
-			double a1 = +target.getMatrix()[0][0] * n1 + target.getMatrix()[0][1] * n2;
-			double a2 = -target.getMatrix()[0][0] * n2 + target.getMatrix()[0][1] * n1;
-
-			double a3 = +target.getMatrix()[1][0] * n1 + target.getMatrix()[1][1] * n2;
-			double a4 = -target.getMatrix()[1][0] * n2 + target.getMatrix()[1][1] * n1;
-
-			double a5 = +target.getMatrix()[2][0] * n1 + target.getMatrix()[2][1] * n2;
-			double a6 = -target.getMatrix()[2][0] * n2 + target.getMatrix()[2][1] * n1;
-
-			target.getMatrix()[0][0] = a1;
-			target.getMatrix()[0][1] = a2;
-			target.getMatrix()[1][0] = a3;
-			target.getMatrix()[1][1] = a4;
-			target.getMatrix()[2][0] = a5;
-			target.getMatrix()[2][1] = a6;
+			IMatrix target = new IMatrix(iDoF, iDoF);			
+			mTij.copySubMatrix(0, iDoF * i, iDoF, iDoF, 0, 0, target);			
+			target = ((ReissnerMindlinPlate) fs).transformLocalSystem(target, vNormal);
 
 			setMatrix(mTij, target, 0, iDoF * i);
-		}
 
+		}
 	}
 
 	/** Sets a matrix inside other matrix starting by the given position. (Change this method to IMatrix class!).

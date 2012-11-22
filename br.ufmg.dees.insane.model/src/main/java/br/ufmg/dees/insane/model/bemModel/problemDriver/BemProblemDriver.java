@@ -175,7 +175,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 		} else {
 
-			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
+			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
@@ -194,7 +194,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 		FundamentalSolution fs = getFundamentalSolution();
 
-		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemElement.SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});

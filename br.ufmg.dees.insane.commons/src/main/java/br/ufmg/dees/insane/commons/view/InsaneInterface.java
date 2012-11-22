@@ -746,7 +746,7 @@ public class InsaneInterface extends Interface {
 		this.getToolPosFromFile().setEnabled(true);
 		this.getDesktop().add(this.getToolPosFromFile());
 
-		// Learn
+		// XYZPlot
 		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico55 = new JLabel();
 		ico55.setIcon(img55);
@@ -1433,7 +1433,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/**
-	 * @return the toolLearn
+	 * @return the XYZPlot
 	 */
 	public CmdMenu getToolXYZPlot() {
 		return toolXYZPlot;

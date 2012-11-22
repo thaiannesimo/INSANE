@@ -42,14 +42,24 @@ public class IndirectCPVDiagonalTermsElasticity extends IndirectCPVDiagonalTerms
 
 	@Override
 	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-		if (bemElement.containNode(ccp)) {
-			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();		
+		
+		boolean singular = bemElement.containNode(ccp);
+		
+		if (singular) {
+			
+			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
+			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			
 			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12, pd.getFundamentalSolution());
+			
 			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
+			
 		}
+		
 		return BemElement.FIRST_BIE_SECOND_KERNEL;
+		
 	}
 
 }

@@ -53,7 +53,7 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 				IMatrix mTij = coefficients.get(coefficientsId);
 				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
-				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();				
+				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();			
 
 				for (int j = 0; j < ccpDoF; j++) {
 					for (int k = 0; k < ccpDoF; k++) {

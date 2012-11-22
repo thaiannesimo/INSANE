@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCom
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.LoadXYZPlotCommand;
 
 /**
  * @author Samuel Silva Penna
@@ -60,7 +61,7 @@ public class NewStartMenuDialog extends JFrame {
 	private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");
 	private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
 	private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
-	private final CmdMenu toolLearn = new CmdMenu("Learn FEM"); 
+	private final CmdMenu toolXYZPlot = new CmdMenu("XYZPlot");
 	
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
@@ -555,21 +556,23 @@ public class NewStartMenuDialog extends JFrame {
 		this.getToolPosFromFile().setEnabled(true);
 		this.getPanel().add(this.getToolPosFromFile());
 
-		// Learn
+		// XYZPlot
 		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico55 = new JLabel();
 		ico55.setIcon(img55);
 		ico55.setBounds(605, 415, 50, 50);
 		this.getPanel().add(ico55);
 
-		this.getToolLearn().setBounds(660, 415, 90, 30);
-		this.getToolLearn().setBackground(backColor);
-		this.getToolLearn().setBorderPainted(false);
-		this.getToolLearn().setFont(toolFont);
-		this.getToolLearn().removeListeners();
-		this.getToolLearn().addActionListener(frame);
-		this.getToolLearn().setEnabled(false);
-		this.getPanel().add(this.getToolLearn());
+		this.getToolXYZPlot().setBounds(660, 415, 90, 30);
+		this.getToolXYZPlot().setBackground(backColor);
+		this.getToolXYZPlot().setBorderPainted(false);
+		this.getToolXYZPlot().setFont(toolFont);
+		this.getToolXYZPlot().removeListeners();
+		this.getToolXYZPlot().addActionListener(frame);
+		this.getToolXYZPlot().setEnabled(true);
+		this.getToolXYZPlot().setCommand(new LoadXYZPlotCommand(frame));
+		this.getPanel().add(this.getToolXYZPlot());
+		
     }
  
 
@@ -644,10 +647,10 @@ public class NewStartMenuDialog extends JFrame {
 	}
 
 	/**
-	 * @return the toolLearn
+	 * @return the XYZPlot
 	 */
-	public CmdMenu getToolLearn() {
-		return toolLearn;
+	public CmdMenu getToolXYZPlot() {
+		return toolXYZPlot;
 	}
 
 	/**

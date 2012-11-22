@@ -129,7 +129,6 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 			IMatrix d = new IMatrix(3, 3);
 			d.setIdentity();
-
 			d.getMatrix()[2][0] = nodeP.getX() - nodeQ.getX();
 			d.getMatrix()[2][1] = nodeP.getY() - nodeQ.getY();
 
@@ -351,7 +350,7 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 	 * @param kernel The kernel.
 	 * @param vNormal The outward normal
 	 * @return */
-	private IMatrix transformLocalSystem(IMatrix kernel, IVector vNormal) {
+	public IMatrix transformLocalSystem(IMatrix kernel, IVector vNormal) {
 
 		double n1 = vNormal.getElement(0);
 		double n2 = vNormal.getElement(1);
