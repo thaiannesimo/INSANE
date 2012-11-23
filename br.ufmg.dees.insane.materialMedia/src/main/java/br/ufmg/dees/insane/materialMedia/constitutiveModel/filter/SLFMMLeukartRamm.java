@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 22/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -123,12 +123,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		
 		// V-D Split of the Stress Tensor
 		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		double eVo = ((LeukartRammMaterial) mat).getEvo();
-		double eDo = ((LeukartRammMaterial) mat).getEdo();
+		double kMIC = ((LeukartRammMaterial) mat).getEvo();
+		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor sigmaV = new Tensor(0);
-		sigmaV = eV.scale2((1.0 - sDamage) * eVo);
+		sigmaV = eV.scale2((1.0 - sDamage) * kMIC);
 		Tensor sigmaD = new Tensor(1);
-		sigmaD = eD.scale2((1.0 - sDamage) * eDo);
+		sigmaD = eD.scale2((1.0 - sDamage) * 2.0 * gMIC);
 		IVector splitStress = new IVector(4);
 		splitStress.setElement(0, sigmaV.getValue());
 		splitStress.setElement(1, sigmaD.getValue(1));
@@ -193,13 +193,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		// Parcel Volumetric
-		double kMic = ((LeukartRammMaterial) mat).getEvo();
+		double kMIC = ((LeukartRammMaterial) mat).getEvo();
 		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolFourthOrderInternalVariableOperator();
-		Tensor aux0 = productVol.scale2(kMic);
+		Tensor aux0 = productVol.scale2(kMIC);
 		// Parcel Deviatoric
-		double gMic = ((LeukartRammMaterial) mat).getEdo();
+		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
-		Tensor aux1 = (dev.pijDOTpkl(dev)).scale2(gMic);
+		Tensor aux1 = (dev.pijDOTpkl(dev)).scale2(2.0 * gMIC);
 		// Product between Parcels Volumetric and Deviatoric
 		Tensor aux2 = aux0.add2(aux1);
 		Tensor secantTensor = aux2.scale2(1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
@@ -210,13 +210,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// Parcel Volumetric
-		double kMic = ((LeukartRammMaterial) mat).getEvo();
+		double kMIC = ((LeukartRammMaterial) mat).getEvo();
 		Tensor iVol = new Tensor(4);
-		Tensor aux0 = iVol.volumetricIdentity().scale2(kMic);
+		Tensor aux0 = iVol.volumetricIdentity().scale2(kMIC);
 		// Parcel Deviatoric
-		double gMic = ((LeukartRammMaterial) mat).getEdo();
+		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor iDev = new Tensor(4);
-		Tensor aux1 = iDev.deviatoricFourOrderTensor().scale2(gMic);
+		Tensor aux1 = iDev.deviatoricFourOrderTensor().scale2(2.0 * gMIC);
 		// Sum between Parcels Volumetric and Deviatoric
 		Tensor elasticTensor = aux0.add2(aux1);
 		return elasticTensor;

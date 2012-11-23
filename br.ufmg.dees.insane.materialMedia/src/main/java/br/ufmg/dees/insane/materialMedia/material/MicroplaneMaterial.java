@@ -32,13 +32,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since September 2007
- * @version 07/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public abstract class MicroplaneMaterial extends Material {
 
 	private static final long serialVersionUID = 1L;
-
-	/* The keys for the Map. */
 
 	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material. */
 	public static final String A1 = "a1";
@@ -108,14 +106,18 @@ public abstract class MicroplaneMaterial extends Material {
 	 * 
 	 * @return the initial volumetric elasticity module.
 	 */
-	public abstract double getEvo();
+	public double getEvo() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the initial deviatoric elasticity module.
 	 * 
 	 * @return the initial deviatoric elasticity module.
 	 */
-	public abstract double getEdo();
+	public double getEdo() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the initial tangential elasticity module.

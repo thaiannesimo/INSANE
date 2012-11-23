@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public class JuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** 
+	/**
 	 * Constructs one null JuEquivalentStrain for Constitutive Model based in Equivalent Strains.
 	 */
 	public JuVDEquivStrain() {
@@ -62,22 +62,27 @@ public class JuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		
-		Tensor aux1 = (eD.pDOTp(eD));
-		double aux2 = (3.0 * gMIC * aux1.getValue());
-		double aux3 = Math.sqrt(aux0 + aux2);
-		return aux3; // Implementing Unit Test
+		double tEd = eD.pDOTp(eD).getValue();
+
+		double aux1 = (3.0 * gMIC * tEd);
+		double aux2 = Math.sqrt(aux0 + aux1);
+		return aux2;
 	}
-	
+
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double kMIC = ((MicroplaneMaterial) mat).getEvo();
 		double eV = splitStrain.getElement(0);
-		
-		double aux0 = (3.0 * kMIC * eV);
-		double aux1 = this.getEquivalentStrain(splitStrain, mat);
-		double aux2 = aux0 / (2.0 * aux1);
-		return aux2; // Implementing Unit Test
+
+		double aux2 = 0.0;
+		if (eV == 0.0) {
+			aux2 = 0.0;
+		} else {
+			double aux0 = (3.0 * kMIC * eV);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			aux2 = aux0 / (2.0 * aux1);
+		}
+		return aux2;
 	}
 
 	/** {@inheritDoc} */
@@ -88,10 +93,16 @@ public class JuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		Tensor aux0 = eD.scale2(3.0 * gMIC);
-		
-		double aux1 = this.getEquivalentStrain(splitStrain, mat);
-		Tensor aux2 = aux0.scale2(1.0 / aux1);
-		return aux2; // Implementing Unit Test
+		double tEd = eD.pDOTp(eD).getValue();
+
+		Tensor aux2 = new Tensor(1);
+		if (tEd == 0.0) {
+			aux2.setZero();
+		} else {
+			Tensor aux0 = eD.scale2(3.0 * gMIC);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			aux2 = aux0.scale2(1.0 / aux1);
+		}
+		return aux2;
 	}
 }

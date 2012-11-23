@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** 
+	/**
 	 * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model based in Equivalent Strains.
 	 */
 	public ThermodynamicVDEquivStrain() {
@@ -62,21 +62,20 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		Tensor aux1 = (eD.pDOTp(eD));
-		double aux2 = (3.0 * gMIC * aux1.getValue());
+		double tEd = (eD.pDOTp(eD)).getValue();
 
-		double aux3 = Math.sqrt(aux0 + aux2);
-		return aux3; // Implementing Unit Test
+		double aux1 = (3.0 * gMIC * tEd);
+		double aux2 = (aux0 + aux1);
+		return aux2;
 	}
-	
+
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double kMIC = ((MicroplaneMaterial) mat).getEvo();
 
 		double eV = splitStrain.getElement(0);
 		double aux0 = (3.0 * kMIC * eV);
-		double aux2 = aux0;
-		return aux2; // Implementing Unit Test
+		return aux0;
 	}
 
 	/** {@inheritDoc} */
@@ -89,6 +88,6 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 		eD.setValue(3, splitStrain.getElement(3));
 
 		Tensor aux0 = eD.scale2(6.0 * gMIC);
-		return aux0; // Implementing Unit Test
+		return aux0;
 	}
 }

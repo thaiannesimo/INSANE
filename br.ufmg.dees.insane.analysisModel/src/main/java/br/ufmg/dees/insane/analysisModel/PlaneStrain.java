@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 06/05/2005
- * @version 21/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public class PlaneStrain extends Plane implements Serializable {
 
@@ -326,22 +326,22 @@ public class PlaneStrain extends Plane implements Serializable {
 
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
-//		s.setElement(0, 2, tensor.getElement(0, 1));
+		s.setElement(0, 2, tensor.getElement(0, 1));
 		s.setElement(0, 3, tensor.getElement(2, 2));
 
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
-//		s.setElement(1, 2, tensor.getElement(3, 4));
+		s.setElement(1, 2, tensor.getElement(3, 4));
 		s.setElement(1, 3, tensor.getElement(5, 5));
 
-//		s.setElement(2, 0, tensor.getElement(0, 3));
-//		s.setElement(2, 1, tensor.getElement(1, 4));
+		s.setElement(2, 0, tensor.getElement(0, 3));
+		s.setElement(2, 1, tensor.getElement(1, 4));
 		s.setElement(2, 2, tensor.getElement(0, 4));
-//		s.setElement(2, 3, tensor.getElement(2, 5));
+		s.setElement(2, 3, tensor.getElement(2, 5));
 
 		s.setElement(3, 0, tensor.getElement(6, 6));
 		s.setElement(3, 1, tensor.getElement(7, 7));
-//		s.setElement(3, 2, tensor.getElement(6, 7));
+		s.setElement(3, 2, tensor.getElement(6, 7));
 		s.setElement(3, 3, tensor.getElement(8, 8));
 
 		return s;

@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 13/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -123,9 +123,9 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		double eVo = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
-//		double eVo = 43750.000;
-		return eVo;
+		double kMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+//		double kMIC = 43750.000;
+		return kMIC;
 	}
 
 	/**
@@ -134,8 +134,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial deviatoric elasticity module.
 	 */
 	public double getEdo() {
-		double eDo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
-		return eDo;
+		double gMIC = this.getMaterialValues(Material.ELASTICITY) / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON)));
+		return gMIC;
 	}
 
 	/** {@inheritDoc} */
@@ -146,18 +146,14 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
 		pt.setElement(4, 4, (this.getShearModulus()));
-		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));
 		return pt;
 	}

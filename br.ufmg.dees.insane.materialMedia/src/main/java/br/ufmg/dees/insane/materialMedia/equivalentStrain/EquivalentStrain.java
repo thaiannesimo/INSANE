@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 07/11/2012, last modified November 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public abstract class EquivalentStrain implements Serializable {
 

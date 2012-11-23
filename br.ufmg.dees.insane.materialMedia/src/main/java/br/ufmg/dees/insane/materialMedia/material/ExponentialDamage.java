@@ -63,13 +63,13 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0 = "KAPPA_0";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_T = "KAPPA_0_T";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_C = "KAPPA_0_C";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_D = "KAPPA_0_D";
 
@@ -78,15 +78,15 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	public static final String ALPHA_T = "Aph_T";
 	public static final String ALPHA_C = "Aph_C";
 	public static final String ALPHA_D = "Aph_D";
-	
+
 	/** The tension stretch limit of this Material. */
 	public static final String BETHA = "BETHA";
-	
+
 	/** The tension stretch limit of this Material. */
 	public static final String BETHA_T = "BETHA_T";
-	
+
 	public static final String BETHA_C = "BETHA_C";
-	
+
 	public static final String BETHA_D = "BETHA_D";
 
 	/** The zero value of this Material. */
@@ -105,6 +105,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 	/**
 	 * Constructs a Concrete bilinear Material and sets its keys.
+	 * 
 	 * @param e0 e0
 	 * @param ni ni
 	 * @param ko ko
@@ -122,7 +123,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	public IMatrix getPt() {
 		return getPs();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt(IMatrix mat) {
@@ -157,7 +158,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 		return ps;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix mat) {
@@ -189,6 +190,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 	/**
 	 * Return an Specified secant material properties.
+	 * 
 	 * @param eps Equivalent Strain.
 	 * @return an Secant material properties
 	 */
@@ -220,6 +222,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 	/**
 	 * Return an Specified tangent material properties.
+	 * 
 	 * @param eps Equivalent Strain.
 	 * @return an Tangent material properties
 	 */
@@ -234,8 +237,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko))))
-						+ (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
 			}
 		}
 
@@ -249,7 +251,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 		return w;
 	}
-	
+
 	/** {@inheritDoc} */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		double w = 0;
@@ -306,6 +308,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 
 	/**
 	 * The method return the getZERO.
+	 * 
 	 * @return the zERO
 	 */
 	public static double getZERO() {

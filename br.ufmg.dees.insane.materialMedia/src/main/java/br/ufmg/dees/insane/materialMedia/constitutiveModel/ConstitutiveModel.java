@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
- * @version 22/10/2012, last modified October 2012
+ * @version 23/11/2012, last modified November 2012
  */
 public abstract class ConstitutiveModel {
 
@@ -576,7 +576,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		// Constitutive Models with Equivalent Strain
-		if ((constModel).equals("SLFMM_LeukartRamm_JuVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_JuVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_JuVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
