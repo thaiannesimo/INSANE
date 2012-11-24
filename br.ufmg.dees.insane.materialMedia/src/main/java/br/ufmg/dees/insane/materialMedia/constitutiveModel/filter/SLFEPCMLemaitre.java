@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * The Section 6.14 - Isotropic and Anisotropic Damage Law of Evolution (Lemaitre and Desmorat, 2001) - of the Handbook of Materials Behavior Models presents the  Lemaitre's parameters r and s to concrete.
  * The paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) presents the matrix scheme and the Newton-Raphson iteration.
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
- * @since 25/06/2012; last modified 21/11/2012
+ * @since 25/06/2012; last modified 23/11/2012
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
@@ -300,7 +300,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return Degradation function Q (damage surface)
 	 */
-	protected double getDamageFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected double getDamageFunctionQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 		double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R); 
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
@@ -832,9 +832,9 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		}
 		return dalpha;
 	}
-	
 
-	
+
+
 	/**
 	 * {@inheritDoc}
 	 * @throws Exception
@@ -843,12 +843,12 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		//		 this.unLoadLaw(e, am, mat, cv, previous); // 31/10
 
-//				IVector alpha = ((IVector) (cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA))); // 6 de setembro
-//				double[] dv = new double[1];
-//				dv[0] = alpha.getElement(alpha.getSize() - 1);
-//				IVector dam = new IVector(dv);
-//				cv.put(Degeneration.DAMAGE_VALUES, dam);
-//				cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, dam.getElement(0));
+		//				IVector alpha = ((IVector) (cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA))); // 6 de setembro
+		//				double[] dv = new double[1];
+		//				dv[0] = alpha.getElement(alpha.getSize() - 1);
+		//				IVector dam = new IVector(dv);
+		//				cv.put(Degeneration.DAMAGE_VALUES, dam);
+		//				cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, dam.getElement(0));
 
 		//		double[] dv = new double[1]; //  31/10
 		//		dv[0] = (Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE); 
@@ -874,54 +874,39 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 		// 1. Initializing the variables
 		int k = 0;
-		double dGamma = 0.0;
-		double d = new Double((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); //ou inicializa de 0?
+		//double dGamma = 0.0;
+		//double d = new Double((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); //>>> ou inicializa de 0?
 		//Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN)); //inicializar com def. elástica? Pois é a entrada do algoritmo
 		//IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
 
-		do { // Newton-Raphson
+		do { 
 			// 2. Checking the yielding condition and evaluating the residuals flow rule and the
 			// hardening law,computing the elastic stresses
-			// Elastic predictor. Given the strain and the state variables at tn, evaluate the elastic trial state
-					
-			
+			// Elastic predictor. Given the strain and the state variables at tn, evaluate the elastic trial state.
+
 			Tensor sigma = this.getStressTensor(e, am, mat, previous, cv);
 			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-					
-				
-			
-//			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-//			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-//			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain).scale((1.0 - d));
-//			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-			
-			
 
-								// computing hardening law
-								IVector q = this.getInternalVariables(am, mat, cv, previous);
-								cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
-								// computing the yielding condition
-								double f = this.getLoadingFunction(am, mat, cv, previous);
-								// computing the residual flow rule
-								IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
-			
-								// checking the convergence of the process
-								if (k == 0 && f <= tol) {
-									conv = true;
-									break;
-								} else {
-									conv = false;
-								}
-								if (k > maxIte) {
-									conv = false;
-									throw new ReturnNotAchieved(" Closest Point ");
-								}
-								if (Math.abs(f) <= tol && r.norm() <= tol) {
-									conv = true;
-									break;
-								} else {
-									conv = false;
-								}
+
+			// computing hardening law
+			IVector q = this.getInternalVariables(am, mat, cv, previous);
+			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
+			// computing the yielding condition
+			double f = this.getLoadingFunction(am, mat, cv, previous);
+			// computing the residual flow rule
+			//IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
+
+			// checking the convergence of the process and the plastic admissibility. Box 7.3, page 221. Neto et al. (2008).
+			if (k == 0 && f <= tol) {
+				conv = true;
+				break;
+			} else {
+				conv = false; // Go to plastic step. Apply return mapping - use Newton-Raphson algorithm to solve the return mapping non linear system
+			}
+			if (k > maxIte) {
+				conv = false;
+				throw new ReturnNotAchieved(" Return Mapping ");
+			}
 			//
 			//					// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of
 			//					// [A] matrix
@@ -1083,7 +1068,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 
-
 	//............................................
 	// Stress tensor's TRIAL volumetric part (p~). 
 	// 14/11/2012
@@ -1101,8 +1085,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double volStressTrial = mat.getMaterialValues(LemaitreMaterial.BULK_MODULUS) * this.getVolElasticStrainTrial(e, am, previous);
 		return volStressTrial;	
 	}
-	
-		
+
 
 	//............................................
 	// Stress tensor's TRIAL deviatoric part (s~). 
@@ -1120,7 +1103,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor devStressTrial = this.getDevElasticStrainTrial(e, am, previous).scale(mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS) * 2);
 		return devStressTrial;
 	}
-
 
 
 	//............................................
@@ -1143,6 +1125,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		return volStress;	// DANO
 	}
 
+
 	//............................................
 	// Stress tensor's deviatoric part (s). 
 	// 14/11/2012
@@ -1162,7 +1145,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor devStress = this.getDevStressTrial(e, am, mat, previous).scale(v1); //scale ou scale2
 		return devStress; //DANO E DGAMMA
 	}
-
 
 
 	//........................................
@@ -1188,14 +1170,54 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 	
-
-	//..........................................................................................
-	// Jacobian Matrix of the residuum functions 
-	// dm/dv (dGamma, D) = | drF/ddGamma   drF/dD  |
-	//                     | drdD/ddGamma  drdD/dD |
-	// 19/11/2012
-	//..........................................................................................
-
+	//........................................
+	// Loading Function
+	// 22/11/2012
+	//........................................	
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return f
+	 */
+	protected double getF(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
+		double dGamma = ((Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER));
+		double v1 = 1.0 / (1.0 - d); 
+		double p = ((IVector) cv.get(SLFEPCMLemaitre.INTERNAL_VARIABLES)).getElement(0); 
+		double q = this.getEffectiveElastTrial(am, mat, cv, previous);
+		double g = mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS);
+		double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING); 
+		double f = q - ((3 * g * dGamma) * v1) - s0 - p; 
+		return f; 
+	}
+	
+	
+	//........................................
+	// Damage Function
+	// 22/11/2012
+	//........................................	
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return f
+	 */
+	protected double getDamageFunction(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
+		double dprev = ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
+		double dGamma = ((Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER));
+		double v1 = 1.0 / (1.0 - d); 
+		double y2 = this.getY2(e, am, mat, previous, cv);
+		double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R); 
+		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S); 
+		double df = (d - dprev) - (dGamma * v1) * (Math.pow(y2 / r, s)); 
+		return df; 
+	}
+	
 	//..........................................................................................
 	// First partial derivative of F with respect to dGamma  FALTA dsigma/ddgamma
 	//..........................................................................................
@@ -1209,6 +1231,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double dfdgamma = (-3 * mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS)) / (1 - d);
 		return dfdgamma;
 	}
+
 
 	//..........................................................................................
 	// First partial derivative of F with respect to D
@@ -1249,6 +1272,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		return y2; 
 	}
 
+
 	//..........................................................................................
 	// First partial derivative of D with respect to dGamma
 	//..........................................................................................
@@ -1262,7 +1286,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected double getDdDgamma(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // verificar
-		double dGamma = 0.0; // verificar, tirar esse 0.0
+		double dGamma = 0.0; // verificar, tirar esse 0.0, buscar da chave
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
 		double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R);
 		double g = mat.getMaterialValues(LemaitreMaterial.SHEAR_MODULUS);
@@ -1272,7 +1296,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double dDdgamma = ((1 / v1) * Math.pow((y2 / r), s) + (dGamma / v1) * (s / r) * Math.pow((y2 / r), s - 1) * (((-(v1) * q) + 3 * g * dGamma) / Math.pow(v1, 2)));
 		return dDdgamma;
 	}
-
 
 
 	//..........................................................................................
@@ -1300,51 +1323,51 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 
-	//..........................................................................................
+	//............................................
 	// Jacobian Matrix of the residuum functions 
-	//..........................................................................................
+	//............................................
+	/**
+	 * @param e e
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return The Jacobian matrix - 22/11/2012
+	 */
+	protected IMatrix getJacobian(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IMatrix jacobian = new IMatrix(2, 2);
+		jacobian.setElement(0, 0, this.getDfDgamma(mat, cv));
+		jacobian.setElement(0, 1, this.getDfDD(mat, cv));
+		jacobian.setElement(1, 0, this.getDdDgamma(e, am, mat, previous, cv));
+		jacobian.setElement(1, 1, this.getDdDD(e, am, mat, previous, cv));
+		return jacobian;
 
-	//	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-	//		// compliance is the matrix that applied to the stress vector, returns the strain vector
-	//		// for plane stress:
-	//		//
-	//		// |     Exx    |   | (1/E)   -(Nu/E)   0  | |Sxx|
-	//		// |     Eyy    | = |-(Nu/E)   (1/E)    0  |*|Syy|
-	//		// |Gamxy = 2Exy|   |   0        0    (1/G)| |Sxy|
-	//		//
-	//		IMatrix compliance = am.getCompliance(mat.getPs());
-	//		// size = 4, for 2D problems and, size = 7, for 3D problems
-	//		int size = compliance.getNumCol() + d.getNumCol();
-	//
-	//		double dGamma = (Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
-	//		// d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
-	//		// where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-	//		//               -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-	//		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
-	//
-	//		IMatrix heissian = new IMatrix(size, size);
-	//		// First qudrant of matrix Inv[A] of step 3 in the
-	//		// general closest point algorithm - BOX 3.5, page 146
-	//		for (int i = 0; i < compliance.getNumRow(); i++) {
-	//			for (int j = 0; j < compliance.getNumCol(); j++) {
-	//				double delta = dGamma * d2fds2.getElement(i, j);
-	//				double value = compliance.getElement(i, j) + delta;
-	//				heissian.setElement(i, j, value);
-	//			}
-	//		}
-	//		// Fourth qudrant of matrix Inv[A] of step 3 in the
-	//		// general closest point algorithm - BOX 3.5, page 146
-	//		IMatrix aux = d.inverse();
-	//		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
-	//		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
-	//			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
-	//				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
-	//				heissian.setElement(i, j, value);
-	//			}
-	//		}
-	//
-	//		return heissian;
-	//	}
+	}
+
+	//......................................................
+	// Inverse of Jacobian Matrix of the residuum functions 
+	//......................................................
+	/**
+	 * @param e e 
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr >>> check
+	 * @return The inverse of Jacobian matrix - 22/11/2012
+	 */
+	protected IMatrix getJacobianInverse(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IMatrix j = this.getJacobian(e, am, mat, cv, previous);
+		j.scale2(1);
+		IMatrix jacobianInverse = new IMatrix(2, 2);
+		jacobianInverse.setElement(0, 0,  this.getDdDD(e, am, mat, previous, cv));
+		jacobianInverse.setElement(0, 1, -this.getDfDD(mat, cv));
+		jacobianInverse.setElement(1, 0, -this.getDdDgamma(e, am, mat, previous, cv));
+		jacobianInverse.setElement(1, 1, this.getDfDgamma(mat, cv));
+		double detJ = (this.getDfDgamma(mat, cv) * this.getDdDD(e, am, mat, previous, cv)) - (this.getDfDD(mat, cv) * this.getDdDgamma(e, am, mat, previous, cv));
+		jacobianInverse.scale(1 / detJ);
+		return jacobianInverse;
+
+	}
 
 
 
