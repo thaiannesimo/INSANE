@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
@@ -108,9 +107,9 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
-//		if (hsModulus < 0.0) {
-//			h.scale(-1.0);
-//		}
+		if (hsModulus < 0.0) {
+			h.scale(-1.0);
+		}
 		if (h.getElement(0, 0) != 0) {
 			h.setElement(0, 0, 1.0 / h.getElement(0, 0));
 		} else {
@@ -251,8 +250,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
 		// o metodo getYieldGradStress(...) tem que ser reduzido pelo
 		// getActiveInternalVariablesVector(...)
-		// para se coerente com o algoritmo de retorno em rela��o �s componentes de
-		// deforma��o.
+		// para se coerente com o algoritmo de retorno em relacao as componentes de
+		// deformacao.
 		// Sigma12 = G*Epsilon12
 		// Tau12 = G*Gamma12
 		// onde: Gamma12 = 2*Epsilon12
@@ -308,15 +307,15 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		// aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
 		
 		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-		if (am instanceof PlaneStress) {
-			Tensor p = new Tensor(4);
-			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-			p.setValue(3, 3, 3, 3, 2.0);
-			aux1 = p;
-		}
+//		if (am instanceof PlaneStress) {
+//			Tensor p = new Tensor(4);
+//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+//			p.setValue(3, 3, 3, 3, 2.0);
+//			aux1 = p;
+//		}
 
 		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
 		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
@@ -489,7 +488,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		// this.unLoadLaw(e, am, mat, cv, previous);
+		
 	}
 
 	/**

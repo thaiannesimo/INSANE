@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -63,8 +63,8 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		IMatrix r = am.reduceToMatrix(tangentOperator);
-		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
-			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(r);
@@ -87,15 +87,15 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor tangentOperator; 
 		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv)); 
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci como parâmetro o cpm, antes era null!!!
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci como parï¿½metro o cpm, antes era null!!!
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv); // Acresci como parâmetro o cpm, antes era null!!!
+		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv); // Acresci como parï¿½metro o cpm, antes era null!!!
 		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
 		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		IMatrix r = cpm.reduceToMatrix(tangentOperator);
-		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
-			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(r);

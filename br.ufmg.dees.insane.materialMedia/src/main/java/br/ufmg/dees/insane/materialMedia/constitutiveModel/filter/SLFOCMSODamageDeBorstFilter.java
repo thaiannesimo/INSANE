@@ -51,9 +51,6 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 
 	private static final long serialVersionUID = 1L;
 
-	/** The transformation matrix. */
-	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
-
 	/** The strain eigenvalues matrix. */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
@@ -238,12 +235,12 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		// Checking if starts cracking
 		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
-			previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, transMatrix);
+			previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
 		}
 
 //		 } else {
-//		 cv.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX,
-//		 previous.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+//		 cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX,
+//		 previous.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 //		
 //		 IMatrix aux = am.getActiveInternalVariablesTensor(e);
 //		 aux.trim(2, 2);
@@ -351,7 +348,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		previous.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
 		IMatrix itmp = new IMatrix(nIV, nIV);
 		itmp.setIdentity();
-		previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, itmp);
+		previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmp);
 		previous.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
 		previous.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, new Double(0.0));
 		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, new Double(0.0));
@@ -367,7 +364,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
 		IMatrix itmc = new IMatrix(nIV, nIV);
 		itmc.setIdentity();
-		cv.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, itmc);
+		cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmc);
 		cv.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, new Double(0.0));
 		cv.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, new Double(0.0));
 		cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
@@ -386,7 +383,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		previous.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, cv.get(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES));
 		previous.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, cv.get(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS));
 		previous.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, cv.get(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN));
-		previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 		previous.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.IS_DAMAGE));
 		previous.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE));
 		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.TDAMAGE));
@@ -435,7 +432,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		// Checking if starts cracking
 		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
-			previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, transMatrix);
+			previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
 		}
 
 		// Computing the history variable.
@@ -562,7 +559,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		ev.transpose();
 
 		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
-		cv.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, transMatrix);
+		cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
 
 		double eqvStrain = 0.0;
 		eqvStrain = this.getEquivalentStrain(strainEigenvalues);
@@ -574,7 +571,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		// Checking if starts cracking
 		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
-			previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+			previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 		}
 
 		// Computing the history variable.

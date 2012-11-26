@@ -140,8 +140,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
 		IMatrix c = am.reduceToMatrix(secantOperator);
-		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
-			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(c);

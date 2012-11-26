@@ -44,6 +44,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** The transformation matrix. */
+	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
 
 	public static final double ZERO = 0.000000001;
 	private boolean isSymmetrized = false;
