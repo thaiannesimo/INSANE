@@ -30,9 +30,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a new TensorTest.
+ * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 20/07/2012
- * @version 18/10/2012, last modified October 2012
+ * @version 25/11/2012, last modified November 2012
  */
 public class TensorTestNew extends TestCase {
 
@@ -117,12 +118,10 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j & k == l & j == k) {
 							assertEquals("error", 1.0, tensor4Test.symmetricIdentity().getValue(i, j, k, l), 0.0);
-						} else {
-							if (i == k & j == l | i == l & j == k) {
+						} else if (i == k & j == l | i == l & j == k) {
 								assertEquals("error", 1.0 / 2.0, tensor4Test.symmetricIdentity().getValue(i, j, k, l), 0.0);
 							} else {
 								assertEquals("error", 0.0, tensor4Test.symmetricIdentity().getValue(i, j, k, l), 0.0);
-							}
 						}
 					}
 				}
@@ -140,14 +139,10 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j & k == l & j == k) {
 							assertEquals("error", 1.0 / 3.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
-						} else {
-							if (j != k & i == j & k == l) {
+						} else if (j != k & i == j & k == l) {
 								assertEquals("error", 1.0 / 3.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
 							} else {
-//								if (i != j | k != l | j != k | i != l) {
 									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
-//								}
-							}
 						}
 					}
 				}
@@ -165,16 +160,12 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j && k == l && j == k) {
 							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.001);
-						} else {
-							if (i == j && k == l && j != k) {
+						} else if (i == j && k == l && j != k) {
 								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.001);
-							} else {
-								if (i == k && j == l || i == l && j == k) {
+							} else if (i == k && j == l || i == l && j == k) {
 									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.001);
 								} else {
 									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
-								}
-							}
 						}
 					}
 				}
@@ -184,6 +175,94 @@ public class TensorTestNew extends TestCase {
 
 
 	// Begin of the new methods performed by Wolenski!
+	
+	// -----------------------Ver!!!!!!!
+	/**
+	 * Unit test (ijSUMij) for tensorial product between...
+	 */
+	public void testTensorijSUMij() {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				if (i == j) {
+					assertEquals("error", 3.0, t2Test.ijSUMij(t2Test2).getValue(i, j), 0.0);
+				} else if (i != j) {
+					assertEquals("error", 1.0, t2Test.ijSUMij(t2Test2).getValue(i, j), 0.0);
+				}
+			}
+		}
+	}
+	/**
+	 * Unit test (ijklSUMijkl) for tensorial product between...
+	 */
+	public void testTensorijklSUMijkl() {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						assertEquals("error", 2.0, t4Test.ijklSUMijkl(t4Test).getValue(i, j, k, l), 0.0);
+					}
+				}
+			}
+		}
+	}
+	/**
+	 * Unit test (ijklVEC) for tensorial product between...
+	 */
+	public void testTensorijklVEC() {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						assertEquals("error", 2.0, t4Test.ijklVEC(2.0 * 1.0).getValue(i, j, k, l), 0.0);
+					}
+				}
+			}
+		}
+	}
+	/**
+	 * Unit test (ijVEC) for tensorial product between...
+	 */
+	public void testTensorpijVEC() {
+		for (int p = 1; p <= 3; p++) {
+			for (int i = 1; i <= 3; i++) {
+				for (int j = 1; j <= 3; j++) {
+					if (p == i & i == j) {
+						assertEquals("error", 4.0, t3Test2.pijVEC(2.0 * 1.0).getValue(p, i, j), 0.0);
+					} else {
+						if (p != i & i != j) {
+							assertEquals("error", 0.0, t3Test2.pijVEC(3.0).getValue(p, i, j), 0.0);
+						}
+					}
+				}
+			}
+		}
+	}
+	/**
+	 * Unit test (ijVEC) for tensorial product between...
+	 */
+	public void testTensorijVEC() {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				if (i == j) {
+					assertEquals("error", 8.0, t2Test2.ijVEC(2.0 * 2.0).getValue(i, j), 0.0);
+				} else {
+					if (i != j) {
+						assertEquals("error", 0.0, t2Test2.ijVEC(3.0).getValue(i, j), 0.0);
+					}
+				}
+			}
+		}
+	}
+	/**
+	 * Unit test (iVEC) for tensorial product between...
+	 */
+	public void testTensoriVEC() {
+		for (int i = 1; i <= 3; i++) {
+			assertEquals("error", 6.0, t1Test.iVEC(2.0 * 3.0).getValue(i), 0.0);
+		}
+	}
+	// -----------------------Ver!!!!!!!
+
 	/**
 	 * Unit test (pijDOTpkl) for contraction between a third order tensor with another third order tensor, resulting in a fourth order tensor.
 	 */
@@ -195,16 +274,12 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j & k == l & j == k) {
 							assertEquals("error", 6.0, result.getValue(i, j, k, l), 0.0);
-						} else {
-							if (i == j & k == l & j != k) {
+						} else if (i == j & k == l & j != k) {
 								assertEquals("error", 6.0, result.getValue(i, j, k, l), 0.0);
-							} else {
-								if (k == l & i != j) {
+							} else if (k == l & i != j) {
 									assertEquals("error", 6.0, result.getValue(i, j, k, l), 0.0);
 								} else {
 									assertEquals("error", 0.0, result.getValue(i, j, k, l), 0.0);
-								}
-							}
 						}
 					}
 				}
@@ -221,10 +296,8 @@ public class TensorTestNew extends TestCase {
 			for (int j = 1; j <= 3; j++) {
 				if (i == j) {
 					assertEquals("error", 6.0, result.getValue(i, j), 0.0);
-				} else {
-					if (i != j) {
+				} else if (i != j) {
 						assertEquals("error", 0.0, result.getValue(i, j), 0.0);
-					}
 				}
 			}
 		}
@@ -240,7 +313,7 @@ public class TensorTestNew extends TestCase {
 				for (int l = 1; l <= 3; l++) {
 					if (j == k & k == l & j == l) {
 						assertEquals("error", 3.0, result.getValue(j, k, l), 0.0);
-					} else {				
+					} else {
 						assertEquals("error", 3.0, result.getValue(j, k, l), 0.0);
 					}
 				}
@@ -257,9 +330,9 @@ public class TensorTestNew extends TestCase {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
 					if (i == j & j == k & i == k) {
-						assertEquals("error", 3.0, result.getValue(i, j, k), 0.0);
+						assertEquals("error", 3.0, result.getValue(k, i, j), 0.0);
 					} else {
-						assertEquals("error", 3.0, result.getValue(i, j, k), 0.0);
+						assertEquals("error", 3.0, result.getValue(k, i, j), 0.0);
 					}
 				}
 			}
@@ -302,23 +375,18 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j & k == l & j == k) {
 							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
-						} else {
-							if (i == j & k == l & j != k) {
+						} else if (i == j & k == l & j != k) {
 								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
-							} else {
-								if (i == k & j == l | i == l & j == k) {
+							} else if (i == k & j == l | i == l & j == k) {
 									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
 								} else {
 									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
-								}
-							}
 						}
 					}
 				}
 			}
 		}
 	}
-	
 	// End of the new methods performed by Wolenski!
 	
 	/**
@@ -333,10 +401,8 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j && k == l) {
 							assertEquals("error", result1.getValue(i, j, k, l), result2.getValue(i, j, k, l), 0.0);
-						} else {
-							if (i != j && k != l) {
+						} else if (i != j && k != l) {
 								assertEquals("error", result1.getValue(i, j, k, l), result2.getValue(i, j, k, l), 0.0);
-							}
 						}
 					}
 				}
@@ -355,10 +421,8 @@ public class TensorTestNew extends TestCase {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j && k == l) {
 							assertEquals("error", 2.0, result.getValue(i, j, k, l), 0.0);
-						} else {
-							if (i != j && k != l) {
+						} else if (i != j && k != l) {
 								assertEquals("error", 0.0, result.getValue(i, j, k, l), 0.0);							
-							}
 						}
 					}
 				}

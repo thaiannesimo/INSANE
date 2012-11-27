@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 23/11/2012, last modified November 2012
+ * @version 27/11/2012, last modified November 2012
  */
 public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -58,9 +58,9 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
-		double aux1 = (6.0 * tEd);
+		double tEd = (eD.pDOTp(eD)).getValue();
 
+		double aux1 = (6.0 * tEd);
 		double aux2 = Math.sqrt(aux0 + aux1);
 		return aux2;
 	}
@@ -68,7 +68,6 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double eV = splitStrain.getElement(0);
-		
 		double aux2 = 0.0;
 		if (eV == 0.0) {
 			aux2 = 0.0;
@@ -86,15 +85,15 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
+		double tEd = (eD.pDOTp(eD)).getValue();
 
 		Tensor aux2 = new Tensor(1);
 		if (tEd == 0.0) {
 			aux2.setZero();
 		} else {
-			Tensor aux0 = eD.scale2(6.0);
+			Tensor aux0 = eD.scale(6.0);
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
-			aux2 = aux0.scale2(1.0 / aux1);
+			aux2 = aux0.scale(1.0 / aux1);
 		}
 		return aux2;
 	}

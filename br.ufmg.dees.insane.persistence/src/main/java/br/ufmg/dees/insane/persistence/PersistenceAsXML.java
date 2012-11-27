@@ -2755,7 +2755,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	 * @return The damage law.
 	 */
 	private DamageLaw getDamageLaw(String ns, OMElement xmlElement) {
-		DamageLaw dl = null;
+		DamageLaw dl = null;		
 		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponential")) {
 			dl = new DamageLawExponential();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialGeers")) {
@@ -2770,8 +2770,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			dl = new DamageLawBiLinear();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotential")) {
 			dl = new DamageLawPotential();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotentialSimplified")) {
-			dl = new DamageLawPotentialSimplified();
 		}
 		return dl;
 	}

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 23/11/2012, last modified November 2012
+ * @version 27/11/2012, last modified November 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -61,7 +61,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
+		double tEd = (eD.pDOTp(eD)).getValue();
 
 		double aux1 = 6.0 * gMIC * tEd;
 		double aux2 = Math.sqrt(aux1 + aux0);
@@ -71,8 +71,8 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double kMIC = ((MicroplaneMaterial) mat).getEvo();
+		
 		double eV = splitStrain.getElement(0);
-
 		double aux2 = 0.0;
 		if (eV == 0.0) {
 			aux2 = 0.0;
@@ -87,19 +87,23 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
 		double gMIC = ((MicroplaneMaterial) mat).getEdo();
+		
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
-
+		double tEd = (eD.pDOTp(eD)).getValue();
+		
 		Tensor aux2 = new Tensor(1);
 		if (tEd == 0.0) {
 			aux2.setZero();
 		} else {
-			Tensor aux0 = eD.scale(6.0 * gMIC);
+//			Tensor aux0 = eD.scale(6.0 * gMIC);
+			Tensor aux0 = eD.iVEC(6.0 * gMIC);
+
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
-			aux2 = aux0.scale(1.0 / aux1);
+//			aux2 = aux0.scale(1.0 / aux1);
+			aux2 = aux0.iVEC(1.0 / aux1);
 		}
 		return aux2;
 	}

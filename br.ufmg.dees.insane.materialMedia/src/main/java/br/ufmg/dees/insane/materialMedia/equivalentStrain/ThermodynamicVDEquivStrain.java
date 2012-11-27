@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 23/11/2012, last modified November 2012
+ * @version 27/11/2012, last modified November 2012
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -87,7 +87,7 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 
-		Tensor aux0 = eD.scale2(6.0 * gMIC);
+		Tensor aux0 = eD.scale(6.0 * gMIC);
 		return aux0;
 	}
 }

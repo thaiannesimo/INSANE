@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 23/11/2012, last modified November 2012
+ * @version 27/11/2012, last modified November 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -88,7 +88,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
+		double tEd = (eD.pDOTp(eD)).getValue();
 
 		double aux2 = 1.5 * k2 * tEd;
 		double aux3 = aux0 + Math.sqrt(aux1 + aux2);
@@ -100,24 +100,13 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		double k0k1 = this.getk0k1(mat);
 
 		double eV = splitStrain.getElement(0);
-		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitStrain.getElement(1));
-		eD.setValue(2, splitStrain.getElement(2));
-		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
-
 		double aux3 = 0.0;
 		if (eV == 0.0) {
 			aux3 = 3.0 * k0k1;
-		} else if (eV > 0.0 & tEd == 0.0) {
-			double aux0 = 3.0 * k0k1;
-			double aux1 = aux0 * aux0 * eV;
-			double aux2 = aux1 * eV;
-			aux3 = aux0 + (aux1 / Math.sqrt(aux2));
 		} else {
 			double aux0 = 3.0 * k0k1;
 			double aux1 = aux0 * aux0 * eV;
-			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (3.0 * k0k1 * eV);
+			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (aux0 * eV);
 			aux3 = aux0 + (aux1 / aux2);
 		}
 		return aux3;
@@ -133,15 +122,18 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = eD.pDOTp(eD).getValue();
+		double tEd = (eD.pDOTp(eD)).getValue();
 
 		Tensor aux3 = new Tensor(1);
-		if (tEd == 0.0 || eV == 0.0) {
+		if (tEd == 0.0) {
 			aux3.setZero();
 		} else {
-			Tensor aux1 = eD.scale2(3.0 * k2);
-			double aux2 = this.getEquivalentStrain(splitStrain, mat) - 3.0 * k0k1 * eV;
-			aux3 = aux1.scale2(1.0 / (2.0 * aux2));
+//			Tensor aux1 = eD.scale(3.0 * k2);
+			Tensor aux1 = eD.iVEC(3.0 * k2);
+
+			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (3.0 * k0k1 * eV);
+//			aux3 = aux1.scale(1.0 / (2.0 * aux2));
+			aux3 = aux1.iVEC(1.0 / (2.0 * aux2));
 		}
 		return aux3;
 	}

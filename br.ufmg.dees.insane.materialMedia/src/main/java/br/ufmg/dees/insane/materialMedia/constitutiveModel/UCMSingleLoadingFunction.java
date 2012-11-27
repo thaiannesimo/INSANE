@@ -129,7 +129,9 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
 		Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
+//		Tensor deltaL = new Tensor(delta.ijklVEC(hardSoft));
 		Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
+//		Tensor tangentOperator = new Tensor(secantOperator.ijklSUMijkl(deltaL));
 		return tangentOperator;
 	}
 

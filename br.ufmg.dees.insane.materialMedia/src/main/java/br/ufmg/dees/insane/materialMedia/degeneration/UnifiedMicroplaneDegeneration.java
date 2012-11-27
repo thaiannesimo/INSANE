@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 23/11/2012, last modified November 2012
+ * @version 27/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -187,10 +187,14 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.scale2(mp.getWgt());
+			Tensor aux2 = aux1.scale(mp.getWgt());
+//			Tensor aux2 = aux1.ijklVEC(mp.getWgt());
+
 			aux.add(aux2);
+//			aux.ijklSUMijklVoid(aux2);
 		}
-		Tensor aux3 = aux.scale2(factor);
+		Tensor aux3 = aux.scale(factor);
+//		Tensor aux3 = aux.ijklVEC(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return cs;
@@ -207,10 +211,12 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			Tensor aux1 = mp.getCm().mountCtTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.scale2(mp.getWgt());
+			Tensor aux2 = aux1.scale(mp.getWgt());
+//			Tensor aux2 = aux1.ijklVEC(mp.getWgt());
 			aux.add(aux2);
 		}
-		Tensor aux3 = aux.scale2(factor);
+		Tensor aux3 = aux.scale(factor);
+//		Tensor aux3 = aux.ijklVEC(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return ct;
