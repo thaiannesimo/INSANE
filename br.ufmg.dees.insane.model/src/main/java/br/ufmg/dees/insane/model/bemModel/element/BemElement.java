@@ -254,7 +254,7 @@ public class BemElement extends ParametricElement {
 		String sing = null;
 
 		switch (nNaturalCoords) {
-		case 0: // (* Singular integration not defined for punctual elements. *)
+		case 0: // (* Singular integration not defined for one node elements. *)
 			break;
 		case 1:
 			switch (order) {
@@ -265,7 +265,7 @@ public class BemElement extends ParametricElement {
 			break;
 		case 2:
 			switch (order) {
-			case 1: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break; // Yet to check correct placement.
+			case 1: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break; // yet to check!
 			case 2: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break;
 			case 3: sing = BemSingularIntegrator.STRONGLY_SINGULAR; break;
 			default: throw new UnsupportedOperationException("Undefined type of singularity.");
@@ -986,7 +986,7 @@ public class BemElement extends ParametricElement {
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
 			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
+			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
 		}
 		
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {

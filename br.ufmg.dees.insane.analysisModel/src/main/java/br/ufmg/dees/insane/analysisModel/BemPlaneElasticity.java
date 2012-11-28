@@ -189,7 +189,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(2, 2, 0.5);
 		coefficients.setElement(2, 3, 0.0);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -365,17 +365,17 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
-		coefficients.setElement(0, 0, -n1 * n1 * (1 - dc1 * n0 * n0) + 1.0);
+		coefficients.setElement(0, 0, -n1 * n1 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(0, 1, -n1 * n1 * (1 - dc1 * n1 * n1));
-		coefficients.setElement(0, 2, -2.0 * n1 * n1 * (-dc1 * n0 * n1));	
+		coefficients.setElement(0, 2, -2.0 * n1 * n1 * (-dc1 * n0 * n1));
 
 		coefficients.setElement(1, 0, -n0 * n0 * (1 - dc1 * n0 * n0));
-		coefficients.setElement(1, 1, -n0 * n0 * (1 - dc1 * n1 * n1) + 1.0);
+		coefficients.setElement(1, 1, -n0 * n0 * (1 - dc1 * n1 * n1));
 		coefficients.setElement(1, 2, -2.0 * n0 * n0 * (-dc1 * n0 * n1));
 
 		coefficients.setElement(2, 0, n0 * n1 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(2, 1, n0 * n1 * (1 - dc1 * n1 * n1));
-		coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1) + 1.0);
+		coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1));
 
 		return coefficients;
 

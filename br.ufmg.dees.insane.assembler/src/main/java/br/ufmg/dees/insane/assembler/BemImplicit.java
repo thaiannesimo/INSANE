@@ -211,21 +211,21 @@ public class BemImplicit extends BemAssembler {
 	/** @return A IMatrix.
 	 * @throws Exception */
 	public IMatrix getIncrementalCuu() throws Exception {
-		
+
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
 		if (pd.getSecondBIEVariableLabel().equals(Degeneration.DIVAR)) {
-			
+
 			IMatrix mC = getmC();
-			
+
 			IMatrix mDSDE = getmdSde();
-			
+
 			IMatrix mMs = getmMs();
-			
+
 			IMatrix c = mC.sub2(mMs.mul2(mC.sub2(mDSDE)));
 
 			return c.scale2(-1.0);
-			
+
 		} else if (pd.getSecondBIEVariableLabel().equals(Degeneration.IVAR)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
@@ -291,9 +291,9 @@ public class BemImplicit extends BemAssembler {
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
 		if (pd.getSecondBIEVariableLabel().equals(Degeneration.DIVAR)) {
-			
+
 			IMatrix mC = getmC();
-			
+
 			IVector vDEn = getDEn();
 
 			IVector vSo = getSo();
@@ -305,7 +305,7 @@ public class BemImplicit extends BemAssembler {
 			fp.scale(-1.0);
 
 			return fp;
-			
+
 		} else if (pd.getSecondBIEVariableLabel().equals(Degeneration.IVAR)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
@@ -618,6 +618,7 @@ public class BemImplicit extends BemAssembler {
 	public void assembleFirstBIETermsInMatricesForDomainNodes(BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, IMatrix mAidisp, IMatrix mBidisp, IMatrix mQidisp) {
 
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+		ArrayList<Integer> ccpDIVEquations = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 
 		// (* 'nbn' = the nearest boundary node from 'ccp'. If 'ccp' is a boundary node, 'nbn' = 'ccp'. *)
 		BemNode nbn = ((BemModel) getModel()).getNearestBoundaryNode(ccp);
@@ -716,13 +717,9 @@ public class BemImplicit extends BemAssembler {
 
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 
-					ElementNode cen = element.getIncidence().get(i);
-					ArrayList<Integer> cenDIVEquations = cen.getNodeValues(ElementNode.DIVEQUATIONS).getIntPointValue();
-
-					for (int r = 0; r < cenDIVEquations.size(); r++) {
-
+					for (int r = 0; r < ccpDIVEquations.size(); r++) {
 						for (int k = 0; k < ccpEquations.size(); k++) {
-							mQidisp.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mRijk.getElement(k, cenDIVEquations.size() * i + r));
+							mQidisp.addElement(ccpEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mRijk.getElement(k, ccpDIVEquations.size() * i + r));
 						}
 
 					}
@@ -963,7 +960,6 @@ public class BemImplicit extends BemAssembler {
 					ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 					for (int r = 0; r < cenExpEquations.size(); r++) {
-
 						for (int k = 0; k < ccpDIVEquations.size(); k++) {
 							mBs.addElement(ccpDIVEquations.get(k) - 1, cenExpEquations.get(r) - 1, mVeijkl.getElement(k, cenExpEquations.size() * i + r));								
 						}
@@ -979,13 +975,9 @@ public class BemImplicit extends BemAssembler {
 
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 
-					ElementNode cen = element.getIncidence().get(i);
-					ArrayList<Integer> cenDIVEquations = cen.getNodeValues(ElementNode.DIVEQUATIONS).getIntPointValue();
-
-					for (int r = 0; r < cenDIVEquations.size(); r++) {
-
+					for (int r = 0; r < ccpDIVEquations.size(); r++) {
 						for (int k = 0; k < ccpDIVEquations.size(); k++) {
-							mQs.addElement(ccpDIVEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mVeijkl.getElement(k, cenDIVEquations.size() * i + r));								
+							mQs.addElement(ccpDIVEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mVeijkl.getElement(k, ccpDIVEquations.size() * i + r));								
 						}
 					}
 				}
@@ -1081,6 +1073,50 @@ public class BemImplicit extends BemAssembler {
 							mAs.addElement(ccpDIVEquations.get(i) - 1, nbenalphaEqs.get(r) - 1, coefficient);
 						}
 					}
+				}
+			}
+		}
+
+		// -------------------------------------------------------------
+		// RECOVERY DUE PRESCRIBED FIELD
+		// -------------------------------------------------------------
+
+		IVector vNormal = new IVector(ccpDoF);
+		for (int i = 0; i < ccpElements.size(); i++) {
+			vNormal.add(ccpElements.get(i).getNodeNormal(ccp));
+		}
+		vNormal.scale(1.0 / vNormal.norm());
+
+		ArrayList<BemElement> ccpDomainElements = ((BemModel) getModel()).getNodeInternalElements(ccp);
+		for (int eln = 0; eln < ccpDomainElements.size(); eln++) {
+			BemElement element = ccpDomainElements.get(eln);
+			if (element.isActive()) {
+
+				if (element.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || element.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+
+					IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, vNormal);
+
+					ElementNode ccpElementNode = element.getIncidence().get(element.whichNode(ccp));
+					ArrayList<Integer> ccpExpEquations = ccpElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+
+					for (int r = 0; r < ccpExpEquations.size(); r++) {
+						for (int k = 0; k < ccpDIVEquations.size(); k++) {
+							mBs.addElement(ccpDIVEquations.get(k) - 1, ccpExpEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+						}
+					}
+				}
+
+
+				if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+
+					IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, vNormal);
+
+					for (int r = 0; r < ccpDIVEquations.size(); r++) {
+						for (int k = 0; k < ccpDIVEquations.size(); k++) {
+							mQs.addElement(ccpDIVEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+						}
+					}
+
 				}
 			}
 		}

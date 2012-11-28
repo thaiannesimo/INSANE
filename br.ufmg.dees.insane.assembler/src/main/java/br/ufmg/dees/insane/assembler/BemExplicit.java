@@ -301,7 +301,7 @@ public class BemExplicit extends BemAssembler {
 		IVector recovered  = new IVector(nSBVar);
 		IMatrix mRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBIETMatrix(ccp, am);
 		recovered.add(mRecoveryT.mul(dGrad));
-
+		
 		//---------------------------------------------------
 		// NON-LINEAR FORMULATION FREE TERM
 		//---------------------------------------------------
