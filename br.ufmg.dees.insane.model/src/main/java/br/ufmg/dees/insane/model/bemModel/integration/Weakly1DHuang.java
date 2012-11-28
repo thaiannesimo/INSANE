@@ -48,11 +48,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 
 		// (*  Q. Huang and T. A. Cruse. Some notes on singular integral techniques in boundary
 		// element analysis.  International Journal for Numerical Methods in Engineering, 1993. *)
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-		IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
-		int iIntegrationOrder = 12;
-
+		
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
@@ -74,85 +70,62 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 		// (* Region I and Region II: *)
 		for (int region = 0; region < 2; region++) {
 			
-			if ((region == 0 && (iSingularNode != 0 || d1 < 1.0)) || (region == 1 && (iSingularNode != 1 || d2 < 1.0))) {
-			
-				int logRSign = 1;
-				if (region == 0) { logRSign = -1; }
+			if ((region == 0 && (iSingularNode != 0 || d1 < 1.0)) || (region == 1 && (iSingularNode != 1 || d2 < 1.0))) {				
+				
+				IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+				int iIntegrationOrderReg = 25;
 
-				for (int k = 0; k < iIntegrationOrder; k++) {
+				for (int k = 0; k < iIntegrationOrderReg; k++) {
 
-					double gaussCoord = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-					double logGaussCoord = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
+					double gaussCoord = iGaussIntegrationPoints.getCoord(iIntegrationOrderReg - 1, k);
 
 					// (* Transformations for the regular part:  *)
 					double[] xiDueXiBar = new double[1];
 					double jacXiXiBar;
 					double etaDueXiXiBar;
 
-					// (* Transformations for the singular part:  *)
-					double[] xiDueEta = new double[1];
-					double jacXiEta;
-
 					switch (iSingularNode) {
 					case 0:
 						switch (region) {						
-						case 0:
-							// (* Transformations for Region I with collocation point at node 1: *)
+						case 0: // (* Transformations for Region I with collocation point at node 1: *)
 							xiDueXiBar[0] = (-(d1 + 1.0) / 2.0) + gaussCoord * ((1.0 - d1) / 2.0);			
 							jacXiXiBar = (1.0 - d1) / 2.0;
 							etaDueXiXiBar = -(xiDueXiBar[0] + d1) / (1.0 - d1);
-							xiDueEta[0] = -d1 - logGaussCoord * (1.0 - d1);					
-							jacXiEta = -(1.0 - d1);
 							break;							
-						case 1:
-							// (* Transformations for Region II with collocation point at node 1: *)
+						case 1: // (* Transformations for Region II with collocation point at node 1: *)
 							xiDueXiBar[0] = (-(d1 - 1.0) / 2.0) + gaussCoord * ((1.0 + d1) / 2.0);		
 							jacXiXiBar = (1.0 + d1) / 2.0;
 							etaDueXiXiBar = (xiDueXiBar[0] + d1) / (1.0 + d1);
-							xiDueEta[0] = -d1 + logGaussCoord * (1.0 + d1);			
-							jacXiEta = 1.0 + d1;							
 							break;							
 						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");
 						}
 						break;						
 					case 1:
 						switch (region) {						
-						case 0:
-							// (* Transformations for Region I with collocation point at node 2: *)
+						case 0: // (* Transformations for Region I with collocation point at node 2: *)
 							xiDueXiBar[0] = ((d2 - 1.0) / 2.0) + gaussCoord * ((1.0 + d2) / 2.0);
 							jacXiXiBar = (1.0 + d2) / 2.0;
 							etaDueXiXiBar = -(xiDueXiBar[0] - d2) / (1.0 + d2);
-							xiDueEta[0] = d2 - logGaussCoord * (1.0 + d2);
-							jacXiEta = -(1.0 + d2);
 							break;							
-						case 1:
-							// (* Transformations for Region II with collocation point at node 2: *)
+						case 1: // (* Transformations for Region II with collocation point at node 2: *)
 							xiDueXiBar[0] = ((d2 + 1.0) / 2.0) + gaussCoord * ((1.0 - d2) / 2.0);
 							jacXiXiBar = (1.0 - d2) / 2.0;
 							etaDueXiXiBar = (xiDueXiBar[0] - d2) / (1.0 - d2);
-							xiDueEta[0] = d2 + logGaussCoord * (1.0 - d2);
-							jacXiEta = 1.0 - d2;							
 							break;
 						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");
 						}
 						break;						
 					case 2:
 						switch (region) {						
-						case 0:
-							// (* Transformations for Region I with collocation point at node 3: *)
+						case 0: // (* Transformations for Region I with collocation point at node 3: *)
 							xiDueXiBar[0] = (1.0 / 2.0) * (gaussCoord - 1.0);
 							jacXiXiBar = 1.0 / 2.0;
 							etaDueXiXiBar = -xiDueXiBar[0];
-							xiDueEta[0] = -logGaussCoord;
-							jacXiEta = -1.0;
 							break;				
-						case 1:
-							// (* Transformations for Region II with collocation point at node 3: *)
+						case 1: // (* Transformations for Region II with collocation point at node 3: *)
 							xiDueXiBar[0] = (1.0 / 2.0) * (gaussCoord + 1.0);
 							jacXiXiBar = 1.0 / 2.0;							
-							etaDueXiXiBar = xiDueXiBar[0];							
-							xiDueEta[0] = logGaussCoord;
-							jacXiEta = 1.0;							
+							etaDueXiXiBar = xiDueXiBar[0];	
 							break;
 						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");							
 						}
@@ -167,7 +140,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 					IVector shapeFunctionR = shape.getShapeFunction(xiDueXiBar, cartesianNodalCoordsMatrix, lb);
 					IMatrix derivedShapeFunctionR = shape.getDerivedShapeFunction(xiDueXiBar, cartesianNodalCoordsMatrix, lb);
 					IPoint3d cartesianGaussPointR = new IPoint3d(e.getCartesianPointCoords(xiDueXiBar, lb).toDoubleArray());
-					double weightR = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+					double weightR = iGaussIntegrationPoints.getWeight(iIntegrationOrderReg - 1, k);
 					double jacR1 = analysisModel.getJacobianTransformation(derivedShapeFunctionR, cartesianNodalCoordsMatrix);
 					IVector vNormalR = e.getNormal(derivedShapeFunctionR, cartesianNodalCoordsMatrix);
 
@@ -181,6 +154,65 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 						IMatrix scaledRegKernelR = kernelR.scale2(shapeFunctionR.getElement(i) * jacR1 * jacXiXiBar * weightR);					
 						coefficients.add(scaledRegKernelR, 0, i * numCol);
 					}
+					
+				}
+				
+				int logRSign = 1;
+				if (region == 0) { logRSign = -1; }
+				
+				IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
+				int iIntegrationOrderLog = 12;
+				
+				for (int k = 0; k < iIntegrationOrderLog; k++) {
+
+					double logGaussCoord = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrderLog - 1, k);
+
+					// (* Transformations for the singular part:  *)
+					double[] xiDueEta = new double[1];
+					double jacXiEta;
+
+					switch (iSingularNode) {
+					case 0:
+						switch (region) {						
+						case 0: // (* Transformations for Region I with collocation point at node 1: *)
+							xiDueEta[0] = -d1 - logGaussCoord * (1.0 - d1);					
+							jacXiEta = -(1.0 - d1);
+							break;							
+						case 1: // (* Transformations for Region II with collocation point at node 1: *)
+							xiDueEta[0] = -d1 + logGaussCoord * (1.0 + d1);			
+							jacXiEta = 1.0 + d1;							
+							break;							
+						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");
+						}
+						break;
+					case 1:
+						switch (region) {						
+						case 0: // (* Transformations for Region I with collocation point at node 2: *)
+							xiDueEta[0] = d2 - logGaussCoord * (1.0 + d2);
+							jacXiEta = -(1.0 + d2);
+							break;							
+						case 1: // (* Transformations for Region II with collocation point at node 2: *)
+							xiDueEta[0] = d2 + logGaussCoord * (1.0 - d2);
+							jacXiEta = 1.0 - d2;							
+							break;
+						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");
+						}
+						break;						
+					case 2:
+						switch (region) {						
+						case 0: // (* Transformations for Region I with collocation point at node 3: *)
+							xiDueEta[0] = -logGaussCoord;
+							jacXiEta = -1.0;
+							break;				
+						case 1: // (* Transformations for Region II with collocation point at node 3: *)
+							xiDueEta[0] = logGaussCoord;
+							jacXiEta = 1.0;							
+							break;
+						default: throw new UnsupportedOperationException("Problem defining transformations during 1D weakly singular integration.");							
+						}
+						break;						
+					default: throw new UnsupportedOperationException("Undefined singular node during 1D weakly singular integration.");						
+					}
 
 					// (-------------------------------------------)
 					// (* EVALUATION OF THE SINGULAR PART LN(ETA) *)
@@ -189,7 +221,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 					IVector logShapeFunctionS = shape.getShapeFunction(xiDueEta, cartesianNodalCoordsMatrix, lb);
 					IMatrix logDerivedShapeFunctionS = shape.getDerivedShapeFunction(xiDueEta, cartesianNodalCoordsMatrix, lb);
 					IPoint3d logCartesianPointS = new IPoint3d(e.getCartesianPointCoords(xiDueEta, lb).toDoubleArray());
-					double logWeightS = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+					double logWeightS = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrderLog - 1, k);
 					double logJacS = analysisModel.getJacobianTransformation(logDerivedShapeFunctionS, cartesianNodalCoordsMatrix);
 					IVector vLogNormalS = e.getNormal(logDerivedShapeFunctionS, cartesianNodalCoordsMatrix);
 
@@ -199,6 +231,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 						IMatrix scaledSingKernelS = kernelS.scale2(logRSign * logShapeFunctionS.getElement(i) * logJacS * jacXiEta * logWeightS);
 						coefficients.add(scaledSingKernelS, 0, i * numCol);
 					}
+					
 				}
 			}
 		}

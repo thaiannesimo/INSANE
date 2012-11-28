@@ -38,7 +38,7 @@ public class LogarithmicGaussPoint extends IntegrationPoint {
 	private static final double[][] POINT_LOGARITHIMICGAUSS_COORDS = {
 		
 		// 1 point
-		{ 0.333333333333333 },
+		{ 0.25 },
 		// 2 points
 		{ 0.112008806166976, 0.602276908118738 },
 		// 3 points

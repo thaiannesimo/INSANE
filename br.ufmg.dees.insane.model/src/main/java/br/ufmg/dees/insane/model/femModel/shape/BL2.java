@@ -74,11 +74,8 @@ public class BL2 extends L2 implements Serializable  {
 		
 		IVector n = new IVector(2);
 
-		double n0 = (1 / (d1 + d2)) * (d1 - xi);
-		double n1 = (1 / (d1 + d2)) * (d2 + xi);
-
-		n.setElement(0, n0);
-		n.setElement(1, n1);
+		n.setElement(0, (d2 - xi) / (d1 + d2));
+		n.setElement(1, (d1 + xi) / (d1 + d2));
 
 		return (n);
 		
@@ -92,11 +89,8 @@ public class BL2 extends L2 implements Serializable  {
 		
 		IMatrix dl = new IMatrix(1, 2);
 
-		double dl0 = -1 / (d1 + d2);
-		double dl1 = 1 / (d1 + d2);
-
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
+		dl.setElement(0, 0, -1.0 / (d1 + d2));
+		dl.setElement(0, 1, 1.0 / (d1 + d2));
 
 		return (dl);
 		

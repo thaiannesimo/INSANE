@@ -70,18 +70,14 @@ public class BL3 extends L3 implements Serializable  {
 		
 		double xi = g[0];
 		
-		double lamb1 = lb[0];
-		double lamb2 = lb[1];
+		double d1 = lb[0];
+		double d2 = lb[1];
 		
 		IVector n = new IVector(3);
 
-		double n0 = ((1 / (lamb1 * (lamb1 + lamb2))) * (xi) * (xi - lamb2));
-		double n1 = ((1 / (lamb2 * (lamb1 + lamb2))) * (xi) * (xi + lamb1));
-		double n2 = ((1 / (lamb1 * lamb2)) * (xi + lamb1) * (lamb2 - xi));
-
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n2);
+		n.setElement(0, (xi * (xi - d2)) / (d1 * (d1 + d2)));
+		n.setElement(1, (xi * (xi + d1)) / (d2 * (d1 + d2)));
+		n.setElement(2, ((xi + d1) * (d2 - xi)) / (d1 * d2));
 
 		return (n);
 		
@@ -92,18 +88,14 @@ public class BL3 extends L3 implements Serializable  {
 		
 		double xi = g[0];
 		
-		double lamb1 = lb[0];
-		double lamb2 = lb[1];
+		double d1 = lb[0];
+		double d2 = lb[1];
 		
 		IMatrix dl = new IMatrix(1, 3);
 
-		double dl0 = ((1 / (lamb1 * (lamb1 + lamb2))) * (2 * xi - lamb2));
-		double dl1 = ((1 / (lamb2 * (lamb1 + lamb2))) * (2 * xi + lamb1));
-		double dl2 = ((1 / (lamb1 * lamb2)) * (lamb2 - lamb1 - 2 * xi));
-
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl2);
+		dl.setElement(0, 0, (2.0 * xi - d2) / (d1 * (d1 + d2)));
+		dl.setElement(0, 1, (2.0 * xi + d1) / (d2 * (d1 + d2)));
+		dl.setElement(0, 2, (d2 - d1 - 2.0 * xi) / (d1 * d2));
 
 		return (dl);
 		

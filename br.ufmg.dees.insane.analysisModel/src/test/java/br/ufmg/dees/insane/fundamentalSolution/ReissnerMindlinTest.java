@@ -152,65 +152,65 @@ public class ReissnerMindlinTest extends TestCase {
 		assertEquals("error", 1, -7.59471653179731e-3 / m3.getElement(2, 2), 1e-5);
 	}
 
-	/**  */
-	public void testGetU1Kernel() {
-
-		IMatrix m1 = fundSol.getKernel(ReissnerMindlinPlate.U1, p1, p2, vnormal, matValues);
-
-		assertEquals("error", 1, -3.37593427119485e-2 / m1.getElement(0, 0), 1e-6);
-		assertEquals("error", 1, +1.18163844257512e-1 / m1.getElement(0, 1), 1e-6);
-		assertEquals("error", 1, -1.18163844257512e-1 / m1.getElement(1, 0), 1e-6);
-		assertEquals("error", 1, -3.37593427119485e-2 / m1.getElement(1, 1), 1e-6);
-		assertEquals("error", 1, -1.78756820131442e-4 / m1.getElement(2, 2), 1e-6);
-
-		IMatrix m2 = fundSol.getKernel(ReissnerMindlinPlate.U1, p3, p4, vnormal, matValues);
-
-		assertEquals("error", 1, -1.78756820131442e-4 / m2.getElement(2, 2), 1e-6);
-
-		IMatrix m3 = fundSol.getKernel(ReissnerMindlinPlate.U1, p5, p6, vnormal, matValues);
-
-		assertEquals("error", 1, -1.78756820131442e-4 / m3.getElement(2, 2), 1e-6);
-	}
-	
-	/**  */
-	public void testGetU2Kernel() {
-
-		IMatrix m1 = fundSol.getKernel(ReissnerMindlinPlate.U2, p1, p2, vnormal, matValues);
-
-		assertEquals("error", 1, -1.28419785013285e-1 / m1.getElement(0, 0), 1e-6);
-		assertEquals("error", 1, +3.89177602422056e-1 / m1.getElement(0, 1), 1e-6);
-		assertEquals("error", 1, -2.83745304677087e-4 / m1.getElement(0, 2), 1e-6);
-		assertEquals("error", 1, -3.74383532113240e-1 / m1.getElement(1, 0), 1e-6);
-		assertEquals("error", 1, -8.97291943490089e-2 / m1.getElement(1, 1), 1e-6);
-		assertEquals("error", 1, +5.67490609354174e-4 / m1.getElement(1, 2), 1e-6);
-		assertEquals("error", 1, -4.67697385699243e-4 / m1.getElement(2, 0), 1e-6);
-		assertEquals("error", 1, -4.28710780836611e-4 / m1.getElement(2, 1), 1e-6);
-		assertEquals("error", 1, -6.28687414791208e-4 / m1.getElement(2, 2), 1e-6);
-
-		IMatrix m2 = fundSol.getKernel(ReissnerMindlinPlate.U2, p3, p4, vnormal, matValues);
-
-		assertEquals("error", 1, -5.39821330664591e-2 / m2.getElement(0, 0), 1e-6);
-		assertEquals("error", 1, +1.40588548550624e-1 / m2.getElement(0, 1), 1e-6);
-		assertEquals("error", 1, -2.26520956926232e-1 / m2.getElement(0, 2), 1e-6);
-		assertEquals("error", 1, -1.28376956627413e-1 / m2.getElement(1, 0), 1e-6);
-		assertEquals("error", 1, -2.28611579084831e-2 / m2.getElement(1, 1), 1e-6);
-		assertEquals("error", 1, -1.12029380244181e-1 / m2.getElement(1, 2), 1e-6);
-		assertEquals("error", 1, +1.69941555972416e-1 / m2.getElement(2, 0), 1e-6);
-		assertEquals("error", 1, -1.87025429331496e-1 / m2.getElement(2, 1), 1e-6);
-		assertEquals("error", 1, +2.23447713486608e-1 / m2.getElement(2, 2), 1e-6);
-
-		IMatrix m3 = fundSol.getKernel(ReissnerMindlinPlate.U2, p5, p6, vnormal, matValues);
-
-		assertEquals("error", 1, -7.04332289394797e-2 / m3.getElement(0, 0), 1e-6);
-		assertEquals("error", 1, +1.95833543456138e-1 / m3.getElement(0, 1), 1e-6);
-		assertEquals("error", 1, +1.93208518257609e+0 / m3.getElement(0, 2), 1e-6);
-		assertEquals("error", 1, -2.21408474909551e-1 / m3.getElement(1, 0), 1e-6);
-		assertEquals("error", 1, -4.87725770356162e-2 / m3.getElement(1, 1), 1e-6);
-		assertEquals("error", 1, +3.61790463479649e+0 / m3.getElement(1, 2), 1e-6);
-		assertEquals("error", 1, -4.00935910601048e+0 / m3.getElement(2, 0), 1e-6);
-		assertEquals("error", 1, +8.63861499868315e-1 / m3.getElement(2, 1), 1e-6);
-		assertEquals("error", 1, +3.84931427451723e+1 / m3.getElement(2, 2), 1e-6);
-	}
+//	/**  */
+//	public void testGetU1Kernel() {
+//
+//		IMatrix m1 = fundSol.getKernel(ReissnerMindlinPlate.U1, p1, p2, vnormal, matValues);
+//
+//		assertEquals("error", 1, -3.37593427119485e-2 / m1.getElement(0, 0), 1e-6);
+//		assertEquals("error", 1, +1.18163844257512e-1 / m1.getElement(0, 1), 1e-6);
+//		assertEquals("error", 1, -1.18163844257512e-1 / m1.getElement(1, 0), 1e-6);
+//		assertEquals("error", 1, -3.37593427119485e-2 / m1.getElement(1, 1), 1e-6);
+//		assertEquals("error", 1, -1.78756820131442e-4 / m1.getElement(2, 2), 1e-6);
+//
+//		IMatrix m2 = fundSol.getKernel(ReissnerMindlinPlate.U1, p3, p4, vnormal, matValues);
+//
+//		assertEquals("error", 1, -1.78756820131442e-4 / m2.getElement(2, 2), 1e-6);
+//
+//		IMatrix m3 = fundSol.getKernel(ReissnerMindlinPlate.U1, p5, p6, vnormal, matValues);
+//
+//		assertEquals("error", 1, -1.78756820131442e-4 / m3.getElement(2, 2), 1e-6);
+//	}
+//	
+//	/**  */
+//	public void testGetU2Kernel() {
+//
+//		IMatrix m1 = fundSol.getKernel(ReissnerMindlinPlate.U2, p1, p2, vnormal, matValues);
+//
+//		assertEquals("error", 1, -1.28419785013285e-1 / m1.getElement(0, 0), 1e-6);
+//		assertEquals("error", 1, +3.89177602422056e-1 / m1.getElement(0, 1), 1e-6);
+//		assertEquals("error", 1, -2.83745304677087e-4 / m1.getElement(0, 2), 1e-6);
+//		assertEquals("error", 1, -3.74383532113240e-1 / m1.getElement(1, 0), 1e-6);
+//		assertEquals("error", 1, -8.97291943490089e-2 / m1.getElement(1, 1), 1e-6);
+//		assertEquals("error", 1, +5.67490609354174e-4 / m1.getElement(1, 2), 1e-6);
+//		assertEquals("error", 1, -4.67697385699243e-4 / m1.getElement(2, 0), 1e-6);
+//		assertEquals("error", 1, -4.28710780836611e-4 / m1.getElement(2, 1), 1e-6);
+//		assertEquals("error", 1, -6.28687414791208e-4 / m1.getElement(2, 2), 1e-6);
+//
+//		IMatrix m2 = fundSol.getKernel(ReissnerMindlinPlate.U2, p3, p4, vnormal, matValues);
+//
+//		assertEquals("error", 1, -5.39821330664591e-2 / m2.getElement(0, 0), 1e-6);
+//		assertEquals("error", 1, +1.40588548550624e-1 / m2.getElement(0, 1), 1e-6);
+//		assertEquals("error", 1, -2.26520956926232e-1 / m2.getElement(0, 2), 1e-6);
+//		assertEquals("error", 1, -1.28376956627413e-1 / m2.getElement(1, 0), 1e-6);
+//		assertEquals("error", 1, -2.28611579084831e-2 / m2.getElement(1, 1), 1e-6);
+//		assertEquals("error", 1, -1.12029380244181e-1 / m2.getElement(1, 2), 1e-6);
+//		assertEquals("error", 1, +1.69941555972416e-1 / m2.getElement(2, 0), 1e-6);
+//		assertEquals("error", 1, -1.87025429331496e-1 / m2.getElement(2, 1), 1e-6);
+//		assertEquals("error", 1, +2.23447713486608e-1 / m2.getElement(2, 2), 1e-6);
+//
+//		IMatrix m3 = fundSol.getKernel(ReissnerMindlinPlate.U2, p5, p6, vnormal, matValues);
+//
+//		assertEquals("error", 1, -7.04332289394797e-2 / m3.getElement(0, 0), 1e-6);
+//		assertEquals("error", 1, +1.95833543456138e-1 / m3.getElement(0, 1), 1e-6);
+//		assertEquals("error", 1, +1.93208518257609e+0 / m3.getElement(0, 2), 1e-6);
+//		assertEquals("error", 1, -2.21408474909551e-1 / m3.getElement(1, 0), 1e-6);
+//		assertEquals("error", 1, -4.87725770356162e-2 / m3.getElement(1, 1), 1e-6);
+//		assertEquals("error", 1, +3.61790463479649e+0 / m3.getElement(1, 2), 1e-6);
+//		assertEquals("error", 1, -4.00935910601048e+0 / m3.getElement(2, 0), 1e-6);
+//		assertEquals("error", 1, +8.63861499868315e-1 / m3.getElement(2, 1), 1e-6);
+//		assertEquals("error", 1, +3.84931427451723e+1 / m3.getElement(2, 2), 1e-6);
+//	}
 	
 	/**  */
 	public void testGetSKernel() {
