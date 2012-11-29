@@ -79,10 +79,19 @@ public abstract class ElastoPlasticMaterial extends Material {
 		return false;
 	}
 
+//	/**
+//	 * @return The Bulk Modulus - Módulo Volumétrico
+//	 */
+//	public abstract double getBulkModulus();
+	
+	
+	
 	/**
-	 * @return The Bulk Modulus - Módulo Volumétrico
+	 * @return f
 	 */
-	public abstract double getBulkModulus();
+	public double getBulkModulus() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 
 	

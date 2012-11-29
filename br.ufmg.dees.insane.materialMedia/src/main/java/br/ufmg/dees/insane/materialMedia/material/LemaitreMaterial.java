@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing the Lemaitre's material.
  * @author Anelize Borges Monteiro
  * @since 03/07/2012
- * @version 12/11/2012
+ * @version 28/11/2012
  */
 public class LemaitreMaterial extends ElastoPlasticMaterial {
 
@@ -48,7 +48,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	//in section 7.4 of the book Mechanics of Solid Materials (Lemaitre and Chaboche, 1990).
 	public static final String CONSTANT_R = "r"; 
 	public static final String CONSTANT_S = "s";
-	public static final String BULK_MODULUS = "bulkModulus";
+	//public static final String BULK_MODULUS = "bulkModulus";
 
 	/**
 	 * It constructs a Lemaitre's material and sets its type to "Lemaitre".
@@ -61,10 +61,16 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico 
-		double bulkModulus =  this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
+//	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico 
+//		double bulkModulus =  this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
+//		return bulkModulus;
+//	}
+	
+	public double getBulkModulus() {
+		double bulkModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON).doubleValue())));
 		return bulkModulus;
 	}
+	
 
 
 	/**
@@ -91,8 +97,8 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy); 
 		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); 
 		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); 
-		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
-		this.setMaterialValues(LemaitreMaterial.BULK_MODULUS, bulkModulus);
+		//this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
+		//this.setMaterialValues(LemaitreMaterial.BULK_MODULUS, bulkModulus);
 
 	}
 
