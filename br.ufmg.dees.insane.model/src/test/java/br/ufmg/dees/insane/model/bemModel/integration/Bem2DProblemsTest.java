@@ -106,7 +106,7 @@ public class Bem2DProblemsTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
@@ -2639,7 +2639,7 @@ public class Bem2DProblemsTest extends TestCase {
 
 		//-------------------------------------------------------------------------		
 
-		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2655,7 +2655,7 @@ public class Bem2DProblemsTest extends TestCase {
 
 		//-------------------------------------------------------------------------
 
-		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2704,7 +2704,7 @@ public class Bem2DProblemsTest extends TestCase {
 
 		//-------------------------------------------------------------------------		
 
-		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2720,7 +2720,7 @@ public class Bem2DProblemsTest extends TestCase {
 
 		//-------------------------------------------------------------------------
 
-		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);

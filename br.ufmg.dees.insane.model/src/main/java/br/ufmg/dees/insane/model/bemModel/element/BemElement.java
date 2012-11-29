@@ -95,6 +95,7 @@ public class BemElement extends ParametricElement {
 
 	public static final String GRADIENT_A = "GRADIENT_A";
 	public static final String GRADIENT_B = "GRADIENT_B";
+	public static final String GRADIENT_C = "GRADIENT_C";
 
 	// (* This element singular integrations techniques. *)
 
@@ -735,7 +736,7 @@ public class BemElement extends ParametricElement {
 		IMatrix mLij = analysisModel.getLocalSystemRotationLMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix, normal);
 
 		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol());
-		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());
+		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());		
 
 		for (int r = 0; r < iDoF; r++) {
 			for (int s = 0; s < iDoF; s++) {
@@ -747,6 +748,7 @@ public class BemElement extends ParametricElement {
 								double dLkr = mLij.getElement(k, r);
 								double dLms = mLij.getElement(m, s);
 								double dLij = mLij.getElement(i, j);
+								
 								double dAkmi = mAkmi.getElement(iDoF * k + m, i);
 								mArsj.addElement(iDoF * r + s, j, dLkr * dLms * dAkmi * dLij);
 
@@ -990,7 +992,7 @@ public class BemElement extends ParametricElement {
 		}
 		
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
-			if (secondBIELabel.equals(Degeneration.DIVAR)) { return null; }
+			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
 			if (secondBIELabel.equals(Degeneration.IVAR)) { return null; }			
 		}
 

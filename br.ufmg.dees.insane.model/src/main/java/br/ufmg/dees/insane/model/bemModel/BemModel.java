@@ -64,7 +64,7 @@ public class BemModel extends Model implements java.io.Serializable {
 	private boolean infiniteDomain = false;
 
 	/** @return the infiniteDomain. */
-	public boolean isInfiniteDomain() {
+	public boolean hasInfiniteDomain() {
 		return infiniteDomain;
 	}
 

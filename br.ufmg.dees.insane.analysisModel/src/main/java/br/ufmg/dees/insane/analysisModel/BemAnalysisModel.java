@@ -205,6 +205,13 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
+	/** Get the displacement gradient C matrix in local coordinates.
+	 * @param matValues A HashMap containing the material properties values.
+	 * @return The displacement gradient C matrix. */ 
+	public IMatrix getDisplacementGradientCMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/** Get the T matrix which relates the stress with the displacement gradient.
 	 * @param matValues A HashMap containing the material properties values.
 	 * @return The T matrix. */

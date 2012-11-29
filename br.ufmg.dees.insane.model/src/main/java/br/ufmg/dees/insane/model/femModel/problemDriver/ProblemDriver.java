@@ -404,31 +404,27 @@ public abstract class ProblemDriver implements Serializable {
 		
 		if (s.equals("SelfRegularBem.Kelvin2DPlaneStress.Stress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 			return pd;
 		}
 		if (s.equals("SelfRegularBem.Kelvin2DPlaneStrain.Stress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 			return pd;
 		}
 		if (s.equals("SelfRegularBem.Kelvin3D.Stress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin3D());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 			return pd;
 		}
 		if (s.equals("BemProblemDriver")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation("BemProblemDriver");
 			return pd;
 		}
 		

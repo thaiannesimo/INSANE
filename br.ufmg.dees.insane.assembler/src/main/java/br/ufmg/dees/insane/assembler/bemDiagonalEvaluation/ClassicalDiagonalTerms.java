@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the classical formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class DirectCPVDiagonalTerms extends DiagonalTerms {
+public class ClassicalDiagonalTerms extends DiagonalTerms {
 
 	@Override
 	public void contributionForBoundaryDiagonalTerms(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
@@ -65,6 +65,11 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 		contributionForBoundaryDiagonalTerms(model, mAidisp, mBidisp, ccp, bemElement, coefficients, nbnElements);
+	}
+	
+	@Override
+	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {
+		if (!ccp.isInternal()) { contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements); }
 	}
 
 	@Override
@@ -99,11 +104,6 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				}
 			}
 		}		
-	}
-
-	@Override
-	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {
-		if (!ccp.isInternal()) { contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements); }
 	}
 
 	@Override

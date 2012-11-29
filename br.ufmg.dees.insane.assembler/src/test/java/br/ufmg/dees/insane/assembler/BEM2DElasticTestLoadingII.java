@@ -301,9 +301,8 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 			System.out.println("------------------");
 		}
 
-		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.DIRECTCPV);
-		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
@@ -326,8 +325,8 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 		Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
 		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
 		Object[] setF = new Object[7]; setF[0] = iAssembler; setF[1] = BemProblemDriver.INDIRECTCPV; sets.add(setF);
-		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
-		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
+		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.CLASSICAL; sets.add(setB);
+		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.CLASSICAL; sets.add(setE);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6, print);
 

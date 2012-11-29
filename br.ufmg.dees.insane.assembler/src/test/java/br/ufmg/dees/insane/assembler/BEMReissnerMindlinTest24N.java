@@ -225,9 +225,8 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 			System.out.println("------------------");
 		}
 
-		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();	
-		problemDriver.setFormulation(BemProblemDriver.INDIRECTCPV);
-		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 

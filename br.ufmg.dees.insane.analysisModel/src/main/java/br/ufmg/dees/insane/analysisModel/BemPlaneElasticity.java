@@ -139,6 +139,35 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 		return mBkmia;		
 	}
+	
+	@Override
+	public IMatrix getDisplacementGradientCMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambdal	= this.getLambda(dE, dNu);
+
+		IMatrix mCklr = new IMatrix(4, 3);
+
+		mCklr.setElement(0, 0, 0);
+		mCklr.setElement(1, 0, 0);
+		mCklr.setElement(2, 0, 0);
+		mCklr.setElement(3, 0, 0);
+
+		mCklr.setElement(0, 1, 0);
+		mCklr.setElement(1, 1, 0);
+		mCklr.setElement(2, 1, 0);
+		mCklr.setElement(3, 1, -1 / (dLambdal + 2 * dMi));
+		
+		mCklr.setElement(0, 2, 0);
+		mCklr.setElement(1, 2, -1 / dMi);
+		mCklr.setElement(2, 2, 0);
+		mCklr.setElement(3, 2, 0);
+
+		return mCklr;
+
+	}
 
 	@Override
 	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
@@ -383,7 +412,29 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("TO DO!");
+		
+		// (* Yet to check. *)
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambdal	= this.getLambda(dE, dNu);
+
+		IMatrix coefficients = new IMatrix(3, 3);
+
+		coefficients.setElement(0, 0, dLambdal + 2 * dMi);
+		coefficients.setElement(0, 1, dLambdal);
+		coefficients.setElement(0, 2, 0.0);		
+
+		coefficients.setElement(1, 0, dLambdal);
+		coefficients.setElement(1, 1, dLambdal + 2 * dMi);
+		coefficients.setElement(1, 2, 0.0);
+
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(2, 2, 2 * dMi);
+
+		return coefficients;
 	}
 
 	/** {@inheritDoc} */

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 
 	@Override
-	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
 
 		boolean singular = bemElement.containNode(ccp);
 
@@ -66,9 +66,7 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 
 			IMatrix mTDij = coefficients.get("TD");
 
-			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
-
-			return "TD";
+			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);			
 
 		} else {
 
@@ -85,10 +83,10 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 			IMatrix mTDij = coefficients.get("TD");
 
 			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
-
-			return "TD";
 			
 		}
+		
+		return "TD";
 
 	}
 

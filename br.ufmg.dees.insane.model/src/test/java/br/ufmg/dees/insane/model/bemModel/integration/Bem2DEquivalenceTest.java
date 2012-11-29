@@ -75,9 +75,6 @@ public class Bem2DEquivalenceTest extends TestCase {
 		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 

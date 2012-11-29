@@ -85,7 +85,6 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));

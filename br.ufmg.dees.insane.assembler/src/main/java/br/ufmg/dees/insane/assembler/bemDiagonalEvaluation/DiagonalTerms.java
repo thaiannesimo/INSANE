@@ -52,6 +52,25 @@ public abstract class DiagonalTerms {
 			BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements) {
 	}
+	
+	/** Adds the contribution for the matrix diagonal.
+	 * @param model A BemModel.
+	 * @param mA A IMatrix.
+	 * @param mB A IMatrix.
+	 * @param ccp A BemNode.
+	 * @param nbn A BemNode.
+	 * @param bemElement A BemElement.
+	 * @param coefficients A HashMap with IMatrices.
+	 * @param nbnElements An ArrayList with BemElement. */
+	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mA, IMatrix mB,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements) {		
+		if (!ccp.isInternal()) {
+			contributionForDiagonalTermsImplicitBoundaryNodes(model, mA, mB, ccp, nbn, bemElement, coefficients, nbnElements);
+		} else {
+			contributionForDiagonalTermsImplicitInternalNodes(model, mA, mB, ccp, nbn, bemElement, coefficients, nbnElements);
+		}		
+	}
 
 	/** Adds the contribution for the matrix diagonal.
 	 * @param model A BemModel.

@@ -59,7 +59,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			for (int k = 0; k < ccpDoF; k++) {
 
 				double coefficient = mTijSR.getElement(k, j);
-				if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+				if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
 
 				if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 					for (int t = 0; t < nbnElements.size(); t++) {
@@ -93,7 +93,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			for (int k = 0; k < ccpDoF; k++) {
 
 				double coefficient = mTijSR.getElement(k, r);
-				if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+				if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
 
 				if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 					for (int t = 0; t < nbnElements.size(); t++) {
@@ -139,7 +139,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 					for (int k = 0; k < ccpDoF; k++) {
 						double coefficient = mTijSR.getElement(k, r);
 
-						if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+						if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
 
 						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 						mAux.setIdentity();
@@ -156,7 +156,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 				for (int k = 0; k < ccpDoF; k++) {
 					double coefficient = mTijSR.getElement(k, r);
 
-					if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+					if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
 
 					IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 					mAux.setIdentity();
@@ -189,7 +189,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			for (int k = 0; k < ccpDoF; k++) {
 				double dTikSR = mTijSR.getElement(i, k);
 
-				if (model.isInfiniteDomain()) { dTikSR *= -1.0; }
+				if (model.hasInfiniteDomain()) { dTikSR *= -1.0; }
 
 				double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
 				vInternalDisplacements.addElement(i, duPk * dTikSR);

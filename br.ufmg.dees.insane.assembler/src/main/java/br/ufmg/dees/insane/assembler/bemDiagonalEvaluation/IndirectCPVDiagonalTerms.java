@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Filipe Emanuel
@@ -59,7 +58,7 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 					for (int k = 0; k < ccpDoF; k++) {
 
 						double coefficient = mTij.getElement(k, ccpDoF * en + j);						
-						if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+						if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
 						
 						if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 							for (int t = 0; t < nbnElements.size(); t++) {
@@ -87,13 +86,6 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 		contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
-	}
-	
-	@Override
-	public void contributionForInternalDisplacements(BemModel model, IVector vInternalDisplacements, BemNode ccp,
-			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements) {
-		contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);	
 	}
 	
 	/** Adds the contribution due to the type of problem.

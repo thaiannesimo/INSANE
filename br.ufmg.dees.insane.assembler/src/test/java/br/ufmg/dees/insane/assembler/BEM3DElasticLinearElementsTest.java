@@ -208,10 +208,9 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 			System.out.println("------------------");
 		}
 
-		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);

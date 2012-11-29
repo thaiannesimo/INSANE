@@ -33,8 +33,8 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.ClassicalDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsElasticity;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsPlates;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
@@ -70,7 +70,7 @@ public abstract class BemAssembler implements Assembler {
 
 	/** The number of ExpEqBoundaryElementNodesDoF. */
 	private int iSizeExpEqBoundaryElementNodesDoF;
-	
+
 	/** The size of the vector Xu 
 	 * It is the same of the number of unknown degrees of freedom of the getModel(). */
 	private int sizeOfXu;
@@ -83,7 +83,10 @@ public abstract class BemAssembler implements Assembler {
 	private boolean isSingular = false;	
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
-	private DiagonalTerms diagonalTerms;
+	private DiagonalTerms firstBIEformulationBoundary;
+
+	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
+	private DiagonalTerms firstBIEformulationDomain;
 
 	/** Temporary. For timing tests.*/
 	private boolean print = false;
@@ -93,11 +96,11 @@ public abstract class BemAssembler implements Assembler {
 
 	/** Temporary. For timing tests.*/
 	private long secondStartingTime;
-	
-	
+
+
 	/** The vector vXp. */
 	private IVector vXp;
-	
+
 
 	/** {@inheritDoc} */
 	public boolean isSingular() { return isSingular; }	
@@ -116,7 +119,7 @@ public abstract class BemAssembler implements Assembler {
 
 	/** {@inheritDoc} */
 	public void setSizeOfXp(int a) { this.sizeOfXp = a; }
-	
+
 
 
 	/** @return The matrix iSizeEqBoundaryDoF.*/
@@ -127,7 +130,7 @@ public abstract class BemAssembler implements Assembler {
 
 	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
 	public int getiSizeExpEqElementNodes() { return iSizeExpEqBoundaryElementNodesDoF; }
-	
+
 
 
 	/** @param iSizeEqBoundaryDoF The number of equations.*/
@@ -139,8 +142,8 @@ public abstract class BemAssembler implements Assembler {
 	/** @param iSizeExpEqBoundaryElementNodesDoF The number of equations.*/
 	public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }
 
-	
-	
+
+
 	/** {@inheritDoc}. */
 	public IMatrix getCpu() { return null; }
 
@@ -158,60 +161,60 @@ public abstract class BemAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public IVector getNu() { return null; }
-	
-	
+
+
 	/** {@inheritDoc}. */
 	public void update() throws Exception {
 		bemModel.update();		
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IVector getXp() {
 		mountXp();
 		return vXp;
 	}	
-	
+
 	/** This method sets up the assembler Xp vector which holds all prescribed boundary and domain values.
 	 <p> Also sets up:
 	 <p> - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
 	 <p> - the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
 	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system. */
 	public void mountXp() {
-		
+
 		IVector vXp = new IVector(getiSizeExpEqElementNodes());
 
 		ListIterator<Element> elements = getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 
 			BemElement element = (BemElement) elements.next();
-			
+
 			element.setElementPrescribedConditionsOnMapElementNodesMap();
 
 			if (element.isActive()) {
 				if (!element.isInternal()) {
-					
+
 					for (int i = 0; i < element.getIncidence().size(); i++) {
 						ElementNode elmnode = element.getIncidence().get(i);
 						BemNode node = (BemNode) elmnode.getNode();
 
 						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-							
+
 							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
 								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
 								vXp.setElement(tempRow - 1, dt);
 							}
-							
+
 							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 								double du = 0.0;
 								if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {										
 									du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);									
 								}
 								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
-								
+
 								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
 								vXp.setElement(tempRow - 1, du);
-								
+
 							}
 						}
 					}
@@ -231,19 +234,27 @@ public abstract class BemAssembler implements Assembler {
 				}
 			}
 		}
-		
+
 		this.vXp = vXp;
-		
+
 	}
 
-	
-	
-	
+
+
 	/** {@inheritDoc} */
 	public Model getModel() { return this.bemModel; }
 
-	/** @return The diagonalTerms attribute.*/	
-	public DiagonalTerms getDiagonalTerms() { return diagonalTerms; }
+	/** @return The firstBIEformulationBoundary attribute.*/	
+	public DiagonalTerms getFirstBIEFormulationBoundary() { return firstBIEformulationBoundary; }
+	
+	/** @return The firstBIEformulationDomain attribute.*/	
+	public DiagonalTerms getFirstBIEFormulationDomain() { return firstBIEformulationDomain; }
+	
+	/** @param firstBIEformulationBoundary The firstBIEformulationBoundary to be set as attribute.*/
+	public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) { this.firstBIEformulationBoundary = firstBIEformulationBoundary; }
+	
+	/** @param firstBIEformulationDomain The firstBIEformulationDomain to be set as attribute.*/
+	public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) { this.firstBIEformulationDomain = firstBIEformulationDomain; }
 
 	/** @return The print variable current value.*/
 	public boolean getPrintStatus() { return print; }
@@ -251,8 +262,7 @@ public abstract class BemAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public void setModel(Model a) { this.bemModel = (BemModel) a; }
 
-	/** @param diagonalTerms The diagonalTerms to be set as attribute.*/
-	public void setDiagonalTerms(DiagonalTerms diagonalTerms) { this.diagonalTerms = diagonalTerms; }	
+	
 
 	/** @param a The boolean to be set as attribute. */
 	public void setPrint(boolean a) { print = a; }	
@@ -267,31 +277,39 @@ public abstract class BemAssembler implements Assembler {
 		assembleMatrices();
 
 	}
-	
+
 	/** Assemble the matrix system. */
 	public abstract void assembleMatrices();
-	
+
 	/**@param f A double. */
 	public abstract void evaluateVariables(double f);
 
 	/** Instantiate the diagonal term of this assembler. */
 	private void setDiagonalTerms() {
-		
+
 		BemProblemDriver pd = (BemProblemDriver) bemModel.getProblemDriver();
-		if (pd.getFormulation().equals(BemProblemDriver.DIRECTCPV)) {
-			diagonalTerms = new DirectCPVDiagonalTerms();
-			}	
-		if (pd.getFormulation().equals(BemProblemDriver.SELFREGULAR)) {
-			diagonalTerms = new SelfRegularDiagonalTerms();
-			}
-		if (pd.getFormulation().equals(BemProblemDriver.INDIRECTCPV)) {
+
+		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+			firstBIEformulationBoundary = new ClassicalDiagonalTerms();
+		}	
+		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+			firstBIEformulationBoundary = new SelfRegularDiagonalTerms();
+		}
+		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
 			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
-				diagonalTerms = new IndirectCPVDiagonalTermsPlates();
+				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsPlates();
 			} else {
-				diagonalTerms = new IndirectCPVDiagonalTermsElasticity();
+				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsElasticity();
 			}
 		}
-		
+
+		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+			firstBIEformulationDomain = new ClassicalDiagonalTerms();
+		}	
+		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+			firstBIEformulationDomain = new SelfRegularDiagonalTerms();
+		}
+
 	}
 
 	/** Start timer (and print a heading if variable print is true). */	 
