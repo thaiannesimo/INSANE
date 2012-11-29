@@ -1471,24 +1471,6 @@ public class Tensor implements Serializable {
 	}
 	/**
 	 * Returns the .
-	 * @param tensor4 The fourth order tensor.
-	 */
-	public final void ijklSUMijklVoid(Tensor tensor4) {
-		Tensor t4 = new Tensor(4);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						double value = 0.0;
-						value = this.getValue(i, j, k, l) + tensor4.getValue(i, j, k, l);
-						t4.setValue(i, j, k, l, value);
-					}
-				}
-			}
-		}
-	}
-	/**
-	 * Returns the .
 	 * @param tensor2 The fourth order tensor.
 	 * @return The fourth order tensor.
 	 */

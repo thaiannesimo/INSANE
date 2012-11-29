@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 26/11/2012, last modified November 2012
+ * @version 29/11/2012, last modified November 2012
  */
 public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
@@ -49,9 +49,6 @@ public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitut
 
 	/** The Strain Vector of a microplane. */
 	public static final String STRAINS = "STRAINS";
-
-	/** The normal vector of a microplane. */
-	public static final String NORMAL = "NORMAL"; // Mover esta chave para o ponto Material (MaterialPointLeukart)
 
 	/** The Equivalent Strain of a microplane. */
 	private EquivalentStrain equivalentStrain;

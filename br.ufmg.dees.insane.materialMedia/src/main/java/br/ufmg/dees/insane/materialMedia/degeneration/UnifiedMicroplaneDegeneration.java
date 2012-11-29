@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 27/11/2012, last modified November 2012
+ * @version 29/11/2012, last modified November 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -189,9 +189,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
 			Tensor aux2 = aux1.scale(mp.getWgt());
 //			Tensor aux2 = aux1.ijklVEC(mp.getWgt());
-
 			aux.add(aux2);
-//			aux.ijklSUMijklVoid(aux2);
 		}
 		Tensor aux3 = aux.scale(factor);
 //		Tensor aux3 = aux.ijklVEC(factor);

@@ -29,15 +29,15 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing a Microplane as a Material Point.
+/** 
+ * A class representing a Microplane as a Material Point.
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
- * @version 22/11/2012, last modified November 2012
+ * @version 29/11/2012, last modified November 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
@@ -45,6 +45,9 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
 	/** The components of normal vector to microplane and the weight to numeric integration.*/
 	private double n1, n2, n3, wgt;
+
+	/** The normal vector of a microplane. */
+	public static final String NORMAL = "NORMAL";
 	
 	public static final double[][] MTRX21SIMETRIC = {
 		{ 1.000000000000, 0.000000000000, 0.000000000000, 0.0265214244093 },
@@ -132,7 +135,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	}
 
 	/** 
-	 * Sets the components of normal vector and the weigth to numeric integration of this microplane.
+	 * Sets the components of normal vector and the weight to numeric integration of this microplane.
 	 * 
 	 * @param numMaxMicroplanes The maximum number of microplanes.
 	 * @param currentMicroplane The current microplane.
@@ -171,8 +174,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	public void init() {
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
-//		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
-		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.NORMAL, this.getNormal()); // Mover a chave NORMAL para esta Classe MicroplaneMaterialPoint
+		this.setConstitutiveVariables(MicroplaneMaterialPoint.NORMAL, this.getNormal());
 		this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
 	}
 
