@@ -180,7 +180,7 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La,  PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf, KAPPAzx*Lf, KAPPAzy*Lf
-		String[] dLabels = {"Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi", "Strain_Phi_x X La", "Strain_Phi_y X La", "Strain_kappa_xz X Lf", "Strain_kappa_yz x Lf", "Strain_kappa_zx x Lf", "Strain_kappa_zy x Lf"};
+		String[] dLabels = {"Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi", "Strain_Phi_x_X_La", "Strain_Phi_y_X_La", "Strain_kappa_xz_X_Lf", "Strain_kappa_yz_x_Lf", "Strain_kappa_zx_x_Lf", "Strain_kappa_zy_x_Lf"};
 //		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
 		return dLabels;
 	}
