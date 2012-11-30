@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 24/11/2012, last modified November 2012
+ * @version 30/11/2012, last modified November 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -101,7 +101,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * 
 	 * @param elast The modulus of elasticity of this Material.
 	 * @param nu The modulus of Poisson of this Material.
-	 * @param ratio Parameter that represents the ratio between the uniaxial compressive and tensile strength.
+	 * @param ratio Its Parameter that represents the ratio between the uniaxial compressive and tensile strength.
 	 */
 	public LeukartRammMaterial(double elast, double nu, double ratio) {
 		this.setLabel("LeukartRammMaterial");
@@ -124,7 +124,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 */
 	public double getEvo() {
 		double kMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
-//		double kMIC = 43750.000;
+//		double kMIC = 43750.0;
 		return kMIC;
 	}
 

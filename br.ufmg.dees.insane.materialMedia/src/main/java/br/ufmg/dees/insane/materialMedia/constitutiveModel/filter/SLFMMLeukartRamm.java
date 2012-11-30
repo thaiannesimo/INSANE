@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 29/11/2012, last modified November 2012
+ * @version 30/11/2012, last modified November 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -256,65 +256,65 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double equivStrainCv = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
 		double sDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		double tDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-//		double sDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
-//		double tDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
+		double sDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
+		double tDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
 
-//		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-//		double kMICcv = (Double) cv.get(SLFMMLeukartRamm.KMIC);
-//		double kMICprevius = (Double) previous.get(SLFMMLeukartRamm.KMIC);
-//		
-//		double fiMIC = equivStrainCv - kMICcv;
-//		double kMICPoint = kMICcv - kMICprevius;
-//		double fiMICPoint = fiMIC - (Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION);
-
-//		System.out.print("Begin New Microplane \n");
-//		if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
-//			// Elastic behavior
-//			sDAMAGEcv = 0.000;
-//			tDAMAGEcv = 0.000;
-//			System.out.print("Elastic behavior\n");
-//		} else if ((fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0) || (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0)) {
-//			// Loading with damage
-//			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-//			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-//			System.out.print("Loading with damage\n");
-//		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
-//			// Unloading
-//			sDAMAGEcv = sDAMAGEprevious;
-//			tDAMAGEcv = tDAMAGEprevious;
-//			System.out.print("Unloading <<< <<<< <<<<<<<< \n");
-//		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint > 0.0 && kMICcv != k0) {
-//			// Reloading
-//			sDAMAGEcv = sDAMAGEprevious;
-//			tDAMAGEcv = tDAMAGEprevious;
-//			System.out.print("Reloading >>>>>>>>> >>>> >>>\n");
-//		}
-//		System.out.print("End New Microplane \n \n");
-//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
-//		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
-//		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
-//		double[] dv = new double[1];
-//		dv[0] = sDAMAGEcv;
-//		IVector damage = new IVector(dv);
-//		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
+		double kMICcv = (Double) cv.get(SLFMMLeukartRamm.KMIC);
+		double kMICprevius = (Double) previous.get(SLFMMLeukartRamm.KMIC);
 		
-		double etaMax = (Double) previous.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-		double etaCV = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-		if (etaCV - etaMax > 0.0) {
+		double fiMIC = equivStrainCv - kMICcv;
+		double kMICPoint = kMICcv - kMICprevius;
+		double fiMICPoint = fiMIC - (Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION);
+
+		System.out.print("Begin New Microplane \n");
+		if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
+			// Elastic behavior
+			sDAMAGEcv = 0.000;
+			tDAMAGEcv = 0.000;
+			System.out.print("Elastic behavior\n");
+		} else if ((fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0) || (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0)) {
 			// Loading with damage
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-		} else if (etaCV - etaMax < 0.0) {
+			System.out.print("Loading with damage\n");
+		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
 			// Unloading
-			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-			tDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-		}	
+			sDAMAGEcv = sDAMAGEprevious;
+			tDAMAGEcv = tDAMAGEprevious;
+			System.out.print("Unloading <<< <<<< <<<<<<<< \n");
+		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint > 0.0 && kMICcv != k0) {
+			// Reloading
+			sDAMAGEcv = sDAMAGEprevious;
+			tDAMAGEcv = tDAMAGEprevious;
+			System.out.print("Reloading >>>>>>>>> >>>> >>>\n");
+		}
+		System.out.print("End New Microplane \n \n");
+		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
 		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
 		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
 		double[] dv = new double[1];
 		dv[0] = sDAMAGEcv;
 		IVector damage = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, damage);
+		
+//		double etaMax = (Double) previous.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		double etaCV = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
+//		if (etaCV - etaMax > 0.0) {
+//			// Loading with damage
+//			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
+//			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+//		} else if (etaCV - etaMax < 0.0) {
+//			// Unloading
+//			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
+//			tDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
+//		}	
+//		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
+//		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
+//		double[] dv = new double[1];
+//		dv[0] = sDAMAGEcv;
+//		IVector damage = new IVector(dv);
+//		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 	
 	/** {@inheritDoc} */

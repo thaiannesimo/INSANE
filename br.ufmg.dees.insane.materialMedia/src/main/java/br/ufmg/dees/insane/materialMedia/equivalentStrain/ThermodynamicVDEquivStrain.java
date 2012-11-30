@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 27/11/2012, last modified November 2012
+ * @version 30/11/2012, last modified November 2012
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -54,16 +54,13 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	public double getEquivalentStrain(IVector splitStrain, Material mat) {
 		double kMIC = ((MicroplaneMaterial) mat).getEvo();
 		double gMIC = ((MicroplaneMaterial) mat).getEdo();
-
 		double eV = splitStrain.getElement(0);
 		double aux0 = (1.5 * kMIC * eV * eV);
-
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-
 		double aux1 = (3.0 * gMIC * tEd);
 		double aux2 = (aux0 + aux1);
 		return aux2;
@@ -72,7 +69,6 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double kMIC = ((MicroplaneMaterial) mat).getEvo();
-
 		double eV = splitStrain.getElement(0);
 		double aux0 = (3.0 * kMIC * eV);
 		return aux0;
@@ -81,12 +77,10 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
 		double gMIC = ((MicroplaneMaterial) mat).getEdo();
-
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-
 		Tensor aux0 = eD.scale(6.0 * gMIC);
 		return aux0;
 	}
