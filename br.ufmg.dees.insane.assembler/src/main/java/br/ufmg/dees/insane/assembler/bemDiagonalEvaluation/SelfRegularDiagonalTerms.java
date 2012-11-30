@@ -101,12 +101,9 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 						ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 						mBdisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
 					}
-				} else {
+				} else {					
 					mAdisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, -coefficient);
-
 				}
-
-
 			}
 		}
 	}

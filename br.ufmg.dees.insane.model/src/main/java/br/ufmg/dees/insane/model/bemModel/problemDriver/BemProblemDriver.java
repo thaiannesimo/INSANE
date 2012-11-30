@@ -49,9 +49,9 @@ public class BemProblemDriver extends ProblemDriver {
 	/** */
 	private static final long serialVersionUID = 1L;
 
-	public static final String CLASSICAL = "C";	
+	public static final String CLASSICAL = "C";
 	public static final String SELFREGULAR = "SR";
-	public static final String INDIRECTCPV = "ICPV";		
+	public static final String INDIRECTCPV = "ICPV";
 	public static final String BOUNDARY_RECOVERY = "BR";
 
 	//---------------------------------------------------------
@@ -60,9 +60,9 @@ public class BemProblemDriver extends ProblemDriver {
 
 	public static final String INTERNAL_VARIABLE_BIE = "IVBIE";
 	public static final String DUAL_INTERNAL_VARIABLE_BIE = "DIVBIE";
-	
+
 	public static final String NONE = "NONE";
-	
+
 	//---------------------------------------------------------
 
 	private String firstBIEKey;
@@ -70,7 +70,7 @@ public class BemProblemDriver extends ProblemDriver {
 	private String firstBIEDomainFormulationKey;	
 	private int dispBieFirstFundSol;
 	private int dispBieSecondFundSol;
-	
+
 	//---------------------------------------------------------
 
 	private String secondBIEKey;	
@@ -83,20 +83,20 @@ public class BemProblemDriver extends ProblemDriver {
 	//---------------------------------------------------------	
 
 	private String initialFieldLabel;
-	
+
 	//---------------------------------------------------------
 
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
-	
+
 	//---------------------------------------------------------
 
 	/** {@inheritDoc} */
 	public String getLabel() { return this.getClass().getSimpleName(); }
 
 	/** @param firstBIE A String which defines the first BIE to be used.
-	  * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
-	  * @param domainFormulation A String which defines which formulation to use for domain nodes. */
+	 * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
+	 * @param domainFormulation A String which defines which formulation to use for domain nodes. */
 	public void setFirstBIE(String firstBIE, String boundaryFormulation,  String domainFormulation) {
 
 		firstBIEKey = firstBIE;		
@@ -107,15 +107,15 @@ public class BemProblemDriver extends ProblemDriver {
 			this.setDispBieSecondFundSol(FundamentalSolution.T);
 
 		}
-		
+
 		firstBIEBoundaryFormulationKey = boundaryFormulation;
 		firstBIEDomainFormulationKey = domainFormulation;
 
 	}
 
 	/** @param secondBIE An String which defines the second BIE to be used.
-	  * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
-	  * @param domainFormulation A String which defines which formulation to use for domain nodes. */
+	 * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
+	 * @param domainFormulation A String which defines which formulation to use for domain nodes. */
 	public void setSecondBIE(String secondBIE, String boundaryFormulation,  String domainFormulation) {
 
 		secondBIEKey = secondBIE;
@@ -131,31 +131,9 @@ public class BemProblemDriver extends ProblemDriver {
 			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
 			this.setSecondBIEVariableLabel(Degeneration.IVAR);
 		}
-		
+
 		secondBIEBoundaryFormulationKey = boundaryFormulation;
 		secondBIEDomainFormulationKey = domainFormulation;
-
-	}
-
-	/** Integrates the coefficients of a internal element the given set:.
-	 * @param e The internal element to be integrated.
-	 * @param cp The collocation node.
-	 * @return A matrix with the integration coefficients. */
-	public IMatrix getInternalElementContribution(BemElement e, BemNode cp) {
-
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>(1);
-		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = e.containNode(cp);
-
-		if (singular) {			
-			coefficients.put("Coefficients", e.getCurrentSingularIntegrator().integrate(e.getCurrentFieldFundSol(), e, cp, fs));			
-		} else {
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put("Coefficients", new int[] {e.getCurrentFieldFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
-			BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
-		}
-
-		return coefficients.get("Coefficients");
 
 	}
 
@@ -171,14 +149,14 @@ public class BemProblemDriver extends ProblemDriver {
 
 		if (singular) {
 
-			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
+			coefficients.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
 
 		} else {
 
 			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
 			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
 
 		}
@@ -196,14 +174,63 @@ public class BemProblemDriver extends ProblemDriver {
 
 		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);
 
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemElement.SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemElement.SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
-		integrations.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
-		integrations.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
+		BemRegularIntegrator.integrate(coefficients, getBIEMatricesToIntegrateBoundary(be, cp, BemElement.SECOND_BIE), be, cp, io, fs);
 
-		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io, fs);
+	}
+
+	/** Returns a HashMap with the matrices to be integrated.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param bieKey The current BIE key.
+	 * @return A HashMap with the matrices to be integrated. */
+	public HashMap<String, int[]> getBIEMatricesToIntegrateBoundary(BemElement be, BemNode cp, String bieKey) {
+
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		
+		if (bieKey.equals(BemElement.SECOND_BIE)) {
+
+			String formulation = getSecondBIEFormulationKey(cp);
+			
+			if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
+
+				integrations.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+				integrations.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+
+			}
+
+			if (formulation.equals(BemProblemDriver.SELFREGULAR)) {				
+
+				integrations.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+				integrations.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
+				integrations.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
+
+			}
+			
+		}
+
+		return integrations;
+
+	}
+
+	/** Integrates the coefficients of a internal element the given set:.
+	 * @param e The internal element to be integrated.
+	 * @param cp The collocation node.
+	 * @return A matrix with the integration coefficients. */
+	public IMatrix getInternalElementContribution(BemElement e, BemNode cp) {
+
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>(1);
+		FundamentalSolution fs = getFundamentalSolution();
+		boolean singular = e.containNode(cp);
+
+		if (singular) {	
+			coefficients.put("Coefficients", e.getCurrentSingularIntegrator().integrate(e.getCurrentFieldFundSol(), e, cp, fs));			
+		} else {
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put("Coefficients", new int[] {e.getCurrentFieldFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+			BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		}
+
+		return coefficients.get("Coefficients");
 
 	}
 
@@ -211,7 +238,7 @@ public class BemProblemDriver extends ProblemDriver {
 	public void getFirstBIESecondKernelSingularCoefficientsForSelfRegular(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
 
 	}
@@ -225,7 +252,7 @@ public class BemProblemDriver extends ProblemDriver {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
 		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
-		
+
 
 	}
 
@@ -236,7 +263,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
 	public void getFirstBIESecondKernelSingularCoefficientsForDirectCPV(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
-		coefficients.put(BemElement.FIRST_BIE_SECOND_KERNEL, be.getIntStronglySingular().integrate(this.getFirstBieSecondFundSol(), be, cp, getFundamentalSolution()));
+		coefficients.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, be.getIntStronglySingular().integrate(this.getFirstBieSecondFundSol(), be, cp, getFundamentalSolution()));
 
 	}
 
@@ -253,8 +280,8 @@ public class BemProblemDriver extends ProblemDriver {
 			throw new UnsupportedOperationException("Operation not supported");
 		}
 	}
-	
-	
+
+
 
 	/** @return The problemdriver's fundamental solution */	
 	public FundamentalSolution getFundamentalSolution() { return fundamentalSolution; }
@@ -267,42 +294,56 @@ public class BemProblemDriver extends ProblemDriver {
 
 	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
 	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) { this.integrationCriteria = integrationCriteria; }
-	
-	
-	
+
+
+
 	/** @return The problemdriver's firstBIEChoice*/
 	public String getFirstBieChoice() { return firstBIEKey; }
+
+	/** @param n A BemNode.
+	 *  @return The problemdriver's firstBIEFormulationKey*/
+	public String getFirstBIEFormulationKey(BemNode n)	{		
+		if (!n.isInternal()) { return firstBIEBoundaryFormulationKey;
+		} else { return firstBIEDomainFormulationKey; }	
+	}
 
 	/** @return The problemdriver's firstBIEBoundaryFormulationKey*/
 	public String getFirstBIEBoundaryFormulationKey() { return firstBIEBoundaryFormulationKey; }
 
-	/** @param firstBIEBoundaryFormulationKey The key to be set*/
-	public void setFirstBIEBoundaryFormulationKey(String firstBIEBoundaryFormulationKey) { this.firstBIEBoundaryFormulationKey = firstBIEBoundaryFormulationKey; }
-	
 	/** @return The problemdriver's firstBIEDomainFormulationKey*/
 	public String getFirstBIEDomainFormulationKey() { return firstBIEDomainFormulationKey; }
 
+	/** @param firstBIEBoundaryFormulationKey The key to be set*/
+	public void setFirstBIEBoundaryFormulationKey(String firstBIEBoundaryFormulationKey) { this.firstBIEBoundaryFormulationKey = firstBIEBoundaryFormulationKey; }
+
 	/** @param firstBIEDomainFormulationKey The key to be set*/
 	public void setFirstBIEDomainFormulationKey(String firstBIEDomainFormulationKey) { this.firstBIEDomainFormulationKey = firstBIEDomainFormulationKey; }
-	
-	
-	
+
+
+
 	/** @return The problemdriver's secondBIEChoice*/
 	public String getSecondBieChoice() { return secondBIEKey; }
-	
+
+	/** @param n A BemNode.
+	 *  @return The problemdriver's secondBIEFormulationKey*/
+	public String getSecondBIEFormulationKey(BemNode n)	{
+		if (!n.isInternal()) { return secondBIEBoundaryFormulationKey;
+		} else { return secondBIEDomainFormulationKey; }	
+	}
+
 	/** @return The problemdriver's secondBIEBoundaryFormulationKey*/
 	public String getSecondBIEBoundaryFormulationKey() { return secondBIEBoundaryFormulationKey; }
 
-	/** @param secondBIEBoundaryFormulationKey The key to be set*/
-	public void setSecondBIEBoundaryFormulationKey(String secondBIEBoundaryFormulationKey) { this.secondBIEBoundaryFormulationKey = secondBIEBoundaryFormulationKey; }
-	
 	/** @return The problemdriver's secondBIEDomainFormulationKey*/
 	public String getSecondBIEDomainFormulationKey() { return secondBIEDomainFormulationKey; }
+
+	/** @param secondBIEBoundaryFormulationKey The key to be set*/
+	public void setSecondBIEBoundaryFormulationKey(String secondBIEBoundaryFormulationKey) { this.secondBIEBoundaryFormulationKey = secondBIEBoundaryFormulationKey; }
 
 	/** @param secondBIEDomainFormulationKey The key to be set*/
 	public void setSecondBIEDomainFormulationKey(String secondBIEDomainFormulationKey) { this.secondBIEDomainFormulationKey = secondBIEDomainFormulationKey; }
 
-	
+
 
 	/** @return The problemdriver's initialFieldLabel*/
 	public String getInitialFieldLabel() {

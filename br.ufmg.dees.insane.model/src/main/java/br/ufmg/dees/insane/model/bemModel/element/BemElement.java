@@ -75,21 +75,21 @@ public class BemElement extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;	
 
-	// (* The possible keys for (HashMap) matrices. *)
-	// (* SR implies terms used for the SELF REGULAR formulation. *)
-
-	public static final String FIRST_BIE_FIRST_KERNEL = "FIRST_BIE_FIRST_KERNEL";
-	public static final String FIRST_BIE_SECOND_KERNEL = "FIRST_BIE_SECOND_KERNEL";
-	public static final String FIRST_BIE_THIRD_KERNEL = "FIRST_BIE_THIRD_KERNEL";
-
-	public static final String SECOND_BIE_FIRST_KERNEL = "SECOND_BIE_FIRST_KERNEL";
-	public static final String SECOND_BIE_SECOND_KERNEL = "SECOND_BIE_SECOND_KERNEL";
-	public static final String SECOND_BIE_THIRD_KERNEL = "SECOND_BIE_THIRD_KERNEL";
+	// (* Keys for (HashMap) matrices. *)
 
 	public static final String SR_FIRST_BIE_SECOND_KERNEL = "SR_FIRST_BIE_SECOND_KERNEL";
 	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
 	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
-	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";	
+	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";
+	
+	// --------------------------------------------------------------------
+
+	public static final String FIRST_BIE = "FIRST_BIE";
+	public static final String SECOND_BIE = "SECOND_BIE";
+
+	public static final String FIRST_KERNEL = "FIRST_KERNEL";
+	public static final String SECOND_KERNEL = "SECOND_KERNEL";
+	public static final String THIRD_KERNEL = "THIRD_KERNEL";
 
 	// (* Displacement gradient matrices. *)
 
@@ -120,10 +120,7 @@ public class BemElement extends ParametricElement {
 
 	public static final String INITIAL_FIELD = "INITIAL_FIELD";
 
-	// --------------------------------------------------------------------
 
-	public static final String FIRST_BIE_CONTRIBUTION = "FIRST_BIE_CONTRIBUTION";
-	public static final String SECOND_BIE_CONTRIBUTION = "SECOND_BIE_CONTRIBUTION";
 
 
 
@@ -178,13 +175,13 @@ public class BemElement extends ParametricElement {
 		int nNaturalCoords = this.getShape().getNumberOfNaturalCoords();
 		int domain = this.getAnalysisModel().getDominion();
 
-		if (currentBie.equals(BemElement.FIRST_BIE_CONTRIBUTION)) {
+		if (currentBie.equals(BemElement.FIRST_BIE)) {
 			currentBieFieldFundSol = getFirstBIEFundamentalSolutionsKeys();
 			String firstSing = getElementIntegrationSingularity(currentBieFieldFundSol, nNaturalCoords);			
 			currentBieSingularIntegrator = BemSingularIntegrator.createInstance(firstSing, nNaturalCoords, domain);			
 		}
 
-		if (currentBie.equals(BemElement.SECOND_BIE_CONTRIBUTION)) {			
+		if (currentBie.equals(BemElement.SECOND_BIE)) {			
 			currentBieFieldFundSol = getSecondBIEFundamentalSolutionsKeys();
 			String secondSing = getElementIntegrationSingularity(currentBieFieldFundSol, nNaturalCoords);			
 			currentBieSingularIntegrator = BemSingularIntegrator.createInstance(secondSing, nNaturalCoords, domain);		
@@ -954,27 +951,32 @@ public class BemElement extends ParametricElement {
 
 		return nodalDualInternalVar;
 	}
-
-	/** Get the first BIE boundary coefficients of this element.
+	
+	/** Get given BIE coefficients of this element for given collocation point.
 	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
-		((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param bieKey The current BIE key. */
+	public void getBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients, String bieKey) {
+		
+		if (!this.isInternal()) {
+			
+			if (bieKey.equals(BemElement.FIRST_BIE)) {
+				((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
+			}
+			
+			if (bieKey.equals(BemElement.SECOND_BIE)) {
+				((BemProblemDriver) this.getProblemDriver()).getSecondBIEBoundaryCoefficients(this, cp, coefficients);
+			}
+			
+		} else {
+			
+			setCurrentBIE(bieKey);
+			coefficients.put(bieKey + BemElement.THIRD_KERNEL, ((BemProblemDriver) this.getProblemDriver()).getInternalElementContribution(this, cp));
+			
+		}
+		
 	}
 
-	/** Get the second BIE boundary coefficients of this element.
-	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
-		((BemProblemDriver) this.getProblemDriver()).getSecondBIEBoundaryCoefficients(this, cp, coefficients);
-	}
-
-	/** Gets the contribution of this (internal) element for the given collocation point with the current set BIE.
-	 * @param cp The collocation node.
-	 * @return The contribution of this (internal) element. */
-	public IMatrix getInternalElementContribution(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getInternalElementContribution(this, cp);
-	}
 	
 	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
 	 * @param n A BemNode.
@@ -993,7 +995,7 @@ public class BemElement extends ParametricElement {
 		
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
 			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return null; }			
+			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
 		}
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");

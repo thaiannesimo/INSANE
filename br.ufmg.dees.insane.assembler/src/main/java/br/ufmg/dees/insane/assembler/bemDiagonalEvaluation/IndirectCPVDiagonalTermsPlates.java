@@ -57,12 +57,12 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			
 			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 
 			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
 
 			cancelStronglySingularContribution(bemElement, ccp, coefficients, "TD");
-			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
+			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
 
 			IMatrix mTDij = coefficients.get("TD");
 

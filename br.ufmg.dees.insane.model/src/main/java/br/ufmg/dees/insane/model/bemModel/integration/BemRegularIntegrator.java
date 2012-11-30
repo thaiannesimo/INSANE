@@ -60,7 +60,7 @@ public abstract class BemRegularIntegrator {
 	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
-		ArrayList<Double> gaussWeights = new ArrayList<Double>();		
+		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 		IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		initMatrices(coefficientsMap, integrations, e, fs);

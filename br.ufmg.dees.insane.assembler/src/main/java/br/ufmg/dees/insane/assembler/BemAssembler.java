@@ -238,21 +238,136 @@ public abstract class BemAssembler implements Assembler {
 		this.vXp = vXp;
 
 	}
+	
+	/** Assemble the matrix system of the first BIE for the boundary nodes.
+	 * @param bieKey The current BIE key.
+	 * @param eqs The eqs key.
+	 * @param mA A IMatrix.
+	 * @param mB A IMatrix.
+	 * @param mQ A IMatrix.
+	 * @param ccp Current collocation point.
+	 * @param element Current integration element.
+	 * @param ccpElements A list with all the boundary elements which share ccp.
+	 * @param coefficients A matrix which holds the coefficients with the collocation point at cp.
+	 * @param sign A double. */
+	public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
+
+		ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();		
+		ArrayList<Integer> ccpDIVEquations = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+
+		if (!element.isInternal()) {
+
+			//---------------------------------------------------------
+			//---------------------------------------------------------
+			// CLASSIC FORMULATION BOUNDARY INTEGRATION TERMS
+			//---------------------------------------------------------
+			//---------------------------------------------------------	
+
+			IMatrix mU = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
+			IMatrix mT = coefficients.get(bieKey + BemElement.SECOND_KERNEL);
+
+			for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
+
+				// (* 'cen' = current element node. *)
+				ElementNode cen = element.getIncidence().get(alpha);
+
+				ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
+				ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+
+				for (int k = 0; k < ccpEquations.size(); k++) {
+					for (int r = 0; r < cenExpEquations.size(); r++) {
+
+						// ----------------------------------------------------------------------------------------------
+						// (* Checking if the element node "alpha"'s node is restrained in the "r" DOF direction. *)
+
+						// >> (* DISPLACEMENT PRESCRIBED. *)
+						if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+							mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, -mT.getElement(k, cenExpEquations.size() * alpha + r));
+						}
+
+						// >> (* DISPLACEMENT NOT PRESCRIBED. *)
+						if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {							
+							mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, sign * mT.getElement(k, cenExpEquations.size() * alpha + r));
+						}
+
+						// --------------------------------------------------------------------------------------------------
+						// (* Checking if the element node "alpha" has tractions prescribed in the "r" DOF direction. *)
+
+						// >> (* TRACTION PRESCRIBED. *)
+						if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
+							if (!cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+								mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mU.getElement(k, cenExpEquations.size() * alpha + r));
+							}
+						}
+
+						// >> (* TRACTION NOT PRESCRIBED. *)
+						if (!cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
+							mA.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, sign * -mU.getElement(k, cenExpEquations.size() * alpha + r));
+						}
+					}
+				}
+			}
+
+		} else {
+
+			//---------------------------------------------------------
+			//---------------------------------------------------------
+			// CLASSIC FORMULATION DOMAIN INTEGRATION TERMS
+			//---------------------------------------------------------
+			//---------------------------------------------------------
+
+			IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
+
+			// ---------------------------------------------------------------------------------------------------------------
+			// (* Adding contribution of internal elements which approximate prescribed conditions on the B matrices. *)
+
+			if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+
+					ArrayList<Integer> cenExpEquations = element.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+
+					for (int r = 0; r < cenExpEquations.size(); r++) {
+						for (int k = 0; k < ccpEquations.size(); k++) {
+							mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mRijk.getElement(k, cenExpEquations.size() * i + r));
+						}
+					}
+				}
+			}
+
+			// ---------------------------------------------------------------------------------------------------------------
+			// (* Adding contribution of internal elements which approximate a initial field on the Q matrices. *)
+
+			if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+
+					for (int r = 0; r < ccpDIVEquations.size(); r++) {
+						for (int k = 0; k < ccpEquations.size(); k++) {
+							mQ.addElement(ccpEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mRijk.getElement(k, ccpDIVEquations.size() * i + r));
+						}
+					}
+				}
+			}
+		}
+	}
 
 
 
 	/** {@inheritDoc} */
 	public Model getModel() { return this.bemModel; }
 
-	/** @return The firstBIEformulationBoundary attribute.*/	
-	public DiagonalTerms getFirstBIEFormulationBoundary() { return firstBIEformulationBoundary; }
-	
-	/** @return The firstBIEformulationDomain attribute.*/	
-	public DiagonalTerms getFirstBIEFormulationDomain() { return firstBIEformulationDomain; }
-	
+	/** @param n A BemNode.
+	 *  @return The firstBIEformulationBoundary attribute.*/	
+	public DiagonalTerms getFirstBIEFormulation(BemNode n) {		
+		if (!n.isInternal()) {
+			return firstBIEformulationBoundary;
+		} else {
+			return firstBIEformulationDomain;
+		}		
+	}
+
 	/** @param firstBIEformulationBoundary The firstBIEformulationBoundary to be set as attribute.*/
 	public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) { this.firstBIEformulationBoundary = firstBIEformulationBoundary; }
-	
+
 	/** @param firstBIEformulationDomain The firstBIEformulationDomain to be set as attribute.*/
 	public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) { this.firstBIEformulationDomain = firstBIEformulationDomain; }
 
@@ -262,7 +377,7 @@ public abstract class BemAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public void setModel(Model a) { this.bemModel = (BemModel) a; }
 
-	
+
 
 	/** @param a The boolean to be set as attribute. */
 	public void setPrint(boolean a) { print = a; }	
@@ -291,10 +406,12 @@ public abstract class BemAssembler implements Assembler {
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
 			firstBIEformulationBoundary = new ClassicalDiagonalTerms();
-		}	
+		}
+		
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
 			firstBIEformulationBoundary = new SelfRegularDiagonalTerms();
 		}
+		
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
 			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
 				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsPlates();

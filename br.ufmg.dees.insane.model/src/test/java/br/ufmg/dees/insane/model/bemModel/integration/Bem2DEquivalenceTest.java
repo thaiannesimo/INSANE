@@ -350,11 +350,12 @@ public class Bem2DEquivalenceTest extends TestCase {
 			IVector[] bc = (IVector[]) ((Object[]) set[2])[i];
 
 			BemElement be = elements[i];
-			HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
-			be.getFirstBIEBoundaryCoefficients(cp, coefficients);
+			
+			HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+			be.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
 
-			IMatrix mUij = coefficients.get(BemElement.FIRST_BIE_FIRST_KERNEL);
-			IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
+			IMatrix mUij = coefficients.get(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL);
+			IMatrix mTij = coefficients.get(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL);
 
 			int iDoF = be.getAnalysisModel().getDOFLabels().getSize();
 			int nNodes = be.getShape().getNumberOfNodes();

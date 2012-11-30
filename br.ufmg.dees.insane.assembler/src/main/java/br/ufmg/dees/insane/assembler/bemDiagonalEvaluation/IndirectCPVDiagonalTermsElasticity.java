@@ -50,15 +50,15 @@ public class IndirectCPVDiagonalTermsElasticity extends IndirectCPVDiagonalTerms
 			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			
 			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12, pd.getFundamentalSolution());
 			
-			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
+			cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
 			
 		}
 		
-		return BemElement.FIRST_BIE_SECOND_KERNEL;
+		return BemElement.FIRST_BIE + BemElement.SECOND_KERNEL;
 		
 	}
 
