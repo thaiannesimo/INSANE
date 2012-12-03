@@ -73,7 +73,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @since April 2012 */
 public class BemElement extends ParametricElement {
 
-	private static final long serialVersionUID = 1L;	
+	private static final long serialVersionUID = 1L;
 
 	// (* Keys for (HashMap) matrices. *)
 

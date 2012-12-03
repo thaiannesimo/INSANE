@@ -44,39 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 	@Override
-	public void contributionForBoundaryDiagonalTerms(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
-
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
-		}
-
-		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);		
-		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
-		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
-		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
-
-		for (int j = 0; j < ccpDoF; j++) {
-			for (int k = 0; k < ccpDoF; k++) {
-
-				double coefficient = mTijSR.getElement(k, j);
-				if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
-
-				if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-					for (int t = 0; t < nbnElements.size(); t++) {
-						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
-						ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
-						ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient / nbnElements.size());
-					}
-				} else {
-					mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, -coefficient);
-				}
-			}
-		}
-	}
-
-	@Override
-	public void contributionForDiagonalTermsImplicitBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
+	public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
 		if (bemElement.containNode(ccp)) {
@@ -84,32 +52,14 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 		}
 		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);
 
-		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
-		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
-		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
-		ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);		
 
-		for (int r = 0; r < ccpDoF; r++) {
-			for (int k = 0; k < ccpDoF; k++) {
+		contributionForBoundaryDiagonal(mTijSR.scale2(-1.0), mAdisp, mBdisp, ccp, nbnElements);		
 
-				double coefficient = mTijSR.getElement(k, r);
-				if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
-
-				if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-					for (int t = 0; t < nbnElements.size(); t++) {
-						ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
-						ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mBdisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
-					}
-				} else {					
-					mAdisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, -coefficient);
-				}
-			}
-		}
 	}
 
 	@Override
-	public void contributionForDiagonalTermsImplicitInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
+	public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
 		if (bemElement.containNode(ccp)) {
@@ -136,8 +86,6 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 					for (int k = 0; k < ccpDoF; k++) {
 						double coefficient = mTijSR.getElement(k, r);
 
-						if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
-
 						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 						mAux.setIdentity();
 						mAux.scale(1.0 / nElements);
@@ -153,8 +101,6 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 				for (int k = 0; k < ccpDoF; k++) {
 					double coefficient = mTijSR.getElement(k, r);
 
-					if (model.hasInfiniteDomain()) { coefficient *= -1.0; }
-
 					IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 					mAux.setIdentity();
 					mAux.scale(1.0 / nElements);
@@ -169,9 +115,8 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
-	public void contributionForInternalDisplacements(BemModel model, IVector vInternalDisplacements, BemNode ccp,
-			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements) {
+	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
+			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
@@ -186,8 +131,6 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			for (int k = 0; k < ccpDoF; k++) {
 				double dTikSR = mTijSR.getElement(i, k);
 
-				if (model.hasInfiniteDomain()) { dTikSR *= -1.0; }
-
 				double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
 				vInternalDisplacements.addElement(i, duPk * dTikSR);
 			}
@@ -196,10 +139,49 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
+	public void contributionForInternalDisplacementsInfiniteDomain(BemModel model, IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode) {
+
+		if (model.hasInfiniteDomain()) {
+
+			int ccpDoF = ccp.getNumberOfDegreesOfFreedom();		
+			IMatrix mIij = new IMatrix(ccpDoF, ccpDoF);
+			mIij.setIdentity();
+			mIij.scale(-1.0);
+
+			for (int i = 0; i < ccpDoF; i++) {			
+				for (int k = 0; k < ccpDoF; k++) {
+
+					double dTikSR = mIij.getElement(i, k);
+					double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
+					vInternalDisplacements.addElement(i, duPk * dTikSR);
+
+				}
+			}
+
+		}
+	}
+
+	@Override
 	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
 		for (int i = 0; i < nearestBoundaryNode.getNumberOfDegreesOfFreedom(); i++) {
 			vInternalDisplacements.addElement(i, nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 		}
+	}
+
+
+	@Override
+	public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
+
+		if (model.hasInfiniteDomain()) {
+
+			int ccpDoF = ccp.getNumberOfDegreesOfFreedom();		
+			IMatrix mIij = new IMatrix(ccpDoF, ccpDoF);
+			mIij.setIdentity();
+
+			contributionForBoundaryDiagonal(mIij, mCuu, mCup, ccp, nbnElements);
+
+		}
+
 	}
 
 }

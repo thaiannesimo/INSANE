@@ -144,14 +144,16 @@ public class BemExplicit extends BemAssembler {
 	 * @return A vector with the requested variable evaluated.*/
 	private IVector evaluateInternalDisplacements(BemNode ccp) {
 
+		BemModel model = ((BemModel) this.getModel());
 		int iDoF = ccp.getNumberOfDegreesOfFreedom();
 
 		IVector vInternalDisplacements = new IVector(iDoF);
 
-		BemNode nearestBoundaryNode = ((BemModel) getModel()).getNearestBoundaryNode(ccp);
-		ArrayList<BemElement> nbnElements = ((BemModel) getModel()).getNodeBoundaryElements(nearestBoundaryNode);
+		BemNode nearestBoundaryNode = model.getNearestBoundaryNode(ccp);
 
-		ListIterator<Element> elementslist = getModel().getElementsList().listIterator();
+		getFirstBIEFormulation(ccp).contributionForInternalDisplacementsInfiniteDomain(model, vInternalDisplacements, ccp, nearestBoundaryNode);
+
+		ListIterator<Element> elementslist = model.getElementsList().listIterator();
 		while (elementslist.hasNext()) {
 			BemElement element = (BemElement) elementslist.next();
 
@@ -163,7 +165,7 @@ public class BemExplicit extends BemAssembler {
 
 				if (!element.isInternal()) {
 
-					getFirstBIEFormulation(ccp).contributionForInternalDisplacements((BemModel) getModel(), vInternalDisplacements, ccp, element, nearestBoundaryNode, coefficients, nbnElements);
+					getFirstBIEFormulation(ccp).contributionForInternalDisplacements(vInternalDisplacements, ccp, element, nearestBoundaryNode, coefficients);
 
 					vInternalDisplacements.add(getBoundaryElementContribution(element, coefficients, BemElement.FIRST_BIE));
 
@@ -409,15 +411,20 @@ public class BemExplicit extends BemAssembler {
 				if (e.isActive()) {
 					if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || e.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-						ArrayList<Double> dpv = e.getElementNodeInternalElementField(e.getIncidence().get(e.whichNode(ccp)));
-						IMatrix mCmn = e.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, vNormal);
+						for (int en = 0; en < nbnElements.size(); en++) {
+							String eLabel = nbnElements.get(en).getLabel();
 
-						for (int i = 0; i < nSBVar; i++) {
-							for (int k = 0; k < dpv.size(); k++) {
-								double ds = dpv.get(k);
-								double dCmn = mCmn.getElement(i, k);
-								recoveredDomainField.addElement(i, ds * dCmn / ccpDomainElements.size());
-							}					
+							ArrayList<Double> dpv = e.getElementNodeInternalElementField(e.getIncidence().get(e.whichNode(ccp)));
+							IMatrix mCmn = e.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, boundaryNormal.get(eLabel));
+							mCmn.scale(1.0 / nbnElements.size());
+							
+							for (int i = 0; i < nSBVar; i++) {
+								for (int k = 0; k < dpv.size(); k++) {
+									double ds = dpv.get(k);
+									double dCmn = mCmn.getElement(i, k);
+									recoveredDomainField.addElement(i, ds * dCmn / ccpDomainElements.size());
+								}					
+							}
 						}
 					}
 				}
@@ -527,17 +534,21 @@ public class BemExplicit extends BemAssembler {
 
 		startFirstTimer();
 
-		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
+		BemModel model = ((BemModel) this.getModel());
+
+		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 			BemNode ccp = (BemNode) nodeslist.next();
 
 			if (!ccp.isInternal() && ccp.isActive()) {
 
-				startSecondTimer("CP: " + ccp.getLabel());				
-				ArrayList<BemElement> ccpElements = ((BemModel) getModel()).getNodeBoundaryElements(ccp);
-				getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, ccpElements);
+				startSecondTimer("CP: " + ccp.getLabel());
+				ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
 
-				ListIterator<Element> elementslist = getModel().getElementsList().listIterator();
+				getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, ccpElements);
+				getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalInfiniteDomain(model, mCuu, mCup, ccp, ccpElements);
+
+				ListIterator<Element> elementslist = model.getElementsList().listIterator();
 				while (elementslist.hasNext()) {					
 					BemElement element = (BemElement) elementslist.next();
 
@@ -565,11 +576,11 @@ public class BemExplicit extends BemAssembler {
 		element.getBIECoefficients(ccp, coefficients, BemElement.FIRST_BIE);
 
 		if (!ccp.isInternal()) {
-			
-			getFirstBIEFormulation(ccp).contributionForDiagonalTermsImplicit((BemModel) getModel(), mCuu, mCup, ccp, element, coefficients);
-			
+
+			getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), mCuu, mCup, ccp, element, coefficients);
+
 			assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, mCuu, mCup, null, ccp, element, ccpElements, coefficients, 1.0);
-			
+
 		}
 
 	}

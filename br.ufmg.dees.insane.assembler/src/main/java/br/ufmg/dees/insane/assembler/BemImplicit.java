@@ -474,10 +474,10 @@ public class BemImplicit extends BemAssembler {
 	public void assembleFirstBIE(HashMap<String, IMatrix> matrices, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
 
 		if (!ccp.isInternal()) {
-			getFirstBIEFormulation(ccp).contributionForDiagonalTermsImplicit((BemModel) getModel(), matrices.get(mAdisp), matrices.get(mBdisp), ccp, element, coefficients);
+			getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), matrices.get(mAdisp), matrices.get(mBdisp), ccp, element, coefficients);
 			assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAdisp), matrices.get(mBdisp), matrices.get(mQdisp), ccp, element, ccpElements, coefficients, 1.0);
 		} else {
-			getFirstBIEFormulation(ccp).contributionForDiagonalTermsImplicit((BemModel) getModel(), matrices.get(mAidisp), matrices.get(mBidisp), ccp, element, coefficients);
+			getFirstBIEFormulation(ccp).contributionForDiagonalTerms((BemModel) getModel(), matrices.get(mAidisp), matrices.get(mBidisp), ccp, element, coefficients);
 			assembleBIEClassicTerms(BemElement.FIRST_BIE, Node.EQUATIONS, matrices.get(mAidisp), matrices.get(mBidisp), matrices.get(mQidisp), ccp, element, ccpElements, coefficients, -1.0);
 		}
 
@@ -489,9 +489,14 @@ public class BemImplicit extends BemAssembler {
 	 * @param ccp A BemNode.
 	 * @param ccpElements An ArrayList with BemElements. */
 	public void assembleFirstBIEFreeTerms(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> ccpElements) {
-		
-		getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalClassicalFreeTermImplicit(matrices.get(mAdisp), matrices.get(mBdisp), ccp, ccpElements);
-		
+
+		if (!ccp.isInternal()) {
+
+			getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalClassicalFreeTerm(matrices.get(mAdisp), matrices.get(mBdisp), ccp, ccpElements);
+			getFirstBIEFormulation(ccp).contributionForBoundaryDiagonalInfiniteDomain((BemModel) this.getModel(), matrices.get(mAdisp), matrices.get(mBdisp), ccp, ccpElements);
+
+		}
+
 	}
 
 	/** Assemble the matrix system of the second BIE. As:
@@ -826,27 +831,37 @@ public class BemImplicit extends BemAssembler {
 
 				if (element.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || element.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
 
-					IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, vNormal);
+					for (int i = 0; i < ccpElements.size(); i++) {
 
-					ElementNode ccpElementNode = element.getIncidence().get(element.whichNode(ccp));
-					ArrayList<Integer> ccpExpEquations = ccpElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+						IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, ccpElements.get(i).getNodeNormal(ccp));
+						mCmn.scale(1.0 / ccpElements.size());
 
-					for (int r = 0; r < ccpExpEquations.size(); r++) {
-						for (int k = 0; k < ccpDIVEquations.size(); k++) {
-							mBs.addElement(ccpDIVEquations.get(k) - 1, ccpExpEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+						ElementNode ccpElementNode = element.getIncidence().get(element.whichNode(ccp));
+						ArrayList<Integer> ccpExpEquations = ccpElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+
+						for (int r = 0; r < ccpExpEquations.size(); r++) {
+							for (int k = 0; k < ccpDIVEquations.size(); k++) {
+								mBs.addElement(ccpDIVEquations.get(k) - 1, ccpExpEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+							}
 						}
 					}
+
 				}
 
 
 				if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-					IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, vNormal);
+					for (int i = 0; i < ccpElements.size(); i++) {
 
-					for (int r = 0; r < ccpDIVEquations.size(); r++) {
-						for (int k = 0; k < ccpDIVEquations.size(); k++) {
-							mQs.addElement(ccpDIVEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+						IMatrix mCmn = element.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, ccpElements.get(i).getNodeNormal(ccp));
+						mCmn.scale(1.0 / ccpElements.size());
+
+						for (int r = 0; r < ccpDIVEquations.size(); r++) {
+							for (int k = 0; k < ccpDIVEquations.size(); k++) {
+								mQs.addElement(ccpDIVEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mCmn.getElement(k, r) / ccpDomainElements.size());								
+							}
 						}
+
 					}
 
 				}
@@ -929,7 +944,7 @@ public class BemImplicit extends BemAssembler {
 	/** This method sets up the assembler mNs and mMs matrices.
 	 * @param matrices A map with the system matrices. */
 	public void setmNsAndmMs(HashMap<String, IMatrix> matrices) {
-		
+
 		IMatrix mAdisp = matrices.get(this.mAdisp);
 		IMatrix mBdisp = matrices.get(this.mBdisp);
 		IMatrix mQdisp = matrices.get(this.mQdisp);
@@ -939,7 +954,7 @@ public class BemImplicit extends BemAssembler {
 		IMatrix mAs = matrices.get(this.mAs);
 		IMatrix mBs = matrices.get(this.mBs);
 		IMatrix mQs = matrices.get(this.mQs);
-		
+
 
 		startSecondTimer("Inverting matrix A...");
 		IMatrix ai = mAdisp.inverse();
