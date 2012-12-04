@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 16/11/2012, last modified November 2012
+ * @version 04/12/2012, last modified December 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -217,11 +217,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 		IVector stress = null;
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			stress = (IVector) cv.get(SLFMMLeukartRamm.STRESS);
 		} else if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {
+			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
 			stress = secantTensor.mul(e);
 		}

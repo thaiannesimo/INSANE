@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 27/11/2012, last modified November 2012
+ * @version 05/12/2012, last modified December 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da clase para MicroplanePointModelLeukart
 
@@ -83,7 +83,7 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 //	 /**
 //	 * Returns the deviatoric projection third order tensor.
 //	 *
-//	 * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Método com erro de arredondamento.
+//	 * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Metodo com erro de arredondamento.
 //	 * @param normal A vector representing the normal of one microplane.
 //	 * @return The deviatoric projection third order tensor.
 //	 */
@@ -137,25 +137,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 		devT = iDev.ijklDOTl(n);
 		return devT;
 	}
-	
-//	/**
-//	 * Returns the deviatoric projection transpose third order tensor.
-//	 * 
-//	 * Unit test not realized and not used. Its method by Fuina!
-//	 * 
-//	 * @param normal A vector representing the normal to microplane.
-//	 * @return The deviatoric projection transpose third order tensor.
-//	 */
-//	public Tensor getDevTransposeInternalVariableOperator(IVector normal) {
-//		Tensor devt = new Tensor(3);
-//		Tensor n = new Tensor(1);
-//		n.setElement(0, 0, normal.getElement(0));
-//		n.setElement(1, 0, normal.getElement(1));
-//		n.setElement(2, 0, normal.getElement(2));
-//		Tensor iDev = devt.deviatoricIdentity();
-//		devt = devt.ijklDOTl(iDev, n);
-//		return devt;
-//	}
 
 	/**
 	 * Returns the volumetric projection tensor.
@@ -193,12 +174,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 		productVol.setValue(3, 3, 2, 2, 1.0 / 9.0);
 		productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
 		return productVol;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector e) {
-		return null;
 	}
 	
 	/** {@inheritDoc} */
