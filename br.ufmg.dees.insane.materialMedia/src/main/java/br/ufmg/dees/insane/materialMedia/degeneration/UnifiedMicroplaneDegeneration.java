@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 30/11/2012, last modified November 2012
+ * @version 05/12/2012, last modified December 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 

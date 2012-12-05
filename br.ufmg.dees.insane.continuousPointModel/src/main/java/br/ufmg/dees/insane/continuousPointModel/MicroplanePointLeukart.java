@@ -83,7 +83,7 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 //	 /**
 //	 * Returns the deviatoric projection third order tensor.
 //	 *
-//	 * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Metodo com erro de arredondamento.
+//	 * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Metodo com arredondamento.
 //	 * @param normal A vector representing the normal of one microplane.
 //	 * @return The deviatoric projection third order tensor.
 //	 */

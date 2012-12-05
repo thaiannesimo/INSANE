@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 04/12/2012, last modified December 2012
+ * @version 05/12/2012, last modified December 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -204,6 +204,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor aux0 = productVol.ijklVEC(kMIC);
 		// Parcel Deviatoric
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
+//		Tensor devT = ((MicroplanePointLeukart) cpm).getDevTransposeInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
 //		Tensor aux1 = (dev.pijDOTpkl(dev)).scale(2.0 * gMIC);
 		Tensor aux1 = (dev.pijDOTpkl(dev)).ijklVEC(2.0 * gMIC);
@@ -271,8 +272,10 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		System.out.print("Begin New Microplane \n");
 		if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
 			// Elastic behavior
-			sDAMAGEcv = 0.000;
-			tDAMAGEcv = 0.000;
+			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
+			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+//			sDAMAGEcv = 0.000;
+//			tDAMAGEcv = 0.000;
 			System.out.print("Elastic Behavior \n");
 		} else if ((fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0) || (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0)) {
 			// Loading with damage
@@ -315,7 +318,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
