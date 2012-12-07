@@ -29,7 +29,9 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import javax.media.opengl.GL;
 
@@ -37,6 +39,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+import com.sun.opengl.util.GLUT;
 
 /**
  * This class makes a load line draw.
@@ -47,40 +51,8 @@ public class DiagramDraw extends Draw {
 
 	private Color color = Color.red;
 	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	private ArrayList<IPoint3d> values = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
-	
-	/**
-	 * Return the IPoint3d.
-	 * @return the vi the IPoint3d.
-	 */
-	public IPoint3d getVi() {
-		return vi;
-	}
-
-	/**
-	 * Set the IPoint3d to vi.
-	 * @param vi the vi to set
-	 */
-	public void setVi(IPoint3d vi) {
-		this.vi = vi;
-	}
-
-	/**
-	 * Return the IPoint3d.
-	 * @return the vf the IPoint3d.
-	 */
-	public IPoint3d getVf() {
-		return vf;
-	}
-
-	/**
-	 * Set the IPoint3d to vf.
-	 * @param vf the vf to set
-	 */
-	public void setVf(IPoint3d vf) {
-		this.vf = vf;
-	}
-
 	private IPoint3d vf;
 	/** Factor used to compute the scale of this draw. */
 	private double factor;
@@ -89,6 +61,7 @@ public class DiagramDraw extends Draw {
 	private float width = 1.0f;
 	private boolean fillOnOff = false;
 	private boolean lineOnOff = true;
+	private GLUT glut = new GLUT();
 
 	/**
 	 * @param points points
@@ -124,7 +97,42 @@ public class DiagramDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 		}
+
+	
+		for (int i = 0; i < values.size(); i++) {
+			IPoint3d v = toGlobal(values.get(i));
 			
+			float x = (float) (v.getX());
+			float y = (float) (v.getY());
+			float z = (float) (v.getZ());
+
+			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+			numberFormat.setMaximumFractionDigits(3);
+			
+
+			gl.glRasterPos3f((float) x, (float) y, (float) z);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(values.get(i).getX()) + ", " + numberFormat.format(values.get(i).getY()) + ")");
+		
+		}
+		
+		for (int i = 0; i < points.size(); i++) {
+			IPoint3d v = toGlobal(points.get(i));
+			
+			float x = (float) (v.getX());
+			float y = (float) (v.getY());
+			float z = (float) (v.getZ());
+
+			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+			numberFormat.setMaximumFractionDigits(3);
+			
+
+			gl.glRasterPos3f((float) x, (float) y, (float) z);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(points.get(i).getX()) + ", " + numberFormat.format(points.get(i).getY()) + ")");
+		
+		}
+			
+		
+		
 		
 //		if (fillOnOff) {
 //			gl.glEnable(GL.GL_BLEND);
@@ -339,4 +347,44 @@ public class DiagramDraw extends Draw {
 		this.points = points;
 	}
 
+	/**
+	 * Return the IPoint3d.
+	 * @return the vi the IPoint3d.
+	 */
+	public IPoint3d getVi() {
+		return vi;
+	}
+
+	/**
+	 * Set the IPoint3d to vi.
+	 * @param vi the vi to set
+	 */
+	public void setVi(IPoint3d vi) {
+		this.vi = vi;
+	}
+
+	/**
+	 * Return the IPoint3d.
+	 * @return the vf the IPoint3d.
+	 */
+	public IPoint3d getVf() {
+		return vf;
+	}
+
+	/**
+	 * Set the IPoint3d to vf.
+	 * @param vf the vf to set
+	 */
+	public void setVf(IPoint3d vf) {
+		this.vf = vf;
+	}
+	
+	public ArrayList<IPoint3d> getValues() {
+		return values;
+	}
+
+	public void setValues(ArrayList<IPoint3d> values) {
+		this.values = values;
+	}
+	
 }

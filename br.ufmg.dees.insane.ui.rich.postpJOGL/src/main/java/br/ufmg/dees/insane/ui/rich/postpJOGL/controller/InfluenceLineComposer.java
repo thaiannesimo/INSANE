@@ -111,15 +111,23 @@ public class InfluenceLineComposer implements Composable {
 		double xs = influenceLineVisualizable.getSectionCoord();
 		double ys = 0.0;
 
+		ISequence[] influenceLine = null;
+		StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
+
+		String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
+
+		influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
+		
+		
 		for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
 			String key = influenceLineVisualizable.getKeyValues().get(k);
 
-			ISequence[] influenceLine = null;
-			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
-
-			String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
-
-			influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
+//			ISequence[] influenceLine = null;
+//			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
+//
+//			String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
+//
+//			influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
 			for (int i = 0; i < influenceLine.length; i++) {
 				influenceLine[i] = new ISequence();
 			}
@@ -147,6 +155,9 @@ public class InfluenceLineComposer implements Composable {
 				
 				IPoint3d newP = new IPoint3d(x, points[1].getY(), 0.0);
 				influenceLine[index].add(newP);
+				
+				
+				
 				
 //				IPoint3d newPf = new IPoint3d(x, points.get(2).getY(), 0.0);
 //				influenceLine[index].add(newPf);
@@ -190,6 +201,13 @@ public class InfluenceLineComposer implements Composable {
 
 			}
 
+			
+			
+			
+			
+			
+			
+			
 			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
 				Solid solid = stepAux.getModel().getSolid(solidLabel);
@@ -201,6 +219,13 @@ public class InfluenceLineComposer implements Composable {
 
 				Color color = influenceLineVisualizable.getColorsMap().get(key);
 				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+				
+				IPoint3d pmax = influenceLine[i].computeMaxY();
+				draw.getValues().add(pmax);
+				IPoint3d pmin = influenceLine[i].computeMinY();
+				draw.getValues().add(pmin);
+				
+				
 				draw.setWidth(influenceLineVisualizable.getWidth());
 				draw.setColor(color);
 				draw.setLineOnOff(influenceLineVisualizable.isLineOn());

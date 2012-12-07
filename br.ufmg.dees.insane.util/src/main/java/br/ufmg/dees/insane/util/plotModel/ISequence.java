@@ -246,6 +246,70 @@ public class ISequence implements Serializable {
 	 * The method return the max.
 	 * @return the max.
 	 */
+	public IPoint3d computeMaxY() {
+		int index = 0;
+		double y = pointsList.get(0).getY();
+		for (int i = 0; i < pointsList.size(); i++) {
+			double aux = pointsList.get(i).getY();
+			if (aux > y) {
+				y = aux;
+				index = i;
+			}
+		}
+		return pointsList.get(index);
+	}
+
+	/**
+	 * The method return the max.
+	 * @return the max.
+	 */
+	public IPoint3d computeMinY() {
+		int index = 0;
+		double y = pointsList.get(0).getY();
+		for (int i = 0; i < pointsList.size(); i++) {
+			double aux = pointsList.get(i).getY();
+			if (aux < y) {
+				y = aux;
+				index = i;
+			}
+		}
+		return pointsList.get(index);
+	}
+	
+	/**
+	 * The method return the max.
+	 * @return the max.
+	 */
+	public double computeMaxX() {
+		double x = pointsList.get(0).getX();
+		for (int i = 0; i < pointsList.size(); i++) {
+			double aux = pointsList.get(i).getX();
+			if (aux > x) {
+				x = aux;
+			}
+		}
+		return x;
+	}
+
+	/**
+	 * The method return the max.
+	 * @return the max.
+	 */
+	public double computeMinX() {
+		double x = pointsList.get(0).getX();
+		for (int i = 0; i < pointsList.size(); i++) {
+			double aux = pointsList.get(i).getX();
+			if (aux < x) {
+				x = aux;
+			}
+		}
+		return x;
+	}
+	
+	/**
+	 * The method return the max.
+	 * @return the max.
+	 */
 	public double getMax() {
 		return max;
 	}
