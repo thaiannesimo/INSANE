@@ -115,21 +115,21 @@ public class DiagramDraw extends Draw {
 		
 		}
 		
-		for (int i = 0; i < points.size(); i++) {
-			IPoint3d v = toGlobal(points.get(i));
-			
-			float x = (float) (v.getX());
-			float y = (float) (v.getY());
-			float z = (float) (v.getZ());
-
-			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-			numberFormat.setMaximumFractionDigits(3);
-			
-
-			gl.glRasterPos3f((float) x, (float) y, (float) z);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(points.get(i).getX()) + ", " + numberFormat.format(points.get(i).getY()) + ")");
-		
-		}
+//		for (int i = 0; i < points.size(); i++) {
+//			IPoint3d v = toGlobal(points.get(i));
+//			
+//			float x = (float) (v.getX());
+//			float y = (float) (v.getY());
+//			float z = (float) (v.getZ());
+//
+//			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//			numberFormat.setMaximumFractionDigits(3);
+//			
+//
+//			gl.glRasterPos3f((float) x, (float) y, (float) z);
+//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(points.get(i).getX()) + ", " + numberFormat.format(points.get(i).getY()) + ")");
+//		
+//		}
 			
 		
 		
@@ -379,10 +379,16 @@ public class DiagramDraw extends Draw {
 		this.vf = vf;
 	}
 	
+	/**
+	 * @return values along the diagram
+	 */
 	public ArrayList<IPoint3d> getValues() {
 		return values;
 	}
 
+	/**
+	 * @param values values
+	 */
 	public void setValues(ArrayList<IPoint3d> values) {
 		this.values = values;
 	}

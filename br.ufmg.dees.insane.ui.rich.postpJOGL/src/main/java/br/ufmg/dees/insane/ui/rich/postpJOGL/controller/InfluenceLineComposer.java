@@ -109,7 +109,6 @@ public class InfluenceLineComposer implements Composable {
 
 		String element = influenceLineVisualizable.getElementLabel();
 		double xs = influenceLineVisualizable.getSectionCoord();
-		double ys = 0.0;
 
 		ISequence[] influenceLine = null;
 		StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);

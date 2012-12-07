@@ -119,6 +119,12 @@ public class DiagramsComposer implements Composable {
 					Vertex vf = solid.getVerticesList().getLast();
 					ISequence diagram = ((ISequence) solid.getValue(key));
 					DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+					
+					IPoint3d pmax = diagram.computeMaxY();
+					draw.getValues().add(pmax);
+					IPoint3d pmin = diagram.computeMinY();
+					draw.getValues().add(pmin);
+					
 					draw.setWidth(diagramVisualizable.getWidth());
 					draw.setColor(color);
 					draw.setLineOnOff(diagramVisualizable.isLineOn());
