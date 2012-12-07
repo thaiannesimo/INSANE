@@ -30,6 +30,7 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 
 import javax.media.opengl.GL;
@@ -137,14 +138,55 @@ public class InfluenceLineComposer implements Composable {
 				Solid solidAux = this.getSolid(solids, elm);
 				int index = this.getIndexOf(loadingPath, solidAux.getId());
 
-				for (int j = 0; j < diagram.getPointsList().size(); j++) {
-					IPoint3d p = diagram.getPointsList().get(j);
-					if (Math.abs(p.getX() - xs) < 0.01) {
-						ys = p.getY();
-						IPoint3d newP = new IPoint3d(x, ys, 0.0);
-						influenceLine[index].add(newP);
-					}
-				}
+				
+				IPoint3d[] points = this.getEffort(diagram.getPointsList(), xs);
+				
+//				
+//				IPoint3d newPi = new IPoint3d(x, points.get(0).getY(), 0.0);
+//				influenceLine[index].add(newPi);
+				
+				IPoint3d newP = new IPoint3d(x, points[1].getY(), 0.0);
+				influenceLine[index].add(newP);
+				
+//				IPoint3d newPf = new IPoint3d(x, points.get(2).getY(), 0.0);
+//				influenceLine[index].add(newPf);
+				
+//				for (int j = 0; j < diagram.getPointsList().size(); j++) {
+//					
+//					
+//					
+//					//IPoint3d p = diagram.getPointsList().get(j);
+////					if (Math.abs(p.getX() - xs) < 0.0001) {
+////						ys = p.getY();
+////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
+////						influenceLine[index].add(newP);
+////					} 
+////					else {
+////						IPoint3d pi = null;
+////						IPoint3d pf = null;
+////						if (xs > p.getX()) {
+////							pi = new IPoint3d(p.getCoords());
+////
+////							pf = new IPoint3d(diagram.getPointsList().get(j + 1));
+////
+////						} else if (xs < p.getX()) {
+////
+////							pi = new IPoint3d(diagram.getPointsList().get(j - 1));
+////
+////							pf = new IPoint3d(p.getCoords());
+////						}
+////						
+////						
+////						ys = xs * pi.getY() / pi.getX();
+////						
+////						
+////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
+////						influenceLine[index].add(newP);
+////					}
+//	
+//					
+//					
+//				}
 
 			}
 
@@ -177,7 +219,26 @@ public class InfluenceLineComposer implements Composable {
 		}
 
 	}
-
+	
+	/**
+	 * @param list pointsList
+	 * @param xs xs
+	 * @return dist
+	 */
+	private IPoint3d[] getEffort(List<IPoint3d> list, double xs) {
+		IPoint3d[] points = new IPoint3d[3];
+		double dist = Math.abs(list.get(0).getX() - xs);
+		for (int i = 0; i < list.size(); i++) {
+			double x = list.get(i).getX();
+			double aux = Math.abs(x - xs);
+			if (aux < dist) {
+				dist = aux;
+				points[1] = list.get(i);
+			} 
+		}
+		return points;
+	}
+	
 	/**
 	 * Returns an specified solid from a list passed as parameter.
 	 * 

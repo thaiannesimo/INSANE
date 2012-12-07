@@ -4216,7 +4216,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				if (sections != null) {
 					while (secCont < sections.length && x >= sections[secCont]) {
 						pL = new PointLoad();
-						pL.setCoord(new IPoint3d(sections[secCont] - 0.001, y, z));
+						pL.setCoord(new IPoint3d(sections[secCont] - length / 1000.0, y, z));
 						model.add(this.addMovingLoading(e, pL, cont));
 						((InfluenceLine) solution).getElmKeys().add(e.getLabel());
 						((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
@@ -4230,7 +4230,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						cont++;
 
 						pL = new PointLoad();
-						pL.setCoord(new IPoint3d(sections[secCont] + 0.001, y, z));
+						pL.setCoord(new IPoint3d(sections[secCont] + length / 1000.0, y, z));
 						model.add(this.addMovingLoading(e, pL, cont));
 						((InfluenceLine) solution).getElmKeys().add(e.getLabel());
 						((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
