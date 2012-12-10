@@ -105,11 +105,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor derEqvStrainEd = eqvStrain.getDerEqvStrainEd(splitStrain, mat);
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, derEqvStrainEd);
 
-		// Computing a history variable which corresponds to the maximum value of Equivalent Strain reached in the previous history of the material.
-//		double kMicMax = (Double) previous.get(SLFMMLeukartRamm.KMIC);
-//		if (kMicMax <= equivalentStrain) {
-//			cv.put(SLFMMLeukartRamm.KMIC, equivalentStrain);
-//		}
 		// Computing the Evolution Damage Function.
 		this.unLoadLaw(null, cpm, mat, cv, previous);
 		
@@ -151,8 +146,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double kMICcv = (Double) cv.get(SLFMMLeukartRamm.KMIC);
 		double kMICprevius = (Double) previous.get(SLFMMLeukartRamm.KMIC);
 		
-		double sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-		double tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+		double sDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
+		double tDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
 
 		if (Math.abs(equivStrainCv - kMICcv) > this.zero) {
@@ -180,75 +175,30 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 			// Loading with damage
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-			System.out.print("----------> Loading With Damage <----------- \n");
+			System.out.print("---------------> Loading With Damage <---------------- \n");
 		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
 			// Unloading
 			sDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 			tDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
-			System.out.print("Unloading <<< <<<< <<<<<<<< \n");
+			System.out.print("Unloading <<< <<<< << \n");
 		} else if (fiMIC <= 0.000000001 && kMICPoint == 0.0 && fiMICPoint > 0.0 && kMICcv != k0) {
 			// Reloading
 			sDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 			tDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
-			System.out.print(">>>>>>>>> >>>> >>> Reloading \n");
+			System.out.print(">> >>>> >>> Reloading \n");
 		} else {
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-			System.out.print(">>> Errorrrrr <<< \n");
+			System.out.print(">>> -.-.-. Feliz Natal -.-.-. <<< \n");
 		}
 		System.out.print("End New Microplane \n \n");
-//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
+		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
 		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
 		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
 		double[] dv = new double[1];
 		dv[0] = sDAMAGEcv;
 		IVector dMIC = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dMIC);
-
-//		double equivStrainCv = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-//		double sDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-//		double tDAMAGEcv = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
-//		double sDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
-//		double tDAMAGEprevious = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
-//
-//		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-//		double kMICcv = (Double) cv.get(SLFMMLeukartRamm.KMIC);
-//		double kMICprevius = (Double) previous.get(SLFMMLeukartRamm.KMIC);
-//		
-//		double fiMIC = equivStrainCv - kMICcv;
-//		double kMICPoint = kMICcv - kMICprevius;
-//		double fiMICPoint = fiMIC - (Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION);
-//
-//		System.out.print("Begin New Microplane \n");
-//		if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
-//			// Elastic behavior
-//			sDAMAGEcv = 0.000;
-//			tDAMAGEcv = 0.000;
-//			System.out.print("Elastic Behavior \n");
-//		} else if ((fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0) || (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0)) {
-//			// Loading with damage
-//			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-//			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-//			System.out.print("----------> Loading With Damage <----------- \n");
-//		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
-//			// Unloading
-//			sDAMAGEcv = sDAMAGEprevious;
-//			tDAMAGEcv = tDAMAGEprevious;
-//			System.out.print("Unloading <<< <<<< <<<<<<<< \n");
-//		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint > 0.0 && kMICcv != k0) {
-//			// Reloading
-//			sDAMAGEcv = sDAMAGEprevious;
-//			tDAMAGEcv = tDAMAGEprevious;
-//			System.out.print(">>>>>>>>> >>>> >>> Reloading \n");
-//		}
-//		System.out.print("End New Microplane \n \n");
-//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
-//		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
-//		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
-//		double[] dv = new double[1];
-//		dv[0] = sDAMAGEcv;
-//		IVector damage = new IVector(dv);
-//		cv.put(Degeneration.DAMAGE_VALUES, damage);
 	}
 
 	/** {@inheritDoc} */
@@ -379,15 +329,15 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		double kappa0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
-//		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
-		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, -kappa0);
+		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
+//		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, -kappa0);
 		previous.put(SLFMMLeukartRamm.KMIC, kappa0);
 		cv.put(SLFMMLeukartRamm.KMIC, kappa0);
 		cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
-//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, -kappa0);
+		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
+//		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, -kappa0);
 		cv.put(SLFMMLeukartRamm.STRESS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.STRAINS, new IVector(4));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, new Double(0.0));
