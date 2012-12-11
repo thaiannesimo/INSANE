@@ -105,9 +105,9 @@ public class BemExplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
-		if (pd.getSecondBieChoice() != BemProblemDriver.NONE) {
+		if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
 			evaluateSecondBIE();
-			model.evaluateThirdBIEUsingElasticRelationship(pd.getSecondBIEVariableLabel());
+			model.evaluateThirdBIEUsingElasticRelationship(pd.getSecondBieKey());
 		}
 
 	}

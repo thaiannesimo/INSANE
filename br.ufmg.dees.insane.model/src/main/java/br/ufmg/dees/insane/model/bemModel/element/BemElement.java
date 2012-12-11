@@ -143,25 +143,25 @@ public class BemElement extends ParametricElement {
 	 * @return The second BIE free term fundamental solution key for the current field. */
 	public int getInternalElementContributionFreeTermForSecondBIEKey() {
 
-		String secondBIELabel = ((BemProblemDriver) this.getProblemDriver()).getSecondBIEVariableLabel();
+		String secondBIE = ((BemProblemDriver) this.getProblemDriver()).getSecondBieKey();
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-			if (secondBIELabel.equals(Degeneration.DIVAR)) { return FundamentalSolution.F; }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return FundamentalSolution.FE; }
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.F; }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.FE; }
 		}
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-			if (secondBIELabel.equals(Degeneration.DIVAR)) { return FundamentalSolution.H; }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return FundamentalSolution.HE; }
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.H; }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.HE; }
 		}
 		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
 			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
 			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
-				if (secondBIELabel.equals(Degeneration.DIVAR)) { return FundamentalSolution.F; }
-				if (secondBIELabel.equals(Degeneration.IVAR)) { return FundamentalSolution.FE; }
+				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.F; }
+				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.FE; }
 			}
 			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
-				if (secondBIELabel.equals(Degeneration.DIVAR)) { return FundamentalSolution.H; }
-				if (secondBIELabel.equals(Degeneration.IVAR)) { return FundamentalSolution.HE; }
+				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.H; }
+				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.HE; }
 			}
 		}
 
@@ -218,7 +218,7 @@ public class BemElement extends ParametricElement {
 
 		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
 
-		if (pd.getSecondBIEVariableLabel().equals(Degeneration.DIVAR)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.D; }
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.W; }
 			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.V; }
@@ -228,7 +228,7 @@ public class BemElement extends ParametricElement {
 			}
 		}
 
-		if (pd.getSecondBIEVariableLabel().equals(Degeneration.IVAR)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.DE; }
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.WE; }
 			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.VE; }
@@ -986,16 +986,16 @@ public class BemElement extends ParametricElement {
 
 		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
 		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-		String secondBIELabel = pd.getSecondBIEVariableLabel();
+		String secondBIE = pd.getSecondBieKey();
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
-			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
 		}
 		
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
-			if (secondBIELabel.equals(Degeneration.DIVAR)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIELabel.equals(Degeneration.IVAR)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
 		}
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");

@@ -127,16 +127,16 @@ public class BemImplicit extends BemAssembler {
 
 		BemModel model = ((BemModel) this.getModel());
 		BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
-		String secondBIEvariable = pd.getSecondBIEVariableLabel();
+		String secondBIE = pd.getSecondBieKey();
 
 		IMatrix mCuu = null;
 
-		if (secondBIEvariable.equals(Degeneration.IVAR)) {
+		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 			mCuu = new IMatrix(getSizeOfXu(), getSizeOfXu());
 			mCuu.setIdentity();
 		}
 
-		if (secondBIEvariable.equals(Degeneration.DIVAR)) {
+		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 			mCuu = getmC();
 		}
 
@@ -226,7 +226,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
-		if (pd.getSecondBIEVariableLabel().equals(Degeneration.DIVAR)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 
 			IMatrix mC = getmC();
 
@@ -238,7 +238,7 @@ public class BemImplicit extends BemAssembler {
 
 			return c.scale2(-1.0);
 
-		} else if (pd.getSecondBIEVariableLabel().equals(Degeneration.IVAR)) {
+		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 
@@ -302,7 +302,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
-		if (pd.getSecondBIEVariableLabel().equals(Degeneration.DIVAR)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 
 			IMatrix mC = getmC();
 
@@ -318,7 +318,7 @@ public class BemImplicit extends BemAssembler {
 
 			return fp;
 
-		} else if (pd.getSecondBIEVariableLabel().equals(Degeneration.IVAR)) {
+		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 

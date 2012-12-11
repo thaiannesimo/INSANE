@@ -422,7 +422,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		String thirdBIE = "";
 		IVector vThirdVariableVector = null;
 
-		if (variable.equals(Degeneration.DIVAR)) {
+		if (variable.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 
 			thirdBIE = Degeneration.IVAR;
 			IVector stress = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
@@ -431,7 +431,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		}
 
-		if (variable.equals(Degeneration.IVAR)) {
+		if (variable.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 
 			thirdBIE = Degeneration.DIVAR;
 			IVector strain = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
@@ -791,7 +791,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		String s = "";
 		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
 		s +=  this.getLabel() + "\n\n";
-		s += "1st: " + pd.getFirstBieChoice() + "\t2nd: " + pd.getSecondBieChoice();
+		s += "1st: " + pd.getFirstBieChoice() + "\t2nd: " + pd.getSecondBieKey();
 		if (pd.getInitialFieldLabel() != null) { s += "\tInitialField: " + pd.getInitialFieldLabel(); }
 		s += "\n" + this.getGlobalAnalysisModel().getClass().getSimpleName();
 		s += "\n\n";

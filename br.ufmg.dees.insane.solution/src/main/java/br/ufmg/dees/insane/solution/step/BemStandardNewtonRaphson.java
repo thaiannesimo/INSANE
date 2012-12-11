@@ -408,12 +408,26 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 
 		this.r.scale(this.is.getPredictor(), this.getProportionalLoad());
 		//this.r.add(this.getConstantLoad());
-
+		
 		dxq.zero();
 		currentIteration = 1;
-		
+
+//		-------------------------------------
+//		(* TEMPORARY! TESTS PURPOSES ONLY. *)
+//		-------------------------------------
+//		
+//		if (stepCount == 0) {
+//			double ifactor = 0.5;//			
+//			this.r.scale(ifactor, this.getProportionalLoad());	
+//			this.is.setLoadFactor((1.0 - ifactor) / ((1.0 / this.is.getPredictor()) - 1.0));
+//		}
+//		
+//		-------------------------------------
+				
 		stepCount++;
 		System.out.print("\n\n << STEP: " + stepCount + " >>\n");
+		
+		// ----
 		
 		
 		for (int j = 0; j < numMaxIterations; j++) {

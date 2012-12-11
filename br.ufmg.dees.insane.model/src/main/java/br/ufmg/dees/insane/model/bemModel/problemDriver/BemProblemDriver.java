@@ -60,6 +60,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 	public static final String INTERNAL_VARIABLE_BIE = "IVBIE";
 	public static final String DUAL_INTERNAL_VARIABLE_BIE = "DIVBIE";
+	public static final String PLATE_INTERNAL_FORCES_BIE = "PLATE_INTERNAL_FORCES";
 
 	public static final String NONE = "NONE";
 
@@ -130,6 +131,12 @@ public class BemProblemDriver extends ProblemDriver {
 			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
 			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
 			this.setSecondBIEVariableLabel(Degeneration.IVAR);
+		}
+		
+		if (secondBIE.equals(BemProblemDriver.PLATE_INTERNAL_FORCES_BIE)) {
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);
+			this.setSecondBIEVariableLabel(BemProblemDriver.PLATE_INTERNAL_FORCES_BIE);
 		}
 
 		secondBIEBoundaryFormulationKey = boundaryFormulation;
@@ -322,7 +329,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 
 	/** @return The problemdriver's secondBIEChoice*/
-	public String getSecondBieChoice() { return secondBIEKey; }
+	public String getSecondBieKey() { return secondBIEKey; }
 
 	/** @param n A BemNode.
 	 *  @return The problemdriver's secondBIEFormulationKey*/
