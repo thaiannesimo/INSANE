@@ -62,7 +62,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -87,8 +87,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.DX(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);
@@ -110,7 +110,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -134,9 +134,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.DY(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));		
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);
@@ -159,7 +158,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -183,8 +182,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.DZ(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);
@@ -208,7 +207,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -232,8 +231,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.RX(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);
@@ -256,7 +255,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -280,8 +279,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.RY(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);
@@ -303,7 +302,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param vLocal local
 		 * @param view v
 		 * @param represents r
-		 * @param m mkatrix
+		 * @param m matrix
 		 * @param scaleFactor sf
 		 * @param valueA a
 		 * @param valueB b
@@ -327,8 +326,8 @@ public abstract class ElementLineLoadDraw extends Draw {
 			for (int i = 0; i < this.getList().size(); i++) {
 				LoadDraw draw = new LoadDraw.RZ(this.getList().get(i), this.getView(), null, this.getM());
 				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
-				draw.setHeightCylinder(Math.abs(heigth));
-				if (heigth > 0.0) {
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
 					draw.setOrientation(1);
 				} else {
 					draw.setOrientation(-1);

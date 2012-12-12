@@ -323,7 +323,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementDistributedLoad.gif"));
 		panelLoads.add(getImagePanel(img));
 
 		tableLoads = new ThreePanelsTableLRR(panelLoads, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 108);

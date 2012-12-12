@@ -73,9 +73,9 @@ public class ReleasesComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param edges the edges
+	 * @param model the model
 	 */
-	public ReleasesComposer(IViewJOGL view, LinkedList<Edge> edges) {
+	public ReleasesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
 			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
@@ -86,7 +86,7 @@ public class ReleasesComposer implements Composable {
 			this.releasesVisualizable = attributesViewState.getReleasesVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		}
-		this.edges = edges;
+		this.edges = model.getEdgesList();
 	}
 
 	/** {@inheritDoc} */

@@ -68,8 +68,8 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set element attributes.
- * @author Belem, Carlos & Cordeiro, Debora & Pitangueira, Roque
- * @since 5 August 2009
+ * @author Carlos Belem, Debora Cordeiro, Roque Pitangueira.
+ * @since 5 August 2009        Last Update: December 2012
  */
 public class ElementAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
@@ -327,7 +327,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		panelReleases.setLayout(new BoxLayout(panelReleases, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelReleases, new Dimension(w, 230));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Release.gif"));
 		panelReleases.add(getImagePanel(img));
 
 		tableReleases = new ThreePanelsTableLRR(panelReleases, leftList, ThreePanelsTableLRR.COMPONENT_JCHECKBOX, 133);
@@ -460,7 +460,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		panelIniEq.setLayout(new BoxLayout(panelIniEq, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelIniEq, new Dimension(w, 200));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce-NOVO2.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNodalLoads.gif"));
 		panelIniEq.add(getImagePanel(img));
 
 		tableIniEq = new ThreePanelsTableLRR(panelIniEq, leftList, ThreePanelsTableLRR.COMPONENT_JTEXTFIELD, 133);
@@ -820,9 +820,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 					valuesI.addPointValue((Double) tableIniEq.getComponentValue(k, 1));
 					valuesF.addPointValue((Double) tableIniEq.getComponentValue(k, 2));
 				}
-
-				this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().put(edgeList.get(c).getId() + "-I", valuesI);
-				this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().put(edgeList.get(c).getId() + "-F", valuesF);
+				for (int k = 0; k < leftList.size(); k++) {
+					edgeList.get(c).getVStart().setValue("Force-" + leftList.get(k), valuesI.getDoublePointValue(k));
+					edgeList.get(c).getVEnd().setValue("Force-" + leftList.get(k), valuesF.getDoublePointValue(k));
+				}
 			}
 
 		} else if (e.getSource() == btnModifyTemp) {

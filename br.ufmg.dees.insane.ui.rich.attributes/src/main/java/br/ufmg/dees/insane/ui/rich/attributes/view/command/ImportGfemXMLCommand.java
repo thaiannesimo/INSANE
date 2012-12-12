@@ -120,12 +120,6 @@ public class ImportGfemXMLCommand implements Command {
 		PlaneStaticLinearAnalysis combinable = new PlaneStaticLinearAnalysis();
 		combinable.setAnalysisModel("PlaneStress");
 		intFrame.setCombinable(combinable);
-//		PostpModel postpModel = new PostpModel();
-//		StepPostp step = new StepPostp();
-//		step.setLabel(fileChooser.getSelectedFile().getName());
-//		step.setModel(hemodel);
-//		postpModel.getModelList().add(step);
-//		intFrame.setPostpModel(postpModel);
 		
 		intFrame.setModel(hemodel);
 		intFrame.setInitialInterface();

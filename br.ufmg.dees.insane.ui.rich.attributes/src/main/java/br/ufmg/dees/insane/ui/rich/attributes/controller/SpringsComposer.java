@@ -69,9 +69,9 @@ public class SpringsComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param vertices the vertices
+	 * @param model the model
 	 */
-	public SpringsComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+	public SpringsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
 			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
@@ -80,7 +80,7 @@ public class SpringsComposer implements Composable {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
 			this.springsVisualizable = attributesViewState.getSpringsVisualizable();
 		}
-		this.vertices = vertices;
+		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */

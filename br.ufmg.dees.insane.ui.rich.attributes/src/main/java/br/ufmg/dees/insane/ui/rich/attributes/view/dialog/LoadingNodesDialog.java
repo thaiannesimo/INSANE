@@ -197,7 +197,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoads.png"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalLoad.gif"));
 		panelLoads.add(getImagePanel(img));
 
 		tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 165);

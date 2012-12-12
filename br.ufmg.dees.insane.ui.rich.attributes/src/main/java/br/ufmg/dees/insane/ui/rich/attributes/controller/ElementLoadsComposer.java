@@ -59,8 +59,8 @@ import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
  * The class compose the nodal loads.
- * @author Samuel Silva Penna,Debora Coelho Cordeiro
- * @since 13 November 2009
+ * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
+ * @since 13 November 2009    Last Update: December 2012.
  */
 public class ElementLoadsComposer implements Composable {
 
@@ -69,7 +69,6 @@ public class ElementLoadsComposer implements Composable {
 
 	private AttributesViewState attributesViewState;
 	private LinkedList<Edge> edges;
-	private AttributesViewState meshViewState;
 	private ElementLoadVisualizable elementLoadVisualizable;
 	private Combinable combinable;
 
@@ -83,19 +82,21 @@ public class ElementLoadsComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
+	 * @param model the model
 	 */
-	public ElementLoadsComposer(IViewJOGL view) {
+	public ElementLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
-		this.edges = new LinkedList<Edge>();
+		this.edges = model.getEdgesList();
 
-		try {
-			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.elementLoadVisualizable = meshViewState.getElementLoadVisualizable();
-		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
-		}
+		 try {
+		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+		this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
+
+		 } catch (ClassCastException e) {
+		 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+		 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
+		 }
 
 	}
 
@@ -112,21 +113,20 @@ public class ElementLoadsComposer implements Composable {
 		// }
 		// }
 		if (this.elementLoadVisualizable.isOn()) {
-			nodalLoadsCompose();
+			elementLoadsCompose();
 		}
 	}
 
 	/**
 	 * The method compose the NODAL LOADS.
 	 */
-	private void nodalLoadsCompose() {
-
+	private void elementLoadsCompose() {
 		try {
-			
+
 			LoadCombination loadCombinationUtil = null;
 			// the directions
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
-			
+
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
@@ -140,10 +140,10 @@ public class ElementLoadsComposer implements Composable {
 							ArrayList<String> list = new ArrayList<String>();
 							list.addAll(map.keySet());
 
-							for (int j = 0; j < list.size(); j++) {
-								edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
-							}
-						
+//							 for (int j = 0; j < list.size(); j++) {
+//							 edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
+//							 }
+
 							Edge edge = new Edge();
 
 							// scale factor
@@ -154,333 +154,346 @@ public class ElementLoadsComposer implements Composable {
 							Iterator<Edge> itr = this.edges.iterator();
 							while (itr.hasNext()) {
 								edge = itr.next();
+
 								// rotation matrix
 								double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
 								IMatrix matrix = new IMatrix(m);
 								IMatrix rot = combinable.getRotationMatrix(matrix);
 
 								// loads of the current edge
-								ArrayList<DomainLoad> values = map.get(edge.getId());
 
-								for (int g = 0; g < values.size(); g++) {
+								if (map.get(edge.getId()) != null) {
 
-									if (values.get(g) instanceof DomainPontualLoad) {
+									ArrayList<DomainLoad> values = map.get(edge.getId());
 
-										IPoint3d vo = this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
+									for (int g = 0; g < values.size(); g++) {
 
-										HashMap<String, Double> vdMap = new HashMap<String, Double>();
+										if (values.get(g) instanceof DomainPontualLoad) {
 
-										for (int i = 0; i < directions.size(); i++) {
-											vdMap.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
-										}
-										double rdx = 0.0;
-										double rdy = 0.0;
-										double rdz = 0.0;
-										double rrx = 0.0;
-										double rry = 0.0;
-										double rrz = 0.0;
+											IPoint3d vo = this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
 
-										if (vdMap.containsKey("Dx")) {
-											rdx = vdMap.get("Dx");
-										}
+											HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
-										if (vdMap.containsKey("Dy")) {
-											rdy = vdMap.get("Dy");
-										}
-
-										if (vdMap.containsKey("Dz")) {
-											rdz = vdMap.get("Dz");
-										}
-
-										if (vdMap.containsKey("Rx")) {
-											rrx = vdMap.get("Rx");
-										}
-
-										if (vdMap.containsKey("Ry")) {
-											rry = vdMap.get("Ry");
-										}
-
-										if (vdMap.containsKey("Rz")) {
-											rrz = vdMap.get("Rz");
-										}
-
-										// RESTRAINT DX
-										if (rdx != 0.0) {
-											LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rdx * scaleFactor));
-
-											if (rdx > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rdx < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
+											for (int i = 0; i < directions.size(); i++) {
+												vdMap.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
 											}
-											loadDraw.add(draw);
-										}
+											double rdx = 0.0;
+											double rdy = 0.0;
+											double rdz = 0.0;
+											double rrx = 0.0;
+											double rry = 0.0;
+											double rrz = 0.0;
 
-										// RESTRAINT DY
-										if (rdy != 0.0) {
-											LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rdy * scaleFactor));
-
-											if (rdy > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rdy < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
+											if (vdMap.containsKey("Dx")) {
+												rdx = vdMap.get("Dx");
 											}
 
-											loadDraw.add(draw);
-										}
-
-										// RESTRAINT DZ
-										if (rdz != 0.0) {
-											LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rdz * scaleFactor));
-											if (rdz > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rdz < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RX
-										if (rrx != 0.0) {
-											LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rrx * scaleFactor));
-											if (rrx > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rrx < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RY
-
-										if (rry != 0.0) {
-											LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rry * scaleFactor));
-											if (rry > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rry < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RZ
-										if (rrz != 0.0) {
-											LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
-											draw.setHeightCylinder(Math.abs(rrz * scaleFactor));
-											if (rrz > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rrz < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-									} else if (values.get(g) instanceof DomainLineLoad) {
-										// list with all the X
-										ArrayList<Double> listXLocal = new ArrayList<Double>();
-										// list with all the points that have a
-										// load to
-										// be draw
-										ArrayList<IPoint3d> listVo = new ArrayList<IPoint3d>();
-
-										IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
-										IPoint3d vb = new IPoint3d(values.get(g).getList().get(1).getCoord());
-
-										listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
-										listXLocal.add(va.getX());
-
-										double vax = va.getX();
-										double length = Math.abs(vb.getX() - vax);
-										int size = (int) (length / delta);
-
-										for (int i = 1; i <= size; i++) {
-											IPoint3d vLocal = new IPoint3d(vax + i * delta, va.getY(), va.getZ());
-											listXLocal.add(vLocal.getX());
-											IPoint3d vo = this.toGlobal(vLocal, rot, edge);
-											listVo.add(vo);
-										}
-
-										HashMap<String, Double> vdMapA = new HashMap<String, Double>();
-										HashMap<String, Double> vdMapB = new HashMap<String, Double>();
-
-										for (int i = 0; i < directions.size(); i++) {
-											vdMapA.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
-											vdMapB.put(directions.get(i), values.get(g).getList().get(1).getLoad(i));
-										}
-
-										double rdxa = 0.0;
-										double rdya = 0.0;
-										double rdza = 0.0;
-										double rrxa = 0.0;
-										double rrya = 0.0;
-										double rrza = 0.0;
-
-										double rdxb = 0.0;
-										double rdyb = 0.0;
-										double rdzb = 0.0;
-										double rrxb = 0.0;
-										double rryb = 0.0;
-										double rrzb = 0.0;
-
-										if (vdMapA.containsKey("Dx")) {
-											rdxa = vdMapA.get("Dx");
-											rdxb = vdMapB.get("Dx");
-										}
-
-										if (vdMapA.containsKey("Dy")) {
-											rdya = vdMapA.get("Dy");
-											rdyb = vdMapB.get("Dy");
-										}
-
-										if (vdMapA.containsKey("Dz")) {
-											rdza = vdMapA.get("Dz");
-										}
-
-										if (vdMapA.containsKey("Rx")) {
-											rrxa = vdMapA.get("Rx");
-										}
-
-										if (vdMapA.containsKey("Ry")) {
-											rrya = vdMapA.get("Ry");
-										}
-
-										if (vdMapA.containsKey("Rz")) {
-											rrza = vdMapA.get("Rz");
-										}
-
-										// RESTRAINT DX
-										if (rdxa != 0.0 || rdxb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.DX(listVo, listXLocal, view, null, rot, scaleFactor, rdxa, rdxb, length);
-											if (rdxa > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rdxa < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-										// RESTRAINT DY
-										if (rdya != 0.0 || rdyb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.DY(listVo, listXLocal, view, null, rot, scaleFactor, rdya, rdyb, length);
-
-											if (rdya > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rdya < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
+											if (vdMap.containsKey("Dy")) {
+												rdy = vdMap.get("Dy");
 											}
 
-											loadDraw.add(draw);
-										}
+											if (vdMap.containsKey("Dz")) {
+												rdz = vdMap.get("Dz");
+											}
 
-										// RESTRAINT DZ
-										if (rdza != 0.0 || rdzb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.DZ(listVo, listXLocal, view, null, rot, scaleFactor, rdza, rdzb, length);
-											if (rdza > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
+											if (vdMap.containsKey("Rx")) {
+												rrx = vdMap.get("Rx");
+											}
 
-											} else if (rdza < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
+											if (vdMap.containsKey("Ry")) {
+												rry = vdMap.get("Ry");
+											}
+
+											if (vdMap.containsKey("Rz")) {
+												rrz = vdMap.get("Rz");
+											}
+
+											// RESTRAINT DX
+											if (rdx != 0.0) {
+												LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rdx > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdx < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DY
+											if (rdy != 0.0) {
+												LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rdy > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdy < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DZ
+											if (rdz != 0.0) {
+												LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rdz > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdz < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RX
+											if (rrx != 0.0) {
+												LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rrx > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrx < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RY
+											if (rry != 0.0) {
+												LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rry > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rry < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RZ
+											if (rrz != 0.0) {
+												LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
+												draw.setRepresents(edges);
+
+												if (rrz > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrz < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+										} else if (values.get(g) instanceof DomainLineLoad) {
+
+											// list with all the X
+											ArrayList<Double> listXLocal = new ArrayList<Double>();
+
+											// list with all the points that have a load to be draw
+											ArrayList<IPoint3d> listVo = new ArrayList<IPoint3d>();
+
+											IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
+											IPoint3d vb = new IPoint3d(values.get(g).getList().get(1).getCoord());
+
+											listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
+											listXLocal.add(va.getX());
+
+											double vax = va.getX();
+											double length = Math.abs(vb.getX() - vax);
+											int size = (int) (length / delta);
+
+											for (int i = 1; i <= size; i++) {
+												IPoint3d vLocal = new IPoint3d(vax + i * delta, va.getY(), va.getZ());
+												listXLocal.add(vLocal.getX());
+												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
+												listVo.add(vo);
+											}
+
+											HashMap<String, Double> vdMapA = new HashMap<String, Double>();
+											HashMap<String, Double> vdMapB = new HashMap<String, Double>();
+
+											for (int i = 0; i < directions.size(); i++) {
+												vdMapA.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
+												vdMapB.put(directions.get(i), values.get(g).getList().get(1).getLoad(i));
+											}
+
+											double rdxa = 0.0;
+											double rdya = 0.0;
+											double rdza = 0.0;
+											double rrxa = 0.0;
+											double rrya = 0.0;
+											double rrza = 0.0;
+
+											double rdxb = 0.0;
+											double rdyb = 0.0;
+											double rdzb = 0.0;
+											double rrxb = 0.0;
+											double rryb = 0.0;
+											double rrzb = 0.0;
+
+											if (vdMapA.containsKey("Dx")) {
+												rdxa = vdMapA.get("Dx");
+												rdxb = vdMapB.get("Dx");
+											}
+
+											if (vdMapA.containsKey("Dy")) {
+												rdya = vdMapA.get("Dy");
+												rdyb = vdMapB.get("Dy");
+											}
+
+											if (vdMapA.containsKey("Dz")) {
+												rdza = vdMapA.get("Dz");
+												rdzb = vdMapB.get("Dz");
+											}
+
+											if (vdMapA.containsKey("Rx")) {
+												rrxa = vdMapA.get("Rx");
+												rrxb = vdMapB.get("Rx");
+											}
+
+											if (vdMapA.containsKey("Ry")) {
+												rrya = vdMapA.get("Ry");
+												rryb = vdMapB.get("Ry");
+											}
+
+											if (vdMapA.containsKey("Rz")) {
+												rrza = vdMapA.get("Rz");
+												rrzb = vdMapB.get("Rz");
+											}
+
+											// RESTRAINT DX
+											if (rdxa != 0.0 || rdxb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.DX(listVo, listXLocal, view, null, rot, scaleFactor, rdxa, rdxb, length);
+												if (rdxa > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdxa < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DY
+											if (rdya != 0.0 || rdyb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.DY(listVo, listXLocal, view, null, rot, scaleFactor, rdya, rdyb, length);
+
+												if (rdya > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdya < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DZ
+											if (rdza != 0.0 || rdzb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.DZ(listVo, listXLocal, view, null, rot, scaleFactor, rdza, rdzb, length);
+												if (rdza > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdza < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RX
+											if (rrxa != 0.0 || rrxb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
+
+												if (rrxa > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrxa < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RY
+											if (rrya != 0.0 || rryb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
+
+												if (rrya > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+												} else if (rrya < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RZ
+											if (rrza != 0.0 || rrzb != 0.0) {
+												ElementLineLoadDraw draw = new ElementLineLoadDraw.RZ(listVo, listXLocal, view, null, rot, scaleFactor, rrza, rrzb, length);
+												if (rrza > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrza < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
 
 											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RX
-										if (rrxa != 0.0 || rrxb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
-
-											if (rrxa > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rrxa < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RY
-										if (rrya != 0.0 || rryb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
-
-											if (rrya > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-											} else if (rrya < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-											}
-											loadDraw.add(draw);
-										}
-
-										// Restraint RZ
-										if (rrza != 0.0 || rrzb != 0.0) {
-											ElementLineLoadDraw draw = new ElementLineLoadDraw.RZ(listVo, listXLocal, view, null, rot, scaleFactor, rrza, rrzb, length);
-											if (rrza > 0) {
-												draw.setOrientation(1);
-												draw.setLabelOn(false);
-
-											} else if (rrza < 0) {
-												draw.setOrientation(-1);
-												draw.setLabelOn(false);
-
-											}
-											loadDraw.add(draw);
-
 										}
 									}
 								}
-							}
-						}
 
+							}
+
+						}
 					}
 				}
 
 			}
-			// }
+
 		} catch (Exception e) {
-			// TODO: handle exception
+
 		}
 
 	}
@@ -488,18 +501,20 @@ public class ElementLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		// Draws supports
-		Draw draw;
-		ListIterator<Draw> sts = loadDraw.listIterator();
+			// Draws supports
+			Draw draw;
+			ListIterator<Draw> sts = loadDraw.listIterator();
 
-		while (sts.hasNext()) {
-			draw = sts.next();
-			draw.draw(gl);
+			while (sts.hasNext()) {
+				draw = sts.next();
+				draw.draw(gl);
+			}
 		}
-	}
+	
 
 	/**
 	 * Transforms a point from local to global coordinate system.
+	 * 
 	 * @param p A point in local coordinate system
 	 * @param rot local rotation matrix
 	 * @param edge edge
@@ -573,16 +588,9 @@ public class ElementLoadsComposer implements Composable {
 		return null;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
-	 * @return visualizable
-	 */
-	public Visualizable getVisualizable() {
-
-		return this.elementLoadVisualizable;
-	}
-
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
+	 * 
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
 	 * @return true or false
 	 */
@@ -605,8 +613,18 @@ public class ElementLoadsComposer implements Composable {
 	 * @param visualizable visualizable
 	 */
 	public void setVisualizable(Visualizable visualizable) {
-		// TODO Auto-generated method stub
+		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
+	}
 
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
+	 * @return visualizable
+	 */
+	public Visualizable getVisualizable() {
+
+		return elementLoadVisualizable;
 	}
 
 }

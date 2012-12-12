@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The mesh/attributes controller for the model.
- * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
- * @since 24 July 2009
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio Antunes
+ * @since 24 July 2009    Last Update: December 2012
  */
 public class AttributesController extends ControllerJOGL {
 
@@ -103,15 +103,15 @@ public class AttributesController extends ControllerJOGL {
 		restraintsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(restraintsComposer);
 
-		springsComposer = new SpringsComposer(this.view, this.getDataStructure().getVerticesList());
+		springsComposer = new SpringsComposer(this.view, this.getDataStructure());
 		springsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(springsComposer);
 
-		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure().getVerticesList());
+		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure());
 		preDiscplacementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preDiscplacementsComposer);
 
-		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
+		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 
@@ -119,7 +119,7 @@ public class AttributesController extends ControllerJOGL {
 		nodalLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
 
-		elementLoadsComposer = new ElementLoadsComposer(this.view);
+		elementLoadsComposer = new ElementLoadsComposer(this.view, this.getDataStructure());
 		elementLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementLoadsComposer);
 		

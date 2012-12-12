@@ -69,9 +69,9 @@ public class PreDiscplacementsComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param vertices the vertices
+	 * @param model the model
 	 */
-	public PreDiscplacementsComposer(IViewJOGL view, LinkedList<Vertex> vertices) {
+	public PreDiscplacementsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
 			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
@@ -80,7 +80,7 @@ public class PreDiscplacementsComposer implements Composable {
 			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
 			this.preDisplacementsVisualizable = attributesViewState.getPreDisplacementsVisualizable();
 		}
-		this.vertices = vertices;
+		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */

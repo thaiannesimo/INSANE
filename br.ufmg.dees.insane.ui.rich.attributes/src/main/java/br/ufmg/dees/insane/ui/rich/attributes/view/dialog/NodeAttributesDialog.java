@@ -63,8 +63,8 @@ import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set node attributes.
- * @author Vilela, Carlos & Pitangueira, Roque
- * @since 1 September 2009
+ * @author Carlos Vilela, Roque Pitangueira.
+ * @since 1 September 2009   Last Update: December 2012
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
@@ -184,7 +184,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-02.gif"));
 		panelRestraints.add(getImagePanel(img));
 
 		tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
@@ -218,7 +218,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpringIcon.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpringIcon1.gif"));
 		panelSprings.add(getImagePanel(img));
 
 		tableSprings = new TwoPanelsTable(panelSprings, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 200);
@@ -384,7 +384,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelEnrichment.setLayout(new BoxLayout(panelEnrichment, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelEnrichment, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-02.gif"));
 		panelEnrichment.add(getImagePanel(img));
 
 		tableEnrichment = new TwoPanelsTable(panelEnrichment, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
@@ -482,16 +482,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 
 						Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueR);
-
+						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);
+						
 						Double valueS = (Double) tableSprings.getComponentValue(j);
 						this.vertexList.get(i).setValue("SPRING-" + direction, valueS);
 
 						Double valueP = (Double) tablePre.getComponentValue(j);
 						this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
 
-						Double valueE = (Double) tableEnrichment.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueE);
+						Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
+						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueE);
 
 						if (!(combinable instanceof FramedStaticLinearAnalysis)) {
 							Double valueM = (Double) tableMass.getComponentValue(j);
