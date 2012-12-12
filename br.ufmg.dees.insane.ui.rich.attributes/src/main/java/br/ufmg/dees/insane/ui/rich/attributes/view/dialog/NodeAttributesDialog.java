@@ -491,7 +491,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
 
 						Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueE);
+						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueE);
 
 						if (!(combinable instanceof FramedStaticLinearAnalysis)) {
 							Double valueM = (Double) tableMass.getComponentValue(j);
