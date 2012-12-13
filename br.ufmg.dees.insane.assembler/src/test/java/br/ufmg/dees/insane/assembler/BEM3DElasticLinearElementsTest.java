@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BemSolid;
+import br.ufmg.dees.insane.analysisModel.BemSolidElasticity;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -66,7 +66,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 	private BemModel model = new BemModel();
 	private BemExplicit assembler = new BemExplicit();
 	private FundamentalSolution fs = new Kelvin3D();
-	private AnalysisModel am = new BemSolid();
+	private AnalysisModel am = new BemSolidElasticity();
 
 	private LoadCase loadCase = new LoadCase();
 

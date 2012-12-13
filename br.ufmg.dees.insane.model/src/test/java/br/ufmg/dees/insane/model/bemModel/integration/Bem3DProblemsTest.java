@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BemSolid;
+import br.ufmg.dees.insane.analysisModel.BemSolidElasticity;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -83,7 +83,7 @@ public class Bem3DProblemsTest extends TestCase {
 		BemNode nc7 = new BemNode(new IPoint3d(7, 7, 8)); nc7.setLabel("NC7"); nc7.setInternal(true); model.add(nc7);
 		BemNode nc8 = new BemNode(new IPoint3d(0, 8, 9)); nc8.setLabel("NC8"); nc8.setInternal(true); model.add(nc8);
 
-		AnalysisModel am = new BemSolid();
+		AnalysisModel am = new BemSolidElasticity();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 

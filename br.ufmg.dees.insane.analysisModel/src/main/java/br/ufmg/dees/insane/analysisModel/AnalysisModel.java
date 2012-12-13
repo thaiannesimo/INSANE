@@ -914,8 +914,8 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(BemPlaneStress.class.getSimpleName())) {
 			return new BemPlaneStress();
 		}
-		if (s.equals(BemSolid.class.getSimpleName())) {
-			return new BemSolid();
+		if (s.equals(BemSolidElasticity.class.getSimpleName())) {
+			return new BemSolidElasticity();
 		}
 		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
 			return new BFSKirchhoffPlate();

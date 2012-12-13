@@ -97,7 +97,103 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 		this.convType = convType;
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
-	}    
+	}
+	
+	/** {@inheritDoc} */
+	public void execute() throws Exception {
+		
+		this.numEq = assembler.getSizeOfXu();
+		
+		this.dxq = new IVector(numEq);
+		// this.dxp = new IVector(numEq);
+		// this.dx = new IVector(numEq);
+		this.r = new IVector(numEq);
+		this.f = new IVector(numEq);
+		this.q = new IVector(numEq);
+		
+		this.x = this.assembler.getXu();
+		this.initialX = this.x;		
+		
+		double ifactor = this.is.getPredictor();
+		
+		
+		
+
+		// --------------------------------------------------------------------------
+		// (* TEMPORARY! TESTS PURPOSES ONLY. *)
+		// --------------------------------------------------------------------------
+		
+		if (stepCount == 0) {
+			ifactor = 0.5;
+			this.r.scale(ifactor, this.getProportionalLoad());	
+			this.is.setLoadFactor((1.0 - ifactor) / ((1.0 / this.is.getPredictor()) - 1.0));
+		}
+		
+		// --------------------------------------------------------------------------
+
+		
+		
+		this.r.scale(ifactor, this.getProportionalLoad());
+		
+		dxq.zero();
+		currentIteration = 1;
+				
+		stepCount++;
+		System.out.print("\n\n\n -------------------- \n");
+		System.out.print(" <<  STEP: " + stepCount + "  >>\n");
+		System.out.print(" -------------------- \n");	
+		
+		for (int j = 0; j < numMaxIterations; j++) {
+		
+			System.out.print("\n <<  ITERATION: " + currentIteration + "  >> \n");
+			
+			
+			// (* B *)
+			System.out.print("  - Evaluating unbalanced field {q} vector: \n");
+			this.f = assembler.getFp();
+			q.sub(r, this.f);
+			
+			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal + ifactor);
+			
+			
+			// (* C e D*)
+			System.out.print("  - Checking convergence... ");
+			setConvergence();
+			if (!convResult) {
+				System.out.print(" ...Yet to converge!\n");
+				currentIteration++;				
+			} else {
+				System.out.print(" ...Converged!\n");
+				this.loadFactorTotal += ifactor;
+				this.initialX = this.x;
+				return;
+			}
+			
+			
+			// (* E e F *)
+			System.out.print("  - Evaluating global tangent operator [incrementalCuu] matrix: \n");
+			this.cuu = assembler.getIncrementalCuu();
+			
+			
+			// (* G *)
+			System.out.print("  - Evaluating and strain increment solution {dE} vector. \n");
+			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+			
+			
+			// (* H *)
+			System.out.print("  - Adding strain increment {dE} vector solution. \n");
+			assembler.setXu(dxq);
+			
+			
+			System.out.print("  - Updating... \n");
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers();
+			
+
+		}
+		
+	}
 
 	/** {@inheritDoc} */
 	public IVector getXP() {
@@ -388,103 +484,6 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	/** {@inheritDoc} */
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
-	}
-
-	
-	/** {@inheritDoc} */
-	public void execute() throws Exception {
-		
-		this.numEq = assembler.getSizeOfXu();
-		
-		this.dxq = new IVector(numEq);
-		// this.dxp = new IVector(numEq);
-		// this.dx = new IVector(numEq);
-		this.r = new IVector(numEq);
-		this.f = new IVector(numEq);
-		this.q = new IVector(numEq);
-		
-		this.x = this.assembler.getXu();
-		this.initialX = this.x;
-
-		this.r.scale(this.is.getPredictor(), this.getProportionalLoad());
-		//this.r.add(this.getConstantLoad());
-		
-		dxq.zero();
-		currentIteration = 1;
-
-//		-------------------------------------
-//		(* TEMPORARY! TESTS PURPOSES ONLY. *)
-//		-------------------------------------
-//		
-//		if (stepCount == 0) {
-//			double ifactor = 0.5;//			
-//			this.r.scale(ifactor, this.getProportionalLoad());	
-//			this.is.setLoadFactor((1.0 - ifactor) / ((1.0 / this.is.getPredictor()) - 1.0));
-//		}
-//		
-//		-------------------------------------
-				
-		stepCount++;
-		System.out.print("\n\n << STEP: " + stepCount + " >>\n");
-		
-		// ----
-		
-		
-		for (int j = 0; j < numMaxIterations; j++) {
-		
-			System.out.print(" - <<< ITERATION: " + currentIteration + " >>>\n");
-			
-			
-			// (* B *)
-			System.out.print(" --- Evaluating (Q) vector [may use a return algorithm]... ");
-			this.f = assembler.getFp();
-			q.sub(r, this.f);
-			System.out.print(" Ok!\n");
-			
-			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal + this.is.getPredictor());
-			
-			
-			// (* C e D*)
-			System.out.print(" --- Checking convergence... ");
-			setConvergence();
-			if (!convResult) {
-				System.out.print(" ...Yet to converge!\n");
-				currentIteration++;				
-			} else {
-				System.out.print(" ...Converged!\n");
-				this.loadFactorTotal += this.is.getPredictor();
-				this.initialX = this.x;
-				return;
-			}
-			
-			
-			// (* E e F *)
-			System.out.print(" --- Evaluating global tangent operator (incrementalCuu) matrix [using dS/dE]... ");
-			this.cuu = assembler.getIncrementalCuu();
-			System.out.print(" Ok!\n");
-			
-			
-			// (* G *)
-			System.out.print(" --- Evaluating and strain increment (dE) solution vector... ");
-			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
-			System.out.print(" Ok!\n");
-			
-			
-			// (* H *)
-			System.out.print(" --- Adding strain increment (dE) solution... ");
-			assembler.setXu(dxq);
-			System.out.print(" Ok!\n");
-			
-			
-			System.out.print(" --- Updating... ");
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers();
-			System.out.print(" Ok!\n");
-			
-
-		}
-		
 	}
 	
 	/** {@inheritDoc} */

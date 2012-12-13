@@ -288,13 +288,13 @@ public class BemModel extends Model implements java.io.Serializable {
 	/** {@inheritDoc} */
 	public void update() throws Exception {
 		this.setChanged();
-		this.hasChanged();
-		this.notifyObservers(this);
+		this.hasChanged();		
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
 			node.update();
 		}
+		this.notifyObservers(this);
 	}
 
 	/** @param n A Node

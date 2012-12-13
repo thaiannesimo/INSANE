@@ -188,7 +188,7 @@ public class BemImplicit extends BemAssembler {
 		p1.mul(mN, vY);
 		vSol.add(p1);
 
-		if (this.vSo != null) {
+		if (vSo != null) {
 			IVector p2 = new IVector(mM.getNumRow());
 			p2.mul(mM, vSo);
 			vSol.add(p2);
@@ -228,34 +228,42 @@ public class BemImplicit extends BemAssembler {
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			IMatrix mC = getmC();
+			print("     - DIVAR Getting [dS/dE] matrix. \n");
+			IMatrix mCdSdE = getmCdSde();
 
-			IMatrix mDSDE = getmdSde();
-
+			print("     - DIVAR Getting [Ms] matrix. \n");
 			IMatrix mMs = getmMs();
 
-			IMatrix c = mC.sub2(mMs.mul2(mC.sub2(mDSDE)));
-
-			return c.scale2(-1.0);
+			print("     - DIVAR Preparing [IncrementalCuu] matrix (pI, ");
+			IMatrix aux = mMs.mul2(mCdSdE);
+			
+			print("pII, ");
+			IMatrix c = getmC().sub2(aux);
+			
+			print("pIII). \n");
+			c.scale(-1.0);
+			
+			return c;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 
-			IMatrix mC = getmC();
+			print("     - IVAR Getting [dS/dE] matrix. \n");
+			IMatrix mCdSde = getmCdSde();
 
-			IMatrix mDSDE = getmdSde();
-
+			print("     - IVAR Getting [Ms] matrix. \n");
 			IMatrix mMs = getmMs();
 
+			print("     - IVAR Preparing [IncrementalCuu] matrix (pI, ");
 			IMatrix mI = new IMatrix(getSizeOfXu(), getSizeOfXu());
 			mI.setIdentity();
 
-			IMatrix auxI = mC.sub2(mDSDE);
-
-			IMatrix auxII = mMs.mul2(auxI);
-
-			IMatrix c = auxII.sub2(mI);
+			print("pII, ");
+			IMatrix aux = mMs.mul2(mCdSde);
+			
+			print("pIII). \n");
+			IMatrix c = aux.sub2(mI);
 
 			return c;
 
@@ -295,6 +303,22 @@ public class BemImplicit extends BemAssembler {
 		return mC;
 
 	}
+	
+	/** @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator. 
+	 * @throws Exception */
+	public IMatrix getmCdSde() throws Exception {
+
+		IMatrix mCdSde = new IMatrix(getSizeOfXu(), getSizeOfXu());
+		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node;
+			node = (BemNode) nodes.next();
+			IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
+			IMatrix nodaldSde = node.getDgn().mountCt();
+			mCdSde.add(initialElastic.sub2(nodaldSde), node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+		}
+		return mCdSde;
+	}
 
 	/**@return A IVector.
 	 * @throws Exception */
@@ -304,17 +328,18 @@ public class BemImplicit extends BemAssembler {
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			IMatrix mC = getmC();
-
+			print("     - DIVAR Getting [DEn] vector. \n");
 			IVector vDEn = getDEn();
 
+			print("     - DIVAR Getting {So} vector (may use a return algorithm). \n");
 			IVector vSo = getSo();
 
+			print("     - DIVAR Getting [Ms] matrix. \n");
 			IMatrix mMs = getmMs();
 
-			IVector fp = (mMs.mul(vSo)).add2(mC.mul(vDEn));
-
-			fp.scale(-1.0);
+			print("     - DIVAR Preparing {fp} vector. \n");
+			IVector fp = (mMs.mul(vSo)).add2(getmC().mul(vDEn));		
+			fp.scale(-1.0);			
 
 			return fp;
 
@@ -322,16 +347,19 @@ public class BemImplicit extends BemAssembler {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 
+			print("     - IVAR Getting [DEn] vector. \n");
 			IVector vDEn = getDEn();
 
+			print("     - IVAR Getting {So} vector (may use a return algorithm). \n");
 			IVector vSo = getSo();
 
+			print("     - IVAR Getting [Ms] matrix. \n");
 			IMatrix mMs = getmMs();
 
+			print("     - IVAR Preparing {fp} vector. \n");
 			IVector fp = (mMs.mul(vSo)).add2(vDEn);
-
 			fp.scale(-1.0);
-
+			
 			return fp;
 
 		}

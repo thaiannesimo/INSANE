@@ -455,6 +455,12 @@ public abstract class BemAssembler implements Assembler {
 		float seconds = (end - secondStartingTime) / 1000F;				
 		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
 	}
+	
+	/** Just to organize printing while verifying code.
+	 * @param s A string to be printed. */
+	public void print(String s) {
+		if (print) { System.out.print(s); }
+	}
 
 	/** {@inheritDoc}. */
 	public int getSizeOfX() {
