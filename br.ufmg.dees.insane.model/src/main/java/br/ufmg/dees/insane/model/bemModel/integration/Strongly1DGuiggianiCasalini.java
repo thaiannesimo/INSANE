@@ -41,8 +41,8 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which is responsible for 1D strongly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Strongly1DGuiggianiCasalini extends BemSingularIntegrator {
-
+public class Strongly1DGuiggianiCasalini extends BemIntegrator {
+	
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 

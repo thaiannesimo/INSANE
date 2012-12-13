@@ -337,22 +337,22 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 		IVector v = new IVector(16);
 
-		v.setElement(0, 57.5949220582658);
-		v.setElement(1, -0.160637870977769);
-		v.setElement(2, -27.0112888357315);
-		v.setElement(3, 8.56847548757276E-14);
-		v.setElement(4, 57.5949220582502);
-		v.setElement(5, 0.16063787097777);
-		v.setElement(6, 0.197330433309626);
-		v.setElement(7, -0.181235402315393);
-		v.setElement(8, 3.03842036731952);
-		v.setElement(9, 1.24033302174281);
-		v.setElement(10, 1.90631284211699);
-		v.setElement(11, 1.50093952003389E-13);
-		v.setElement(12, 3.03842036731939);
-		v.setElement(13, -1.24033302174251);
-		v.setElement(14, 0.197330433309546);
-		v.setElement(15, 0.181235402315478);
+		v.setElement(0, 57.6227786855385);
+		v.setElement(1, -0.160796511523495);
+		v.setElement(2, -27.0719869207131);
+		v.setElement(3, 7.38661679975507E-15);
+		v.setElement(4, 57.6227786855412);
+		v.setElement(5, 0.160796511523496);
+		v.setElement(6, 0.197486974596974);
+		v.setElement(7, -0.181647006455839);
+		v.setElement(8, 3.04135647015241);
+		v.setElement(9, 1.2437888262394);
+		v.setElement(10, 1.90053553202633);
+		v.setElement(11, -1.41045702747712E-14);
+		v.setElement(12, 3.04135647015241);
+		v.setElement(13, -1.24378882623943);
+		v.setElement(14, 0.197486974596985);
+		v.setElement(15, 0.181647006455828);
 
 		return v;
 

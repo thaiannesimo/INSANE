@@ -422,7 +422,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		String thirdBIE = "";
 		IVector vThirdVariableVector = null;
 
-		if (variable.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
+		if (variable.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
 			thirdBIE = Degeneration.IVAR;
 			IVector stress = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
@@ -431,7 +431,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		}
 
-		if (variable.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+		if (variable.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
 			thirdBIE = Degeneration.DIVAR;
 			IVector strain = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);

@@ -100,7 +100,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
@@ -394,7 +394,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N10");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.000025559778468 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00000100167995236 / m.getElement(0, 1), 1e-5);
@@ -413,7 +413,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N9");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00000204286618685 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.0000161813421291 / m.getElement(1, 1), 1e-5);
@@ -432,7 +432,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N7");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00000127804130756 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.000000676235573907 / m.getElement(2, 1), 1e-5);
@@ -455,7 +455,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N3");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0000076337439593 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00000135339236068 / m.getElement(0, 1), 1e-5);
@@ -486,7 +486,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N6");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.00000190277984033 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0000105148628506 / m.getElement(1, 1), 1e-5);
@@ -517,7 +517,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N4");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.000000414416684575 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, 9.00670982872E-08 / m.getElement(2, 1), 1e-5);
@@ -567,7 +567,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.0000148135402451 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00000206205082824 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00000112713602848 / m.getElement(2, 0), e);
@@ -623,7 +623,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC2");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.0000046541570959 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000758624893101 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000625848282312 / m.getElement(2, 0), e);
@@ -679,7 +679,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC3");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.00000156637218941 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000414873136558 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000321541894775 / m.getElement(2, 0), e);
@@ -735,7 +735,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC4");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.00000250602204677 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000386948634324 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000492622174672 / m.getElement(2, 0), e);
@@ -791,7 +791,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC5");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.000000748932735211 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.000000963654237157 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00000186532192947 / m.getElement(2, 0), e);
@@ -847,7 +847,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC6");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.0000028259539811 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000181636088536 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000390264074723 / m.getElement(2, 0), e);
@@ -903,7 +903,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC7");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.00000156014822293 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000054531155158 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000114554659286 / m.getElement(2, 0), e);
@@ -959,7 +959,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC8");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.000000400209373714 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000748099656053 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000942495208988 / m.getElement(2, 0), e);
@@ -1028,7 +1028,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N10");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00389533824548 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0118013293462 / m.getElement(0, 1), 1e-5);
@@ -1047,7 +1047,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N9");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0201884642778 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00329923335545 / m.getElement(1, 1), 1e-5);
@@ -1066,7 +1066,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N8");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.000898065261062 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0175210385957 / m.getElement(2, 1), 1e-5);
@@ -1089,7 +1089,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N1");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0036232480686 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, -0.000881894566337 / m.getElement(0, 1), 1e-5);
@@ -1120,7 +1120,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N5");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.00184783620265 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.0017407559039 / m.getElement(1, 1), 1e-5);
@@ -1151,7 +1151,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N7");
 
-		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.T, e).integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00239008519517 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0179031861066 / m.getElement(2, 1), 1e-5);
@@ -1201,7 +1201,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.0267723083182 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.0112612727967 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00881177865853 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.0208693383588 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00418412407199 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.0108435502426 / m.getElement(4, 0), e);
@@ -1257,7 +1257,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC2");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.0162471788484 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00850878619596 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00588823139186 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.0208273053361 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00942379093581 / m.getElement(5, 0), e);	assertEquals("error", 1, 0.0177251962427 / m.getElement(4, 0), e);
@@ -1313,7 +1313,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC3");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.00567935078988 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00137032586013 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.0012045457883 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00315668808564 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.000596500695311 / m.getElement(5, 0), e);	assertEquals("error", 1, 0.00203737425733 / m.getElement(4, 0), e);
@@ -1369,7 +1369,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC4");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.0112518411539 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00489058673885 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00422646705185 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.00501576530893 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00316259828486 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00574244440041 / m.getElement(4, 0), e);
@@ -1425,7 +1425,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC5");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.0155325217421 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00197153541639 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.0136219699897 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.0000294160895801 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00992823107651 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.000765732099071 / m.getElement(4, 0), e);
@@ -1481,7 +1481,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC6");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, -0.00616556090164 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.0000970412889621 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00607231956403 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.00374288920922 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00248711687085 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00946888729008 / m.getElement(4, 0), e);
@@ -1537,7 +1537,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC7");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.00294748232854 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00198180337454 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.0021357130191 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00266174996377 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00154290727901 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00251143629775 / m.getElement(4, 0), e);
@@ -1593,7 +1593,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC8");
 
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		assertEquals("error", 1, 0.00621926309506 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00126731709423 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00307608055112 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00165802557709 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00357209715064 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00184251657617 / m.getElement(4, 0), e);
@@ -1705,11 +1705,11 @@ public class Bem3DProblemsTest extends TestCase {
 		//-------------------------------------------------------------------------
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		IMatrix mEijk = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);		
-		c.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		IMatrix mRijk = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol1 = mEijk.mul(residualStress);
@@ -1718,14 +1718,14 @@ public class Bem3DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------		
 		
-		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 		
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mWijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mVijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol3 = mWijkl.mul(residualStress);
@@ -1734,14 +1734,14 @@ public class Bem3DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------
 		
-		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE, BemProblemDriver.NONE, BemProblemDriver.NONE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mWeijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
-		c.getBIECoefficients(cp, coefficients, BemElement.SECOND_BIE);
+		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mVeijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol5 = mWeijkl.mul(residualStress);

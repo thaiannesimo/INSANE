@@ -37,11 +37,8 @@ import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGuiggianiGigante;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -81,7 +78,7 @@ public class BemElement extends ParametricElement {
 	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
 	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
 	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";
-	
+
 	// --------------------------------------------------------------------
 
 	public static final String FIRST_BIE = "FIRST_BIE";
@@ -97,32 +94,23 @@ public class BemElement extends ParametricElement {
 	public static final String GRADIENT_B = "GRADIENT_B";
 	public static final String GRADIENT_C = "GRADIENT_C";
 
-	// (* This element singular integrations techniques. *)
-
-	private BemSingularIntegrator intWeaklySingular;
-	private BemSingularIntegrator intStronglySingular;
-
 	// --------------------------------------------------------------------
 
 	private boolean internal = false;
 	private boolean active = false;
 
-	private String fieldLabel;
+	// --------------------------------------------------------------------
 
-	private int currentBieFieldFundSol;
-	private BemSingularIntegrator currentBieSingularIntegrator;
+	private String fieldLabel;	
 
 	// (* Possible internal field labels. *)
 
 	public static final String PRESCRIBED_DUAL_VARIABLE_FIELD = "PRESCRIBED_DUAL_VARIABLE_FIELD";
 	public static final String PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD = "PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD";
 	public static final String PRESCRIBED_INTERNAL_VARIABLE_FIELD = "PRESCRIBED_INTERNAL_VARIABLE_FIELD";
-
 	public static final String INITIAL_FIELD = "INITIAL_FIELD";
 
-
-
-
+	// --------------------------------------------------------------------
 
 
 	/** @param fieldLabel The label to be set. */
@@ -131,188 +119,6 @@ public class BemElement extends ParametricElement {
 	/** @return The element's fieldLabel*/
 	public String getFieldLabel() { return fieldLabel; }
 
-	/** @return The element's firstBieFieldFundSol. */
-	public int getCurrentFieldFundSol() { return currentBieFieldFundSol; }
-
-	/** @return The element's firstBieSingularIntegrator. */
-	public BemSingularIntegrator getCurrentSingularIntegrator() { return currentBieSingularIntegrator; }
-
-	// --------------------------------------------------------------------
-
-	/** Gets the second BIE free term fundamental solution key for the current field.
-	 * @return The second BIE free term fundamental solution key for the current field. */
-	public int getInternalElementContributionFreeTermForSecondBIEKey() {
-
-		String secondBIE = ((BemProblemDriver) this.getProblemDriver()).getSecondBieKey();
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.F; }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.FE; }
-		}
-		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.H; }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.HE; }
-		}
-		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
-				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.F; }
-				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.FE; }
-			}
-			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
-				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.H; }
-				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return FundamentalSolution.HE; }
-			}
-		}
-
-		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
-	}
-
-	/** Sets the current BIE information.
-	 * @param currentBie The current BIE key. */
-	public void setCurrentBIE(String currentBie) {
-
-		int nNaturalCoords = this.getShape().getNumberOfNaturalCoords();
-		int domain = this.getAnalysisModel().getDominion();
-
-		if (currentBie.equals(BemElement.FIRST_BIE)) {
-			currentBieFieldFundSol = getFirstBIEFundamentalSolutionsKeys();
-			String firstSing = getElementIntegrationSingularity(currentBieFieldFundSol, nNaturalCoords);			
-			currentBieSingularIntegrator = BemSingularIntegrator.createInstance(firstSing, nNaturalCoords, domain);			
-		}
-
-		if (currentBie.equals(BemElement.SECOND_BIE)) {			
-			currentBieFieldFundSol = getSecondBIEFundamentalSolutionsKeys();
-			String secondSing = getElementIntegrationSingularity(currentBieFieldFundSol, nNaturalCoords);			
-			currentBieSingularIntegrator = BemSingularIntegrator.createInstance(secondSing, nNaturalCoords, domain);		
-		}
-
-	}
-
-	/** Gets the first BIE fundamental solution key for the current field.
-	 * @return The first BIE fundamental solution key for the current field. */
-	private int getFirstBIEFundamentalSolutionsKeys() {
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
-			if (getAnalysisModel() instanceof BemPlateReissnerMindlin) {
-				return ReissnerMindlinPlate.U3;
-			} else {
-				return FundamentalSolution.U;
-			}
-		}
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.E; }
-		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.R; }
-		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.E; }
-			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.R; }
-		}
-
-		throw new UnsupportedOperationException("Undefined fundamental solution for the first BIE.");
-
-	}
-
-	/** Gets the second BIE fundamental solution key for the current field.
-	 * @return The second BIE fundamental solution key for the current field. */
-	private int getSecondBIEFundamentalSolutionsKeys() {
-
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-
-		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
-			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.D; }
-			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.W; }
-			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.V; }
-			if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-				if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.W; }
-				if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.V; }
-			}
-		}
-
-		if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
-			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.DE; }
-			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.WE; }
-			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.VE; }
-			if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-				if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.WE; }
-				if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.VE; }
-			}
-		}
-
-		throw new UnsupportedOperationException("Undefined fundamental solution for the second BIE.");
-
-	}	
-
-	/** Gets the element singularity for given fundamental solution.
-	 * @param key A fundamental solution key.
-	 * @param nNaturalCoords Number of natural coordinates used for discretization.
-	 * @return The element singularity. */
-	private String getElementIntegrationSingularity(int key, int nNaturalCoords) {
-
-		int order = ((BemProblemDriver) this.getProblemDriver()).getFundamentalSolution().getKernelSingularityOrder(key);
-		String sing = null;
-
-		switch (nNaturalCoords) {
-		case 0: // (* Singular integration not defined for one node elements. *)
-			break;
-		case 1:
-			switch (order) {
-			case 1: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break;
-			case 2: sing = BemSingularIntegrator.STRONGLY_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		case 2:
-			switch (order) {
-			case 1: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break; // yet to check!
-			case 2: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break;
-			case 3: sing = BemSingularIntegrator.STRONGLY_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		case 3:
-			switch (order) {
-			case 3: sing = BemSingularIntegrator.WEAKLY_SINGULAR; break;
-			case 4: sing = BemSingularIntegrator.STRONGLY_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		default:
-			throw new UnsupportedOperationException("Too many natural coordinates.");
-		}
-
-		return sing;
-
-	}
-
-	/** Gets the number of equations per node for the current field.
-	 * @return The number of equations per node for the current field. */
-	public int getNumberOfEquationsForInternalElementNodes() {
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getDOFLabels().getSize();
-		}
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getNumberOfDualInternalVariables();
-		}
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getNumberOfInternalVariables();
-		}
-
-		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
-				return this.getAnalysisModel().getNumberOfDualInternalVariables();
-			}
-			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
-				return this.getAnalysisModel().getNumberOfInternalVariables();
-			}
-		}
-
-		throw new UnsupportedOperationException("Undefined fundamental solution for the first BIE.");
-
-	}
 
 	// --------------------------------------------------------------------
 
@@ -368,7 +174,6 @@ public class BemElement extends ParametricElement {
 
 			if (this.isInternal()) {
 
-
 				for (int i = 0; i < this.getIncidence().size(); i++) {
 
 					ElementNode elmnode = this.getIncidence().get(i);
@@ -402,9 +207,9 @@ public class BemElement extends ParametricElement {
 
 		ArrayList<Double> dpv = null;
 		if (elmnode.getElementNodeValues().containsKey(fieldLabel)) {			
-			dpv = elmnode.getElementNodeValues(fieldLabel).getDoublePointValue();			
-		} else if (elmnode.getNode().getNodeValues().containsKey(fieldLabel)) {			
-			dpv = elmnode.getNode().getNodeValues(fieldLabel).getDoublePointValue();			
+			dpv = elmnode.getElementNodeValues(fieldLabel).getDoublePointValue();
+		} else if (elmnode.getNode().getNodeValues().containsKey(fieldLabel)) {
+			dpv = elmnode.getNode().getNodeValues(fieldLabel).getDoublePointValue();
 		}
 
 		return dpv;
@@ -413,74 +218,306 @@ public class BemElement extends ParametricElement {
 
 	// --------------------------------------------------------------------
 
-	/** Init for a internal elements. */
-	public void initInternalElement() {
-
-		int nSize = getNumberOfEquationsForInternalElementNodes();
-
-		for (int n = 0; n < this.getIncidence().size(); n++) {
-			IntPointValues equations = new IntPointValues();
-			IntPointValues divEquations = new IntPointValues();
-			for (int k = 0; k < nSize; k++) {
-				equations.addPointValue(0);
-				divEquations.addPointValue(0);
-			}
-			this.getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-			this.getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);
-		}
-
-	}
-
 	/** {@inheritDoc} */
 	public void init() {
 
 		if (this.isActive()) {
-
-			Shape shape = this.getShape();
-
-			// Yet to see a nice place to put this initialization!!		
-			BemSingularIntegrator w1D = new Weakly1DHuang();		
-			BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
-			BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
-			BemSingularIntegrator w2D3D = new Weakly2D3DLachatWatson();
-
 			if (!this.isInternal()) {
 
-				if (shape instanceof BL2 || shape instanceof BL3) {
-					this.setIntWeaklySingular(w1D);
-					this.setIntStronglySingular(s1D);
-				} else if (shape instanceof BQ4 || shape instanceof BQ8 || shape instanceof T3) {
-					this.setIntWeaklySingular(w2D3D);
-					this.setIntStronglySingular(s2D);
-				} else {
-					throw new UnsupportedOperationException("Could not instantiate integration technique for boundary element!");
-				}
+				// (* Boundary Element *)
 
-				// (* Initializing the ElementNode equations keys. *)
-
+				int nSize = this.getAnalysisModel().getDOFLabels().getSize();
 				for (int n = 0; n < this.getIncidence().size(); n++) {
-
 					DoublePointValues dualVar = new DoublePointValues();
 					IntPointValues equations = new IntPointValues();
-
-					for (int k = 0; k < this.getAnalysisModel().getDOFLabels().getSize(); k++) {
+					for (int k = 0; k < nSize; k++) {
 						dualVar.addPointValue(0.0);
-						equations.addPointValue(0);						
+						equations.addPointValue(0);
 					}
-
 					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);
-
-				}			
-
+				}
 			} else {
 
-				initInternalElement();
+				// (* Internal Element *)
 
+				int nSize = getNumberOfEquationsForInternalElementNodes();
+				for (int n = 0; n < this.getIncidence().size(); n++) {			
+					IntPointValues equations = new IntPointValues();
+					IntPointValues divEquations = new IntPointValues();			
+					for (int k = 0; k < nSize; k++) {
+						equations.addPointValue(0);
+						divEquations.addPointValue(0);
+					}			
+					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
+					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);			
+				}
 			}
 		}
 
 	}
+
+	/** Get given BIE coefficients of this element for given collocation point.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param bieKey The current BIE key. */
+	public void getC(BemNode cp, HashMap<String, IMatrix> coefficients, String bieKey) {
+
+		HashMap<String, int[]> bieKernels = new HashMap<String, int[]>();
+		HashMap<String, BemIntegrator> bieKernelsSingularIntegrators = new HashMap<String, BemIntegrator>();
+
+		if (bieKey.equals(FIRST_BIE) || bieKey.equals(FIRST_BIE + SECOND_BIE)) {
+			getFirstBieKernelsForIntegration(cp, bieKernels, bieKernelsSingularIntegrators);
+		}
+
+		if (bieKey.equals(SECOND_BIE) || bieKey.equals(FIRST_BIE + SECOND_BIE)) {
+			getSecondBieKernelsForIntegration(cp, bieKernels, bieKernelsSingularIntegrators);
+		}
+
+		((BemProblemDriver) this.getProblemDriver()).getC(this, cp, coefficients, bieKernels, bieKernelsSingularIntegrators);
+
+	}
+	
+	/**@param cp The collocation node.
+	 * @param bieKernels A HashMap<String, int[]> with the kernels to be integrated.
+	 * @param bieKernelsSingularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
+	private void getFirstBieKernelsForIntegration(BemNode cp, HashMap<String, int[]> bieKernels, HashMap<String, BemIntegrator> bieKernelsSingularIntegrators) {
+
+		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+
+		if (!this.isInternal()) {
+
+			// (* Boundary Element *)
+
+			String formulation = pd.getFirstBIEFormulationKey(cp);
+
+			bieKernels.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, new int[] {pd.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			bieKernels.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+
+			bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, BemIntegrator.createInstance(pd.getFirstBieFirstFundSol(), this));
+
+			if (formulation.equals(BemProblemDriver.CLASSICAL)) {
+				
+				bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, BemIntegrator.createInstance(pd.getFirstBieSecondFundSol(), this));
+				
+			}
+
+			if (formulation.equals(BemProblemDriver.SELFREGULAR)) {
+
+				bieKernels.put(SR_FIRST_BIE_SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+
+				bieKernelsSingularIntegrators.put(SR_FIRST_BIE_SECOND_KERNEL, new BemRegularIntegrator());
+				bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new BemRegularIntegrator());
+
+			}
+
+
+		} else {
+
+			// (* Internal Element *)
+
+			int thirdFundSolKeyFirstBie = getFirstBIEInternalElementFundamentalSolution();
+			bieKernels.put(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL, new int[] {thirdFundSolKeyFirstBie, BemRegularIntegrator.SHAPE_KERNEL});
+			bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL, BemIntegrator.createInstance(thirdFundSolKeyFirstBie, this));
+
+		}
+	}
+	
+	/**@param cp The collocation node.
+	 * @param bieKernels A HashMap<String, int[]> with the kernels to be integrated.
+	 * @param bieKernelsSingularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
+	private void getSecondBieKernelsForIntegration(BemNode cp, HashMap<String, int[]> bieKernels, HashMap<String, BemIntegrator> bieKernelsSingularIntegrators) {
+
+		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		String formulation = pd.getSecondBIEFormulationKey(cp);
+
+		String secondBIE = pd.getSecondBieKey();
+		if (secondBIE != null && !secondBIE.equals(BemProblemDriver.NONE)) {
+
+			if (!this.isInternal()) {
+
+				// ----------------------
+				// (* Boundary Element *)
+				// ----------------------
+
+				if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
+
+					bieKernels.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new int[] {pd.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+					bieKernels.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+					
+					bieKernelsSingularIntegrators.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new BemRegularIntegrator());
+					bieKernelsSingularIntegrators.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new BemRegularIntegrator());
+
+				}
+
+				if (formulation.equals(BemProblemDriver.SELFREGULAR)) {
+
+					bieKernels.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+					bieKernels.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
+					bieKernels.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {pd.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
+					
+					bieKernelsSingularIntegrators.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new BemRegularIntegrator());
+					bieKernelsSingularIntegrators.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new BemRegularIntegrator());
+					bieKernelsSingularIntegrators.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new BemRegularIntegrator());
+
+				}
+
+			} else {
+
+				// ----------------------
+				// (* Internal Element *)
+				// ----------------------
+
+				if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
+
+					int thirdFundSolKeySecondBie = getSecondBIEInternalElementFundamentalSolution();
+					bieKernels.put(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL, new int[] {thirdFundSolKeySecondBie, BemRegularIntegrator.SHAPE_KERNEL});
+					bieKernelsSingularIntegrators.put(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL, BemIntegrator.createInstance(thirdFundSolKeySecondBie, this));
+
+				}
+			}
+		}
+	}
+	
+	// --------------------------------------------------------------------
+
+	/** Gets the first BIE fundamental solution key for the current field.
+	 * @return The first BIE fundamental solution key for the current field. */
+	private int getFirstBIEInternalElementFundamentalSolution() {
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
+			if (getAnalysisModel() instanceof BemPlateReissnerMindlin) {
+				return ReissnerMindlinPlate.U3;
+			} else {
+				return FundamentalSolution.U;
+			}
+		}
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.E; }
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.R; }
+		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
+			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.E; }
+			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.R; }
+		}
+
+		throw new UnsupportedOperationException("Undefined fundamental solution for the first BIE.");
+
+	}
+
+	/** Gets the second BIE fundamental solution key for the current field.
+	 * @return The second BIE fundamental solution key for the current field. */
+	private int getSecondBIEInternalElementFundamentalSolution() {
+
+		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.D; }
+			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.W; }
+			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.V; }
+			if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
+				if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.W; }
+				if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.V; }
+			}
+		}
+
+		if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
+			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.DE; }
+			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.WE; }
+			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.VE; }
+			if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
+				if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.WE; }
+				if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.VE; }
+			}
+		}
+
+		throw new UnsupportedOperationException("Undefined fundamental solution for the second BIE.");
+
+	}
+
+	/** Gets the second BIE free term fundamental solution key for the current field.
+	 * @return The second BIE free term fundamental solution key for the current field. */
+	public int getSecondBIEInternalElementFreeTerm() {
+
+		String secondBIE = ((BemProblemDriver) this.getProblemDriver()).getSecondBieKey();
+		
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.F; }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.FE; }
+		}
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.H; }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.HE; }
+		}		
+		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
+			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
+				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.F; }
+				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.FE; }
+			}
+			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
+				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.H; }
+				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.HE; }
+			}
+		}
+
+		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
+	}
+
+	/** Gets the number of equations per node for the current field.
+	 * @return The number of equations per node for the current field. */
+	public int getNumberOfEquationsForInternalElementNodes() {
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
+			return this.getAnalysisModel().getDOFLabels().getSize();
+		}
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
+			return this.getAnalysisModel().getNumberOfDualInternalVariables();
+		}
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+			return this.getAnalysisModel().getNumberOfInternalVariables();
+		}
+
+		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
+			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
+				return this.getAnalysisModel().getNumberOfDualInternalVariables();
+			}
+			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
+				return this.getAnalysisModel().getNumberOfInternalVariables();
+			}
+		}
+
+		throw new UnsupportedOperationException("Undefined fundamental solution for the first BIE.");
+
+	}
+
+	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
+	 * @param n A BemNode.
+	 * @param vNormal Outward normal.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getInternalElementContributionToRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal) {
+
+		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
+		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		String secondBIE = pd.getSecondBieKey();
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+		}
+
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
+		}
+
+		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
+	}
+
+	// --------------------------------------------------------------------
+
 
 	/** Initializes the lambda values considering the element to be continuous, i.e. lambda values = 1.0. */
 	public void initDefaultLambdaValues() {
@@ -745,7 +782,7 @@ public class BemElement extends ParametricElement {
 								double dLkr = mLij.getElement(k, r);
 								double dLms = mLij.getElement(m, s);
 								double dLij = mLij.getElement(i, j);
-								
+
 								double dAkmi = mAkmi.getElement(iDoF * k + m, i);
 								mArsj.addElement(iDoF * r + s, j, dLkr * dLms * dAkmi * dLij);
 
@@ -892,7 +929,8 @@ public class BemElement extends ParametricElement {
 
 		} else {
 
-			return null;
+			return new IVector(1);
+
 		}
 
 	}
@@ -951,55 +989,8 @@ public class BemElement extends ParametricElement {
 
 		return nodalDualInternalVar;
 	}
-	
-	/** Get given BIE coefficients of this element for given collocation point.
-	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
-	 * @param bieKey The current BIE key. */
-	public void getBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients, String bieKey) {
-		
-		if (!this.isInternal()) {
-			
-			if (bieKey.equals(BemElement.FIRST_BIE)) {
-				((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
-			}
-			
-			if (bieKey.equals(BemElement.SECOND_BIE)) {
-				((BemProblemDriver) this.getProblemDriver()).getSecondBIEBoundaryCoefficients(this, cp, coefficients);
-			}
-			
-		} else {
-			
-			setCurrentBIE(bieKey);
-			coefficients.put(bieKey + BemElement.THIRD_KERNEL, ((BemProblemDriver) this.getProblemDriver()).getInternalElementContribution(this, cp));
-			
-		}
-		
-	}
 
-	
-	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
-	 * @param n A BemNode.
-	 * @param vNormal Outward normal.
-	 * @return The correspondent matrix. */ 	
-	public IMatrix getInternalElementContributionToRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal) {
 
-		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-		String secondBIE = pd.getSecondBieKey();
-
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-		}
-		
-		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
-		}
-
-		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
-	}
 
 	/** {@inheritDoc} */
 	public void addDegeneration(Degeneration dg) {
@@ -1091,30 +1082,6 @@ public class BemElement extends ParametricElement {
 
 		return eSubElements;
 
-	}
-
-	/** Get the element's BemSingularIntegrator responsible for the weakly singular integration.
-	 * @return The element's BemRegularIntegrator. */
-	public BemSingularIntegrator getIntWeaklySingular() {
-		return intWeaklySingular;
-	}
-
-	/** Sets the element's BemSingularIntegrator responsible for the weakly singular integration.
-	 * @param intWeaklySingular The BemRegularIntegrator to be set. */
-	public void setIntWeaklySingular(BemSingularIntegrator intWeaklySingular) {
-		this.intWeaklySingular = intWeaklySingular;
-	}
-
-	/** Get the element's BemSingularIntegrator responsible for the strongly singular integration.
-	 * @return The element's BemSingularIntegrator. */
-	public BemSingularIntegrator getIntStronglySingular() {
-		return intStronglySingular;
-	}
-
-	/** Sets the element's BemSingularIntegrator responsible for the strongly singular integration.
-	 * @param intStronglySingular The BemSingularIntegrator to be set. */
-	public void setIntStronglySingular(BemSingularIntegrator intStronglySingular) {
-		this.intStronglySingular = intStronglySingular;
 	}
 
 	@Override

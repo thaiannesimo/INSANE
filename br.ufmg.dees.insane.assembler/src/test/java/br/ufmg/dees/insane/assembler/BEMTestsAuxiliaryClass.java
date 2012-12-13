@@ -67,7 +67,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param print display on console, true or false. */
 	public static void compareSolutions(ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, double e, boolean print) {	
 
-		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];		
+		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];
 		for (int i = 0; i < sets.size(); i++) {
 
 			try {
@@ -93,8 +93,8 @@ public class BEMTestsAuxiliaryClass {
 	public static void setThreeBIEs(ArrayList<Object[]> sets) {
 		for (int i = 0; i < sets.size(); i++) {
 			sets.get(i)[2] = BemProblemDriver.STATE_VARIABLE_BIE;
-			sets.get(i)[3] = BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE;
-			sets.get(i)[4] = BemProblemDriver.INTERNAL_VARIABLE_BIE;
+			sets.get(i)[3] = BemProblemDriver.DUAL_INTERNAL_VARIABLE;
+			sets.get(i)[4] = BemProblemDriver.INTERNAL_VARIABLE;
 		}
 	}
 
@@ -165,7 +165,7 @@ public class BEMTestsAuxiliaryClass {
 				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getXp());
 			}
 
-			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {				
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {			
 				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getXp());
 			}
 
@@ -217,7 +217,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @return A vector with the solution. */
 	public static IVector evaluateSolutionVector(BemExplicit eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
 		eAssembler.init();
-		eAssembler.setLoading(loadCase);		
+		eAssembler.setLoading(loadCase);	
 		return evaluateSolutionVector(eAssembler);
 	}
 
@@ -311,7 +311,7 @@ public class BEMTestsAuxiliaryClass {
 				eLoad.add(new PointLoad());
 				DoublePointValues dpv = initialFieldNodesMap.get(element.getLabel());
 				eLoad.getPointLoadsList().get(j).setLoad(dpv);
-				
+
 			}
 
 			eLoad.initShape();		

@@ -536,7 +536,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		cp = (BemNode) model.getNode("N1");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 		
 		assertEquals("error", 1.0, -0.06139592526 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.1017364757 / m.getElement(0, 1), diff);
@@ -570,7 +570,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 		
 		cp = (BemNode) model.getNode("N2");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 		
 		assertEquals("error", 1.0, -0.1296650699 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.2094575218 / m.getElement(0, 1), diff);
@@ -604,7 +604,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 		
 		cp = (BemNode) model.getNode("N3");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 		
 		assertEquals("error", 1.0, -0.1007542559 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.1722895151 / m.getElement(0, 1), diff);
@@ -656,7 +656,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		cp = (BemNode) model.getNode("N3");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 		
 		assertEquals("error", 1.0, 0.04655965454 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.1849654816 / m.getElement(0, 1), diff);
@@ -681,7 +681,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 		
 		cp = (BemNode) model.getNode("N1");
 
-		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
+		m = BemIntegrator.createInstance(FundamentalSolution.U, e).integrate(FundamentalSolution.U, e, cp, fs);
 		
 		assertEquals("error", 1.0, 0.06461696266 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.2471085482 / m.getElement(0, 1), diff);

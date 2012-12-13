@@ -32,7 +32,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -47,11 +46,6 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
-		}
-		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);
-
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);		
 
 		contributionForBoundaryDiagonal(mTijSR.scale2(-1.0), mAdisp, mBdisp, ccp, nbnElements);		
@@ -62,13 +56,8 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
-		}
-
 		int nElements = model.getNumberOfActiveBoundaryElements();
-
-		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);		
+	
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -118,11 +107,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
 			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
-		}
-
-		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 

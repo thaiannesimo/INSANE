@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which is responsible for 2D and 3D strongly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
+public class Strongly2D3DGaoDavies extends BemIntegrator {
 
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {

@@ -27,14 +27,12 @@
 package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneElasticity;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -47,38 +45,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class ClassicalDiagonalTerms extends DiagonalTerms {
 
 	@Override
-	public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
-		}
-
-	}
-
-	@Override
-	public void contributionForDiagonalTermsInternalNodes(BemModel model, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-
-		contributionForDiagonalTermsBoundaryNodes(model, mAidisp, mBidisp, ccp, nbn, bemElement, coefficients, nbnElements);
-
-	}
-
-	@Override
 	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 			IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
 
 			contributionForBoundaryDiagonal(mCij, mCuu, mCup, ccp, nbnElements);
 			
-	}
-
-	@Override
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
-			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
-		}
 	}
 
 	/** Evaluates the free term Cij for the given node considering the elements which share it.

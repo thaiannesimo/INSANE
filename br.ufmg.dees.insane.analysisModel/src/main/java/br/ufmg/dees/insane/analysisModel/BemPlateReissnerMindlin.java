@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BemPlateReissnerMindlin analysis model.
@@ -47,12 +48,12 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 3;
+		return 5;
 	}
 
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 3;
+		return 5;
 	}
 
 	@Override
@@ -66,15 +67,27 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_2exy"};
+		String[] dLabels = {"GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz"};
 		return dLabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Sxy"};
+		String[] dLabels = {"GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz"};
 		return dLabels;
 	}
+	
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+
+		IMatrix d = new IMatrix(5, 5);
+		d.setIdentity();
+		
+		//TODO
+		
+		return d;
+
+	}	
 
 }
 

@@ -119,13 +119,15 @@ public class BemExplicit extends BemAssembler {
 		startFirstTimer();
 
 		BemModel model = ((BemModel) getModel());
+		BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
 		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 
 			BemNode ccp = (BemNode) nodeslist.next();
+			String formulation = pd.getFirstBIEFormulationKey(ccp);
 
-			if (ccp.isInternal() && ccp.isActive()) {
+			if (ccp.isInternal() && ccp.isActive()  && !formulation.equals(BemProblemDriver.NONE)) {
 
 				startSecondTimer("CP: " + ccp.getLabel());
 
@@ -158,10 +160,10 @@ public class BemExplicit extends BemAssembler {
 			BemElement element = (BemElement) elementslist.next();
 
 			if (element.isActive()) {
-
+				
 				// (* Evaluating the boundary coefficients of the first integral equation. *)				
 				HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-				element.getBIECoefficients(ccp, coefficients, BemElement.FIRST_BIE);
+				element.getC(ccp, coefficients, BemElement.FIRST_BIE);
 
 				if (!element.isInternal()) {
 
@@ -191,15 +193,16 @@ public class BemExplicit extends BemAssembler {
 		startFirstTimer();
 
 		BemModel model = ((BemModel) getModel());
-		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
+		BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 		String variable = pd.getSecondBIEVariableLabel();
 
 		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 
 			BemNode ccp = (BemNode) nodeslist.next();
+			String formulation = pd.getSecondBIEFormulationKey(ccp);
 
-			if (ccp.isActive()) {
+			if (ccp.isActive() && !formulation.equals(BemProblemDriver.NONE)) {
 
 				startSecondTimer("CP: " + ccp.getLabel());
 
@@ -272,13 +275,13 @@ public class BemExplicit extends BemAssembler {
 			ListIterator<Element> elementslistC = getModel().getElementsList().listIterator();
 			while (elementslistC.hasNext()) {
 
-				BemElement element = (BemElement) elementslistC.next();
+				BemElement element = (BemElement) elementslistC.next();				
 
 				if (element.isActive()) {
-
+					
 					// (* Evaluating the boundary coefficients of the second integral equation. *)
 					HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-					element.getBIECoefficients(ccp, coefficients, BemElement.SECOND_BIE);
+					element.getC(ccp, coefficients, BemElement.SECOND_BIE);
 
 					if (!element.isInternal()) {
 
@@ -309,7 +312,7 @@ public class BemExplicit extends BemAssembler {
 							selfreg.sub((mS.mul2(mXp)).mul(dGrad));
 
 							// EVALUATION OF + Uk(P) SikSR(p, xi)
-							for (int i = 0; i < nSBVar; i++) {
+							for (int i = 0; i < mS.getNumRow(); i++) {
 								for (int k = 0; k < nDoF; k++) {
 									double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
 									selfreg.addElement(i, duPk * mS.getElement(i, k));
@@ -367,7 +370,7 @@ public class BemExplicit extends BemAssembler {
 
 						if (dpv != null) {
 							FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-							IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getInternalElementContributionFreeTermForSecondBIEKey(), ccp.getDgn().getMaterial().getMaterialValues());
+							IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 							for (int k = 0; k < dpv.size(); k++) {							
 								for (int i = 0; i < mFreeTerm.getNumRow(); i++) {
 									double ds = dpv.get(k);
@@ -418,7 +421,7 @@ public class BemExplicit extends BemAssembler {
 							IMatrix mCmn = e.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, boundaryNormal.get(eLabel));
 							mCmn.scale(1.0 / nbnElements.size());
 							
-							for (int i = 0; i < nSBVar; i++) {
+							for (int i = 0; i < mCmn.getNumRow(); i++) {
 								for (int k = 0; k < dpv.size(); k++) {
 									double ds = dpv.get(k);
 									double dCmn = mCmn.getElement(i, k);
@@ -573,7 +576,7 @@ public class BemExplicit extends BemAssembler {
 
 		// (* Evaluating the boundary coefficients of the first integral equation. *)
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-		element.getBIECoefficients(ccp, coefficients, BemElement.FIRST_BIE);
+		element.getC(ccp, coefficients, BemElement.FIRST_BIE);
 
 		if (!ccp.isInternal()) {
 

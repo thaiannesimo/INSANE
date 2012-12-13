@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
 import java.util.HashMap;
+import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
@@ -34,6 +35,7 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -58,9 +60,8 @@ public class BemProblemDriver extends ProblemDriver {
 
 	public static final String STATE_VARIABLE_BIE = "SBIE";
 
-	public static final String INTERNAL_VARIABLE_BIE = "IVBIE";
-	public static final String DUAL_INTERNAL_VARIABLE_BIE = "DIVBIE";
-	public static final String PLATE_INTERNAL_FORCES_BIE = "PLATE_INTERNAL_FORCES";
+	public static final String INTERNAL_VARIABLE = "IV";
+	public static final String DUAL_INTERNAL_VARIABLE = "DIV";
 
 	public static final String NONE = "NONE";
 
@@ -68,17 +69,20 @@ public class BemProblemDriver extends ProblemDriver {
 
 	private String firstBIEKey;
 	private String firstBIEBoundaryFormulationKey;
-	private String firstBIEDomainFormulationKey;	
+	private String firstBIEDomainFormulationKey;
+	
 	private int dispBieFirstFundSol;
 	private int dispBieSecondFundSol;
 
 	//---------------------------------------------------------
 
-	private String secondBIEKey;	
-	private int secondBieFirstFundSol;
-	private int secondBieSecondFundSol;	
+	private String secondBIEKey;
 	private String secondBIEBoundaryFormulationKey;
-	private String secondBIEDomainFormulationKey;	
+	private String secondBIEDomainFormulationKey;
+
+	private int secondBieFirstFundSol;
+	private int secondBieSecondFundSol;
+	
 	private String secondBIEVariableLabel;
 
 	//---------------------------------------------------------	
@@ -100,7 +104,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @param domainFormulation A String which defines which formulation to use for domain nodes. */
 	public void setFirstBIE(String firstBIE, String boundaryFormulation,  String domainFormulation) {
 
-		firstBIEKey = firstBIE;		
+		firstBIEKey = firstBIE;
 
 		if (firstBIE.equals(BemProblemDriver.STATE_VARIABLE_BIE)) {
 
@@ -121,158 +125,52 @@ public class BemProblemDriver extends ProblemDriver {
 
 		secondBIEKey = secondBIE;
 
-		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
+		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 			this.setSecondBieFirstFundSol(FundamentalSolution.D);
 			this.setSecondBieSecondFundSol(FundamentalSolution.S);
 			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
 		}
 
-		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
 			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
 			this.setSecondBIEVariableLabel(Degeneration.IVAR);
-		}
-		
-		if (secondBIE.equals(BemProblemDriver.PLATE_INTERNAL_FORCES_BIE)) {
-			this.setSecondBieFirstFundSol(FundamentalSolution.D);
-			this.setSecondBieSecondFundSol(FundamentalSolution.S);
-			this.setSecondBIEVariableLabel(BemProblemDriver.PLATE_INTERNAL_FORCES_BIE);
-		}
+		}		
 
 		secondBIEBoundaryFormulationKey = boundaryFormulation;
 		secondBIEDomainFormulationKey = domainFormulation;
 
 	}
-
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given boundary element for the first BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);
-
-		if (singular) {
-
-			coefficients.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
-
-		} else {
-
-			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);			
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
-			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
-
-		}
-
-	}
-
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		FundamentalSolution fs = getFundamentalSolution();
-
-		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, fs);
-
-		BemRegularIntegrator.integrate(coefficients, getBIEMatricesToIntegrateBoundary(be, cp, BemElement.SECOND_BIE), be, cp, io, fs);
-
-	}
-
-	/** Returns a HashMap with the matrices to be integrated.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param bieKey The current BIE key.
-	 * @return A HashMap with the matrices to be integrated. */
-	public HashMap<String, int[]> getBIEMatricesToIntegrateBoundary(BemElement be, BemNode cp, String bieKey) {
-
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		
-		if (bieKey.equals(BemElement.SECOND_BIE)) {
-
-			String formulation = getSecondBIEFormulationKey(cp);
-			
-			if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
-
-				integrations.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-				integrations.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-
-			}
-
-			if (formulation.equals(BemProblemDriver.SELFREGULAR)) {				
-
-				integrations.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
-				integrations.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
-				integrations.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
-
-			}
-			
-		}
-
-		return integrations;
-
-	}
-
-	/** Integrates the coefficients of a internal element the given set:.
+	
+	/** Integrates the coefficients of a element.
 	 * @param e The internal element to be integrated.
 	 * @param cp The collocation node.
-	 * @return A matrix with the integration coefficients. */
-	public IMatrix getInternalElementContribution(BemElement e, BemNode cp) {
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param bieKernelsToIntegrate A HashMap<String, int[]> with the kernels to be integrated.
+	 * @param singularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
+	public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients, HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
 
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>(1);
-		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = e.containNode(cp);
-
-		if (singular) {	
-			coefficients.put("Coefficients", e.getCurrentSingularIntegrator().integrate(e.getCurrentFieldFundSol(), e, cp, fs));			
+		if (e.containNode(cp)) {
+			
+			for (Iterator<String> kernels = singularIntegrators.keySet().iterator(); kernels.hasNext();) {
+				
+				String kernelKey = kernels.next();
+				int [] kernelToIntegrate = bieKernelsToIntegrate.get(kernelKey);
+				BemIntegrator singularIntegrator = singularIntegrators.get(kernelKey);
+				
+				singularIntegrator.integrate(coefficients, kernelKey, kernelToIntegrate, e, cp, fundamentalSolution);
+				
+			}
+			
 		} else {
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put("Coefficients", new int[] {e.getCurrentFieldFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
-			BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+			
+			int io = getIntegrationCriteria().getNumberOfGaussPoints(e, cp, fundamentalSolution);
+			BemRegularIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
+			
 		}
 
-		return coefficients.get("Coefficients");
-
 	}
 
-	/** {@inheritDoc} */
-	public void getFirstBIESecondKernelSingularCoefficientsForSelfRegular(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
-
-	}
-
-	/** Evaluates the first BIE additional coefficients adding them to the given boundary element coefficients map.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
-		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
-
-
-	}
-
-	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
-	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular).
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIESecondKernelSingularCoefficientsForDirectCPV(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		coefficients.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, be.getIntStronglySingular().integrate(this.getFirstBieSecondFundSol(), be, cp, getFundamentalSolution()));
-
-	}
 
 	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
 	 * @param n A BemNode.

@@ -131,12 +131,12 @@ public class BemImplicit extends BemAssembler {
 
 		IMatrix mCuu = null;
 
-		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 			mCuu = new IMatrix(getSizeOfXu(), getSizeOfXu());
 			mCuu.setIdentity();
 		}
 
-		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
+		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 			mCuu = getmC();
 		}
 
@@ -169,7 +169,7 @@ public class BemImplicit extends BemAssembler {
 		model.setInternalDisplacementSolutionOnNodes(evaluateSolutionVector(mNui, getXp().scale2(f), mMui, vSo));
 
 		if (this.vSo == null) {
-			model.evaluateThirdBIEUsingElasticRelationship(Degeneration.IVAR);
+			model.evaluateThirdBIEUsingElasticRelationship(BemProblemDriver.INTERNAL_VARIABLE);
 		}
 
 	}
@@ -226,7 +226,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
-		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
 			IMatrix mC = getmC();
 
@@ -238,7 +238,7 @@ public class BemImplicit extends BemAssembler {
 
 			return c.scale2(-1.0);
 
-		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 
@@ -302,7 +302,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) this.getModel().getProblemDriver());
 
-		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
+		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
 			IMatrix mC = getmC();
 
@@ -318,7 +318,7 @@ public class BemImplicit extends BemAssembler {
 
 			return fp;
 
-		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
 			// strain 2ndBIE Mukherjee (22) (there with initial stress)
 
@@ -445,8 +445,7 @@ public class BemImplicit extends BemAssembler {
 					if (element.isActive()) {
 
 						HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-						element.getBIECoefficients(ccp, coefficients, BemElement.FIRST_BIE);
-						element.getBIECoefficients(ccp, coefficients, BemElement.SECOND_BIE);
+						element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
 
 						assembleFirstBIE(matrices, ccp, element, ccpElements, coefficients);
 						assembleSecondBIE(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBIEFormulationKey(ccp));
@@ -904,7 +903,7 @@ public class BemImplicit extends BemAssembler {
 					ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 					FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-					IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getInternalElementContributionFreeTermForSecondBIEKey(), ccp.getDgn().getMaterial().getMaterialValues());
+					IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
 					for (int i = 0; i < ccpDIVEquations.size(); i++) {
 						for (int k = 0; k < cenExpEquations.size(); k++) {
@@ -927,7 +926,7 @@ public class BemImplicit extends BemAssembler {
 					ArrayList<Integer> cenDIVEquations = cen.getNodeValues(ElementNode.DIVEQUATIONS).getIntPointValue();
 
 					FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-					IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getInternalElementContributionFreeTermForSecondBIEKey(), ccp.getDgn().getMaterial().getMaterialValues());
+					IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
 					for (int i = 0; i < ccpDIVEquations.size(); i++) {
 						for (int k = 0; k < cenDIVEquations.size(); k++) {

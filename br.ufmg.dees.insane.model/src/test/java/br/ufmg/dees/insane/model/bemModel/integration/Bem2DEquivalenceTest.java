@@ -75,6 +75,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		problemDriver.setFundamentalSolution(fs);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -352,7 +353,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 			BemElement be = elements[i];
 			
 			HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-			be.getBIECoefficients(cp, coefficients, BemElement.FIRST_BIE);
+			be.getC(cp, coefficients, BemElement.FIRST_BIE);
 
 			IMatrix mUij = coefficients.get(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL);
 			IMatrix mTij = coefficients.get(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL);

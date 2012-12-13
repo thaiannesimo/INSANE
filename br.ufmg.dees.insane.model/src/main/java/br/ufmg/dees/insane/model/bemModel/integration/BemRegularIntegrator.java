@@ -42,13 +42,23 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which responsible for the regular integration.
  * @author Filipe Emanuel
  * @since August 2012 */
-public abstract class BemRegularIntegrator {
+public class BemRegularIntegrator extends BemIntegrator {
 
 	// (* Types of regular integrations available. *)
 	public static final int KERNEL = 0;
 	public static final int SHAPE_KERNEL = 1;
 	public static final int NORMAL_KERNEL = 2;
 	public static final int COORDINATE_KERNEL = 3;
+	
+	@Override
+	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {		
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(kernelKey, kernelToIntegrate);
+
+		integrate(coefficientsMap, integrations, e, cp, 12, fs);
+
+	}
 
 	/** Evaluates BEM regular integrations.
 	 * @param coefficientsMap A hash map to hold the integration coefficients.
@@ -105,7 +115,7 @@ public abstract class BemRegularIntegrator {
 	 * @param fs The fundamental solution. */
 	private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, FundamentalSolution fs) {
 
-		for (int r = 0; r < integrations.size(); r++) {			
+		for (int r = 0; r < integrations.size(); r++) {
 
 			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
 			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
@@ -176,6 +186,11 @@ public abstract class BemRegularIntegrator {
 
 		return coefficients;
 
+	}
+	
+	@Override
+	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+		throw new UnsupportedOperationException("Regular integration not allowed.");
 	}
 
 }
