@@ -203,7 +203,7 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
 		eAssembler.evaluateInternalDisplacements();
 		IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 

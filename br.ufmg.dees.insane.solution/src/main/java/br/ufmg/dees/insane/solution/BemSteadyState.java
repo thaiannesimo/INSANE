@@ -68,7 +68,7 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 
 			assembler.setXu(sel.getXVector());
 
-			assembler.evaluateVariables(1.0);
+			assembler.evaluateVariables(1.0, 1.0);
 			assembler.update();
 
 		}

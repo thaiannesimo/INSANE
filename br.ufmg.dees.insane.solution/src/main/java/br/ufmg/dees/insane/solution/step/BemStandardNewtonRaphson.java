@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -74,9 +74,9 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
 	private SolverAdapter solverAdapter;
-	
+
 	private int stepCount = 0;
-	
+
 	/**
 	 * Constructor method.
 	 */
@@ -98,64 +98,70 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void execute() throws Exception {
-		
+
 		this.numEq = assembler.getSizeOfXu();
-		
+
 		this.dxq = new IVector(numEq);
 		// this.dxp = new IVector(numEq);
 		// this.dx = new IVector(numEq);
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		
+
 		this.x = this.assembler.getXu();
 		this.initialX = this.x;		
-		
+
 		double ifactor = this.is.getPredictor();
-		
-		
-		
+
+
+
 
 		// --------------------------------------------------------------------------
 		// (* TEMPORARY! TESTS PURPOSES ONLY. *)
 		// --------------------------------------------------------------------------
-		
+
 		if (stepCount == 0) {
 			ifactor = 0.5;
 			this.r.scale(ifactor, this.getProportionalLoad());	
 			this.is.setLoadFactor((1.0 - ifactor) / ((1.0 / this.is.getPredictor()) - 1.0));
 		}
-		
+
 		// --------------------------------------------------------------------------
 
-		
-		
+
+
 		this.r.scale(ifactor, this.getProportionalLoad());
-		
+
 		dxq.zero();
 		currentIteration = 1;
-				
+
 		stepCount++;
 		System.out.print("\n\n\n -------------------- \n");
 		System.out.print(" <<  STEP: " + stepCount + "  >>\n");
 		System.out.print(" -------------------- \n");	
-		
+
 		for (int j = 0; j < numMaxIterations; j++) {
-		
+
 			System.out.print("\n <<  ITERATION: " + currentIteration + "  >> \n");
-			
-			
+
+
 			// (* B *)
 			System.out.print("  - Evaluating unbalanced field {q} vector: \n");
 			this.f = assembler.getFp();
 			q.sub(r, this.f);
-			
-			((BemImplicit) assembler).evaluateVariables(this.loadFactorTotal + ifactor);
-			
-			
+
+
+			// (* Displacements evaluation. *)
+			if (currentIteration == 1) {
+				((BemAssembler) assembler).evaluateVariables(ifactor, 0.0);
+			} else {
+				((BemAssembler) assembler).evaluateVariables(0.0, -1.0);
+			}
+
+
 			// (* C e D*)
 			System.out.print("  - Checking convergence... ");
 			setConvergence();
@@ -165,34 +171,34 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			} else {
 				System.out.print(" ...Converged!\n");
 				this.loadFactorTotal += ifactor;
-				this.initialX = this.x;
+				//this.initialX = this.x;
 				return;
 			}
-			
-			
+
+
 			// (* E e F *)
 			System.out.print("  - Evaluating global tangent operator [incrementalCuu] matrix: \n");
 			this.cuu = assembler.getIncrementalCuu();
-			
-			
+
+
 			// (* G *)
 			System.out.print("  - Evaluating and strain increment solution {dE} vector. \n");
 			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
-			
-			
+
+
 			// (* H *)
 			System.out.print("  - Adding strain increment {dE} vector solution. \n");
 			assembler.setXu(dxq);
-			
-			
+
+
 			System.out.print("  - Updating... \n");
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers();
-			
+
 
 		}
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -200,7 +206,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 		dxp = this.solverAdapter.getXP(this.cuu, this.p);
 		return dxp;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
 		dxq = this.solverAdapter.getXP(this.cuu, this.q);
@@ -253,7 +259,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
-	
+
 	/**
 	 * @return the initialX
 	 */
@@ -267,7 +273,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public void setInitialX(IVector initialX) {
 		this.initialX = initialX;
 	}
-	
+
 	/**
 	 * @return the x
 	 */
@@ -281,7 +287,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public void setX(IVector x) {
 		this.x = x;
 	}
-	
+
 	/**
 	 * @return the dx
 	 */
@@ -435,7 +441,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public void setConvResult(boolean convResult) {
 		this.convResult = convResult;
 	}
-	
+
 	/**
 	 * @param currentIteration the currentIteration to set
 	 */
@@ -485,7 +491,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getLabel() {
 		return this.label;
@@ -517,7 +523,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getInitialLoadFactor() {
 		return initialLoadFactor;
 	}

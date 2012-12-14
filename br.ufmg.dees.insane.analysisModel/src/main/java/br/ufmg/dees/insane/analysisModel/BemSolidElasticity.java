@@ -713,15 +713,4 @@ public class BemSolidElasticity extends BemSolid {
 		return e;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("TO DO!");
-	}
-
-
-	/** {@inheritDoc} */
-	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("TO DO!");
-	}
-
 }

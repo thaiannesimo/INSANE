@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -499,18 +500,23 @@ public class BemElement extends ParametricElement {
 	 * @return The correspondent matrix. */ 	
 	public IMatrix getInternalElementContributionToRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal) {
 
+		Material m = n.getDgn().getMaterial();
 		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
 		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		
 		String secondBIE = pd.getSecondBieKey();
+		String initialField = pd.getInitialFieldLabel();
+		
+		
 
-		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.DIVAR))) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
+		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && initialField.equals(Degeneration.DIVAR))) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStressTerms(vNormal, m.getPs()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStressTerms(vNormal, m.getPs()); }
 		}
 
-		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && pd.getInitialFieldLabel().equals(Degeneration.IVAR))) {
-			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues()); }			
+		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && initialField.equals(Degeneration.IVAR))) {
+			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, m.getPs()); }
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, m.getPs()); }			
 		}
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
@@ -949,8 +955,8 @@ public class BemElement extends ParametricElement {
 			BemNode node = (BemNode) elementNode.getNode();
 
 			IVector nodalInternalVariables = new IVector(iNoDIV);
-			if (node.getDgn().getRepresentation().getPreviousVariables().containsKey(Degeneration.IVAR)) {
-				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
+				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
 			}
 
 			for (int j = 0; j < iNoDIV; j++) {
@@ -977,8 +983,8 @@ public class BemElement extends ParametricElement {
 			BemNode node = (BemNode) elementNode.getNode();
 
 			IVector nodalDualInternalVariables = new IVector(iNoDIV);
-			if (node.getDgn().getRepresentation().getPreviousVariables().containsKey(Degeneration.DIVAR)) {
-				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
+				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 			}
 
 			for (int j = 0; j < iNoDIV; j++) {

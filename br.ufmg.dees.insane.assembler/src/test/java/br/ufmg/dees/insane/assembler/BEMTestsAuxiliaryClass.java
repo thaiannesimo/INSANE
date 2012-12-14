@@ -122,7 +122,7 @@ public class BEMTestsAuxiliaryClass {
 			problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
 
 			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-			((BemModel) eAssembler.getModel()).setBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
+			((BemModel) eAssembler.getModel()).addBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
 				eAssembler.evaluateInternalDisplacements();
@@ -348,8 +348,8 @@ public class BEMTestsAuxiliaryClass {
 		BemNode n = (BemNode) model.getNode(node);
 		Material m = n.getDgn().getMaterial();
 
-		IVector realStress = (IVector) n.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
-		IVector realStrain = (IVector) n.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+		IVector realStress = (IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+		IVector realStrain = (IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
 
 		IMatrix mE = model.getGlobalAnalysisModel().getDualInternalVariablesOperator(m.getPs());
 

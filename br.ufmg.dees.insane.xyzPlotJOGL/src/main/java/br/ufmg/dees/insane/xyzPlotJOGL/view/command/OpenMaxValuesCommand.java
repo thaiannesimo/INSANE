@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.xyzPlotJOGL.view.command;
 
 import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.File;
@@ -60,14 +61,17 @@ public class OpenMaxValuesCommand implements Command {
 	public void execute() {
 		
 		String filename = File.separator + mainFolderM;
-		JFileChooser fc = new JFileChooser(new File(filename));
-		fc.setFileFilter(new FileNameExtensionFilter("Text Files", "txtm"));
-		fc.setPreferredSize(new Dimension(900, 500));
+		JFileChooser fileChooser = new JFileChooser(new File(filename));
+		fileChooser.setFileFilter(new FileNameExtensionFilter("Text Files", "txtm"));
+		
+		int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 7 / 10;
+		int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 7 / 10;
+		fileChooser.setPreferredSize(new Dimension(width, height));
 
-		fc.showOpenDialog(fc);
+		fileChooser.showOpenDialog(fileChooser);
 
-		if (fc.getSelectedFile() != null) {
-			File selFile = fc.getSelectedFile();
+		if (fileChooser.getSelectedFile() != null) {
+			File selFile = fileChooser.getSelectedFile();
 			String name = selFile.getName().replaceFirst("[.][^.]+$", "");
 			mainFolderM = selFile.getAbsolutePath();
 

@@ -241,13 +241,12 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 			
 			IMatrix statW = new IMatrix(5, 3);
 			
-			double con18 = -cons2 / (8.0 * Math.PI);
-			double con19 = 2.0 * (1.0 + dNu) / cons2 * Math.log(z) - 1;
-			double con20 = 4 * dNu / (cons2 * alamb * alamb);
+			double con18 = 2.0 * (1.0 + dNu) / cons2 * Math.log(z) - 1;
+			double con19 = 4 * dNu / (cons2 * alamb * alamb);
 			
-			statW.getMatrix()[0][2] = -con18 * (2.0 * r1 * r1 - con20 / dR * (2.0 * r1 * r1 - 1) + con19);
-			statW.getMatrix()[1][2] = -con18 * (2.0 * r1 * r2 - con20 / dR * (2.0 * r1 * r2));
-			statW.getMatrix()[2][2] = -con18 * (2.0 * r2 * r2 - con20 / dR * (2.0 * r2 * r2 - 1) + con19);
+			statW.getMatrix()[0][2] = -cons0 * (2.0 * r1 * r1 - con19 / (dR * dR) * (2.0 * r1 * r1 - 1) + con18);
+			statW.getMatrix()[1][2] = -cons0 * (2.0 * r1 * r2 - con19 / (dR * dR) * (2.0 * r1 * r2));
+			statW.getMatrix()[2][2] = -cons0 * (2.0 * r2 * r2 - con19 / (dR * dR) * (2.0 * r2 * r2 - 1) + con18);
 			statW.getMatrix()[3][2] = r1 / (2.0 * Math.PI * dR);
 			statW.getMatrix()[4][2] = r2 / (2.0 * Math.PI * dR);
 			return statW;
@@ -256,10 +255,10 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 			
 			IMatrix statF = new IMatrix(5, 3);
 			
-			double con21 = dNu / (cons2 * alamb * alamb);
+			double con20 = dNu / (cons2 * alamb * alamb);
 			
-			statF.getMatrix()[0][2] = con21;
-			statF.getMatrix()[2][2] = con21;
+			statF.getMatrix()[0][2] = con20;
+			statF.getMatrix()[2][2] = con20;
 			return statF;
 
 		default:

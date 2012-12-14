@@ -83,13 +83,13 @@ public class BemExplicit extends BemAssembler {
 	/** {@inheritDoc}. */
 	public void setXu(IVector vXu) {
 
-		((BemModel) this.getModel()).setBoundarySolutionOnNodes(vXu);
+		((BemModel) this.getModel()).addBoundarySolutionOnNodes(vXu);
 		this.vXu = vXu;
 
 	}
 
 	@Override
-	public void evaluateVariables(double f) {
+	public void evaluateVariables(double f1, double f2) {
 
 		BemModel model = ((BemModel) this.getModel());
 
@@ -131,7 +131,7 @@ public class BemExplicit extends BemAssembler {
 
 				startSecondTimer("CP: " + ccp.getLabel());
 
-				model.setSolutionOnNode(ccp, evaluateInternalDisplacements(ccp), Node.STATE_VARIABLE);
+				model.addSolutionOnNode(ccp, evaluateInternalDisplacements(ccp), Node.STATE_VARIABLE);
 
 				endSecondTimer();
 
@@ -161,7 +161,7 @@ public class BemExplicit extends BemAssembler {
 
 			if (element.isActive()) {
 				
-				// (* Evaluating the boundary coefficients of the first integral equation. *)				
+				// (* Evaluating the boundary coefficients of the first integral equation. *)		
 				HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 				element.getC(ccp, coefficients, BemElement.FIRST_BIE);
 
@@ -206,7 +206,7 @@ public class BemExplicit extends BemAssembler {
 
 				startSecondTimer("CP: " + ccp.getLabel());
 
-				model.setSolutionOnNodeDegenerationPreviousVariables(ccp, evaluateSecondBIE(ccp), variable);
+				model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBIE(ccp), variable);
 
 				endSecondTimer();
 

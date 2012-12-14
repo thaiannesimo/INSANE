@@ -213,7 +213,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
-		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
 		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
 		
 		assembler.evaluateInternalDisplacements();

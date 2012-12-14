@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.bemModel;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 
@@ -117,24 +116,6 @@ public class BemModel extends Model implements java.io.Serializable {
 			newDOFs = nodalDOFlabels.get(0);
 			node.init(newDOFs);
 
-			// Preparing the maps to save elements coefficients on the degeneration of
-			// the collocation point for future use.
-			// MAP1, KEY: "COEFFICIENTS" // MAP2, KEY: "ELEMENT LABEL" // MAP3, KEY: "MATRIX LABEL"
-			// OBS. WITH IMPLICIT BEM FORMULATION, IT IS NOT USEFUL TO SAVE THIS COEFFICIENTS. 
-			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
-
-			int iDoF = node.getNumberOfDegreesOfFreedom();
-			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-
-			IVector nodalEquivalentForces = new IVector(iDoF);
-			IVector internal = new IVector(iDIV);
-			IVector dualInternal = new IVector(iDIV);
-
-			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
-			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
-			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.IVAR, internal);
-			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.DIVAR, dualInternal);
-
 		}
 
 		ListIterator<Element> elementsList = this.getElementsList().listIterator();
@@ -199,7 +180,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** Checks and removes nodes which don't belong to any element. */
 	public void removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions() {
-		
+
 		ListIterator<Node> nodesList = this.getNodesList().listIterator();
 		while (nodesList.hasNext()) {
 			BemNode node = (BemNode) nodesList.next();
@@ -372,25 +353,25 @@ public class BemModel extends Model implements java.io.Serializable {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/** @param vINcrementalSolution The vector containing the solution. */
-	public void addIncrementalStrainSolutionToCM(IVector vINcrementalSolution) {
+	/** @param vIncrementalSolution The vector containing the solution. */
+	public void addIncrementalStrainSolutionToCM(IVector vIncrementalSolution) {
 
 		ListIterator<Node> nodes = this.getNodesList().listIterator();		
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
-			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-			IVector vNodalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
 
 			if (node.isActive()) {
 
-				for (int j = 0; j < iDIV; j++) {
+				IVector vNodalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);				
+
+				for (int j = 0; j < vNodalVariables.getSize(); j++) {
 					int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
-					double s = vINcrementalSolution.getElement(tempRow);
+					double s = vIncrementalSolution.getElement(tempRow);
 					vNodalVariables.addElement(j, s);
-				}			
-				
+				}
+
 			}
-			
+
 		}		
 	}
 
@@ -425,7 +406,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		if (variable.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
 			thirdBIE = Degeneration.IVAR;
-			IVector stress = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			IVector stress = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 			IMatrix mEi = mE.inverse();
 			vThirdVariableVector = mEi.mul(stress);
 
@@ -434,12 +415,12 @@ public class BemModel extends Model implements java.io.Serializable {
 		if (variable.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
 			thirdBIE = Degeneration.DIVAR;
-			IVector strain = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+			IVector strain = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
 			vThirdVariableVector = mE.mul(strain);
 
 		}
 
-		node.getDgn().getRepresentation().setPreviousVariables(thirdBIE, vThirdVariableVector);
+		node.getDgn().getRepresentation().setConstitutiveVariables(thirdBIE, vThirdVariableVector);
 
 
 		// ATTENTION! RELATION STILL NOT WORKING WITH INITIAL FIELDS.
@@ -493,7 +474,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		 - the calculated displacements values, in the correspondent NODE'S map with the key "STATE VARIABLE".
 		 - the calculated tractions values, in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
 	 * @param vXu The vector containing the solution. */
-	public void setBoundarySolutionOnNodes(IVector vXu) {
+	public void addBoundarySolutionOnNodes(IVector vXu) {
 
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
@@ -505,6 +486,7 @@ public class BemModel extends Model implements java.io.Serializable {
 					if (!node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 						int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 						double du = vXu.getElement(tempRow);
+						du += node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
 						node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
 					}
 				}
@@ -525,6 +507,7 @@ public class BemModel extends Model implements java.io.Serializable {
 							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 								double dt = vXu.getElement(tempRow);
+								dt += elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(j);
 								elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
 							}
 						}
@@ -534,29 +517,8 @@ public class BemModel extends Model implements java.io.Serializable {
 		}
 	}
 
-	/**@param node A BemNode.
-	 * @param nodalSolution The vector containing the nodal solution.
-	 * @param key A string defining where to store the nodal solution.*/
-	public void setSolutionOnNode(BemNode node, IVector nodalSolution, String key) {
-
-		for (int j = 0; j < nodalSolution.getSize(); j++) {
-			double du = nodalSolution.getElement(j);
-			node.getNodeValues(key).setPointValueAsDouble(j, du);
-		}
-
-	}
-
-	/**@param node A BemNode.
-	 * @param nodalSolution The vector containing the nodal solution.
-	 * @param key A string defining where to store the nodal solution.*/
-	public void setSolutionOnNodeDegenerationPreviousVariables(BemNode node, IVector nodalSolution, String key) {
-
-		node.getDgn().getRepresentation().setPreviousVariables(key, nodalSolution);
-
-	}
-
 	/**@param vIDisp The vector containing the solution for internal displacements. */
-	public void setInternalDisplacementSolutionOnNodes(IVector vIDisp) {
+	public void addInternalDisplacementSolutionOnNodes(IVector vIDisp) {
 
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
@@ -569,10 +531,24 @@ public class BemModel extends Model implements java.io.Serializable {
 				int iRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(0) - 1;
 				IVector vNodalDisp = vIDisp.getVector(iRow, size);
 
-				setSolutionOnNode(node, vNodalDisp, Node.STATE_VARIABLE);
+				addSolutionOnNode(node, vNodalDisp, Node.STATE_VARIABLE);
 
 			}
 		}
+	}
+
+
+	/**@param node A BemNode.
+	 * @param nodalSolution The vector containing the nodal solution.
+	 * @param key A string defining where to store the nodal solution.*/
+	public void addSolutionOnNode(BemNode node, IVector nodalSolution, String key) {
+
+		for (int j = 0; j < nodalSolution.getSize(); j++) {
+			double du = nodalSolution.getElement(j);
+			du += node.getNodeValues(key).getDoublePointValue(j);
+			node.getNodeValues(key).setPointValueAsDouble(j, du);
+		}
+
 	}
 
 	/**@param vSecondVariableVector The vector containing the solution for the second BIE.
@@ -590,10 +566,20 @@ public class BemModel extends Model implements java.io.Serializable {
 				int iRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
 				IVector vNodalSecondVariables = vSecondVariableVector.getVector(iRow, size);
 
-				setSolutionOnNodeDegenerationPreviousVariables(node, vNodalSecondVariables, key);
+				setSolutionOnNodeDegenerationConstitutiveVariables(node, vNodalSecondVariables, key);
 
 			}
 		}
+	}
+
+
+	/**@param node A BemNode.
+	 * @param nodalSolution The vector containing the nodal solution.
+	 * @param key A string defining where to store the nodal solution.*/
+	public void setSolutionOnNodeDegenerationConstitutiveVariables(BemNode node, IVector nodalSolution, String key) {
+
+		node.getDgn().getRepresentation().setConstitutiveVariables(key, nodalSolution);
+
 	}
 
 	/**@return A vector with the boundary unknowns solution. */
@@ -672,7 +658,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 			if (node.isActive()) {
 
-				IVector vNodalSecondVariable = (IVector) node.getDgn().getRepresentation().getPreviousVariables(key);
+				IVector vNodalSecondVariable = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(key);
 
 				vSecondVariables.expands(vNodalSecondVariable);
 

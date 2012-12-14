@@ -382,12 +382,14 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 
 
-	/** {@inheritDoc} */
-	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
 		// (* Yet to check. *)
+		
+		double vxy = matValues.getElement(0, 1);
 
-		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dNu = getPoissonCoefficient(vxy);
 		double dc1 = 1 / (1 - dNu);
 		double n0 = vNormal.getElement(0);
 		double n1 = vNormal.getElement(1);
@@ -410,13 +412,16 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 		
 		// (* Yet to check. *)
+		
+		double ex = matValues.getElement(0, 0);
+		double vxy = matValues.getElement(0, 1);
 
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
+		double dE = getYoungModulus(ex, vxy);
+		double dNu = getPoissonCoefficient(vxy);
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambdal	= this.getLambda(dE, dNu);
 
@@ -437,13 +442,16 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		return coefficients;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
 		// (* Yet to check. *)
+		
+		double ex = matValues.getElement(0, 0);
+		double vxy = matValues.getElement(0, 1);
 
-		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
-		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dE = getYoungModulus(ex, vxy);
+		double dNu = getPoissonCoefficient(vxy);
 		double c1 = (1.0 + dNu) / dE;
 		double c2 = 1.0 / (1.0 - dNu);
 
@@ -463,15 +471,19 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(2, 0, c1 * n0 * n1 * (1 - c2 * n0 * n0));
 		coefficients.setElement(2, 1, c1 * n0 * n1 * (1 - c2 * n1 * n1));
 		coefficients.setElement(2, 2, -2.0 * c1 * n0 * n1 * c2 * n0 * n1);
+		
+		coefficients.add(this.getDualInternalVariablesOperator(matValues).inverse());
 
 		return coefficients;
 
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 		throw new UnsupportedOperationException("TO DO!");
 	}
+	
+	
 
 	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {

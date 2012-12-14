@@ -396,8 +396,9 @@ public abstract class BemAssembler implements Assembler {
 	/** Assemble the matrix system. */
 	public abstract void assembleMatrices();
 
-	/**@param f A double. */
-	public abstract void evaluateVariables(double f);
+	/**@param f1 A double.
+	 * @param f2 A double. */
+	public abstract void evaluateVariables(double f1, double f2);
 
 	/** Instantiate the diagonal term of this assembler. */
 	private void setDiagonalTerms() {
