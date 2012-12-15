@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
- * @version 23/11/2012, last modified November 2012
+ * @version 14/12/2012, last modified December 2012
  */
 public abstract class ConstitutiveModel {
 
@@ -130,7 +130,7 @@ public abstract class ConstitutiveModel {
 	 * @return The tangent constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service - substitution of system.exit)
 	 */
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception { // O par�metro previus n�o � utilizado nos m�todos das classes filhas.
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
@@ -578,7 +578,7 @@ public abstract class ConstitutiveModel {
 		// Constitutive Models with Equivalent Strain
 		if ((constModel).equals("SLFMMLeukartRamm_JuVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_JuVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_JuVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVDEquivStrain.class.getSimpleName());

@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /**
  * @author Samuel Silva Penna
  * @since 07/06/2010
+ * @version 14/11/2012, last modified December 2012
  */
 public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializable {
 
@@ -1710,6 +1711,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						degenerationsList.add(label);
 						if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
 							heModel.setValue("Degeneration" + "-" + label, "PrescribedDegeneration");
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
+							heModel.setValue("Degeneration" + "-" + label, "UnifiedMicroplaneDegeneration");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
 							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationOzbolt");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
@@ -1854,11 +1857,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							// ***************************************************
-							//
+							heModel.setValue(label + "-" + "numMaxMicroplanes", Integer.parseInt(text));
 							// Decidir como fazer a persistencia de microplanos
-							//
-							// ***************************************************
 						} // end of Read "<numMaxMicroplanes ...>"
 
 						// Read "<symmetric ...>"
@@ -1866,12 +1866,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (Boolean.parseBoolean(text)) {
-								// ***************************************************
-								//
-								// Decidir como fazer a persistencia de
-								// microplanos
-								//
-								// ***************************************************
+								heModel.setValue(label + "-" + "symmetric", Integer.parseInt(text));
+								// Decidir como fazer a persistencia de microplanos
 							}
 						} // end of Read "<symmetric ...>"
 
@@ -1879,11 +1875,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							// ***************************************************
-							//
+							heModel.setValue(label + "-" + "radius", Integer.parseInt(text));
 							// Decidir como fazer a persistencia de microplanos
-							//
-							// ***************************************************
 						} // end of Read "<radius ...>"
 
 						// Read "<thickness ...>"
@@ -1897,11 +1890,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							// ***************************************************
-							//
+							heModel.setValue(label + "-" + "MPmaterial", Integer.parseInt(text));
 							// Decidir como fazer a persistencia de microplanos
-							//
-							// ***************************************************
 						} // end of Read "<pmaterial ...>"
 					} // end of each Degeneration
 					heModel.setValue("DegenerationList", degenerationsList);

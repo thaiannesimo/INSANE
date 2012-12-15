@@ -815,15 +815,15 @@
 	<xs:element name="MicroplaneDegenerationPoint">
     		<xs:complexType>
         		<xs:all>
-            		<xs:element ref="radius"/>
-            		<xs:element ref="Thickness"/>
+            		<xs:element minOccurs="0" ref="radius"/>
+            		<xs:element minOccurs="0" ref="Thickness"/>
             		<xs:element ref="MicroplaneMaterial"/>
             		<xs:element ref="MicroplaneContinuousPointModel"/>
 					<xs:element ref="MicroplaneConstitutiveModel"/>
         		</xs:all>
-        			<xs:attribute name="numMicroplanes" type="xs:integer" use="required"/>
-	    			<xs:attribute name="symmetric" use="required"/>
-        			<xs:attribute name="label" use="required"/>
+        			<xs:attribute name="numMicroplanes" type="xs:integer"/>
+	    			<xs:attribute name="symmetric"/>
+        			<xs:attribute name="label"/>
     		</xs:complexType>
 	</xs:element>
 	

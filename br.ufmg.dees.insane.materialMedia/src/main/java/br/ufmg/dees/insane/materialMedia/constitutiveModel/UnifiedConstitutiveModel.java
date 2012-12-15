@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 04/12/2012, last modified December 2012
+ * @version 14/12/2012, last modified December 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -389,7 +389,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;
-		} else if (constModel.equals("SLFMM_LeukartRamm")) {
+		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();
 			return filter;
 		} else {

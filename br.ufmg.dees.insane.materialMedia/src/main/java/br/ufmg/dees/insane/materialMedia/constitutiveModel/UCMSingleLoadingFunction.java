@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 06/11/2012, last modified November 2012
+ * @version 14/12/2012, last modified December 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -128,10 +128,10 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
 		Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
-//		Tensor deltaL = new Tensor(delta.scale(hardSoft));
-		Tensor deltaL = new Tensor(delta.ijklVEC(hardSoft));
-//		Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
-		Tensor tangentOperator = new Tensor(secantOperator.ijklSUMijkl(deltaL));
+		Tensor deltaL = new Tensor(delta.scale(hardSoft));
+//		Tensor deltaL = new Tensor(delta.ijklVEC(hardSoft));
+		Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
+//		Tensor tangentOperator = new Tensor(secantOperator.ijklSUMijkl(deltaL));
 		return tangentOperator;
 	}
 

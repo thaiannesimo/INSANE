@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 05/12/2012, last modified December 2012
+ * @version 14/12/2012, last modified December 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -98,12 +98,12 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		if (tEd == 0.0) {
 			aux2.setZero();
 		} else {
-//			Tensor aux0 = eD.scale(6.0 * gMIC);
-			Tensor aux0 = eD.iVEC(6.0 * gMIC);
+			Tensor aux0 = eD.scale(6.0 * gMIC);
+//			Tensor aux0 = eD.iVEC(6.0 * gMIC);
 
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
-//			aux2 = aux0.scale(1.0 / aux1);
-			aux2 = aux0.iVEC(1.0 / aux1);
+			aux2 = aux0.scale(1.0 / aux1);
+//			aux2 = aux0.iVEC(1.0 / aux1);
 		}
 		return aux2;
 	}
