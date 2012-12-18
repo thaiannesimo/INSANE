@@ -1032,7 +1032,51 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
+
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			int boundaryEquations = Math.abs(this.getSizeOfXu() - ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1));
+			for (int i = boundaryEquations; i < getSizeOfXu(); i++) {
+				mlsDisplacement.setElement(i, xu.getElement(i));
+			}
+		}
+
 		return mlsDisplacement;
+	}
+
+	/** {@inheritDoc} */
+
+	public IVector getXu() {
+		IVector aux = new IVector(this.getSizeOfXu());
+		aux.zero();
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+						aux.setElement(j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+						j++;
+					}
+				}
+			}
+		}
+
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			Iterator<MfreeNode> boundaryNodes = ((MfreeModel) getModel()).getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).iterator();
+			MfreeNode boundaryNode;
+			while (boundaryNodes.hasNext()) {
+				boundaryNode = boundaryNodes.next();
+				if (boundaryNode.nodeValuesContainsKey(MfreeNode.STATE_VARIABLE)) {
+					for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
+						aux.setElement(j, boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i));
+						j++;
+					}
+				}
+			}		
+		}
+
+		return (aux);
 	}
 
 	/**
@@ -1380,16 +1424,14 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 
-		/* TODO
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 			int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
-			IMatrix glm = this.getIncrementalGlm();
+			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, kSize);
 			kr.add(glm.transpose3(), kSize, 0);
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-			kr.add(this.getIncrementalCpm());	
+			kr.add(this.getCpm());	
 		}
-		 */
 
 		return (kr);
 	}
@@ -1522,16 +1564,14 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 
-		/* TODO
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 			int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
-			IMatrix glm = this.getTotalGlm();
+			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, kSize);
 			kr.add(glm.transpose3(), kSize, 0);
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-			kr.add(this.getTotalCpm());	
+			kr.add(this.getCpm());	
 		}
-		 */
 
 		return (kr);
 	}
@@ -1621,7 +1661,7 @@ public class MfreeAssembler extends FemAssembler {
 
 		return glm;
 	}
-	
+
 	/**
 	 * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange Multipliers Method).
 	 * In Mesh Free Methods this method must loop over Essential Boundary Elements List.
