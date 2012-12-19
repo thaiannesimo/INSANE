@@ -52,6 +52,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -70,13 +71,14 @@ public abstract class RestraintsDraw extends Draw {
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ());
-			
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() + ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - ((delta / 2.0)), this.getVo().getZ() - (delta / 2.0));
 
 			gl.glLineWidth(1.0f);
 
-			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glPolygonMode(GL.GL_FRONT, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
 
@@ -102,6 +104,87 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
+			// side 2
+			color = new Color(5, 30, 150);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0f, 0f, 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 3
+			color = new Color(10, 50, 200);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0f, 0f, 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 4
+			color = new Color(5, 30, 150);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0f, 0f, 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// botton
+			color = new Color(15, 35, 100);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 
 		}
@@ -115,6 +198,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -133,8 +217,10 @@ public abstract class RestraintsDraw extends Draw {
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - delta, this.getVo().getZ() - (delta / 2.0));
 
 			gl.glLineWidth(1.0f);
 
@@ -164,6 +250,86 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
+			// side 2
+			color = new Color(135, 0, 0);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(1.0f, 0.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 3
+			color = new Color(180, 15, 15);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(1.0f, 0.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 4
+			color = new Color(135, 0, 0);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(1.0f, 0.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// botton
+			color = new Color(205, 50, 50);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
 
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
@@ -177,6 +343,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -195,8 +362,10 @@ public abstract class RestraintsDraw extends Draw {
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - delta);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - delta);
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
+			IPoint3d p4 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - delta);
 
 			gl.glLineWidth(1.0f);
 
@@ -226,6 +395,87 @@ public abstract class RestraintsDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
+			// side 2
+			color = new Color(0, 135, 0);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0.0f, 1.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 3
+			color = new Color(15, 180, 15);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p3, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0.0f, 1.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// side 4
+			color = new Color(0, 135, 0);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p4);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0.0f, 1.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			// botton
+			color = new Color(50, 205, 50);
+			colors = new float[3];
+			color.getRGBColorComponents(colors);
+			normal = ComputationalGeometry.crossProductSpaceNormalized(p1, p2, p3);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
@@ -238,6 +488,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -260,7 +511,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
 
-			Color color = new Color(10, 50, 200);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -303,6 +554,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -325,7 +577,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
 
-			Color color = new Color(180, 15, 15);
+			Color color = new Color(1.0f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -368,6 +620,7 @@ public abstract class RestraintsDraw extends Draw {
 
 		/**
 		 * Constructor.
+		 * 
 		 * @param vo vo
 		 * @param view view
 		 * @param represents represents
@@ -390,7 +643,7 @@ public abstract class RestraintsDraw extends Draw {
 			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
 			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() - (delta / 2.0), this.getVo().getZ());
 
-			Color color = new Color(15, 180, 10);
+			Color color = new Color(0.25f, 1.0f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -447,36 +700,37 @@ public abstract class RestraintsDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public Point getLocation() {
-		
+		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	public int getOrientation() {
-		
+		// TODO Auto-generated method stub
 		return 0;
 	}
 
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
-		
+		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	public void setLocation(Point loc) {
-		
+		// TODO Auto-generated method stub
 
 	}
 
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
-		
+		// TODO Auto-generated method stub
 
 	}
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the deltaScale the double.
 	 */
 	public double getDeltaScale() {
@@ -485,6 +739,7 @@ public abstract class RestraintsDraw extends Draw {
 
 	/**
 	 * Set the double to deltaScale.
+	 * 
 	 * @param deltaScale the deltaScale to set
 	 */
 	public void setDeltaScale(double deltaScale) {
