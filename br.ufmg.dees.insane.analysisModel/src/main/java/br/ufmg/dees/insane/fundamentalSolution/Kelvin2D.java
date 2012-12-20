@@ -310,10 +310,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statFeijkl.getMatrix()[2][2]  = 2 * (-c1 * c2);
 
 			return statFeijkl;
-
-		case FundamentalSolution.HE:
-			return getNonLinearFreeTermHe(matValues);
-
+			
 		case FundamentalSolution.F:
 			c1 = -1.0 / (8.0 * (1.0 - dNu));
 			c2 = 1.0 - 4.0 * dNu;
@@ -328,11 +325,16 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
 			statFijkl.getMatrix()[1][2]  = 0;
 
-			statFijkl.getMatrix()[2][0]  = 0;	
+			statFijkl.getMatrix()[2][0]  = 0;
 			statFijkl.getMatrix()[2][1]  = 0;
 			statFijkl.getMatrix()[2][2]  = 2 * (c1);
+			
+			// ----------------------------
 
 			return statFijkl;
+
+		case FundamentalSolution.HE:
+			return getNonLinearFreeTermHe(matValues);
 
 		case FundamentalSolution.H:
 			return getNonLinearFreeTermH(matValues);

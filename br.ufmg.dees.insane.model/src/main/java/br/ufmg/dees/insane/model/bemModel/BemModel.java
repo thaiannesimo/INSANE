@@ -420,49 +420,47 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		}
 
-		node.getDgn().getRepresentation().setConstitutiveVariables(thirdBIE, vThirdVariableVector);
-
-
 		// ATTENTION! RELATION STILL NOT WORKING WITH INITIAL FIELDS.
-		//
-		//
-		//		ArrayList<BemElement> cppInternalElements = this.getNodeInternalElements(node);
-		//
-		//		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). where E = Ee  + Eo *)		
-		//		
-		//		for (int j = 0; j < cppInternalElements.size(); j++) {
-		//			BemElement e = cppInternalElements.get(j);
-		//			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(n));
-		//			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
-		//
-		//			if (dpv != null) {
-		//
-		//				double aux = 0.0;
-		//				if (node.isInternal()) {
-		//					aux = 1.0 / cppInternalElements.size();
-		//				} else {
-		//					aux = 0.5 / cppInternalElements.size();
-		//				}
-		//
-		//				IVector initialField = new IVector(dpv.size());
-		//				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
-		//
-		//				IVector inelasticStress = new IVector(initialField.getSize());				
-		//
-		//				// (* If the initial field is a strain field. *)
-		//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-		//					inelasticStress = mE.mul(initialField);
-		//					inelasticStress.scale(aux);
-		//					elasticStress.sub(inelasticStress);
-		//				}
-		//
-		//				// (* If the initial field is a stress field. *)
-		//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-		//					inelasticStress = initialField.scale2(aux);
-		//					elasticStress.sub(inelasticStress);
-		//				}
-		//			}
-		//		}
+
+//		ArrayList<BemElement> cppInternalElements = this.getNodeInternalElements(node);
+
+		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). where E = Ee  + Eo *)		
+
+//		for (int j = 0; j < cppInternalElements.size(); j++) {
+//			BemElement e = cppInternalElements.get(j);
+//			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(node));
+//			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
+//
+//			if (dpv != null) {
+//
+//				double aux = 0.0;
+//				if (node.isInternal()) {
+//					aux = 1.0 / cppInternalElements.size();
+//				} else {
+//					aux = 0.5 / cppInternalElements.size();
+//				}
+//
+//				IVector initialField = new IVector(dpv.size());
+//				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
+//
+//				IVector inelasticStress = new IVector(initialField.getSize());				
+//
+//				// (* If the initial field is a strain field. *)
+//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+//					inelasticStress = mE.mul(initialField);
+//					inelasticStress.scale(aux);
+//					vThirdVariableVector.sub(inelasticStress);
+//				}
+//
+//				// (* If the initial field is a stress field. *)
+//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
+//					inelasticStress = initialField.scale2(aux);
+//					vThirdVariableVector.sub(inelasticStress);
+//				}
+//			}
+//		}
+		
+		node.getDgn().getRepresentation().setConstitutiveVariables(thirdBIE, vThirdVariableVector);
 
 	}
 

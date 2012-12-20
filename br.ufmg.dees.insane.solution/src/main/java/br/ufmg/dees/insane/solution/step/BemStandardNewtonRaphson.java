@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -152,16 +152,8 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			System.out.print("  - Evaluating unbalanced field {q} vector: \n");
 			this.f = assembler.getFp();
 			q.sub(r, this.f);
-
-
-			// (* Displacements evaluation. *)
-			if (currentIteration == 1) {
-				((BemAssembler) assembler).evaluateVariables(ifactor, 0.0);
-			} else {
-				((BemAssembler) assembler).evaluateVariables(0.0, -1.0);
-			}
-
-
+			
+			
 			// (* C e D*)
 			System.out.print("  - Checking convergence... ");
 			setConvergence();
@@ -169,9 +161,8 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 				System.out.print(" ...Yet to converge!\n");
 				currentIteration++;				
 			} else {
-				System.out.print(" ...Converged!\n");
+				System.out.print(" ...Converged!\n");				
 				this.loadFactorTotal += ifactor;
-				//this.initialX = this.x;
 				return;
 			}
 
@@ -184,7 +175,19 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			// (* G *)
 			System.out.print("  - Evaluating and strain increment solution {dE} vector. \n");
 			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+			
+			
+			// (* Displacements evaluation. *)
+			System.out.print("  - Evaluating displacement and boulndary solution increments. \n");
+			if (currentIteration == 1) {
+				((BemImplicit) assembler).evaluateVariables(ifactor, 0.0);
+			} else {
+				((BemImplicit) assembler).evaluateVariables(0.0, 1.0);
+			}			
 
+			//this.getXQ();
+			//this.getXP();
+			
 
 			// (* H *)
 			System.out.print("  - Adding strain increment {dE} vector solution. \n");

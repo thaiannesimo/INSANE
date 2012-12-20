@@ -606,6 +606,57 @@ public class Kelvin3D extends FundamentalSolution {
 			statFeijkl.getMatrix()[5][5] = 2 * (-c1 * c2);
 			
 			return statFeijkl;
+			
+		case FundamentalSolution.F:
+			c1 = -1.0 / (30.0 * (1.0 - dNu));
+			c2 = 7.0 - 5.0 * dNu;
+			c3 = 2.0 - 10.0 * dNu;
+
+			IMatrix statFsijkl = new IMatrix(6, 6);
+			
+			statFsijkl.getMatrix()[0][0] = c1 * (2 * c2 + c3);
+			statFsijkl.getMatrix()[1][0] = c1 * c3;
+			statFsijkl.getMatrix()[2][0] = c1 * c3;	
+			statFsijkl.getMatrix()[3][0] = 0;
+			statFsijkl.getMatrix()[4][0] = 0;
+			statFsijkl.getMatrix()[5][0] = 0;
+			
+			statFsijkl.getMatrix()[0][1] = c1 * c3;
+			statFsijkl.getMatrix()[1][1] = c1 * (2 * c2 + c3);
+			statFsijkl.getMatrix()[2][1] = c1 * c3;
+			statFsijkl.getMatrix()[3][1] = 0;
+			statFsijkl.getMatrix()[4][1] = 0;
+			statFsijkl.getMatrix()[5][1] = 0;
+			
+			statFsijkl.getMatrix()[0][2] = c1 * c3;
+			statFsijkl.getMatrix()[1][2] = c1 * c3;
+			statFsijkl.getMatrix()[2][2] = c1 * (2 * c2 + c3);
+			statFsijkl.getMatrix()[3][2] = 0;
+			statFsijkl.getMatrix()[4][2] = 0;
+			statFsijkl.getMatrix()[5][2] = 0;
+			
+			statFsijkl.getMatrix()[0][3] = 0;
+			statFsijkl.getMatrix()[1][3] = 0;
+			statFsijkl.getMatrix()[2][3] = 0;
+			statFsijkl.getMatrix()[3][3] = 2 * (c1 * c2);
+			statFsijkl.getMatrix()[4][3] = 0;
+			statFsijkl.getMatrix()[5][3] = 0;
+			
+			statFsijkl.getMatrix()[0][4] = 0;
+			statFsijkl.getMatrix()[1][4] = 0;
+			statFsijkl.getMatrix()[2][4] = 0;
+			statFsijkl.getMatrix()[3][4] = 0;
+			statFsijkl.getMatrix()[4][4] = 2 * (c1 * c2);
+			statFsijkl.getMatrix()[5][4] = 0;
+			
+			statFsijkl.getMatrix()[0][5] = 0;
+			statFsijkl.getMatrix()[1][5] = 0;
+			statFsijkl.getMatrix()[2][5] = 0;
+			statFsijkl.getMatrix()[3][5] = 0;
+			statFsijkl.getMatrix()[4][5] = 0;
+			statFsijkl.getMatrix()[5][5] = 2 * (c1 * c2);
+			
+			return statFsijkl;
 
 		case FundamentalSolution.HE:
 			c1 = 1.0 / (15.0 * (1.0 - dNu));
@@ -657,57 +708,6 @@ public class Kelvin3D extends FundamentalSolution {
 			statHeijkl.getMatrix()[5][5] = 2 * (c1 * c2);
 			
 			return statHeijkl;
-
-		case FundamentalSolution.F:
-			c1 = -1.0 / (30.0 * (1.0 - dNu));
-			c2 = 7.0 - 5.0 * dNu;
-			c3 = 2.0 - 10.0 * dNu;
-
-			IMatrix statFsijkl = new IMatrix(6, 6);
-			
-			statFsijkl.getMatrix()[0][0] = c1 * (2 * c2 + c3);
-			statFsijkl.getMatrix()[1][0] = c1 * c3;
-			statFsijkl.getMatrix()[2][0] = c1 * c3;	
-			statFsijkl.getMatrix()[3][0] = 0;
-			statFsijkl.getMatrix()[4][0] = 0;
-			statFsijkl.getMatrix()[5][0] = 0;
-			
-			statFsijkl.getMatrix()[0][1] = c1 * c3;
-			statFsijkl.getMatrix()[1][1] = c1 * (2 * c2 + c3);
-			statFsijkl.getMatrix()[2][1] = c1 * c3;
-			statFsijkl.getMatrix()[3][1] = 0;
-			statFsijkl.getMatrix()[4][1] = 0;
-			statFsijkl.getMatrix()[5][1] = 0;
-			
-			statFsijkl.getMatrix()[0][2] = c1 * c3;
-			statFsijkl.getMatrix()[1][2] = c1 * c3;
-			statFsijkl.getMatrix()[2][2] = c1 * (2 * c2 + c3);
-			statFsijkl.getMatrix()[3][2] = 0;
-			statFsijkl.getMatrix()[4][2] = 0;
-			statFsijkl.getMatrix()[5][2] = 0;
-			
-			statFsijkl.getMatrix()[0][3] = 0;
-			statFsijkl.getMatrix()[1][3] = 0;
-			statFsijkl.getMatrix()[2][3] = 0;
-			statFsijkl.getMatrix()[3][3] = 2 * (c1 * c2);
-			statFsijkl.getMatrix()[4][3] = 0;
-			statFsijkl.getMatrix()[5][3] = 0;
-			
-			statFsijkl.getMatrix()[0][4] = 0;
-			statFsijkl.getMatrix()[1][4] = 0;
-			statFsijkl.getMatrix()[2][4] = 0;
-			statFsijkl.getMatrix()[3][4] = 0;
-			statFsijkl.getMatrix()[4][4] = 2 * (c1 * c2);
-			statFsijkl.getMatrix()[5][4] = 0;
-			
-			statFsijkl.getMatrix()[0][5] = 0;
-			statFsijkl.getMatrix()[1][5] = 0;
-			statFsijkl.getMatrix()[2][5] = 0;
-			statFsijkl.getMatrix()[3][5] = 0;
-			statFsijkl.getMatrix()[4][5] = 0;
-			statFsijkl.getMatrix()[5][5] = 2 * (c1 * c2);
-			
-			return statFsijkl;
 
 		case FundamentalSolution.H:
 			c1 = -dG / (15.0 * (1.0 - dNu));

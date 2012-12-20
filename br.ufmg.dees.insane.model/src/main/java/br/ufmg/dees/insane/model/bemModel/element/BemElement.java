@@ -505,9 +505,7 @@ public class BemElement extends ParametricElement {
 		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
 		
 		String secondBIE = pd.getSecondBieKey();
-		String initialField = pd.getInitialFieldLabel();
-		
-		
+		String initialField = pd.getInitialFieldLabel();		
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && initialField.equals(Degeneration.DIVAR))) {
 			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStressTerms(vNormal, m.getPs()); }

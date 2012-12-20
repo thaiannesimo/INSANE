@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -78,10 +77,12 @@ public class BEMTestsAuxiliaryClass {
 
 		}
 
+		if (print) { System.out.println(); }
+
 		for (int i = 0; i < solutionKeys.size(); i++) {
 			if (print) { System.out.println(solutionKeys.get(i)); }
-			for (int j = 1; j < solutions[i].length; j++) {			
-				if (print) { System.out.print("C0-C" + j + "\t"); }				
+			for (int j = 1; j < solutions[i].length; j++) {
+				if (print) { System.out.print("C0-C" + j + "\t"); }
 				compareTwoVectors(solutions[i][0], solutions[i][j], e, print);				
 				if (print) { System.out.println(); }
 			}
@@ -183,7 +184,7 @@ public class BEMTestsAuxiliaryClass {
 
 		if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS) && solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
 
-			if (print) { System.out.print("C" + setKey + "- "); }
+			if (print) { System.out.print("\nC" + setKey + "- "); }
 
 			if (set[0] instanceof BemImplicit) {
 
@@ -242,6 +243,35 @@ public class BEMTestsAuxiliaryClass {
 		p1.mul(mN, vY);
 		vSol.add(p1);
 		return vSol;
+	}
+
+	/** Sets the initial field.
+	 * @param elemLabel temp.
+	 * @param values temp.
+	 * @param model temp.
+	 * @param field temp.*/	
+	public static void applyDomainField(String elemLabel, DoublePointValues values, BemModel model, String field) {
+
+		BemElement element = (BemElement) model.getElement(elemLabel);
+		element.setFieldLabel(field);
+		element.setActive(true);
+
+		if (model.getLoadingList().get(0).elmLineLoadContainsKey(element)) {
+			model.getLoadingList().get(0).getElmLineLoad(element).clear();
+		}
+
+		ElementLoad eLoad = new ElementLineLoad();		
+
+		for (int i = 0; i < element.getIncidence().size(); i++) {
+
+			eLoad.add(new PointLoad());
+			eLoad.getPointLoadsList().get(i).setLoad(values);
+
+		}
+
+		eLoad.initShape();		
+		model.getLoadingList().get(0).addLineLoad(element, eLoad);
+
 	}
 
 	/** Sets the initial field.
@@ -335,7 +365,6 @@ public class BEMTestsAuxiliaryClass {
 				if (print) { System.out.print("\t"); }
 			}
 		}
-		if (print) { System.out.println(); }
 	}
 
 	/** Check Stress-Strain elastic relation on a given node.
@@ -355,90 +384,119 @@ public class BEMTestsAuxiliaryClass {
 
 		IVector elasticStress = mE.mul(realStrain);
 
-		ArrayList<BemElement> cppInternalElements = model.getNodeInternalElements(n);
+//		ArrayList<BemElement> cppInternalElements = model.getNodeInternalElements(n);
+//
+//		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). *)
+//		for (int j = 0; j < cppInternalElements.size(); j++) {
+//			BemElement e = cppInternalElements.get(j);
+//			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(n));
+//			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
+//
+//			if (dpv != null) {
+//
+//				double aux = 0.0;
+//				if (n.isInternal()) {
+//					aux = 1.0 / cppInternalElements.size();
+//				} else {
+//					aux = 0.5 / cppInternalElements.size();
+//				}
+//
+//				IVector initialField = new IVector(dpv.size());
+//				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
+//
+//				IVector inelasticStress = new IVector(initialField.getSize());		
+//
+//				// (* If the initial field is a strain field. *)
+//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+//					inelasticStress = mE.mul(initialField);
+//					inelasticStress.scale(aux);
+//					elasticStress.sub(inelasticStress);
+//				}
+//
+//				// (* If the initial field is a stress field. *)
+//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
+//					inelasticStress = initialField.scale2(aux);
+//					elasticStress.sub(inelasticStress);
+//				}
+//			}
+//		}
 
-		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). *)
-		for (int j = 0; j < cppInternalElements.size(); j++) {
-			BemElement e = cppInternalElements.get(j);
-			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(n));
-			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
-
-			if (dpv != null) {
-
-				double aux = 0.0;
-				if (n.isInternal()) {
-					aux = 1.0 / cppInternalElements.size();
-				} else {
-					aux = 0.5 / cppInternalElements.size();
-				}
-
-				IVector initialField = new IVector(dpv.size());
-				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
-
-				IVector inelasticStress = new IVector(initialField.getSize());				
-
-				// (* If the initial field is a strain field. *)
-				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-					inelasticStress = mE.mul(initialField);
-					inelasticStress.scale(aux);
-					elasticStress.sub(inelasticStress);
-				}
-
-				// (* If the initial field is a stress field. *)
-				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-					inelasticStress = initialField.scale2(aux);
-					elasticStress.sub(inelasticStress);
-				}
-			}
-		}
-
-		compareTwoVectors(realStress, elasticStress, tol, print);
+		compareTwoVectors(realStress, elasticStress, print);
 
 	}
 
 	/** Verify two vector with an error margin.
 	 * @param v1 reference vector. 
 	 * @param v2 test vector.
-	 * @param e precision [unit].
+	 * @param tol precision [unit].
 	 * @param print display on console, true or false. */
-	public static void compareTwoVectors(IVector v1, IVector v2, double e, boolean print) {
-		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
+	public static void compareTwoVectors(IVector v1, IVector v2, double tol, boolean print) {
 		for (int i = 0; i < v1.getSize(); i++) {
 			double d1 = v1.getElement(i);
 			double d2 = v2.getElement(i);
-			if (print) {
-				DecimalFormat exp = new DecimalFormat("0E00");
-				if (Math.abs(d1) > 1e-10) {
-					System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t");
-				} else {
-					System.out.print(exp.format(0) + "\t");
-				}
-			}
-			if (Math.abs(d1) > 1e-10) {
-				TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e);
-			} else {
-				TestCase.assertEquals("error", 0.0, d2, 1e-10);
-			}
+			compareTwoValues(d1, d2, tol, print);
 		}
+
 	}
 
 	/** Verify two vector with an error margin.
 	 * @param v1 reference vector. 
 	 * @param v2 test vector.
-	 * @param e precision [unit].
-	 * @param iv initial position. 
-	 * @param fv final position.
 	 * @param print display on console, true or false. */
-	public static void compareTwoVectors(IVector v1, IVector v2, double e, int iv, int fv, boolean print) {
+	public static void compareTwoVectors(IVector v1, IVector v2, boolean print) {
+		compareTwoVectors(v1, v2, new ArrayList<Integer>(),  print);
+	}
+
+
+	/** Verify two vector with an error margin.
+	 * @param v1 reference vector. 
+	 * @param v2 test vector.
+	 * @param exceptions An ArrayList<Integer>.
+	 * @param print display on console, true or false. */
+	public static void compareTwoVectors(IVector v1, IVector v2, ArrayList<Integer> exceptions, boolean print) {
+
 		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
-		for (int i = iv; i <= fv; i++) {
+
+		double tol = 0.0;	
+		for (int i = 0; i < v1.getSize(); i++) {
+			tol += (v1.getElement(i) * v1.getElement(i) + v2.getElement(i) * v2.getElement(i)) / 2.0;
+		}
+		tol /= v1.getSize();
+		tol = Math.pow(tol, 0.5) / 1E7;		
+
+		for (int i = 0; i < v1.getSize(); i++) {
 			double d1 = v1.getElement(i);
 			double d2 = v2.getElement(i);
-			if (print) {
-				DecimalFormat exp = new DecimalFormat("0E00"); if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+			if (!exceptions.contains(i)) {
+
+				compareTwoValues(d1, d2, tol, print);
+
 			}
-			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
 		}
+	}
+
+	/** Verify two vector with an error margin.
+	 * @param d1 reference double. 
+	 * @param d2 test double.
+	 * @param tol precision [unit].
+	 * @param print display on console, true or false. */
+	public static void compareTwoValues(double d1, double d2, double tol, boolean print) {
+
+		if (print) {
+			DecimalFormat exp = new DecimalFormat("0E00");
+			if (Math.abs(d1) > tol) {
+				System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t");
+			} else {
+				System.out.print(exp.format(0) + "\t");
+			}
+		}
+
+		if (Math.abs(d1) > tol) {
+			TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), tol);
+		} else {
+			TestCase.assertEquals("error", 0.0, d2, tol);
+		}
+
 	}
 
 	/** @param m1 reference matrix. 

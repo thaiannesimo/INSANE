@@ -385,7 +385,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	@Override
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
-		// (* Yet to check. *)
+		// (* Yet to review. *)
 		
 		double vxy = matValues.getElement(0, 1);
 
@@ -407,6 +407,25 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(2, 0, n0 * n1 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(2, 1, n0 * n1 * (1 - dc1 * n1 * n1));
 		coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1));
+		
+		// ----------------------------
+
+		return coefficients;
+
+	}
+	
+	@Override
+	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
+
+		// (* Yet to review. *)
+
+		IMatrix coefficients = new IMatrix(3, 3);
+		
+		IMatrix miE = this.getDualInternalVariablesOperator(matValues).inverse();
+		
+		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
+		
+		coefficients.add((miE.mul2(cSS)).add2(miE));
 
 		return coefficients;
 
@@ -414,73 +433,38 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 	@Override
 	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
-		
-		// (* Yet to check. *)
-		
-		double ex = matValues.getElement(0, 0);
-		double vxy = matValues.getElement(0, 1);
 
-		double dE = getYoungModulus(ex, vxy);
-		double dNu = getPoissonCoefficient(vxy);
-		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambdal	= this.getLambda(dE, dNu);
+		// (* Yet to check. *)
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
-		coefficients.setElement(0, 0, dLambdal + 2 * dMi);
-		coefficients.setElement(0, 1, dLambdal);
-		coefficients.setElement(0, 2, 0.0);		
+		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
 
-		coefficients.setElement(1, 0, dLambdal);
-		coefficients.setElement(1, 1, dLambdal + 2 * dMi);
-		coefficients.setElement(1, 2, 0.0);
+		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
 
-		coefficients.setElement(2, 0, 0.0);
-		coefficients.setElement(2, 1, 0.0);
-		coefficients.setElement(2, 2, 2 * dMi);
+		coefficients.add((cSS.mul2(mE)));
 
 		return coefficients;
+		
 	}
 
-	@Override
-	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
-		// (* Yet to check. *)
-		
-		double ex = matValues.getElement(0, 0);
-		double vxy = matValues.getElement(0, 1);
-
-		double dE = getYoungModulus(ex, vxy);
-		double dNu = getPoissonCoefficient(vxy);
-		double c1 = (1.0 + dNu) / dE;
-		double c2 = 1.0 / (1.0 - dNu);
-
-		double n0 = vNormal.getElement(0);
-		double n1 = vNormal.getElement(1);
-
-		IMatrix coefficients = new IMatrix(3, 3);
-
-		coefficients.setElement(0, 0, c1 * (dNu - n1 * n1) * (1 - c2 * n0 * n0));
-		coefficients.setElement(0, 1, c1 * (dNu - n1 * n1) * (1 - c2 * n1 * n1));
-		coefficients.setElement(0, 2, 2.0 * c1 * (dNu - n1 * n1) * (-c2 * n0 * n1));		
-
-		coefficients.setElement(1, 0, c1 * (dNu - n0 * n0) * (1 - c2 * n0 * n0));
-		coefficients.setElement(1, 1, c1 * (dNu - n0 * n0) * (1 - c2 * n1 * n1));
-		coefficients.setElement(1, 2, 2.0 * c1 * (dNu - n0 * n0) * (-c2 * n0 * n1));
-
-		coefficients.setElement(2, 0, c1 * n0 * n1 * (1 - c2 * n0 * n0));
-		coefficients.setElement(2, 1, c1 * n0 * n1 * (1 - c2 * n1 * n1));
-		coefficients.setElement(2, 2, -2.0 * c1 * n0 * n1 * c2 * n0 * n1);
-		
-		coefficients.add(this.getDualInternalVariablesOperator(matValues).inverse());
-
-		return coefficients;
-
-	}
 
 	@Override
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
-		throw new UnsupportedOperationException("TO DO!");
+		
+		// (* Yet to check. *)
+
+		IMatrix coefficients = new IMatrix(3, 3);
+
+		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
+
+		IMatrix cES = getStrainRecoveryInitialStressTerms(vNormal, matValues);
+
+		coefficients.add((cES.mul2(mE)));
+
+		return coefficients;
+		
 	}
 	
 	

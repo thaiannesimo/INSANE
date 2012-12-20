@@ -164,11 +164,6 @@ public abstract class BemAssembler implements Assembler {
 
 
 	/** {@inheritDoc}. */
-	public void update() throws Exception {
-		bemModel.update();		
-	}
-
-	/** {@inheritDoc}. */
 	public IVector getXp() {
 		mountXp();
 		return vXp;
@@ -238,7 +233,7 @@ public abstract class BemAssembler implements Assembler {
 		this.vXp = vXp;
 
 	}
-	
+
 	/** Assemble the matrix system of the first BIE for the boundary nodes.
 	 * @param bieKey The current BIE key.
 	 * @param eqs The eqs key.
@@ -318,33 +313,32 @@ public abstract class BemAssembler implements Assembler {
 
 			IMatrix mRijk = coefficients.get(bieKey + BemElement.THIRD_KERNEL);
 
-			// ---------------------------------------------------------------------------------------------------------------
-			// (* Adding contribution of internal elements which approximate prescribed conditions on the B matrices. *)
+			for (int i = 0; i < element.getIncidence().size(); i++) {
+				for (int k = 0; k < ccpEquations.size(); k++) {
+					
+					// ---------------------------------------------------------------------------------------------------------------
+					// (* Adding contribution of internal elements which approximate prescribed conditions on the B matrices. *)
 
-			if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
-				for (int i = 0; i < element.getIncidence().size(); i++) {
+					if (!element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-					ArrayList<Integer> cenExpEquations = element.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-
-					for (int r = 0; r < cenExpEquations.size(); r++) {
-						for (int k = 0; k < ccpEquations.size(); k++) {
+						ArrayList<Integer> cenExpEquations = element.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+						for (int r = 0; r < cenExpEquations.size(); r++) {						
 							mB.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mRijk.getElement(k, cenExpEquations.size() * i + r));
 						}
+						
 					}
-				}
-			}
+					
+					// ---------------------------------------------------------------------------------------------------------------
+					// (* Adding contribution of internal elements which approximate a initial field on the Q matrices. *)
 
-			// ---------------------------------------------------------------------------------------------------------------
-			// (* Adding contribution of internal elements which approximate a initial field on the Q matrices. *)
+					if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-			if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
-				for (int i = 0; i < element.getIncidence().size(); i++) {
-
-					for (int r = 0; r < ccpDIVEquations.size(); r++) {
-						for (int k = 0; k < ccpEquations.size(); k++) {
+						for (int r = 0; r < ccpDIVEquations.size(); r++) {
 							mQ.addElement(ccpEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mRijk.getElement(k, ccpDIVEquations.size() * i + r));
 						}
+						
 					}
+					
 				}
 			}
 		}
@@ -408,11 +402,11 @@ public abstract class BemAssembler implements Assembler {
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
 			firstBIEformulationBoundary = new ClassicalDiagonalTerms();
 		}
-		
+
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
 			firstBIEformulationBoundary = new SelfRegularDiagonalTerms();
 		}
-		
+
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
 			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
 				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsPlates();
@@ -423,7 +417,8 @@ public abstract class BemAssembler implements Assembler {
 
 		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
 			firstBIEformulationDomain = new ClassicalDiagonalTerms();
-		}	
+		}
+
 		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
 			firstBIEformulationDomain = new SelfRegularDiagonalTerms();
 		}
@@ -456,7 +451,7 @@ public abstract class BemAssembler implements Assembler {
 		float seconds = (end - secondStartingTime) / 1000F;				
 		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
 	}
-	
+
 	/** Just to organize printing while verifying code.
 	 * @param s A string to be printed. */
 	public void print(String s) {
