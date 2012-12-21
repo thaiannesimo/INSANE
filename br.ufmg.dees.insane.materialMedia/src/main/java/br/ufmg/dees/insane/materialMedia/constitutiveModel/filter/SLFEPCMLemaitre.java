@@ -811,9 +811,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor elasticStrain = totalStrain.sub3(plasticStrain);
 
 		// Yielding condition
-		double f = this.getLoadingFunction2(elasticStrain, mat, cv, previous); 
-
-		
+		double f = this.getLoadingFunction2(elasticStrain, mat, cv, previous); 		
 
 		// Check plastic consistency condition 
 		do {
@@ -821,7 +819,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 				conv = true;
 				// Cálculo do tensor de tensão referente à deformação total no regime elástico
 				Tensor secantTensor = this.getSecantTensor(am, mat, cv);
-				Tensor sigma = secantTensor.ijklDOTkl(elasticStrain); // totalStrain, conforme Box 2 (Vaz Jr e Owen, 2001)
+				Tensor sigma = secantTensor.ijklDOTkl(elasticStrain); 
 				cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
 				break;
 			} else {
@@ -850,18 +848,16 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 				Tensor devElasticStress = this.getDevElasticStress(elasticStrain, mat);
 
 				// Stress tensor
-				double effElastic = this.getEffElastic(elasticStrain, mat, cv); //elasticStrain
+				double effElastic = this.getEffElastic(elasticStrain, mat, cv); 
 				double dnAlg = (Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE);
 				double shear = ((LemaitreMaterial) mat).getShearModulus();
 				//			Tensor sigmaE = secantTensor.ijklDOTkl(totalStrain).sub3(this.getStressBasedLoadingFunctionPotential(am, mat, cv).scale2(((Math.sqrt(3.0 / 2.0) * 2.0 * shear * dGamma * (1.0 - dnAlg)))));
-				Tensor sigmaE = (((devElasticStress.scale2((1.0 - dnAlg) - ((dGamma * 3.0 * shear) / (effElastic))))).add2(volElasticStressTensor.scale2(1.0 - dnAlg))); //verificar este dn 
-				cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigmaE);
+				Tensor sigma = (((devElasticStress.scale2((1.0 - dnAlg) - ((dGamma * 3.0 * shear) / (effElastic))))).add2(volElasticStressTensor.scale2(1.0 - dnAlg))); //verificar este dn 
+				cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
 
 				
 			// Plastic strain
 //			Tensor al = (devElasticStress).ijDOTij(devElasticStress);
-		
-			
 			Tensor plasticStrainINC = this.getStressBasedLoadingFunctionPotential(am, mat, cv).scale2(dGamma);
 //			Tensor plasticStrainINC = ((devElasticStress).scale2((1.0) / (Math.sqrt(al.getValue())))).scale2((Math.sqrt(3.0 / 2.0) * (dGamma) * (1.0 / (1.0 - (dnAlg)))));
 			plasticStrain = plasticStrain.add2(plasticStrainINC);
@@ -995,11 +991,9 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 			// Plastic multiplier
 			dGamma = dGamma + d2Gamma;
-//			cv.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, dGamma);
 
 			// Scalar damage
-			d = d + d2D; // estava d = dn + d2D
-//			cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, d);
+			d = d + d2D; 
 
 			i++;
 		} while (!conv);
