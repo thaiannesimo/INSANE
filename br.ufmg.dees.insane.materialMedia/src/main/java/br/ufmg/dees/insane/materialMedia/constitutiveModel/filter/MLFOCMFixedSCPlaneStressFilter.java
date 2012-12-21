@@ -240,7 +240,7 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 
 			cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		}
-		this.unLoadLaw(e, am, mat, cv, previous); // funciona
+		this.unLoadLaw(e, am, mat, cv, previous);
 		
 		Tensor stressEigenvalues = new Tensor(2);
 		stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);

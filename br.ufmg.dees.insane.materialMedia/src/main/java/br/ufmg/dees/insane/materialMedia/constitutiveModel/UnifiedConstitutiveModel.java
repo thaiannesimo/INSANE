@@ -118,7 +118,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(cpm, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
 		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
 		pointCoords.setElement(0, 0, mpCoords.getX());
@@ -220,7 +219,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IVector stress = null;
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			stress = (IVector) cv.get(SLFMMLeukartRamm.STRESS);
-		} else if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {
+		} else {
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
 			stress = secantTensor.mul(e);

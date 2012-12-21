@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
@@ -194,7 +193,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor(3);
 		// IVector strains = (IVector)cv.get(OnePointConstModel.STRAINS);
 		// if(strains.getElement(0)<0){
@@ -213,7 +212,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(2);
 		double dw1dk1 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.DW_1);
 		double dw2dk2 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.DW_2);
@@ -287,7 +286,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		}
 
-		// this.unLoadLaw(e, null, mat, cv, previous); //n�o funciona ainda
+		// this.unLoadLaw(e, null, mat, cv, previous); //n���o funciona ainda
 		this.unLoadLaw1(strains, null, mat, cv, previous); // funciona
 		// this.unLoadLaw2(e, null, mat, cv, previous); // funciona
 	}
@@ -295,13 +294,13 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
-	 * @param am analysis model.
+	 * @param cpm analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 * @throws Exception exception.
 	 */
-	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	protected void unLoadLaw(IVector eigenvalues, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES);
 		double cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
 		double cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
@@ -317,7 +316,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			k01 = k0t;
 			double pK01 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_1);
 
-			// na primeira itera��o
+			// na primeira itera������o
 			if (pK01 == 0.0) {
 				previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_1, k0t);
 				// cv.put(MLFOCMFixedSCEPTFilter.KAPPA_1, k0t);
@@ -347,7 +346,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			k01 = k0c;
 			double pK01 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_1);
 
-			// na primeira itera��o
+			// na primeira itera������o
 			if (pK01 == 0.0) {
 				previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_1, k0c);
 				// cv.put(MLFOCMFixedSCEPTFilter.KAPPA_1, k0c);
@@ -381,7 +380,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			k02 = k0t;
 			double pK02 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_2);
 
-			// na primeira itera��o
+			// na primeira itera������o
 			if (pK02 == 0.0) {
 				previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, k0t);
 				// cv.put(MLFOCMFixedSCEPTFilter.KAPPA_2, k0t);
@@ -411,7 +410,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			k02 = k0c;
 			double pK02 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_2);
 
-			// na primeira itera��o
+			// na primeira itera������o
 			if (pK02 == 0.0) {
 				previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, k0c);
 				// cv.put(MLFOCMFixedSCEPTFilter.KAPPA_2, k0c);
@@ -593,13 +592,13 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	/**
 	 * The method computes the unload law.
 	 * @param ev strain eigenvalues.
-	 * @param am analysis model.
+	 * @param cpm analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 * @throws Exception exception.
 	 */
-	protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	protected void unLoadLaw1(IVector ev, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES);
 
 		// Getting the KAPPA values;
@@ -810,13 +809,13 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	/**
 	 * The method computes the unload law.
 	 * @param eigenvalues strain eigenvalues.
-	 * @param am analysis model.
+	 * @param cpm analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
 	 * @throws Exception exception.
 	 */
-	protected void unLoadLaw2(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	protected void unLoadLaw2(IVector eigenvalues, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor previouStrainEigenvalues = (Tensor) previous.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES);
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
