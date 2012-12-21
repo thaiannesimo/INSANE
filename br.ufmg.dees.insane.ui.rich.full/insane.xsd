@@ -308,6 +308,7 @@
 				<xs:element minOccurs="0" ref="Es"/>
 				<xs:element minOccurs="0" ref="SurfaceShape"/>
 				<xs:element minOccurs="0" ref="gf"/>
+				<xs:element minOccurs="0" ref="ShearProperties"/>
 				<xs:element minOccurs="0" ref="BETA"/>
 				<xs:element minOccurs="0" ref="ec"/>
 				<xs:element minOccurs="0" ref="et"/>
@@ -528,6 +529,19 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
+
+	<xs:element name="ShearProperties">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="D0II"/>
+				<xs:element minOccurs="0" ref="Tu"/>
+				<xs:element minOccurs="0" ref="gfs"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="D0II" type="xs:double"/>
+	<xs:element name="Tu" type="xs:double"/>
+	<xs:element name="gfs" type="xs:double"/>
 
 	<xs:element name="DamageLaw">
 		<xs:complexType>
@@ -1660,6 +1674,7 @@
     	<xs:complexType>
     	<xs:sequence>
         	<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
+
         	<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
         	<xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
         	<xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>

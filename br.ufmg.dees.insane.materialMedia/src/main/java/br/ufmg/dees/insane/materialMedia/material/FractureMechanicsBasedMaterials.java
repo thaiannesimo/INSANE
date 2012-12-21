@@ -93,6 +93,15 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 	
 	/** The tension stretch limit of this Material.*/
 	public static final String SP2 = "sp2";
+	
+	/** The initial modulus of elasticity of shear material. */
+	public static final String D_0_II = "D_0_II";
+	
+	/** The shear resistance limit of this Material . */
+	public static final String T_U = "tu";
+
+	/** The fracture energy in mode II of this material. */
+	public static final String GF_S = "Gf_s";
 
 	/** The variable controls the material shear modulus in a cracked state. */
 	private boolean isC12 = false;
@@ -114,6 +123,9 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
 	/** The zero value of this Material.*/
 	private static final double ZERO = 0.000000001;
+	
+	/** The parameter of shear streght of material. */
+	private FMBMShearMaterial shearProperties;
 
 	/** {@inheritDoc} */
 	@Override
@@ -406,6 +418,20 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 		constModels.add(new SCFDTangentEquilibrium());
 		constModels.add(new SCRDTangentEquilibrium());
 		return constModels;
+	}
+
+	/**
+	 * @return the shear material.
+	 */
+	public FMBMShearMaterial getShearProperties() {
+		return shearProperties;
+	}
+
+	/**
+	 * @param shearProperties shear material.
+	 */
+	public void setShearProperties(FMBMShearMaterial shearProperties) {
+		this.shearProperties = shearProperties;
 	}
 	
 }
