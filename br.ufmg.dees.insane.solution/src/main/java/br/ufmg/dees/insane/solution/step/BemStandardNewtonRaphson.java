@@ -115,6 +115,12 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 		this.initialX = this.x;		
 
 		double ifactor = this.is.getPredictor();
+		
+		if (stepCount == 0) {
+			
+			
+			
+		}
 
 
 
@@ -130,6 +136,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 		}
 
 		// --------------------------------------------------------------------------
+		
 
 
 
@@ -154,6 +161,15 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			q.sub(r, this.f);
 			
 			
+			// (* Displacements evaluation. *)
+			System.out.print("  - Evaluating displacement and boulndary solution increments. \n");
+			if (currentIteration == 1) {
+				((BemImplicit) assembler).evaluateVariables(ifactor, 0.0);
+			} else {
+				((BemImplicit) assembler).evaluateVariables(0.0, -1.0);
+			}		
+			
+			
 			// (* C e D*)
 			System.out.print("  - Checking convergence... ");
 			setConvergence();
@@ -176,23 +192,14 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			System.out.print("  - Evaluating and strain increment solution {dE} vector. \n");
 			dxq = this.solverAdapter.getXQ(this.cuu, this.q);
 			
-			
-			// (* Displacements evaluation. *)
-			System.out.print("  - Evaluating displacement and boulndary solution increments. \n");
-			if (currentIteration == 1) {
-				((BemImplicit) assembler).evaluateVariables(ifactor, 0.0);
-			} else {
-				((BemImplicit) assembler).evaluateVariables(0.0, 1.0);
-			}			
-
-			//this.getXQ();
-			//this.getXP();
-			
-
 			// (* H *)
 			System.out.print("  - Adding strain increment {dE} vector solution. \n");
 			assembler.setXu(dxq);
+			
+	
 
+			//this.getXQ();
+			//this.getXP();
 
 			System.out.print("  - Updating... \n");
 			this.hasChanged();

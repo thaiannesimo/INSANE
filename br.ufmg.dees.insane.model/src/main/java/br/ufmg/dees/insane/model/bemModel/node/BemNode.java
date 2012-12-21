@@ -44,6 +44,8 @@ public class BemNode extends Node {
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
 
+	public static final String DSOI = "DSOI";
+	public static final String DSOII = "DSOII";
 	public static final String NON_LINEAR_FIELD_EQS = "NON_LINEAR_FIELD_EQS";
 
 	// (* Key to identify if its a internal or boundary node. *)
@@ -144,6 +146,7 @@ public class BemNode extends Node {
 		}
 		
 		if (!this.isInternal()) {
+			
 			if (this.getNodeValues().containsKey(Node.RESTRAINTS)) {	
 				s += "\nRESTRAINTS: \t";
 				ArrayList<Boolean> bpv = this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
@@ -151,6 +154,7 @@ public class BemNode extends Node {
 					s += bpv.get(i) + "   ";
 				}
 			}
+			
 			if (this.getNodeValues().containsKey(Node.EQUATIONS)) {	
 				s += "\nEQUATIONS:  ";
 				ArrayList<Integer> ipv = this.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -158,6 +162,15 @@ public class BemNode extends Node {
 					s += "\t" + ipv.get(i);
 				}
 			}
+			
+			if (this.getNodeValues().containsKey(Node.STATE_VARIABLE)) {
+				s += "\nSTATE_VAR:  ";
+				ArrayList<Double> dpv = this.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+				for (int i = 0; i < dpv.size(); i++) {
+					s += "\t" + dpv.get(i);
+				}
+			}
+			
 		}		
 		
 		if (this.getNodeValues().containsKey(Node.DIVEQUATIONS)) {	

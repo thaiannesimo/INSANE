@@ -80,11 +80,8 @@ public class BemImplicit extends BemAssembler {
 	/** Represents the matrix Ms in the equation: {S} = [Ns]{y} + [Ms]{So}, derived from second boundary integral equation used for implicit formulation. */
 	private IMatrix mMs;
 
-	/** Represents the the last evaluated vector So in the previous equations. */
-	private IVector vSoi;
-
-	/** Represents the the current vector So in the previous equations. */
-	private IVector vSoii;
+	/** Represents the the vector So in the previous equations. */
+	private IVector vSo;
 
 	/** @return The matrix mNx.*/
 	public IMatrix getmNx() { return mNx; }
@@ -128,11 +125,6 @@ public class BemImplicit extends BemAssembler {
 
 		getModel().update();
 
-		if (vSoi != null) {
-			vSoi.zero();
-			vSoii.zero();
-		}
-
 	}
 
 	/** {@inheritDoc}. */
@@ -165,7 +157,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemModel model = ((BemModel) this.getModel());
 
-		if (this.vSoi == null) {
+		if (this.vSo == null) {
 
 			model.addBoundarySolutionOnNodes(evaluateSolutionVector(mNx, getXp().scale2(f1)));
 			model.addInternalDisplacementSolutionOnNodes(evaluateSolutionVector(mNui, getXp().scale2(f1)));
@@ -174,8 +166,8 @@ public class BemImplicit extends BemAssembler {
 
 		} else {
 
-			IVector vdSo = vSoi.sub2(vSoii);		
-
+			IVector vdSo = getdSo();
+			
 			model.addBoundarySolutionOnNodes(evaluateSolutionVector(mNx, getXp().scale2(f1)));
 			model.addBoundarySolutionOnNodes(evaluateSolutionVector(mMx, vdSo.scale2(f2)));
 			model.addInternalDisplacementSolutionOnNodes(evaluateSolutionVector(mNui, getXp().scale2(f1)));
@@ -229,7 +221,7 @@ public class BemImplicit extends BemAssembler {
 
 		BemModel model = ((BemModel) this.getModel());
 
-		if ((this.vSoi == null)) {
+		if ((this.vSo == null)) {
 			model.setSecondVariableSolutionOnNodes(vXu, Degeneration.IVAR);
 		} else {
 			model.addIncrementalStrainSolutionToCM(vXu);
@@ -248,9 +240,9 @@ public class BemImplicit extends BemAssembler {
 		
 		print("     - Getting [dS/dE] matrix. \n");
 		IMatrix mCdSdE = getmCdSde();
-
+		
 		print("     - Getting [Ms] matrix. \n");
-		IMatrix mMs = getmMs();
+		IMatrix mMs = new IMatrix(getmMs());
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
@@ -292,19 +284,18 @@ public class BemImplicit extends BemAssembler {
 		
 		print("     - Getting [DEn] vector. \n");
 		IVector vDEn = getDEn();
-
+		
 		print("     - Getting {So} vector (may use a return algorithm). \n");
 		IVector vSo = getSo();
-
+		
 		print("     - Getting [Ms] matrix. \n");
-		IMatrix mMs = getmMs();
-
+		IMatrix mMs = new IMatrix(getmMs());
+		
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
 			print("     - DIVAR Preparing {fp} vector. \n");
-			IVector fp = (mMs.mul(vSo)).add2(getmC().mul(vDEn));		
-			fp.scale(-1.0);
-			
+			IVector fp = (mMs.mul(vSo)).add2(getmC().mul(vDEn));
+			fp.scale(-1.0);			
 			return fp;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
@@ -312,7 +303,6 @@ public class BemImplicit extends BemAssembler {
 			print("     - IVAR Preparing {fp} vector. \n");
 			IVector fp = (mMs.mul(vSo)).add2(vDEn);
 			fp.scale(-1.0);
-
 			return fp;
 
 		}
@@ -322,14 +312,9 @@ public class BemImplicit extends BemAssembler {
 	}
 
 	/**@return A IVector. */
-	public IVector getSo() {
+	public IVector getSo() {	
 
-		if (vSoii == null) { vSoii = new IVector(getSizeOfXu()); }
-
-
-		vSoi = new IVector(vSoii);
-		vSoii.zero();
-
+		IVector vSoii = new IVector(getSizeOfXu());
 
 		try {
 
@@ -352,10 +337,19 @@ public class BemImplicit extends BemAssembler {
 					IVector nodalSnn =  new IVector((IVector) node.getDgn().mountDualInternalVariableVector(nodalEnn));
 					IVector nodalSn =  new IVector(((BemAnalysisModel) getModel().getGlobalAnalysisModel()).reduceToVector((Tensor) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.STRESS_TENSOR)));
 					IVector nodalDSn = nodalSnn.sub2(nodalSn);
+					
+					IVector nodalSoi = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(BemNode.DSOI);
+					IVector nodalSoii = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(BemNode.DSOII);
+					
+					if (nodalSoii == null) { nodalSoii = new IVector(nodalDSn.getSize()); }
+					
+					nodalSoi = new IVector(nodalSoii);
+					nodalSoii = nodalDSn.sub2(nodalC.mul(nodalDEn));
+					
+					node.getDgn().getRepresentation().setConstitutiveVariables(BemNode.DSOI, nodalSoi);
+					node.getDgn().getRepresentation().setConstitutiveVariables(BemNode.DSOII, nodalSoii);
 
-					IVector nodalSo = nodalDSn.sub2(nodalC.mul(nodalDEn));
-
-					vSoii.add2(nodalSo , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+					vSoii.add2(nodalSoii , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
 				}
 
@@ -364,6 +358,22 @@ public class BemImplicit extends BemAssembler {
 		} catch (Exception e) { e.printStackTrace(); }
 
 		return vSoii;
+
+	}
+	
+	/**@return A IVector. */
+	public IVector getdSo() {
+
+		IVector vdSo = new IVector(getSizeOfXu());
+		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			IVector nodalSoii = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(BemNode.DSOII);
+			IVector nodalSoi = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(BemNode.DSOI);
+			IVector nodaldSo = nodalSoii.sub2(nodalSoi);
+			vdSo.add2(nodaldSo , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+		}
+		return vdSo;
 
 	}
 
@@ -1021,25 +1031,25 @@ public class BemImplicit extends BemAssembler {
 		IMatrix mBs = matrices.get(this.mBs);
 		IMatrix mQs = matrices.get(this.mQs);
 
-		startSecondTimer("Inverting matrix A...");
+		startSecondTimer("Inverting matrix Adisp...");
 		IMatrix ai = mAdisp.inverse();
 		endSecondTimer();
 
-		startSecondTimer("Allocating boundary values' N matrix...");
+		startSecondTimer("Allocating boundary values' Nx matrix...");
 		IMatrix mNx = new IMatrix(ai.getNumRow(), ai.getNumCol());
 		mNx.set(ai);
 		mNx.mul(mBdisp);
 		setmNx(mNx);
 		endSecondTimer();
 
-		startSecondTimer("Allocating boundary values' M matrix...");
+		startSecondTimer("Allocating boundary values' Mx matrix...");
 		IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
 		mMx.set(ai);
 		mMx.mul(mQdisp);
 		setmMx(mMx);
 		endSecondTimer();
 
-		startSecondTimer("Allocating internal displacements' N matrix...");
+		startSecondTimer("Allocating internal displacements' Nui matrix...");
 		IMatrix mNui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
 		mNui.set(mAidisp);
 		mNui.mul(ai);
@@ -1048,7 +1058,7 @@ public class BemImplicit extends BemAssembler {
 		setmNui(mNui);
 		endSecondTimer();
 
-		startSecondTimer("Allocating internal displacements' M matrix...");
+		startSecondTimer("Allocating internal displacements' Mui matrix...");
 		IMatrix mMui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
 		mMui.set(mAidisp);
 		mMui.mul(ai);
@@ -1057,7 +1067,7 @@ public class BemImplicit extends BemAssembler {
 		setmMui(mMui);
 		endSecondTimer();
 
-		startSecondTimer("Allocating second BIE variables' N matrices...");
+		startSecondTimer("Allocating second BIE variables' Ns matrix...");
 		IMatrix mNs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
 		mNs.set(mAs);
 		mNs.mul(ai);
@@ -1066,7 +1076,7 @@ public class BemImplicit extends BemAssembler {
 		setmNs(mNs);
 		endSecondTimer();
 
-		startSecondTimer("Allocating second BIE variables' M matrices...");
+		startSecondTimer("Allocating second BIE variables' Ms matrix...");
 		IMatrix mMs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
 		mMs.set(mAs);
 		mMs.mul(ai);
@@ -1074,6 +1084,28 @@ public class BemImplicit extends BemAssembler {
 		mMs.add(mQs);		
 		setmMs(mMs);
 		endSecondTimer();
+		
+		if (((BemProblemDriver) this.getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
+			
+			startSecondTimer("Evaluating [C-1] matrix...");
+			IMatrix ic = getmC().inverse();
+			endSecondTimer();
+			
+			startSecondTimer("Evaluating [Mx.C-1] matrix...");
+			mMx.mul(ic);
+			endSecondTimer();
+			
+			startSecondTimer("Evaluating [Mui.C-1] matrix...");
+			mMui.mul(ic);
+			endSecondTimer();
+			
+			startSecondTimer("Evaluating [Ms.C-1] matrix...");
+			mMs.mul(ic);
+			endSecondTimer();
+			
+		}
+		
+		vSo = new IVector(0);
 
 		//		int iDIV = getModel().getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		//		int mReducedSize = ((BemModel) getModel()).getNumberOfActiveNodesWhichBelongToAInternalElement() * iDIV;

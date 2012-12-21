@@ -421,10 +421,8 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 		IMatrix coefficients = new IMatrix(3, 3);
 		
-		IMatrix miE = this.getDualInternalVariablesOperator(matValues).inverse();
-		
-		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-		
+		IMatrix miE = this.getDualInternalVariablesOperator(matValues).inverse();		
+		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);		
 		coefficients.add((miE.mul2(cSS)).add2(miE));
 
 		return coefficients;
@@ -434,14 +432,12 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	@Override
 	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 
-		// (* Yet to check. *)
+		// (* Yet to review. *)
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
 		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
-
 		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-
 		coefficients.add((cSS.mul2(mE)));
 
 		return coefficients;
@@ -453,14 +449,12 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	@Override
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 		
-		// (* Yet to check. *)
+		// (* Yet to review. *)
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
 		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
-
 		IMatrix cES = getStrainRecoveryInitialStressTerms(vNormal, matValues);
-
 		coefficients.add((cES.mul2(mE)));
 
 		return coefficients;
