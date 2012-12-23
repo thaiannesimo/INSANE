@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * A class defining a Standard Newton-Rapson.
  * 
  * @author Flavio Fonseca, Jamile Fuina, Roque Pitangueira
- * @since November 2007
+ * @since November 2007, last modified December 2012
  */
 public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
@@ -453,10 +453,19 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		if (equilibriumType == (byte) 1) {
 			this.cuu = assembler.getIncrementalCuu();
 		} else if (equilibriumType == (byte) 2) {
+			this.cuu = assembler.getTotalCuu();
+		} else if (equilibriumType == (byte) 3) {
 			this.cuu = assembler.getCuu();
 		} else {
 			this.cuu = assembler.getIncrementalCuu();
 		}
+//		if (equilibriumType == (byte) 1) {
+//			this.cuu = assembler.getIncrementalCuu();
+//		} else if (equilibriumType == (byte) 2) {
+//			this.cuu = assembler.getCuu();
+//		} else {
+//			this.cuu = assembler.getIncrementalCuu();
+//		}
 		for (int j = 0; j < numMaxIterations; j++) {
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);

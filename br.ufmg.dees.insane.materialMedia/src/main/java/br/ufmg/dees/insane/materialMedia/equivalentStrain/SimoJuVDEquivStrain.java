@@ -38,12 +38,15 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 14/12/2012, last modified December 2012
+ * @version 23/12/2012, last modified December 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** The value of used zero to verify the loading.*/
+	private final double zero = 1.0e-15;
+
 	/**
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
 	 */
@@ -62,9 +65,8 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-
 		double aux1 = 6.0 * gMIC * tEd;
-		double aux2 = Math.sqrt(aux1 + aux0);
+		double aux2 = Math.sqrt(aux0 + aux1);
 		return aux2;
 	}
 
@@ -74,7 +76,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		
 		double eV = splitStrain.getElement(0);
 		double aux2 = 0.0;
-		if (eV == 0.0) {
+		if (eV >= -this.zero & eV <= this.zero) {
 			aux2 = 0.0;
 		} else {
 			double aux0 = 3.0 * kMIC * eV;
@@ -93,17 +95,13 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-		
 		Tensor aux2 = new Tensor(1);
-		if (tEd == 0.0) {
+		if (tEd >= -this.zero & tEd <= this.zero) {
 			aux2.setZero();
 		} else {
 			Tensor aux0 = eD.scale(6.0 * gMIC);
-//			Tensor aux0 = eD.iVEC(6.0 * gMIC);
-
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
 			aux2 = aux0.scale(1.0 / aux1);
-//			aux2 = aux0.iVEC(1.0 / aux1);
 		}
 		return aux2;
 	}

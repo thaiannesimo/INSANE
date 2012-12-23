@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing Damage Material.
  * 
@@ -47,32 +46,33 @@ public abstract class DamageLaw implements Serializable {
 	private double kappa0;
 	private double damageThreshold = 1.0;
 	private double rateThreshold = 1.0;
-	
 	protected static final double ZERO = 0.000000001;
-	
+
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw.
 	 */
 	public DamageLaw() {
-		
 	}
-	
-	/**(non-Javadoc).
+
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getSecantDamage(double)
-	 * @param eps strain
-	 * @return secant damage
+	 * @param eps Equivalent Strain.
+	 * @return The secant damage.
 	 */
 	public abstract double getSecantDamage(double eps);
-	
-	/**(non-Javadoc).
+
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getTangentDamage(double)
-	 * @param eps strain
-	 * @return tangent damage
+	 * @param eps Equivalent Strain.
+	 * @return The tangent damage.
 	 */
 	public abstract double getTangentDamage(double eps);
 
 	/**
 	 * Return the String.
+	 * 
 	 * @return the label the String.
 	 */
 	public String getLabel() {
@@ -81,6 +81,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Set the String to label.
+	 * 
 	 * @param label the label to set
 	 */
 	public void setLabel(String label) {
@@ -89,6 +90,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the kappa0 the double.
 	 */
 	public double getKappa0() {
@@ -97,6 +99,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to kappa0.
+	 * 
 	 * @param kappa0 the kappa0 to set
 	 */
 	public void setKappa0(double kappa0) {
@@ -105,6 +108,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the damageThreshold the double.
 	 */
 	public double getDamageThreshold() {
@@ -113,6 +117,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to damageThreshold.
+	 * 
 	 * @param damageThreshold the damageThreshold to set
 	 */
 	public void setDamageThreshold(double damageThreshold) {
@@ -121,6 +126,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the rateThreshold the double.
 	 */
 	public double getRateThreshold() {
@@ -129,6 +135,7 @@ public abstract class DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to rateThreshold.
+	 * 
 	 * @param rateThreshold the rateThreshold to set
 	 */
 	public void setRateThreshold(double rateThreshold) {

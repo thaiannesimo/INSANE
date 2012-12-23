@@ -25,9 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 
-
 /**
- * A class representing Damage Material.
+ * A interface representing Damage Material.
  * 
  * @author Samuel Silva Penna
  * @since May 2009, last modified 05/09/2012
@@ -36,22 +35,23 @@ public interface Damagable {
 
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0 = "KAPPA_0";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_T = "KAPPA_0_T";
-	
+
 	/**
 	 * Return an specified secant material properties.
+	 * 
 	 * @param eps Equivalent Strain.
-	 * @return an secant material properties
+	 * @return The secant material properties.
 	 */
-	public double getSecantDamage(double eps); 
+	public double getSecantDamage(double eps);
 
 	/**
 	 * Return an specified tangent material properties.
+	 * 
 	 * @param eps Equivalent Strain.
-	 * @return an tangent material properties
+	 * @return The tangent material properties.
 	 */
-	public double getTangentDamage(double eps);	
-
+	public double getTangentDamage(double eps);
 }

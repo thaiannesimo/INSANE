@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 14/12/2012, last modified December 2012
+ * @version 23/12/2012, last modified December 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -76,7 +76,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public Material getMaterial() {
 		return material;
 	}
-
+	
 	/**
 	 * @param material the material to set
 	 */
@@ -188,12 +188,10 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.scale(mp.getWgt());
-//			Tensor aux2 = aux1.ijklVEC(mp.getWgt());
-			aux.add(aux2);
+			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
+			aux.ijklADDijkl(aux, aux2);
 		}
-		Tensor aux3 = aux.scale(factor);
-//		Tensor aux3 = aux.ijklVEC(factor);
+		Tensor aux3 = aux.ijklSCALE(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return cs;
@@ -210,12 +208,10 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			Tensor aux1 = mp.getCm().mountCtTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.scale(mp.getWgt());
-//			Tensor aux2 = aux1.ijklVEC(mp.getWgt());
-			aux.add(aux2);
+			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
+			aux.ijklADDijkl(aux, aux2);
 		}
-		Tensor aux3 = aux.scale(factor);
-//		Tensor aux3 = aux.ijklVEC(factor);
+		Tensor aux3 = aux.ijklSCALE(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return ct;
@@ -225,28 +221,29 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e) throws Exception {
 		Representation repr = this.getRepresentation();
+		double weightedAverage = 0.0;
+		double sumDamageWeight = 0.0;
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(repr.getAnalysisModel().getActiveInternalVariablesTensor(e));
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
-		double weightedAverage = 0.0;
-		double sumDamageWeight = 0.0;
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			IVector splitStrain = ((MicroplaneConstitutiveModelFilter) ((UnifiedConstitutiveModel) mp.getCm()).getFilter()).getSplitStrain(strainTensor, mp.getContinuousPointModel(), mp.getConstitutiveVariables());
 			((UnifiedConstitutiveModel) mp.getCm()).getFilter().updateConstitutivesVariables(splitStrain, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables(), mp.getPreviousVariables());
-			double dMIC = (Double) mp.getConstitutiveVariables(SLFMMLeukartRamm.SDAMAGE); // Generalizar para SuperClasse
+			double dMIC = (Double) mp.getConstitutiveVariables(SLFMMLeukartRamm.SDAMAGE); // Generalized for SuperClass "MicroplaneConstitutiveModelFilter"
 			double weight = (Double) mp.getWgt();
 			weightedAverage += weight;
 			sumDamageWeight += (dMIC * weight);
 		}
-		IMatrix secantTensor = this.mountCs();
-		IVector stressVector = secantTensor.mul(e);
-		repr.getConstitutiveVariables().put(Degeneration.IVAR, e);
-		repr.getConstitutiveVariables().put(Degeneration.DIVAR, stressVector);
 		double weightedDamage = (sumDamageWeight / weightedAverage);
 		double[] dv = new double[1];
 		dv[0] = weightedDamage;
 		IVector dMAC = new IVector(dv);
+		
+		IMatrix secantTensor = this.mountCs();
+		IVector stressVector = secantTensor.mul(e);
+		repr.getConstitutiveVariables().put(Degeneration.IVAR, e);
+		repr.getConstitutiveVariables().put(Degeneration.DIVAR, stressVector);
 		repr.getConstitutiveVariables().put(Degeneration.DAMAGE_VALUES, dMAC);
 		return stressVector;
 	}

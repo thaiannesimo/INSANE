@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 import java.io.Serializable;
 
 /**
- * A class representing Damage Material.
+ * A class representing Damage Material of the type BiLinear.
  * 
  * @author Samuel Silva Penna
  * @since March 2011
@@ -43,23 +43,23 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 	private double f0;
 	private double fcr;
 	private double fu;
-	
+
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw BiLinear.
 	 */
 	public DamageLawBiLinear() {
 		this.setLabel("DamageLawBiLinear");
 		super.setKappa0(0.0);
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	public double getSecantDamage(double e) {
 		double eeq = f0 / k0;
 		double w = 0.0;
 
 		if (e > k0 && e < kcr) {
 			if (e > 0.0) {
-				//w = 1.0 - (f0 / (eeq * e)) * ((kcr - e) / (kcr - k0));
+				// w = 1.0 - (f0 / (eeq * e)) * ((kcr - e) / (kcr - k0));
 				w = 1.0 - ((fcr - f0) / (kcr - k0)) * (1.0 / eeq) - (f0 / (eeq * e)) + ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e));
 			}
 			if (e == 0.0) {
@@ -69,37 +69,37 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 		if (e >= kcr) {
 			if (e > 0.0) {
-				//w = 1.0 - (fcr / (eeq * e)) * ((ku - e) / (ku - kcr));
+				// w = 1.0 - (fcr / (eeq * e)) * ((ku - e) / (ku - kcr));
 				w = 1.0 - ((fu - fcr) / (ku - kcr)) * (1.0 / eeq) - (fcr / (eeq * e)) + ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e));
 			}
 			if (e == 0.0) {
 				w = 0.0;
 			}
 		}
-		
+
 		if (e > ku) {
 			w = 1.0 - DamageLaw.ZERO;
 		}
-		
+
 		if (this.getDamageThreshold() < w) {
 			this.setRateThreshold(this.getRateThreshold() / w);
 			w = this.getDamageThreshold();
 		}
-		
+
 		return w;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public double getTangentDamage(double e) {
-//		double eeq = f0 / k0;
+		// double eeq = f0 / k0;
 		double dw = 0.0;
-		
+
 		if (e > k0 && e < kcr) {
 			if (e > 0.0) {
-				//dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e * e));
-				
+				// dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e * e));
+
 				dw = ((fcr - f0) / (kcr - k0));
-				
+
 			}
 			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;
@@ -111,10 +111,10 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 		if (e >= kcr) {
 			if (e > 0.0) {
-				//dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e * e));
-				
+				// dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e * e));
+
 				dw = ((fu - fcr) / (ku - kcr));
-				
+
 			}
 			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;
@@ -123,18 +123,19 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 				dw = DamageLaw.ZERO;
 			}
 		}
-		
+
 		if (e > ku) {
 			dw = 0.0;
 		}
 
 		dw = dw * this.getRateThreshold();
-		
+
 		return dw;
 	}
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the k0 the double.
 	 */
 	public double getK0() {
@@ -143,6 +144,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to k0.
+	 * 
 	 * @param k0 the k0 to set
 	 */
 	public void setK0(double k0) {
@@ -151,6 +153,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the kcr the double.
 	 */
 	public double getKcr() {
@@ -159,6 +162,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to kcr.
+	 * 
 	 * @param kcr the kcr to set
 	 */
 	public void setKcr(double kcr) {
@@ -167,6 +171,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the ku the double.
 	 */
 	public double getKu() {
@@ -175,6 +180,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to ku.
+	 * 
 	 * @param ku the ku to set
 	 */
 	public void setKu(double ku) {
@@ -183,6 +189,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the f0 the double.
 	 */
 	public double getF0() {
@@ -191,6 +198,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to f0.
+	 * 
 	 * @param f0 the f0 to set
 	 */
 	public void setF0(double f0) {
@@ -199,6 +207,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the fcr the double.
 	 */
 	public double getFcr() {
@@ -207,6 +216,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to fcr.
+	 * 
 	 * @param fcr the fcr to set
 	 */
 	public void setFcr(double fcr) {
@@ -215,6 +225,7 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the fu the double.
 	 */
 	public double getFu() {
@@ -223,11 +234,10 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to fu.
+	 * 
 	 * @param fu the fu to set
 	 */
 	public void setFu(double fu) {
 		this.fu = fu;
 	}
-		
-
 }

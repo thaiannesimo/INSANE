@@ -1381,16 +1381,48 @@ public class Tensor implements Serializable {
 	}
 
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// New tensorial operations used for Microplanes Unified Models - Anderson Wolenski
+	// New tensorial operations used for Microplanes Unified Models
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	
-	// Begin Temporary Methods -------------------------------
 	/**
-	 * Returns the .
+	 * Returns the product scalar between one second order tensor and one scalar.
+	 * 
 	 * @param s The scale.
-	 * @return The .
+	 * @return The second order tensor.
 	 */
-	public Tensor ijklVEC(double s) {
+	public Tensor ijSCALE(double s) {
+		Tensor r = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = this.getValue(i, j) * s;
+				r.setValue(i, j, value);
+			}
+		}
+		return r;
+	}
+	/**
+	 * Returns the sum between one second order tensor and other second order tensor.
+	 * 
+	 * @param tensor2 The second order tensor.
+	 * @return The second order tensor.
+	 */
+	public Tensor ijADDij(Tensor tensor2) {
+		Tensor t2 = new Tensor(4);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = 0.0;
+				value = this.getValue(i, j) + tensor2.getValue(i, j);
+				t2.setValue(i, j, value);
+			}
+		}
+		return t2;
+	}
+	/**
+	 * Returns the product scalar between one fourth order tensor and one scalar.
+	 * 
+	 * @param s The scale.
+	 * @return The fourth order tensor.
+	 */
+	public Tensor ijklSCALE(double s) {
 		Tensor r = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -1405,56 +1437,12 @@ public class Tensor implements Serializable {
 		return r;
 	}
 	/**
-	 * Returns the .
-	 * @param s The scale.
-	 * @return The .
-	 */
-	public Tensor pijVEC(double s) {
-		Tensor r = new Tensor(3);
-		for (int p = 1; p <= 3; p++) {
-			for (int i = 1; i <= 3; i++) {
-				for (int j = 1; j <= 3; j++) {
-					double value = this.getValue(p, i, j) * s;
-					r.setValue(p, i, j, value);
-				}
-			}
-		}
-		return r;
-	}
-	/**
-	 * Returns the .
-	 * @param s The scale.
-	 * @return The .
-	 */
-	public Tensor ijVEC(double s) {
-		Tensor r = new Tensor(2);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				double value = this.getValue(i, j) * s;
-				r.setValue(i, j, value);
-			}
-		}
-		return r;
-	}
-	/**
-	 * Returns the .
-	 * @param s The scale.
-	 * @return The .
-	 */
-	public Tensor iVEC(double s) {
-		Tensor r = new Tensor(1);
-		for (int i = 1; i <= 3; i++) {
-			double value = this.getValue(i) * s;
-			r.setValue(i, value);
-		}
-		return r;
-	}
-	/**
-	 * Returns the .
+	 * Returns the sum between one fourth order tensor and other fourth order tensor.
+	 * 
 	 * @param tensor4 The fourth order tensor.
 	 * @return The fourth order tensor.
 	 */
-	public Tensor ijklSUMijkl(Tensor tensor4) {
+	public Tensor ijklADDijkl(Tensor tensor4) {
 		Tensor t4 = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -1470,21 +1458,25 @@ public class Tensor implements Serializable {
 		return t4;
 	}
 	/**
-	 * Returns the .
-	 * @param tensor2 The fourth order tensor.
-	 * @return The fourth order tensor.
+	 * Returns the sum between one fourth order tensor and other fourth order tensor.
+	 * 
+	 * @param tensor4 The fourth order tensor.
+	 * @param otherTensor The fourth order tensor.
 	 */
-	public Tensor ijSUMij(Tensor tensor2) {
-		Tensor t2 = new Tensor(4);
+	public final void ijklADDijkl(Tensor tensor4, Tensor otherTensor) {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
-				double value = 0.0;
-				value = this.getValue(i, j) + tensor2.getValue(i, j);
-				t2.setValue(i, j, value);
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = 0.0;
+						value = tensor4.getValue(i, j, k, l) + otherTensor.getValue(i, j, k, l);
+						tensor4.setValue(i, j, k, l, value);
+					}
+				}
 			}
 		}
-		return t2;
 	}
+
 	// End Temporary Methods -------------------------------
 
 	/**

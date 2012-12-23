@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 import java.io.Serializable;
 
 /**
- * A class representing Damage Material.
+ * A class representing Damage Material of the type Linear.
  * 
  * @author Samuel Silva Penna
  * @since March 2011
@@ -41,14 +41,14 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 	private double k0;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw Linear.
 	 */
 	public DamageLawLinear() {
 		this.setLabel("DamageLawLinear");
 		super.setKappa0(0.0);
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	public double getSecantDamage(double e11) {
 		double w = 0.0;
 
@@ -63,19 +63,19 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 		if (e11 > kf) {
 			w = 1.0 - DamageLaw.ZERO;
 		}
-		
+
 		if (this.getDamageThreshold() < w) {
 			this.setRateThreshold(this.getRateThreshold() / w);
 			w = this.getDamageThreshold();
 		}
-		
+
 		return w;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public double getTangentDamage(double e11) {
 		double dw = 0.0;
-		
+
 		if (e11 > k0) {
 			if (e11 > 0.0) {
 				dw = (kf / (kf - k0)) * ((k0 / (e11 * e11)));
@@ -92,12 +92,13 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 		}
 
 		dw = dw * this.getRateThreshold();
-		
+
 		return dw;
 	}
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the kf the double.
 	 */
 	public double getKf() {
@@ -106,6 +107,7 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to kf.
+	 * 
 	 * @param kf the kf to set
 	 */
 	public void setKf(double kf) {
@@ -114,6 +116,7 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the k0 the double.
 	 */
 	public double getK0() {
@@ -122,11 +125,10 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to k0.
+	 * 
 	 * @param k0 the k0 to set
 	 */
 	public void setK0(double k0) {
 		this.k0 = k0;
 	}
-		
-
 }

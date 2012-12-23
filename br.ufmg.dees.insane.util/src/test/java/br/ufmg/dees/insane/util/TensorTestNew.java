@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 20/07/2012
- * @version 25/11/2012, last modified November 2012
+ * @version 17/12/2012, last modified December 2012
  */
 public class TensorTestNew extends TestCase {
 
@@ -174,94 +174,65 @@ public class TensorTestNew extends TestCase {
 	}
 
 
-	// Begin of the new methods performed by Wolenski!
-	
-	// -----------------------Ver!!!!!!!
+	// Begin of the new methods performed by Wolenski!	
 	/**
-	 * Unit test (ijSUMij) for tensorial product between...
+	 * Unit test (ijADDij) for tensorial product between...
 	 */
-	public void testTensorijSUMij() {
+	public void testTensorijADDij() {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				if (i == j) {
-					assertEquals("error", 3.0, t2Test.ijSUMij(t2Test2).getValue(i, j), 0.0);
+					assertEquals("error", 3.0, t2Test.ijADDij(t2Test2).getValue(i, j), 0.0);
 				} else if (i != j) {
-					assertEquals("error", 1.0, t2Test.ijSUMij(t2Test2).getValue(i, j), 0.0);
+					assertEquals("error", 1.0, t2Test.ijADDij(t2Test2).getValue(i, j), 0.0);
 				}
 			}
 		}
 	}
 	/**
-	 * Unit test (ijklSUMijkl) for tensorial product between...
+	 * Unit test (ijklADDijkl) for tensorial product between...
 	 */
-	public void testTensorijklSUMijkl() {
+	public void testTensorijklADDijkl() {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						assertEquals("error", 2.0, t4Test.ijklSUMijkl(t4Test).getValue(i, j, k, l), 0.0);
+						assertEquals("error", 2.0, t4Test.ijklADDijkl(t4Test).getValue(i, j, k, l), 0.0);
 					}
 				}
 			}
 		}
 	}
 	/**
-	 * Unit test (ijklVEC) for tensorial product between...
+	 * Unit test (ijklSCALE) for tensorial product between...
 	 */
-	public void testTensorijklVEC() {
+	public void testTensorijklSCALE() {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						assertEquals("error", 2.0, t4Test.ijklVEC(2.0 * 1.0).getValue(i, j, k, l), 0.0);
+						assertEquals("error", 2.0, t4Test.ijklSCALE(2.0 * 1.0).getValue(i, j, k, l), 0.0);
 					}
 				}
 			}
 		}
 	}
 	/**
-	 * Unit test (ijVEC) for tensorial product between...
+	 * Unit test (ijSCALE) for tensorial product between...
 	 */
-	public void testTensorpijVEC() {
-		for (int p = 1; p <= 3; p++) {
-			for (int i = 1; i <= 3; i++) {
-				for (int j = 1; j <= 3; j++) {
-					if (p == i & i == j) {
-						assertEquals("error", 4.0, t3Test2.pijVEC(2.0 * 1.0).getValue(p, i, j), 0.0);
-					} else {
-						if (p != i & i != j) {
-							assertEquals("error", 0.0, t3Test2.pijVEC(3.0).getValue(p, i, j), 0.0);
-						}
-					}
-				}
-			}
-		}
-	}
-	/**
-	 * Unit test (ijVEC) for tensorial product between...
-	 */
-	public void testTensorijVEC() {
+	public void testTensorijSCALE() {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				if (i == j) {
-					assertEquals("error", 8.0, t2Test2.ijVEC(2.0 * 2.0).getValue(i, j), 0.0);
+					assertEquals("error", 8.0, t2Test2.ijSCALE(2.0 * 2.0).getValue(i, j), 0.0);
 				} else {
 					if (i != j) {
-						assertEquals("error", 0.0, t2Test2.ijVEC(3.0).getValue(i, j), 0.0);
+						assertEquals("error", 0.0, t2Test2.ijSCALE(3.0).getValue(i, j), 0.0);
 					}
 				}
 			}
 		}
 	}
-	/**
-	 * Unit test (iVEC) for tensorial product between...
-	 */
-	public void testTensoriVEC() {
-		for (int i = 1; i <= 3; i++) {
-			assertEquals("error", 6.0, t1Test.iVEC(2.0 * 3.0).getValue(i), 0.0);
-		}
-	}
-	// -----------------------Ver!!!!!!!
 
 	/**
 	 * Unit test (pijDOTpkl) for contraction between a third order tensor with another third order tensor, resulting in a fourth order tensor.

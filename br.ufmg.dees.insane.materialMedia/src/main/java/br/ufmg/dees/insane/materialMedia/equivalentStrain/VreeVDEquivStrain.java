@@ -38,11 +38,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 14/12/2012, last modified December 2012
+ * @version 23/12/2012, last modified December 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+
+	/** The value of used zero to verify the loading.*/
+	private final double zero = 1.0e-15;
 
 	/**
 	 * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -89,7 +92,6 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-
 		double aux2 = 1.5 * k2 * tEd;
 		double aux3 = aux0 + Math.sqrt(aux1 + aux2);
 		return aux3;
@@ -98,10 +100,10 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double k0k1 = this.getk0k1(mat);
-
+		
 		double eV = splitStrain.getElement(0);
 		double aux3 = 0.0;
-		if (eV == 0.0) {
+		if (eV >= -this.zero & eV <= this.zero) {
 			aux3 = 3.0 * k0k1;
 		} else {
 			double aux0 = 3.0 * k0k1;
@@ -116,24 +118,20 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
 		double k0k1 = this.getk0k1(mat);
 		double k2 = this.getk2(mat);
-
+		
 		double eV = splitStrain.getElement(0);
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-
 		Tensor aux3 = new Tensor(1);
-		if (tEd == 0.0) {
+		if (tEd >= -this.zero & tEd <= this.zero) {
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale(3.0 * k2);
-//			Tensor aux1 = eD.iVEC(3.0 * k2);
-
 			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (3.0 * k0k1 * eV);
 			aux3 = aux1.scale(1.0 / (2.0 * aux2));
-//			aux3 = aux1.iVEC(1.0 / (2.0 * aux2));
 		}
 		return aux3;
 	}

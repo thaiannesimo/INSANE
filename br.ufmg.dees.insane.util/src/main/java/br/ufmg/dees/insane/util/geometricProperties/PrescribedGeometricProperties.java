@@ -29,6 +29,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing GeometricProperties.
+ * 
  * @author Marcos Fonseca, Pitangueira, Fuina
  * @since 20/11/2005
  */
@@ -70,39 +71,32 @@ public class PrescribedGeometricProperties implements GeometricProperties {
 	}
 
 	/** {@inheritDoc} */
-	
-	public double getInertiaY() {
-		return properties.get(2);
-	}
-
-	/** {@inheritDoc} */
-	
-	public double getInertiaZ() {
-		return properties.get(3);
-	}
-
-	/** {@inheritDoc} */
-	
 	public double getInertiaX() {
 		return properties.get(1);
 	}
 
 	/** {@inheritDoc} */
-	
+	public double getInertiaY() {
+		return properties.get(2);
+	}
+
+	/** {@inheritDoc} */
+	public double getInertiaZ() {
+		return properties.get(3);
+	}
+
+	/** {@inheritDoc} */
 	public double getThickness() {
 		return properties.get(4);
 	}
 
 	/** {@inheritDoc} */
-	
 	public double getFormFactorY() {
 		return properties.get(5);
 	}
 
 	/** {@inheritDoc} */
-	
 	public double getFormFactorZ() {
 		return properties.get(6);
 	}
-	
 }

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 import java.io.Serializable;
 
 /**
- * A class representing Damage Material.
+ * A class representing Damage Material of the type Exponential (Peerlings et. al., 1996).
  * 
  * @author Samuel Silva Penna
  * @since March 2011
@@ -36,23 +36,19 @@ import java.io.Serializable;
 public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private double alpha;
 	private double betha;
 	private double kappa;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw Exponential.
 	 */
 	public DamageLawExponential() {
 		this.setLabel("DamageLawExponential");
 	}
 
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps Equivalent Strain.
-	 * @return The secant material properties.
-	 */
+	/** {@inheritDoc} */
 	public double getSecantDamage(double eps) {
 		double w = 0.0;
 
@@ -70,20 +66,15 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 		if (eps == 0.0) {
 			w = 0.0;
 		}
-		
+
 		if (this.getDamageThreshold() < w) {
 			this.setRateThreshold(this.getRateThreshold() / w);
 			w = this.getDamageThreshold();
 		}
-
 		return w;
 	}
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps Equivalent Strain.
-	 * @return The tangent material properties
-	 */
+	/** {@inheritDoc} */
 	public double getTangentDamage(double eps) {
 		double dw = 0.0;
 
@@ -101,7 +92,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 		if (eps == 0.0) {
 			dw = 0.0;
 		}
-		
+
 		dw = dw * this.getRateThreshold();
 
 		return dw;
@@ -109,6 +100,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the alpha the double.
 	 */
 	public double getAlpha() {
@@ -117,6 +109,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to alpha.
+	 * 
 	 * @param alpha the alpha to set
 	 */
 	public void setAlpha(double alpha) {
@@ -125,6 +118,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the betha the double.
 	 */
 	public double getBetha() {
@@ -133,6 +127,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to betha.
+	 * 
 	 * @param betha the betha to set
 	 */
 	public void setBetha(double betha) {
@@ -141,6 +136,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the kappa the double.
 	 */
 	public double getKappa() {
@@ -149,6 +145,7 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Set the double to kappa.
+	 * 
 	 * @param kappa the kappa to set
 	 */
 	public void setKappa(double kappa) {

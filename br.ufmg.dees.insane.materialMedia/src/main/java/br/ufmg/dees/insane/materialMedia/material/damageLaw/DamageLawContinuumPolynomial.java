@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 import java.io.Serializable;
 
 /**
- * A class representing Damage Material.
+ * A class representing Damage Material of the type Continuum Polynomial (Carreira and Chu, 1985).
  * 
  * @author Samuel Silva Penna
  * @since March 2011
@@ -42,14 +42,14 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 	private double eEq;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw Continuum Polynomial.
 	 */
 	public DamageLawContinuumPolynomial() {
 		this.setLabel("DamageLawContinuumPolynomial");
 		super.setKappa0(0.0);
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	public double getSecantDamage(double e11) {
 		double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
 		double w = 0.0;
@@ -68,12 +68,12 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 		return w;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public double getTangentDamage(double e11) {
 		double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
 		double dw = 0.0;
-		
+
 		if (e11 > 0.0) {
 			dw = (tLim * (k * k) * Math.pow(e11 / dLim, k - 1.0)) / (eEq * (dLim * dLim) * Math.pow(k - 1.0 + Math.pow((e11) / dLim, k), 2));
 		}
@@ -85,12 +85,13 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 		}
 
 		dw = dw * this.getRateThreshold();
-		
+
 		return dw;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the fLim the double.
 	 */
 	public double getTLim() {
@@ -99,6 +100,7 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 	/**
 	 * Set the double to fLim.
+	 * 
 	 * @param fLim the fLim to set
 	 */
 	public void setTLim(double fLim) {
@@ -107,6 +109,7 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the dLim the double.
 	 */
 	public double getDLim() {
@@ -115,6 +118,7 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 	/**
 	 * Set the double to dLim.
+	 * 
 	 * @param dLim the dLim to set
 	 */
 	public void setDLim(double dLim) {
@@ -123,6 +127,7 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the eEq the double.
 	 */
 	public double getEeq() {
@@ -131,10 +136,10 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 
 	/**
 	 * Set the double to eEq.
+	 * 
 	 * @param eEq the eEq to set
 	 */
 	public void setEeq(double eEq) {
 		this.eEq = eEq;
 	}
-
 }
