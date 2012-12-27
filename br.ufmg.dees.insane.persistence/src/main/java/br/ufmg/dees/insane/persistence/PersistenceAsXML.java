@@ -117,6 +117,8 @@ import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgES;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
@@ -137,6 +139,7 @@ import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawContinuumPolynomial;
@@ -2988,7 +2991,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DoerrBondLaw")) {
 			bl = new DoerrBondLaw();
 		}
-
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgES")) {
+			bl = new CohesiveLawHillerborgES();
+		}
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgLS")) {
+			bl = new CohesiveLawHillerborgLS();
+		}
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawXu")) {
+			bl = new CohesiveLawXu();
+		}
 		return bl;
 	}
 
@@ -3106,6 +3117,78 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				text = internalXMLElement.getText().trim();
 				((DoerrBondLaw) bl).setSf(Double.parseDouble(text));
 			}
+		}
+		
+		if (bl instanceof CohesiveLawXu) {
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "d"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawXu) bl).setD(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "ft"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawXu) bl).setFt(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "gf"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawXu) bl).setGf(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "fck"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawXu) bl).setFck(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "we"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawXu) bl).setWe(Double.parseDouble(text));
+			}
+		}
+		
+		if (bl instanceof CohesiveLawHillerborgLS) {
+
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "ft"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgLS) bl).setFt(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "we"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgLS) bl).setWe(Double.parseDouble(text));
+			}
+     		internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "wc"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgLS) bl).setWc(Double.parseDouble(text));
+			}
+		}
+		
+		if (bl instanceof CohesiveLawHillerborgES) {
+
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "ft"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgES) bl).setFt(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "we"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgES) bl).setWe(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "wc"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgES) bl).setWc(Double.parseDouble(text));
+			}
+        	internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "gf"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((CohesiveLawHillerborgES) bl).setGf(Double.parseDouble(text));
+			}
+			
 		}
 	}
 
@@ -6718,6 +6801,68 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 		}
 
+		if (bondLaw instanceof CohesiveLawXu) {
+			
+			OMElement elmBondPar = fac.createOMElement("d", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getD())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getFt())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("fck", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getFck())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getWe())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getWc())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("gf", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getGf())));
+			elmDLV.addChild(elmBondPar);
+			
+		}
+		
+           if (bondLaw instanceof CohesiveLawHillerborgLS) {
+			
+			OMElement elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getFt())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getWe())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLS) bondLaw).getWc())));
+			elmDLV.addChild(elmBondPar);
+           }
+		
+           if (bondLaw instanceof CohesiveLawHillerborgES) {
+   			
+			OMElement elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getFt())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("gf", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getGf())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getWe())));
+			elmDLV.addChild(elmBondPar);
+			
+			elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgES) bondLaw).getWc())));
+			elmDLV.addChild(elmBondPar);
+           }
+           
 		elmTagBondLaw.addChild(elmDLV);
 	}
 

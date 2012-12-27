@@ -198,7 +198,7 @@
                 <xs:element ref="DegenerationList"/>
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
                 <xs:element minOccurs="0" ref="PenaltyParameter"/>
-		<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
+		        <xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
                 <xs:element minOccurs="0" ref="KappaParameter"/>
                 <xs:element minOccurs="0" ref="NodeList"/>
                 <xs:element minOccurs="0" ref="ElementList"/>
@@ -756,7 +756,14 @@
 				<xs:element minOccurs="0" ref="BOND_ALPHA4"/>
 				<xs:element minOccurs="0" ref="fct"/>
 				<xs:element minOccurs="0" ref="sf"/>
-	         </xs:all>
+				<xs:element minOccurs="0" ref="ft"/>
+				<xs:element minOccurs="0" ref="gf"/>
+				<xs:element minOccurs="0" ref="fck"/>
+				<xs:element minOccurs="0" ref="we"/>
+				<xs:element minOccurs="0" ref="wc"/>
+				<xs:element minOccurs="0" ref="d"/>
+				
+	        </xs:all>
 	    </xs:complexType>
 	</xs:element>
 	<xs:element name="E" type="xs:double"/>
@@ -773,7 +780,11 @@
 	<xs:element name="BOND_ALPHA4" type="xs:double"/>
 	<xs:element name="fct" type="xs:double"/>
 	<xs:element name="sf" type="xs:double"/>
-
+	<xs:element name="we" type="xs:double"/>
+    <xs:element name="wc" type="xs:double"/>
+	<xs:element name="d" type="xs:double"/>
+	<xs:element name="ft" type="xs:double"/>
+	<xs:element name="fck" type="xs:double"/>
 	
 <!-- XML Schema for DEGENERATION_LIST -->
 	

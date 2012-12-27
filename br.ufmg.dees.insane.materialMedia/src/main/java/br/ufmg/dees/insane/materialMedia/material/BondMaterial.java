@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -125,6 +124,20 @@ public class BondMaterial extends Material implements Serializable {
 		return ps;
 	}
 
+	/** {@inheritDoc} */
+	public IVector getPt(IVector e) {
+		IVector ps = new IVector(e.getSize());
+		ps.setElement(0, this.getLawX().getTangentModulus(e.getElement(0)));
+		
+		if (ps.getSize() > 1) {
+			ps.setElement(1, this.getLawY().getTangentModulus(e.getElement(1)));
+		}
+		if (ps.getSize() > 2) {
+			ps.setElement(2, this.getLawZ().getTangentModulus(e.getElement(2)));
+		}
+
+		return ps;
+	}
 	/**
 	 * @return the lawX
 	 */
@@ -211,11 +224,31 @@ public class BondMaterial extends Material implements Serializable {
 		return secModulus;
 	};
 
+	/**
+	 * Returns a vector with values of stress for a given vector of slip.
+	 * 
+	 * @param slip slip
+	 * @return stress
+	 */
+	public IVector getStress(IVector slip) {
+		
+		IVector stress = new IVector(slip.getSize());
+		stress.setElement(0, this.getLawX().getStress(slip.getElement(0)));
+		if (slip.getSize() > 1) {
+		stress.setElement(1, this.getLawY().getStress(slip.getElement(1)));
+		}
+		if (slip.getSize() > 2) {
+		stress.setElement(2, this.getLawZ().getStress(slip.getElement(2)));
+		}
+		return stress;
+	}
+	
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
 		return null;
 	}
-
+	
+	
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
 		return false;
