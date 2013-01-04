@@ -142,15 +142,16 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 	 */
 	public double getTangentModulus(double w) {
 		
-		double kt = Math.pow(1000, 1000000);
-		if (w > we) {
+		double kt = 1000000000;
+		
+		if (w > we && w < wc) {
 			kt = -(Math.pow(ft, 2) / gf) * Math.exp(-ft * (w - we) / gf);
 		}
-		if ((w < we && w > 0) || w == 0) {
+		if ((w < we && w >= 0)) {
 			kt = ft / we;
 		}
-		if (w >= wc) {
-			kt = 0;
+		if (w > wc) {
+			kt = -0.0000001;
 		}
 		return kt;
 	}
@@ -162,16 +163,16 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 	 */
 	public double getSecantModulus(double w) {
 
-		double ks = Math.pow(1000, 1000000);
+		double ks = 1000000000;
 		
-		if (w > we) {
+		if (w > we && w < wc) {
 			ks = this.getStress(w) / w;
 		}
-		if ((w < we && w > 0) || w == 0) {
+		if ((w < we && w >= 0)) {
 			ks = ft / we;
 		}
-		if (w >= wc) {
-			ks = 0;
+		if (w > wc) {
+			ks = -0.0000001;
 		}
 
 		return ks;
@@ -193,8 +194,11 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 				stress = 0;
 			}
 		}
-		if ((w < we && w > 0) || w == 0) {
+		if ((w < we && w >= 0)) {
 			stress = w * (ft / we);
+		}
+		if (w < 0) {
+			stress = 0;
 		}
 		return stress;
 	}

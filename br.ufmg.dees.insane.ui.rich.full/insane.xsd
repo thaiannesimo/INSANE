@@ -1061,6 +1061,12 @@
          		   	<xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
         		    <xs:element minOccurs="0" ref="GlobalElement"/>
        			    <xs:element minOccurs="0" ref="BoundaryInformation"/>
+					<xs:element minOccurs="0" ref="EmbeddedAnalysisModel"/>
+					<xs:element minOccurs="0" ref="BondAnalysisModel"/>
+					<xs:element minOccurs="0" ref="EmbeddedConstitutiveModel"/>
+					<xs:element minOccurs="0" ref="BondConstitutiveModel"/>
+					<xs:element minOccurs="0" ref="EmbeddedElemDegenerations"/>
+					<xs:element minOccurs="0" ref="BondElemDegenerations"/>
         		    <!-- BEM begin -->
             		<xs:element minOccurs="0" ref="TractionPrescribed"/>
 				<!-- BEM end -->
@@ -1077,6 +1083,12 @@
 	<xs:element name="ValuesInterpolationFrom" type="xs:string"/>
 	<xs:element name="GlobalElement" type="xs:string"/>
 	<xs:element name="BoundaryInformation" type="xs:string"/>
+	<xs:element name="EmbeddedAnalysisModel" type="xs:NCName"/>
+	<xs:element name="BondAnalysisModel" type="xs:NCName"/>
+	<xs:element name="BondConstitutiveModel" type="xs:NCName"/>
+	<xs:element name="EmbeddedConstitutiveModel" type="xs:NCName"/>
+	<xs:element name="BondElemDegenerations" type="xs:string"/>
+	<xs:element name="EmbeddedElemDegenerations" type="xs:string"/>
  	
 	<xs:element name="ElementInternalValues">
     		<xs:complexType>

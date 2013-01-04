@@ -109,9 +109,9 @@ public class ContactLinePlane extends ContactAnalysisModel {
 		t.setZero();
 
 		double x1 = cN.getElement(0, 0);
-		double x2 = cN.getElement((int) (cN.getNumRow() * 0.5 - 1), 0);
+		double x2 = cN.getElement((int) (cN.getNumRow() * 0.5), 0);
 		double y1 = cN.getElement(0, 1);
-		double y2 = cN.getElement((int) (cN.getNumRow() * 0.5 - 1), 1);
+		double y2 = cN.getElement((int) (cN.getNumRow() * 0.5), 1);
 		double l = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
 
 		double cos = (x2 - x1) / l;

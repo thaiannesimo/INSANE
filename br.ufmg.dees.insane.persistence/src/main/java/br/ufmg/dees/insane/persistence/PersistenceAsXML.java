@@ -161,6 +161,8 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.element.ComposedElement;
+
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
@@ -3696,12 +3698,31 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						int beginIndex = att.lastIndexOf(".");
 						String shapeID = att.substring(beginIndex + 1, endIndex);
 						String elmID = att.substring(0, beginIndex);
+						String embeddedShape = "";
 						if (model.getShape(shapeID) == null) {
 							shp = Shape.createInstance(shapeID);
 							model.add(shp);
 						}
+						
+						// definição do Shape para o elemento embutido
+						if (elmID.equals("ParametricElement.Quadrilateral.Composed")) {
+
+							if (shapeID.endsWith("Q8")) {
+								embeddedShape = "L3";
+							}
+							if (shapeID.endsWith("Q4")) {
+								embeddedShape = "L2";
+							}
+						}
+
 						elm = Element.createInstance(elmID);
 						elm.setShape(model.getShape(shapeID));
+						
+						if (elm instanceof ComposedElement) {
+							model.add(Shape.createInstance(embeddedShape));
+							((ComposedElement) elm).setEmbeddedShape(model.getShape(embeddedShape));
+						}
+						
 						elm.setMyProblemDriver(model.getProblemDriver());
 
 						if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
@@ -3749,6 +3770,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 						} // end a Read "<Incidence ...>"
 
+												
 						// Read "<IntegrationOrder>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
@@ -3777,7 +3799,48 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							cm = model.getConstitutiveModel(text);
 							elm.setConstitutiveModel(cm);
 						} // end of Read "<ConstitutiveModel...>"
+						
+						
+						// Read "<EmbeddedConstitutiveModel>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedConstitutiveModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							String anlModel = model.getGlobalAnalysisModel().getLabel();
+							cm = ConstitutiveModel.createInstance(text, anlModel);
+							if (cm != null) {
+								model.add(cm);
+							} else {
+								throw new Exception("Invalid ConstitutiveModel");
+							}
+							 cm = model.getConstitutiveModel(text);
+							 if (elm instanceof ComposedElement) {
+								
+								 ((ComposedElement) elm).setEmbeddedConstitutiveModel(cm);
+							}
+							
+						} // end of Read "<EmbeddedConstitutiveModel...>"
+						
 
+						// Read "<BondConstitutiveModel>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							String anlModel = model.getGlobalAnalysisModel().getLabel();
+							cm = ConstitutiveModel.createInstance(text, anlModel);
+							if (cm != null) {
+								model.add(cm);
+							} else {
+								throw new Exception("Invalid ConstitutiveModel");
+							}
+							 cm = model.getConstitutiveModel(text);
+							 if (elm instanceof ComposedElement) {
+								
+								 ((ComposedElement) elm).setBondConstitutiveModel(cm);
+							}
+							
+						} // end of Read "<BondConstitutiveModel...>"
+						
+						
 						// Read "<ElmDegenerations>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
 						if (!(xmlElement == null)) {
@@ -3785,6 +3848,23 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm.addDegeneration(model.getDegeneration(text));
 						} // end a Read "<ElmDegenerations>"
 
+						
+						// Read "<EmbeddedElmDegenerations>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedElemDegenerations"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							((ComposedElement) elm).addEmbeddedDegeneration(model.getDegeneration(text));
+						} // end a Read "<EmbeddedElmDegenerations>
+						
+						
+						// Read "<BondElmDegenerations>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondElemDegenerations"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							((ComposedElement) elm).addBondDegeneration(model.getDegeneration(text));
+						} // end a Read "<BondElmDegenerations>
+						
+						
 						// Read "<AnalysisModel...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 						if (!(xmlElement == null)) {
@@ -3795,6 +3875,29 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<AnalysisModel...>"
 
+						
+						// Read "<EmbeddedAnalysisModel...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedAnalysisModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (model.getAnalysisModel(text) == null) {
+								model.add(AnalysisModel.createInstance(text));
+							}
+							((ComposedElement) elm).setEmbeddedAnalysisModel(model.getAnalysisModel(text));
+						} // end of Read "<EmbeddedAnalysisModel...>"
+						
+						
+						// Read "<BondAnalysisModel...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (model.getAnalysisModel(text) == null) {
+								model.add(AnalysisModel.createInstance(text));
+							}
+							((ComposedElement) elm).setBondAnalysisModel(model.getAnalysisModel(text));
+						} // end of Read "<BondAnalysisModel...>"
+						
+						
 						// Read "<ValuesInterpolationFrom ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ValuesInterpolationFrom"));
 						if (!(xmlElement == null)) {
