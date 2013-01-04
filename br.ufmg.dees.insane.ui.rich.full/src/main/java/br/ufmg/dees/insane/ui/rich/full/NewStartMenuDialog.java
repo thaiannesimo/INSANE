@@ -42,6 +42,7 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
@@ -65,7 +66,7 @@ public class NewStartMenuDialog extends JFrame {
 	
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
-	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Planes");
+	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined");
 	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
@@ -174,7 +175,7 @@ public class NewStartMenuDialog extends JFrame {
 		this.getToolLinarPlaneModels().setFont(toolFont);
 		this.getToolLinearPlaneModels().removeListeners();
 		this.getToolLinearPlaneModels().addActionListener(frame);
-		this.getToolLinearPlaneModels().setEnabled(false);
+		this.getToolLinearPlaneModels().setCommand(new OpenBuildUpCommand(this.frame));
 		this.getPanel().add(this.getToolLinearPlaneModels());
 
 		// Plates

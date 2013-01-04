@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
@@ -116,7 +117,7 @@ public class Insane {
 	 */
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
 		frame.getToolLinearFrameModels().setCommand(new OpenNewFrameGeoModelCommand(frame));
-		frame.getToolLinearPlaneModels().setCommand(null);
+		frame.getToolLinarPlaneModels().setCommand(new OpenBuildUpCommand(frame));
 		frame.getToolLinearPlateModels().setCommand(null);
 		frame.getToolLinearShellModels().setCommand(null);
 		frame.getToolLinearSolidModels().setCommand(null);

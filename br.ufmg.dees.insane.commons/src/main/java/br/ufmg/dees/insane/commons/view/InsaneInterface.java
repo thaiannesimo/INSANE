@@ -137,7 +137,7 @@ public class InsaneInterface extends Interface {
 
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
-	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Planes");
+	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined");
 	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
@@ -364,7 +364,7 @@ public class InsaneInterface extends Interface {
 		this.getToolLinarPlaneModels().setFont(toolFont);
 		this.getToolLinearPlaneModels().removeListeners();
 		this.getToolLinearPlaneModels().addActionListener(this);
-		this.getToolLinearPlaneModels().setEnabled(false);
+		this.getToolLinearPlaneModels().setEnabled(true);
 		this.getDesktop().add(this.getToolLinearPlaneModels());
 
 		// Plates
