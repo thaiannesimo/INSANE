@@ -307,9 +307,11 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 			// Plastic multiplier
 			dGamma += d2Gamma; //dGamma = dGamma + d2Gamma; verificar
+			cv.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, dGamma);
 
 			// Scalar damage
 			d = d + d2D; 
+			cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, d);
 
 			i++;
 		} while (!conv);
@@ -440,13 +442,50 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 			dev.getTensor().setIdentity();
 			dev.scale(-(1.0 / 3.0) * trSig);
-			Tensor n = sig.add2(dev);
-			double norm = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
-			n.scale(Math.sqrt(3.0 / 2.0) * (1.0 / (norm * (1.0 - d)))); 
+			Tensor z = sig.add2(dev); //dev[T]
+			double norm = Math.sqrt(z.ijDOTij(z).getElement(0, 0)); //||dev[T]||
+			Tensor nN = z.scale2(norm); // equação (20)
+			Tensor n = nN.scale2(1.0 / (1.0 - d));
 			return n; 
 		}
-		return sig;
+		return sig; // verficar esse retorno
 	}
+	
+	
+//	Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+//	double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+//	Tensor vol = new Tensor(2);
+//	vol.setElement(0, 0, (1.0 / 3.0) * tr);
+//	vol.setElement(1, 1, (1.0 / 3.0) * tr);
+//	vol.setElement(2, 2, (1.0 / 3.0) * tr);
+//	Tensor dev = sig.sub3(vol);
+	
+	
+	
+//	
+//	// Loading function potential stress based n. See the equation (2.73) (Monteiro, 2012)
+//	// 20/07/2012
+//	/**
+//	 * @param am Analysis model
+//	 * @param mat Material
+//	 * @param cv Constitutive variables
+//	 * @return n It returns the loading function potential stress based.
+//	 */
+//	private Tensor getStressBasedLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+//		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+//		if (trSig != 0) {
+//			Tensor dev = new Tensor(2); 
+//			double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
+//			dev.getTensor().setIdentity();
+//			dev.scale(-(1.0 / 3.0) * trSig);
+//			Tensor n = sig.add2(dev);
+//			double norm = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
+//			n.scale(Math.sqrt(3.0 / 2.0) * (1.0 / (norm * (1.0 - d)))); 
+//			return n; 
+//		}
+//		return sig;
+//	}
 
 	// Loading function potential strain based nb. See the equation (3.69c) (Penna, 2011)
 	// 20/07/2012
@@ -459,7 +498,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	@Override
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor nb = new Tensor(2); 
-		nb = this.getSecantTensor(am, mat, cv).ijklDOTkl(this.getStressBasedLoadingFunctionPotential(am, mat, cv)); // elastic tensor
+		nb = this.getSecantTensor(am, mat, cv).ijklDOTkl(this.getStressBasedLoadingFunctionPotential(am, mat, cv)); // elastic tensor?
 		return nb; 
 	}
 
