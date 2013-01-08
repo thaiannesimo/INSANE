@@ -55,12 +55,12 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 			} else {
 
-				jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
 				jacobian.mul(dl, cN);
 				double j = 0;
 				for (int i = 0; i < jacobian.getNumCol(); i++) {
 					j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
-				}		
+				}
 				return Math.sqrt(j);
 
 			}

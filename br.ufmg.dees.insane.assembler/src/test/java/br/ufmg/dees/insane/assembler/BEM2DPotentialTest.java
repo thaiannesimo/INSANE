@@ -73,7 +73,7 @@ public class BEM2DPotentialTest extends TestCase {
 
 	private boolean print = false;
 
-	/**  */
+	@Override
 	public void setUp() {
 
 		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
@@ -113,8 +113,8 @@ public class BEM2DPotentialTest extends TestCase {
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
-		Material m = new LinearElasticIsotropic();		
-		m.setMaterialValues(Material.CONDUCTIVITY, 1.0);		
+		Material m = new LinearElasticIsotropic();
+		m.setMaterialValues(Material.CONDUCTIVITY, 1.0);
 
 		model.add(m);
 		model.add(cm);
@@ -141,18 +141,18 @@ public class BEM2DPotentialTest extends TestCase {
 			be.setAnalysisModel(am);
 			be.setShape(shapeL3);
 
-			for (int j = 0; j < be.getIncidence().size(); j++) {				
+			for (int j = 0; j < be.getIncidence().size(); j++) {
 				if (e == "E6") {
-					HashMap<String, Object> hashfalse = new HashMap<String, Object>(); hashfalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalse);	
+					HashMap<String, Object> hashfalse = new HashMap<String, Object>(); hashfalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalse);
 					be.getIncidence().get(j).setElementNodeValues(hashfalse);
 				} else {
-					HashMap<String, Object> hashtrue = new HashMap<String, Object>(); hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);	
-					be.getIncidence().get(j).setElementNodeValues(hashtrue);		
-				}				
+					HashMap<String, Object> hashtrue = new HashMap<String, Object>(); hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);
+					be.getIncidence().get(j).setElementNodeValues(hashtrue);
+				}
 			}
-			
+
 			if (!be.isInternal()) { be.setActive(true); }
-			
+
 		}
 
 		// ------------------------------------
@@ -160,7 +160,7 @@ public class BEM2DPotentialTest extends TestCase {
 		FEMLoading load = new FEMLoading();
 		load.setLabel("L1");
 
-		// ------------------------------------	
+		// ------------------------------------
 
 		DoublePointValues dpv = new DoublePointValues();
 		dpv.addPointValue(5.0);
@@ -175,14 +175,14 @@ public class BEM2DPotentialTest extends TestCase {
 		ptLoad5n7.setLoad(dpv);
 		elmLoad3.add(ptLoad5n7);
 
-		PointLoad ptLoad5n6 = new PointLoad();		
+		PointLoad ptLoad5n6 = new PointLoad();
 		ptLoad5n6.setLoad(dpv);
-		elmLoad3.add(ptLoad5n6);	
+		elmLoad3.add(ptLoad5n6);
 
 		elmLoad3.initShape();
 		load.addLineLoad(el3, elmLoad3);
 
-		// ------------------------------------	
+		// ------------------------------------
 
 		model.add(load);
 
@@ -209,23 +209,23 @@ public class BEM2DPotentialTest extends TestCase {
 	/**  */
 	public void testAssemble() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
-		}	
+		}
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
+		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		eAssembler.evaluateInternalDisplacements();
 		IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
-		
+
 		System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
 
 		assertEquals("error", 1.0,  -5 / eSRBoundarySolution.getElement(0), 1e-5);
-		assertEquals("error", 1.0,  25 / eSRBoundarySolution.getElement(1), 1e-5);		
+		assertEquals("error", 1.0,  25 / eSRBoundarySolution.getElement(1), 1e-5);
 		assertEquals("error", 1.0,  50 / eSRBoundarySolution.getElement(2), 1e-5);
 		assertEquals("error", 1.0,  75 / eSRBoundarySolution.getElement(3), 1e-5);
 		assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(4), 1e-5);
@@ -238,23 +238,23 @@ public class BEM2DPotentialTest extends TestCase {
 		assertEquals("error", 1.0,  -5 / eSRBoundarySolution.getElement(11), 1e-5);
 
 		assertEquals("error", 1.0, 20.0 / eSRInternalNodesSolution.getElement(0), 1e-5);
-		assertEquals("error", 1.0, 22.5 / eSRInternalNodesSolution.getElement(1), 1e-5);		
+		assertEquals("error", 1.0, 22.5 / eSRInternalNodesSolution.getElement(1), 1e-5);
 		assertEquals("error", 1.0, 24.5 / eSRInternalNodesSolution.getElement(2), 1e-5);
 		assertEquals("error", 1.0, 24.995 / eSRInternalNodesSolution.getElement(3), 1e-5);
 		assertEquals("error", 1.0, 25.0 / eSRInternalNodesSolution.getElement(4), 1e-5);
 
 		//--------------------------------------------------------------------------------------------------
 
-		ArrayList<Object[]> sets = new ArrayList<Object[]>();		
-		
+		ArrayList<Object[]> sets = new ArrayList<Object[]>();
+
 		ArrayList<String> solutionsToCompare = new ArrayList<String>();
-		
+
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
-		
+
 		Object[] setA = new Object[3]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; setA[2] = BemProblemDriver.STATE_VARIABLE_BIE; sets.add(setA);
 		Object[] setB = new Object[3]; setB[0] = eAssembler; setB[1] = BemProblemDriver.CLASSICAL; setB[2] = BemProblemDriver.STATE_VARIABLE_BIE; sets.add(setB);
-		Object[] setC = new Object[3]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; setC[2] = BemProblemDriver.STATE_VARIABLE_BIE; sets.add(setC);		
-		
+		Object[] setC = new Object[3]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; setC[2] = BemProblemDriver.STATE_VARIABLE_BIE; sets.add(setC);
+
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
 
 	}

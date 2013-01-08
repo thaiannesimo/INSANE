@@ -49,7 +49,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		double co = vDrDx.dot(vNormal);
 
 		double n1 = vNormal.getVector()[0];
-		double n2 = vNormal.getVector()[1];		
+		double n2 = vNormal.getVector()[1];
 
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
@@ -94,7 +94,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
 			IMatrix statEijk = new IMatrix(2, 3);
 
-			statEijk.getMatrix()[0][0]	= c1 * (c2 * 2 * r1 - r1 + 2 * r1 * r1 * r1);			
+			statEijk.getMatrix()[0][0]	= c1 * (c2 * 2 * r1 - r1 + 2 * r1 * r1 * r1);
 			statEijk.getMatrix()[1][0]	= c1 * (-r2 + 2 * r1 * r1 * r2);
 
 			statEijk.getMatrix()[0][1]	= c1 * (-r1 + 2 * r2 * r2 * r1);
@@ -118,8 +118,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - 1);
 			statDeijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1 * r1 + c2);
 
-			statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - 1);		
-			statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + 2 * c2 - 1);		
+			statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - 1);
+			statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + 2 * c2 - 1);
 			statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2 * r2 + c2);
 
 			return statDeijk;
@@ -161,7 +161,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			return statWeijkl;
 
 		case FundamentalSolution.VE:
-			return getVeKernel(nodeP, nodeQ, matValues);		
+			return getVeKernel(nodeP, nodeQ, matValues);
 
 		case FundamentalSolution.D:
 			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
@@ -173,8 +173,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - c2);
 			statDijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1 * r1 + c2);
 
-			statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - c2);		
-			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + c2);		
+			statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - c2);
+			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + c2);
 			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2 * r2 + c2);
 
 			return statDijk;
@@ -242,7 +242,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		case FundamentalSolution.HE: kernel.setSize(3, 3); break;
 		case FundamentalSolution.D:	kernel.setSize(3, 2); break;
 		case FundamentalSolution.S:	kernel.setSize(3, 2); break;
-		case FundamentalSolution.W:	kernel.setSize(3, 3); break;				
+		case FundamentalSolution.W:	kernel.setSize(3, 3); break;
 		case FundamentalSolution.V: kernel.setSize(3, 3); break;
 		case FundamentalSolution.F: kernel.setSize(3, 3); break;
 		case FundamentalSolution.H: kernel.setSize(3, 3); break;
@@ -251,7 +251,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		return kernel;
 
 	}
-	
+
 	@Override
 	public int getKernelSingularityOrder(int key) {
 
@@ -305,12 +305,12 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statFeijkl.getMatrix()[1][1]  = statFeijkl.getElement(0, 0);
 			statFeijkl.getMatrix()[1][2]  = 0;
 
-			statFeijkl.getMatrix()[2][0]  = 0;	
+			statFeijkl.getMatrix()[2][0]  = 0;
 			statFeijkl.getMatrix()[2][1]  = 0;
 			statFeijkl.getMatrix()[2][2]  = 2 * (-c1 * c2);
 
 			return statFeijkl;
-			
+
 		case FundamentalSolution.F:
 			c1 = -1.0 / (8.0 * (1.0 - dNu));
 			c2 = 1.0 - 4.0 * dNu;
@@ -328,7 +328,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statFijkl.getMatrix()[2][0]  = 0;
 			statFijkl.getMatrix()[2][1]  = 0;
 			statFijkl.getMatrix()[2][2]  = 2 * (c1);
-			
+
 			// ----------------------------
 
 			return statFijkl;
@@ -354,7 +354,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
 		IVector ri = new  IVector(2);
 		nodeP.computeRadiusAndDirectionData(nodeQ, ri);
-		
+
 		double r1 = ri.getElement(0);
 		double r2 = ri.getElement(1);
 
@@ -428,21 +428,21 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** Returns the R term of the State Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the R term coefficients. */
 	protected abstract IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 
 	/** Returns the V term of the State Internal Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the V term coefficients. */
 	protected abstract IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 
 	/** Returns the V term of the State Internal Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the V term coefficients. */
 	protected abstract IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 

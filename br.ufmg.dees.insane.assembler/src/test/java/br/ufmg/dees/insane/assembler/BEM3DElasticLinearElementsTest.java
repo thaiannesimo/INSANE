@@ -72,7 +72,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 	private boolean print = false;
 
-	/**  */
+	@Override
 	public void setUp() {
 
 		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
@@ -118,18 +118,18 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		Shape shapeQ4 = new BQ4();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
-		
+
 		Material m = new LinearElasticIsotropic();
 		m.setMaterialValues(Material.ELASTICITY, 20000.0);
-		m.setMaterialValues(Material.POISSON, 0.32);				
+		m.setMaterialValues(Material.POISSON, 0.32);
 
 		model.add(m);
 		model.add(cm);
 		model.add(shapeQ4);
 		model.setGlobalAnalysisModel(am);
 
-		// ------------------------------------		
-		
+		// ------------------------------------
+
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 
 			String e = model.getElementsList().get(i).getLabel();
@@ -141,16 +141,14 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 			for (int j = 0; j < be.getIncidence().size(); j++) {
 				if (e == "E1") {
-					HashMap<String, Object> hashfalsefalsefalse = new HashMap<String, Object>(); hashfalsefalsefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);	
+					HashMap<String, Object> hashfalsefalsefalse = new HashMap<String, Object>(); hashfalsefalsefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);
 					be.getIncidence().get(j).setElementNodeValues(hashfalsefalsefalse);
 				} else {
-					HashMap<String, Object> hashtruetruetrue = new HashMap<String, Object>(); hashtruetruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);	
-					be.getIncidence().get(j).setElementNodeValues(hashtruetruetrue);				
+					HashMap<String, Object> hashtruetruetrue = new HashMap<String, Object>(); hashtruetruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);
+					be.getIncidence().get(j).setElementNodeValues(hashtruetruetrue);
 				}
 			}
-			
-			if (!be.isInternal()) { be.setActive(true); }
-			
+
 		}
 
 		// ------------------------------------
@@ -158,18 +156,18 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		FEMLoading load = new FEMLoading();
 		load.setLabel("L1");
 
-		// ------------------------------------	
+		// ------------------------------------
 
 		DoublePointValues dpvL1 = new DoublePointValues(); dpvL1.addPointValue(0.0); dpvL1.addPointValue(0.0); dpvL1.addPointValue(5.0);
 
-		// ------------------------------------	
+		// ------------------------------------
 
 		ElementLoad elmLoadL1 = new ElementLineLoad();
 		PointLoad ptLoadL11 = new PointLoad(); ptLoadL11.setLoad(dpvL1); elmLoadL1.add(ptLoadL11);
 		PointLoad ptLoadL12 = new PointLoad(); ptLoadL12.setLoad(dpvL1); elmLoadL1.add(ptLoadL12);
 		PointLoad ptLoadL13 = new PointLoad(); ptLoadL13.setLoad(dpvL1); elmLoadL1.add(ptLoadL13);
 		PointLoad ptLoadL14 = new PointLoad(); ptLoadL14.setLoad(dpvL1); elmLoadL1.add(ptLoadL14);
-		elmLoadL1.initShape();		
+		elmLoadL1.initShape();
 
 		load.addLineLoad(el6, elmLoadL1);
 
@@ -179,7 +177,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 		ScalarFunction scalarFunction = new ConstantFunction();
 		scalarFunction.setAmplitude(1.0);
-		
+
 		loadCase.setLabel("L1");
 		loadCase.setIsIncremental(false);
 		loadCase.setScalarFunction(scalarFunction);
@@ -202,7 +200,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 	/**  */
 	public void testWriteResults() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -211,26 +209,26 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-		
+
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
-		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
-		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
-		
+		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
+
 		assembler.evaluateInternalDisplacements();
 		IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
-		BEMTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-7, print);
-		
+		BEMTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-6, print);
+
 		assembler.evaluateSecondBIE();
 		IVector eSRStressSolution =  model.getSecondVariableSolutionFromNodesAsVector(problemDriver.getSecondBIEVariableLabel());
-		BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-7, print);
+		BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-6, print);
 
 	}
-	
+
 	/**@return A vector.  */
 	private IVector getBoundarySolutionReference() {
-		
+
 		IVector v = new IVector(24);
-		
+
 		v.setElement(0, -66.7039459161529);
 		v.setElement(1, -156.367895128896);
 		v.setElement(2, -34.2097412739418);
@@ -255,16 +253,16 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		v.setElement(21, -0.00153455218302929);
 		v.setElement(22, -0.0704231054163368);
 		v.setElement(23, 0.66464109275045);
-		
+
 		return v;
-		
+
 	}
-	
+
 	/**@return A vector.  */
 	private IVector getInternalSolutionReference() {
-		
+
 		IVector v = new IVector(9);
-		
+
 		v.setElement(0, -0.00568971731955418);
 		v.setElement(1, 0.022462522375105);
 		v.setElement(2, 0.657166283412557);
@@ -274,16 +272,16 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		v.setElement(6, -0.00859004522221541);
 		v.setElement(7, 0.0530038359857324);
 		v.setElement(8, 0.664904866901608);
-		
+
 		return v;
-		
+
 	}
-	
+
 	/**@return A vector.  */
 	private IVector getStressSolutionReference() {
-		
+
 		IVector v = new IVector(66);
-		
+
 		v.setElement(0, 44.5682013932682);
 		v.setElement(1, 48.4601284633458);
 		v.setElement(2, 29.642522160326);
@@ -350,9 +348,9 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		v.setElement(63, -2.57785701538244);
 		v.setElement(64, 0.920769799589668);
 		v.setElement(65, 0.742949136222037);
-		
+
 		return v;
-		
+
 	}
 
 }

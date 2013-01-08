@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test of the regular integrations done for 3D problems.
- * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **) 
+ * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)
  * @author Filipe Emanuel
  * @since July 2012 */
 public class Bem3DProblemsTest extends TestCase {
@@ -61,6 +61,7 @@ public class Bem3DProblemsTest extends TestCase {
 	private FundamentalSolution fs = new Kelvin3D();
 
 	/**  */
+	@Override
 	public void setUp() {
 
 		BemNode n1 = new BemNode(new IPoint3d(-10.5, 0.11, 1.41)); n1.setLabel("N1"); model.add(n1);
@@ -92,11 +93,11 @@ public class Bem3DProblemsTest extends TestCase {
 
 		BemElement e1 = new BemElement(); e1.setLabel("E1"); e1.addNode(n10); e1.addNode(n9); e1.addNode(n7); e1.addNode(n8); model.add(e1);
 		BemElement e2 = new BemElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n8); e2.addNode(n6); e2.addNode(n2); e2.addNode(n5); e2.addNode(n7); e2.addNode(n4); model.add(e2);
-		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(nc1); c1.addNode(nc2); c1.addNode(nc3); c1.addNode(nc4); c1.addNode(nc5); c1.addNode(nc6); c1.addNode(nc7); c1.addNode(nc8); c1.setInternal(true); model.add(c1);		
+		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(nc1); c1.addNode(nc2); c1.addNode(nc3); c1.addNode(nc4); c1.addNode(nc5); c1.addNode(nc6); c1.addNode(nc7); c1.addNode(nc8); c1.setInternal(true); model.add(c1);
 
 		e1.setShape(new BQ4());
-		e2.setShape(new BQ8());		
-		c1.setShape(new BH8());
+		e2.setShape(new BQ8());
+		c1.setShape(new BH8()); c1.setActive(false);
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
@@ -106,7 +107,6 @@ public class Bem3DProblemsTest extends TestCase {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
 			e.setAnalysisModel(am);
 			e.setProblemDriver(problemDriver);
-			if (!e.isInternal()) { e.setActive(true); }
 		}
 
 		model.setProblemDriver(problemDriver);
@@ -120,7 +120,7 @@ public class Bem3DProblemsTest extends TestCase {
 	/**  */
 	public void testRegularIntegrationIn2D() {
 
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
 		BemNode cp;
 		BemElement e;
@@ -162,7 +162,7 @@ public class Bem3DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, 0.00069116  / m.getElement(0, 2), 1e-5);
 		assertEquals("error", 1.0, -0.00195093  / m.getElement(0, 3), 1e-5);
 		assertEquals("error", 1.0, -0.00136811  / m.getElement(0, 4), 1e-5);
-		assertEquals("error", 1.0, 0.000712913 / m.getElement(0, 5), 1e-5);		
+		assertEquals("error", 1.0, 0.000712913 / m.getElement(0, 5), 1e-5);
 		assertEquals("error", 1.0, -0.000149666 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.00020953  / m.getElement(2, 1), 1e-5);
 		assertEquals("error", 1.0, -0.000604818 / m.getElement(2, 2), 1e-5);
@@ -184,7 +184,7 @@ public class Bem3DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, -1.85788e-007 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, 3.34416e-007 / m.getElement(1, 9), 1e-5);
 		assertEquals("error", 1.0, 5.48802e-006 / m.getElement(1, 10), 1e-5);
-		assertEquals("error", 1.0, -1.05458e-007 / m.getElement(1, 11), 1e-5);		
+		assertEquals("error", 1.0, -1.05458e-007 / m.getElement(1, 11), 1e-5);
 		assertEquals("error", 1.0, -6.58447e-007 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, -1.85788e-007 / m.getElement(2, 7), 1e-5);
 		assertEquals("error", 1.0, 6.89612e-006 / m.getElement(2, 8), 1e-5);
@@ -205,7 +205,7 @@ public class Bem3DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, 0.00156604  / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, -0.00271557  / m.getElement(1, 9), 1e-5);
 		assertEquals("error", 1.0, -0.000442783 / m.getElement(1, 10), 1e-5);
-		assertEquals("error", 1.0, 0.000860319 / m.getElement(1, 11), 1e-5);	
+		assertEquals("error", 1.0, 0.000860319 / m.getElement(1, 11), 1e-5);
 
 		// --------------------------------------------------------
 
@@ -225,7 +225,7 @@ public class Bem3DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, -2.05244e-006 / m.getElement(1, 14), 1e-5);
 		assertEquals("error", 1.0, 1.0086e-006  / m.getElement(1, 15), 1e-5);
 		assertEquals("error", 1.0, 1.84989e-005 / m.getElement(1, 16), 1e-5);
-		assertEquals("error", 1.0, -2.71798e-006 / m.getElement(1, 17), 1e-5);		
+		assertEquals("error", 1.0, -2.71798e-006 / m.getElement(1, 17), 1e-5);
 		assertEquals("error", 1.0, -1.17295e-006 / m.getElement(2, 18), 1e-5);
 		assertEquals("error", 1.0, -2.67693e-006 / m.getElement(2, 19), 1e-5);
 		assertEquals("error", 1.0, 1.5612e-005  / m.getElement(2, 20), 1e-5);
@@ -251,9 +251,9 @@ public class Bem3DProblemsTest extends TestCase {
 	}
 
 	/**  */
-	public void testRegularIntegrationIn3D() {		
+	public void testRegularIntegrationIn3D() {
 
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
 		BemNode cp;
 		BemElement c;
@@ -548,7 +548,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 	/**  */
 	public void testWeaklySingularIntegrationIn3D() {
-		
+
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 
 		IMatrix m;
@@ -566,7 +566,7 @@ public class Bem3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("NC1");
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
-		
+
 		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		m = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
@@ -1182,7 +1182,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 	/**  */
 	public void testStronglySingularIntegrationIn3D() {
-		
+
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 
 		IMatrix m;
@@ -1200,7 +1200,7 @@ public class Bem3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("NC1");
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
-		
+
 		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		m = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
@@ -1649,7 +1649,7 @@ public class Bem3DProblemsTest extends TestCase {
 
 	/**  */
 	public void testIntegrationsRelations() {
-		
+
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 
 		int iDIV = 6;
@@ -1688,7 +1688,7 @@ public class Bem3DProblemsTest extends TestCase {
 		residualStrain3.setElement(4, 0.0787);
 		residualStrain3.setElement(5, 0.0453);
 
-		IVector residualStress3 = mE.mul(residualStrain3);	
+		IVector residualStress3 = mE.mul(residualStrain3);
 
 		IVector residualStrain = new IVector(c.getIncidence().size() * iDIV);
 		residualStrain.add2(residualStrain1, 0);
@@ -1704,23 +1704,23 @@ public class Bem3DProblemsTest extends TestCase {
 
 		//-------------------------------------------------------------------------
 
-		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
+		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		IMatrix mEijk = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
-		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);		
+		c.setFieldLabel(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 		c.getC(cp, coefficients, BemElement.FIRST_BIE);
 		IMatrix mRijk = coefficients.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol1 = mEijk.mul(residualStress);
-		IVector sol2 = mRijk.mul(residualStrain);		
+		IVector sol2 = mRijk.mul(residualStrain);
 		compareTwoVectors(sol1, sol2, 1e-8);
-		
-		//-------------------------------------------------------------------------		
-		
+
+		//-------------------------------------------------------------------------
+
 		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
-		
-		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
+
+		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mWijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
@@ -1729,14 +1729,14 @@ public class Bem3DProblemsTest extends TestCase {
 		IMatrix mVijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol3 = mWijkl.mul(residualStress);
-		IVector sol4 = mVijkl.mul(residualStrain);		
+		IVector sol4 = mVijkl.mul(residualStrain);
 		compareTwoVectors(sol3, sol4, 1e-8);
-		
+
 		//-------------------------------------------------------------------------
-		
+
 		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
-		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);		
+		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.getC(cp, coefficients, BemElement.SECOND_BIE);
 		IMatrix mWeijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
@@ -1745,12 +1745,12 @@ public class Bem3DProblemsTest extends TestCase {
 		IMatrix mVeijkl = coefficients.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL);
 
 		IVector sol5 = mWeijkl.mul(residualStress);
-		IVector sol6 = mVeijkl.mul(residualStrain);		
+		IVector sol6 = mVeijkl.mul(residualStrain);
 		compareTwoVectors(sol5, sol6, 1e-8);
 
 	}
 
-	/** @param v1 reference vector. 
+	/** @param v1 reference vector.
 	 * @param v2 test vector.
 	 * @param e tolerance. */
 	public static void compareTwoVectors(IVector v1, IVector v2, double e) {

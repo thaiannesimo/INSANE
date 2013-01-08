@@ -76,14 +76,14 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Sxy"};
 		return dLabels;
 	}
-	
+
 	@Override
 	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambdal	= this.getLambda(dE, dNu);
+		double dLambdal	= getLambda(dE, dNu);
 
 		IMatrix mAklr = new IMatrix(4, 2);
 
@@ -110,7 +110,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambdal	= this.getLambda(dE, dNu);
+		double dLambdal	= getLambda(dE, dNu);
 
 		IMatrix mJac = dl.mul2(cN);
 
@@ -133,20 +133,20 @@ public abstract class BemPlaneElasticity extends BemPlane {
 			mBkmia.setElement(0, alpha * iDoF + 1, 0);
 			mBkmia.setElement(1, alpha * iDoF + 1, -dl.getElement(0, alpha) * xsi1xl1);
 			mBkmia.setElement(2, alpha * iDoF + 1, dl.getElement(0, alpha) * xsi1xl1);
-			mBkmia.setElement(3, alpha * iDoF + 1, 0);			
+			mBkmia.setElement(3, alpha * iDoF + 1, 0);
 
 		}
 
-		return mBkmia;		
+		return mBkmia;
 	}
-	
+
 	@Override
 	public IMatrix getDisplacementGradientCMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambdal	= this.getLambda(dE, dNu);
+		double dLambdal	= getLambda(dE, dNu);
 
 		IMatrix mCklr = new IMatrix(4, 3);
 
@@ -159,7 +159,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		mCklr.setElement(1, 1, 0);
 		mCklr.setElement(2, 1, 0);
 		mCklr.setElement(3, 1, -1 / (dLambdal + 2 * dMi));
-		
+
 		mCklr.setElement(0, 2, 0);
 		mCklr.setElement(1, 2, -1 / dMi);
 		mCklr.setElement(2, 2, 0);
@@ -175,7 +175,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambdal	= this.getLambda(dE, dNu);
+		double dLambdal	= getLambda(dE, dNu);
 
 		IMatrix coefficients = new IMatrix(3, 4);
 
@@ -194,7 +194,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(2, 2, dMi);
 		coefficients.setElement(2, 3, 0.0);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -240,7 +240,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(1, 2, dx1);
 		coefficients.setElement(1, 3, dx2);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -260,10 +260,10 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(1, 1, dn2);
 		coefficients.setElement(1, 2, dn1);
 
-		return coefficients;		
+		return coefficients;
 
 	}
-	
+
 	@Override
 	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
 
@@ -277,10 +277,11 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(1, 1, n2);
 
 		return coefficients;
-		
+
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 
@@ -334,6 +335,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
@@ -344,6 +346,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
 		vec.setElement(0, a.getElement(0, 0));
@@ -353,6 +356,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
@@ -363,6 +367,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
 		vec.setElement(0, a.getElement(0, 0));
@@ -370,14 +375,15 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		vec.setElement(2, a.getElement(0, 1));
 		return vec;
 	}
-	
+
 	/** {@inheritDoc} */
+	@Override
 	public IVector reduceToVector(Tensor tensor) {
 		IVector vector = new IVector(3);
 		vector.setElement(0, tensor.getElement(0, 0));
 		vector.setElement(1, tensor.getElement(1, 1));
 		vector.setElement(2, tensor.getElement(0, 1));
-		return vector;				
+		return vector;
 	}
 
 
@@ -386,7 +392,7 @@ public abstract class BemPlaneElasticity extends BemPlane {
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
 		// (* Yet to review. *)
-		
+
 		double vxy = matValues.getElement(0, 1);
 
 		double dNu = getPoissonCoefficient(vxy);
@@ -407,22 +413,22 @@ public abstract class BemPlaneElasticity extends BemPlane {
 		coefficients.setElement(2, 0, n0 * n1 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(2, 1, n0 * n1 * (1 - dc1 * n1 * n1));
 		coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1));
-		
+
 		// ----------------------------
 
 		return coefficients;
 
 	}
-	
+
 	@Override
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 
 		// (* Yet to review. *)
 
 		IMatrix coefficients = new IMatrix(3, 3);
-		
-		IMatrix miE = this.getDualInternalVariablesOperator(matValues).inverse();		
-		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);		
+
+		IMatrix miE = getDualInternalVariablesOperator(matValues).inverse();
+		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
 		coefficients.add((miE.mul2(cSS)).add2(miE));
 
 		return coefficients;
@@ -436,39 +442,41 @@ public abstract class BemPlaneElasticity extends BemPlane {
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
-		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
+		IMatrix mE = getDualInternalVariablesOperator(matValues);
 		IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
 		coefficients.add((cSS.mul2(mE)));
 
 		return coefficients;
-		
+
 	}
 
 
 
 	@Override
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
-		
+
 		// (* Yet to review. *)
 
 		IMatrix coefficients = new IMatrix(3, 3);
 
-		IMatrix mE = this.getDualInternalVariablesOperator(matValues);
+		IMatrix mE = getDualInternalVariablesOperator(matValues);
 		IMatrix cES = getStrainRecoveryInitialStressTerms(vNormal, matValues);
 		coefficients.add((cES.mul2(mE)));
 
 		return coefficients;
-		
+
 	}
-	
-	
+
+
 
 	/** {@inheritDoc} */
+	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
 
 	/** {@inheritDoc}*/
+	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}

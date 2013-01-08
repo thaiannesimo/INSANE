@@ -29,9 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
@@ -53,14 +51,14 @@ public abstract class ProblemDriver implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-		
+
 	/**
 	 * Returns the label of this ProblemDriver.
 	 * 
 	 * @return The label of this ProblemDriver.
 	 */
 	public abstract String getLabel(); 
-	
+
 	/**
 	 * Returns the local stiffness.
 	 * @param e The element
@@ -76,7 +74,7 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		return c;
 	}
-	
+
 	/** 
 	 * Mounts the problem equation's matrix A.
 	 * @param e The element for which the matrix will be mounted
@@ -113,28 +111,28 @@ public abstract class ProblemDriver implements Serializable {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public abstract IVector getF(Element e) throws Exception;
-	
+
 	/** 
 	 * Mounts the problem equation's force vector R (force restraints' vector for penalty method).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
 	 */
 	public abstract IVector getRpm(Element e); 
-	
+
 	/** 
 	 * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the R values
 	 */
 	public abstract IVector getRpmCauchy(Element e); 
-	
+
 	/** 
 	 * Mounts the problem equation's vector force Q (restraints' vector for Lagrange Multipliers method).
 	 * @param e The element for which the vector will be mounted
 	 * @return a vector with the Q values
 	 */
 	public abstract IVector getQlm(Element e);
-	
+
 	/** 
 	 * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty Method).
 	 * @param e The element for which the matrix will be mounted
@@ -142,7 +140,7 @@ public abstract class ProblemDriver implements Serializable {
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCpm(Element e) throws Exception;
-	
+
 	/** 
 	 * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in GFemParametric).
 	 * @param e The element for which the matrix will be mounted
@@ -150,7 +148,7 @@ public abstract class ProblemDriver implements Serializable {
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCpmCauchy(Element e) throws Exception;
-	
+
 	/** 
 	 * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange Multipliers method).
 	 * @param e The element for which the matrix will be mounted
@@ -158,7 +156,7 @@ public abstract class ProblemDriver implements Serializable {
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getGlm(Element e) throws Exception;
-	
+
 	/** 
 	 * Mounts the problem equation's incremental matrix A.
 	 * @param e The element for which the matrix will be mounted
@@ -256,25 +254,25 @@ public abstract class ProblemDriver implements Serializable {
 	 * @return a String with the unknown dual state variable
 	 */
 	public abstract String getUnknownDualVariableLabel();
-	
+
 	/** 
 	 * A method to obtain a descritive text for the coefficient A.
 	 * @return a String with the coefficient A
 	 */
 	public abstract String getCoefficientALabel();
-	
+
 	/** 
 	 * A method to obtain a descritive text for the coefficient B.
 	 * @return a String with the coefficient B
 	 */
 	public abstract String getCoefficientBLabel();
-	
+
 	/** 
 	 * A method to obtain a descritive text for the coefficient C.
 	 * @return a String with the coefficient C
 	 */
 	public abstract String getCoefficientCLabel();
-	
+
 	/** 
 	 * Checks if an given analysisModel is combinable with this problem driver.
 	 * @param a The analysis model to be checked.
@@ -400,34 +398,30 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
-		}
-		
-		if (s.equals("SelfRegularBem.Kelvin2DPlaneStress.Stress")) {
-			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			return pd;
-		}
-		if (s.equals("SelfRegularBem.Kelvin2DPlaneStrain.Stress")) {
-			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			return pd;
-		}
-		if (s.equals("SelfRegularBem.Kelvin3D.Stress")) {
-			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFundamentalSolution(new Kelvin3D());
-			pd.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-			return pd;
-		}
-		if (s.equals("BemProblemDriver")) {
+		}		
+		if (s.equals(BemProblemDriver.class.getSimpleName())) {
 			BemProblemDriver pd = new BemProblemDriver();
 			return pd;
 		}
 		
+		String[] sTokens = s.split("\\p{Punct}");
+		if (sTokens.length == 5 && sTokens[0].equals(BemProblemDriver.class.getSimpleName())) {
+			BemProblemDriver pd = new BemProblemDriver();
+			pd.setFundamentalSolution(FundamentalSolution.createInstance(sTokens[1]));
+			pd.setFirstBIE(sTokens[2], sTokens[3], sTokens[4]);
+			pd.setLabel(s);
+			return pd;
+		}
+		if (sTokens.length == 9 && sTokens[0].equals(BemProblemDriver.class.getSimpleName())) {
+			BemProblemDriver pd = new BemProblemDriver();
+			pd.setFundamentalSolution(FundamentalSolution.createInstance(sTokens[1]));
+			pd.setFirstBIE(sTokens[2], sTokens[3], sTokens[4]);
+			pd.setSecondBIE(sTokens[5], sTokens[6], sTokens[7]);
+			pd.setInitialFieldLabel(sTokens[8]);
+			pd.setLabel(s);
+			return pd;
+		}
+
 		return null;
 	}
 }

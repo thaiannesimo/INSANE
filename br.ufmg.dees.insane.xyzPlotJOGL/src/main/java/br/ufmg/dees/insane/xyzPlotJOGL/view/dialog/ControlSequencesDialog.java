@@ -27,16 +27,25 @@
 package br.ufmg.dees.insane.xyzPlotJOGL.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 
+import javax.swing.AbstractAction;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
+import javax.swing.RowSorter;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
@@ -44,13 +53,14 @@ import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewJOGL;
 
 
-/** This JFrame controls which the sequence(s) of a PlotModel is/are to be displayed. 
+/** This JFrame controls which the sequence(s) of a PlotModel is/are to be displayed.
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012. */
 public class ControlSequencesDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
+	private JTable table;
 	private InternalInterfaceXYZPlotJOGL intFrame;
 	private ArrayList<ISequence> originalSeqs;
 
@@ -58,30 +68,62 @@ public class ControlSequencesDialog extends JFrame {
 	 * @param intFrame a InternalInterfaceXYZPlotJOGL. */
 	public ControlSequencesDialog(InternalInterfaceXYZPlotJOGL intFrame) {
 		this.intFrame = intFrame;
-		this.originalSeqs = intFrame.getModel().getSequencesList();
+		originalSeqs = intFrame.getModel().getSequencesList();
 		init();
+	}
+
+	/** @param s A String.
+	 * @return A ISequence. */
+	private ISequence getSequence(String s) {
+		for (int i = 0; i < originalSeqs.size(); i++) {
+			if (s.equals(" " + originalSeqs.get(i).getLabel())) {
+				return originalSeqs.get(i);
+			}
+		}
+		throw new UnsupportedOperationException("\n\n Undefined sequence. \n\n");
 	}
 
 	/** */
 	private void init() {
 
-		this.setLocationRelativeTo(intFrame);
+		setLocationRelativeTo(intFrame);
 		final PlotModel model = intFrame.getModel();
-		int size = model.getSequencesList().size();
+		int size = originalSeqs.size();
 
-		Object[] columnNames = { "Models Sequences" };
-		Object[][] rowData = new Object[size][1];
+		Object[] columnNames = { "Models" };
+		Object[][] rowData = new String[size][1];
 		for (int i = 0; i < size; i++) {
-			rowData[i][0] = " " + model.getSequencesList().get(i).getLabel();
+			rowData[i][0] = " " + originalSeqs.get(i).getLabel();
 		}
 
-		final JTable table = new JTable(rowData, columnNames) {
+		DefaultTableModel tm = new DefaultTableModel(rowData, columnNames);
+		table = new JTable(tm) {
 			private static final long serialVersionUID = 1L;
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
-			}			
+			}
+
 		};
+
+		RowSorter<TableModel> sorter = new TableRowSorter<TableModel>(tm);
+		table.setRowSorter(sorter);
+
+		table.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0), "removeSelectedRows");
+		table.getActionMap().put("removeSelectedRows", new AbstractAction() {
+			private static final long serialVersionUID = 1L;
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				if (table.getSelectedRows().length != 0) {
+					DefaultTableModel tm = (DefaultTableModel) table.getModel();
+					while (table.getSelectedRows().length != 0) {
+						tm.removeRow(table.convertRowIndexToModel(table.getSelectedRow()));
+					}
+
+				}
+			}
+		});
+
 
 		table.setShowGrid(false);
 		table.setRowHeight(table.getRowHeight() + 10);
@@ -89,12 +131,13 @@ public class ControlSequencesDialog extends JFrame {
 		JScrollPane scrollPane = new JScrollPane(table);
 		this.add(scrollPane, BorderLayout.CENTER);
 
-		this.setSize(400, 400);
+		this.setSize(640, 400);
 
 		table.setCellSelectionEnabled(true);
 		ListSelectionModel lineSelectionModel = table.getSelectionModel();
-		lineSelectionModel.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);		
+		lineSelectionModel.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		lineSelectionModel.addListSelectionListener(new ListSelectionListener() {
+			@Override
 			public void valueChanged(ListSelectionEvent e) {
 				if (!e.getValueIsAdjusting()) {
 
@@ -103,21 +146,22 @@ public class ControlSequencesDialog extends JFrame {
 					ArrayList<ISequence> currentSeqs = new ArrayList<ISequence>();
 
 					for (int i = 0; i < selectedRow.length; i++) {
-						currentSeqs.add(originalSeqs.get(selectedRow[i]));
+						String s = (String) table.getValueAt(selectedRow[i], 0);
+						currentSeqs.add(getSequence(s));
 					}
 
-					model.setSequencesList(currentSeqs);					
+					model.setSequencesList(currentSeqs);
 					((XYZPlotViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 
 				}
 			}
 		});
 
-		this.setDefaultCloseOperation(HIDE_ON_CLOSE);
-		this.addWindowListener(new WindowAdapter() {
+		setDefaultCloseOperation(HIDE_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
 			public void windowClosing(WindowEvent evt) {
 				model.setSequencesList(originalSeqs);
-				System.out.println("OUT: ");
 			}
 		});
 

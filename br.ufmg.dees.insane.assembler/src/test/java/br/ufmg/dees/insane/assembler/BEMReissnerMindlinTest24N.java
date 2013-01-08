@@ -72,10 +72,10 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 	private FundamentalSolution fs = new ReissnerMindlinPlate();
 
 	private LoadCase loadCase = new LoadCase();
-	
+
 	private boolean print = false;
 
-	/**  */
+	@Override
 	public void setUp() {
 
 		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
@@ -151,26 +151,23 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		// ------------------------------------
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
-			
+
 			String e = model.getElementsList().get(i).getLabel();
 			BemElement be = (BemElement) model.getElementsList().get(i);
 
 			be.setProblemDriver(problemDriver);
 			be.setAnalysisModel(am);
+			be.setShape(shapeL3);
 
-			if (!be.isInternal()) { be.setShape(shapeL3); }
-
-			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
+			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {
 				if (e == "E11" || e == "E12") {
-					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);	
+					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hash);
 				} else {
-					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hash);		
-				}				
+					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hash);
+				}
 			}
-
-			if (!be.isInternal()) { be.setActive(true); }
 		}
 
 		// ------------------------------------
@@ -178,12 +175,12 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		FEMLoading load = new FEMLoading();
 		load.setLabel("L1");
 
-		// ------------------------------------		
+		// ------------------------------------
 
 		DoublePointValues dpv = new DoublePointValues(); dpv.addPointValue(0.0); dpv.addPointValue(0.0); dpv.addPointValue(-10.0);
 
 		ElementLoad elmLoad = new ElementLineLoad();
-		PointLoad ptLoad1 = new PointLoad(); ptLoad1.setLoad(dpv); elmLoad.add(ptLoad1); 
+		PointLoad ptLoad1 = new PointLoad(); ptLoad1.setLoad(dpv); elmLoad.add(ptLoad1);
 		PointLoad ptLoad2 = new PointLoad(); ptLoad2.setLoad(dpv); elmLoad.add(ptLoad2);
 		PointLoad ptLoad3 = new PointLoad(); ptLoad3.setLoad(dpv); elmLoad.add(ptLoad3);
 		elmLoad.initShape();
@@ -219,7 +216,7 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 	/**  */
 	public void testAssemble1() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -228,19 +225,19 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.INDIRECTCPV, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
+		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
 		if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print)); }
 
 		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
 
 	}
-	
+
 	/**@return A vector.  */
 	private IVector getBoundarySolutionReference() {
-		
+
 		IVector v = new IVector(72);
-		
+
 		v.setElement(0, 37.9440576379612);
 		v.setElement(1, 30.0871574910404);
 		v.setElement(2, -92.53251240635);
@@ -313,9 +310,9 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		v.setElement(69, 44.4280373346579);
 		v.setElement(70, -2.62496636581032);
 		v.setElement(71, 33.0113526751001);
-		
+
 		return v;
-		
+
 	}
 
 }

@@ -113,13 +113,13 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 
 	@Override
 	public void setAssembler(Assembler asb) {
-		this.assembler = (BemAssembler) asb;
+		assembler = (BemAssembler) asb;
 		asb.init();
 	}
 
 	@Override
 	public Assembler getAssembler() {
-		return this.assembler;
+		return assembler;
 	}
 
 	@Override
@@ -147,8 +147,8 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 
 	@Override
 	public void setLoadCombination(LoadCombination lc) {
-		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
-		this.loadCombination = lc;
+		getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
+		loadCombination = lc;
 	}
 
 	/**
@@ -157,9 +157,10 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 	 * @param o o
 	 * @param arg arg
 	 */
+	@Override
 	public void update(Observable o, Object arg) {
-		this.hasChanged();
-		this.setChanged();
+		hasChanged();
+		setChanged();
 		this.notifyObservers(this);
 	}
 

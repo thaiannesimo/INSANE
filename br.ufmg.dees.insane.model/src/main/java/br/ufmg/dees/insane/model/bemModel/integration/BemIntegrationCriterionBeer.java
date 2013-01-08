@@ -50,38 +50,38 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 		mIntegCriterion0.getMatrix()[1][0] = 3;
 		mIntegCriterion0.getMatrix()[2][0] = 4;
 		mIntegCriterion0.getMatrix()[3][0] = 5;
-		mIntegCriterion0.getMatrix()[4][0] = 6;		
+		mIntegCriterion0.getMatrix()[4][0] = 6;
 		mIntegCriterion0.getMatrix()[5][0] = 7;
 		mIntegCriterion0.getMatrix()[6][0] = 8;
 		mIntegCriterion0.getMatrix()[7][0] = 12;
-		
+
 		mIntegCriterion0.getMatrix()[0][1] = 1.6382;
 		mIntegCriterion0.getMatrix()[1][1] = 0.6461;
 		mIntegCriterion0.getMatrix()[2][1] = 0.3550;
 		mIntegCriterion0.getMatrix()[3][1] = 0.2230;
-		mIntegCriterion0.getMatrix()[4][1] = 0.1490;		
+		mIntegCriterion0.getMatrix()[4][1] = 0.1490;
 		mIntegCriterion0.getMatrix()[5][1] = 0.1021;
 		mIntegCriterion0.getMatrix()[6][1] = 0.0698;
 		mIntegCriterion0.getMatrix()[7][1] = 0.0;
-		
+
 		mIntegCriterion0.getMatrix()[0][2] = 2.6230;
 		mIntegCriterion0.getMatrix()[1][2] = 1.0276;
 		mIntegCriterion0.getMatrix()[2][2] = 0.5779;
 		mIntegCriterion0.getMatrix()[3][2] = 0.3783;
-		mIntegCriterion0.getMatrix()[4][2] = 0.2679;		
+		mIntegCriterion0.getMatrix()[4][2] = 0.2679;
 		mIntegCriterion0.getMatrix()[5][2] = 0.1986;
 		mIntegCriterion0.getMatrix()[6][2] = 0.1512;
 		mIntegCriterion0.getMatrix()[7][2] = 0.0;
-		
+
 		mIntegCriterion0.getMatrix()[0][3] = 3.5627;
 		mIntegCriterion0.getMatrix()[1][3] = 1.3857;
 		mIntegCriterion0.getMatrix()[2][3] = 0.7846;
 		mIntegCriterion0.getMatrix()[3][3] = 0.5212;
-		mIntegCriterion0.getMatrix()[4][3] = 0.3767;		
+		mIntegCriterion0.getMatrix()[4][3] = 0.3767;
 		mIntegCriterion0.getMatrix()[5][3] = 0.2864;
 		mIntegCriterion0.getMatrix()[6][3] = 0.2249;
 		mIntegCriterion0.getMatrix()[7][3] = 0.0;
-		
+
 		arrayCriterion.add(0, mIntegCriterion0);
 
 		setIntegCriterion(arrayCriterion);
@@ -89,43 +89,44 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs) {
-		
+
 		if (be.getShape().getNumberOfNaturalCoords() == 0) { return 1; }
 
 		double dR = be.getMinDistance(cp);
-		
+
 		if (dR == 0) {
 			//System.out.print(" 12");
 			return 12;
-			
+
 		} else {
 			//System.out.print(" 4");
-			return 4;			
+			return 4;
 
 		}
-		
-//		IVector dL = be.getElementLength();
-//		
-//		double mindRdL = dR / dL.getElement(0);
-//		
-//		for (int i = 0; i < dL.getSize(); i++) {
-//			if (mindRdL > dR / dL.getElement(i)) {
-//				mindRdL = dR / dL.getElement(i);
-//			}
-//		}
-//
-//		IMatrix m = getIntegCriterion().get(kernelType);		
-//
-//		for (int i = 0; i < m.getNumRow(); i++) {
-//			if (m.getElement(i, singularityOrder) <= mindRdL) {
-//				System.out.print("  " + m.getElement(i, 0));
-//				return (int) m.getElement(i, 0);
-//			}
-//		}
-//		
-//		return 10;
-		
+
+		//		IVector dL = be.getElementLength();
+		//
+		//		double mindRdL = dR / dL.getElement(0);
+		//
+		//		for (int i = 0; i < dL.getSize(); i++) {
+		//			if (mindRdL > dR / dL.getElement(i)) {
+		//				mindRdL = dR / dL.getElement(i);
+		//			}
+		//		}
+		//
+		//		IMatrix m = getIntegCriterion().get(kernelType);
+		//
+		//		for (int i = 0; i < m.getNumRow(); i++) {
+		//			if (m.getElement(i, singularityOrder) <= mindRdL) {
+		//				System.out.print("  " + m.getElement(i, 0));
+		//				return (int) m.getElement(i, 0);
+		//			}
+		//		}
+		//
+		//		return 10;
+
 	}
 
 

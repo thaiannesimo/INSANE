@@ -258,6 +258,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
 import br.ufmg.dees.insane.solution.solverAdapter.GFEMSolverAdapter;
+import br.ufmg.dees.insane.solution.step.BemStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -537,6 +538,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
 				solution = new GlobalLocal();
 				((GlobalLocal) solution).setGlobalPath(fileName);
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
+				solution = new BemSteadyState();
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
@@ -617,6 +620,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					step = new OrthogonalResidueStandardNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
 					step = new MfreeStandardNewtonRaphson();
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemStandardNewtonRaphson")) {
+					step = new BemStandardNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
 					step = new StandardNewtonRaphsonMls();
 				} else {
@@ -5770,7 +5775,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * This Method fill a xml file with model atributes data.
+	 * This Method fill a xml file with model attributes data.
 	 */
 	public void fillFileFromModelTree() {
 		try {
@@ -5786,7 +5791,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * This Method fill a xml file with model atributes data.
+	 * This Method fill a xml file with model attributes data.
 	 */
 	public void fillFileFromNonLocalParameters() {
 		try {
@@ -5834,13 +5839,18 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * This Method fill a xml file with model atributes data.
+	 * This Method fill a xml file with model attributes data.
 	 */
 	public void fillFileFromProblemDriver() {
 		try {
 			// Creating element "ProblemDriver"
-			OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", "http://www.dees.ufmg.br", null);
-			elmProblemDriver.addChild(fac.createOMText(String.valueOf(model.getProblemDriver().getClass().getSimpleName())));
+			OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", "http://www.dees.ufmg.br", null);	
+			if (model instanceof BemModel) {
+				elmProblemDriver.addChild(fac.createOMText(String.valueOf(model.getProblemDriver().getLabel())));
+			} else {
+				elmProblemDriver.addChild(fac.createOMText(String.valueOf(model.getProblemDriver().getClass().getSimpleName())));
+			}
+			
 			elmModel.addChild(elmProblemDriver);
 			docOutput = root;
 		} catch (Exception e) {
@@ -5849,7 +5859,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * This Method fill a xml file with model atributes data.
+	 * This Method fill a xml file with model attributes data.
 	 */
 	public void fillFileFromGlobalAnalysisModel() {
 		try {
@@ -8093,7 +8103,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				if (elm instanceof FrameElement) {
 					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
 				} else {
-					elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
+					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
+						elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + elm.getShape().getClass().getSimpleName(), null);
+					} else {
+						elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
+					}
 				}
 				elmElement.addAttribute("label", "" + elm.getLabel(), null);
 				elmElementList.addChild(elmElement);
@@ -8189,7 +8203,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating element "ElmBemNode"
 					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
 						existsTractionPrescribed = true;
-						OMElement elmBemNodeTractionPrescribed = fac.createOMElement("ElmBemNode", null);
+						OMElement elmBemNodeTractionPrescribed = fac.createOMElement("ElmBemNode", "http://www.dees.ufmg.br", null);
 						elmBemNodeTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
 						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
 						for (int i = 0; i < pv.getSize(); i++) {
@@ -8268,10 +8282,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 					}
 					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
-					if (model instanceof BemModel) {
-						if (((BemElement) elm).isInternal()) {
-							s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
-						}
+					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
+						s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
 					}
 					elmElement.addAttribute("class", "" + s, null);
 				}

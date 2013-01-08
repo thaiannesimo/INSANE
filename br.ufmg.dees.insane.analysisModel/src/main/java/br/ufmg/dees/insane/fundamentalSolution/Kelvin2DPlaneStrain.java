@@ -46,13 +46,13 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 	protected double getYoungModulus(double dE, double dNu) {
 		return dE;
 	}
-	
+
 	@Override
 	protected IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 
-		
+
 		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
 
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
@@ -60,24 +60,24 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		// prepare necessary constants
 		double c3	= 1.0 - 2.0 * dNu;					            		// auxiliary constant
 		double c6	= -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);     		// another auxiliary constant
-		
+
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
 
 		IMatrix statRijk = new IMatrix(2, 3);
-		
-		statRijk.getMatrix()[0][0]	= c6 * (-r1 + 2 * c3 * r1 + 2 * r1 * r1 * r1);		
+
+		statRijk.getMatrix()[0][0]	= c6 * (-r1 + 2 * c3 * r1 + 2 * r1 * r1 * r1);
 		statRijk.getMatrix()[1][0]	= c6 * (-r2 + 2 * r1 * r1 * r2);
-		
+
 		statRijk.getMatrix()[0][1]	= c6 * (-r1 + 2 * r1 * r2 * r2);
 		statRijk.getMatrix()[1][1]	= c6 * (-r2 + 2 * c3 * r2 + 2 * r2 * r2 * r2);
-		
+
 		statRijk.getMatrix()[0][2]	= 2 * (c6 * (c3 * r2 + 2 * r1 * r1 * r2));
 		statRijk.getMatrix()[1][2]	= 2 * (c6 * (c3 * r1 + 2 * r1 * r2 * r2));
 
 		return statRijk;
 	}
-	
+
 	@Override
 	protected IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
@@ -100,18 +100,18 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statVeijkl.getMatrix()[0][0] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r1r1 * (1.0 + 2.0 * dNu - 2.0 * r1r1));
 		statVeijkl.getMatrix()[1][0] = c13 * (-1.0 - 8.0 * r1r1 * r2r2 + 2.0 * (r1r1 + r2r2));
 		statVeijkl.getMatrix()[2][0] = c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2);
-		
-		statVeijkl.getMatrix()[0][1] = c13 * (-1.0 - 8.0 * r1r1 * r2r2 + 2.0 * (r1r1 + r2r2));		
-		statVeijkl.getMatrix()[1][1] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r2r2 * (1.0 + 2.0 * dNu - 2.0 * r2r2));		
+
+		statVeijkl.getMatrix()[0][1] = c13 * (-1.0 - 8.0 * r1r1 * r2r2 + 2.0 * (r1r1 + r2r2));
+		statVeijkl.getMatrix()[1][1] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r2r2 * (1.0 + 2.0 * dNu - 2.0 * r2r2));
 		statVeijkl.getMatrix()[2][1] = c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2);
-		
+
 		statVeijkl.getMatrix()[0][2] = 2 * (c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2));
 		statVeijkl.getMatrix()[1][2] = 2 * (c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2));
 		statVeijkl.getMatrix()[2][2] = 2 * (c13 * (c3 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2)));
 
 		return statVeijkl;
 	}
-	
+
 	@Override
 	protected IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
@@ -122,10 +122,10 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
-		// auxiliary constants							
+		// auxiliary constants
 		double c1 = dG / (2.0 * Math.PI * (1.0 - dNu) * dR * dR);
 		double c2 = 1.0 - 2.0 * dNu;
-		
+
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
 		double r1r1 = r1 * r1;
@@ -136,23 +136,23 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statVijkl.getMatrix()[0][0] = c1 * (c2 + 8 * dNu * r1r1 - 8 * r1r1 * r1r1 + 2 * (r1r1 + c2 * r1r1));
 		statVijkl.getMatrix()[1][0] = c1 * (-8 * r1r1 * r2r2 + 2 * (c2 * r1r1 + r2r2) - c2);
 		statVijkl.getMatrix()[2][0] = c1 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2);
-		
+
 		statVijkl.getMatrix()[0][1] = c1 * (-8 * r1r1 * r2r2 + 2 * (r1r1 + c2 * r2r2) - c2);
-		statVijkl.getMatrix()[1][1] = c1 * (c2 + 8 * dNu * r2r2 - 8 * r2r2 * r2r2 + 2 * (r2r2 + c2 * r2r2));	
+		statVijkl.getMatrix()[1][1] = c1 * (c2 + 8 * dNu * r2r2 - 8 * r2r2 * r2r2 + 2 * (r2r2 + c2 * r2r2));
 		statVijkl.getMatrix()[2][1] = c1 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2);
-		
+
 		statVijkl.getMatrix()[0][2] = 2 * (c1 * (2 * c2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2));
 		statVijkl.getMatrix()[1][2] = 2 * (c1 * (2 * c2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2));
 		statVijkl.getMatrix()[2][2] = 2 * (c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2)));
 
 		return statVijkl;
 	}
-	
+
 	@Override
 	protected IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
-		
+
 		// auxiliary constants
 		double c17 = 1.0 / (8.0 * (1.0 - dNu));
 		double c18 = 3.0 - 4.0 * dNu;
@@ -162,25 +162,25 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statHeijkl.getMatrix()[0][0]  = c17 * (-1.0 + 2.0 * c18);
 		statHeijkl.getMatrix()[1][0]  = -c17;
 		statHeijkl.getMatrix()[2][0]  = 0;
-		
+
 		statHeijkl.getMatrix()[0][1]  = -c17;
 		statHeijkl.getMatrix()[1][1]  = c17 * (-1.0 + 2.0 * c18);
 		statHeijkl.getMatrix()[2][1]  = 0;
-		
+
 		statHeijkl.getMatrix()[0][2]  = 0;
 		statHeijkl.getMatrix()[1][2]  = 0;
 		statHeijkl.getMatrix()[2][2]  = 2 * (c17 * c18);
 
 		return statHeijkl;
 	}
-	
+
 	@Override
 	protected IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG	= dE / (2.0 * (1.0 + dNu));
-		
+
 		// auxiliary constants
 		double c1 = -dG / (4.0 * (1.0 - dNu));
 		double c2 = 1.0 - 4.0 * dNu;
@@ -189,18 +189,18 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 
 		statHijkl.getMatrix()[0][0]  = c1 * (2 + c2);
 		statHijkl.getMatrix()[1][0]  = c1 * c2;
-		statHijkl.getMatrix()[2][0]  = 0;	
-		
+		statHijkl.getMatrix()[2][0]  = 0;
+
 		statHijkl.getMatrix()[0][1]  = c1 * c2;
-		statHijkl.getMatrix()[1][1]  = c1 * (2 + c2);		
+		statHijkl.getMatrix()[1][1]  = c1 * (2 + c2);
 		statHijkl.getMatrix()[2][1]  = 0;
-		
+
 		statHijkl.getMatrix()[0][2]  = 0;
 		statHijkl.getMatrix()[1][2]  = 0;
 		statHijkl.getMatrix()[2][2]  = 2 * (c1);
 
-		return statHijkl;	
+		return statHijkl;
 
 	}
-	
+
 }

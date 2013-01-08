@@ -39,22 +39,22 @@ public abstract class FundamentalSolution {
 
 	// (* State Variable BIE coefficients. *)
 	public static final int U = 0;
-	public static final int T = 1;	
-	public static final int E = 2;	
+	public static final int T = 1;
+	public static final int E = 2;
 	public static final int R = 3;
-	
+
 	// (* Internal Variable BIE coefficients. *)
-	public static final int SE = 4;	
-	public static final int DE = 5;	
-	public static final int WE = 6;	
+	public static final int SE = 4;
+	public static final int DE = 5;
+	public static final int WE = 6;
 	public static final int VE = 7;
-	public static final int FE = 8;	
+	public static final int FE = 8;
 	public static final int HE = 9;
 
 	// (* Dual Internal Variable BIE coefficients. *)
 	public static final int S = 10;
-	public static final int D = 11;	
-	public static final int W = 12;	
+	public static final int D = 11;
+	public static final int W = 12;
 	public static final int V = 13;
 	public static final int F = 14;
 	public static final int H = 15;
@@ -67,12 +67,12 @@ public abstract class FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel. */
 	public abstract IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
-	
+
 	/** Returns the requested kernel size as a zeros matrix.
 	 * @param key The id key tag of the requested kernel size.
 	 * @return The zeros matrix with the size of the requested kernel. */
 	public abstract IMatrix getKernelSize(int key);
-	
+
 	/** Returns the requested kernel singularity order.
 	 * - O(ln r) = 1
 	 * - O(r-1) = 2
@@ -81,7 +81,7 @@ public abstract class FundamentalSolution {
 	 * @param key The id key tag of the requested kernel size.
 	 * @return The singularity order. */
 	public abstract int getKernelSingularityOrder(int key);
-	
+
 	/** Returns the requested free term.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param matValues A map containing the material properties values.
@@ -89,7 +89,7 @@ public abstract class FundamentalSolution {
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
-	
+
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param nodeP The collocation point.
@@ -101,7 +101,7 @@ public abstract class FundamentalSolution {
 	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double dNonSing) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
-	
+
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param nodeP The collocation point.
@@ -112,7 +112,7 @@ public abstract class FundamentalSolution {
 	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
-	
+
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param matValues A map containing the material properties values.
@@ -120,7 +120,7 @@ public abstract class FundamentalSolution {
 	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
-	
+
 	/** The method is a factory of the INSANE fundamental solutions.
 	 * @param s an string Identifying a fundamental solution.
 	 * @return a instance of an specified fundamental solution. */
@@ -142,5 +142,5 @@ public abstract class FundamentalSolution {
 		}
 		throw new UnsupportedOperationException("Undefined fundamental solution.");
 	}
-	
+
 }

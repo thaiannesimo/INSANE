@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 
 public abstract class BemAnalysisModel extends AnalysisModel {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	@Override
@@ -148,50 +148,50 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
+
 	/** Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A IMatrix containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients. */	
+	 * @return The matrix containing the stress recovery terms coefficients. */
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Returns the stress recovery terms due to prescribed initial strains. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A IMatrix containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients. */	
+	 * @return The matrix containing the stress recovery terms coefficients. */
 	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Returns the strain recovery terms due to prescribed initial stresses. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A IMatrix containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients. */	
+	 * @return The matrix containing the stress recovery terms coefficients. */
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, IMatrix matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Returns the strain recovery terms due to prescribed initial strains. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A IMatrix containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients. */	
+	 * @return The matrix containing the stress recovery terms coefficients. */
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, IMatrix matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	// ----------------------------------------------- //
 	// (* Displacement gradient evaluation methods. *) //
 	// ----------------------------------------------- //
 
 	/** Get the displacement gradient A matrix in local coordinates.
 	 * @param matValues A HashMap containing the material properties values.
-	 * @return The displacement gradient A matrix. */ 
+	 * @return The displacement gradient A matrix. */
 	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
@@ -200,25 +200,25 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @param matValues A HashMap containing the material properties values.
 	 * @param dl A matrix containing local derivatives of shape functions.
 	 * @param cN A matrix containing the nodal coordinates in Cartesian system.
-	 * @return The displacement gradient B matrix. */ 
+	 * @return The displacement gradient B matrix. */
 	public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Get the displacement gradient C matrix in local coordinates.
 	 * @param matValues A HashMap containing the material properties values.
-	 * @return The displacement gradient C matrix. */ 
+	 * @return The displacement gradient C matrix. */
 	public IMatrix getDisplacementGradientCMatrix(HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Get the T matrix which relates the stress with the displacement gradient.
 	 * @param matValues A HashMap containing the material properties values.
 	 * @return The T matrix. */
 	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Get the T matrix which relates the strain with the displacement gradient.
 	 * @return The T matrix. */
 	public IMatrix getDisplacementGradientTStrainMatrix() {
@@ -231,14 +231,14 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public IMatrix getDisplacementGradientXMatrix(double[] x) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Get the N matrix which relates the stress with the tractions. Used with the displacement gradient.
 	 * @param n A IVector with the outward normal components.
 	 * @return The N matrix. */
 	public IMatrix getDisplacementGradientNMatrix(IVector n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/** Get the L rotation matrix. Used with the displacement gradient.
 	 * @param dl A matrix containing local derivatives of shape functions.
 	 * @param cN A matrix containing the nodal coordinates in Cartesian system.
@@ -247,11 +247,11 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	// ----------------------------------------------- //
 	// ----------------------------------------------- //
 	// ----------------------------------------------- //
-	
+
 	/** Reduce the given tensor to the vector format.
 	 * @param e The tensor to be reduced.
 	 * @return A vector. */

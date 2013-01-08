@@ -55,6 +55,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 	private FundamentalSolution fs = new ReissnerMindlinPlate();
 
 	/**  */
+	@Override
 	public void setUp() {
 
 		BemNode n1 = new BemNode(new IPoint3d(5.8, 6.4));   n1.setLabel("N1"); model.add(n1);
@@ -83,7 +84,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		m.setMaterialValues(Material.POISSON, 0.25);
 		m.setMaterialValues("THICKNESS", 0.10);
 
-		BemElement el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n1); el2.addNode(n3); el2.addNode(n2); model.add(el2);		
+		BemElement el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n1); el2.addNode(n3); el2.addNode(n2); model.add(el2);
 		BemElement el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n4); el3.addNode(n6); el3.addNode(n5); model.add(el3);
 		BemElement el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n9); el4.addNode(n8); model.add(el4);
 
@@ -113,7 +114,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 	 * @throws Exception   */
 	public void testGetCLinearElement1() throws Exception {
 
-		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
 		BemNode cp;
 		BemElement e;
@@ -130,7 +131,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 
 		cp = (BemNode) model.getNode("CP1");
 
-		coefficients.clear();		
+		coefficients.clear();
 		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
 
 		m = coefficients.get("T");
@@ -153,7 +154,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, +0.00422416413429341827 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -1.09169198645437925954 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, +0.04430709850842515229 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, +0.00266218721077246621 / m.getElement(2, 5), 1e-5);		
+		assertEquals("error", 1.0, +0.00266218721077246621 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, -0.03618579741818454126 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, +0.00919045242644198762 / m.getElement(0, 7), 1e-5);
@@ -163,7 +164,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00573739228565133073 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, -4.10779303117569316584 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, +0.19597807105072079237 / m.getElement(2, 7), 1e-5);
-		assertEquals("error", 1.0, +0.13334825985979653629 / m.getElement(2, 8), 1e-5);	
+		assertEquals("error", 1.0, +0.13334825985979653629 / m.getElement(2, 8), 1e-5);
 
 		m = coefficients.get("U");
 
@@ -185,7 +186,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, +1.61247159229191283636 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, +1.61247159229191283636 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -4.07552248013941476046 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, 21.23991262231834653562 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, 21.23991262231834653562 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +0.11755662462733235119 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, -1.49537311115019599939 / m.getElement(0, 7), 1e-5);
@@ -195,7 +196,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, +5.74977248879229208001 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, +5.74977248879229208001 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, -7.26392702468836404250 / m.getElement(2, 7), 1e-5);
-		assertEquals("error", 1.0, 32.74280385891064071302 / m.getElement(2, 8), 1e-5);	
+		assertEquals("error", 1.0, 32.74280385891064071302 / m.getElement(2, 8), 1e-5);
 
 		// --------------------------------------------------------
 
@@ -228,7 +229,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00737465954237310779 / m.getElement(1, 5), 1e-4);
 		assertEquals("error", 1.0, -1.00971632654545406815 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -0.06838409961327389375 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, -0.05427843386655960278 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, -0.05427843386655960278 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +0.00966585664326147231 / m.getElement(0, 6), 1e-3);
 		assertEquals("error", 1.0, -0.04955770285424242888 / m.getElement(0, 7), 1e-4);
@@ -260,7 +261,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -1.42504751371021565198 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -1.42504751371021565198 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -1.40248035810211013619 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, +3.55093102890179901365 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, +3.55093102890179901365 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +0.04743504446154186982 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, -1.34371706731562445825 / m.getElement(0, 7), 1e-5);
@@ -303,7 +304,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, +0.00095410002422040220 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -1.40997164931512397601 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, +0.03088732792776410080 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, +0.03043810402977277854 / m.getElement(2, 5), 1e-5);		
+		assertEquals("error", 1.0, +0.03043810402977277854 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, -0.07344411289230327877 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, +0.00639687683934307087 / m.getElement(0, 7), 1e-5);
@@ -313,7 +314,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00362681934177175747 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, -5.63810650619925013416 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, -0.12437231197288567408 / m.getElement(2, 7), 1e-5);
-		assertEquals("error", 1.0, +0.10509101987889153673 / m.getElement(2, 8), 1e-5);	
+		assertEquals("error", 1.0, +0.10509101987889153673 / m.getElement(2, 8), 1e-5);
 
 		m = coefficients.get("U");
 
@@ -335,7 +336,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -1.48545978891430574542 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, +5.38293807860794171205 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -1.48545978891430574542 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, 28.20467648414632577669 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, 28.20467648414632577669 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +2.08016476582094478331 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, +0.07461903500052129157 / m.getElement(0, 7), 1e-5);
@@ -378,7 +379,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00428334837429960105 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -1.32613794600424261816 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -0.08554448475061304791 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, -0.02394562215509535297 / m.getElement(2, 5), 1e-5);		
+		assertEquals("error", 1.0, -0.02394562215509535297 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +0.10845392638230702542 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, -0.00432757886653671597 / m.getElement(0, 7), 1e-5);
@@ -388,7 +389,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00454674331735392158 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, -5.28122193334468548187 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, -0.07914204794904450280 / m.getElement(2, 7), 1e-5);
-		assertEquals("error", 1.0, -0.15306302150829426134 / m.getElement(2, 8), 1e-5);	
+		assertEquals("error", 1.0, -0.15306302150829426134 / m.getElement(2, 8), 1e-5);
 
 		m = coefficients.get("U");
 
@@ -410,7 +411,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -3.66565362820583873216 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -3.56427803535612364172 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -3.66565362820583873216 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, 23.81171895284454365083 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, 23.81171895284454365083 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +1.94924778053007030643 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, +0.04747977267744586671 / m.getElement(0, 7), 1e-5);
@@ -453,7 +454,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.00278206934524644631 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, -1.69464447064335166360 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, +0.11035892256306056858 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, +0.02020712443469955752 / m.getElement(2, 5), 1e-5);		
+		assertEquals("error", 1.0, +0.02020712443469955752 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, +0.10453378238313788817 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, +0.03020069298497414165 / m.getElement(0, 7), 1e-5);
@@ -463,7 +464,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -0.01446618428051673830 / m.getElement(1, 8), 1e-5);
 		assertEquals("error", 1.0, -6.68297773383741322561 / m.getElement(2, 6), 1e-5);
 		assertEquals("error", 1.0, +0.13937951886055266471 / m.getElement(2, 7), 1e-5);
-		assertEquals("error", 1.0, +0.17916122298528808221 / m.getElement(2, 8), 1e-5);	
+		assertEquals("error", 1.0, +0.17916122298528808221 / m.getElement(2, 8), 1e-5);
 
 		m = coefficients.get("U");
 
@@ -485,7 +486,7 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, +7.87390047900592460195 / m.getElement(1, 5), 1e-5);
 		assertEquals("error", 1.0, +4.61661214532106978226 / m.getElement(2, 3), 1e-5);
 		assertEquals("error", 1.0, -6.37868461630376426541 / m.getElement(2, 4), 1e-5);
-		assertEquals("error", 1.0, 42.73555034528441609609 / m.getElement(2, 5), 1e-5);	
+		assertEquals("error", 1.0, 42.73555034528441609609 / m.getElement(2, 5), 1e-5);
 
 		assertEquals("error", 1.0, -1.94904657194933861319 / m.getElement(0, 6), 1e-5);
 		assertEquals("error", 1.0, -1.21627900580667347441 / m.getElement(0, 7), 1e-5);
@@ -497,5 +498,5 @@ public class BemReissnerMindlinTestI extends TestCase {
 		assertEquals("error", 1.0, -6.10310321988698856188 / m.getElement(2, 7), 1e-5);
 		assertEquals("error", 1.0, 86.01466827870348197393 / m.getElement(2, 8), 1e-5);
 	}
-	
+
 }

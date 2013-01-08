@@ -48,7 +48,7 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-		
+
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
@@ -63,14 +63,14 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 		int numRow = coefficients.getNumRow();
 		int numCol = coefficients.getNumCol();
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
-		
+
 		int iSingularNode = e.whichNode(cp);
 
 		// (* Evaluation for each sub element. *)
-		
+
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
 		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-		
+
 		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
 		while (subElementsIterator.hasNext()) {
@@ -78,7 +78,7 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 			BemElement subElement = subElementsIterator.next();
 			subElement.setAnalysisModel(analysisModel);
 			Shape subShape = subElement.getShape();
-			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();			
+			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();
 
 			for (int i = 0; i < gaussPoints.size(); i++) {
 
@@ -95,7 +95,7 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
 				double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				
+
 				double jac = elementJacobian * subElementJacobian;
 
 				IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);

@@ -51,7 +51,7 @@ public abstract class BemIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp, fs and key. */
 	public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
-	
+
 	/** Evaluate BEM integrations.
 	 * @param coefficientsMap A hash map to hold the integration coefficients.
 	 * @param kernelKey The string of the current kernel.
@@ -59,8 +59,8 @@ public abstract class BemIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The collocation node.
 	 * @param fs The fundamental solution. */
-	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {		
-			coefficientsMap.put(kernelKey, integrate(kernelToIntegrate[0], e, cp, fs));		
+	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {
+		coefficientsMap.put(kernelKey, integrate(kernelToIntegrate[0], e, cp, fs));
 	}
 
 	/**Returns an adequate instance of BemIntegrator for the given parameters.
@@ -70,8 +70,8 @@ public abstract class BemIntegrator {
 	public static BemIntegrator createInstance(int key, BemElement be) {
 
 		int order = ((BemProblemDriver) be.getProblemDriver()).getFundamentalSolution().getKernelSingularityOrder(key);
-		
-		int domain = be.getAnalysisModel().getDominion();		
+
+		int domain = be.getAnalysisModel().getDominion();
 		int nNaturalCoords = be.getShape().getNumberOfNaturalCoords();
 
 		String singularity = getElementIntegrationSingularity(order, nNaturalCoords);

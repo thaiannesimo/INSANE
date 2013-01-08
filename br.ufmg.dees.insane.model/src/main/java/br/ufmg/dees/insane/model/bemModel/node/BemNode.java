@@ -41,22 +41,15 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * @since September 2011 */
 public class BemNode extends Node {
 
-	private static final long serialVersionUID = 1L;	
+	private static final long serialVersionUID = 1L;
+	private boolean internal = false;
+	private boolean active = true;
 	private Degeneration dgn;
 
-	public static final String DSOI = "DSOI";
-	public static final String DSOII = "DSOII";
-	public static final String NON_LINEAR_FIELD_EQS = "NON_LINEAR_FIELD_EQS";
-
-	// (* Key to identify if its a internal or boundary node. *)
-
-	private boolean internal = false;	
-	private boolean active = true;
-
 	/** Constructs a BemNode settings its point and initializing the map.
-	 * @param p The point of this Node. */	
+	 * @param p The point of this Node. */
 	public BemNode(IPoint3d p) {
-		this.setPoint(p);
+		setPoint(p);
 		this.setNodeValues(new HashMap<String, Object>());
 	}
 
@@ -67,29 +60,29 @@ public class BemNode extends Node {
 
 	/**Updates all variables of the degeneration of this BemNode. */
 	public void update() {
-		this.getDgn().update();
+		getDgn().update();
 	}
 
 	/** Get this node degeneration.
-	 *  @return This node degeneration. */	
+	 *  @return This node degeneration. */
 	public Degeneration getDgn() {
 		return dgn;
 	}
 
 	/** Set this node degeneration.
-	 *  @param dgn The degeneration to be set. */	
+	 *  @param dgn The degeneration to be set. */
 	public void setDgn(Degeneration dgn) {
 		this.dgn = dgn;
 	}
 
 	/** Get if this node is internal or not.
-	 *  @return This node internal status (true/false). */	
+	 *  @return This node internal status (true/false). */
 	public boolean isInternal() {
 		return internal;
 	}
 
 	/** Set this node internal status (true/false).
-	 *  @param internal The boolean value to be set. */	
+	 *  @param internal The boolean value to be set. */
 	public void setInternal(boolean internal) {
 		this.internal = internal;
 	}
@@ -101,18 +94,17 @@ public class BemNode extends Node {
 	}
 
 	/** Set this node active-as-collocation-point status (true/false).
-	 *  @param active The boolean value to be set. */	
+	 *  @param active The boolean value to be set. */
 	public void setActive(boolean active) {
 		this.active = active;
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public void init(PointValues dofLabels) {
 
 		this.setNodeValues(DOF_LABELS, dofLabels);
 
-		DoublePointValues stateVar = new DoublePointValues();			
+		DoublePointValues stateVar = new DoublePointValues();
 		IntPointValues  equations = new IntPointValues();
 		IntPointValues  divequations = new IntPointValues();
 
@@ -134,35 +126,35 @@ public class BemNode extends Node {
 	@Override
 	public String toString() {
 		String s = "\n";
-		
-		s += this.getLabel();
-		
-		if (this.isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
-		if (this.isInternal()) { s += " >> Internal"; }
-		
+
+		s += getLabel();
+
+		if (isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
+		if (isInternal()) { s += " >> Internal"; }
+
 		s += "\nCoordinates:\t";
-		for (int i = 0; i < this.getCoords().length; i++) {
-			s += this.getCoords()[i] + "   ";
+		for (int i = 0; i < getCoords().length; i++) {
+			s += getCoords()[i] + "   ";
 		}
-		
-		if (!this.isInternal()) {
-			
-			if (this.getNodeValues().containsKey(Node.RESTRAINTS)) {	
+
+		if (!isInternal()) {
+
+			if (this.getNodeValues().containsKey(Node.RESTRAINTS)) {
 				s += "\nRESTRAINTS: \t";
 				ArrayList<Boolean> bpv = this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
 				for (int i = 0; i < bpv.size(); i++) {
 					s += bpv.get(i) + "   ";
 				}
 			}
-			
-			if (this.getNodeValues().containsKey(Node.EQUATIONS)) {	
+
+			if (this.getNodeValues().containsKey(Node.EQUATIONS)) {
 				s += "\nEQUATIONS:  ";
 				ArrayList<Integer> ipv = this.getNodeValues(Node.EQUATIONS).getIntPointValue();
 				for (int i = 0; i < ipv.size(); i++) {
 					s += "\t" + ipv.get(i);
 				}
 			}
-			
+
 			if (this.getNodeValues().containsKey(Node.STATE_VARIABLE)) {
 				s += "\nSTATE_VAR:  ";
 				ArrayList<Double> dpv = this.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
@@ -170,10 +162,10 @@ public class BemNode extends Node {
 					s += "\t" + dpv.get(i);
 				}
 			}
-			
-		}		
-		
-		if (this.getNodeValues().containsKey(Node.DIVEQUATIONS)) {	
+
+		}
+
+		if (this.getNodeValues().containsKey(Node.DIVEQUATIONS)) {
 			s += "\nDIVEQUATIONS:";
 			ArrayList<Integer> ipv = this.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 			for (int i = 0; i < ipv.size(); i++) {
@@ -181,10 +173,10 @@ public class BemNode extends Node {
 			}
 		}
 
-		
-		
+
+
 		s += "\n";
-		
+
 		return s;
 
 	}

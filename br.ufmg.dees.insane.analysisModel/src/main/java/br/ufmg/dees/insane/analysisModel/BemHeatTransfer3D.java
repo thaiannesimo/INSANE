@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A abstract class for BemHeatTransfer3D analysis models.
@@ -39,7 +40,7 @@ public class BemHeatTransfer3D extends BemSolid {
 	public String getLabel() {
 		return this.getClass().getSimpleName();
 	}
-	
+
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 1 * n;
@@ -47,12 +48,12 @@ public class BemHeatTransfer3D extends BemSolid {
 
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 0;
+		return 3;
 	}
 
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 0;
+		return 3;
 	}
 
 	@Override
@@ -61,17 +62,35 @@ public class BemHeatTransfer3D extends BemSolid {
 		spv.addPointValue("T");
 		return spv;
 	}
-	
+
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {};
+		String[] dLabels = { "dT/dx", "dT/dy", "dT/dz" };
 		return dLabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {};
+		String[] dLabels = { "qx", "qy", "qz" };
 		return dLabels;
+	}
+
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+
+		int n = getDominion();
+		IMatrix d = new IMatrix(n, n);
+
+		double ex = e.getElement(0, 0);
+		double ey = e.getElement(1, 1);
+		double ez = e.getElement(2, 2);
+
+		d.setElement(0, 0, ex);
+		d.setElement(1, 1, ey);
+		d.setElement(2, 2, ez);
+
+		return d;
+
 	}
 
 }

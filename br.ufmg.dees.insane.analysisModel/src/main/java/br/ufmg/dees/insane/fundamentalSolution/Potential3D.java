@@ -46,13 +46,13 @@ public class Potential3D extends FundamentalSolution {
 		switch (key) {
 
 		case FundamentalSolution.U:
-			
+
 			IMatrix statU = new IMatrix(1, 1);
-			statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));			
-			return statU;	
+			statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));
+			return statU;
 
 		case FundamentalSolution.T:
-			
+
 			IMatrix statT = new IMatrix(1, 1);
 			statT.setElement(0, 0, -vNormal.dot(vDrDx) / (4.0 * Math.PI * dR * dR));
 			return statT;
@@ -62,20 +62,20 @@ public class Potential3D extends FundamentalSolution {
 		}
 
 	}
-	
+
 	@Override
 	public IMatrix getKernelSize(int key) {
-		
+
 		IMatrix kernel = new IMatrix(0, 0);
 		switch (key) {
 		case FundamentalSolution.U: kernel.setSize(1, 1); break;
 		case FundamentalSolution.T:	kernel.setSize(1, 1); break;
 		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}		
+		}
 		return kernel;
 
 	}
-	
+
 	@Override
 	public int getKernelSingularityOrder(int key) {
 

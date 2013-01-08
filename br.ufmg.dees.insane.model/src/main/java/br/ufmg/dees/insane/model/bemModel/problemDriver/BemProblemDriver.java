@@ -51,6 +51,8 @@ public class BemProblemDriver extends ProblemDriver {
 	/** */
 	private static final long serialVersionUID = 1L;
 
+	private String label;
+
 	public static final String CLASSICAL = "C";
 	public static final String SELFREGULAR = "SR";
 	public static final String INDIRECTCPV = "ICPV";
@@ -60,8 +62,8 @@ public class BemProblemDriver extends ProblemDriver {
 
 	public static final String STATE_VARIABLE_BIE = "SBIE";
 
-	public static final String INTERNAL_VARIABLE = "IV";
-	public static final String DUAL_INTERNAL_VARIABLE = "DIV";
+	public static final String INTERNAL_VARIABLE = "IVBIE";
+	public static final String DUAL_INTERNAL_VARIABLE = "DIVBIE";
 
 	public static final String NONE = "NONE";
 
@@ -70,7 +72,7 @@ public class BemProblemDriver extends ProblemDriver {
 	private String firstBIEKey;
 	private String firstBIEBoundaryFormulationKey;
 	private String firstBIEDomainFormulationKey;
-	
+
 	private int dispBieFirstFundSol;
 	private int dispBieSecondFundSol;
 
@@ -82,10 +84,10 @@ public class BemProblemDriver extends ProblemDriver {
 
 	private int secondBieFirstFundSol;
 	private int secondBieSecondFundSol;
-	
+
 	private String secondBIEVariableLabel;
 
-	//---------------------------------------------------------	
+	//---------------------------------------------------------
 
 	private String initialFieldLabel;
 
@@ -96,8 +98,12 @@ public class BemProblemDriver extends ProblemDriver {
 
 	//---------------------------------------------------------
 
-	/** {@inheritDoc} */
-	public String getLabel() { return this.getClass().getSimpleName(); }
+	@Override
+	public String getLabel() { return label; }
+
+	/** @param label The label to be set. */
+	public void setLabel(String label) { this.label = label; }
+
 
 	/** @param firstBIE A String which defines the first BIE to be used.
 	 * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
@@ -108,8 +114,8 @@ public class BemProblemDriver extends ProblemDriver {
 
 		if (firstBIE.equals(BemProblemDriver.STATE_VARIABLE_BIE)) {
 
-			this.setDispBieFirstFundSol(FundamentalSolution.U);
-			this.setDispBieSecondFundSol(FundamentalSolution.T);
+			setDispBieFirstFundSol(FundamentalSolution.U);
+			setDispBieSecondFundSol(FundamentalSolution.T);
 
 		}
 
@@ -126,22 +132,22 @@ public class BemProblemDriver extends ProblemDriver {
 		secondBIEKey = secondBIE;
 
 		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
-			this.setSecondBieFirstFundSol(FundamentalSolution.D);
-			this.setSecondBieSecondFundSol(FundamentalSolution.S);
-			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
+			setSecondBieFirstFundSol(FundamentalSolution.D);
+			setSecondBieSecondFundSol(FundamentalSolution.S);
+			setSecondBIEVariableLabel(Degeneration.DIVAR);
 		}
 
 		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) {
-			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
-			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
-			this.setSecondBIEVariableLabel(Degeneration.IVAR);
-		}		
+			setSecondBieFirstFundSol(FundamentalSolution.DE);
+			setSecondBieSecondFundSol(FundamentalSolution.SE);
+			setSecondBIEVariableLabel(Degeneration.IVAR);
+		}
 
 		secondBIEBoundaryFormulationKey = boundaryFormulation;
 		secondBIEDomainFormulationKey = domainFormulation;
 
 	}
-	
+
 	/** Integrates the coefficients of a element.
 	 * @param e The internal element to be integrated.
 	 * @param cp The collocation node.
@@ -151,22 +157,22 @@ public class BemProblemDriver extends ProblemDriver {
 	public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients, HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
 
 		if (e.containNode(cp)) {
-			
+
 			for (Iterator<String> kernels = singularIntegrators.keySet().iterator(); kernels.hasNext();) {
-				
+
 				String kernelKey = kernels.next();
 				int [] kernelToIntegrate = bieKernelsToIntegrate.get(kernelKey);
 				BemIntegrator singularIntegrator = singularIntegrators.get(kernelKey);
-				
+
 				singularIntegrator.integrate(coefficients, kernelKey, kernelToIntegrate, e, cp, fundamentalSolution);
-				
+
 			}
-			
+
 		} else {
-			
+
 			int io = getIntegrationCriteria().getNumberOfGaussPoints(e, cp, fundamentalSolution);
 			BemRegularIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
-			
+
 		}
 
 	}
@@ -175,10 +181,10 @@ public class BemProblemDriver extends ProblemDriver {
 	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
 	 * @param n A BemNode.
 	 * @param am A BemAnalysisModel.
-	 * @return The correspondent matrix. */ 	
-	public IMatrix getDisplacementGradientSecondBIETMatrix(BemNode n, BemAnalysisModel am) {		
+	 * @return The correspondent matrix. */
+	public IMatrix getDisplacementGradientSecondBIETMatrix(BemNode n, BemAnalysisModel am) {
 		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
-			return am.getDisplacementGradientTStressMatrix(n.getDgn().getMaterial().getMaterialValues());			
+			return am.getDisplacementGradientTStressMatrix(n.getDgn().getMaterial().getMaterialValues());
 		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {
 			return am.getDisplacementGradientTStrainMatrix();
 		} else {
@@ -188,10 +194,10 @@ public class BemProblemDriver extends ProblemDriver {
 
 
 
-	/** @return The problemdriver's fundamental solution */	
+	/** @return The problemdriver's fundamental solution */
 	public FundamentalSolution getFundamentalSolution() { return fundamentalSolution; }
 
-	/** @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's */	
+	/** @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's */
 	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) { this.fundamentalSolution = fundamentalSolution; }
 
 	/** @return The problemdriver's integration criteria */
@@ -207,9 +213,9 @@ public class BemProblemDriver extends ProblemDriver {
 
 	/** @param n A BemNode.
 	 *  @return The problemdriver's firstBIEFormulationKey*/
-	public String getFirstBIEFormulationKey(BemNode n)	{		
+	public String getFirstBIEFormulationKey(BemNode n)	{
 		if (!n.isInternal()) { return firstBIEBoundaryFormulationKey;
-		} else { return firstBIEDomainFormulationKey; }	
+		} else { return firstBIEDomainFormulationKey; }
 	}
 
 	/** @return The problemdriver's firstBIEBoundaryFormulationKey*/
@@ -233,7 +239,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 *  @return The problemdriver's secondBIEFormulationKey*/
 	public String getSecondBIEFormulationKey(BemNode n)	{
 		if (!n.isInternal()) { return secondBIEBoundaryFormulationKey;
-		} else { return secondBIEDomainFormulationKey; }	
+		} else { return secondBIEDomainFormulationKey; }
 	}
 
 	/** @return The problemdriver's secondBIEBoundaryFormulationKey*/
@@ -302,7 +308,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 	/** @return The problemdriver's secondBIEVariableLabel*/
 	public String getSecondBIEVariableLabel() {
-		return this.secondBIEVariableLabel;
+		return secondBIEVariableLabel;
 	}
 
 	/** @param secondBIEVariableLabel The label to be set*/
@@ -310,73 +316,61 @@ public class BemProblemDriver extends ProblemDriver {
 		this.secondBIEVariableLabel = secondBIEVariableLabel;
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getStateVariableLabel() {
 		return "Displacements";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getDerivedStateVariableLabel() {
 		return "Velocities";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getSecondDerivedStateVariableLabel() {
 		return "Accelerations";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getDualVariableLabel() {
 		return "Force";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getUnknownDualVariableLabel() {
 		return "Reactions";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getInternalVariableLabel() {
 		return "GeneralizedStrains";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getInternalDualVariableLabel() {
 		return "GeneralizedStresses";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getMPInternalVariableLabel() {
 		return "Strain";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getMPInternalDualVariableLabel() {
 		return "Stress";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientALabel() {
 		return "Mass";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientBLabel() {
 		return "Damping";
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientCLabel() {
 		return "Stiffness";
@@ -489,7 +483,5 @@ public class BemProblemDriver extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-
 
 }

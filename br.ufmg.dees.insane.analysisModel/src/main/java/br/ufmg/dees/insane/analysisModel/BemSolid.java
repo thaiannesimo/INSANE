@@ -52,14 +52,14 @@ public abstract class BemSolid extends BemAnalysisModel {
 
 				return 1.0;
 
-			} else {				
+			} else {
 
-				IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol());
 				jacobian1D.mul(dl, cN);
 				double j = 0;
 				for (int i = 0; i < jacobian1D.getNumCol(); i++) {
 					j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
-				}		
+				}
 				return Math.sqrt(j);
 
 			}
@@ -71,7 +71,7 @@ public abstract class BemSolid extends BemAnalysisModel {
 			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
 			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
 			vNormal.cross(tg1, tg2);
-			return vNormal.norm();	
+			return vNormal.norm();
 
 		case 3:
 

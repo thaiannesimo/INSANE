@@ -64,7 +64,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param loadCase temp.
 	 * @param e precision [unit].
 	 * @param print display on console, true or false. */
-	public static void compareSolutions(ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, double e, boolean print) {	
+	public static void compareSolutions(ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, double e, boolean print) {
 
 		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];
 		for (int i = 0; i < sets.size(); i++) {
@@ -83,7 +83,7 @@ public class BEMTestsAuxiliaryClass {
 			if (print) { System.out.println(solutionKeys.get(i)); }
 			for (int j = 1; j < solutions[i].length; j++) {
 				if (print) { System.out.print("C0-C" + j + "\t"); }
-				compareTwoVectors(solutions[i][0], solutions[i][j], e, print);				
+				compareTwoVectors(solutions[i][0], solutions[i][j], e, print);
 				if (print) { System.out.println(); }
 			}
 		}
@@ -106,7 +106,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param setKey temp.
 	 * @param loadCase temp.
 	 * @param e precision [unit].
-	 * @param print display on console, true or false. 
+	 * @param print display on console, true or false.
 	 * @throws Exception */
 	public static void solveSet(IVector[][] solutions, ArrayList<String> solutionKeys, Object[] set, int setKey, LoadCase loadCase, double e, boolean print) throws Exception {
 
@@ -118,12 +118,12 @@ public class BEMTestsAuxiliaryClass {
 		}
 
 		if (set[0] instanceof BemExplicit) {
-			BemExplicit eAssembler = (BemExplicit) set[0];			
+			BemExplicit eAssembler = (BemExplicit) set[0];
 			String firstBieKey = (String) set[2];
 			problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
 
 			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-			((BemModel) eAssembler.getModel()).addBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
+			((BemModel) eAssembler.getModel()).setBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
 				eAssembler.evaluateInternalDisplacements();
@@ -150,7 +150,7 @@ public class BEMTestsAuxiliaryClass {
 
 		if (set[0] instanceof BemImplicit) {
 
-			BemImplicit iAssembler = (BemImplicit) set[0];	
+			BemImplicit iAssembler = (BemImplicit) set[0];
 			String firstBieKey = (String) set[2];
 			String secondBieKey = (String) set[3];
 			problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
@@ -158,15 +158,15 @@ public class BEMTestsAuxiliaryClass {
 
 			iAssembler.getModel().setProblemDriver(problemDriver);
 			iAssembler.init();
-			iAssembler.setLoading(loadCase);	
+			iAssembler.setLoading(loadCase);
 
-			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getXp());			
+			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getXp());
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
 				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getXp());
 			}
 
-			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {			
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {
 				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getXp());
 			}
 
@@ -207,7 +207,7 @@ public class BEMTestsAuxiliaryClass {
 		String[] elmLabel = (String[]) set[7];
 		BemModel model = (BemModel) ((Assembler) set[0]).getModel();
 		for (int i = 0; i < elmLabel.length; i++) {
-			applyDomainField(elmLabel[i], initialFieldNodesMap, model, field);	
+			applyDomainField(elmLabel[i], initialFieldNodesMap, model, field);
 		}
 	}
 
@@ -218,7 +218,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @return A vector with the solution. */
 	public static IVector evaluateSolutionVector(BemExplicit eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
 		eAssembler.init();
-		eAssembler.setLoading(loadCase);	
+		eAssembler.setLoading(loadCase);
 		return evaluateSolutionVector(eAssembler);
 	}
 
@@ -249,7 +249,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param elemLabel temp.
 	 * @param values temp.
 	 * @param model temp.
-	 * @param field temp.*/	
+	 * @param field temp.*/
 	public static void applyDomainField(String elemLabel, DoublePointValues values, BemModel model, String field) {
 
 		BemElement element = (BemElement) model.getElement(elemLabel);
@@ -260,7 +260,7 @@ public class BEMTestsAuxiliaryClass {
 			model.getLoadingList().get(0).getElmLineLoad(element).clear();
 		}
 
-		ElementLoad eLoad = new ElementLineLoad();		
+		ElementLoad eLoad = new ElementLineLoad();
 
 		for (int i = 0; i < element.getIncidence().size(); i++) {
 
@@ -269,7 +269,7 @@ public class BEMTestsAuxiliaryClass {
 
 		}
 
-		eLoad.initShape();		
+		eLoad.initShape();
 		model.getLoadingList().get(0).addLineLoad(element, eLoad);
 
 	}
@@ -278,7 +278,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param elemLabel temp.
 	 * @param initialFieldNodesMap temp.
 	 * @param model temp.
-	 * @param field temp. */	
+	 * @param field temp. */
 	public static void applyDomainField(String elemLabel, HashMap<String, DoublePointValues> initialFieldNodesMap, BemModel model, String field) {
 
 		BemElement element = (BemElement) model.getElement(elemLabel);
@@ -289,14 +289,14 @@ public class BEMTestsAuxiliaryClass {
 			model.getLoadingList().get(0).getElmLineLoad(element).clear();
 		}
 
-		ElementLoad eLoad = new ElementLineLoad();		
+		ElementLoad eLoad = new ElementLineLoad();
 		int size = element.getNumberOfEquationsForInternalElementNodes();
 
 		for (int i = 0; i < element.getIncidence().size(); i++) {
 
 			eLoad.add(new PointLoad());
 
-			String nLabel = element.getIncidence().get(i).getNode().getLabel();			
+			String nLabel = element.getIncidence().get(i).getNode().getLabel();
 
 			if (initialFieldNodesMap.containsKey(nLabel)) {
 
@@ -313,7 +313,7 @@ public class BEMTestsAuxiliaryClass {
 
 		}
 
-		eLoad.initShape();		
+		eLoad.initShape();
 		model.getLoadingList().get(0).addLineLoad(element, eLoad);
 
 	}
@@ -321,7 +321,7 @@ public class BEMTestsAuxiliaryClass {
 	/** Sets the initial field.
 	 * @param initialFieldNodesMap temp.
 	 * @param model temp.
-	 * @param field temp. */	
+	 * @param field temp. */
 	public static void applyConstantDomainFieldOverCell(HashMap<String, DoublePointValues> initialFieldNodesMap, BemModel model, String field) {
 
 		for (int i = 0; i < initialFieldNodesMap.size(); i++) {
@@ -344,7 +344,7 @@ public class BEMTestsAuxiliaryClass {
 
 			}
 
-			eLoad.initShape();		
+			eLoad.initShape();
 			model.getLoadingList().get(0).addLineLoad(element, eLoad);
 		}
 
@@ -384,49 +384,49 @@ public class BEMTestsAuxiliaryClass {
 
 		IVector elasticStress = mE.mul(realStrain);
 
-//		ArrayList<BemElement> cppInternalElements = model.getNodeInternalElements(n);
-//
-//		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). *)
-//		for (int j = 0; j < cppInternalElements.size(); j++) {
-//			BemElement e = cppInternalElements.get(j);
-//			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(n));
-//			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
-//
-//			if (dpv != null) {
-//
-//				double aux = 0.0;
-//				if (n.isInternal()) {
-//					aux = 1.0 / cppInternalElements.size();
-//				} else {
-//					aux = 0.5 / cppInternalElements.size();
-//				}
-//
-//				IVector initialField = new IVector(dpv.size());
-//				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
-//
-//				IVector inelasticStress = new IVector(initialField.getSize());		
-//
-//				// (* If the initial field is a strain field. *)
-//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-//					inelasticStress = mE.mul(initialField);
-//					inelasticStress.scale(aux);
-//					elasticStress.sub(inelasticStress);
-//				}
-//
-//				// (* If the initial field is a stress field. *)
-//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-//					inelasticStress = initialField.scale2(aux);
-//					elasticStress.sub(inelasticStress);
-//				}
-//			}
-//		}
+		//		ArrayList<BemElement> cppInternalElements = model.getNodeInternalElements(n);
+		//
+		//		// (* If there is an initial field prescribed in the node, S = C:(E - Eo). *)
+		//		for (int j = 0; j < cppInternalElements.size(); j++) {
+		//			BemElement e = cppInternalElements.get(j);
+		//			ElementNode elmNode = e.getIncidence().get(cppInternalElements.get(j).whichNode(n));
+		//			ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
+		//
+		//			if (dpv != null) {
+		//
+		//				double aux = 0.0;
+		//				if (n.isInternal()) {
+		//					aux = 1.0 / cppInternalElements.size();
+		//				} else {
+		//					aux = 0.5 / cppInternalElements.size();
+		//				}
+		//
+		//				IVector initialField = new IVector(dpv.size());
+		//				for (int i = 0; i < dpv.size(); i++) { initialField.setElement(i, dpv.get(i)); }
+		//
+		//				IVector inelasticStress = new IVector(initialField.getSize());
+		//
+		//				// (* If the initial field is a strain field. *)
+		//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
+		//					inelasticStress = mE.mul(initialField);
+		//					inelasticStress.scale(aux);
+		//					elasticStress.sub(inelasticStress);
+		//				}
+		//
+		//				// (* If the initial field is a stress field. *)
+		//				if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
+		//					inelasticStress = initialField.scale2(aux);
+		//					elasticStress.sub(inelasticStress);
+		//				}
+		//			}
+		//		}
 
 		compareTwoVectors(realStress, elasticStress, print);
 
 	}
 
 	/** Verify two vector with an error margin.
-	 * @param v1 reference vector. 
+	 * @param v1 reference vector.
 	 * @param v2 test vector.
 	 * @param tol precision [unit].
 	 * @param print display on console, true or false. */
@@ -440,7 +440,7 @@ public class BEMTestsAuxiliaryClass {
 	}
 
 	/** Verify two vector with an error margin.
-	 * @param v1 reference vector. 
+	 * @param v1 reference vector.
 	 * @param v2 test vector.
 	 * @param print display on console, true or false. */
 	public static void compareTwoVectors(IVector v1, IVector v2, boolean print) {
@@ -449,7 +449,7 @@ public class BEMTestsAuxiliaryClass {
 
 
 	/** Verify two vector with an error margin.
-	 * @param v1 reference vector. 
+	 * @param v1 reference vector.
 	 * @param v2 test vector.
 	 * @param exceptions An ArrayList<Integer>.
 	 * @param print display on console, true or false. */
@@ -457,12 +457,12 @@ public class BEMTestsAuxiliaryClass {
 
 		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
 
-		double tol = 0.0;	
+		double tol = 0.0;
 		for (int i = 0; i < v1.getSize(); i++) {
 			tol += (v1.getElement(i) * v1.getElement(i) + v2.getElement(i) * v2.getElement(i)) / 2.0;
 		}
 		tol /= v1.getSize();
-		tol = Math.pow(tol, 0.5) / 1E7;		
+		tol = Math.pow(tol, 0.5) / 1E7;
 
 		for (int i = 0; i < v1.getSize(); i++) {
 			double d1 = v1.getElement(i);
@@ -476,7 +476,7 @@ public class BEMTestsAuxiliaryClass {
 	}
 
 	/** Verify two vector with an error margin.
-	 * @param d1 reference double. 
+	 * @param d1 reference double.
 	 * @param d2 test double.
 	 * @param tol precision [unit].
 	 * @param print display on console, true or false. */
@@ -499,7 +499,7 @@ public class BEMTestsAuxiliaryClass {
 
 	}
 
-	/** @param m1 reference matrix. 
+	/** @param m1 reference matrix.
 	 * @param m2 test matrix.
 	 * @param e tolerance.
 	 * @param print display on console, true or false. */

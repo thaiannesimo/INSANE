@@ -41,7 +41,7 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 	public String getLabel() {
 		return this.getClass().getSimpleName();
 	}
-	
+
 	@Override
 	public double getPoissonCoefficient(double dNu) {
 		return dNu;
@@ -51,12 +51,12 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 	public double getYoungModulus(double dE, double dNu) {
 		return dE;
 	}
-	
+
 	@Override
 	public double getLambda(double dE, double dNu) {
 		return (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 	}
-	
+
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
@@ -100,8 +100,8 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 
 		return (d);
 
-	}	
-	
+	}
+
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
@@ -153,7 +153,7 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 
 		return s;
 	}
-	
+
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(4);
@@ -163,7 +163,7 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 		vec.setElement(3, a.getElement(2, 2));
 		return vec;
 	}
-	
+
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(4, 4);
@@ -201,7 +201,7 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 
 		return c;
 	}
-	
+
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);
@@ -228,5 +228,5 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 
 		return s;
 	}
-	
+
 }

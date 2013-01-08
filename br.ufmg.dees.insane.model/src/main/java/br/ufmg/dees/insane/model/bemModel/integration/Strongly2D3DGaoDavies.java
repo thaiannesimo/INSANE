@@ -48,7 +48,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-		
+
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
@@ -65,22 +65,22 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
 		int iSingularNode = e.whichNode(cp);
-		
+
 		IVector vKroneckerDelta = new IVector(iNodesPerElem);
 		vKroneckerDelta.setElement(iSingularNode, 1);
 
 		// (* Evaluation for each sub element. *)
-		
+
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
 		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-		
+
 		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
 		while (subElementsIterator.hasNext()) {
 
 			BemElement subElement = subElementsIterator.next();
 			Shape subShape = subElement.getShape();
-			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();			
+			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();
 
 			for (int i = 0; i < gaussPoints.size(); i++) {
 
@@ -107,9 +107,9 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 				}
 			}
 		}
-		
+
 		// (* Evaluation of each outer boundary. *)
-		
+
 		int outerBoundaryShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getBoundaryShape().getNumberOfNaturalCoords();
 		IntegrationPoint.fillArrayWithIntegrationPoints(outerBoundaryShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
@@ -133,7 +133,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 					double jac = analysisModel.getJacobianTransformation(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
 					IVector outerNormal = cOuterBoundary.getNormal(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
 
-					IPoint3d cartesianGaussPoint = new IPoint3d(cOuterBoundary.getCartesianPointCoords(gaussPoint).toDoubleArray());	
+					IPoint3d cartesianGaussPoint = new IPoint3d(cOuterBoundary.getCartesianPointCoords(gaussPoint).toDoubleArray());
 
 					IVector vDistanceVector = new IVector(analysisModel.getDominion());
 					double dR = cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDistanceVector);
@@ -142,7 +142,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 					double dot = vDistanceVector.dot(outerNormal);
 					double clog = Math.log(dR);
 
-					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, outerNormal, materialvalues);				
+					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, outerNormal, materialvalues);
 					IMatrix scaledKernel = kernel.scale2(jac * gaussWeight * dot * clog);
 					coefficients.add(scaledKernel, 0, numCol * iSingularNode);
 

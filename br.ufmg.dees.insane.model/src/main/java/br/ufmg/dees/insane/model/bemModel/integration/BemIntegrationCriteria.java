@@ -38,19 +38,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since June 2012
  */
 public abstract class BemIntegrationCriteria {
-	
+
 	private ArrayList<IMatrix> integCriterion;
-	
+
 	/**
 	 * Get the gauss quadrature order for regular integration for given minimum distance and singularity order.
 	 * @param be The boundary element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param fs The fundamental solution.
 	 * @return The Gauss quadrature order.
-	 */	
+	 */
 	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs);
-	
-	/** @return The integration criterion */	
+
+	/** @return The integration criterion */
 	public ArrayList<IMatrix> getIntegCriterion() {
 		return integCriterion;
 	}

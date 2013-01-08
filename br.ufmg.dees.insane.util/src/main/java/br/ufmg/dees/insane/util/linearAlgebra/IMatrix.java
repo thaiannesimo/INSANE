@@ -724,6 +724,55 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 	
 	/**
+	 * Evaluates the multiplication of .this matrix with the given 'm1' matrix using multiple threads.
+	 * Sets the results of the multiplication to .this matrix, i.e. [ this = this * m1 ].
+	 * @param m1 the other matrix
+	 */
+	public final void mulInMultipleThreads(IMatrix m1) {
+		
+			if (this.getNumCol() != m1.getNumRow()) { throw (new MismatchedSizeException()); }
+			
+			final int n = this.getNumCol();
+			final int ti = this.getNumRow();
+			final int tj = m1.getNumCol();
+			
+			final double[][] in1 = this.getMatrix();
+			final double[][] in2 = m1.getMatrix();	
+
+			this.setMatrix(new double[ti][tj]);
+			this.setSize(ti, tj);
+
+			Thread[] threads = new Thread[ti];
+			
+			for (int i = 0; i < ti; i++) {
+				
+				final int row = i;
+				
+				threads[row] = new Thread() {
+					
+					@Override
+					public void run() {
+						for (int j = 0; j < tj; j++) {
+							for (int k = 0; k < n; k++) {
+								matrix[row][j] += in1[row][k] * in2[k][j];
+							}
+						}
+					}
+					
+				};
+				
+			}
+			
+			try {				
+				for (int i = 0; i < ti; i++) { threads[i].start(); }
+				for (int i = 0; i < ti; i++) { threads[i].join(); }				
+			} catch (Exception e) { e.printStackTrace(); }
+
+	}
+	
+
+	
+	/**
 	 * Sets the value of this matrix to the result of multiplying itself with matrix m1 (this = this
 	 *  m1).
 	 * @param m1 m1

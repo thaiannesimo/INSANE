@@ -46,13 +46,13 @@ public class Potential2D extends FundamentalSolution {
 		switch (key) {
 
 		case FundamentalSolution.U:
-			
+
 			IMatrix statU = new IMatrix(1, 1);
-			statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * matValues.get("CONDUCTIVITY")));			
-			return statU;	
+			statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * matValues.get("CONDUCTIVITY")));
+			return statU;
 
 		case FundamentalSolution.T:
-			
+
 			IMatrix statT = new IMatrix(1, 1);
 			statT.setElement(0, 0, -vNormal.dot(vDrDx) / (2.0 * Math.PI * dR));
 			return statT;
@@ -62,20 +62,20 @@ public class Potential2D extends FundamentalSolution {
 		}
 
 	}
-	
+
 	@Override
 	public IMatrix getKernelSize(int key) {
-		
+
 		IMatrix kernel = new IMatrix(0, 0);
 		switch (key) {
 		case FundamentalSolution.U: kernel.setSize(1, 1); break;
 		case FundamentalSolution.T:	kernel.setSize(1, 1); break;
 		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}		
+		}
 		return kernel;
 
 	}
-	
+
 	@Override
 	public int getKernelSingularityOrder(int key) {
 
@@ -88,7 +88,7 @@ public class Potential2D extends FundamentalSolution {
 		return kernel;
 
 	}
-	
+
 	@Override
 	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double gXi) {
 		switch (key) {
@@ -98,9 +98,9 @@ public class Potential2D extends FundamentalSolution {
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}		
+		}
 	}
-	
+
 	@Override
 	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 		switch (key) {
@@ -110,9 +110,9 @@ public class Potential2D extends FundamentalSolution {
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}		
+		}
 	}
-	
+
 	@Override
 	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
 		switch (key) {
@@ -123,7 +123,7 @@ public class Potential2D extends FundamentalSolution {
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
-		
+
 	}
 
 }

@@ -80,7 +80,7 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 	private boolean print = false;
 
-	/**  */
+	@Override
 	public void setUp() {
 
 		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
@@ -105,11 +105,11 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 		BemNode n1 = new BemNode(new IPoint3d(0, 500)); n1.setLabel("N1"); n1.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n1);
 		BemNode n2 = new BemNode(new IPoint3d(0, 250)); n2.setLabel("N2"); n2.setNodeValues(Node.RESTRAINTS, bpvtt); model.add(n2);
-		BemNode n3 = new BemNode(new IPoint3d(0, 0)); n3.setLabel("N3"); n3.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n3);		
-		BemNode n4 = new BemNode(new IPoint3d(500, 0)); n4.setLabel("N4"); n4.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n4);		
+		BemNode n3 = new BemNode(new IPoint3d(0, 0)); n3.setLabel("N3"); n3.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n3);
+		BemNode n4 = new BemNode(new IPoint3d(500, 0)); n4.setLabel("N4"); n4.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n4);
 		BemNode n5 = new BemNode(new IPoint3d(1000, 0)); n5.setLabel("N5"); n5.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n5);
 		BemNode n6 = new BemNode(new IPoint3d(1000, 250)); n6.setLabel("N6"); n6.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n6);
-		BemNode n7 = new BemNode(new IPoint3d(1000, 500)); n7.setLabel("N7"); n7.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n7);		
+		BemNode n7 = new BemNode(new IPoint3d(1000, 500)); n7.setLabel("N7"); n7.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n7);
 		BemNode n8 = new BemNode(new IPoint3d(500, 500)); n8.setLabel("N8"); n8.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n8);
 
 		BemNode niL1 = new BemNode(new IPoint3d(750, 375)); niL1.setLabel("NiL1"); niL1.setInternal(true); niL1.setActive(false); model.add(niL1);
@@ -150,9 +150,9 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 		Shape shapeU1 = new BU1();
 		Shape shapeL2 = new BL2();
-		Shape shapeL3 = new BL3();		
+		Shape shapeL3 = new BL3();
 		Shape shapeQ4 = new BQ4();
-		Shape shapeQ8 = new BQ8();					
+		Shape shapeQ8 = new BQ8();
 
 		model.add(m);
 		model.add(cm);
@@ -174,22 +174,22 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 		BemElement cellP1 = new BemElement(); cellP1.setLabel("cellP1"); cellP1.addNode(niL1); cellP1.setInternal(true); model.add(cellP1);
 		BemElement cellP2 = new BemElement(); cellP2.setLabel("cellP2"); cellP2.addNode(niL2); cellP2.setInternal(true); model.add(cellP2);
-		BemElement cellP3 = new BemElement(); cellP3.setLabel("cellP3"); cellP3.addNode(niL3); cellP3.setInternal(true); model.add(cellP3);		
+		BemElement cellP3 = new BemElement(); cellP3.setLabel("cellP3"); cellP3.addNode(niL3); cellP3.setInternal(true); model.add(cellP3);
 		BemElement cellLL1 = new BemElement(); cellLL1.setLabel("cellLL1"); cellLL1.addNode(niL4); cellLL1.addNode(niL5); cellLL1.setInternal(true); model.add(cellLL1);
-		BemElement cellLL2 = new BemElement(); cellLL2.setLabel("cellLL2"); cellLL2.addNode(niL6); cellLL2.addNode(niL7); cellLL2.setInternal(true); model.add(cellLL2);		
+		BemElement cellLL2 = new BemElement(); cellLL2.setLabel("cellLL2"); cellLL2.addNode(niL6); cellLL2.addNode(niL7); cellLL2.setInternal(true); model.add(cellLL2);
 		BemElement cellLQ1 = new BemElement(); cellLQ1.setLabel("cellLQ1"); cellLQ1.addNode(niL8); cellLQ1.addNode(niL9); cellLQ1.addNode(niL10); cellLQ1.setInternal(true); model.add(cellLQ1);
-		BemElement cellLQ2 = new BemElement(); cellLQ2.setLabel("cellLQ2"); cellLQ2.addNode(niL11); cellLQ2.addNode(niL12); cellLQ2.addNode(niL13); cellLQ2.setInternal(true); model.add(cellLQ2);		
-		BemElement cellQL1 = new BemElement(); cellQL1.setLabel("cellQL1"); cellQL1.addNode(niL14); cellQL1.addNode(niL15); cellQL1.addNode(niL16); cellQL1.addNode(niL17); cellQL1.setInternal(true); model.add(cellQL1);		
+		BemElement cellLQ2 = new BemElement(); cellLQ2.setLabel("cellLQ2"); cellLQ2.addNode(niL11); cellLQ2.addNode(niL12); cellLQ2.addNode(niL13); cellLQ2.setInternal(true); model.add(cellLQ2);
+		BemElement cellQL1 = new BemElement(); cellQL1.setLabel("cellQL1"); cellQL1.addNode(niL14); cellQL1.addNode(niL15); cellQL1.addNode(niL16); cellQL1.addNode(niL17); cellQL1.setInternal(true); model.add(cellQL1);
 		BemElement cellQQ1 = new BemElement(); cellQQ1.setLabel("cellQQ1"); cellQQ1.addNode(niL18); cellQQ1.addNode(niL19); cellQQ1.addNode(niL20); cellQQ1.addNode(niL21); cellQQ1.addNode(niL22); cellQQ1.addNode(niL23); cellQQ1.addNode(niL24); cellQQ1.addNode(niL25); cellQQ1.setInternal(true); model.add(cellQQ1);
 
 		cellP1.setShape(shapeU1);
 		cellP2.setShape(shapeU1);
-		cellP3.setShape(shapeU1);		
+		cellP3.setShape(shapeU1);
 		cellLL1.setShape(shapeL2);
-		cellLL2.setShape(shapeL2);		
+		cellLL2.setShape(shapeL2);
 		cellLQ1.setShape(shapeL3);
-		cellLQ2.setShape(shapeL3);		
-		cellQL1.setShape(shapeQ4);		
+		cellLQ2.setShape(shapeL3);
+		cellQL1.setShape(shapeQ4);
 		cellQQ1.setShape(shapeQ8);
 
 		// ------------------------------------
@@ -202,8 +202,6 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 			be.setProblemDriver(problemDriver);
 			model.getElementsList().get(i).setAnalysisModel(am);
 
-			be.setActive(true);
-
 			if (!be.isInternal()) { be.setShape(shapeL3); }
 
 			for (int j = 0; j < be.getIncidence().size(); j++) {
@@ -211,7 +209,7 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 				if (e == "E2" || e == "E3" || e == "E4") {
 
 					HashMap<String, Object> hash = new HashMap<String, Object>();
-					hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtt);	
+					hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtt);
 					be.getIncidence().get(j).setElementNodeValues(hash);
 
 				} else if (e == "E1") {
@@ -222,11 +220,11 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 						be.getIncidence().get(j).setElementNodeValues(hash);
 					} else {
 						HashMap<String, Object> hash = new HashMap<String, Object>();
-						hash.put(ElementNode.TRACTION_PRESCRIBED, bpvff);	
+						hash.put(ElementNode.TRACTION_PRESCRIBED, bpvff);
 						be.getIncidence().get(j).setElementNodeValues(hash);
 					}
 
-				}				
+				}
 			}
 		}
 
@@ -263,14 +261,14 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 		model.add(loadComb);
 
 		// ------------------------------------
-		
+
 		DoublePointValues vbodyForces1 = new DoublePointValues(); vbodyForces1.addPointValue(-1e6 / 6.0); vbodyForces1.addPointValue(0.0);
 		DoublePointValues vbodyForces2m = new DoublePointValues(); vbodyForces2m.addPointValue(-1e4 / 6.0); vbodyForces2m.addPointValue(0.0);
 		DoublePointValues vbodyForces2p = new DoublePointValues(); vbodyForces2p.addPointValue(+1e4 / 6.0); vbodyForces2p.addPointValue(0.0);
 		DoublePointValues vbodyForces3m = new DoublePointValues(); vbodyForces3m.addPointValue(-125.0); vbodyForces3m.addPointValue(0.0);
 		DoublePointValues vbodyForces3p = new DoublePointValues(); vbodyForces3p.addPointValue(+125.0); vbodyForces3p.addPointValue(0.0);
-		
-		HashMap<String, DoublePointValues> vbodyForcesCellssMap = new HashMap<String, DoublePointValues>();		
+
+		HashMap<String, DoublePointValues> vbodyForcesCellssMap = new HashMap<String, DoublePointValues>();
 		vbodyForcesCellssMap.put("cellP1", vbodyForces1);
 		vbodyForcesCellssMap.put("cellP2", vbodyForces1);
 		vbodyForcesCellssMap.put("cellP3", vbodyForces1);
@@ -280,8 +278,8 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 		vbodyForcesCellssMap.put("cellLQ2", vbodyForces2m);
 		vbodyForcesCellssMap.put("cellQL1", vbodyForces3p);
 		vbodyForcesCellssMap.put("cellQQ1", vbodyForces3m);
-		BEMTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);		
-		
+		BEMTestsAuxiliaryClass.applyConstantDomainFieldOverCell(vbodyForcesCellssMap, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+
 		// ------------------------------------
 
 		problemDriver.setFundamentalSolution(fs);
@@ -295,7 +293,7 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 	/**  */
 	public void testAssemble1() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -304,7 +302,7 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-		model.addBoundarySolutionOnNodes(eSRBoundarySolution);
+		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
 		if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print)); }
 

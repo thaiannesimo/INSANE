@@ -45,7 +45,7 @@ public class BemSolidElasticity extends BemSolid {
 	public String getLabel() {
 		return this.getClass().getSimpleName();
 	}
-	
+
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
@@ -195,7 +195,7 @@ public class BemSolidElasticity extends BemSolid {
 
 		}
 
-		return mBkmia;		
+		return mBkmia;
 	}
 
 	@Override
@@ -268,7 +268,7 @@ public class BemSolidElasticity extends BemSolid {
 		coefficients.setElement(5, 7, dMi);
 		coefficients.setElement(5, 8, 0.0);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -337,7 +337,7 @@ public class BemSolidElasticity extends BemSolid {
 		coefficients.setElement(5, 7, 0.5);
 		coefficients.setElement(5, 8, 0.0);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -380,7 +380,7 @@ public class BemSolidElasticity extends BemSolid {
 		coefficients.setElement(2, 7, dx2);
 		coefficients.setElement(2, 8, dx3);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -414,7 +414,7 @@ public class BemSolidElasticity extends BemSolid {
 		coefficients.setElement(2, 4, dn1);
 		coefficients.setElement(2, 5, dn2);
 
-		return coefficients;		
+		return coefficients;
 
 	}
 
@@ -449,6 +449,7 @@ public class BemSolidElasticity extends BemSolid {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(6, 6);
 
@@ -491,6 +492,7 @@ public class BemSolidElasticity extends BemSolid {
 
 
 	/** {@inheritDoc} */
+	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 
 		IMatrix s = new IMatrix(6, 6);
@@ -543,6 +545,7 @@ public class BemSolidElasticity extends BemSolid {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
 
@@ -566,7 +569,7 @@ public class BemSolidElasticity extends BemSolid {
 		double ay = vxy + vxz * vzy;
 		double az = vxz + vyz * vxy;
 
-		double bx = vyx + vyz * vzx; 
+		double bx = vyx + vyz * vzx;
 		double by = 1.0 - vxz * vzx;
 		double bz = vyz + vxz * vyx;
 
@@ -599,6 +602,7 @@ public class BemSolidElasticity extends BemSolid {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 
@@ -650,6 +654,7 @@ public class BemSolidElasticity extends BemSolid {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
 
@@ -702,12 +707,14 @@ public class BemSolidElasticity extends BemSolid {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		// TODO Auto-generated method stub				
+		// TODO Auto-generated method stub
 		return s;
 	}
 
 	/** {@inheritDoc}*/
+	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return e;

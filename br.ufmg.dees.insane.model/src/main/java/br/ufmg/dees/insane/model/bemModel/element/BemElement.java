@@ -98,11 +98,14 @@ public class BemElement extends ParametricElement {
 	// --------------------------------------------------------------------
 
 	private boolean internal = false;
-	private boolean active = false;
+	private boolean active = true;
 
 	// --------------------------------------------------------------------
 
-	private String fieldLabel;	
+	// (* If the element is not to be used as an element to approximate
+	// a non-linear analysis 'initial field' must be explicitly specified. *)
+
+	private String fieldLabel = BemElement.INITIAL_FIELD;
 
 	// (* Possible internal field labels. *)
 
@@ -124,11 +127,11 @@ public class BemElement extends ParametricElement {
 	// --------------------------------------------------------------------
 
 	/** Get if this element is internal or not.
-	 *  @return This element internal status (true/false). */	
+	 *  @return This element internal status (true/false). */
 	public boolean isInternal() { return internal; }
 
 	/** Set this element internal status (true/false).
-	 *  @param internal The boolean value to be set. */	
+	 *  @param internal The boolean value to be set. */
 	public void setInternal(boolean internal) { this.internal = internal; }
 
 	/** Get if this element is active-to-be-taken-into-account or not.
@@ -137,20 +140,20 @@ public class BemElement extends ParametricElement {
 
 	/** Set this element active-to-be-taken-into-account status (true/false).
 	 * *  @param internal The boolean value to be set. */
-	public void setActive(boolean internal) { this.active = internal; }
+	public void setActive(boolean internal) { active = internal; }
 
 	// --------------------------------------------------------------------
 
 	/** Init for a internal elements. */
 	public void setElementPrescribedConditionsOnMapElementNodesMap() {
 
-		if (this.isActive()) {	
+		if (isActive()) {
 
-			if (!this.isInternal()) {
+			if (!isInternal()) {
 
-				for (int i = 0; i < this.getIncidence().size(); i++) {
+				for (int i = 0; i < getIncidence().size(); i++) {
 
-					ElementNode elmnode = this.getIncidence().get(i);
+					ElementNode elmnode = getIncidence().get(i);
 					BemNode node = (BemNode) elmnode.getNode();
 
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
@@ -173,11 +176,11 @@ public class BemElement extends ParametricElement {
 				}
 			}
 
-			if (this.isInternal()) {
+			if (isInternal()) {
 
-				for (int i = 0; i < this.getIncidence().size(); i++) {
+				for (int i = 0; i < getIncidence().size(); i++) {
 
-					ElementNode elmnode = this.getIncidence().get(i);
+					ElementNode elmnode = getIncidence().get(i);
 
 					elmnode.getElementNodeValues().put(fieldLabel, new DoublePointValues());
 
@@ -207,7 +210,7 @@ public class BemElement extends ParametricElement {
 		// So mind to erased unwanted fields in the BemNode map. *)
 
 		ArrayList<Double> dpv = null;
-		if (elmnode.getElementNodeValues().containsKey(fieldLabel)) {			
+		if (elmnode.getElementNodeValues().containsKey(fieldLabel)) {
 			dpv = elmnode.getElementNodeValues(fieldLabel).getDoublePointValue();
 		} else if (elmnode.getNode().getNodeValues().containsKey(fieldLabel)) {
 			dpv = elmnode.getNode().getNodeValues(fieldLabel).getDoublePointValue();
@@ -219,39 +222,39 @@ public class BemElement extends ParametricElement {
 
 	// --------------------------------------------------------------------
 
-	/** {@inheritDoc} */
+	@Override
 	public void init() {
 
-		if (this.isActive()) {
-			if (!this.isInternal()) {
+		if (isActive()) {
+			if (!isInternal()) {
 
 				// (* Boundary Element *)
 
-				int nSize = this.getAnalysisModel().getDOFLabels().getSize();
-				for (int n = 0; n < this.getIncidence().size(); n++) {
+				int nSize = getAnalysisModel().getDOFLabels().getSize();
+				for (int n = 0; n < getIncidence().size(); n++) {
 					DoublePointValues dualVar = new DoublePointValues();
 					IntPointValues equations = new IntPointValues();
 					for (int k = 0; k < nSize; k++) {
 						dualVar.addPointValue(0.0);
 						equations.addPointValue(0);
 					}
-					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);
+					getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
+					getIncidence().get(n).getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);
 				}
 			} else {
 
 				// (* Internal Element *)
 
 				int nSize = getNumberOfEquationsForInternalElementNodes();
-				for (int n = 0; n < this.getIncidence().size(); n++) {			
+				for (int n = 0; n < getIncidence().size(); n++) {
 					IntPointValues equations = new IntPointValues();
-					IntPointValues divEquations = new IntPointValues();			
+					IntPointValues divEquations = new IntPointValues();
 					for (int k = 0; k < nSize; k++) {
 						equations.addPointValue(0);
 						divEquations.addPointValue(0);
-					}			
-					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-					this.getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);			
+					}
+					getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
+					getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);
 				}
 			}
 		}
@@ -275,18 +278,18 @@ public class BemElement extends ParametricElement {
 			getSecondBieKernelsForIntegration(cp, bieKernels, bieKernelsSingularIntegrators);
 		}
 
-		((BemProblemDriver) this.getProblemDriver()).getC(this, cp, coefficients, bieKernels, bieKernelsSingularIntegrators);
+		((BemProblemDriver) getProblemDriver()).getC(this, cp, coefficients, bieKernels, bieKernelsSingularIntegrators);
 
 	}
-	
+
 	/**@param cp The collocation node.
 	 * @param bieKernels A HashMap<String, int[]> with the kernels to be integrated.
 	 * @param bieKernelsSingularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
 	private void getFirstBieKernelsForIntegration(BemNode cp, HashMap<String, int[]> bieKernels, HashMap<String, BemIntegrator> bieKernelsSingularIntegrators) {
 
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 
-		if (!this.isInternal()) {
+		if (!isInternal()) {
 
 			// (* Boundary Element *)
 
@@ -298,9 +301,9 @@ public class BemElement extends ParametricElement {
 			bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.FIRST_KERNEL, BemIntegrator.createInstance(pd.getFirstBieFirstFundSol(), this));
 
 			if (formulation.equals(BemProblemDriver.CLASSICAL)) {
-				
+
 				bieKernelsSingularIntegrators.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, BemIntegrator.createInstance(pd.getFirstBieSecondFundSol(), this));
-				
+
 			}
 
 			if (formulation.equals(BemProblemDriver.SELFREGULAR)) {
@@ -323,19 +326,19 @@ public class BemElement extends ParametricElement {
 
 		}
 	}
-	
+
 	/**@param cp The collocation node.
 	 * @param bieKernels A HashMap<String, int[]> with the kernels to be integrated.
 	 * @param bieKernelsSingularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
 	private void getSecondBieKernelsForIntegration(BemNode cp, HashMap<String, int[]> bieKernels, HashMap<String, BemIntegrator> bieKernelsSingularIntegrators) {
 
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 		String formulation = pd.getSecondBIEFormulationKey(cp);
 
 		String secondBIE = pd.getSecondBieKey();
 		if (secondBIE != null && !secondBIE.equals(BemProblemDriver.NONE)) {
 
-			if (!this.isInternal()) {
+			if (!isInternal()) {
 
 				// ----------------------
 				// (* Boundary Element *)
@@ -345,7 +348,7 @@ public class BemElement extends ParametricElement {
 
 					bieKernels.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new int[] {pd.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 					bieKernels.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-					
+
 					bieKernelsSingularIntegrators.put(BemElement.SECOND_BIE + BemElement.FIRST_KERNEL, new BemRegularIntegrator());
 					bieKernelsSingularIntegrators.put(BemElement.SECOND_BIE + BemElement.SECOND_KERNEL, new BemRegularIntegrator());
 
@@ -356,7 +359,7 @@ public class BemElement extends ParametricElement {
 					bieKernels.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
 					bieKernels.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {pd.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
 					bieKernels.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {pd.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
-					
+
 					bieKernelsSingularIntegrators.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new BemRegularIntegrator());
 					bieKernelsSingularIntegrators.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new BemRegularIntegrator());
 					bieKernelsSingularIntegrators.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new BemRegularIntegrator());
@@ -379,7 +382,7 @@ public class BemElement extends ParametricElement {
 			}
 		}
 	}
-	
+
 	// --------------------------------------------------------------------
 
 	/** Gets the first BIE fundamental solution key for the current field.
@@ -396,7 +399,7 @@ public class BemElement extends ParametricElement {
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.E; }
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.R; }
 		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) { return FundamentalSolution.E; }
 			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) { return FundamentalSolution.R; }
 		}
@@ -409,7 +412,7 @@ public class BemElement extends ParametricElement {
 	 * @return The second BIE fundamental solution key for the current field. */
 	private int getSecondBIEInternalElementFundamentalSolution() {
 
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+		BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.D; }
@@ -439,8 +442,8 @@ public class BemElement extends ParametricElement {
 	 * @return The second BIE free term fundamental solution key for the current field. */
 	public int getSecondBIEInternalElementFreeTerm() {
 
-		String secondBIE = ((BemProblemDriver) this.getProblemDriver()).getSecondBieKey();
-		
+		String secondBIE = ((BemProblemDriver) getProblemDriver()).getSecondBieKey();
+
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
 			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.F; }
 			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.FE; }
@@ -448,9 +451,9 @@ public class BemElement extends ParametricElement {
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
 			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.H; }
 			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.HE; }
-		}		
+		}
 		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
 				if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return FundamentalSolution.F; }
 				if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return FundamentalSolution.FE; }
@@ -469,24 +472,24 @@ public class BemElement extends ParametricElement {
 	public int getNumberOfEquationsForInternalElementNodes() {
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getDOFLabels().getSize();
+			return getAnalysisModel().getDOFLabels().getSize();
 		}
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getNumberOfDualInternalVariables();
+			return getAnalysisModel().getNumberOfDualInternalVariables();
 		}
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
-			return this.getAnalysisModel().getNumberOfInternalVariables();
+			return getAnalysisModel().getNumberOfInternalVariables();
 		}
 
 		if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {
-			BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
+			BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 			if (pd.getInitialFieldLabel().equals(Degeneration.DIVAR)) {
-				return this.getAnalysisModel().getNumberOfDualInternalVariables();
+				return getAnalysisModel().getNumberOfDualInternalVariables();
 			}
 			if (pd.getInitialFieldLabel().equals(Degeneration.IVAR)) {
-				return this.getAnalysisModel().getNumberOfInternalVariables();
+				return getAnalysisModel().getNumberOfInternalVariables();
 			}
 		}
 
@@ -497,15 +500,15 @@ public class BemElement extends ParametricElement {
 	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
 	 * @param n A BemNode.
 	 * @param vNormal Outward normal.
-	 * @return The correspondent matrix. */ 	
+	 * @return The correspondent matrix. */
 	public IMatrix getInternalElementContributionToRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal) {
 
 		Material m = n.getDgn().getMaterial();
-		BemAnalysisModel am = (BemAnalysisModel) this.getAnalysisModel();
-		BemProblemDriver pd = (BemProblemDriver) this.getProblemDriver();
-		
+		BemAnalysisModel am = (BemAnalysisModel) getAnalysisModel();
+		BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
+
 		String secondBIE = pd.getSecondBieKey();
-		String initialField = pd.getInitialFieldLabel();		
+		String initialField = pd.getInitialFieldLabel();
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && initialField.equals(Degeneration.DIVAR))) {
 			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStressTerms(vNormal, m.getPs()); }
@@ -514,7 +517,7 @@ public class BemElement extends ParametricElement {
 
 		if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD) || (fieldLabel.equals(BemElement.INITIAL_FIELD) && initialField.equals(Degeneration.IVAR))) {
 			if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) { return am.getStressRecoveryInitialStrainTerms(vNormal, m.getPs()); }
-			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, m.getPs()); }			
+			if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE)) { return am.getStrainRecoveryInitialStrainTerms(vNormal, m.getPs()); }
 		}
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
@@ -526,7 +529,7 @@ public class BemElement extends ParametricElement {
 	/** Initializes the lambda values considering the element to be continuous, i.e. lambda values = 1.0. */
 	public void initDefaultLambdaValues() {
 
-		Shape shape = this.getShape();
+		Shape shape = getShape();
 
 		if (this.getElementValues().get(Element.LAMBDA) == null) {
 			double[] lb = null;
@@ -551,15 +554,15 @@ public class BemElement extends ParametricElement {
 		return (double []) this.getElementValues(Element.LAMBDA);
 	}
 
-	/** Evaluate the minimum distance between this element and the given node. 
+	/** Evaluate the minimum distance between this element and the given node.
 	 * @param node A node.
 	 * @return The smallest distance between this element and the given node. */
 	public double getMinDistance(Node node) {
 
-		int iDim = this.getShape().getNumberOfNaturalCoords();
+		int iDim = getShape().getNumberOfNaturalCoords();
 
 		//System.out.println("\n\n" + node.getLabel() + "-" + this.getLabel());
-		double[] naturalGaussCoords = new double[iDim];		
+		double[] naturalGaussCoords = new double[iDim];
 		IPoint3d cartesianGaussPoint = new IPoint3d(this.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 		double dR1 = node.getPoint().distance(cartesianGaussPoint);
@@ -576,7 +579,7 @@ public class BemElement extends ParametricElement {
 
 		if (ratio == dL.getSize()) {
 			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.NOT.needed");
-			return (dR1 - dL.getElement(0) / 2);			
+			return (dR1 - dL.getElement(0) / 2);
 		} else {
 			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.needed");
 			return 0.0;
@@ -587,44 +590,44 @@ public class BemElement extends ParametricElement {
 	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
 	 * @param point the given natural coords.
 	 * @return A IVector containing the respective Cartesian coordinates.
-	 * @param lb The shift parameter. */ 
+	 * @param lb The shift parameter. */
 	public IVector getCartesianPointCoords(double[] point, double [] lb) {
-		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
+		IMatrix matrixN = getAnalysisModel().getGeometricOperator(getShape().getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
-		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+		pointCoords.mul(matrixN, getCartesianNodalCoordsVector());
 		return pointCoords;
 	}
 
 	/** Get the value of the outward normal of the boundary of the corresponding BemNode considering this element.
 	 * @param n A BemNode
-	 * @return A IVector containing the values of the outward normal. */ 
-	public IVector getNodeNormal(BemNode n) {	
+	 * @return A IVector containing the values of the outward normal. */
+	public IVector getNodeNormal(BemNode n) {
 
 		int loc = whichNode(n);
 
-		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();		
-		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];		
+		IMatrix nodalnaturalCoords = getShape().getNaturalNodalCoords();
+		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];
 		for (int i = 0; i < naturalCoords.length; i++) {
 			naturalCoords [i] = nodalnaturalCoords.getElement(i, loc);
-		}	
+		}
 
-		double[] lb = this.getShiftLambda();
+		double[] lb = getShiftLambda();
 
-		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
+		IMatrix cartesianNodalCoordsMatrix = getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 
-		return this.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		return getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 	}
 
 	/** Get the value of the outward normal.
 	 * @param derivedShapeFunction The derivative of the shape function at the desired point.
 	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
-	 * @return A IVector containing the values of the outward normal. */ 
+	 * @return A IVector containing the values of the outward normal. */
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
 
-		int numNaturalCoords = this.getShape().getNumberOfNaturalCoords();
-		int dominion = this.getAnalysisModel().getDominion();
+		int numNaturalCoords = getShape().getNumberOfNaturalCoords();
+		int dominion = getAnalysisModel().getDominion();
 
 		switch (numNaturalCoords) {
 
@@ -669,7 +672,7 @@ public class BemElement extends ParametricElement {
 			case 3: return new IVector(3);
 			default: throw new UnsupportedOperationException("\nUndefined dominion for outward normal evaluation. \n\n");
 			}
-		default:  throw new UnsupportedOperationException("\nUndefined number of natural coordinates for outward normal evaluation. \n\n");			
+		default:  throw new UnsupportedOperationException("\nUndefined number of natural coordinates for outward normal evaluation. \n\n");
 		}
 
 	}
@@ -677,7 +680,7 @@ public class BemElement extends ParametricElement {
 	/** Get the angle between the outward normal of the boundary of the corresponding BemNode considering  the elements given.
 	 * @param n A BemNode.
 	 * @param elements A ArrayList with BemElement.
-	 * @return A IVector containing the values of the outward normal. */ 
+	 * @return A IVector containing the values of the outward normal. */
 	public double getAngleBetweenElementsOutwardNormalVectors(BemNode n, ArrayList<BemElement> elements) {
 
 		double dTheta = 0.0;
@@ -716,9 +719,9 @@ public class BemElement extends ParametricElement {
 	public IVector getDisplacementGradient(BemNode nbn) {
 
 		int iDoF = nbn.getNumberOfDegreesOfFreedom();
-		ElementNode nbnElementNode = this.getIncidence().get(this.whichNode(nbn));
+		ElementNode nbnElementNode = getIncidence().get(whichNode(nbn));
 
-		HashMap<String, IMatrix> displacementGradientMatrices = this.getDisplacementGradientMatrices(nbn);
+		HashMap<String, IMatrix> displacementGradientMatrices = getDisplacementGradientMatrices(nbn);
 		IMatrix mAij = displacementGradientMatrices.get(BemElement.GRADIENT_A);
 		IMatrix mBija = displacementGradientMatrices.get(BemElement.GRADIENT_B);
 
@@ -731,11 +734,11 @@ public class BemElement extends ParametricElement {
 				double dtj = nbnElementNode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(j);
 				dGrad.addElement(i, dAij * dtj);
 
-				for (int alpha = 0; alpha < this.getShape().getNumberOfNodes(); alpha++) {
+				for (int alpha = 0; alpha < getShape().getNumberOfNodes(); alpha++) {
 
 					double dBija = mBija.getElement(i, iDoF * alpha + j);
-					double duja = this.getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
-					dGrad.addElement(i, dBija * duja);	
+					double duja = getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+					dGrad.addElement(i, dBija * duja);
 
 				}
 			}
@@ -751,22 +754,22 @@ public class BemElement extends ParametricElement {
 	public HashMap<String, IMatrix> getDisplacementGradientMatrices(BemNode nbn) {
 
 		int iDoF = nbn.getNumberOfDegreesOfFreedom();
-		int loc = this.whichNode(nbn);
-		int iNodesPerElem = this.getShape().getNumberOfNodes();
+		int loc = whichNode(nbn);
+		int iNodesPerElem = getShape().getNumberOfNodes();
 
-		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
+		BemAnalysisModel analysisModel = (BemAnalysisModel) getAnalysisModel();
 		HashMap<String, Double> matValues = nbn.getDgn().getMaterial().getMaterialValues();
 
-		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();		
-		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];		
+		IMatrix nodalnaturalCoords = getShape().getNaturalNodalCoords();
+		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];
 		for (int i = 0; i < naturalCoords.length; i++) {
 			naturalCoords [i] = nodalnaturalCoords.getElement(i, loc);
-		}	
+		}
 
-		double[] lb = this.getShiftLambda();		
-		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
-		IVector normal = this.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		double[] lb = getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
+		IVector normal = getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 		IMatrix mAkmi = analysisModel.getDisplacementGradientAMatrix(matValues);
 		IMatrix mBkmia = analysisModel.getDisplacementGradientBMatrix(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -774,7 +777,7 @@ public class BemElement extends ParametricElement {
 		IMatrix mLij = analysisModel.getLocalSystemRotationLMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix, normal);
 
 		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol());
-		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());		
+		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());
 
 		for (int r = 0; r < iDoF; r++) {
 			for (int s = 0; s < iDoF; s++) {
@@ -813,13 +816,13 @@ public class BemElement extends ParametricElement {
 	/** Get the value of the tractions of the boundary of the corresponding BemNode considering this element.
 	 * @param n A BemNode
 	 * @return A IVector containing the values of the tractions. */
-	public IVector getNodeTraction(BemNode n) {		
+	public IVector getNodeTraction(BemNode n) {
 		int iDoF = n.getNumberOfDegreesOfFreedom();
-		int loc = whichNode(n);		
-		IVector vTractions = new IVector(iDoF);				
-		for (int i = 0; i < iDoF; i++) {					
-			vTractions.setElement(i, this.getIncidence().get(loc).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(i));					
-		}			
+		int loc = whichNode(n);
+		IVector vTractions = new IVector(iDoF);
+		for (int i = 0; i < iDoF; i++) {
+			vTractions.setElement(i, getIncidence().get(loc).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(i));
+		}
 
 		return vTractions;
 
@@ -829,27 +832,27 @@ public class BemElement extends ParametricElement {
 	 * @return The length of this element. */
 	public IVector getElementLength() {
 
-		if (this.getShape() instanceof BU1) {
+		if (getShape() instanceof BU1) {
 
 			IVector vLength = new IVector(1);
 			vLength.setElement(0, 0);
 			return vLength;
 
-		} else if (this.getShape() instanceof BL2) {
+		} else if (getShape() instanceof BL2) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof BL3) {
+		} else if (getShape() instanceof BL3) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof BQ4) {
+		} else if (getShape() instanceof BQ4) {
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -876,7 +879,7 @@ public class BemElement extends ParametricElement {
 
 			return vLength;
 
-		} else if (this.getShape() instanceof T3) {
+		} else if (getShape() instanceof T3) {
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -904,7 +907,7 @@ public class BemElement extends ParametricElement {
 
 			return vLength;
 
-		} else if (this.getShape() instanceof BQ8) {			
+		} else if (getShape() instanceof BQ8) {
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -939,109 +942,82 @@ public class BemElement extends ParametricElement {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getNodalPointInternalVariables() {
 
-		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
-		int iNoInc = this.getIncidence().size();		
-
-		IMatrix nodalInternalVar = new IMatrix(iNoDIV, iNoInc);
-
-		for (int i = 0; i < iNoInc; i++) {
-
-			ElementNode elementNode = this.getIncidence().get(i);
-			BemNode node = (BemNode) elementNode.getNode();
-
-			IVector nodalInternalVariables = new IVector(iNoDIV);
+		int iNoIV = getAnalysisModel().getNumberOfInternalVariables();
+		IMatrix nodalInternalVar = new IMatrix(iNoIV, getIncidence().size());
+		for (int i = 0; i < getIncidence().size(); i++) {
+			BemNode node = (BemNode) getIncidence().get(i).getNode();
+			IVector nodalInternalVariables = new IVector(iNoIV);
 			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
 				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
 			}
-
-			for (int j = 0; j < iNoDIV; j++) {
-				double value = nodalInternalVariables.getElement(j);
-				nodalInternalVar.setElement(j, i, value);				
+			for (int j = 0; j < iNoIV; j++) {
+				nodalInternalVar.setElement(j, i, nodalInternalVariables.getElement(j));
 			}
 		}
-
 		return nodalInternalVar;
+
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getNodalPointDualInternalVariables() throws Exception {
 
-		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
-		int iNoInc = this.getIncidence().size();		
-
-		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, iNoInc);
-
-		for (int i = 0; i < iNoInc; i++) {
-
-			ElementNode elementNode = this.getIncidence().get(i);
-			BemNode node = (BemNode) elementNode.getNode();
-
+		int iNoDIV = getAnalysisModel().getNumberOfDualInternalVariables();
+		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, getIncidence().size());
+		for (int i = 0; i < getIncidence().size(); i++) {
+			BemNode node = (BemNode) getIncidence().get(i).getNode();
 			IVector nodalDualInternalVariables = new IVector(iNoDIV);
 			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
 				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
 			}
-
 			for (int j = 0; j < iNoDIV; j++) {
-				double value = nodalDualInternalVariables.getElement(j);
-				nodalDualInternalVar.setElement(j, i, value);				
+				nodalDualInternalVar.setElement(j, i, nodalDualInternalVariables.getElement(j));
 			}
 		}
-
 		return nodalDualInternalVar;
+
+	}
+
+	@Override
+	public IMatrix getExtrapolatedNodalPointDamageVariables() {
+
+		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+		IMatrix damageVariables = new IMatrix(numRows, getIncidence().size());
+		for (int i = 0; i < getIncidence().size(); i++) {
+			BemNode node = (BemNode) getIncidence().get(i).getNode();
+			Degeneration dg = node.getDgn();
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+			for (int j = 0; j < iv.getSize(); j++) {
+				damageVariables.setElement(j, i, iv.getElement(j));
+			}
+		}
+		return damageVariables;
+
 	}
 
 
-
-	/** {@inheritDoc} */
-	public void addDegeneration(Degeneration dg) {
-		this.getDegenerations().add(dg);		
-	}
-
-	/** {@inheritDoc} */
-	public void initDegenerations() {
-		// TODO Auto-generated method stub		
-	}
-
-	/** {@inheritDoc} */
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public double getElmCoefficient() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	public boolean isCombinable(AnalysisModel a) {
-		// TODO Auto-generated method stub
-		return false;
-	}
 
 	/** Instantiate an array of elements corresponding to the boundaries of this element.
 	 * @return An array list of elements. */
 	public ArrayList<BemElement> instanciateElementBoundaries() {
 
-		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();		
+		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();
 
-		assert (this.getShape() instanceof SubElementable);
-		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getBoundariesNodesNumbers();
+		assert (getShape() instanceof SubElementable);
+		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) getShape()).getBoundariesNodesNumbers();
 
 		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
-		while (nodesIterator.hasNext()) {					
+		while (nodesIterator.hasNext()) {
 
 			ArrayList<Integer> nodes = nodesIterator.next();
 			BemElement be = new BemElement();
-			be.setShape(((SubElementable) this.getShape()).getBoundaryShape());			
+			be.setShape(((SubElementable) getShape()).getBoundaryShape());
 
 			for (int i = 0; i < nodes.size(); i++) {
-				be.addNode(this.getIncidence().get(nodes.get(i) - 1).getNode());
+				be.addNode(getIncidence().get(nodes.get(i) - 1).getNode());
 			}
 
 			be.setAnalysisModel(getAnalysisModel());
@@ -1061,23 +1037,23 @@ public class BemElement extends ParametricElement {
 	 * @return An array list of sub-elements. */
 	public ArrayList<BemElement> instanciateSubElements(int n, IMatrix coords) {
 
-		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();		
+		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
 
-		assert (this.getShape() instanceof SubElementable);
-		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getSubElementsNodesNumbers(n + 1);
+		assert (getShape() instanceof SubElementable);
+		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) getShape()).getSubElementsNodesNumbers(n + 1);
 
 		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
-		while (nodesIterator.hasNext()) {					
+		while (nodesIterator.hasNext()) {
 
 			ArrayList<Integer> nodes = nodesIterator.next();
 			BemElement be = new BemElement();
-			be.setShape(((SubElementable) this.getShape()).getSubElementShape());						
+			be.setShape(((SubElementable) getShape()).getSubElementShape());
 
 			for (int i = 0; i < nodes.size(); i++) {
 				be.addNode(new Node(new IPoint3d(coords.getColumn(nodes.get(i) - 1).toDoubleArray())));
 			}
 
-			be.setInternal(this.isInternal());
+			be.setInternal(isInternal());
 			be.setAnalysisModel(getAnalysisModel());
 
 			eSubElements.add(be);
@@ -1091,56 +1067,84 @@ public class BemElement extends ParametricElement {
 	@Override
 	public String toString() {
 		String s = "\n";
-		s += this.getLabel();
-		if (this.isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
-		s += " >> " + this.getShape().getClass().getSimpleName();
+		s += getLabel();
+		if (isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
+		s += " >> " + getShape().getClass().getSimpleName();
 		if (this.getElementValues().containsKey(Element.LAMBDA) && this.getElementValues(Element.LAMBDA) != null) {
 			s += " >>";
 			double[] lb = (double[]) this.getElementValues(Element.LAMBDA);
 			for (int j = 0; j < lb.length; j++) {
 				s += " " + lb[j];
-			}			
-		}		
-		if (this.isInternal()) { s += " >> Internal"; }					
-		if (this.getFieldLabel() != null) { s += " >> Field label: " + this.getFieldLabel(); }			
-		if (!this.isInternal()) {
-			for (int i = 0; i < this.getIncidence().size(); i++) {
-				s += "\n" + this.getIncidence().get(i).getNode().getLabel();
-				if (this.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
-					ArrayList<Boolean> bpv = this.getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
+			}
+		}
+		if (isInternal()) { s += " >> Internal"; }
+		if (getFieldLabel() != null) { s += " >> Field label: " + getFieldLabel(); }
+		if (!isInternal()) {
+			for (int i = 0; i < getIncidence().size(); i++) {
+				s += "\n" + getIncidence().get(i).getNode().getLabel();
+				if (getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
+					ArrayList<Boolean> bpv = getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
 					for (int j = 0; j < bpv.size(); j++) {
 						s += "\t" + bpv.get(j);
 					}
 				}
 				s += "\tExpEqs: ";
-				if (this.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.EQUATIONS)) {
-					ArrayList<Integer> ipv = this.getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+				if (getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.EQUATIONS)) {
+					ArrayList<Integer> ipv = getIncidence().get(i).getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 					for (int j = 0; j < ipv.size(); j++) {
 						s +=  "\t" + ipv.get(j);
-					}					
+					}
 				}
 				s += "\tDualVariale: ";
-				if (this.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-					ArrayList<Double> array = this.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
+				if (getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+					ArrayList<Double> array = getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
 					for (int j = 0; j < array.size(); j++) {
 						s +=  "\t" + array.get(j);
-					}					
+					}
 				}
 			}
 		} else {
-			for (int i = 0; i < this.getIncidence().size(); i++) {
-				s += "\n" + this.getIncidence().get(i).getNode().getLabel();
+			for (int i = 0; i < getIncidence().size(); i++) {
+				s += "\n" + getIncidence().get(i).getNode().getLabel();
 				s += "\tDIVEqs: ";
-				if (this.getIncidence().get(i).getNode().getNodeValues().containsKey(Node.DIVEQUATIONS)) {
-					ArrayList<Integer> ipv = this.getIncidence().get(i).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+				if (getIncidence().get(i).getNode().getNodeValues().containsKey(Node.DIVEQUATIONS)) {
+					ArrayList<Integer> ipv = getIncidence().get(i).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 					for (int j = 0; j < ipv.size(); j++) {
 						s +=  "\t" + ipv.get(j);
-					}					
+					}
 				}
 			}
 		}
 		s += "\n";
 		return s;
+	}
+
+	@Override
+	public void addDegeneration(Degeneration dg) {
+		getDegenerations().add(dg);
+	}
+
+	@Override
+	public void initDegenerations() {
+		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public double getElmCoefficient() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 	@Override

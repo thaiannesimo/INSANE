@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.solution.solverAdapter;
 
+import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -41,21 +44,67 @@ public class BEMSolverAdapter extends SolverAdapter {
 	 * Constructor.
 	 */
 	public BEMSolverAdapter() {
-		this.setLinearEquationSystems(new LinearEquationSystems());
+		setLinearEquationSystems(new LinearEquationSystems());
 	}
 
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
-		LinearEquationSystems sel = this.getLinearEquationSystems();
-		IVector res = sel.croutSolver(c, p);
-		return res;
+		//TODO
+		return null;
 	}
 
 	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
-		LinearEquationSystems sel = this.getLinearEquationSystems();
-		IVector res = sel.croutSolver(c, q);
-		return res;
+		//TODO
+		return null;
 	}
+
+
+
+
+
+	// *---------------------------------------------------------------------------------
+	// * --------------------------------------------------------------------------------
+	// * (* TEMPORARY! TESTS PURPOSES ONLY. *)
+	// * --------------------------------------------------------------------------------
+	// * --------------------------------------------------------------------------------
+
+	private double elasticFactor = 0.0;
+	private double originalFactor = 0.0;
+	private double originalTotalFactor = 0.0;
+	private boolean jumpElasticPart = false;
+
+	/** @param is An IterativeStrategy.
+	 * @param stepCount An int. */
+	public void setInitialFactor(IterativeStrategy is, int stepCount) {
+
+		if (jumpElasticPart) {
+
+			if (is instanceof LoadControl || is instanceof DisplacementControl) {
+
+				if (stepCount == 0) {
+					originalFactor = is.getLoadFactor();
+					is.setLoadFactor(elasticFactor);
+				} else {
+					is.setLoadFactor((originalTotalFactor - elasticFactor) / ((originalTotalFactor / originalFactor) - 1.0));
+				}
+			}
+
+		}
+	}
+
+	/** @param elasticFactor A double. */
+	public void setElasticFactor(double elasticFactor) { this.elasticFactor = elasticFactor; }
+
+	/** @param originalTotalFactor A double. */
+	public void setOriginalTotalFactor(double originalTotalFactor) { this.originalTotalFactor = originalTotalFactor; }
+
+	/** @param jumpElasticPart A boolean. */
+	public void setJumpElasticPart(boolean jumpElasticPart) { this.jumpElasticPart = jumpElasticPart; }
+
+	// * --------------------------------------------------------------------------------
+	// * --------------------------------------------------------------------------------
+	// * --------------------------------------------------------------------------------
+	// * --------------------------------------------------------------------------------
 
 }

@@ -70,6 +70,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 	private IVector at2;
 
 	/**  */
+	@Override
 	public void setUp() {
 
 		FundamentalSolution fs = new Kelvin2DPlaneStrain();
@@ -87,7 +88,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 		Shape shapeL3 = new BL3();
 
 		Shape shapeT3 = new T3();
-		Shape shapeQ4 = new BQ4();		
+		Shape shapeQ4 = new BQ4();
 
 		model.add(m);
 		model.add(cm);
@@ -124,17 +125,17 @@ public class Bem2DEquivalenceTest extends TestCase {
 
 	/**  */
 	public void initModel() {
-		for (int i = 0; i < model.getElementsList().size(); i++) {		
+		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setProblemDriver(problemDriver);
-		}		
+		}
 		model.init();
 	}
 
 	/**  */
 	public void testEquivalence1() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -149,21 +150,21 @@ public class Bem2DEquivalenceTest extends TestCase {
 		BemNode nC = new BemNode(new IPoint3d(2.0, 3.0)); nC.setLabel("NC"); model.add(nC);
 
 		BemElement eLC1 = new BemElement(); eLC1.setLabel("eLC1"); eLC1.addNode(nA); eLC1.addNode(nC); model.add(eLC1);
-		
+
 		BemElement eLC1a = new BemElement(); eLC1a.setLabel("eLC1a"); eLC1a.addNode(nA); eLC1a.addNode(nB); model.add(eLC1a);
 		BemElement eLC1b = new BemElement(); eLC1b.setLabel("eLC1b"); eLC1b.addNode(nB); eLC1b.addNode(nC); model.add(eLC1b);
-		
+
 		BemElement eLD1 = new BemElement(); eLD1.setLabel("eLD1"); eLD1.addNode(nA); eLD1.addNode(nC); model.add(eLD1);
-		
+
 		BemElement eQC1 = new BemElement(); eQC1.setLabel("eQC1"); eQC1.addNode(nA); eQC1.addNode(nC); eQC1.addNode(nB); model.add(eQC1);
-		
+
 		BemElement eQD1 = new BemElement(); eQD1.setLabel("eQD1"); eQD1.addNode(nA); eQD1.addNode(nC); eQD1.addNode(nB); model.add(eQD1);
 
 		eLC1.setShape(model.getShape("BL2"));
 		eLC1a.setShape(model.getShape("BL2"));
 		eLC1b.setShape(model.getShape("BL2"));
 		eQC1.setShape(model.getShape("BL3"));
-		
+
 		double[] lblN1 = new double[2]; lblN1[0] = 0.6; lblN1[1] = 0.6;
 		eLD1.setElementValues(BemElement.LAMBDA, lblN1);
 		eLD1.setShape(model.getShape("BL2"));
@@ -191,7 +192,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 		set2[1] = new BemElement[] {element("eLC1a"), element("eLC1b")};
 		set2[2] = new Object[] {new IVector[] {au1, at1, au1, at1}, new IVector[] {au1, at1, au1, at1}};
 		sets.add(set2);
-		
+
 		Object[] set3 = new Object[3];
 		set3[0] = node("N1");
 		set3[1] = new BemElement[] {element("eLD1")};
@@ -217,7 +218,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 	/**  */
 	public void testEquivalence2() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -270,7 +271,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 	/**  */
 	public void testEquivalence3() {
 
-		if (print) {		
+		if (print) {
 			System.out.println("\n------------------");
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
@@ -329,9 +330,9 @@ public class Bem2DEquivalenceTest extends TestCase {
 			solveSet(solutions, sets.get(i), i);
 		}
 
-		for (int j = 1; j < solutions.length; j++) {			
-			if (print) { System.out.print("C0-C" + j + "\t"); }				
-			compareTwoVectors(solutions[0], solutions[j], e, print);				
+		for (int j = 1; j < solutions.length; j++) {
+			if (print) { System.out.print("C0-C" + j + "\t"); }
+			compareTwoVectors(solutions[0], solutions[j], e, print);
 			if (print) { System.out.println(); }
 		}
 
@@ -351,7 +352,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 			IVector[] bc = (IVector[]) ((Object[]) set[2])[i];
 
 			BemElement be = elements[i];
-			
+
 			HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 			be.getC(cp, coefficients, BemElement.FIRST_BIE);
 
@@ -362,7 +363,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 			int nNodes = be.getShape().getNumberOfNodes();
 			IVector u = new IVector(iDoF * nNodes);
 			IVector t = new IVector(iDoF * nNodes);
-			populateVectorsWithElementBoundaryConditions(iDoF, nNodes, bc, u, t);			
+			populateVectorsWithElementBoundaryConditions(iDoF, nNodes, bc, u, t);
 
 			solutions[setKey].add(mUij.mul(t).add2(mTij.mul(u)));
 
@@ -384,7 +385,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 	}
 
 	/** Verify two vector with an error margin.
-	 * @param v1 reference vector. 
+	 * @param v1 reference vector.
 	 * @param v2 test vector.
 	 * @param e precision [unit].
 	 * @param print display on console, true or false. */
@@ -402,12 +403,12 @@ public class Bem2DEquivalenceTest extends TestCase {
 	}
 
 	/** Get BemElement from model.
-	 * @param s The element's label. 
+	 * @param s The element's label.
 	 * @return The BemElement asked. */
 	public BemElement element(String s) { return (BemElement) model.getElement(s); }
 
 	/** Get BemNode from model.
-	 * @param s The node's label. 
+	 * @param s The node's label.
 	 * @return The BemNode asked. */
 	public BemNode node(String s) {	return (BemNode) model.getNode(s); }
 

@@ -40,7 +40,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
 	public String getLabel() {
 		return this.getClass().getSimpleName();
 	}
-	
+
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
@@ -76,18 +76,18 @@ public class BemPlateReissnerMindlin extends BemPlane {
 		String[] dLabels = {"GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz"};
 		return dLabels;
 	}
-	
+
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
 		IMatrix d = new IMatrix(5, 5);
 		d.setIdentity();
-		
+
 		//TODO
-		
+
 		return d;
 
-	}	
+	}
 
 }
 

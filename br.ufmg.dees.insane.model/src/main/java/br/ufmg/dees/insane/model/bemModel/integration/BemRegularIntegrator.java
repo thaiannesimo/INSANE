@@ -49,10 +49,10 @@ public class BemRegularIntegrator extends BemIntegrator {
 	public static final int SHAPE_KERNEL = 1;
 	public static final int NORMAL_KERNEL = 2;
 	public static final int COORDINATE_KERNEL = 3;
-	
+
 	@Override
-	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {		
-		
+	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {
+
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 
@@ -106,9 +106,9 @@ public class BemRegularIntegrator extends BemIntegrator {
 
 			}
 		}
-	}	
+	}
 
-	/** Initiates the integration matrices setting the size of each one on the coefficientsMap. 
+	/** Initiates the integration matrices setting the size of each one on the coefficientsMap.
 	 * @param coefficientsMap A hash map which will hold the integration coefficients.
 	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param e The element to be integrated.
@@ -120,7 +120,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
 			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
 
-			IMatrix coefficients = fs.getKernelSize(kernelkey);			
+			IMatrix coefficients = fs.getKernelSize(kernelkey);
 
 			switch (typekey) {
 
@@ -145,7 +145,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 
 			coefficientsMap.put(integrations.keySet().toArray()[r].toString(), coefficients);
 
-		}		
+		}
 
 	}
 
@@ -173,7 +173,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 			}
 			break;
 		case BemRegularIntegrator.NORMAL_KERNEL:
-			coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));			
+			coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));
 			break;
 
 		case BemRegularIntegrator.COORDINATE_KERNEL:
@@ -187,7 +187,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 		return coefficients;
 
 	}
-	
+
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 		throw new UnsupportedOperationException("Regular integration not allowed.");
