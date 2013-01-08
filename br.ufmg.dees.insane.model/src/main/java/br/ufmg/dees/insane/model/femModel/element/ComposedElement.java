@@ -619,7 +619,34 @@ public class ComposedElement extends Element {
 			k++;
 		}
 	}
+	/**
+	 * Return the vector with cos and sen of a angle B 
+	 * @return orientationd
+	 */
 
+	public IVector getOrientationLayer(double[] g) {
+		
+		int numOfLayerNodes = this.getEmbeddedShape().getNumberOfNodes();
+		int numOfParentNodes = this.getShape().getNumberOfNodes();
+		IVector orientation = new IVector(2);
+		IVector layerCoor = new IVector(numOfLayerNodes * 2);
+		IMatrix aux = this.getEmbeddedShape().getDerivedShapeFunction(g, null);
+		IMatrix derivedShape = new IMatrix(2, 2 * numOfLayerNodes);
+		derivedShape.add(aux, 0, 0);
+		derivedShape.add(aux, 2, numOfLayerNodes);
+		int k = numOfLayerNodes;
+
+		for (int i = numOfParentNodes; i < numOfLayerNodes; i++) {
+			double x = this.getIncidence().get(i).getCoords()[0];
+			double y = this.getIncidence().get(i).getCoords()[1];
+			layerCoor.setElement(i, x);
+			layerCoor.setElement(k, y);
+			k++;
+		}
+		orientation = derivedShape.mul(layerCoor);
+
+		return orientation;
+		}
 	/** {@inheritDoc} */
 	@Override
 	public double getElmCoefficient() {
