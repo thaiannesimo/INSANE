@@ -619,13 +619,16 @@ public class ComposedElement extends Element {
 			k++;
 		}
 	}
+
 	/**
-	 * Return the vector with cos and sen of a angle B 
-	 * @return orientationd
+	 * Return the vector with cos and sen of a angle B.
+	 * 
+	 * @param g g
+	 * @return orientation
 	 */
 
 	public IVector getOrientationLayer(double[] g) {
-		
+
 		int numOfLayerNodes = this.getEmbeddedShape().getNumberOfNodes();
 		int numOfParentNodes = this.getShape().getNumberOfNodes();
 		IVector orientation = new IVector(2);
