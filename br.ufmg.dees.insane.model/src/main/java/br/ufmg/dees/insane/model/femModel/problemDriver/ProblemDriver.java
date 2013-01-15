@@ -409,6 +409,7 @@ public abstract class ProblemDriver implements Serializable {
 			BemProblemDriver pd = new BemProblemDriver();
 			pd.setFundamentalSolution(FundamentalSolution.createInstance(sTokens[1]));
 			pd.setFirstBIE(sTokens[2], sTokens[3], sTokens[4]);
+			pd.setSecondBIE(BemProblemDriver.NONE, BemProblemDriver.NONE, BemProblemDriver.NONE);
 			pd.setLabel(s);
 			return pd;
 		}

@@ -953,8 +953,10 @@ public class BemElement extends ParametricElement {
 			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
 				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
 			}
-			for (int j = 0; j < iNoIV; j++) {
-				nodalInternalVar.setElement(j, i, nodalInternalVariables.getElement(j));
+			if (nodalInternalVariables != null) {
+				for (int j = 0; j < iNoIV; j++) {
+					nodalInternalVar.setElement(j, i, nodalInternalVariables.getElement(j));
+				}
 			}
 		}
 		return nodalInternalVar;
@@ -971,10 +973,14 @@ public class BemElement extends ParametricElement {
 			BemNode node = (BemNode) getIncidence().get(i).getNode();
 			IVector nodalDualInternalVariables = new IVector(iNoDIV);
 			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
+
 				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+
 			}
-			for (int j = 0; j < iNoDIV; j++) {
-				nodalDualInternalVar.setElement(j, i, nodalDualInternalVariables.getElement(j));
+			if (nodalDualInternalVariables != null) {
+				for (int j = 0; j < iNoDIV; j++) {
+					nodalDualInternalVar.setElement(j, i, nodalDualInternalVariables.getElement(j));
+				}
 			}
 		}
 		return nodalDualInternalVar;

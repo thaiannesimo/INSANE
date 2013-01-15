@@ -48,8 +48,8 @@ import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -91,7 +91,7 @@ public class SolverClass implements Runnable {
 			} else if (p.getModel() instanceof MfreeModel) {
 				a = new MfreeAssembler();
 			} else if (p.getModel() instanceof BemModel) {
-				if (p.getSolution() instanceof SteadyState) {
+				if (p.getSolution() instanceof BemSteadyState) {
 					a = new BemExplicit();
 				} else {
 					a = new BemImplicit();
@@ -115,7 +115,7 @@ public class SolverClass implements Runnable {
 				String s = globalPath.replace(".xml", "");
 
 				for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
-					String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";			
+					String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";
 
 					File file = new File(currentLocalPath);
 
@@ -152,13 +152,13 @@ public class SolverClass implements Runnable {
 					Iterator<LoadCombination> itl = pl.getModel().getLoadCombinationsList().iterator();
 
 					while (itl.hasNext()) {
-						LoadCombination loadCombination = itl.next();		
+						LoadCombination loadCombination = itl.next();
 						((GlobalLocal) p.getSolution()).addLoadCombinationList(loadCombination);
 						Iterator<ValueCombination> ite;
 						ValueCombination restraintCombination;
 
 						//adding restraints (related with penalty method)
-						if ((pl.getModel() instanceof GFemModel) && (((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) { 
+						if ((pl.getModel() instanceof GFemModel) && (((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
 							ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
 							restraintCombination = ite.next();
 						} else {
@@ -178,7 +178,7 @@ public class SolverClass implements Runnable {
 				p.getSolution().setLoadCombination(loadCombination);
 
 				// applying penalty method (only in GFemModel)
-				if ((p.getModel() instanceof GFemModel) && (((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) { 
+				if ((p.getModel() instanceof GFemModel) && (((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
 					Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
 					ValueCombination restraintCombination = ite.next();
 					p.getSolution().setRestraintCombination(restraintCombination);

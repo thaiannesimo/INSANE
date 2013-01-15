@@ -93,7 +93,6 @@ public class BemModel extends Model implements java.io.Serializable {
 			// yet to check alternative ways!!
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setOriginalLabel("PrescribedDegeneration");
-			dgn.setThickness(1.0);
 			dgn.setMaterial(getMaterialsList().get(0));
 			Representation rep = new Representation(getConstitutiveModelsList().get(0), am);
 			rep.init();
@@ -104,7 +103,9 @@ public class BemModel extends Model implements java.io.Serializable {
 			node.setDgn(dgn);
 
 			// Temporary, yet to see a better way to initialize it.
-			try { dgn.mountDualInternalVariableVector(new IVector(am.getNumberOfInternalVariables())); } catch (Exception e) { e.printStackTrace(); }
+			if (am.getNumberOfInternalVariables() != 5) {
+				try { dgn.mountDualInternalVariableVector(new IVector(am.getNumberOfInternalVariables())); } catch (Exception e) { e.printStackTrace(); }
+			}
 
 			// Temporary, yet to see a better way to initialize it.
 			if (getDegenerationsList().size() == 0) {

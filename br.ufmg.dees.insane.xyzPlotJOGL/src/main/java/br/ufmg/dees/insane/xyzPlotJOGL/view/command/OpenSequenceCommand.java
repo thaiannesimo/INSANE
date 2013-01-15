@@ -42,13 +42,13 @@ import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.PlotModelCreator;
 
-/** This class is an implementation of the interface Command. 
+/** This class is an implementation of the interface Command.
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012. */
 public class OpenSequenceCommand implements Command {
 
 	private InternalInterfaceXYZPlotJOGL intFrame;
-	private static String mainFolderS = "D:\\FILIPE\\DOCUMENTS\\RESULTS\\";
+	private static String mainFolderS = "D:\\INSANE\\ARQUIVOS\\";
 
 	/** The constructor of this class.
 	 * @param parent parent interface. */
@@ -58,11 +58,11 @@ public class OpenSequenceCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		
+
 		String filename = File.separator + mainFolderS;
 		JFileChooser fileChooser = new JFileChooser(new File(filename));
 		fileChooser.setFileFilter(new FileNameExtensionFilter("Text Files", "txts"));
-		
+
 		int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 7 / 10;
 		int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 7 / 10;
 		fileChooser.setPreferredSize(new Dimension(width, height));
@@ -80,30 +80,30 @@ public class OpenSequenceCommand implements Command {
 				DataInputStream in = new DataInputStream(fstream);
 				BufferedReader br = new BufferedReader(new InputStreamReader(in));
 				StringBuffer contents = new StringBuffer();
-				
+
 				String text = "";
 				while ((text = br.readLine()) != null) { contents.append(text).append(System.getProperty("line.separator")); }
 				in.close();
 
 				// Creating a XYPLot
 				PlotModel model = PlotModelCreator.createPlotModelSequences(contents.toString());
-				
-				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();				
+
+				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
 				xyPlotIntFrame.setModel(model);
 				xyPlotIntFrame.validate();
 				xyPlotIntFrame.show();
 				xyPlotIntFrame.setTitle("Values for: " + name);
-				
+
 				intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
-				
+
 				ControlSequencesDialogCommand c = new ControlSequencesDialogCommand(xyPlotIntFrame);
 				c.execute();
-				
+
 			} catch (Exception e1) {
 				System.err.println("Error: " + e1.getMessage());
-			}			
+			}
 		}
-		
+
 	}
 
 	/** {@inheritDoc} */

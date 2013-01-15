@@ -108,15 +108,15 @@ public abstract class AnalysisModel implements Serializable {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-//	/**
-//	 * Mounts the matrix of the material properties for the analysis model type.
-//	 * 
-//	 * @param m The tensor to be reduced.
-//	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
-//	 */
-//	public Tensor expandToTensor(IMatrix m) {
-//		throw new UnsupportedOperationException("Operation not supported"); // VER!!!!!!!!!
-//	}
+	//	/**
+	//	 * Mounts the matrix of the material properties for the analysis model type.
+	//	 *
+	//	 * @param m The tensor to be reduced.
+	//	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
+	//	 */
+	//	public Tensor expandToTensor(IMatrix m) {
+	//		throw new UnsupportedOperationException("Operation not supported"); // VER!!!!!!!!!
+	//	}
 
 	/**
 	 * Mounts the compliance matrix of the material properties for the analysis model type.
@@ -916,6 +916,9 @@ public abstract class AnalysisModel implements Serializable {
 		}
 		if (s.equals(BemSolidElasticity.class.getSimpleName())) {
 			return new BemSolidElasticity();
+		}
+		if (s.equals(BemPlateReissnerMindlin.class.getSimpleName())) {
+			return new BemPlateReissnerMindlin();
 		}
 		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
 			return new BFSKirchhoffPlate();
