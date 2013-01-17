@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 23/12/2012, last modified December 2012
+ * @version 10/01/2013, last modified January 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-15;
+	private final double zero = 1.0e-06;
 
 	/**
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
