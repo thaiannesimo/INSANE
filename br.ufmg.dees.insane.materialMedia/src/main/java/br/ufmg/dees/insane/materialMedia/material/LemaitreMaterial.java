@@ -35,9 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing the Lemaitre's material.
- * @author Anelize Borges Monteiro
+ * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
  * @since 03/07/2012
- * @version 28/11/2012
+ * @version 16/01/2013
  */
 public class LemaitreMaterial extends ElastoPlasticMaterial {
 
@@ -64,13 +64,6 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 			double bulkModulus =  this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
 			return bulkModulus;
 		}
-
-//	public double getBulkModulus() {
-//		double bulkModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON).doubleValue())));
-//		return bulkModulus;
-//	}
-
-
 
 	/**
 	 * Constructs a Lemaitre's material and sets its type to "LemaitreMaterial";
