@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * The Section 6.14 - Isotropic and Anisotropic Damage Law of Evolution (Lemaitre and Desmorat, 2001) - of the Handbook of Materials Behavior Models presents the Lemaitre's parameters r and s to concrete.
  * The paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) presents the matrix scheme and the Newton-Raphson iteration.
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
- * @since 24/12/2012; last modified 25/01/2013
+ * @since 24/12/2012; last modified 28/01/2013
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
@@ -218,10 +218,19 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			Tensor dev2Int = devInt.ijDOTij(devInt);
 			double dev3Int = dev2Int.getValue(1, 1);
 			double j2Intermediate = Math.sqrt(dev3Int) * (Math.sqrt(3.0 / 2.0));
+			
+			// Stress tensor TRIAL - vindo do preditor elástico. É chamada a tensão de tentativa dessa fase do algoritmo.
+			Tensor sigmaE = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+			double tra = sigmaE.getValue(1, 1) + sigmaE.getValue(2, 2) + sigmaE.getValue(3, 3);
+			Tensor volTrial = new Tensor(2);
+			volTrial.setValue(1, 1, (1.0 / 3.0) * tra);
+			volTrial.setValue(2, 2, (1.0 / 3.0) * tra);
+			volTrial.setValue(3, 3, (1.0 / 3.0) * tra);
+			double thTrial = (1.0 / 3.0) * tra;
 
 			// Stress tensor T
 			double shear = ((LemaitreMaterial) mat).getShearModulus();
-//			Tensor tAlgorithm = (tIntermediate.scale2(1.0 - (3.0 * shear / j2Intermediate))).add2(volInt.scale2(3.0 * shear / j2Intermediate));
+//			Tensor tAlgorithm = (tIntermediate.scale2(1.0 - (3.0 * shear / j2Intermediate))).add2(volTrial.scale2(3.0 * shear / j2Intermediate)); // utiliza volTrial da tensão de tentativa do preditor elástico
 
 			// J2 de T
 //			double tr2 = tAlgorithm.getValue(1, 1) + tAlgorithm.getValue(2, 2) + tAlgorithm.getValue(3, 3);
@@ -240,7 +249,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			double v1 = Math.pow(j2Intermediate, 2) / (2.0 * el * Math.pow((1.0 - d), 2)); // estava j2Algorithm j2Intermediate
 			double v2 = 0.0;
 			if (j2Intermediate != 0) {
-				v2 = Math.pow(((tr * (1.0 / 3.0)) / (j2Intermediate)), 2); //tr2 
+				v2 = Math.pow(((thTrial * (1.0 / 3.0)) / (j2Intermediate)), 2); // utiliza thTrial da tensão de tentativa do preditor elástico
 			} else {
 				v2 = 0.0;
 			}
