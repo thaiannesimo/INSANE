@@ -45,7 +45,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	private static final long serialVersionUID = 1L;
 	
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-06;
+	private final double zero = 1.0e-10;
 
 	/**
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -76,7 +76,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		
 		double eV = splitStrain.getElement(0);
 		double aux2 = 0.0;
-		if (eV >= -this.zero & eV <= this.zero) {
+		if (Math.abs(eV) < this.zero) {
 			aux2 = 0.0;
 		} else {
 			double aux0 = 3.0 * kMIC * eV;
@@ -96,7 +96,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
 		Tensor aux2 = new Tensor(1);
-		if (tEd >= -this.zero & tEd <= this.zero) {
+		if (Math.abs(tEd) < this.zero) {
 			aux2.setZero();
 		} else {
 			Tensor aux0 = eD.scale(6.0 * gMIC);

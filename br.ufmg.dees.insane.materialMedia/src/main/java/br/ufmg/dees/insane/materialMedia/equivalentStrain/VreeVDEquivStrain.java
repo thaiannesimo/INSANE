@@ -45,7 +45,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	private static final long serialVersionUID = 1L;
 
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-15;
+	private final double zero = 1.0e-10;
 
 	/**
 	 * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -103,7 +103,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		
 		double eV = splitStrain.getElement(0);
 		double aux3 = 0.0;
-		if (eV >= -this.zero & eV <= this.zero) {
+		if (Math.abs(eV) < this.zero) {
 			aux3 = 3.0 * k0k1;
 		} else {
 			double aux0 = 3.0 * k0k1;
@@ -126,7 +126,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
 		Tensor aux3 = new Tensor(1);
-		if (tEd >= -this.zero & tEd <= this.zero) {
+		if (Math.abs(tEd) < this.zero) {
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale(3.0 * k2);

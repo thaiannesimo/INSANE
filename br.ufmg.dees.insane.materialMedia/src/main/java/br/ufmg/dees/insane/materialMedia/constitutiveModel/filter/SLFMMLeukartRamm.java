@@ -82,7 +82,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
 	/** The value of used zero to verify the loading.*/
-	private final double zero = 1.0e-08;
+	private final double zero = 1.0e-10;
 
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
@@ -163,29 +163,29 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double fiMICPoint = fiMIC - (Double) previous.get(SLFMMLeukartRamm.LOADING_FUNCTION);
 		double kMICPoint = kMICcv - kMICprevius;
 		
-//		System.out.print("Begin New Microplane \n");
+		System.out.print("Begin New Microplane \n");
 		if (fiMIC <= this.zero && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
 			// Elastic behavior
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-//			System.out.print("Elastic Behavior \n");
+			System.out.print("Elastic Behavior \n");
 		} else if (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0 || fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0) {
 			// Loading with damage
 			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
 			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
-//			System.out.print("---------> Loading With Damage <--------- \n");
+			System.out.print("---------> Loading With Damage <--------- \n");
 		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
 			// Unloading
 			sDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 			tDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
-//			System.out.print("Unloading <<< <<<< << \n");
+			System.out.print("Unloading <<< <<<< << \n");
 		} else if (fiMIC <= this.zero && kMICPoint == 0.0 && fiMICPoint > 0.0 && kMICcv != k0) {
 			// Reloading
 			sDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 			tDAMAGEcv = (Double) previous.get(SLFMMLeukartRamm.TDAMAGE);
-//			System.out.print(">> >>>> >>> Reloading \n");
+			System.out.print(">> >>>> >>> Reloading \n");
 		}
-//		System.out.print("End New Microplane \n \n");
+		System.out.print("End New Microplane \n \n");
 		cv.put(SLFMMLeukartRamm.LOADING_FUNCTION, fiMIC);
 		cv.put(SLFMMLeukartRamm.SDAMAGE, sDAMAGEcv);
 		cv.put(SLFMMLeukartRamm.TDAMAGE, tDAMAGEcv);
@@ -236,7 +236,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor h = new Tensor(0);
 		double tDamage = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double sDamage = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
-		if (sDamage >= -this.zero & sDamage <= this.zero) {
+		if (Math.abs(sDamage) < this.zero) {
 			h.setZero();
 		} else {
 			double dkdfiMIC = (1.0 / tDamage);
