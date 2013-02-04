@@ -240,7 +240,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 	public IVector getXP() {
 
 		print("  - Due to P \n");
-		
+
 		print("     - Evaluating strain {ep}. \n");
 		ep = solverAdapter.getLinearEquationSystems().croutSolver(cuu, p);
 

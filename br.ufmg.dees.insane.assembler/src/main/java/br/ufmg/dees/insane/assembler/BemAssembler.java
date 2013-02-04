@@ -134,16 +134,15 @@ public abstract class BemAssembler implements Assembler {
 	public IMatrix getCpp() { return null; }
 
 	@Override
-	public IVector getNp() { return null; }
+	public IVector getEp() { return null; }
 
 	@Override
-	public IVector getEp() { return null; }
+	public IVector getNp() { return null; }
 
 	@Override
 	public IVector getEu() { return null; }
 
-	@Override
-	public IVector getNu() { return null; }
+
 
 
 
@@ -239,13 +238,16 @@ public abstract class BemAssembler implements Assembler {
 						int check = 0;
 						for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
 							final BemNode ccp = (BemNode) nl.next();
+
 							if (BemAssembler.this.getCollocationPointCondition(ccp)) {
+
 								if (bLimit <= check && check <= uLimit) {
 
 									BemAssembler.this.assembleMatricesRowsForGivenNode(matrices, ccp);
 									BemAssembler.this.print("CP: " + ccp.getLabel() + " [ok] \n");
 
 								}
+
 								check++;
 							}
 						}
@@ -470,6 +472,39 @@ public abstract class BemAssembler implements Assembler {
 
 	}
 
+	@Override
+	public IVector getNu() {
+
+		IVector vNu = new IVector(getSizeOfXu());
+
+		BemModel model = ((BemModel) getModel());
+
+		if (model.hasConstantDomainLoad()) {
+			IVector load = model.getConstantDomainLoadValue();
+			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+				final BemNode ccp = (BemNode) nl.next();
+				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+				if (!ccp.isInternal() && ccp.isActive()) {
+					for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
+						BemElement element = (BemElement) el.next();
+						if (!element.isInternal() && element.isActive()) {
+							HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+							element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL);
+							for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
+								IMatrix mP = coefficients.get(BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL).getMatrix(0, alpha * load.getSize(), load.getSize(), alpha * load.getSize() + load.getSize());
+								IVector aux = mP.mul(load);
+								vNu.add2(aux, ccpEquations.get(0) - 1);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return vNu;
+
+	}
+
 
 	/** @param n A BemNode.
 	 *  @return The firstBIEformulationBoundary attribute.*/
@@ -489,6 +524,9 @@ public abstract class BemAssembler implements Assembler {
 
 	/** @return The print variable current value.*/
 	public boolean getPrintStatus() { return print; }
+
+	/** @return The numberOfThreads.*/
+	public int getNumberOfThreads() { return numberOfThreads; }
 
 	/** @param print The boolean to be set as attribute. */
 	public void setPrint(boolean print) { this.print = print; }

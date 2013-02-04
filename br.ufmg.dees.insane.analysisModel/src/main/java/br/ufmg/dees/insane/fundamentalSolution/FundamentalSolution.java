@@ -42,22 +42,25 @@ public abstract class FundamentalSolution {
 	public static final int T = 1;
 	public static final int E = 2;
 	public static final int R = 3;
+	public static final int P = 4;
 
 	// (* Internal Variable BIE coefficients. *)
-	public static final int SE = 4;
-	public static final int DE = 5;
-	public static final int WE = 6;
-	public static final int VE = 7;
-	public static final int FE = 8;
-	public static final int HE = 9;
+	public static final int SE = 5;
+	public static final int DE = 6;
+	public static final int WE = 7;
+	public static final int VE = 8;
+	public static final int FE = 9;
+	public static final int HE = 10;
+	public static final int QE = 11;
 
 	// (* Dual Internal Variable BIE coefficients. *)
-	public static final int S = 10;
-	public static final int D = 11;
-	public static final int W = 12;
-	public static final int V = 13;
-	public static final int F = 14;
-	public static final int H = 15;
+	public static final int S = 12;
+	public static final int D = 13;
+	public static final int W = 14;
+	public static final int V = 15;
+	public static final int F = 16;
+	public static final int H = 17;
+	public static final int Q = 18;
 
 	/** Returns the requested kernel.
 	 * @param key The id key tag of the requested kernel.

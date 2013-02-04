@@ -121,27 +121,162 @@ public class BemExplicit extends BemAssembler {
 
 		startFirstTimer();
 
-		BemModel model = ((BemModel) getModel());
-		BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
+		int numberOfThreads = getNumberOfThreads();
 
-		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
-		while (nodeslist.hasNext()) {
+		final BemModel model = ((BemModel) getModel());
+		final BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
+		int numNodes = model.getNumberOfActiveInternalNodes(); // (*D*)
 
-			BemNode ccp = (BemNode) nodeslist.next();
-			String formulation = pd.getFirstBIEFormulationKey(ccp);
+		if (numberOfThreads == 1 || numNodes < numberOfThreads) {
 
-			if (ccp.isInternal() && ccp.isActive()  && !formulation.equals(BemProblemDriver.NONE)) {
+			// (* Only one thread for all collocation nodes. *)
 
-				startSecondTimer("CP: " + ccp.getLabel());
+			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+				final BemNode ccp = (BemNode) nl.next();
 
-				model.setSolutionOnNode(ccp, this.evaluateInternalDisplacements(ccp), Node.STATE_VARIABLE);
+				String formulation = pd.getFirstBIEFormulationKey(ccp); // (*D*)
 
-				endSecondTimer();
+				if (ccp.isInternal() && ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
 
+					model.setSolutionOnNode(ccp, this.evaluateInternalDisplacements(ccp), Node.STATE_VARIABLE); // (*D*)
+					print("CP: " + ccp.getLabel() + " ...[ok] \n");
+
+				}
 			}
+
+		} else {
+
+			// (* Multiple threads. *)
+
+			int nodesPerThread = numNodes / numberOfThreads;
+			int remainder = numNodes % numberOfThreads;
+
+			Thread[] threads = new Thread[numberOfThreads];
+
+			for (int n = 0; n < numberOfThreads; n++) {
+
+				final int bLimit = n * nodesPerThread;
+
+				final int uLimit;
+				if (n == numberOfThreads - 1) {
+					uLimit = bLimit + nodesPerThread + remainder - 1;
+				} else {
+					uLimit = bLimit + nodesPerThread - 1;
+				}
+
+				threads[n] = new Thread() {
+
+					@Override
+					public void run() {
+						int check = 0;
+						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+							final BemNode ccp = (BemNode) nl.next();
+
+							String formulation = pd.getFirstBIEFormulationKey(ccp); // (*D*)
+
+							if (ccp.isInternal() && ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
+
+								if (bLimit <= check && check <= uLimit) {
+
+									model.setSolutionOnNode(ccp, evaluateInternalDisplacements(ccp), Node.STATE_VARIABLE); // (*D*)
+									print("CP: " + ccp.getLabel() + " ...[ok] \n");
+
+								}
+								check++;
+							}
+						}
+					}
+				};
+			}
+			try {
+				for (int i = 0; i < numberOfThreads; i++) { threads[i].start(); }
+				for (int i = 0; i < numberOfThreads; i++) { threads[i].join(); }
+			} catch (Exception e) { e.printStackTrace(); }
 		}
 
 		endFirstTimer("Internal displacements evaluated in ");
+
+	}
+
+	/** Evaluate the second variable at all nodes through the use of the respective integral equation. */
+	public void evaluateSecondBIE() {
+
+		startFirstTimer();
+
+		int numberOfThreads = getNumberOfThreads();
+
+		final BemModel model = ((BemModel) getModel());
+		final BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
+		int numNodes = model.getNumberOfActiveNodes(); // (*D*)
+
+		if (numberOfThreads == 1 || numNodes < numberOfThreads) {
+
+			// (* Only one thread for all collocation nodes. *)
+
+			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+				final BemNode ccp = (BemNode) nl.next();
+
+				String formulation = pd.getSecondBIEFormulationKey(ccp); // (*D*)
+
+				if (ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
+
+					model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBIE(ccp), pd.getSecondBIEVariableLabel()); // (*D*)
+					print("CP: " + ccp.getLabel() + " ...[ok] \n");
+
+				}
+			}
+
+		} else {
+
+			// (* Multiple threads. *)
+
+			int nodesPerThread = numNodes / numberOfThreads;
+			int remainder = numNodes % numberOfThreads;
+
+			Thread[] threads = new Thread[numberOfThreads];
+
+			for (int n = 0; n < numberOfThreads; n++) {
+
+				final int bLimit = n * nodesPerThread;
+
+				final int uLimit;
+				if (n == numberOfThreads - 1) {
+					uLimit = bLimit + nodesPerThread + remainder - 1;
+				} else {
+					uLimit = bLimit + nodesPerThread - 1;
+				}
+
+				threads[n] = new Thread() {
+
+					@Override
+					public void run() {
+						int check = 0;
+						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+							final BemNode ccp = (BemNode) nl.next();
+
+							String formulation = pd.getSecondBIEFormulationKey(ccp); // (*D*)
+
+							if (ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
+
+								if (bLimit <= check && check <= uLimit) {
+
+									model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBIE(ccp), pd.getSecondBIEVariableLabel()); // (*D*)
+									print("CP: " + ccp.getLabel() + " ...[ok] \n");
+
+								}
+								check++;
+							}
+						}
+					}
+				};
+			}
+			try {
+				for (int i = 0; i < numberOfThreads; i++) { threads[i].start(); }
+				for (int i = 0; i < numberOfThreads; i++) { threads[i].join(); }
+			} catch (Exception e) { e.printStackTrace(); }
+		}
+
+		endFirstTimer("SecondBIE evaluated in ");
 
 	}
 
@@ -174,6 +309,8 @@ public class BemExplicit extends BemAssembler {
 
 					vInternalDisplacements.add(getBoundaryElementContribution(element, coefficients, BemElement.FIRST_BIE));
 
+					getBoundaryElementContributionConstantDomainLoad(ccp, element, vInternalDisplacements, BemElement.FIRST_BIE);
+
 				}
 
 				if (element.isInternal()) {
@@ -189,37 +326,6 @@ public class BemExplicit extends BemAssembler {
 		return vInternalDisplacements;
 
 	}
-
-	/** Evaluate the second variable at all nodes through the use of the respective integral equation. */
-	public void evaluateSecondBIE() {
-
-		startFirstTimer();
-
-		BemModel model = ((BemModel) getModel());
-		BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
-		String variable = pd.getSecondBIEVariableLabel();
-
-		ListIterator<Node> nodeslist = getModel().getNodesList().listIterator();
-		while (nodeslist.hasNext()) {
-
-			BemNode ccp = (BemNode) nodeslist.next();
-			String formulation = pd.getSecondBIEFormulationKey(ccp);
-
-			if (ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) {
-
-				startSecondTimer("CP: " + ccp.getLabel());
-
-				model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, this.evaluateSecondBIE(ccp), variable);
-
-				endSecondTimer();
-
-			}
-		}
-
-		endFirstTimer("SecondBIE evaluated in ");
-
-	}
-
 
 	/** Evaluate the requested variable at given node.
 	 * @param ccp A node.
@@ -331,6 +437,8 @@ public class BemExplicit extends BemAssembler {
 
 						classic.add(getBoundaryElementContribution(element, coefficients, BemElement.SECOND_BIE));
 
+						getBoundaryElementContributionConstantDomainLoad(ccp, element, classic, BemElement.SECOND_BIE);
+
 					}
 
 					if (element.isInternal()) {
@@ -350,7 +458,7 @@ public class BemExplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		//---------------------------------------------------------
-		// NON-LINEAR CLASSICAL FORMULATION FREE TERM
+		// CLASSICAL FORMULATION FREE TERM
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 
@@ -549,6 +657,31 @@ public class BemExplicit extends BemAssembler {
 		}
 
 		return v;
+
+	}
+
+	/** Gets the contribution of a (boundary) element if a constant load is applied over all domain.
+	 * @param ccp The collocation point.
+	 * @param e The element to be integrated.
+	 * @param v A IVector.
+	 * @param bieKey The current matrix key. */
+	private void getBoundaryElementContributionConstantDomainLoad(BemNode ccp, BemElement e, IVector v, String bieKey) {
+
+		BemModel model = ((BemModel) getModel());
+
+		if (model.hasConstantDomainLoad()) {
+
+			IVector load = model.getConstantDomainLoadValue();
+			HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+			e.getC(ccp, coefficients, bieKey + BemElement.CDLTB_KERNEL);
+			IMatrix mP = coefficients.get(bieKey + BemElement.CDLTB_KERNEL);
+
+			for (int alpha = 0; alpha < e.getIncidence().size(); alpha++) {
+				IMatrix mPa = mP.getMatrix(0, alpha * load.getSize(), v.getSize(), alpha * load.getSize() + load.getSize());
+				v.add(mPa.mul(load));
+			}
+
+		}
 
 	}
 

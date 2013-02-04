@@ -555,7 +555,9 @@ public class Bem3DProblemsTest extends TestCase {
 		BemNode cp;
 		BemElement c;
 
-		double e = 1e-6;
+		double e = 1e-3;
+		// Values bellow were evaluated using 8 Gauss points for integration.
+		// If 8 are used, tolerance 'e' can be made equal to 1E-6.
 
 		// --------------------------------------------------------
 
@@ -1189,7 +1191,9 @@ public class Bem3DProblemsTest extends TestCase {
 		BemNode cp;
 		BemElement c;
 
-		double e = 1e-5;
+		double e = 1e-2;
+		// Values bellow were evaluated using 8 Gauss points for integration.
+		// If 8 are used, tolerance 'e' can be made equal to 1E-5.
 
 		// --------------------------------------------------------
 

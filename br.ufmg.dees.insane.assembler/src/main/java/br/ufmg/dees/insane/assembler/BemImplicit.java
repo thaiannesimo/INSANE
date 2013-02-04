@@ -356,7 +356,7 @@ public class BemImplicit extends BemAssembler {
 
 		// ----------------------
 		// ATTENTION! YET TO CLARIFY NEED FOR THIS. //TODO
-		normalizeSecondVariable(Degeneration.IVAR, 1E-7);
+		normalizeSecondVariable(Degeneration.IVAR, 1E-6);
 		// ----------------------
 
 		print("     - Getting [Enn] vector. \n");
@@ -536,6 +536,18 @@ public class BemImplicit extends BemAssembler {
 		efv.mul(getmNs(), getXp());
 		return efv;
 
+	}
+
+	@Override
+	public IVector setConstantLoad() throws Exception {
+		return this.setConstantLoad(0.0);
+	}
+
+	@Override
+	public IVector setConstantLoad(double time) throws Exception {
+		IVector efv = new IVector(getSizeOfS());
+		efv.zero();
+		return efv;
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1262,18 +1274,6 @@ public class BemImplicit extends BemAssembler {
 
 		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
 
-	}
-
-	@Override
-	public IVector setConstantLoad() throws Exception {
-		return this.setConstantLoad(0.0);
-	}
-
-	@Override
-	public IVector setConstantLoad(double time) throws Exception {
-		IVector efv = new IVector(getSizeOfS());
-		efv.zero();
-		return efv;
 	}
 
 	/**This method returns a new matrix which is the multiplication of the two given matrices.

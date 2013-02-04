@@ -32,114 +32,114 @@ import java.util.ArrayList;
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
 public class BQ4 extends Q4 implements SubElementable, Serializable  {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BQ4";
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
 	}
-	
+
 	/** {@inheritDoc} */
 	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
 
 		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
-		
+
 		ArrayList<Integer> e1 = new ArrayList<Integer>();
 		ArrayList<Integer> e2 = new ArrayList<Integer>();
-		
+
 		for (int i = 0; i < 2; i++) { e1.add(n); e2.add(n); }
-		
-		switch (n) {		
+
+		switch (n) {
 		case 1:
-						
+
 			e1.add(2);
 			e1.add(3);
 			subElements.add(e1);
-			
+
 			e2.add(3);
 			e2.add(4);
-			subElements.add(e2);			
+			subElements.add(e2);
 
-			break;			
+			break;
 		case 2:
-			
+
 			e1.add(3);
 			e1.add(4);
 			subElements.add(e1);
-			
+
 			e2.add(4);
 			e2.add(1);
 			subElements.add(e2);
 
 			break;
 		case 3:
-			
+
+			e1.add(4);
 			e1.add(1);
-			e1.add(2);
 			subElements.add(e1);
-			
-			e2.add(4);
+
 			e2.add(1);
+			e2.add(2);
 			subElements.add(e2);
 
 			break;
 		case 4:
-			
+
 			e1.add(1);
 			e1.add(2);
 			subElements.add(e1);
-			
+
 			e2.add(2);
 			e2.add(3);
 			subElements.add(e2);
 
 			break;
-		default:			
-			throw new UnsupportedOperationException("Operation not supported");			
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 		return subElements;
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
 		return new BL2();
 	}
-	
+
 	/** {@inheritDoc} */
 	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
-		
+
 		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
-		
+
 		ArrayList<Integer> boundary1 = new ArrayList<Integer>();
 		boundary1.add(1);
 		boundary1.add(2);
 		eBoundary.add(boundary1);
-		
+
 		ArrayList<Integer> boundary2 = new ArrayList<Integer>();
 		boundary2.add(2);
 		boundary2.add(3);
 		eBoundary.add(boundary2);
-		
+
 		ArrayList<Integer> boundary3 = new ArrayList<Integer>();
 		boundary3.add(3);
 		boundary3.add(4);
 		eBoundary.add(boundary3);
-		
+
 		ArrayList<Integer> boundary4 = new ArrayList<Integer>();
 		boundary4.add(4);
 		boundary4.add(1);
 		eBoundary.add(boundary4);
-		
+
 		return eBoundary;
-		
+
 	}
 
 }

@@ -136,7 +136,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 	public int getNumberOfNodes() {
 		return q8.getNumberOfNodes();
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return q8.getNumberOfNaturalCoords();
@@ -156,7 +156,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 	public NaturalCoordsShape getVolumeShape() {
 		return new BQ8();
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
@@ -170,7 +170,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		ArrayList<Integer> e1 = new ArrayList<Integer>();
 		ArrayList<Integer> e2 = new ArrayList<Integer>();
 		ArrayList<Integer> e3 = new ArrayList<Integer>();
-		
+
 		for (int i = 0; i < 2; i++) { e1.add(n); e2.add(n); e3.add(n); }
 
 		switch (n) {
@@ -198,12 +198,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 			break;
 		case 3:
 
+			e1.add(4);
 			e1.add(1);
-			e1.add(2);
 			subElements.add(e1);
 
-			e2.add(4);
 			e2.add(1);
+			e2.add(2);
 			subElements.add(e2);
 
 			break;
@@ -220,23 +220,8 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 			break;
 		case 5:
 
-			e1.add(4);
-			e1.add(1);
-			subElements.add(e1);
-
-			e2.add(2);
-			e2.add(3);
-			subElements.add(e2);
-
-			e3.add(3);
-			e3.add(4);
-			subElements.add(e3);
-
-			break;
-		case 6:
-
-			e1.add(1);
 			e1.add(2);
+			e1.add(3);
 			subElements.add(e1);
 
 			e2.add(3);
@@ -245,6 +230,21 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 			e3.add(4);
 			e3.add(1);
+			subElements.add(e3);
+
+			break;
+		case 6:
+
+			e1.add(3);
+			e1.add(4);
+			subElements.add(e1);
+
+			e2.add(4);
+			e2.add(1);
+			subElements.add(e2);
+
+			e3.add(1);
+			e3.add(2);
 			subElements.add(e3);
 
 			break;
@@ -254,12 +254,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 			e1.add(1);
 			subElements.add(e1);
 
+			e2.add(1);
 			e2.add(2);
-			e2.add(3);
 			subElements.add(e2);
 
-			e3.add(1);
 			e3.add(2);
+			e3.add(3);
 			subElements.add(e3);
 
 			break;
@@ -269,12 +269,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 			e1.add(2);
 			subElements.add(e1);
 
+			e2.add(2);
 			e2.add(3);
-			e2.add(4);
 			subElements.add(e2);
 
-			e3.add(2);
 			e3.add(3);
+			e3.add(4);
 			subElements.add(e3);
 
 			break;
@@ -285,7 +285,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return subElements;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
 		return new BL3();

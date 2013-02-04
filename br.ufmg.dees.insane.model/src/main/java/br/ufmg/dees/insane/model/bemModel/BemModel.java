@@ -61,15 +61,26 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	private boolean infiniteDomain = false;
 
+	private boolean constantDomainLoad = false;
+	private IVector constantDomainLoadValue;
+
 	/** @return the infiniteDomain. */
-	public boolean hasInfiniteDomain() {
-		return infiniteDomain;
-	}
+	public boolean hasInfiniteDomain() { return infiniteDomain; }
+
+	/** @return the constantDomainLoad. */
+	public boolean hasConstantDomainLoad() { return constantDomainLoad; }
+
+	/** @return the constantDomainLoadValue. */
+	public IVector getConstantDomainLoadValue() { return constantDomainLoadValue; }
 
 	/** @param infiniteDomain the infiniteDomain to set. */
-	public void setInfiniteDomain(boolean infiniteDomain) {
-		this.infiniteDomain = infiniteDomain;
-	}
+	public void setInfiniteDomain(boolean infiniteDomain) { this.infiniteDomain = infiniteDomain; }
+
+	/** @param constantDomainLoad the constantDomainLoad to set. */
+	public void setConstantDomainLoad(boolean constantDomainLoad) { this.constantDomainLoad = constantDomainLoad; }
+
+	/** @param constantDomainLoadValue the constantDomainLoadValue to set. */
+	public void setConstantDomainLoadValue(IVector constantDomainLoadValue) { this.constantDomainLoadValue = constantDomainLoadValue; }
 
 	@Override
 	public void init() {

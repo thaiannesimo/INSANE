@@ -44,15 +44,15 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 
-		IVector vDrDx = new  IVector(2);
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
-		double co = vDrDx.dot(vNormal);
+		IVector ri = new IVector(2);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, ri);
+		double co = ri.dot(vNormal);
 
 		double n1 = vNormal.getVector()[0];
 		double n2 = vNormal.getVector()[1];
 
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
+		double r1 = ri.getVector()[0];
+		double r2 = ri.getVector()[1];
 
 		double c1 = 0.0;
 		double c2 = 0.0;
@@ -108,6 +108,22 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		case FundamentalSolution.R:
 			return getRKernel(nodeP, nodeQ, matValues);
 
+		case FundamentalSolution.P:
+			c1	= dR / (16.0 * Math.PI * dG * (1.0 - dNu));
+			c2	= (3.0 - 4.0 * dNu) * (Math.log(1.0 / dR) + 0.5);
+
+			IMatrix statPij = new IMatrix(2, 2);
+
+			statPij.getMatrix()[0][0] = c2 + r1 * r1;
+			statPij.getMatrix()[0][1] = r1 * r2;
+
+			statPij.getMatrix()[1][0] = r2 * r1;
+			statPij.getMatrix()[1][1] = c2 + r2 * r2;
+
+			statPij.scale(c1 * co);
+
+			return statPij;
+
 		case FundamentalSolution.DE:
 			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
 			c2 = 1.0 - 2.0 * dNu;
@@ -162,6 +178,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
 		case FundamentalSolution.VE:
 			return getVeKernel(nodeP, nodeQ, matValues);
+
+		case FundamentalSolution.QE:
+
+			IMatrix statQeij = getKernel(FundamentalSolution.DE, nodeP, nodeQ, vNormal, matValues);
+			statQeij.scale(co);
+
+			return statQeij;
 
 		case FundamentalSolution.D:
 			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
@@ -219,6 +242,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		case FundamentalSolution.V:
 			return getVKernel(nodeP, nodeQ, matValues);
 
+		case FundamentalSolution.Q:
+
+			IMatrix statQij = getKernel(FundamentalSolution.D, nodeP, nodeQ, vNormal, matValues);
+			statQij.scale(co);
+
+			return statQij;
+
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
@@ -234,18 +264,21 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		case FundamentalSolution.T:	kernel.setSize(2, 2); break;
 		case FundamentalSolution.E:	kernel.setSize(2, 3); break;
 		case FundamentalSolution.R:	kernel.setSize(2, 3); break;
+		case FundamentalSolution.P:	kernel.setSize(2, 2); break;
 		case FundamentalSolution.DE: kernel.setSize(3, 2); break;
 		case FundamentalSolution.SE: kernel.setSize(3, 2); break;
 		case FundamentalSolution.WE: kernel.setSize(3, 3); break;
 		case FundamentalSolution.VE: kernel.setSize(3, 3); break;
 		case FundamentalSolution.FE: kernel.setSize(3, 3); break;
 		case FundamentalSolution.HE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.QE: kernel.setSize(3, 2); break;
 		case FundamentalSolution.D:	kernel.setSize(3, 2); break;
 		case FundamentalSolution.S:	kernel.setSize(3, 2); break;
 		case FundamentalSolution.W:	kernel.setSize(3, 3); break;
 		case FundamentalSolution.V: kernel.setSize(3, 3); break;
 		case FundamentalSolution.F: kernel.setSize(3, 3); break;
 		case FundamentalSolution.H: kernel.setSize(3, 3); break;
+		case FundamentalSolution.Q: kernel.setSize(3, 2); break;
 		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 		return kernel;
@@ -261,18 +294,21 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		case FundamentalSolution.T:	kernel = 2; break;
 		case FundamentalSolution.E:	kernel = 2; break;
 		case FundamentalSolution.R:	kernel = 2; break;
+		case FundamentalSolution.P:	kernel = 0; break;
 		case FundamentalSolution.DE: kernel = 2; break;
 		case FundamentalSolution.SE: kernel = 3; break;
 		case FundamentalSolution.WE: kernel = 3; break;
 		case FundamentalSolution.VE: kernel = 3; break;
 		case FundamentalSolution.FE: kernel = 0; break;
 		case FundamentalSolution.HE: kernel = 0; break;
+		case FundamentalSolution.QE: kernel = 0; break;
 		case FundamentalSolution.D: kernel = 2; break;
 		case FundamentalSolution.S: kernel = 3; break;
 		case FundamentalSolution.W: kernel = 3; break;
 		case FundamentalSolution.V: kernel = 3; break;
 		case FundamentalSolution.F: kernel = 0; break;
 		case FundamentalSolution.H: kernel = 0; break;
+		case FundamentalSolution.Q: kernel = 0; break;
 		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 		return kernel;
@@ -360,13 +396,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
 		switch (key) {
 		case FundamentalSolution.U:
-			IMatrix kernelPart = new IMatrix(2, 2);
-			kernelPart.getMatrix()[0][0] = r1 * r1 - (3.0 - 4.0 * dNu) * Math.log(gXi);
-			kernelPart.getMatrix()[0][1] = r1 * r2;
-			kernelPart.getMatrix()[1][0] = r2 * r1;
-			kernelPart.getMatrix()[1][1] = r2 * r2 - (3.0 - 4.0 * dNu) * Math.log(gXi);
-			kernelPart.scale(1.0 / (8.0 * Math.PI * dG * (1.0 - dNu)));
-			return kernelPart;
+			IMatrix kernelPartU = new IMatrix(2, 2);
+			kernelPartU.getMatrix()[0][0] = r1 * r1 - (3.0 - 4.0 * dNu) * Math.log(gXi);
+			kernelPartU.getMatrix()[0][1] = r1 * r2;
+			kernelPartU.getMatrix()[1][0] = r2 * r1;
+			kernelPartU.getMatrix()[1][1] = r2 * r2 - (3.0 - 4.0 * dNu) * Math.log(gXi);
+			kernelPartU.scale(1.0 / (8.0 * Math.PI * dG * (1.0 - dNu)));
+			return kernelPartU;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
@@ -382,13 +418,13 @@ public abstract class Kelvin2D extends FundamentalSolution {
 
 		switch (key) {
 		case FundamentalSolution.U:
-			IMatrix kernelPart = new IMatrix(2, 2);
-			kernelPart.getMatrix()[0][0] = 1.0;
-			kernelPart.getMatrix()[0][1] = 0.0;
-			kernelPart.getMatrix()[1][0] = 0.0;
-			kernelPart.getMatrix()[1][1] = 1.0;
-			kernelPart.scale((3.0 - 4.0 * dNu) / (8.0 * Math.PI * dG * (1.0 - dNu)));
-			return kernelPart;
+			IMatrix kernelPartU = new IMatrix(2, 2);
+			kernelPartU.getMatrix()[0][0] = 1.0;
+			kernelPartU.getMatrix()[0][1] = 0.0;
+			kernelPartU.getMatrix()[1][0] = 0.0;
+			kernelPartU.getMatrix()[1][1] = 1.0;
+			kernelPartU.scale((3.0 - 4.0 * dNu) / (8.0 * Math.PI * dG * (1.0 - dNu)));
+			return kernelPartU;
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}

@@ -89,6 +89,8 @@ public class BemElement extends ParametricElement {
 	public static final String SECOND_KERNEL = "SECOND_KERNEL";
 	public static final String THIRD_KERNEL = "THIRD_KERNEL";
 
+	public static final String CDLTB_KERNEL = "CONSTANT_DOMAIN_LOAD_TO_BOUNDARY_KERNEL";
+
 	// (* Displacement gradient matrices. *)
 
 	public static final String GRADIENT_A = "GRADIENT_A";
@@ -105,7 +107,7 @@ public class BemElement extends ParametricElement {
 	// (* If the element is not to be used as an element to approximate
 	// a non-linear analysis 'initial field' must be explicitly specified. *)
 
-	private String fieldLabel = BemElement.INITIAL_FIELD;
+	private String fieldLabel;
 
 	// (* Possible internal field labels. *)
 
@@ -245,6 +247,8 @@ public class BemElement extends ParametricElement {
 
 				// (* Internal Element *)
 
+				if (fieldLabel == null) { fieldLabel = INITIAL_FIELD; }
+
 				int nSize = getNumberOfEquationsForInternalElementNodes();
 				for (int n = 0; n < getIncidence().size(); n++) {
 					IntPointValues equations = new IntPointValues();
@@ -277,6 +281,26 @@ public class BemElement extends ParametricElement {
 		if (bieKey.equals(SECOND_BIE) || bieKey.equals(FIRST_BIE + SECOND_BIE)) {
 			getSecondBieKernelsForIntegration(cp, bieKernels, bieKernelsSingularIntegrators);
 		}
+
+		if (bieKey.equals(FIRST_BIE + CDLTB_KERNEL)) {
+			if (!isInternal()) {
+				bieKernels.put(bieKey, new int[] {FundamentalSolution.P, BemRegularIntegrator.SHAPE_KERNEL});
+				bieKernelsSingularIntegrators.put(bieKey, new BemRegularIntegrator());
+			}
+		}
+
+		if (bieKey.equals(SECOND_BIE + CDLTB_KERNEL)) {
+			if (!isInternal()) {
+				if (((BemProblemDriver) getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
+					bieKernels.put(bieKey, new int[] {FundamentalSolution.Q, BemRegularIntegrator.SHAPE_KERNEL});
+				}
+				if (((BemProblemDriver) getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
+					bieKernels.put(bieKey, new int[] {FundamentalSolution.QE, BemRegularIntegrator.SHAPE_KERNEL});
+				}
+				bieKernelsSingularIntegrators.put(bieKey, new BemRegularIntegrator());
+			}
+		}
+
 
 		((BemProblemDriver) getProblemDriver()).getC(this, cp, coefficients, bieKernels, bieKernelsSingularIntegrators);
 

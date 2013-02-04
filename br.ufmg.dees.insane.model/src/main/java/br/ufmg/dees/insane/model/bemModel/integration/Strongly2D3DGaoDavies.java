@@ -72,7 +72,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 		// (* Evaluation for each sub element. *)
 
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
-		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 12, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
@@ -111,7 +111,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 		// (* Evaluation of each outer boundary. *)
 
 		int outerBoundaryShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getBoundaryShape().getNumberOfNaturalCoords();
-		IntegrationPoint.fillArrayWithIntegrationPoints(outerBoundaryShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(outerBoundaryShapeNumberOfNaturalCoords, 12, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		ArrayList<BemElement> outerBoundariesList = e.instanciateElementBoundaries();
 		ListIterator<BemElement> outerBoundaries = outerBoundariesList.listIterator();

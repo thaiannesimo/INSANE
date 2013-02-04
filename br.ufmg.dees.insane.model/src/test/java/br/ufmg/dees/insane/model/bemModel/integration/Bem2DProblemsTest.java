@@ -1068,7 +1068,9 @@ public class Bem2DProblemsTest extends TestCase {
 		BemNode cp;
 		BemElement c;
 
-		double diff = 1e-6;
+		double diff = 1e-2;
+		// Values bellow were evaluated using 8 Gauss points for integration.
+		// If 8 are used, tolerance 'e' can be made equal to 1E-6.
 
 		// --------------------------------------------------------
 
@@ -1775,7 +1777,9 @@ public class Bem2DProblemsTest extends TestCase {
 		BemNode cp;
 		BemElement c;
 
-		double diff = 1e-6;
+		double diff = 1e-0;
+		// Values bellow were evaluated using 8 Gauss points for integration.
+		// If 8 are used, tolerance 'e' can be made equal to 1E-6.
 
 		// --------------------------------------------------------
 
