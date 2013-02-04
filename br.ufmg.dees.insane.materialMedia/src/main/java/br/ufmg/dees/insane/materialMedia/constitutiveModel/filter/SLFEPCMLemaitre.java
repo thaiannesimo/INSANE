@@ -38,37 +38,33 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents the Lemaitre's Elastoplastic Damage Constitutive Model (1985). 
- * The implementation is based on the paper "Aspects of ductile fracture and adaptive mesh refinement in damaged elasto-plastic materials"iteration. 
+ * The implementation is based on the paper "Aspects of ductile fracture and adaptive mesh refinement in damaged elasto-plastic materials" (Vaz Jr and Owen, 2001). 
  * The papers "A continuous damage mechanics model for ductile fracture" and "Coupled elasto-plasticity and damage constitutive equations" (Lemaitre 1985a,b) are used. 
- * The Section 6.14 - Isotropic and Anisotropic Damage Law of Evolution (Lemaitre and Desmorat, 2001) - of the Handbook of Materials Behavior Models presents the Lemaitre's parameters r and s to concrete.
+ * The Section 6.14 - "Isotropic and Anisotropic Damage Law of Evolution" (Lemaitre and Desmorat, 2001) - of the "Handbook of Materials Behavior Models" presents the Lemaitre's parameters r and s to concrete.
  * The paper "An one-dimensional implementation of a coupled elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) presents the matrix scheme and the Newton-Raphson iteration.
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
- * @since 24/12/2012; last modified 28/01/2013
+ * @since 24/12/2012; last modified 04/02/2013
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	private int numHardeningInternalVar = 1;
 
 	public static final String SCALAR_DAMAGE = "SCALAR_DAMAGE";
 	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
-	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER"; //
-	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN"; //
-	public static final String STRESS_TENSOR = "STRESS_TENSOR"; //
-	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES"; //
-	public static final String LOADING_FUNCTION = "LOADING_FUNCTION"; //
+	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER"; 
+	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN"; 
+	public static final String STRESS_TENSOR = "STRESS_TENSOR"; 
+	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES"; 
+	public static final String LOADING_FUNCTION = "LOADING_FUNCTION"; 
 	public static final String ALPHA = "ALPHA";
-	
-	private int numHardeningInternalVar = 1; 
-	//	private int numDamageInternalVar = 1; // verificar
 
 	/** The tolerance used to verify plastification. */
-	private final double tol = 1.0E-15;
+	private final double tol = 0.00000001; //1.0E-15
 	/** The number maximum of iteractions. */
 	private final int maxIte = 1000;
 	private boolean convNR = false;
-	//private boolean convRM = false;
-	
-	
+
 	/** Constructs this Constitutive Model. */
 	public SLFEPCMLemaitre() {
 
@@ -88,93 +84,84 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	public void returnMapping(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		double previousD = ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
-		cv.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, 0.0);
 		double alpha = ((Double) previous.get(SLFEPCMLemaitre.ALPHA));
 		Tensor plasticStrain = ((Tensor) previous.get(SLFEPCMLemaitre.PLASTIC_STRAIN));
 
-			Tensor totalStrain = new Tensor(2);
-			totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
-			cv.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, totalStrain);
+		Tensor totalStrain = new Tensor(2);
+		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+		cv.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, totalStrain);
 
-			// (i) ELASTIC PREDICTOR. Initializing the variables (given the strain and the state variables at tn, evaluate the elastic trial state)
+		// (i) ELASTIC PREDICTOR. Initializing the variables (given the strain and the state variables at tn, evaluate the elastic trial state)
 
-			// Evaluate the elastic trial state
-			
-			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-			Tensor sigmaE = (elasticTensor.scale2(1.0 - previousD)).ijklDOTkl(elasticStrain); // Equation (14)
-			cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaE);
+		// Evaluate the elastic trial state
+		Tensor elasticStrain = totalStrain.sub3(plasticStrain);
+		//Tensor elasticStrain = totalStrain;
+		Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+		Tensor sigmaE = (elasticTensor.scale2(1.0 - previousD)).ijklDOTkl(elasticStrain); // Equation (14)
+		cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaE);
 
-			// Check plastic consistency condition
+		// Check plastic consistency condition
+		// Yielding condition
+		double tr = sigmaE.getValue(1, 1) + sigmaE.getValue(2, 2) + sigmaE.getValue(3, 3);
+		Tensor vol = new Tensor(2);
+		vol.setValue(1, 1, (1.0 / 3.0) * tr);
+		vol.setValue(2, 2, (1.0 / 3.0) * tr);
+		vol.setValue(3, 3, (1.0 / 3.0) * tr);
+		Tensor dev = sigmaE.sub3(vol);
+		Tensor dev2 = dev.ijDOTij(dev);
+		double dev3 = dev2.getValue(1, 1);
+		double j2 = Math.sqrt(dev3) * (Math.sqrt(3.0 / 2.0));
 
-			// Yielding condition
-			double tr = sigmaE.getValue(1, 1) + sigmaE.getValue(2, 2) + sigmaE.getValue(3, 3);
-			Tensor vol = new Tensor(2);
-			vol.setValue(1, 1, (1.0 / 3.0) * tr);
-			vol.setValue(2, 2, (1.0 / 3.0) * tr);
-			vol.setValue(3, 3, (1.0 / 3.0) * tr);
-			Tensor dev = sigmaE.sub3(vol);
-			Tensor dev2 = dev.ijDOTij(dev);
-			double dev3 = dev2.getValue(1, 1);
-			double j2 = Math.sqrt(dev3) * (Math.sqrt(3.0 / 2.0));
+		double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+		double q = alpha * h; 
+		cv.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, q);
+		double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
+		double f = (j2 / (1.0 - previousD)) - (s0 + q);  // + q - s0/- s0 - q
+		cv.put(SLFEPCMLemaitre.LOADING_FUNCTION, f); 
+		if (f <= 0.00000001) {
 
-			double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
-			double q = alpha * h; 
-			cv.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, q);
-			double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
-			double f = (j2 / (1.0 - previousD)) - (s0 + q);  // + q - s0/- s0 - q
-			cv.put(SLFEPCMLemaitre.LOADING_FUNCTION, f); 
-			if (f <= 0.00000001) {
-			//	convRM = true; // Elastic state
-				
-			} else {
-			//	convRM = false; // Plastic state
-				this.algorithmNewtonRaphson(elasticStrain, am, mat, cv, previous);  // Plastic state
+		} else {
+			// (ii). PLASTIC CORRECTOR (return mapping). Solve the system for dGamma_n+1 and D_n+1 using the Newton-Raphson method. Use "algorithmNewtonRaphson" - Box 2
+			this.algorithmNewtonRaphson(elasticStrain, am, mat, cv, previous);  // Plastic state
 
-				// (ii). PLASTIC CORRECTOR (return mapping). Solve the system for dGamma_n+1 and D_n+1 using the Newton-Raphson method. Use "algorithmNewtonRaphson" - Box 2
 
-				// (iii). FINAL STATE. Update the states variables and the consistency parameters.
-				
-				double dnAlg = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
-				double dGammaAlg = ((Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER));
-				
-				// Update plastic strain tensor - utiliza a tensão do corretor
-				Tensor sigmaTrial = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
-				double trTrial = sigmaTrial.getValue(1, 1) + sigmaTrial.getValue(2, 2) + sigmaTrial.getValue(3, 3);
-				Tensor volumetricTrial = new Tensor(2);
-				volumetricTrial.setElement(0, 0, (1.0 / 3.0) * trTrial);
-				volumetricTrial.setElement(1, 1, (1.0 / 3.0) * trTrial);
-				volumetricTrial.setElement(2, 2, (1.0 / 3.0) * trTrial);
-				Tensor deviatorTrial = sigmaTrial.sub3(volumetricTrial);
-				Tensor modDevTrial = deviatorTrial.ijDOTij(deviatorTrial);
-				double modDeviatorTrial = modDevTrial.getValue(1, 1);
+			// (iii). FINAL STATE. Update the states variables and the consistency parameters.
 
-				Tensor nRadialReturnTrial = deviatorTrial.scale2(1.0 / Math.sqrt(modDeviatorTrial)); // Equation (20) T_n+1
+			double dnAlg = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
+			double dGammaAlg = ((Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER));
 
-				Tensor plasticStrainINC = nRadialReturnTrial.scale2(Math.sqrt(3.0 / 2.0) * (dGammaAlg / (1.0 - dnAlg)));
-				Tensor aux = plasticStrain.add2(plasticStrainINC);
-				cv.put(SLFEPCMLemaitre.PLASTIC_STRAIN, aux);	
+			// Update plastic strain tensor - utiliza a tensão do corretor
+			Tensor sigmaTrial = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+			double trTrial = sigmaTrial.getValue(1, 1) + sigmaTrial.getValue(2, 2) + sigmaTrial.getValue(3, 3);
+			Tensor volumetricTrial = new Tensor(2);
+			volumetricTrial.setValue(1, 1, (1.0 / 3.0) * trTrial);
+			volumetricTrial.setValue(2, 2, (1.0 / 3.0) * trTrial);
+			volumetricTrial.setValue(3, 3, (1.0 / 3.0) * trTrial);
+			Tensor deviatorTrial = sigmaTrial.sub3(volumetricTrial);
+			Tensor modDevTrial = deviatorTrial.ijDOTij(deviatorTrial);
+			double modDeviatorTrial = modDevTrial.getValue(1, 1);
 
-				// Stress tensor - utiliza a tensão do preditor elástico
-				double shear = ((LemaitreMaterial) mat).getShearModulus();
-				
-				Tensor tIntermStress = (this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijklDOTkl(elasticStrain);
-				
-				
-				
-//				Tensor previousTotalStrain = (Tensor) previous.get(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR);
-//				Tensor dElas = totalStrain.sub3(previousTotalStrain); 
-//				Tensor auxi = (this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijklDOTkl(dElas);
-//				Tensor tIntermStress = ((this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijklDOTkl(elasticStrain)).scale(1.0 / (1.0 - previousD)).add2(auxi); //elasticStrain.scale2(2.0 * shear * (1.0 - dnAlg));
-//						
-				double aux1 = Math.sqrt(3.0 / 2.0) * 2.0 * shear * dGammaAlg * (1.0 - dnAlg);
-				Tensor nFlowDirectionTrial = nRadialReturnTrial.scale2(1.0 / (1.0 - dnAlg)); // Equation (19)
-				Tensor aux2 = nFlowDirectionTrial.scale2(aux1);
-				Tensor sigmaFinal = tIntermStress.sub3(aux2); // Equation (18)
-				cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaFinal);
-			}	
+			Tensor nRadialReturnTrial = deviatorTrial.scale2(1.0 / Math.sqrt(modDeviatorTrial)); // Equation (20) T_n+1
 
-			
+			//	Tensor plasticStrain = ((Tensor) previous.get(SLFEPCMLemaitre.PLASTIC_STRAIN)); // teste 31/01
+
+			Tensor plasticStrainINC = nRadialReturnTrial.scale2(Math.sqrt(3.0 / 2.0) * (dGammaAlg / (1.0 - dnAlg)));
+			Tensor aux = plasticStrain.add2(plasticStrainINC);
+			cv.put(SLFEPCMLemaitre.PLASTIC_STRAIN, aux);	
+
+
+			// Stress tensor - utiliza a tensão do preditor elástico
+			double shear = ((LemaitreMaterial) mat).getShearModulus();
+
+			Tensor tIntermStress = (this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijklDOTkl(elasticStrain);
+
+			double aux1 = Math.sqrt(3.0 / 2.0) * 2.0 * shear * dGammaAlg * (1.0 - dnAlg);
+			Tensor nFlowDirectionTrial = nRadialReturnTrial.scale2(1.0 / (1.0 - dnAlg)); // Equation (19)
+			Tensor aux2 = nFlowDirectionTrial.scale2(aux1);
+			Tensor sigmaFinal = tIntermStress.sub3(aux2); // Equation (18)
+			cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaFinal);
+		}	
+
 	}
 
 	// .....................................................
@@ -193,17 +180,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 		// (i) INITIALIZING THE VARIABLES
 		int i = 0;
-		//double dGamma = ((Double) previous.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER)); 
 		double dGamma = 0.0;
 		double d =  ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // D_i+1 - unknown
-		//double d = 0.0; // D_i+1 - unknown
 		double dn = ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // D_n - trial
 		double alpha = ((Double) previous.get(SLFEPCMLemaitre.ALPHA));
-		//double alpha = 0.0;
-		
 
 		do {
-			// (ii) COMPUTE THE RESIDUAL FUNCTIONS x and z
+			// (ii) COMPUTE THE RESIDUAL FUNCTIONS X and Z
 
 			// Stress tensor T^ (intermediate stress tensor)
 			Tensor tIntermediate = (this.getElasticTensor(am, mat, cv).scale2(1.0 - d)).ijklDOTkl(elasticStrain);
@@ -211,14 +194,16 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			// J2^ (intermediate J2)
 			double tr = tIntermediate.getValue(1, 1) + tIntermediate.getValue(2, 2) + tIntermediate.getValue(3, 3);
 			Tensor volInt = new Tensor(2);
-			volInt.setElement(0, 0, (1.0 / 3.0) * tr);
-			volInt.setElement(1, 1, (1.0 / 3.0) * tr);
-			volInt.setElement(2, 2, (1.0 / 3.0) * tr);
+			volInt.setValue(1, 1, (1.0 / 3.0) * tr);
+			volInt.setValue(2, 2, (1.0 / 3.0) * tr);
+			volInt.setValue(3, 3, (1.0 / 3.0) * tr);
 			Tensor devInt = tIntermediate.sub3(volInt);
 			Tensor dev2Int = devInt.ijDOTij(devInt);
 			double dev3Int = dev2Int.getValue(1, 1);
 			double j2Intermediate = Math.sqrt(dev3Int) * (Math.sqrt(3.0 / 2.0));
-			
+
+			//	System.out.println(j2Intermediate);
+
 			// Stress tensor TRIAL - vindo do preditor elástico. É chamada a tensão de tentativa dessa fase do algoritmo.
 			Tensor sigmaE = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
 			double tra = sigmaE.getValue(1, 1) + sigmaE.getValue(2, 2) + sigmaE.getValue(3, 3);
@@ -230,50 +215,52 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 			// Stress tensor T
 			double shear = ((LemaitreMaterial) mat).getShearModulus();
-//			Tensor tAlgorithm = (tIntermediate.scale2(1.0 - (3.0 * shear / j2Intermediate))).add2(volTrial.scale2(3.0 * shear / j2Intermediate)); // utiliza volTrial da tensão de tentativa do preditor elástico
+			Tensor tAlgorithm = (tIntermediate.scale2(1.0 - (3.0 * shear / j2Intermediate))).add2(volTrial.scale2(3.0 * shear / j2Intermediate)); // utiliza volTrial da tensão de tentativa do preditor elástico
 
 			// J2 de T
-//			double tr2 = tAlgorithm.getValue(1, 1) + tAlgorithm.getValue(2, 2) + tAlgorithm.getValue(3, 3);
-//			Tensor volAlgorithm = new Tensor(2);
-//			volAlgorithm.setElement(0, 0, (1.0 / 3.0) * tr2);
-//			volAlgorithm.setElement(1, 1, (1.0 / 3.0) * tr2);
-//			volAlgorithm.setElement(2, 2, (1.0 / 3.0) * tr2);
-//			Tensor devT = tAlgorithm.sub3(volAlgorithm);
-//			Tensor dev2T = devT.ijDOTij(devT);
-//			double dev3T = dev2T.getValue(1, 1);
-//			double j2Algorithm = Math.sqrt(dev3T) * (Math.sqrt(3.0 / 2.0));
+			double tr2 = tAlgorithm.getValue(1, 1) + tAlgorithm.getValue(2, 2) + tAlgorithm.getValue(3, 3);
+			Tensor volAlgorithm = new Tensor(2);
+			volAlgorithm.setValue(1, 1, (1.0 / 3.0) * tr2);
+			volAlgorithm.setValue(2, 2, (1.0 / 3.0) * tr2);
+			volAlgorithm.setValue(3, 3, (1.0 / 3.0) * tr2);
+			Tensor devT = tAlgorithm.sub3(volAlgorithm);
+			Tensor dev2T = devT.ijDOTij(devT);
+			double dev3T = dev2T.getValue(1, 1);
+			double j2Algorithm = Math.sqrt(dev3T) * (Math.sqrt(3.0 / 2.0));
+
+			//		System.out.println(j2Algorithm);
+
 
 			// Y força termodinâmica acoplada ao dano
 			double el = mat.getMaterialValues(Material.ELASTICITY);
 			double ni = mat.getMaterialValues(LemaitreMaterial.POISSON);
-			double v1 = Math.pow(j2Intermediate, 2) / (2.0 * el * Math.pow((1.0 - d), 2)); // estava j2Algorithm j2Intermediate
+			double v1 = Math.pow(j2Intermediate, 2) / (2.0 * el * Math.pow((1.0 - d), 2)); // j2Algorithm j2Intermediate
 			double v2 = 0.0;
 			if (j2Intermediate != 0) {
-				v2 = Math.pow(((thTrial * (1.0 / 3.0)) / (j2Intermediate)), 2); // utiliza thTrial da tensão de tentativa do preditor elástico
+				v2 = Math.pow((thTrial / j2Intermediate), 2); // utiliza thTrial da tensão de tentativa do preditor elástico
 			} else {
 				v2 = 0.0;
 			}
 			double v3 = (2.0 / 3.0 * (1.0 + ni)) + (3.0 * (1.0 - (2.0 * ni)) * v2);
 			double y = v1 * v3;
-			
+
 			// Residual damage function (rZ) - equação para D - diretamente da lei de dano (7) usando o método de Euler
 			double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R);
 			double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
 			double v4 = dGamma / (1.0 - d);
 			double v5 = Math.pow(y / r, s);
 			double residualZ = (d - dn) - (v4 * v5);
-			
+
 			// Residual loading function (rX) - equação para dGamma - obtida combinando a yield function e as tensões da eq. (18)
 			double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
 			double q = alpha * h; 
 			double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
-			double residualX = (j2Intermediate / (1.0 - d))  - (s0 + q) - ((3.0 * shear * dGamma) / (1.0 - d)); // - s0 - q /- s0 - q  
+			double residualX = (j2Intermediate / (1.0 - d))  - (s0 + q) - ((3.0 * shear * dGamma) / (1.0 - d));   
 
 			// Norma dos resíduos
 			double normRZ = Math.sqrt(residualZ * residualZ);
 			double normRX = Math.sqrt(residualX * residualX);
 
-			// Do - while
 			if (normRZ <= tol && normRX <= tol) {   
 				convNR = true; // the process has achieved the convergence,
 				break; // it is stopped and the values computed (dGamma and D) are the correct variables and they'll be used in the Box 1 above.
@@ -288,25 +275,27 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			// (iii) COMPUTATING THE DERIVATIVES AND THE JACOBIAN INVERSE
 
 			// First partial derivative of Z with respect to dGamma
-			double aux1 = -(1.0 / 1.0 - d);
+			double aux1 = -(1.0 / (1.0 - d));
 			double aux2 = Math.pow(y / r, s);
 			double dzdgamma = (aux1) * (aux2);
 
+
 			// First partial derivative of Z with respect to D
 			double aux3 = 1.0 + (2.0 * s);
-			double aux4 = Math.pow(1.0 - d, 2);
+			double aux4 = Math.pow((1.0 - d), 2);
 			double aux5 = aux3 / aux4;
 			double aux6 = Math.pow(y / r, s);
 			double dzdD = 1.0 - (aux5 * dGamma * aux6);
 
 			// First partial derivative of X with respect to dGamma
-			double dxdgamma = -h - (3.0 * shear / (1.0 - d));
+			double dxdgamma = -(h + (3.0 * shear / (1.0 - d)));
 
 			// First partial derivative of X with respect to D
-			double aux7 = 1.0 / (Math.pow(1.0 - d, 2));
+			double aux7 = 1.0 / Math.pow((1.0 - d), 2);
 			double aux8 = ((1.0 - d) * h) + (3.0 * shear);
-			double aux9 = j2Intermediate - (dGamma * (aux8));
+			double aux9 = j2Intermediate - (dGamma * aux8);
 			double dxdD = aux7 * aux9;
+
 
 			// Inverse of Jacobian Matrix of the residual functions
 			double detJ = (dxdgamma * dzdD) - (dxdD * dzdgamma);
@@ -318,20 +307,20 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 			// (iv) PERFORMIG NEWTON-RAPHSON ITERATION: COMPUTING THE INCREMENTOF dGamma and D
 
-			double d2Gamma = ((jacobianInverse.getElement(0, 0) * residualX) + (jacobianInverse.getElement(0, 1) * residualZ)); // -1.0 *
-			double d2D = ((jacobianInverse.getElement(1, 0) * residualX) + (jacobianInverse.getElement(1, 1) * residualZ)); // -1.0 *
+			double d2Gamma = ((jacobianInverse.getElement(0, 0) * residualX) + (jacobianInverse.getElement(0, 1) * residualZ));
+			double d2D = ((jacobianInverse.getElement(1, 0) * residualX) + (jacobianInverse.getElement(1, 1) * residualZ)); 
 
 			// (v) COMPUTATING THE PLASTIC MULTIPLIER AND THE DAMAGE VARIABLE (dGamma and D)
 
 			// Plastic multiplier
 			dGamma += d2Gamma;
-			
+
 			// Alpha
 			alpha += d2Gamma;
 
 			// Scalar damage
 			d += d2D;
-			
+
 			cv.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, dGamma);
 			cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, d);
 			cv.put(SLFEPCMLemaitre.ALPHA, alpha);
@@ -339,16 +328,16 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			i++;
 		} while (!convNR);
 
-		
-		System.out.println(d);
 
-	
-		System.out.println(dGamma);
+				System.out.println(d);
+		
+			
+				System.out.println(dGamma);
 
 		// END OF THE NEWTON-RAPHSON ALGORITHM
 	}
 
-	
+
 	// ...................................................
 	// RETURN MAPPING ALGORITHM'S METHODS
 	// ...................................................
@@ -361,15 +350,15 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return m It returns the inelastic potential stress based.
 	 */
 	public Tensor getStressBasedInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor stressTensor = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR)); //parada
-		double tr = stressTensor.getElement(0, 0) + stressTensor.getElement(1, 1) + stressTensor.getElement(2, 2);
+		Tensor stressTensor = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+		double tr = stressTensor.getValue(1, 1) + stressTensor.getValue(2, 2) + stressTensor.getValue(3, 3);
 		Tensor vol = new Tensor(2);
-		vol.setElement(0, 0, (1.0 / 3.0) * tr);
-		vol.setElement(1, 1, (1.0 / 3.0) * tr);
-		vol.setElement(2, 2, (1.0 / 3.0) * tr);
+		vol.setValue(1, 1, (1.0 / 3.0) * tr);
+		vol.setValue(2, 2, (1.0 / 3.0) * tr);
+		vol.setValue(3, 3, (1.0 / 3.0) * tr);
 		Tensor dev = stressTensor.sub3(vol);
 		Tensor dev2 = dev.ijDOTij(dev);
-		double dev3 = dev2.getElement(0, 0);
+		double dev3 = dev2.getValue(1, 1);
 		double j2 = Math.sqrt(dev3) * (Math.sqrt(3.0 / 2.0));
 
 		double elasticity = mat.getMaterialValues(Material.ELASTICITY);
@@ -421,16 +410,15 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	public Tensor getStressBasedLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor sig = ((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
-		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		double trSig = sig.getValue(1, 1) + sig.getValue(2, 2) + sig.getValue(3, 3);
 		Tensor volum = new Tensor(2);
 		volum.getTensor().setIdentity();
 		volum.scale(-(1.0 / 3.0) * trSig);
 		Tensor dev = sig.add2(volum); // dev[T]
-		double normDev = Math.sqrt(dev.ijDOTij(dev).getElement(0, 0)); // ||dev[T]||
+		double normDev = Math.sqrt(dev.ijDOTij(dev).getValue(1, 1)); // ||dev[T]||
 		Tensor nN = dev.scale2(1.0 / normDev); // equação (20)
 		Tensor n = nN.scale2(1.0 / (1.0 - d));
 		return n.scale2(Math.sqrt(3.0 / 2.0)); // verificar
-
 	}
 
 	// Loading function potential strain based nb. See the equation (3.69c) (Penna, 2011)
@@ -542,12 +530,12 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, new Double(0.0));	
 		cv.put(SLFEPCMLemaitre.KAPPA, k0);
 		cv.put(SLFEPCMLemaitre.ALPHA, 0.0);
-		
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-	
+
 	}
-		
+
 
 	/** {@inheritDoc} */
 	@Override
@@ -563,7 +551,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, new Tensor((Tensor) cv.get(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR)));
 	}
 
-	
+
 	@Override
 	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		return 0;
