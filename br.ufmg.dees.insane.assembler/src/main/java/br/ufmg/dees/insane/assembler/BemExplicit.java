@@ -844,4 +844,37 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
+	@Override
+	public IVector getNu() {
+
+		IVector vNu = new IVector(getSizeOfXu());
+
+		BemModel model = ((BemModel) getModel());
+
+		if (model.hasConstantDomainLoad()) {
+			IVector load = model.getConstantDomainLoadValue();
+			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+				final BemNode ccp = (BemNode) nl.next();
+				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+				if (!ccp.isInternal() && ccp.isActive()) {
+					for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
+						BemElement element = (BemElement) el.next();
+						if (!element.isInternal() && element.isActive()) {
+							HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+							element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL);
+							for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
+								IMatrix mP = coefficients.get(BemElement.FIRST_BIE + BemElement.CDLTB_KERNEL).getMatrix(0, alpha * load.getSize(), load.getSize(), alpha * load.getSize() + load.getSize());
+								IVector aux = mP.mul(load);
+								vNu.add2(aux, ccpEquations.get(0) - 1);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return vNu;
+
+	}
+
 }

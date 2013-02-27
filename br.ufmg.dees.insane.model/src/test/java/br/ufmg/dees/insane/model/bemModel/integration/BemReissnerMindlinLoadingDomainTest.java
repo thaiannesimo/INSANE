@@ -85,6 +85,16 @@ public class BemReissnerMindlinLoadingDomainTest extends TestCase {
 		cell2.setShape(new BL2());
 		cell3.setShape(new BQ4());
 
+		BemElement e1 = new BemElement(); e1.setLabel("E4"); e1.addNode(n1); e1.addNode(n2); e1.setInternal(false); model.add(e1);
+		BemElement e2 = new BemElement(); e2.setLabel("E5"); e2.addNode(n2); e2.addNode(n3); e2.setInternal(false); model.add(e2);
+		BemElement e3 = new BemElement(); e3.setLabel("E6"); e3.addNode(n3); e3.addNode(n4); e3.setInternal(false); model.add(e3);
+		BemElement e4 = new BemElement(); e4.setLabel("E7"); e4.addNode(n4); e4.addNode(n1); e4.setInternal(false); model.add(e4);
+
+		e1.setShape(new BL2());
+		e2.setShape(new BL2());
+		e3.setShape(new BL2());
+		e4.setShape(new BL2());
+
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
 
@@ -211,6 +221,68 @@ public class BemReissnerMindlinLoadingDomainTest extends TestCase {
 		m = coefficients.get("U3");
 
 		IVector displacement = m.mul(p3Load);
+
+		assertEquals("error", 1.0, -34.51203800 / displacement.getElement(0), 1e-6);
+		assertEquals("error", 1.0, -27.60976070 / displacement.getElement(1), 1e-6);
+		assertEquals("error", 1.0, -129.0791992 / displacement.getElement(2), 1e-6);
+	}
+
+	/** Contour Integration Load(n1, n2) Regular Integral (e1, e2, e3, e4).
+	 * @throws Exception   */
+	public void testGetCConstantDomainLoad1() throws Exception {
+
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+		BemNode cp;
+		BemElement e;
+
+		IVector p2Load = new IVector(6);
+		p2Load.setElement(2, -10.0);
+		p2Load.setElement(5, -10.0);
+
+		// ------------------------------------
+
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put("P", new int[] {ReissnerMindlinPlate.P, BemRegularIntegrator.SHAPE_KERNEL});
+
+		// --------------------------------------------------------
+
+		cp = (BemNode) model.getNode("CP1");
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E4");
+
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		IVector displacement1 = coefficients.get("P").mul(p2Load);
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E5");
+
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		IVector displacement2 = coefficients.get("P").mul(p2Load);
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E6");
+
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		IVector displacement3 = coefficients.get("P").mul(p2Load);
+
+		// --------------------------------------------------------
+
+		e = (BemElement) model.getElement("E7");
+
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+
+		IVector displacement4 = coefficients.get("P").mul(p2Load);
+
+		// --------------------------------------------------------
+
+		IVector displacement = displacement1.add2(displacement2).add2(displacement3).add2(displacement4);
 
 		assertEquals("error", 1.0, -34.51203800 / displacement.getElement(0), 1e-6);
 		assertEquals("error", 1.0, -27.60976070 / displacement.getElement(1), 1e-6);

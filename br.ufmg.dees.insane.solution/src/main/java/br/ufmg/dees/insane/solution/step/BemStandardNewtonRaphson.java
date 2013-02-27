@@ -191,8 +191,10 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			print("\n  - Evaluating global tangent operator [incrementalCuu] matrix: \n");
 			cuu = assembler.getIncrementalCuu();
 
-			getXP();
-			getXQ();
+			getXPXQ();
+
+			//getXP();
+			//getXQ();
 
 			print("  - Defining new lambda(i): ");
 			if (currentIteration == 1) {
@@ -223,6 +225,7 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 			System.out.print(" E: " + currentError);
 			if (!convResult) {
 				print(" ...Yet to converge!\n");
+				endTimer();
 				currentIteration++;
 			} else {
 				print(" ...Converged!\n");
@@ -235,22 +238,53 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 
 	}
 
+	/** Evaluates XP and XQ. */
+	private void getXPXQ() {
+
+		Thread[] threads = new Thread[2];
+
+		threads[0] = new Thread() {
+
+			@Override
+			public void run() {
+				getXP();
+			}
+
+		};
+
+		threads[1] = new Thread() {
+
+			@Override
+			public void run() {
+				getXQ();
+			}
+
+		};
+
+		try {
+			for (int i = 0; i < 2; i++) { threads[i].start(); }
+			for (int i = 0; i < 2; i++) { threads[i].join(); }
+		} catch (Exception e) { e.printStackTrace(); }
+
+	}
+
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getXP() {
 
 		print("  - Due to P \n");
 
-		print("     - Evaluating strain {ep}. \n");
-		ep = solverAdapter.getLinearEquationSystems().croutSolver(cuu, p);
+		//print("     - Evaluating strain {ep}. \n");
+		ep = (new LinearEquationSystems()).croutSolver(cuu, p);
 
-		print("     - Evaluating boundary solution {bp}. \n");
+		//print("     - Evaluating boundary solution {bp}. \n");
 		bp = ((BemImplicit) assembler).evaluateBoundarySolutionVectorDueToP(cuu, ep);
 
-		print("     - Evaluating internal displacements solution {up}. \n");
+		//print("     - Evaluating internal displacements solution {up}. \n");
 		up = ((BemImplicit) assembler).evaluateInternalDisplacementSolutionVectorDueToP(cuu, ep);
 
-		print("     - Collecting boundary displacement solution {xp}. \n");
+		//print("     - Collecting boundary displacement solution {xp}. \n");
 		xp = ((BemImplicit) assembler).collectBoundaryDisplacementSolutionVector(bp);
 
 		return null;
@@ -259,20 +293,20 @@ public class BemStandardNewtonRaphson extends Observable implements Step, Clonea
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getXQ() throws Exception {
+	public IVector getXQ() {
 
 		print("  - Due to Q \n");
 
-		print("     - Evaluating strain increment {deq}. \n");
-		deq = solverAdapter.getLinearEquationSystems().croutSolver(cuu, q);
+		//print("     - Evaluating strain increment {deq}. \n");
+		deq = (new LinearEquationSystems()).croutSolver(cuu, q);
 
-		print("     - Evaluating boundary solution increment {dbq}. \n");
+		//print("     - Evaluating boundary solution increment {dbq}. \n");
 		dbq = ((BemImplicit) assembler).evaluateBoundarySolutionVectorDueToQ(deq);
 
-		print("     - Evaluating internal displacements solution increment {duq}. \n");
+		//print("     - Evaluating internal displacements solution increment {duq}. \n");
 		duq = ((BemImplicit) assembler).evaluateInternalDisplacementSolutionVectorDueToQ(deq);
 
-		print("     - Collecting boundary displacement solution increment {dxq}. \n");
+		//print("     - Collecting boundary displacement solution increment {dxq}. \n");
 		dxq = ((BemImplicit) assembler).collectBoundaryDisplacementSolutionVector(dbq);
 
 		return null;

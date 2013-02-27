@@ -254,10 +254,10 @@ public class BemImplicit extends BemAssembler {
 
 		IVector vSol = new IVector(mN.getNumRow());
 
-		print("         - Evaluating {mN * vY} vector. \n");
+		//print("         - Evaluating {mN * vY} vector. \n");
 		vSol.add(this.evaluateSolutionVector(mN, vY));
 
-		print("         - Evaluating {mM * vS} vector. \n");
+		//print("         - Evaluating {mM * vS} vector. \n");
 		vSol.add(this.evaluateSolutionVector(mM, vS));
 
 		return vSol;
@@ -293,15 +293,18 @@ public class BemImplicit extends BemAssembler {
 			BemNode node = (BemNode) nl.next();
 			if (node.isActive()) {
 				IVector nodalv = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(var));
-				double dif = Math.pow(Math.pow(nodalv.norm() - v.norm(), 2), 0.5);
-				if (dif < tol) {
-					//System.out.print("S ");
-					node.getDgn().getRepresentation().setConstitutiveVariables(var, new IVector(v));
+				for (int i = 0; i < v.getSize(); i++) {
+					double dif = Math.abs((nodalv.getElement(i) - v.getElement(i)) / v.getElement(i));
+					if (dif < tol) {
+						nodalv.setElement(i, v.getElement(i));
+					}
 				}
+				node.getDgn().getRepresentation().setConstitutiveVariables(var, new IVector(nodalv));
 			}
 		}
-
 	}
+
+
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -356,7 +359,7 @@ public class BemImplicit extends BemAssembler {
 
 		// ----------------------
 		// ATTENTION! YET TO CLARIFY NEED FOR THIS. //TODO
-		normalizeSecondVariable(Degeneration.IVAR, 1E-6);
+		//normalizeSecondVariable(Degeneration.IVAR, 1E-4);
 		// ----------------------
 
 		print("     - Getting [Enn] vector. \n");
@@ -462,14 +465,14 @@ public class BemImplicit extends BemAssembler {
 	/**@param deq A IVector.
 	 * @return A IVector. */
 	public IVector evaluateBoundarySolutionVectorDueToQ(IVector deq) {
-		print("         - Evaluating {mM * vS} vector. \n");
+		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMx, getmC().mul(deq));
 	}
 
 	/**@param deq A IVector.
 	 * @return A IVector. */
 	public IVector evaluateInternalDisplacementSolutionVectorDueToQ(IVector deq) {
-		print("         - Evaluating {mM * vS} vector. \n");
+		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMui, getmC().mul(deq));
 	}
 
@@ -498,19 +501,19 @@ public class BemImplicit extends BemAssembler {
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			print("         - DIVAR Evaluating [c] matrix. \n");
+			//print("         - DIVAR Evaluating [c] matrix. \n");
 			c.sub(iCuu);
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-			print("         - IVAR Evaluating [c] matrix. \n");
+			//print("         - IVAR Evaluating [c] matrix. \n");
 			IMatrix mI = new IMatrix(getSizeOfS(), getSizeOfS());
 			mI.setIdentity();
 			c.mulInMultipleThreads(mI.sub2(iCuu));
 
 		}
 
-		print("         - IVAR Evaluating [vSo] vector. \n");
+		//print("         - IVAR Evaluating [vSo] vector. \n");
 		return c.mul(ep);
 
 	}
@@ -1273,6 +1276,15 @@ public class BemImplicit extends BemAssembler {
 		setSizeOfS(nunBoundaryAndInternalDIV);
 
 		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
+
+	}
+
+	@Override
+	public IVector getNu() {
+
+		IVector vNu = new IVector(getSizeOfS());
+
+		return vNu;
 
 	}
 

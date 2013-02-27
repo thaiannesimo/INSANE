@@ -285,7 +285,7 @@ public class BemElement extends ParametricElement {
 		if (bieKey.equals(FIRST_BIE + CDLTB_KERNEL)) {
 			if (!isInternal()) {
 				bieKernels.put(bieKey, new int[] {FundamentalSolution.P, BemRegularIntegrator.SHAPE_KERNEL});
-				bieKernelsSingularIntegrators.put(bieKey, new BemRegularIntegrator());
+				bieKernelsSingularIntegrators.put(bieKey, BemIntegrator.createInstance(FundamentalSolution.P, this));
 			}
 		}
 
@@ -293,11 +293,13 @@ public class BemElement extends ParametricElement {
 			if (!isInternal()) {
 				if (((BemProblemDriver) getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 					bieKernels.put(bieKey, new int[] {FundamentalSolution.Q, BemRegularIntegrator.SHAPE_KERNEL});
+					bieKernelsSingularIntegrators.put(bieKey, BemIntegrator.createInstance(FundamentalSolution.Q, this));
 				}
 				if (((BemProblemDriver) getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 					bieKernels.put(bieKey, new int[] {FundamentalSolution.QE, BemRegularIntegrator.SHAPE_KERNEL});
+					bieKernelsSingularIntegrators.put(bieKey, BemIntegrator.createInstance(FundamentalSolution.QE, this));
 				}
-				bieKernelsSingularIntegrators.put(bieKey, new BemRegularIntegrator());
+				
 			}
 		}
 
@@ -439,7 +441,13 @@ public class BemElement extends ParametricElement {
 		BemProblemDriver pd = (BemProblemDriver) getProblemDriver();
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
-			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) { return FundamentalSolution.D; }
+			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD)) {
+				if (getAnalysisModel() instanceof BemPlateReissnerMindlin) {
+					return ReissnerMindlinPlate.D3;
+				} else {
+					return FundamentalSolution.D;
+				}
+			}
 			if (fieldLabel.equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.W; }
 			if (fieldLabel.equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) { return FundamentalSolution.V; }
 			if (fieldLabel.equals(BemElement.INITIAL_FIELD)) {

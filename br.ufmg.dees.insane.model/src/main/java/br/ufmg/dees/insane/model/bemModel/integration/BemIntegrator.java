@@ -77,6 +77,10 @@ public abstract class BemIntegrator {
 		String singularity = getElementIntegrationSingularity(order, nNaturalCoords);
 
 		if (nNaturalCoords == 0) { return null; }
+		
+		if (singularity.equals(REGULAR)) {
+			return new BemRegularIntegrator();
+		}
 
 		if (singularity.equals(WEAKLY_SINGULAR)) {
 			switch (nNaturalCoords) {
@@ -128,6 +132,7 @@ public abstract class BemIntegrator {
 			break;
 		case 1:
 			switch (order) {
+			case 0: sing = BemIntegrator.REGULAR; break;
 			case 1: sing = BemIntegrator.WEAKLY_SINGULAR; break;
 			case 2: sing = BemIntegrator.STRONGLY_SINGULAR; break;
 			case 3: sing = BemIntegrator.HYPER_SINGULAR; break;
@@ -136,6 +141,7 @@ public abstract class BemIntegrator {
 			break;
 		case 2:
 			switch (order) {
+			case 0: sing = BemIntegrator.REGULAR; break;
 			case 1: sing = BemIntegrator.WEAKLY_SINGULAR; break; // yet to check!
 			case 2: sing = BemIntegrator.WEAKLY_SINGULAR; break;
 			case 3: sing = BemIntegrator.STRONGLY_SINGULAR; break;
@@ -145,6 +151,7 @@ public abstract class BemIntegrator {
 			break;
 		case 3:
 			switch (order) {
+			case 0: sing = BemIntegrator.REGULAR; break;
 			case 3: sing = BemIntegrator.WEAKLY_SINGULAR; break;
 			case 4: sing = BemIntegrator.STRONGLY_SINGULAR; break;
 			default: throw new UnsupportedOperationException("Undefined type of singularity.");
