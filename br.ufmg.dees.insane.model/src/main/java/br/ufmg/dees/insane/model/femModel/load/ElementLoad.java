@@ -131,22 +131,23 @@ public abstract class ElementLoad implements java.io.Serializable {
 	public abstract void initShape();
 	
 	/**
-	 * A method to transform this ElementLoad to a respective 
-	 * ElementValue, returning a new ElementValue.
+	 * A method to transform this ElementLoad to a respective ElementValue,
+	 * returning a new ElementValue.
+	 * 
 	 * @return The ElementValue just created.
 	 */
-	public ElementValue toElementValue(){
-	ElementValue elmValue = null;
-	if (this instanceof ElementLineLoad){
-		elmValue = new ElementLineValue(this);
-	}
-	if (this instanceof ElementAreaLoad){
-		elmValue = new ElementAreaValue(this);
-	}
-	if (this instanceof ElementVolumeLoad){
-		elmValue = new ElementVolumeValue(this);
-	}
-	return elmValue;
+	public ElementValue toElementValue() {
+		ElementValue elmValue = null;
+		if (this instanceof ElementLineLoad) {
+			elmValue = new ElementLineValue(this);
+		}
+		if (this instanceof ElementAreaLoad) {
+			elmValue = new ElementAreaValue(this);
+		}
+		if (this instanceof ElementVolumeLoad) {
+			elmValue = new ElementVolumeValue(this);
+		}
+		return elmValue;
 	}
 	
 }

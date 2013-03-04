@@ -43,7 +43,6 @@ public class VonMises extends ElastoPlasticMaterial {
 
 	private static final long serialVersionUID = 1L;	
 	
-	
 	/**
 	 * Constructs a Von Mises Material and sets its type to "VonMises".
 	 */
@@ -377,8 +376,7 @@ public class VonMises extends ElastoPlasticMaterial {
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico
+	public double getBulkModulus() { // Bulk Modulus - Mï¿½dulo Volumï¿½trico
 		return 0;
 	}
-
 }

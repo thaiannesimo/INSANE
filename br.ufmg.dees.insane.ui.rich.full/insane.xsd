@@ -319,7 +319,7 @@
 				<xs:element minOccurs="0" ref="Dc1"/>
 				<xs:element minOccurs="0" ref="Dcu"/>
 				<xs:element minOccurs="0" ref="LengthBending"/>
-               	<xs:element minOccurs="0" ref="LengthTorsion"/>
+               			<xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
 				<xs:element minOccurs="0" ref="a1"/>
@@ -393,6 +393,7 @@
 				<xs:element minOccurs="0" ref="bthc"/>
 				<xs:element minOccurs="0" ref="Kr"/>
 				<xs:element minOccurs="0" ref="EquivalentStrain"/>
+				<xs:element minOccurs="0" ref="InelasticModulus"/>
 				<xs:element minOccurs="0" ref="DamageLaw"/>
 				<xs:element minOccurs="0" ref="LeukartDamageLaw"/>
 				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
@@ -433,6 +434,7 @@
 	<xs:element name="DampingFactor" type="xs:double"/>
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
+	<xs:element name="HardeningSofteningModulus" type="xs:double"/>
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>
 	<xs:element name="Ft" type="xs:double"/>
@@ -542,6 +544,15 @@
 	<xs:element name="D0II" type="xs:double"/>
 	<xs:element name="Tu" type="xs:double"/>
 	<xs:element name="gfs" type="xs:double"/>
+
+	<xs:element name="InelasticModulus">
+		<xs:complexType>
+	    		<xs:all>
+	    			<xs:element minOccurs="0" ref="HardeningSofteningVariables"/>
+	            	</xs:all>
+	        	<xs:attribute name="class" type="xs:NCName" use="required"/>
+	    	</xs:complexType>
+	</xs:element>
 
 	<xs:element name="DamageLaw">
 		<xs:complexType>
@@ -660,6 +671,18 @@
 		</xs:complexType>
 	</xs:element>
 	
+	<xs:element name="HardeningSofteningVariables">
+		<xs:complexType>
+			<xs:all>
+	            		<xs:element minOccurs="0" ref="HardeningSofteningModulus"/>
+				<xs:element minOccurs="0" ref="Yielding"/>
+	            		<xs:element minOccurs="0" ref="ALPHA"/>
+	            		<xs:element minOccurs="0" ref="BETHA"/>
+	            		<xs:element minOccurs="0" ref="KAPPA"/>
+	        	</xs:all>
+		</xs:complexType>
+	</xs:element>
+
 	<xs:element name="DamageLawVariables">
 		<xs:complexType>
 			<xs:all>
@@ -679,6 +702,7 @@
 				<xs:element minOccurs="0" ref="FdblU"/>
 				<xs:element minOccurs="0" ref="a"/>
 				<xs:element minOccurs="0" ref="b"/>
+				<xs:element minOccurs="0" ref="fy"/>
 				<xs:element minOccurs="0" ref="k0"/>
 				<xs:element minOccurs="0" ref="kf"/>
 				<xs:element minOccurs="0" ref="n"/>
@@ -711,6 +735,7 @@
 	<xs:element name="cg" type="xs:double"/>
 	<xs:element name="k0" type="xs:double"/>
 	<xs:element name="kf" type="xs:double"/>
+	<xs:element name="fy" type="xs:double"/>
 
 	<xs:element name="BondLawX">
 		<xs:complexType>

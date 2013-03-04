@@ -107,6 +107,9 @@ import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration
 import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.BondLaw;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgES;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgLS;
+import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
@@ -117,8 +120,6 @@ import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
-import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgES;
-import br.ufmg.dees.insane.materialMedia.material.CohesiveLawHillerborgLS;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
@@ -139,7 +140,6 @@ import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawContinuumPolynomial;
@@ -149,6 +149,10 @@ import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawPotentialSimplified;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.HSEExponential;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.HSELinear;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.HardeningSofteningEvolutionLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.Inelasticable;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -157,12 +161,11 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femModel.element.ComposedElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femModel.element.ComposedElement;
-
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
@@ -338,6 +341,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	private String fileName = "model";
 
 	private String subPath = null;
+
+//	private OMContainer dmlXMLElement;
 
 	/** creating the axiom factory. */
 	private static OMFactory fac;
@@ -2605,6 +2610,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
 						}
+						
+						// Read "<InelasticModulus ...>" used in elastoplastic materials 
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InelasticModulus"));
+						if (!(xmlElement == null)) {
+							HardeningSofteningEvolutionLaw evolutionLaw = this.getHardeningSofteningLaw(ns, xmlElement);
+							fillHardeningSofteningLaw(ns, xmlElement, mat, evolutionLaw);
+							((Inelasticable) mat).setEvolutionLaw(evolutionLaw);
+						}
+						
 						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -2755,6 +2769,89 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 	}
 
+	
+	/**
+	 * This method fill the damage law of the material.
+	 * 
+	 * @param xmlElement omeElement.
+	 * @param ns The name of the Damage Law for one material.
+	 * @return The Hardening or Softening evolution law.
+	 */
+	private HardeningSofteningEvolutionLaw getHardeningSofteningLaw(String ns, OMElement xmlElement) {
+		HardeningSofteningEvolutionLaw hsl = null;
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HSELinear")) {
+			hsl = new HSELinear();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HSEExponential")) {
+			hsl = new HSEExponential();
+		} 
+		return hsl;
+	}
+	
+	/**
+	 * This method fill the variables of damage law.
+	 * 
+	 * @param ns The name of the Damage Law for one material.
+	 * @param xmlElement omeElemet
+	 * @param mat The material.
+	 * @param hsl The hardening/ softening law.
+	 */
+	private void fillHardeningSofteningLaw(String ns, OMElement xmlElement, Material mat, HardeningSofteningEvolutionLaw hsl) {
+		// Exponential variables to fill
+		OMElement hslvXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "HardeningSofteningVariables"));
+		OMElement internalXMLElement;
+		String text;
+		if (hsl instanceof HSELinear) {
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "HardeningSofteningModulus"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSELinear) hsl).setInelaticModulus(Double.parseDouble(text));
+			}
+
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSELinear) hsl).setYieldStress(Double.parseDouble(text));
+				mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+				double k0 = mat.getMaterialValues(ElastoPlasticMaterial.YIELDING) / mat.getMaterialValues(Material.ELASTICITY); 
+				((HSELinear) hsl).setElasticStrainLimit(k0);
+			}
+			
+		}
+		
+		if (hsl instanceof HSEExponential) {
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "HardeningSofteningModulus"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSEExponential) hsl).setInelaticModulus(Double.parseDouble(text));
+			}
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSEExponential) hsl).setYieldStress(Double.parseDouble(text));
+				mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+				double k0 = mat.getMaterialValues(ElastoPlasticMaterial.YIELDING) / mat.getMaterialValues(Material.ELASTICITY); 
+				((HSEExponential) hsl).setElasticStrainLimit(k0);
+			}
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSEExponential) hsl).setAlpha(Double.parseDouble(text));
+			}
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "BETHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HSEExponential) hsl).setBetha(Double.parseDouble(text));
+			}
+			internalXMLElement = hslvXMLElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double kappa0 = Double.parseDouble(text);
+				((HSEExponential) hsl).setKappa(kappa0);
+			}
+		}
+		
+	}
+	
 	/**
 	 * This method fill the damage law of the material.
 	 * 
@@ -3709,7 +3806,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							model.add(shp);
 						}
 						
-						// definição do Shape para o elemento embutido
+						// definiï¿½ï¿½o do Shape para o elemento embutido
 						if (elmID.equals("ParametricElement.Quadrilateral.Composed")) {
 
 							if (shapeID.endsWith("Q8")) {

@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.Inelasticable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -103,7 +104,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
 
 		Tensor h = new Tensor(0);
-		double hsModulus = mat.getMaterialValues(VonMises.HARDENING_MODULUS);
+		double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
+		double hsModulus = ((Inelasticable) mat).getInelasticModulus(alpha);
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
@@ -162,8 +164,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = new IVector(1);
-		double h = mat.getMaterialValues(VonMises.HARDENING_MODULUS);
 		double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
+		double h = ((Inelasticable) mat).getInelasticModulus(alpha);
 		double kappa = -alpha * h;
 		q.setElement(0, kappa);
 		return q;
@@ -377,7 +379,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
 		if (this.getNumHardeningInternalVariables() != 0) {
-			double h = mat.getMaterialValues(VonMises.HARDENING_MODULUS);
+			double alpha = ((IVector) cv.get(SLFEPCMVonMises.ALPHA)).getElement(0);
+			double h = ((Inelasticable) mat).getInelasticModulus(alpha);
 			d.setElement(0, 0, h);
 		}
 		return d;
@@ -522,9 +525,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		if (mat.getMaterialValues(VonMises.HARDENING_MODULUS) == 0.0) {
-			this.numHardeningInternalVar = 0;
-		}
 		IVector aux = new IVector(getNumHardeningInternalVariables());
 		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
 		previous.put(SLFEPCMVonMises.STRESS_TENSOR, new Tensor(2));

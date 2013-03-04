@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialMedia.material;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ElastoPlasticConstModel;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.HardeningSofteningEvolutionLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelaticEvolutionLaw.Inelasticable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 
@@ -39,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since 12/06/2008
  * @version 11/11/2012, Anelize Monteiro
  */
-public abstract class ElastoPlasticMaterial extends Material {
+public abstract class ElastoPlasticMaterial extends Material implements Inelasticable {
 	
 	
 	private static final long serialVersionUID = 1L;
@@ -50,6 +52,8 @@ public abstract class ElastoPlasticMaterial extends Material {
 	
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
+	
+	private HardeningSofteningEvolutionLaw evolutionLaw;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -79,12 +83,24 @@ public abstract class ElastoPlasticMaterial extends Material {
 		return false;
 	}
 
-//	/**
-//	 * @return The Bulk Modulus - Módulo Volumétrico
-//	 */
-//	public abstract double getBulkModulus();
-	
-	
+	/** {@inheritDoc} */
+	public double getInelasticModulus(double eps) {
+		return evolutionLaw.getInelasticModulus(eps);
+	}
+
+	/**
+	 * @return return the hardening evolution law.
+	 */
+	public HardeningSofteningEvolutionLaw getEvolutionLaw() {
+		return evolutionLaw;
+	}
+
+	/**
+	 * @param evolutionLaw the hardening evolution law to set.
+	 */
+	public void setEvolutionLaw(HardeningSofteningEvolutionLaw evolutionLaw) {
+		this.evolutionLaw = evolutionLaw;
+	}
 	
 	/**
 	 * @return f
@@ -92,7 +108,5 @@ public abstract class ElastoPlasticMaterial extends Material {
 	public double getBulkModulus() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
-
 	
 }
