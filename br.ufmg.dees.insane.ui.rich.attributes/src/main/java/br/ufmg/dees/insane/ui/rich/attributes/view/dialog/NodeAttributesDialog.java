@@ -118,7 +118,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);
+		this.setVisible(false);
 		this.setTitle(bundle2.getString("dlgNodeAttTitle"));
 	}
 
@@ -184,7 +184,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-02.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelRestraints.add(getImagePanel(img));
 
 		tableRestraints = new TwoPanelsTable(panelRestraints, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
@@ -384,7 +384,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelEnrichment.setLayout(new BoxLayout(panelEnrichment, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelEnrichment, new Dimension(w, 190));
 
-		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-02.gif"));
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAtt-01.gif"));
 		panelEnrichment.add(getImagePanel(img));
 
 		tableEnrichment = new TwoPanelsTable(panelEnrichment, leftList, TwoPanelsTable.COMPONENT_JCHECKBOX, 200);
@@ -536,6 +536,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/** {@inheritDoc} */
 	public void stateChanged(ChangeEvent e) {
+	}
+
+	/**
+	 * @return the tabbedPane
+	 */
+	public JTabbedPane getTabbedPane() {
+		return tabbedPane;
 	}
 
 }

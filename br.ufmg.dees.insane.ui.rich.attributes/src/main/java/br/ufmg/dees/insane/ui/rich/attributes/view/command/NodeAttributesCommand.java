@@ -45,14 +45,17 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.NodeAttributesDialog;
 public class NodeAttributesCommand implements Command, Cloneable {
 
 	private /*General*/InternalInterfaceAttributes	intFrame;
+	private int							pane;
 	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
+	 * @param pane the number of the pane to open
 	 */
-	public NodeAttributesCommand(InternalInterfaceAttributes parent) {
+	public NodeAttributesCommand(InternalInterfaceAttributes parent, int pane) {
 		this.intFrame = parent;
+		this.pane = pane;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}
 
@@ -73,7 +76,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		}
 
 		if (!selected.isEmpty()) {
-			new NodeAttributesDialog(intFrame, selected);
+			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, selected);
+			dlg.getTabbedPane().setSelectedIndex(pane);
+			dlg.setVisible(true);
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
 		}

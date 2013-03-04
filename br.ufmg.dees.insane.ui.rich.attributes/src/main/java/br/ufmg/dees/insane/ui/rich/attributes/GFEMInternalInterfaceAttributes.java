@@ -192,8 +192,11 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command cmdSelectOnlyFaces = new SetSelectFaceCommand(this);
 
 	// Node Attribute Commands
-	private Command cmdNodeAttributes = new NodeAttributesCommand(this);
 	private Command cmdNodalLoads = new NodalLoadsCommand(this);
+	private Command cmdNodeAttributes = new NodeAttributesCommand(this, 0);
+	private Command cmdRestraints = new NodeAttributesCommand(this, 0);
+	private Command cmdSprings = new NodeAttributesCommand(this, 1);
+	private Command cmdDsiplacement = new NodeAttributesCommand(this, 4);
 
 	// Element Attribute Commands
 	private Command cmdElementConcLoad = new ElementsConcentradedLoadsCommand(this);
@@ -328,6 +331,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	// Menu Node
 	private static JMenu menuNode = new JMenu();
 	private static CmdMenu itemNodeAttributes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
+	private static CmdMenu itemNodeRestraints = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
+	private static CmdMenu itemNodeSprings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
+	private static CmdMenu itemNodeDisplacement = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
 
 	// Menu Element
 	private static JMenu menuElement = new JMenu();
@@ -410,6 +416,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 	private static JToolBar nodeToolBar = new JToolBar();
 	private static CmdButton btnNodeAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
+	private static CmdButton btnNodeRestraints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
+	private static CmdButton btnNodeSprings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
+	private static CmdButton btnNodeDisplacement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
 
 	private static JToolBar elmToolBar = new JToolBar();
 	private static CmdButton btnElmAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
@@ -802,12 +811,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		itemListElements.setText(bundle.getString("uiPlanarSubdivision"));
 
-		// Menu Node
-		menuNode.setText(bundle.getString("uiFem_Node"));
-		itemNodeAttributes.setText(bundle.getString("uiFem_NodeAtt"));
-		nodeToolBar.setName(bundle.getString("uiFem_Node"));
-		btnNodeAttributes.setToolTipText(bundle.getString("uiFem_NodeAtt"));
-
 		// Menu Model
 		menuModel.setText(bundle.getString("uiModel"));
 		itemListData.setText(bundle.getString("uiModel_DataStructute"));
@@ -815,6 +818,19 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
+		
+		// Menu Node
+		menuNode.setText(bundle.getString("uiFem_Node"));
+		itemNodeAttributes.setText(bundle.getString("uiFem_NodeAtt"));
+		itemNodeRestraints.setText(bundle.getString("uiFem_Restraints"));
+		itemNodeSprings.setText(bundle.getString("uiFem_Spring"));
+		itemNodeDisplacement.setText(bundle.getString("uiFem_PreDisplac"));
+		
+		nodeToolBar.setName(bundle.getString("uiFem_Node"));
+		btnNodeAttributes.setToolTipText(bundle.getString("uiFem_NodeAtt"));
+		btnNodeRestraints.setToolTipText(bundle.getString("uiFem_Restraints"));
+		btnNodeSprings.setToolTipText(bundle.getString("uiFem_Spring"));
+		btnNodeDisplacement.setToolTipText(bundle.getString("uiFem_PreDisplac"));
 
 		// Menu Element
 		menuElement.setText(bundle.getString("uiFem_Element"));
@@ -1396,6 +1412,21 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		itemNodalLoads.setCommand(cmdNodalLoads);
 		itemNodalLoads.addActionListener(this);
 		itemNodalLoads.setEnabled(true);
+		
+		menuNode.add(itemNodeRestraints);
+		itemNodeRestraints.setCommand(cmdRestraints);
+		itemNodeRestraints.addActionListener(this);
+		itemNodeRestraints.setEnabled(true);
+		
+		menuNode.add(itemNodeSprings);
+		itemNodeSprings.setCommand(cmdSprings);
+		itemNodeSprings.addActionListener(this);
+		itemNodeSprings.setEnabled(true);
+		
+		menuNode.add(itemNodeDisplacement);
+		itemNodeDisplacement.setCommand(cmdDsiplacement);
+		itemNodeDisplacement.addActionListener(this);
+		itemNodeDisplacement.setEnabled(true);
 
 		return menuNode;
 	}
@@ -1548,6 +1579,24 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		btnNodeAttributes.removeListeners();
 		btnNodeAttributes.setCommand(cmdNodeAttributes);
 		btnNodeAttributes.addActionListener(this);
+		
+		nodeToolBar.add(btnNodeRestraints);
+		setDimensionButtons(btnNodeAttributes);
+		btnNodeRestraints.removeListeners();
+		btnNodeRestraints.setCommand(cmdRestraints);
+		btnNodeRestraints.addActionListener(this);
+		
+		nodeToolBar.add(btnNodeSprings);
+		setDimensionButtons(btnNodeAttributes);
+		btnNodeSprings.removeListeners();
+		btnNodeSprings.setCommand(cmdSprings);
+		btnNodeSprings.addActionListener(this);
+		
+		nodeToolBar.add(btnNodeDisplacement);
+		setDimensionButtons(btnNodeDisplacement);
+		btnNodeDisplacement.removeListeners();
+		btnNodeDisplacement.setCommand(cmdDsiplacement);
+		btnNodeDisplacement.addActionListener(this);
 
 		return nodeToolBar;
 	}
