@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
+package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 
 import java.io.Serializable;
 
@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DamageLawExponential extends InelasticLaw implements Serializable {
+public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -49,7 +49,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getDamage(double eps) {
+	public double getSecantDamage(double eps) {
 		double w = 0.0;
 
 		if (eps > 0.0) {
@@ -75,7 +75,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getInelasticModulus(double eps) {
+	public double getTangentDamage(double eps) {
 		double dw = 0.0;
 
 		if (eps > 0.0) {

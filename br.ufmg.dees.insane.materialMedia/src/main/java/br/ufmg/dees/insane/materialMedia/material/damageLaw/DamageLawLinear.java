@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
+package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 
 import java.io.Serializable;
 
@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DamageLawLinear extends InelasticLaw implements Serializable {
+public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -49,7 +49,7 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getDamage(double e11) {
+	public double getSecantDamage(double e11) {
 		double w = 0.0;
 
 		if (e11 > k0) {
@@ -61,7 +61,7 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 			}
 		}
 		if (e11 > kf) {
-			w = 1.0 - InelasticLaw.ZERO;
+			w = 1.0 - DamageLaw.ZERO;
 		}
 
 		if (this.getDamageThreshold() < w) {
@@ -73,18 +73,18 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getInelasticModulus(double e11) {
+	public double getTangentDamage(double e11) {
 		double dw = 0.0;
 
 		if (e11 > k0) {
 			if (e11 > 0.0) {
 				dw = (kf / (kf - k0)) * ((k0 / (e11 * e11)));
 			}
-			if (Math.abs(e11) < InelasticLaw.ZERO) {
+			if (Math.abs(e11) < DamageLaw.ZERO) {
 				dw = 0.0;
 			}
-			if (Math.abs(dw) < InelasticLaw.ZERO) {
-				dw = InelasticLaw.ZERO;
+			if (Math.abs(dw) < DamageLaw.ZERO) {
+				dw = DamageLaw.ZERO;
 			}
 		}
 		if (e11 > kf) {

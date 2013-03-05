@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
+package br.ufmg.dees.insane.materialMedia.material.damageLaw;
 
 import java.io.Serializable;
 
@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DamageLawBiLinear extends InelasticLaw implements Serializable {
+public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -53,7 +53,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getDamage(double e) {
+	public double getSecantDamage(double e) {
 		double eeq = f0 / k0;
 		double w = 0.0;
 
@@ -78,7 +78,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 		}
 
 		if (e > ku) {
-			w = 1.0 - InelasticLaw.ZERO;
+			w = 1.0 - DamageLaw.ZERO;
 		}
 
 		if (this.getDamageThreshold() < w) {
@@ -90,7 +90,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getInelasticModulus(double e) {
+	public double getTangentDamage(double e) {
 		// double eeq = f0 / k0;
 		double dw = 0.0;
 
@@ -101,11 +101,11 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 				dw = ((fcr - f0) / (kcr - k0));
 
 			}
-			if (Math.abs(e) < InelasticLaw.ZERO) {
+			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;
 			}
-			if (Math.abs(dw) < InelasticLaw.ZERO) {
-				dw = InelasticLaw.ZERO;
+			if (Math.abs(dw) < DamageLaw.ZERO) {
+				dw = DamageLaw.ZERO;
 			}
 		}
 
@@ -116,11 +116,11 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 				dw = ((fu - fcr) / (ku - kcr));
 
 			}
-			if (Math.abs(e) < InelasticLaw.ZERO) {
+			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;
 			}
-			if (Math.abs(dw) < InelasticLaw.ZERO) {
-				dw = InelasticLaw.ZERO;
+			if (Math.abs(dw) < DamageLaw.ZERO) {
+				dw = DamageLaw.ZERO;
 			}
 		}
 
