@@ -120,7 +120,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double e11) {
+	public double getInelasticModulus(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
@@ -232,7 +232,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 	}
 
 	/** {@inheritDoc} */
-	public double getSecantDamage(double e11) {
+	public double getDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();

@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class ExponentialDamage extends Material implements Damagable, Serializable {
+public class ExponentialDamage extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -194,7 +194,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	 * @param eps Equivalent Strain.
 	 * @return an Secant material properties
 	 */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();
@@ -226,7 +226,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	 * @param eps Equivalent Strain.
 	 * @return an Tangent material properties
 	 */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();

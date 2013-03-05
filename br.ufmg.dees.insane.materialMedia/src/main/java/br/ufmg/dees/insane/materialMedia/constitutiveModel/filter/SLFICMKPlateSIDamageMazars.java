@@ -142,8 +142,8 @@ public class SLFICMKPlateSIDamageMazars extends SLFICMKirchhoffPlate implements 
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((MazarsMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((MazarsMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((MazarsMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;

@@ -299,8 +299,8 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
-			curSDAMAGE = ((ExponentialDamage) mat).getSecantDamage(curEQVStrain);
-			curTDamage = ((ExponentialDamage) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((ExponentialDamage) mat).getDamage(curEQVStrain);
+			curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(false));

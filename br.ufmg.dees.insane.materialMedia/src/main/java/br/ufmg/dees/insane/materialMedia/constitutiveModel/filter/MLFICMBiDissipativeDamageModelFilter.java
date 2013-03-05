@@ -457,8 +457,8 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 		double trp = this.getPositiveTrace(strain);
 		double trn = this.getNegativeTrace(strain);
-		double wt = ((BidissipativeMaterial) mat).getSecantDamage(trp);
-		double wc = ((BidissipativeMaterial) mat).getSecantDamage(trn);
+		double wt = ((BidissipativeMaterial) mat).getDamage(trp);
+		double wc = ((BidissipativeMaterial) mat).getDamage(trn);
 		IVector q = new IVector(2);
 		q.setElement(0, 1.0 - wt);
 		q.setElement(1, 1.0 - wc);
@@ -504,26 +504,26 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 			q.setElement(1, 0.0);
 		} else if (ft == 0.0 && kp >= 0.0 && fp == 0.0 || ft == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			double wt = ((BidissipativeMaterial) mat).getSecantDamage(trp);
-			double wc = ((BidissipativeMaterial) mat).getSecantDamage(trn);
+			double wt = ((BidissipativeMaterial) mat).getDamage(trp);
+			double wc = ((BidissipativeMaterial) mat).getDamage(trn);
 			q.setElement(0, 1.0 - wt);
 			q.setElement(1, 1.0 - wc);
 		} else if (ft <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
-			double wt = ((BidissipativeMaterial) mat).getSecantDamage(trp);
-			double wc = ((BidissipativeMaterial) mat).getSecantDamage(trn);
+			double wt = ((BidissipativeMaterial) mat).getDamage(trp);
+			double wc = ((BidissipativeMaterial) mat).getDamage(trn);
 			q.setElement(0, 1.0 - wt);
 			q.setElement(1, 1.0 - wc);
 		} else if (ft <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
 			// Reloading
-			double wt = ((BidissipativeMaterial) mat).getSecantDamage(trp);
-			double wc = ((BidissipativeMaterial) mat).getSecantDamage(trn);
+			double wt = ((BidissipativeMaterial) mat).getDamage(trp);
+			double wc = ((BidissipativeMaterial) mat).getDamage(trn);
 			q.setElement(0, 1.0 - wt);
 			q.setElement(1, 1.0 - wc);
 		} else {
 			// System.out.println("Tilt");
-			double wt = ((BidissipativeMaterial) mat).getSecantDamage(trp);
-			double wc = ((BidissipativeMaterial) mat).getSecantDamage(trn);
+			double wt = ((BidissipativeMaterial) mat).getDamage(trp);
+			double wc = ((BidissipativeMaterial) mat).getDamage(trn);
 			q.setElement(0, 1.0 - wt);
 			q.setElement(1, 1.0 - wc);
 		}

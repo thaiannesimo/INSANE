@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.VDSplitEqvStrain;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -166,13 +166,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		System.out.print("Begin New Microplane \n");
 		if (fiMIC <= this.zero && kMICPoint == 0.0 && fiMICPoint >= 0.0 && kMICcv == k0) {
 			// Elastic behavior
-			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+			sDAMAGEcv = ((Damageable) mat).getDamage(equivStrainCv);
+			tDAMAGEcv = ((Damageable) mat).getInelasticModulus(equivStrainCv);
 			System.out.print("Elastic Behavior \n");
 		} else if (fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint == 0.0 || fiMIC == 0.0 && kMICPoint >= 0.0 && fiMICPoint > 0.0) {
 			// Loading with damage
-			sDAMAGEcv = ((Damagable) mat).getSecantDamage(equivStrainCv);
-			tDAMAGEcv = ((Damagable) mat).getTangentDamage(equivStrainCv);
+			sDAMAGEcv = ((Damageable) mat).getDamage(equivStrainCv);
+			tDAMAGEcv = ((Damageable) mat).getInelasticModulus(equivStrainCv);
 			System.out.print("---------> Loading With Damage <--------- \n");
 		} else if (fiMIC <= 0.0 && kMICPoint == 0.0 && fiMICPoint < 0.0) {
 			// Unloading

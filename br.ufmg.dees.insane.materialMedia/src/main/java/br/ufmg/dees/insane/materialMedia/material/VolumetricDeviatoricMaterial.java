@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -43,7 +43,7 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
 	private static final long serialVersionUID = 1L;
 	
-	private DamageLaw deviatoricLaw;
+	private InelasticLaw deviatoricLaw;
 
 	/**
 	 * Constructs a Concrete bilinear Material.
@@ -147,8 +147,8 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getSecantDeviatoricDamage(double eps) {
-		return deviatoricLaw.getSecantDamage(eps);
+	public double getDeviatoricDamage(double eps) {
+		return deviatoricLaw.getDamage(eps);
 	}
 	
 	/**
@@ -156,15 +156,15 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getTangentDeviatoricDamage(double eps) {
-		return deviatoricLaw.getTangentDamage(eps);
+	public double getInelasticDeviatoricModulus(double eps) {
+		return deviatoricLaw.getInelasticModulus(eps);
 	}
 	
 	/**
 	 * Return the DamageLaw.
 	 * @return the deviatoricLaw the DamageLaw.
 	 */
-	public DamageLaw getDeviatoricLaw() {
+	public InelasticLaw getDeviatoricLaw() {
 		return deviatoricLaw;
 	}
 
@@ -172,7 +172,7 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	 * Set the DamageLaw to deviatoricLaw.
 	 * @param deviatoricLaw the deviatoricLaw to set
 	 */
-	public void setDeviatoricLaw(DamageLaw deviatoricLaw) {
+	public void setDeviatoricLaw(InelasticLaw deviatoricLaw) {
 		this.deviatoricLaw = deviatoricLaw;
 	}
 	

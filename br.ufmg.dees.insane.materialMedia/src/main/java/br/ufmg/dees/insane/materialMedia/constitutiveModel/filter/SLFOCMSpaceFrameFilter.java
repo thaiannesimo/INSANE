@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -178,8 +178,8 @@ public class SLFOCMSpaceFrameFilter extends OrthotropicConstitutiveModelFilter i
 	 */
 	protected void unLoadLaw(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		double eqvs = (Double) cv.get(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN);
-		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
-		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
+		double cW1 = ((Damageable) mat).getDamage(eqvs);
+		double cDW1 = ((Damageable) mat).getInelasticModulus(eqvs);
 		cv.put(SLFOCMSpaceFrameFilter.SDAMAGE, cW1);
 		cv.put(SLFOCMSpaceFrameFilter.TDAMAGE, cDW1);
 	}

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 
 
 
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
  * @author Jamile Fuina
  * @since 12/06/2008
  */
-public class Steel extends Material implements Damagable {
+public class Steel extends Material implements Damageable {
 	
 	
 	private static final long serialVersionUID = 1L;
@@ -49,12 +49,12 @@ public class Steel extends Material implements Damagable {
 	public static final String YIELDING = "YIELDING";
 	
 	/** {@inheritDoc} */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 	

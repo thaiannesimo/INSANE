@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material.damageLaw;
+package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
 
@@ -32,7 +32,7 @@ import java.io.Serializable;
  * 
  * @author Samuel Silva Penna September 2012
  */
-public class DamageLawPotentialSimplified extends DamageLaw implements Serializable {
+public class DamageLawPotentialSimplified extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -53,7 +53,7 @@ public class DamageLawPotentialSimplified extends DamageLaw implements Serializa
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		double w = 0.0;
 
 		if (eps > 0.0) {
@@ -64,7 +64,7 @@ public class DamageLawPotentialSimplified extends DamageLaw implements Serializa
 				w = 1.0 - (k0 / eps) * Math.pow((kf - eps) / (kf - k0), a);
 			}
 			if (eps >= kf) {
-				w = 1.0 - DamageLaw.ZERO;
+				w = 1.0 - InelasticLaw.ZERO;
 			}
 
 		}
@@ -89,7 +89,7 @@ public class DamageLawPotentialSimplified extends DamageLaw implements Serializa
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		double dw = 0.0;
 
 		if (eps > 0.0) {
@@ -100,7 +100,7 @@ public class DamageLawPotentialSimplified extends DamageLaw implements Serializa
 				dw = (k0 / Math.pow(eps, 2.0)) * Math.pow((kf - eps) / (kf - k0), a) - (k0 / eps) * a * Math.pow((kf - eps) / (kf - k0), a - 1.0) * (-1.0 / (kf - k0));
 			}
 			if (eps >= kf) {
-				dw = DamageLaw.ZERO;
+				dw = InelasticLaw.ZERO;
 			}
 		}
 		if (eps < 0.0) {

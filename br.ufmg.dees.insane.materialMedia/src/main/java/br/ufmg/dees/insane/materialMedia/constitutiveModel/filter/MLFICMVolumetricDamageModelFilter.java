@@ -263,10 +263,10 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double trp = this.getPositiveTrace(strain);
 		double trn = this.getNegativeTrace(strain);
 
-		double wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-		double wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-		double dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-		double dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
+		double wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+		double wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
+		double dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
+		double dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
 
 		double kpCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
 		double knCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
@@ -300,12 +300,12 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double ktp = kpCur - kpPrev;
 		if (ft <= 0.000000001 && ktp == 0.0 && ftp >= 0.0 && kpCur == k0P) {
 			// Elastic behavior
-			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
+			wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+			dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
 		} else if (ft == 0.0 && ktp >= 0.0 && ftp == 0.0 || ft == 0.0 && ktp >= 0.0 && ftp > 0.0) {
 			// Loading with damage
-			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
+			wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+			dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
 		} else if (ft <= 0.0 && ktp == 0.0 && ftp < 0.0) {
 			// Unloading
 			wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
@@ -315,8 +315,8 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 			wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
 			dwpdkp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
 		} else {
-			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
+			wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+			dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
 		}
 
 		double fc = Math.abs(trn) - Math.abs(knCur);
@@ -324,12 +324,12 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double kcp = Math.abs(knCur) - Math.abs(knPrev);
 		if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
 			// Elastic behavior
-			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
+			wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
+			dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
 		} else if (fc == 0.0 && kcp >= 0.0 && fcp == 0.0 || fc == 0.0 && kcp >= 0.0 && fcp > 0.0) {
 			// Loading with damage
-			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
+			wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
+			dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
 		} else if (fc <= 0.0 && kcp == 0.0 && fcp < 0.0) {
 			// Unloading
 			wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -339,8 +339,8 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 			wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
 			dwndkn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
 		} else {
-			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
+			wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
+			dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
 		}
 
 		cv.put(MLFICMVolumetricDamageModelFilter.W_P, wp);

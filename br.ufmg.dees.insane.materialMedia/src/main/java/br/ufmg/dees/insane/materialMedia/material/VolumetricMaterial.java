@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -43,8 +43,8 @@ public class VolumetricMaterial extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private DamageLaw volumetricTensionLaw;
-	private DamageLaw volumetricCompressionLaw;
+	private InelasticLaw volumetricTensionLaw;
+	private InelasticLaw volumetricCompressionLaw;
 
 	/**
 	 * Constructs a Concrete bilinear Material.
@@ -148,8 +148,8 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getSecantVolumetricTensionDamage(double eps) {
-		return volumetricTensionLaw.getSecantDamage(eps);
+	public double getVolumetricTensionDamage(double eps) {
+		return volumetricTensionLaw.getDamage(eps);
 	}
 	
 	/**
@@ -157,8 +157,8 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getTangentVolumetricTensionDamage(double eps) {
-		return volumetricTensionLaw.getTangentDamage(eps);
+	public double getInelasticVolumetricTensionModulus(double eps) {
+		return volumetricTensionLaw.getInelasticModulus(eps);
 	}
 	
 	/**
@@ -166,8 +166,8 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getSecantVolumetricCompressionDamage(double eps) {
-		return volumetricCompressionLaw.getSecantDamage(eps);
+	public double getVolumetricCompressionDamage(double eps) {
+		return volumetricCompressionLaw.getDamage(eps);
 	}
 	
 	/**
@@ -175,15 +175,15 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getTangentVolumetricCompressionDamage(double eps) {
-		return volumetricCompressionLaw.getTangentDamage(eps);
+	public double getInelasticVolumetricCompressionModulus(double eps) {
+		return volumetricCompressionLaw.getInelasticModulus(eps);
 	}
 		
 	/**
 	 * Return the DamageLaw.
 	 * @return the tensionLaw the DamageLaw.
 	 */
-	public DamageLaw getVolumetricTensionLaw() {
+	public InelasticLaw getVolumetricTensionLaw() {
 		return volumetricTensionLaw;
 	}
 
@@ -191,7 +191,7 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * Set the DamageLaw to tensionLaw.
 	 * @param vTL the tensionLaw to set
 	 */
-	public void setVolumetricTensionLaw(DamageLaw vTL) {
+	public void setVolumetricTensionLaw(InelasticLaw vTL) {
 		this.volumetricTensionLaw = vTL;
 	}
 
@@ -199,7 +199,7 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * Return the DamageLaw.
 	 * @return the compressionLaw the DamageLaw.
 	 */
-	public DamageLaw getVolumetricCompressionLaw() {
+	public InelasticLaw getVolumetricCompressionLaw() {
 		return volumetricCompressionLaw;
 	}
 
@@ -207,7 +207,7 @@ public class VolumetricMaterial extends Material implements Serializable {
 	 * Set the DamageLaw to compressionLaw.
 	 * @param vCL the compressionLaw to set
 	 */
-	public void setVolumetricCompressionLaw(DamageLaw vCL) {
+	public void setVolumetricCompressionLaw(InelasticLaw vCL) {
 		this.volumetricCompressionLaw = vCL;
 	}
 

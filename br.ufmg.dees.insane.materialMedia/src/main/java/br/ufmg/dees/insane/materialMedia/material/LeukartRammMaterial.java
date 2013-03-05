@@ -32,8 +32,8 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -43,19 +43,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since 18/09/2012
  * @version 30/11/2012, last modified November 2012
  */
-public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
+public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damageable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Parameter that represents the Evolution Damage Function. */
-	private DamageLaw damageLaw;
+	private InelasticLaw damageLaw;
 
 	/**
 	 * Return the DamageLaw.
 	 * 
 	 * @return damageLaw The Evolution Damage Function.
 	 */
-	public DamageLaw getDamageLaw() {
+	public InelasticLaw getDamageLaw() {
 		return damageLaw;
 	}
 
@@ -64,7 +64,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * 
 	 * @param damageLaw The Evolution Damage Function.
 	 */
-	public void setDamageLaw(DamageLaw damageLaw) {
+	public void setDamageLaw(InelasticLaw damageLaw) {
 		this.damageLaw = damageLaw;
 	}
 
@@ -74,8 +74,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getSecantDamage(double eps) {
-		return damageLaw.getSecantDamage(eps);
+	public double getDamage(double eps) {
+		return damageLaw.getDamage(eps);
 	}
 
 	/**
@@ -84,8 +84,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getTangentDamage(double eps) {
-		return damageLaw.getTangentDamage(eps);
+	public double getInelasticModulus(double eps) {
+		return damageLaw.getInelasticModulus(eps);
 	}
 
 	/**

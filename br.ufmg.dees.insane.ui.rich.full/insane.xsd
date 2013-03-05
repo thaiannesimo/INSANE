@@ -393,7 +393,7 @@
 				<xs:element minOccurs="0" ref="bthc"/>
 				<xs:element minOccurs="0" ref="Kr"/>
 				<xs:element minOccurs="0" ref="EquivalentStrain"/>
-				<xs:element minOccurs="0" ref="InelasticModulus"/>
+				<xs:element minOccurs="0" ref="HardeningLaw"/>
 				<xs:element minOccurs="0" ref="DamageLaw"/>
 				<xs:element minOccurs="0" ref="LeukartDamageLaw"/>
 				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
@@ -434,7 +434,6 @@
 	<xs:element name="DampingFactor" type="xs:double"/>
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
-	<xs:element name="HardeningSofteningModulus" type="xs:double"/>
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>
 	<xs:element name="Ft" type="xs:double"/>
@@ -545,10 +544,10 @@
 	<xs:element name="Tu" type="xs:double"/>
 	<xs:element name="gfs" type="xs:double"/>
 
-	<xs:element name="InelasticModulus">
+	<xs:element name="HardeningLaw">
 		<xs:complexType>
 	    		<xs:all>
-	    			<xs:element minOccurs="0" ref="HardeningSofteningVariables"/>
+	    			<xs:element minOccurs="0" ref="HardeningVariables"/>
 	            	</xs:all>
 	        	<xs:attribute name="class" type="xs:NCName" use="required"/>
 	    	</xs:complexType>
@@ -671,14 +670,35 @@
 		</xs:complexType>
 	</xs:element>
 	
-	<xs:element name="HardeningSofteningVariables">
+	<xs:element name="HardeningVariables">
 		<xs:complexType>
 			<xs:all>
-	            		<xs:element minOccurs="0" ref="HardeningSofteningModulus"/>
+	            		<xs:element minOccurs="0" ref="HardeningModulus"/>
 				<xs:element minOccurs="0" ref="Yielding"/>
-	            		<xs:element minOccurs="0" ref="ALPHA"/>
-	            		<xs:element minOccurs="0" ref="BETHA"/>
-	            		<xs:element minOccurs="0" ref="KAPPA"/>
+	            <xs:element minOccurs="0" ref="ALPHA"/>
+	            <xs:element minOccurs="0" ref="BETHA"/>
+	            <xs:element minOccurs="0" ref="KAPPA"/>
+				<xs:element minOccurs="0" ref="TLim"/>
+	            <xs:element minOccurs="0" ref="DLim"/>
+	            <xs:element minOccurs="0" ref="Eeq"/>
+				<xs:element minOccurs="0" ref="Kdl0"/>
+	            <xs:element minOccurs="0" ref="KdlF"/>
+				<xs:element minOccurs="0" ref="Kdbl0"/>
+	            <xs:element minOccurs="0" ref="KdblCR"/>
+				<xs:element minOccurs="0" ref="KdblU"/>
+				<xs:element minOccurs="0" ref="Fdbl0"/>
+	            <xs:element minOccurs="0" ref="FdblCR"/>
+				<xs:element minOccurs="0" ref="FdblU"/>
+				<xs:element minOccurs="0" ref="a"/>
+				<xs:element minOccurs="0" ref="b"/>
+				<xs:element minOccurs="0" ref="fy"/>
+				<xs:element minOccurs="0" ref="k0"/>
+				<xs:element minOccurs="0" ref="kf"/>
+				<xs:element minOccurs="0" ref="n"/>
+				<xs:element minOccurs="0" ref="n1"/>
+				<xs:element minOccurs="0" ref="n2"/>
+				<xs:element minOccurs="0" ref="cg"/>
+				<xs:element minOccurs="0" ref="DamageThreshold"/>
 	        	</xs:all>
 		</xs:complexType>
 	</xs:element>

@@ -179,12 +179,12 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = ((DeVreeMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((DeVreeMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((DeVreeMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((DeVreeMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((DeVreeMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((DeVreeMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((DeVreeMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((DeVreeMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -194,8 +194,8 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = prevSDAMAGE;
 		} else {
-			curSDAMAGE = ((DeVreeMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((DeVreeMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((DeVreeMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((DeVreeMaterial) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFICMDeVree.LOADING_FUNCTION, f);

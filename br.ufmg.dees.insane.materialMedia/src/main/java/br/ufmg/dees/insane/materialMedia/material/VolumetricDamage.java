@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class VolumetricDamage extends Material implements Damagable, Serializable {
+public class VolumetricDamage extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -117,7 +117,7 @@ public class VolumetricDamage extends Material implements Damagable, Serializabl
 	 * @param ev equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getSecantDamage(double ev) {
+	public double getDamage(double ev) {
 		double law = 0.0;
 		double tol = 700;
 		// tension
@@ -142,7 +142,7 @@ public class VolumetricDamage extends Material implements Damagable, Serializabl
 	 * @param ev equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getTangentDamage(double ev) { 
+	public double getInelasticModulus(double ev) { 
 		double volGrad = 0.0;
 		double tol = 700;
 		// tension

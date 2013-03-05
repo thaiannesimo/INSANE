@@ -218,7 +218,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	}
 	
 	/**{@inheritDoc} */
-	public double getTangentDamage(double e11) {
+	public double getInelasticModulus(double e11) {
 		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
 		double ec = this.getMaterialValues(Concrete.E_C).doubleValue();
 		double e0 = this.getMaterialValues(Concrete.E0).doubleValue();
@@ -250,7 +250,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	}
 	
 	/**{@inheritDoc} */
-	public double getSecantDamage(double e11) {
+	public double getDamage(double e11) {
 		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
 		double ec = this.getMaterialValues(Concrete.E_C).doubleValue();
 		double e0 = this.getMaterialValues(Concrete.E0).doubleValue();

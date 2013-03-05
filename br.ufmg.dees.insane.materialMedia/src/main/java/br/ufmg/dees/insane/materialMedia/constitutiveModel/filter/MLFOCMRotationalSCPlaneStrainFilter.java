@@ -422,12 +422,12 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 
 			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
 				// Elastic behavior
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 				// Loading with damage
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 				// Unloading
 				cW1 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_1);
@@ -438,8 +438,8 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 				cDW1 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_1);
 			} else {
 				// System.out.println("Tilt");
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			}
 			cv.put(MLFOCMRotationalSCPlaneStrainFilter.LOADING_FUNCTION_1, f1);
 		} else {
@@ -453,12 +453,12 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 
 			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
 				// Elastic behavior
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 				// Loading with damage
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 				// Unloading
 				cW1 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_1);
@@ -469,8 +469,8 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 				cDW1 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_1);
 			} else {
 				// System.out.println("Tilt");
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
 			}
 			cv.put(MLFOCMRotationalSCPlaneStrainFilter.LOADING_FUNCTION_1, f1);
 		}
@@ -487,12 +487,12 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 
 			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
 				// Elastic behavior
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
 				// Loading with damage
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
 				// Unloading
 				cW2 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_2);
@@ -503,8 +503,8 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 				cDW2 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_2);
 			} else {
 				// System.out.println("Tilt");
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			}
 			cv.put(MLFOCMRotationalSCPlaneStrainFilter.LOADING_FUNCTION_2, f2);
 		} else {
@@ -518,12 +518,12 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 
 			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
 				// Elastic behavior
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
 				// Loading with damage
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
 				// Unloading
 				cW2 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_2);
@@ -534,8 +534,8 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends OrthotropicConstitutive
 				cDW2 = (Double) previous.get(MLFOCMRotationalSCPlaneStrainFilter.W_2);
 			} else {
 				// System.out.println("Tilt");
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
 			}
 			cv.put(MLFOCMRotationalSCPlaneStrainFilter.LOADING_FUNCTION_2, f2);
 		}

@@ -95,7 +95,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double e11) {
+	public double getInelasticModulus(double e11) {
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
 		double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();
@@ -165,7 +165,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 	}
 
 	/** {@inheritDoc} */
-	public double getSecantDamage(double e11) {
+	public double getDamage(double e11) {
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double tauMax = this.getMaterialValues(FractureMechanicsBasedMaterials.T_U).doubleValue();
 		double gsf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF_S).doubleValue();

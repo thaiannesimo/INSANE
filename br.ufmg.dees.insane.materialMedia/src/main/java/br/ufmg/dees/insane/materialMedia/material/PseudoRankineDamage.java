@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class PseudoRankineDamage extends Material implements Damagable, Serializable {
+public class PseudoRankineDamage extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -167,7 +167,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
@@ -201,7 +201,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);

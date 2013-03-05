@@ -140,12 +140,12 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = ((JuMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((JuMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((JuMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((JuMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((JuMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((JuMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((JuMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((JuMaterial) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -155,8 +155,8 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = prevSDAMAGE;
 		} else {
-			curSDAMAGE = ((JuMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((JuMaterial) mat).getTangentDamage(curEQVStrain);
+			curSDAMAGE = ((JuMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((JuMaterial) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFICMJu.LOADING_FUNCTION, f);

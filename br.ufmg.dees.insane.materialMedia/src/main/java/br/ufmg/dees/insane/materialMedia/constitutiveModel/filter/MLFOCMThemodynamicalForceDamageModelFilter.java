@@ -249,12 +249,12 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		double e2 = strainEigenvalues.getValue(2, 2);
 		double e3 = strainEigenvalues.getValue(3, 3);
 		
-		double d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
-		double d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
-		double d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
-		double dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
-		double dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
-		double dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+		double d1 = ((ThermoForceMaterial) mat).getDamage(e1);
+		double d2 = ((ThermoForceMaterial) mat).getDamage(e2);
+		double d3 = ((ThermoForceMaterial) mat).getDamage(e3);
+		double dT1 = ((ThermoForceMaterial) mat).getInelasticModulus(e1);
+		double dT2 = ((ThermoForceMaterial) mat).getInelasticModulus(e2);
+		double dT3 = ((ThermoForceMaterial) mat).getInelasticModulus(e3);
 		
 		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, d1);
 		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, d2);
@@ -317,12 +317,12 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		}
 		if (f1 <= 0.000000001 && k1p == 0.0 && f1p >= 0.0 && kCur1 == k0) {
 			// Elastic behavior
-			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
-			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+			d1 = ((ThermoForceMaterial) mat).getDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getInelasticModulus(e1);
 		} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 			// Loading with damage
-			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
-			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+			d1 = ((ThermoForceMaterial) mat).getDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getInelasticModulus(e1);
 		} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 			// Unloading
 			d1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
@@ -332,8 +332,8 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 			d1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
 			dT1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
 		} else {
-			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
-			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+			d1 = ((ThermoForceMaterial) mat).getDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getInelasticModulus(e1);
 		}
 
 		//Direction2
@@ -348,12 +348,12 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		}
 		if (f2 <= 0.000000001 && k2p == 0.0 && f2p >= 0.0 && kCur2 == k0) {
 			// Elastic behavior
-			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
-			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+			d2 = ((ThermoForceMaterial) mat).getDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getInelasticModulus(e2);
 		} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
 			// Loading with damage
-			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
-			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+			d2 = ((ThermoForceMaterial) mat).getDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getInelasticModulus(e2);
 		} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
 			// Unloading
 			d2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
@@ -363,8 +363,8 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 			d2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
 			dT2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
 		} else {
-			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
-			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+			d2 = ((ThermoForceMaterial) mat).getDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getInelasticModulus(e2);
 		}
 
 		//Direction3
@@ -379,12 +379,12 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		}
 		if (f3 <= 0.000000001 && k3p == 0.0 && f3p >= 0.0 && kCur3 == k0) {
 			// Elastic behavior
-			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
-			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+			d3 = ((ThermoForceMaterial) mat).getDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getInelasticModulus(e3);
 		} else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0) {
 			// Loading with damage
-			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
-			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+			d3 = ((ThermoForceMaterial) mat).getDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getInelasticModulus(e3);
 		} else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
 			// Unloading
 			d3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
@@ -394,8 +394,8 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 			d3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
 			dT3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
 		} else {
-			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
-			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+			d3 = ((ThermoForceMaterial) mat).getDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getInelasticModulus(e3);
 		}
 		
 		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1, f1);

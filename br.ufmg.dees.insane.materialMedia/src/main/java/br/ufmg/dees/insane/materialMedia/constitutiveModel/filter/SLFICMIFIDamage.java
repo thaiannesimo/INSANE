@@ -197,8 +197,8 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		// } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >=
 		// 0.0 && fp > 0.0) {
 		// Loading with damage
-		curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
-		curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
+		curSDAMAGE = ((IFIMaterial) mat).getDamage(curEQVStrain);
+		curTDAMAGE = ((IFIMaterial) mat).getInelasticModulus(curEQVStrain);
 		// } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 		// // Unloading
 		// curSDAMAGE = prevSDAMAGE;
@@ -208,8 +208,8 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		// curSDAMAGE = prevSDAMAGE;
 		// curTDAMAGE = 0.0;
 		// } else {
-		// curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
-		// curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
+		// curSDAMAGE = ((IFIMaterial) mat).getDamage(curEQVStrain);
+		// curTDAMAGE = ((IFIMaterial) mat).getInelasticModulus(curEQVStrain);
 		// }
 
 		cv.put(SLFICMIFIDamage.LOADING_FUNCTION, f);

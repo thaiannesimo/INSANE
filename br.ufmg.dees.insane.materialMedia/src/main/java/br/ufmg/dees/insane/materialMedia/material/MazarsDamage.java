@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class MazarsDamage extends Material implements Damagable, Serializable {
+public class MazarsDamage extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -189,7 +189,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		double alpha = this.getMaterialValues(MazarsDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(MazarsDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(MazarsDamage.KAPPA_0).doubleValue();
@@ -220,7 +220,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		double alpha = this.getMaterialValues(MazarsDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(MazarsDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(MazarsDamage.KAPPA_0).doubleValue();

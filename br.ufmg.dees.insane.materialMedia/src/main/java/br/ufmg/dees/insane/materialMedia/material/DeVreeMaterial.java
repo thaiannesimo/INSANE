@@ -31,8 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DeVreeMaterial extends Material implements Serializable, Damagable {
+public class DeVreeMaterial extends Material implements Serializable, Damageable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private DamageLaw damageLaw;
+	private InelasticLaw damageLaw;
 
 	public static final String K_R = "Kr";
 	
@@ -150,8 +150,8 @@ public class DeVreeMaterial extends Material implements Serializable, Damagable 
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getSecantDamage(double eps) {
-		return damageLaw.getSecantDamage(eps);
+	public double getDamage(double eps) {
+		return damageLaw.getDamage(eps);
 	}
 	
 	/**
@@ -159,15 +159,15 @@ public class DeVreeMaterial extends Material implements Serializable, Damagable 
 	 * @param eps strain.
 	 * @return damage
 	 */
-	public double getTangentDamage(double eps) {
-		return damageLaw.getTangentDamage(eps);
+	public double getInelasticModulus(double eps) {
+		return damageLaw.getInelasticModulus(eps);
 	}
 	
 	/**
 	 * Return the DamageLaw.
 	 * @return the damageLaw the DamageLaw.
 	 */
-	public DamageLaw getDamageLaw() {
+	public InelasticLaw getDamageLaw() {
 		return damageLaw;
 	}
 
@@ -175,7 +175,7 @@ public class DeVreeMaterial extends Material implements Serializable, Damagable 
 	 * Set the DamageLaw to damageLaw.
 	 * @param damageLaw the damageLaw to set
 	 */
-	public void setDamageLaw(DamageLaw damageLaw) {
+	public void setDamageLaw(InelasticLaw damageLaw) {
 		this.damageLaw = damageLaw;
 	}
 	

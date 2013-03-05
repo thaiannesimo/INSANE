@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 
 /**
  * A class representing MicroplaneMaterial.
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2007, last modified June 2008
  */
-public abstract class Concrete extends Material implements Damagable {
+public abstract class Concrete extends Material implements Damageable {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -103,12 +103,12 @@ public abstract class Concrete extends Material implements Damagable {
     public static final String E_T = "et";
 	
     /** {@inheritDoc} */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
     

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public abstract class FractureMechanicsBasedMaterials extends Material implements Damagable {
+public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -300,12 +300,12 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 	protected abstract double getPt(double e);
 	
 	/** {@inheritDoc} */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 	

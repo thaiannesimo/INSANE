@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material.damageLaw;
+package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
 
@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class DamageLawContinuumPolynomial extends DamageLaw implements Serializable {
+public class DamageLawContinuumPolynomial extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -50,7 +50,7 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 	}
 
 	/** {@inheritDoc} */
-	public double getSecantDamage(double e11) {
+	public double getDamage(double e11) {
 		double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
 		double w = 0.0;
 
@@ -70,18 +70,18 @@ public class DamageLawContinuumPolynomial extends DamageLaw implements Serializa
 	}
 
 	/** {@inheritDoc} */
-	public double getTangentDamage(double e11) {
+	public double getInelasticModulus(double e11) {
 		double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));
 		double dw = 0.0;
 
 		if (e11 > 0.0) {
 			dw = (tLim * (k * k) * Math.pow(e11 / dLim, k - 1.0)) / (eEq * (dLim * dLim) * Math.pow(k - 1.0 + Math.pow((e11) / dLim, k), 2));
 		}
-		if (Math.abs(e11) < DamageLaw.ZERO) {
+		if (Math.abs(e11) < InelasticLaw.ZERO) {
 			dw = 0.0;
 		}
-		if (Math.abs(dw) < DamageLaw.ZERO) {
-			dw = DamageLaw.ZERO;
+		if (Math.abs(dw) < InelasticLaw.ZERO) {
+			dw = InelasticLaw.ZERO;
 		}
 
 		dw = dw * this.getRateThreshold();

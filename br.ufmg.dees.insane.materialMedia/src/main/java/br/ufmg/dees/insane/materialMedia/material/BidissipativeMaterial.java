@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class BidissipativeMaterial extends Material implements Damagable, Serializable {
+public class BidissipativeMaterial extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -336,7 +336,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getSecantDamage(double eps) {
+	public double getDamage(double eps) {
 		return volDamage(eps);
 	}
 
@@ -372,7 +372,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getTangentDamage(double eps) {
+	public double getInelasticModulus(double eps) {
 		return volDamageGrad(eps);
 	}
 
