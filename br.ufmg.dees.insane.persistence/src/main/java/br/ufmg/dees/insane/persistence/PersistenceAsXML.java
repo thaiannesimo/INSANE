@@ -151,6 +151,8 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawSouza;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponentialGeneral;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -2795,7 +2797,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			inelasticLaw = new HardeningLawLinear();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponential")) {
 			inelasticLaw = new HardeningLawExponential();
-		} 
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawSouza")) {
+				inelasticLaw = new HardeningLawSouza();
+			} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponentialGeneral")) {
+				inelasticLaw = new HardeningLawExponentialGeneral();
+			}
 		return inelasticLaw;
 	}
 	
@@ -3045,6 +3051,53 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				text = internalXMLElement.getText().trim();
 				double kappa0 = Double.parseDouble(text);
 				((HardeningLawExponential) inl).setKappa(kappa0);
+			}
+		}
+		if (inl instanceof HardeningLawExponentialGeneral) {
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "a"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawExponentialGeneral) inl).setA(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "b"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawExponentialGeneral) inl).setB(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "n"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawExponentialGeneral) inl).setN(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "k0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawExponentialGeneral) inl).setK0(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double fy = Double.parseDouble(text);
+				((HardeningLawExponentialGeneral) inl).setFy(fy);
+			}
+		}
+		
+		if (inl instanceof HardeningLawSouza) {
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "a"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawSouza) inl).setA(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "b"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawSouza) inl).setB(Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double fy = Double.parseDouble(text);
+				((HardeningLawSouza) inl).setFy(fy);
 			}
 		}
 		

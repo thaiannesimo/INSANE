@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Hardenable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -113,7 +114,8 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double dev3 = dev2.getValue(1, 1);
 		double j2 = Math.sqrt(dev3) * (Math.sqrt(3.0 / 2.0)); 
 
-		double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+		//double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+		double h = ((Hardenable) mat).getInelasticModulus(alpha);
 		double q = alpha * h; 
 		cv.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, q);
 		double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
@@ -156,7 +158,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			Tensor sigmaFinal = tIntermStress.sub3(aux2); // Equation (18)
 			cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaFinal);
 			
-			System.out.println(sigmaFinal);
+		//	System.out.println(sigmaFinal);
 		}	
 
 	}
@@ -250,7 +252,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 			double residualZ = (d - dn) - (v4 * v5);
 
 			// Residual loading function (rX) - equação para dGamma - obtida combinando a yield function e as tensões da eq. (18)
-			double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+			double h = ((Hardenable) mat).getInelasticModulus(alpha);
 			double q = alpha * h; 
 			double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
 			double residualX = (j2Intermediate / (1.0 - d))  - (s0 + q) - ((3.0 * shear * dGamma) / (1.0 - d)); 
@@ -327,7 +329,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		} while (!convNR);
 
 
-		//		System.out.println(dGamma);
+	//			System.out.println(dGamma);
 
 		System.out.println(d);
 
@@ -458,7 +460,8 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
 
 		Tensor h = new Tensor(0); // h = 1 / h
-		double hsModulus = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+		double alpha = ((Double) cv.get(SLFEPCMVonMises.ALPHA));
+		double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
@@ -518,9 +521,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		if (mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS) == 0.0) {
-			this.numHardeningInternalVar = 0;
-		}
 		previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
 		previous.put(SLFEPCMLemaitre.STRESS_TENSOR, new Tensor(2));
 		previous.put(SLFEPCMLemaitre.PLASTIC_STRAIN, new Tensor(2));
