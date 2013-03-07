@@ -1112,6 +1112,8 @@
 					<xs:element minOccurs="0" ref="BondConstitutiveModel"/>
 					<xs:element minOccurs="0" ref="EmbeddedElemDegenerations"/>
 					<xs:element minOccurs="0" ref="BondElemDegenerations"/>
+					<xs:element minOccurs="0" ref="MyProblemDriver"/>
+					
         		    <!-- BEM begin -->
             		<xs:element minOccurs="0" ref="TractionPrescribed"/>
 				<!-- BEM end -->
@@ -1134,6 +1136,7 @@
 	<xs:element name="EmbeddedConstitutiveModel" type="xs:NCName"/>
 	<xs:element name="BondElemDegenerations" type="xs:string"/>
 	<xs:element name="EmbeddedElemDegenerations" type="xs:string"/>
+	<xs:element name="MyProblemDriver" type="xs:NCName"/>
  	
 	<xs:element name="ElementInternalValues">
     		<xs:complexType>

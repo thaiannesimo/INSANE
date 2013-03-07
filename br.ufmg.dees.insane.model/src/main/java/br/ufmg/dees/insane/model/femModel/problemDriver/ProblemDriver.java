@@ -423,6 +423,9 @@ public abstract class ProblemDriver implements Serializable {
 			pd.setLabel(s);
 			return pd;
 		}
+		if (s.equals("EmbeddedReinforcement")) {
+			return new EmbeddedReinforcement();
+		}
 
 		return null;
 	}

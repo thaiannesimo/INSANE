@@ -86,7 +86,7 @@ public class EmbeddedBond extends AnalysisModel {
 	/** {@inheritDoc} */
 	public int getDOFindex(String s) {
 		if (s.trim().equals("w")) {
-			return 0;
+			return 3;
 		} else {
 			return -1;
 		}

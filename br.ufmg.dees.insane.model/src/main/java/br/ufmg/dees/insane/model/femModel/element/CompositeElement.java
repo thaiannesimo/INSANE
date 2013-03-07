@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -75,10 +76,7 @@ public class CompositeElement extends Element {
 
 	/** The Bond Degeneration list of this Element. */
 	private final ArrayList<Degeneration> bondDegenerations = new ArrayList<Degeneration>();
-
-	/** The Embedded Degeneration list of this Element. */
-	private ArrayList<ElementNode> embeddedLayerIncidence = new ArrayList<ElementNode>();
-
+	
 	/** The Embedded ConstitutiveModel of this Element. */
 	private ConstitutiveModel embeddedLayerConstitutiveModel;
 
@@ -174,14 +172,6 @@ public class CompositeElement extends Element {
 	 */
 	public ConstitutiveModel getEmbeddedlayerConstitutiveModel() {
 		return embeddedLayerConstitutiveModel;
-	}
-	
-	/**
-	 * Returns the embedded layer incidence.
-	 * @return the embeddedIncidence
-	 */
-	public ArrayList<ElementNode> getEmbeddedLayerincidence() {
-		return embeddedLayerIncidence;
 	}
 
 	/**
@@ -474,16 +464,18 @@ public class CompositeElement extends Element {
 		ArrayList<ElementNode> embeddeIncidence = this.getEmbeddedLayerIncidence();
 		StringPointValues bondSpv = this.getBondAnalysisModel().getDOFLabels();
 		StringPointValues embeddedLayerSpv = this.getEmbeddedlayerAnalysisModel().getDOFLabels();
-
+		
 		for (int j = 0; j < embeddedLayerSpv.getSize(); j++) {
 			bondSpv.addPointValue(embeddedLayerSpv.getStringPointValue(j));
 		}
-
+		
 		i = embeddeIncidence.size();
 		ArrayList<StringPointValues> embeddedNodalDOFlabels = new ArrayList<StringPointValues>();
 		for (int k = 0; k < i; k++) {
 			embeddedNodalDOFlabels.add(k, bondSpv);
 		}
+
+
 
 		ListIterator<ElementNode> embeddedNodes = embeddeIncidence.listIterator();
 		i = 0;
@@ -501,6 +493,46 @@ public class CompositeElement extends Element {
 				}
 			}
 			i++;
+		}
+	}
+	
+	/**
+	 * Sets the dof indexes in the element according with global analysis model.
+	 * <p>
+	 * Method must be called after the method init() of the element.
+	 * 
+	 */
+
+	public void setElementGlobalIndexes() {
+		
+		ElementNode node;
+		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
+		while (nodes.hasNext()) {
+			node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			IntPointValues indexes = new IntPointValues();
+			for (int j = 0; j < nDOF; j++) {
+				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				indexes.addPointValue(index);
+			}
+			node.setGlobalDOFIndexes(indexes);
+		}
+		
+		nodes = this.getEmbeddedLayerIncidence().listIterator();
+		while (nodes.hasNext()) {
+			node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			IntPointValues indexes = new IntPointValues();
+			for (int j = 0; j < nDOF - 1; j++) {
+				int index = this.getEmbeddedlayerAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				indexes.addPointValue(index);
+			}
+			indexes.addPointValue(this.getBondAnalysisModel().getDOFindex(dofLabels.getStringPointValue(nDOF)));
+
+			node.setGlobalDOFIndexes(indexes);
+			
 		}
 	}
 	
@@ -620,7 +652,7 @@ public class CompositeElement extends Element {
 		}
 
 		this.setDOFLabels();
-		super.setElementGlobalIndexes();
+		this.setElementGlobalIndexes();
 		super.setProblemDriver();
 	}
 

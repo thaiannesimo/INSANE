@@ -1075,6 +1075,10 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(TimoshenkoSpaceFrame.class.getSimpleName())) {
 			return new TimoshenkoSpaceFrame();
 		}
+		if (s.equals(EmbeddedBond.class.getSimpleName())) {
+			return new EmbeddedBond();
+		}
+						
 		return null;
 	}
 
