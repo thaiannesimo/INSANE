@@ -37,35 +37,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  */
 public class FEMSolverAdapter extends SolverAdapter {
 
-	/**
-	 * Constructor.
-	 */
-	public FEMSolverAdapter() {
-		this.setLinearEquationSystems(new LinearEquationSystems());
-	}
-
-	/**
-	 * (non-Javadoc).
-	 * 
-	 * @param c IMatrix
-	 * @param p IVector
-	 * @return IVector
-	 */
+	@Override
 	public IVector getXP(IMatrix c, IVector p) {
-		LinearEquationSystems sel = this.getLinearEquationSystems();
+		LinearEquationSystems sel = new LinearEquationSystems();
 		IVector res = sel.croutSolver(c, p);
 		return res;
 	}
 
-	/**
-	 * (non-Javadoc).
-	 * 
-	 * @param c IMatrix
-	 * @param q IVector
-	 * @return IVector
-	 */
+	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
-		LinearEquationSystems sel = this.getLinearEquationSystems();
+		LinearEquationSystems sel = new LinearEquationSystems();
 		IVector res = sel.croutSolver(c, q);
 		return res;
 	}

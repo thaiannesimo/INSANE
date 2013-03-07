@@ -25,47 +25,55 @@
  */
 package br.ufmg.dees.insane.solution.solverAdapter;
 
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** 
+/**
  * A class defining a solution form for Newton Raphson Scheme.
  * @author Samuel Silva Penna
- * @since August 2012 
+ * @since August 2012
  */
 public abstract class SolverAdapter {
 
-	private LinearEquationSystems les;
-	
+	private Assembler assembler;
+
 	/**
-	 * Returns Xp.
-	 * @param c c
-	 * @param p p
-	 * @return xp
+	 * Evaluates and returns the xp vector.
+	 * @param c The current equation system matrix.
+	 * @param p The vector p.
+	 * @return The xp vector.
 	 */
 	public abstract IVector getXP(IMatrix c, IVector p);
-	
+
 	/**
-	 * Returns Xq.
-	 * @param c c.
-	 * @param p p.
-	 * @return xq
+	 * Evaluates and returns the dxq vector.
+	 * @param c The current equation system matrix.
+	 * @param q The current vector q.
+	 * @return The dxq vector.
 	 */
-	public abstract IVector getXQ(IMatrix c, IVector p);
+	public abstract IVector getXQ(IMatrix c, IVector q);
 
-	/** Return the Linear Equation System.
-	 * @return the Linear Equation System
-	 */
-	public LinearEquationSystems getLinearEquationSystems() {
-		return les;
+	/**
+	 * Initializes the solver adaptor variables.
+	 * */
+	public void initIterationSolverVariables() {
 	}
 
-	/** Sets the Linear Equation System.
-	 * @param les Linear Equation System
-	 */
-	public void setLinearEquationSystems(LinearEquationSystems les) {
-		this.les = les;
+	/** Assigns and updates the solver adaptor variables.
+	 * @param lambda The control variable.
+	 * */
+	public void assignAndUpdateSolverVariables(double lambda) {
 	}
-	
+
+	/** @return the assembler */
+	public Assembler getAssembler() {
+		return assembler;
+	}
+
+	/** @param assembler the assembler to set */
+	public void setAssembler(Assembler assembler) {
+		this.assembler = assembler;
+	}
+
 }

@@ -179,19 +179,26 @@ public class BemImplicit extends BemAssembler {
 
 	@Override
 	public IVector getXu() {
+
 		//TODO
-		// For now, not used at all.
-		return null;
+		// For now only used for non-linear analysis. (?)
+
+		return getBoundaryDisplacementSolutionVector();
 	}
 
 	@Override
 	public void setXu(IVector vXu) {
 
 		//TODO
-		// For no,w only used for linear analysis.
+		// For now only used for linear analysis.
+		// See better way to differentiate, or make differentiation unneeded.
 
-		BemModel model = ((BemModel) getModel());
-		model.setSecondVariableSolutionOnNodes(vXu, Degeneration.IVAR);
+		if (vXu.getSize() == getSizeOfS()) {
+
+			BemModel model = ((BemModel) getModel());
+			model.setSecondVariableSolutionOnNodes(vXu, Degeneration.IVAR);
+
+		}
 
 	}
 
@@ -1283,6 +1290,9 @@ public class BemImplicit extends BemAssembler {
 	public IVector getNu() {
 
 		IVector vNu = new IVector(getSizeOfS());
+
+		//TODO
+		// (* Apparently the best way is to implement appropriate fundamental solution. *)
 
 		return vNu;
 

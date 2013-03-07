@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.solution.solverAdapter;
 
+import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
@@ -38,27 +39,106 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * @author Samuel Silva Penna
  * @since August 2012
  */
+
 public class BEMSolverAdapter extends SolverAdapter {
 
-	/**
-	 * Constructor.
-	 */
-	public BEMSolverAdapter() {
-		setLinearEquationSystems(new LinearEquationSystems());
-	}
+	private IVector e;
+	private IVector de;
+	private IVector ep;
+	private IVector deq;
+
+	private IVector b;
+	private IVector db;
+	private IVector bp;
+	private IVector dbq;
+
+	private IVector u;
+	private IVector du;
+	private IVector up;
+	private IVector duq;
 
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
-		//TODO
-		return null;
+
+		System.out.print("  - Due to P \n");
+
+		//print("     - Evaluating strain {ep}. \n");
+		ep = (new LinearEquationSystems()).croutSolver(c, p);
+
+		//print("     - Evaluating boundary solution {bp}. \n");
+		bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep);
+
+		//print("     - Evaluating internal displacements solution {up}. \n");
+		up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep);
+
+		//print("     - Collecting boundary displacement solution {xp}. \n");
+		IVector xp = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(bp);
+
+		return xp;
 	}
 
 	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
-		//TODO
-		return null;
+
+		System.out.print("  - Due to Q \n");
+
+		//print("     - Evaluating strain increment {deq}. \n");
+		deq = (new LinearEquationSystems()).croutSolver(c, q);
+
+		//print("     - Evaluating boundary solution increment {dbq}. \n");
+		dbq = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToQ(deq);
+
+		//print("     - Evaluating internal displacements solution increment {duq}. \n");
+		duq = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToQ(deq);
+
+		//print("     - Collecting boundary displacement solution increment {dxq}. \n");
+		IVector dxq = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(dbq);
+
+		return dxq;
 	}
 
+	@Override
+	public void initIterationSolverVariables() {
+
+		b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
+		db = new IVector(b.getSize());
+		bp = new IVector(b.getSize());
+		dbq = new IVector(b.getSize());
+
+		u = ((BemImplicit) getAssembler()).getInternalDisplacementSolutionVector();
+		du = new IVector(u.getSize());
+		up = new IVector(u.getSize());
+		duq = new IVector(u.getSize());
+
+		e = ((BemImplicit) getAssembler()).getStrainSolutionVector();
+		de = new IVector(e.getSize());
+		ep = new IVector(e.getSize());
+		deq = new IVector(e.getSize());
+
+
+	}
+
+	@Override
+	public void assignAndUpdateSolverVariables(double lambda) {
+
+		System.out.print(lambda + " \n");
+
+		// print("     - for the boundary solution increment {db}. \n");
+		db.add(bp.scale2(lambda), dbq);
+		b.add(db);
+		((BemImplicit) getAssembler()).setBoundarySolutionOnNodes(b);
+
+		// print("     - for the internal displacements increment {du}. \n");
+		du.add(up.scale2(lambda), duq);
+		u.add(du);
+		((BemImplicit) getAssembler()).setInternalDisplacementSolutionOnNodes(u);
+
+		// print("     - for the strain increment {de}. \n");
+		de.add(ep.scale2(lambda), deq);
+		e.add(de);
+		((BemImplicit) getAssembler()).setStrainSolutionOnNodes(e);
+
+	}
 
 
 

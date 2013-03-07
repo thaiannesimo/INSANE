@@ -99,6 +99,99 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
+	public void execute() throws Exception {
+
+		x = assembler.getXu();
+		initialX = x;
+		dx = new IVector(x.getSize());
+		dxp = new IVector(x.getSize());
+		dxq = new IVector(x.getSize());
+
+		r = new IVector(getProportionalLoad());
+		r.scale(loadFactorTotal);
+		r.add(getConstantLoad());
+
+		f = new IVector(r.getSize());
+		q = new IVector(r.getSize());
+
+		solverAdapter.setAssembler(assembler);
+		solverAdapter.initIterationSolverVariables();
+
+		currentIteration = 1;
+
+		for (int j = 0; j < numMaxIterations; j++) {
+			if (toleranceControl.isControled()) {
+				tolerance = toleranceControl.getTolerance(tolerance, j);
+			}
+			if (equilibriumType == (byte) 1) {
+				this.cuu = assembler.getIncrementalCuu();
+			} else if (equilibriumType == (byte) 2) {
+				this.cuu = assembler.getTotalCuu();
+			} else if (equilibriumType == (byte) 3) {
+				this.cuu = assembler.getCuu();
+			} else {
+				this.cuu = assembler.getIncrementalCuu();
+			}
+
+			this.getXPXQ();
+
+			double lf;
+			if (currentIteration == 1) {
+				lf = is.getPredictor();
+			} else {
+				lf = is.getCorrector();
+			}
+
+			this.assignStepState(lf);
+
+			this.f = assembler.getFp();
+			q.sub(r, this.f);
+
+			setConvergence();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers();
+			if (!convResult) {
+				currentIteration++;
+			} else {
+				this.initialLoadFactor = this.loadFactorTotal;
+				this.initialX = this.x;
+				return;
+			}
+		}
+	}
+
+	/** Evaluates XP and XQ. */
+	private void getXPXQ() {
+
+		Thread[] threads = new Thread[2];
+
+		threads[0] = new Thread() {
+
+			@Override
+			public void run() {
+				dxp = solverAdapter.getXP(cuu, p);
+			}
+
+		};
+
+		threads[1] = new Thread() {
+
+			@Override
+			public void run() {
+				dxq = solverAdapter.getXQ(cuu, q);
+			}
+
+		};
+
+		try {
+			for (int i = 0; i < 2; i++) { threads[i].start(); }
+			for (int i = 0; i < 2; i++) { threads[i].join(); }
+		} catch (Exception e) { e.printStackTrace(); }
+
+	}
+
+	/** {@inheritDoc} */
 	public IVector getXP() {
 		dxp = this.solverAdapter.getXP(this.cuu, this.p);
 		return dxp;
@@ -106,21 +199,23 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
-		dxq = this.solverAdapter.getXP(this.cuu, this.q);
+		dxq = this.solverAdapter.getXQ(this.cuu, this.q);
 		return dxq;
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void assignStepState(double lambda) {
-		loadFactorTotal += lambda;
-		IVector aux1 = new IVector(this.numEq);
-		aux1.scale(lambda, p);
-		r.add(r, aux1);
-		IVector aux2 = new IVector(numEq);
-		aux2.scale(lambda, dxp);
-		dx.add(aux2, dxq);
-		x.add(x, dx);
+
+		solverAdapter.assignAndUpdateSolverVariables(lambda);
+
+		dx.add(dxp.scale2(lambda), dxq);
+		x.add(dx);
 		assembler.setXu(x);
+
+		r.add(p.scale2(lambda));
+
+		loadFactorTotal += lambda;
+
 	}
 
 	/** {@inheritDoc} */
@@ -365,7 +460,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public LinearEquationSystems getLES() {
-		return this.solverAdapter.getLinearEquationSystems();
+		return new LinearEquationSystems();
 	}
 
 	/** {@inheritDoc} */
@@ -388,63 +483,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return this.is;
 	}
 
-	/** {@inheritDoc} */
-	public void execute() throws Exception {
-		this.numEq = assembler.getSizeOfXu();
-		this.dxq = new IVector(numEq);
-		this.dxp = new IVector(numEq);
-		this.dx = new IVector(numEq);
-		this.r = new IVector(numEq);
-		this.f = new IVector(numEq);
-		this.q = new IVector(numEq);
 
-		this.x = this.assembler.getXu();
-		this.initialX = this.x;
-
-		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
-		this.r.add(this.getConstantLoad());
-
-		dxq.zero();
-		currentIteration = 1;
-
-		for (int j = 0; j < numMaxIterations; j++) {
-			if (toleranceControl.isControled()) {
-				tolerance = toleranceControl.getTolerance(tolerance, j);
-			}
-			if (equilibriumType == (byte) 1) {
-				this.cuu = assembler.getIncrementalCuu();
-			} else if (equilibriumType == (byte) 2) {
-				this.cuu = assembler.getTotalCuu();
-			} else if (equilibriumType == (byte) 3) {
-				this.cuu = assembler.getCuu();
-			} else {
-				this.cuu = assembler.getIncrementalCuu();
-			}
-
-			this.getXP();
-			this.getXQ();
-			double lf;
-			if (currentIteration == 1) {
-				lf = is.getPredictor();
-			} else {
-				lf = is.getCorrector();
-			}
-			this.assignStepState(lf);
-			this.f = assembler.getFp();
-			q.sub(r, this.f);
-			setConvergence();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers();
-			if (!convResult) {
-				currentIteration++;
-			} else {
-				this.initialLoadFactor = this.loadFactorTotal;
-				this.initialX = this.x;
-				return;
-			}
-		}
-	}
 
 	/** {@inheritDoc} */
 	public int getLabel() {

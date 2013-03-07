@@ -42,8 +42,15 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 	public static final int T_D = 23;
 	public static final int U3 = 24;
 	public static final int D3 = 25;
+	
+	public static final int KAPPA_PS = 26;
+	public static final int KAPPA_PR = 27;
 
+	public static final int U_GLOBAL = 29;
 	public static final int T_GLOBAL = 30;
+	public static final int D_GLOBAL = 31;
+	public static final int KAPPA_S_GLOBAL = 32;
+	public static final int KAPPA_R_GLOBAL = 33;
 
 	@Override
 	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
@@ -87,26 +94,30 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 		switch (key) {
 
-		case FundamentalSolution.U:
+		case ReissnerMindlinPlate.U_GLOBAL:
 
-			IMatrix statUij = new IMatrix(3, 3);
+			IMatrix statUijGlobal = new IMatrix(3, 3);
 
 			double u1 = (8.0 * bZ - cons2 * (2.0 * Math.log(z) - 1.0));
 			double u2 = -(8.0 * aZ + cons4);
 			double u3 = cons5 * (8.0 * aZ + cons4);
 			double u4 = cons1 * (2.0 * Math.log(z) - 1.0) * dR;
 
-			statUij.getMatrix()[0][0] = cons5 * (u1 + u2 * r1 * r1);
-			statUij.getMatrix()[0][1] = -u3 * r1 * r2;
-			statUij.getMatrix()[0][2] =  u4 * r1;
-			statUij.getMatrix()[1][0] = -u3 * r1 * r2;
-			statUij.getMatrix()[1][1] = cons5 * (u1 + u2 * r2 * r2);
-			statUij.getMatrix()[1][2] =  u4 * r2;
-			statUij.getMatrix()[2][0] = -u4 * r1;
-			statUij.getMatrix()[2][1] = -u4 * r2;
-			statUij.getMatrix()[2][2] = cons3 * (cons2 * Math.pow(z, 2) * (Math.log(z) - 1.0) - 8.0 * Math.log(z));
+			statUijGlobal.getMatrix()[0][0] = cons5 * (u1 + u2 * r1 * r1);
+			statUijGlobal.getMatrix()[0][1] = -u3 * r1 * r2;
+			statUijGlobal.getMatrix()[0][2] =  u4 * r1;
+			statUijGlobal.getMatrix()[1][0] = -u3 * r1 * r2;
+			statUijGlobal.getMatrix()[1][1] = cons5 * (u1 + u2 * r2 * r2);
+			statUijGlobal.getMatrix()[1][2] =  u4 * r2;
+			statUijGlobal.getMatrix()[2][0] = -u4 * r1;
+			statUijGlobal.getMatrix()[2][1] = -u4 * r2;
+			statUijGlobal.getMatrix()[2][2] = cons3 * (cons2 * Math.pow(z, 2) * (Math.log(z) - 1.0) - 8.0 * Math.log(z));
 
-			return transformLocalSystem(statUij, vNormal);
+			return statUijGlobal;
+			
+		case FundamentalSolution.U:
+			
+			return transformLocalSystem(getKernel(ReissnerMindlinPlate.U_GLOBAL, nodeP, nodeQ, vNormal, matValues), vNormal);
 
 		case ReissnerMindlinPlate.T_GLOBAL:
 
@@ -146,117 +157,161 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 			return statTD;
 
-		case ReissnerMindlinPlate.P:
+		case ReissnerMindlinPlate.KAPPA_S_GLOBAL:
 
-			IMatrix statP1 = new IMatrix(3, 3);
+			IMatrix statKappaSGlobalij = new IMatrix(3, 3);
 
-			double con11 = 1.0 / (128.0 * Math.PI * dM);
-			double con12 = con11 / (cons2 * Math.pow(alamb, 2));
+			statKappaSGlobalij.getMatrix()[0][0] = (3.0 - dNu) / (4.0 * Math.PI * dM * (1.0 - dNu));
+			statKappaSGlobalij.getMatrix()[1][1] = (3.0 - dNu) / (4.0 * Math.PI * dM * (1.0 - dNu));
+			statKappaSGlobalij.getMatrix()[2][2] = 1.0 / (Math.PI * dM * (1.0 - dNu) * alamb * alamb);
 
-			double p1 = -8.0 * aZ - cons4;
-			double p2 = 8.0 * bZ - cons2 * (2.0 * Math.log(z) - 1.0);
-			double p3 = -cons1 * (2.0 * Math.log(z) - 1.0) * dR;
-
-			double p4 = Math.pow(dR, 2) * con11;
-			double p5 = 4.0 * Math.log(z) - 5.0;
-			double p6 = 8.0 * Math.log(z) - 6.0;
-			double p7 = -dR * (con12 * (64.0 * Math.log(z) - 32.0 - Math.pow(z, 2) * cons2 * (4.0 * Math.log(z) - 5.0)));
-
-			statP1.getMatrix()[0][0] = p4 * (p6 * r1 * r1 + p5) - con10 * (cons5 * (p1 * r1 * r1 + p2));
-			statP1.getMatrix()[0][1] = p4 * (p6 * r1 * r2) - con10 * (cons5 * (p1 * r1 * r2));
-			statP1.getMatrix()[1][0] = p4 * (p6 * r2 * r1) - con10 * (cons5 * (p1 * r2 * r1));
-			statP1.getMatrix()[1][1] = p4 * (p6 * r2 * r2 + p5) - con10 * (cons5 * (p1 * r2 * r2 + p2));
-			statP1.getMatrix()[2][0] = p7 * r1 - con10 * p3 * r1;
-			statP1.getMatrix()[2][1] = p7 * r2 - con10 * p3 * r2;
-
-			statP1 = transformLocalSystem(statP1, vNormal);
-
-			IMatrix statP = new IMatrix(3, 3);
-
-			statP.getMatrix()[0][2] = statP1.getMatrix()[0][0] + statP1.getMatrix()[0][1];
-			statP.getMatrix()[1][2] = statP1.getMatrix()[1][0] + statP1.getMatrix()[1][1];
-			statP.getMatrix()[2][2] = statP1.getMatrix()[2][0] + statP1.getMatrix()[2][1];
-
-			return statP;
+			return statKappaSGlobalij;
 
 		case ReissnerMindlinPlate.KAPPA_S:
 
-			IMatrix statKappaSij = new IMatrix(3, 3);
-
-			statKappaSij.getMatrix()[0][0] = (3.0 - dNu) / (4.0 * Math.PI * dM * (1.0 - dNu));
-			statKappaSij.getMatrix()[1][1] = (3.0 - dNu) / (4.0 * Math.PI * dM * (1.0 - dNu));
-			statKappaSij.getMatrix()[2][2] = 1.0 / (Math.PI * dM * (1.0 - dNu) * alamb * alamb);
-
-			return transformLocalSystem(statKappaSij, vNormal);
-
-		case ReissnerMindlinPlate.KAPPA_R:
+			return transformLocalSystem(getKernel(ReissnerMindlinPlate.KAPPA_S_GLOBAL, nodeP, nodeQ, vNormal, matValues), vNormal);
+			
+		case ReissnerMindlinPlate.KAPPA_R_GLOBAL:
 
 			double dC1 = 1.0 / (8.0 * Math.PI * dM * (1.0 - dNu));
 
-			IMatrix statKappaRij = new IMatrix(3, 3);
+			IMatrix statKappaRGlobalij = new IMatrix(3, 3);
 
-			statKappaRij.getMatrix()[0][0] = dC1 * (-(8.0 * aZ + 2.0 * (1 - dNu)) * r1 * r1 + (8.0 * dBC + 1.0 - dNu));
-			statKappaRij.getMatrix()[0][1] = dC1 * -(8.0 * aZ + 2.0 * (1 - dNu)) * r1 * r2;
-			statKappaRij.getMatrix()[1][0] = dC1 * -(8.0 * aZ + 2.0 * (1 - dNu)) * r2 * r1;
-			statKappaRij.getMatrix()[1][1] = dC1 * (-(8.0 * aZ + 2.0 * (1 - dNu)) * r2 * r2  + (8.0 * dBC + 1.0 - dNu));
+			statKappaRGlobalij.getMatrix()[0][0] = dC1 * (-(8.0 * aZ + 2.0 * (1 - dNu)) * r1 * r1 + (8.0 * dBC + 1.0 - dNu));
+			statKappaRGlobalij.getMatrix()[0][1] = dC1 * -(8.0 * aZ + 2.0 * (1 - dNu)) * r1 * r2;
+			statKappaRGlobalij.getMatrix()[1][0] = dC1 * -(8.0 * aZ + 2.0 * (1 - dNu)) * r2 * r1;
+			statKappaRGlobalij.getMatrix()[1][1] = dC1 * (-(8.0 * aZ + 2.0 * (1 - dNu)) * r2 * r2  + (8.0 * dBC + 1.0 - dNu));
 
-			statKappaRij.getMatrix()[0][2] = cons1 * (2.0 * Math.log(z) - 1.0) * dR * r1;
-			statKappaRij.getMatrix()[1][2] = cons1 * (2.0 * Math.log(z) - 1.0) * dR * r2;
+			statKappaRGlobalij.getMatrix()[0][2] = cons1 * (2.0 * Math.log(z) - 1.0) * dR * r1;
+			statKappaRGlobalij.getMatrix()[1][2] = cons1 * (2.0 * Math.log(z) - 1.0) * dR * r2;
 
-			statKappaRij.getMatrix()[2][0] = -cons1 * (2.0 * Math.log(z) - 1.0) * dR * r1;
-			statKappaRij.getMatrix()[2][1] = -cons1 * (2.0 * Math.log(z) - 1.0) * dR * r2;
+			statKappaRGlobalij.getMatrix()[2][0] = -cons1 * (2.0 * Math.log(z) - 1.0) * dR * r1;
+			statKappaRGlobalij.getMatrix()[2][1] = -cons1 * (2.0 * Math.log(z) - 1.0) * dR * r2;
 
-			statKappaRij.getMatrix()[2][2] = (dC1 / (alamb * alamb)) * ((1 - dNu) * (Math.log(z) - 1.0) * z * z);
+			statKappaRGlobalij.getMatrix()[2][2] = (dC1 / (alamb * alamb)) * ((1 - dNu) * (Math.log(z) - 1.0) * z * z);
 
-			return transformLocalSystem(statKappaRij, vNormal);
+			return statKappaRGlobalij;
+			
+		case ReissnerMindlinPlate.KAPPA_R:
+
+			return transformLocalSystem(getKernel(ReissnerMindlinPlate.KAPPA_R_GLOBAL, nodeP, nodeQ, vNormal, matValues), vNormal);
 
 		case ReissnerMindlinPlate.U3:
 
-			IMatrix statU3 = getKernel(FundamentalSolution.U, nodeP, nodeQ, vNormal, matValues);
+			IMatrix statU3 = getKernel(ReissnerMindlinPlate.U_GLOBAL, nodeP, nodeQ, vNormal, matValues);
 			IMatrix statBCC = new IMatrix(3, 3);
 
 			double u31 = -cons6 / (dM * cons2 * dR);
 			double u32 = 4.0 * aZ + 4.0 * z * k1z + cons2;
 			double u33 = 16.0 * aZ + 4.0 * z * k1z + cons4;
 			double u34 = 4.0 * aZ + cons2;
-			double u35 = dNu / (cons2 * Math.pow(alamb, 2));
 
-			double u111u122 = u31 * (u32 * r1 - u33 * (r1 * r1 * r1 + r1 * r2 * r2) + u34 * 3.0 * r1);
-			double u211u222 = u31 * (u32 * r2 - u33 * (r2 * r1 * r1 + r2 * r2 * r2) + u34 * 3.0 * r2);
-			double u311u322 = -cons1 * (2.0 * (2.0 * Math.log(z) - 1.0) + 2.0 * (r1 * r1 + r2 * r2));
+			statBCC.getMatrix()[0][2] = u31 * (u32 * r1 - u33 * (r1 * r1 * r1 + r1 * r2 * r2) + u34 * 3.0 * r1);
+			statBCC.getMatrix()[1][2] = u31 * (u32 * r2 - u33 * (r2 * r1 * r1 + r2 * r2 * r2) + u34 * 3.0 * r2);
+			statBCC.getMatrix()[2][2] = -cons1 * (2.0 * (2.0 * Math.log(z) - 1.0) + 2.0 * (r1 * r1 + r2 * r2));
 
-			statBCC.getMatrix()[0][2] = statU3.getMatrix()[0][2] - u35 * u111u122;
-			statBCC.getMatrix()[1][2] = statU3.getMatrix()[1][2] - u35 * u211u222;
-			statBCC.getMatrix()[2][2] = statU3.getMatrix()[2][2] - u35 * u311u322;
+			statBCC.getMatrix()[0][2] = statU3.getMatrix()[0][2] - con10 * statBCC.getMatrix()[0][2];
+			statBCC.getMatrix()[1][2] = statU3.getMatrix()[1][2] - con10 * statBCC.getMatrix()[1][2];
+			statBCC.getMatrix()[2][2] = statU3.getMatrix()[2][2] - con10 * statBCC.getMatrix()[2][2];
 
 			return statBCC;
+			
+		case ReissnerMindlinPlate.P:
 
-		case FundamentalSolution.D:
+			IMatrix qU = getKernel(ReissnerMindlinPlate.U_GLOBAL, nodeP, nodeQ, vNormal, matValues);
+			
+			double p1 = Math.pow(dR, 2) / (128.0 * Math.PI * dM);
+			double p2 = 4.0 * Math.log(z) - 5.0;
+			double p3 = 8.0 * Math.log(z) - 6.0;
+			double p4 = -dR / (128.0 * Math.PI * dM * cons2 * Math.pow(alamb, 2)) * (64.0 * Math.log(z) - 32.0 - Math.pow(z, 2) * cons2 * p2);
 
-			IMatrix statD = new IMatrix(5, 3);
+			IMatrix statP = new IMatrix(3, 3);
+
+			statP.getMatrix()[0][2] = p1 * ((p2 + p3 * r1 * r1) * n1 + (p3 * r1 * r2) * n2);
+			statP.getMatrix()[1][2] = p1 * ((p3 * r2 * r1) * n1 + (p2 + p3 * r2 * r2) * n2);
+			statP.getMatrix()[2][2] = p4 * (r1 * n1 +  r2 * n2);
+			
+			statP.getMatrix()[0][2] = statP.getMatrix()[0][2] - con10 * (qU.getMatrix()[0][0] * n1 + qU.getMatrix()[0][1] * n2);
+			statP.getMatrix()[1][2] = statP.getMatrix()[1][2] - con10 * (qU.getMatrix()[1][0] * n1 + qU.getMatrix()[1][1] * n2);
+			statP.getMatrix()[2][2] = statP.getMatrix()[2][2] - con10 * (qU.getMatrix()[2][0] * n1 + qU.getMatrix()[2][1] * n2);
+			
+			return statP;
+
+		case ReissnerMindlinPlate.KAPPA_PS:
+
+			IMatrix statPS = new IMatrix(3, 3);	
+
+			IMatrix kappaS = getKernel(ReissnerMindlinPlate.KAPPA_S_GLOBAL, nodeP, nodeQ, vNormal, matValues);
+
+			statPS.getMatrix()[0][0] = -con10 * kappaS.getMatrix()[0][0] * n1;
+			statPS.getMatrix()[1][1] = -con10 * kappaS.getMatrix()[1][1] * n2;
+			
+			statPS = transformLocalSystem(statPS, vNormal);
+
+			return statPS;
+
+		case ReissnerMindlinPlate.KAPPA_PR:
+
+			IMatrix statPR = new IMatrix(3, 3);
+			IMatrix statPR1 = new IMatrix(3, 3);
+
+			IMatrix kappaR = getKernel(ReissnerMindlinPlate.KAPPA_R_GLOBAL, nodeP, nodeQ, vNormal, matValues);
+			IMatrix pR = getKernel(ReissnerMindlinPlate.P, nodeP, nodeQ, vNormal, matValues);
+
+			double pr1 = Math.pow(dR, 2) / (128.0 * Math.PI * dM);
+			double pr2 = 4.0 * Math.log(z) - 5.0;
+			double pr3 = 8.0 * Math.log(z) - 6.0;
+
+			statPR1.getMatrix()[0][0] = pr1 * (pr2 + pr3 * r1 * r1);
+			statPR1.getMatrix()[1][1] = pr1 * (pr2 + pr3 * r1 * r2); 
+
+			statPR1.getMatrix()[0][0] = statPR1.getMatrix()[0][0] - con10 * kappaR.getMatrix()[0][0] * n1;
+			statPR1.getMatrix()[1][1] = statPR1.getMatrix()[1][1] - con10 * kappaR.getMatrix()[1][1] * n2;
+			
+			statPR1 = transformLocalSystem(statPR1, vNormal);
+
+			statPR.getMatrix()[0][0] = statPR1.getMatrix()[0][0];
+			statPR.getMatrix()[0][1] = pR.getMatrix()[0][1];
+			statPR.getMatrix()[0][2] = pR.getMatrix()[0][2];
+			statPR.getMatrix()[1][0] = pR.getMatrix()[1][0];
+			statPR.getMatrix()[1][1] = statPR1.getMatrix()[1][1];
+			statPR.getMatrix()[1][2] = pR.getMatrix()[1][2];
+			statPR.getMatrix()[2][0] = pR.getMatrix()[2][0];
+			statPR.getMatrix()[2][1] = pR.getMatrix()[2][1];
+			statPR.getMatrix()[2][2] = pR.getMatrix()[2][2];
+
+			return statPR;
+			
+		case ReissnerMindlinPlate.D_GLOBAL:
+
+			IMatrix statDijGlobal = new IMatrix(5, 3);
 
 			double d1 = (4 * aZ + 2.0 * z * k1z + cons2);
 			double d2 = 2.0 * (8.0 * aZ + 2.0 * z * k1z + cons2);
 			double d3 = (4.0 * aZ + 1 + dNu);
 			double d4 = (cons8 * Math.log(z) - 1.0);
 
-			statD.getMatrix()[0][0] = cons6 / dR * (d1 * (2.0 * r1) - d2 * Math.pow(r1, 3) + d3 * r1);
-			statD.getMatrix()[0][1] = cons6 / dR * ((-d2 * r1 * r1 * r2) + d3 * r2);
-			statD.getMatrix()[0][2] = -cons0 * (d4 + 2.0 * r1 * r1);
-			statD.getMatrix()[1][0] = (cons6 / dR) * (d1 * r2 - d2 * r1 * r2 * r1);
-			statD.getMatrix()[1][1] = (cons6 / dR) * (d1 * r1 - d2 * r1 * r2 * r2);
-			statD.getMatrix()[1][2] = -cons0 * (2.0 * r1 * r2);
-			statD.getMatrix()[2][0] = (cons6 / dR) * (-d2 * r2 * r2 * r1 + d3 * r1);
-			statD.getMatrix()[2][1] = (cons6 / dR) * (d1 * (2.0 * r2) - d2 * Math.pow(r2, 3) + d3 * r2);
-			statD.getMatrix()[2][2] = -cons0 * (d4 + 2.0 * r2 * r2);
-			statD.getMatrix()[3][0] = cons7 * (bZ - aZ * r1 * r1);
-			statD.getMatrix()[3][1] = cons7 * (-aZ * r2 * r1);
-			statD.getMatrix()[3][2] = cons9 / dR * r1;
-			statD.getMatrix()[4][0] = cons7 * (-aZ * r1 * r2);
-			statD.getMatrix()[4][1] = cons7 * (bZ - aZ * r2 * r2);
-			statD.getMatrix()[4][2] = cons9 / dR * r2;
+			statDijGlobal.getMatrix()[0][0] = cons6 / dR * (d1 * (2.0 * r1) - d2 * Math.pow(r1, 3) + d3 * r1);
+			statDijGlobal.getMatrix()[0][1] = cons6 / dR * ((-d2 * r1 * r1 * r2) + d3 * r2);
+			statDijGlobal.getMatrix()[0][2] = -cons0 * (d4 + 2.0 * r1 * r1);
+			statDijGlobal.getMatrix()[1][0] = (cons6 / dR) * (d1 * r2 - d2 * r1 * r2 * r1);
+			statDijGlobal.getMatrix()[1][1] = (cons6 / dR) * (d1 * r1 - d2 * r1 * r2 * r2);
+			statDijGlobal.getMatrix()[1][2] = -cons0 * (2.0 * r1 * r2);
+			statDijGlobal.getMatrix()[2][0] = (cons6 / dR) * (-d2 * r2 * r2 * r1 + d3 * r1);
+			statDijGlobal.getMatrix()[2][1] = (cons6 / dR) * (d1 * (2.0 * r2) - d2 * Math.pow(r2, 3) + d3 * r2);
+			statDijGlobal.getMatrix()[2][2] = -cons0 * (d4 + 2.0 * r2 * r2);
+			statDijGlobal.getMatrix()[3][0] = cons7 * (bZ - aZ * r1 * r1);
+			statDijGlobal.getMatrix()[3][1] = cons7 * (-aZ * r2 * r1);
+			statDijGlobal.getMatrix()[3][2] = cons9 / dR * r1;
+			statDijGlobal.getMatrix()[4][0] = cons7 * (-aZ * r1 * r2);
+			statDijGlobal.getMatrix()[4][1] = cons7 * (bZ - aZ * r2 * r2);
+			statDijGlobal.getMatrix()[4][2] = cons9 / dR * r2;
 
-			return transformLocalSystemIP(statD, vNormal);
+			return statDijGlobal;
+			
+		case FundamentalSolution.D:
+
+			return transformLocalSystemIP(getKernel(ReissnerMindlinPlate.D_GLOBAL, nodeP, nodeQ, vNormal, matValues), vNormal);
 
 		case FundamentalSolution.S:
 
@@ -320,48 +375,31 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 		case FundamentalSolution.Q:
 
-			IMatrix statQ1 = new IMatrix(3, 3);
+			IMatrix qD = getKernel(ReissnerMindlinPlate.D_GLOBAL, nodeP, nodeQ, vNormal, matValues);
+			
 			IMatrix statQ  = new IMatrix(5, 3);
-
-			double con21 = cons6 / 16.0;
-			double con22 = 1.0 + 3.0 * dNu;
-
-			double q1 = cons6 / dR;
-			double q2 = 4.0 * aZ + 2.0 * z * k1z + cons2;
-			double q3 = 16.0 * aZ + 4.0 * z * k1z + 2.0 * cons2;
-			double q4 = 4.0 * aZ + 1.0 + dNu;
-			double q5 = -dR * con21;
-			double q6 = 4.0 * Math.log(z) - 3.0;
-			double q7 = con22 * dRN;
-			double q8 = 4.0 * dRN;
-			double q9 = 2.0 * Math.log(z) - 1;
-
-
-			statQ1.getMatrix()[0][0] = q1 * (q2 * (r1 + r1) - q3 * r1 * r1 * r1 + q4 * r1);
-			statQ1.getMatrix()[0][1] = q1 * (-q3 * r1 * r1 * r2 + q4 * r2);
 			
-			statQ1.getMatrix()[1][0] = q1 * (q2 * r2 - q3 * r1 * r2 * r1);
-			statQ1.getMatrix()[1][1] = q1 * (q2 * r1 - q3 * r1 * r2 * r2);
+			double q1 = -dR / (64.0 * Math.PI);
+			double q2 = 4.0 * Math.log(z) - 3.0;
+			double q3 = 1 + 3.0 * dNu;
+			double q4 = 4.0 * dRN;
+			double q5 = 1.0 / (8.0 * Math.PI);
+			double q6 = 2.0 * Math.log(z) - 1.0;
 			
-			statQ1.getMatrix()[2][0] = q1 * (-q3 * r2 * r2 * r1 + q4 * r1);
-			statQ1.getMatrix()[2][1] = q1 * (q2 * (r2 + r2) - q3 * r2 * r2 * r2 + q4 * r2);
-
-			statQ.getMatrix()[0][2] = -con10 * (statQ1.getMatrix()[0][0] * n1 + statQ1.getMatrix()[0][1] * n2);
-			statQ.getMatrix()[1][2] = -con10 * (statQ1.getMatrix()[1][0] * n1 + statQ1.getMatrix()[1][1] * n2);
-			statQ.getMatrix()[2][2] = -con10 * (statQ1.getMatrix()[2][0] * n1 + statQ1.getMatrix()[2][1] * n2);
-
-			statQ.getMatrix()[0][2] = statQ.getMatrix()[0][2] + q5 * (q6 * (2.0 * cons2 * r1 * n1 + q7) + q8 * (cons2 * r1 * r1 + dNu));
-			statQ.getMatrix()[1][2] = statQ.getMatrix()[1][2] + q5 * (q6 * (cons2 * (r2 * n1 + r1 * n2)) + q8 * (cons2 * r1 * r2));
-			statQ.getMatrix()[2][2] = statQ.getMatrix()[2][2] + q5 * (q6 * (2.0 * cons2 * r2 * n2 + q7) + q8 * (cons2 * r2 * r2 + dNu));
-
-			statQ.getMatrix()[3][2] = -con10 * (cons7  * ((bZ - aZ * r1 * r1) * n1 + (-aZ * r2 * r1) * n2));
-			statQ.getMatrix()[4][2] = -con10 * (cons7  * ((bZ - aZ * r2 * r2) * n1 + (-aZ * r1 * r2) * n2));
+			statQ.getMatrix()[0][2] = q1 * (q2 * (cons2 * (r1 * n1 + r1 * n1) + q3 * dRN) + q4 * (cons2 * r1 * r1 + dNu));
+			statQ.getMatrix()[1][2] = q1 * (q2 * (cons2 * (r2 * n1 + r1 * n2)) + q4 * (cons2 * r1 * r2));
+			statQ.getMatrix()[2][2] = q1 * (q2 * (cons2 * (r2 * n2 + r2 * n2) + q3 * dRN) + q4 * (cons2 * r2 * r2 + dNu));
+			statQ.getMatrix()[3][2] = q5 * (q6 * n1 + 2.0 * r1 * dRN);
+			statQ.getMatrix()[4][2] = q5 * (q6 * n2 + 2.0 * r2 * dRN);
 			
-			statQ.getMatrix()[3][2] = statQ.getMatrix()[3][2] + cons6 / 2.0 * (q9 * n1 + 2.0 * dRN * r1);
-			statQ.getMatrix()[4][2] = statQ.getMatrix()[4][2] + cons6 / 2.0 * (q9 * n2 + 2.0 * dRN * r2);
-
+			statQ.getMatrix()[0][2] = statQ.getMatrix()[0][2] - con10 * (qD.getMatrix()[0][0] * n1 + qD.getMatrix()[0][1] * n2);
+			statQ.getMatrix()[1][2] = statQ.getMatrix()[1][2] - con10 * (qD.getMatrix()[1][0] * n1 + qD.getMatrix()[1][1] * n2);
+			statQ.getMatrix()[2][2] = statQ.getMatrix()[2][2] - con10 * (qD.getMatrix()[2][0] * n1 + qD.getMatrix()[2][1] * n2);
+			statQ.getMatrix()[3][2] = statQ.getMatrix()[3][2] - con10 * (qD.getMatrix()[3][0] * n1 + qD.getMatrix()[3][1] * n2);
+			statQ.getMatrix()[4][2] = statQ.getMatrix()[4][2] - con10 * (qD.getMatrix()[4][0] * n1 + qD.getMatrix()[4][1] * n2);
+			
 			return statQ;
-
+			
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
@@ -435,12 +473,15 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 			
 		case FundamentalSolution.P:
 
-			IMatrix statPR = new IMatrix(3, 3);			
-			
-			kappaR = getKernel(ReissnerMindlinPlate.KAPPA_R, nodeP, nodeQ, vNormal, matValues);
-			kappaS = getKernel(ReissnerMindlinPlate.KAPPA_S, nodeP, nodeQ, vNormal, matValues);
-			
-			//statPR.getMatrix()[0][0] = + kappaR.getMatrix()[0][0] * N
+			IMatrix statPR = new IMatrix(3, 3);
+
+			IMatrix kappaPR = getKernel(ReissnerMindlinPlate.KAPPA_PR, nodeP, nodeQ, vNormal, matValues);
+			statPR.add(kappaPR);
+
+			IMatrix kappaPS = getKernel(ReissnerMindlinPlate.KAPPA_PS, nodeP, nodeQ, vNormal, matValues);
+			kappaPS.scale(Math.log(lambda * gXi));
+			kappaPS.scale(-1.0);
+			statPR.add(kappaPS);
 
 			return statPR;
 
@@ -462,6 +503,15 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 			statUS.add(kappaS);
 
 			return statUS;
+			
+		case FundamentalSolution.P:
+			
+			IMatrix statPS = new IMatrix(3, 3);
+
+			IMatrix kappaPS = getKernel(ReissnerMindlinPlate.KAPPA_PS, nodeP, nodeQ, vNormal, matValues);
+			statPS.add(kappaPS);
+			
+			return statPS;
 
 		default:
 			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");

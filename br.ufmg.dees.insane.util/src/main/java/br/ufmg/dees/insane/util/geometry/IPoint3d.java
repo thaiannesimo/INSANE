@@ -296,12 +296,12 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		double dR = this.distance(p1);
 
-		if (dR > 0.0001) {
-			for (int i = 0; i < rDirectionCos.getSize(); i++) {
-				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));
-			}
-		} else {
-			throw new Error("Integration point extremely close to Node or at the same coordinates - This should never happen!");
+		if (dR < 1E-5) {
+			System.out.print("Integration point extremely close to Node or at the same coordinates. If results are obtained, check convergence. ");
+		}
+
+		for (int i = 0; i < rDirectionCos.getSize(); i++) {
+			rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));
 		}
 
 		return dR;
