@@ -652,7 +652,7 @@ public class CompositeElement extends Element {
 		}
 
 		this.setDOFLabels();
-		this.setElementGlobalIndexes();
+		super.setElementGlobalIndexes();
 		super.setProblemDriver();
 	}
 
