@@ -109,6 +109,75 @@ public class PlotModelCreator {
 		return graphicTest;
 
 	}
+	
+	/**@param sequenceList A array of isequences.
+	 * @return A PlotModel. */
+	public static PlotModel createPlotModelSequences(ArrayList<ISequence> sequenceList) {
+
+		DecimalFormat exp = new DecimalFormat("0.00E00");
+
+		IPoint3d originX = new IPoint3d(0.0, 0.0);
+		IPoint3d endX = new IPoint3d(1.0, 0.0);
+		Axis x = new Axis("Sequences", originX, endX);
+		x.setMainMark(0.1);
+		x.setSecondaryMark(0.05);
+		x.setNumberFormat(exp);
+
+		IPoint3d originY = new IPoint3d(0.0, -250.0);
+		IPoint3d endY = new IPoint3d(0.0, 150.0);
+		Axis y = new Axis("Sequences", originY, endY);
+		y.setMainMark(21.0);
+		y.setSecondaryMark(6.0);		
+		y.setNumberFormat(exp);
+
+		ArrayList<Axis> axisList = new ArrayList<Axis>();
+//		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();				
+//		sequenceList.add(s);
+		
+//		try {
+//
+//			String line = "";
+//			BufferedReader reader = new BufferedReader(new StringReader(s));
+//
+//			int l = 0;
+//			while ((line = reader.readLine()) != null) {			
+//
+//				String[] dataValue = null;
+//
+//				dataValue = line.split("\t");					
+//				sequenceList.add(new ISequence());
+//				sequenceList.get(l).setLabel(dataValue[0]);
+//
+//				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>(); 
+//
+//				line = reader.readLine();
+//				dataValue = line.split("\t");			
+//				for (int i = 0; i < dataValue.length; i++) { pointsList.add(new IPoint3d()); }				
+//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setX(Double.parseDouble(dataValue[i])); }
+//
+//				line = reader.readLine();
+//				dataValue = line.split("\t");
+//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setY(Double.parseDouble(dataValue[i])); }
+//
+//				sequenceList.get(l).setPointsList(pointsList);				
+//				sequenceList.get(l).setInfLimit(sequenceList.get(l).getPointsList().get(0));
+//				sequenceList.get(l).setSupLimit(sequenceList.get(l).getPointsList().get(sequenceList.get(l).getPointsList().size() - 1));
+//
+//				line = reader.readLine();
+//
+//				l++;
+//
+//			}
+//
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//		}
+
+		PlotModel graphicTest = new PlotModel("Sequences", "Sequences", axisList, sequenceList);
+
+		return graphicTest;
+
+	}
 
 	/**@param s A String.
 	 * @return A PlotModel. */

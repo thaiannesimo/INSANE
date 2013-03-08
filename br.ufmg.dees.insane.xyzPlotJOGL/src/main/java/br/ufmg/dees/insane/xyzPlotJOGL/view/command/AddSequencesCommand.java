@@ -38,9 +38,11 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.FileSave;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.dialog.PlotModelCreator;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
@@ -95,25 +97,45 @@ public class AddSequencesCommand implements Command {
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
-		ArrayList<ISequence> currentSeqList = parent.getModel().getSequencesList();
+		if (parent.getModel() != null) {
+			ArrayList<ISequence> currentSeqList = parent.getModel().getSequencesList();
 
-		FileSave file = (FileSave) objAux;
-		ArrayList<ISequence> seqList = file.getModel().getSequencesList();
-		for (int i = 0; i < seqList.size(); i++) {
-			currentSeqList.add(seqList.get(i));
-		}
-		
-		parent.getModel().setSequencesList(currentSeqList);
-		
-		parent.setModel((parent).getModel());
-		
-		for (int i = 0; i < seqList.size(); i++) {
-			((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
+			FileSave file = (FileSave) objAux;
+			ArrayList<ISequence> seqList = file.getModel().getSequencesList();
+			for (int i = 0; i < seqList.size(); i++) {
+				currentSeqList.add(seqList.get(i));
+			}
+			
+			parent.getModel().setSequencesList(currentSeqList);
+			
+			parent.setModel((parent).getModel());
+			
+			for (int i = 0; i < seqList.size(); i++) {
+				((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
+			}
+		} else {
+			ArrayList<ISequence> currentSeqList = new ArrayList<ISequence>();
+
+			FileSave file = (FileSave) objAux;
+			ArrayList<ISequence> seqList = file.getModel().getSequencesList();
+			for (int i = 0; i < seqList.size(); i++) {
+				currentSeqList.add(seqList.get(i));
+			}
+			
+			// Creating a XYPLot
+			PlotModel model = PlotModelCreator.createPlotModelSequences(currentSeqList);
+			
+			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+			xyPlotIntFrame.setModel(model);
+			xyPlotIntFrame.validate();
+			xyPlotIntFrame.show();
+			xyPlotIntFrame.setTitle("Values for: " + fileChooser.getSelectedFile().getName());
+
+			parent.getOwner().addInternalFrame(xyPlotIntFrame);
 		}
 
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-		// ((IViewJOGL)parent.getView()).getControllerJOGL().fit();
 
 	}
 
