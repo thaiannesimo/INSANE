@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 
 /**
- * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
  *
  */
 
