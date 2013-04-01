@@ -174,6 +174,11 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		dv[0] = curSDAMAGE;
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam);
+		
+		double[] consVar = new double[1];
+		consVar[0] = curEQVStrain;
+		IVector aux = new IVector(consVar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 	}
 
 	/** {@inheritDoc} */
@@ -186,6 +191,17 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		return 6;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[1];
+		labels[0] = "EquivalentStrain";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		previous.put(SLFICMSimoJu.SCALAR_VALUE, new Double(0.0));
@@ -210,6 +226,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */

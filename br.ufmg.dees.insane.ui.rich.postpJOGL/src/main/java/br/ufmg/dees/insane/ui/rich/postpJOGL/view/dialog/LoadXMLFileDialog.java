@@ -80,7 +80,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	private Container container;
 	// private GridBagLayout layout;
 	// private GridBagConstraints constraints;
-	private JCheckBox allStepsCheckBox = new JCheckBox("");
+//	private JCheckBox allStepsCheckBox = new JCheckBox("");
 	private JCheckBox setStepsCheckBox = new JCheckBox("");
 	private DecimalField stepField;
 	private DecimalField initialStepField;
@@ -194,14 +194,14 @@ public final class LoadXMLFileDialog extends JDialog {
 		stepCountPane.add(finalStepField);
 		finalStepField.setBounds(295, 20, 50, 25);
 
-		JLabel allSteps = new JLabel("All Steps");
-		stepCountPane.add(allSteps);
-		allSteps.setBounds(10, 60, 60, 25);
-		ActionListener allStepsListener = new ChoiceListenerAllSteps();
-		allStepsCheckBox.addActionListener(allStepsListener);
-		allStepsCheckBox.setSelected(true);
-		stepCountPane.add(allStepsCheckBox);
-		allStepsCheckBox.setBounds(75, 60, 20, 25);
+//		JLabel allSteps = new JLabel("All Steps");
+//		stepCountPane.add(allSteps);
+//		allSteps.setBounds(10, 60, 60, 25);
+//		ActionListener allStepsListener = new ChoiceListenerAllSteps();
+//		allStepsCheckBox.addActionListener(allStepsListener);
+//		allStepsCheckBox.setSelected(true);
+//		stepCountPane.add(allStepsCheckBox);
+//		allStepsCheckBox.setBounds(75, 60, 20, 25);
 
 		JLabel stepCount = new JLabel("Step Gap:");
 		stepCountPane.add(stepCount);
@@ -212,11 +212,11 @@ public final class LoadXMLFileDialog extends JDialog {
 		stepField.setMinimumSize(new Dimension(10, 10));
 		stepField.setSize(new Dimension(10, 10));
 		stepField.setValue(PersistenceAsXML.getPrintSteps());
-		if (allStepsCheckBox.isSelected()) {
-			stepField.setEnabled(false);
-		} else {
+//		if (allStepsCheckBox.isSelected()) {
+//			stepField.setEnabled(false);
+//		} else {
 			stepField.setEnabled(true);
-		}
+//		}
 		stepCountPane.add(stepField);
 		stepField.setBounds(295, 60, 50, 25);
 
@@ -381,34 +381,34 @@ public final class LoadXMLFileDialog extends JDialog {
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	/**
-	 * Auxiliary class.
-	 */
-	private class ChoiceListenerAllSteps implements ActionListener {
-		/** {@inheritDoc} */
-		public void actionPerformed(ActionEvent event) {
-			if (allStepsCheckBox.isSelected()) {
-				setStepsCheckBox.setSelected(false);
-
-				stepField.setEnabled(false);
-				stepField.setEditable(false);
-				stepField.repaint();
-
-				initialStepField.setEnabled(false);
-				initialStepField.setEditable(false);
-				initialStepField.repaint();
-
-				finalStepField.setEnabled(false);
-				finalStepField.setEditable(false);
-				finalStepField.repaint();
-			}
-			if (!allStepsCheckBox.isSelected()) {
-				stepField.setEnabled(true);
-				stepField.setEditable(true);
-				stepField.repaint();
-			}
-		}
-	}
+//	/**
+//	 * Auxiliary class.
+//	 */
+//	private class ChoiceListenerAllSteps implements ActionListener {
+//		/** {@inheritDoc} */
+//		public void actionPerformed(ActionEvent event) {
+//			if (allStepsCheckBox.isSelected()) {
+//				setStepsCheckBox.setSelected(false);
+//
+//				stepField.setEnabled(false);
+//				stepField.setEditable(false);
+//				stepField.repaint();
+//
+//				initialStepField.setEnabled(false);
+//				initialStepField.setEditable(false);
+//				initialStepField.repaint();
+//
+//				finalStepField.setEnabled(false);
+//				finalStepField.setEditable(false);
+//				finalStepField.repaint();
+//			}
+//			if (!allStepsCheckBox.isSelected()) {
+//				stepField.setEnabled(true);
+//				stepField.setEditable(true);
+//				stepField.repaint();
+//			}
+//		}
+//	}
 
 	/**
 	 * Auxiliary class.
@@ -417,11 +417,11 @@ public final class LoadXMLFileDialog extends JDialog {
 		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (setStepsCheckBox.isSelected()) {
-				allStepsCheckBox.setSelected(false);
+				//allStepsCheckBox.setSelected(false);
 
-				stepField.setEnabled(false);
-				stepField.setEditable(false);
-				stepField.repaint();
+//				stepField.setEnabled(false);
+//				stepField.setEditable(false);
+//				stepField.repaint();
 
 				initialStepField.setEnabled(true);
 				initialStepField.setEditable(true);
@@ -432,11 +432,11 @@ public final class LoadXMLFileDialog extends JDialog {
 				finalStepField.repaint();
 			}
 			if (!setStepsCheckBox.isSelected()) {
-				allStepsCheckBox.setSelected(true);
+			//	allStepsCheckBox.setSelected(true);
 
-				stepField.setEnabled(false);
-				stepField.setEditable(false);
-				stepField.repaint();
+//				stepField.setEnabled(false);
+//				stepField.setEditable(false);
+//				stepField.repaint();
 
 				initialStepField.setEnabled(false);
 				initialStepField.setEditable(false);
@@ -520,13 +520,13 @@ public final class LoadXMLFileDialog extends JDialog {
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
-					if (allStepsCheckBox.isSelected()) {
-						contFiles++;
-						cont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						contFiles++;
+//						cont++;
+//					} else {
 						contFiles++;
 						cont += (int) stepField.getValue();
-					}
+//					}
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
 				}
 			}
@@ -580,11 +580,11 @@ public final class LoadXMLFileDialog extends JDialog {
 					stepPostp.setModel(model);
 					postpModel.getModelList().add(stepPostp);
 
-					if (allStepsCheckBox.isSelected()) {
-						loadCont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						loadCont++;
+//					} else {
 						loadCont += (int) stepField.getValue();
-					}
+//					}
 
 					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
 					loadDialog.getTextArea().append("  " + aux + "\n");
@@ -687,13 +687,13 @@ public final class LoadXMLFileDialog extends JDialog {
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
-					if (allStepsCheckBox.isSelected()) {
-						contFiles++;
-						cont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						contFiles++;
+//						cont++;
+//					} else {
 						contFiles++;
 						cont += (int) stepField.getValue();
-					}
+//					}
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
 				}
 			}
@@ -747,11 +747,11 @@ public final class LoadXMLFileDialog extends JDialog {
 					stepPostp.setModel(model);
 					postpModel.getModelList().add(stepPostp);
 
-					if (allStepsCheckBox.isSelected()) {
-						loadCont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						loadCont++;
+//					} else {
 						loadCont += (int) stepField.getValue();
-					}
+//					}
 
 					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
 					loadDialog.getTextArea().append("  " + aux + "\n");
@@ -870,13 +870,13 @@ public final class LoadXMLFileDialog extends JDialog {
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
-					if (allStepsCheckBox.isSelected()) {
-						contFiles++;
-						cont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						contFiles++;
+//						cont++;
+//					} else {
 						contFiles++;
 						cont += (int) stepField.getValue();
-					}
+//					}
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
 				}
 			}
@@ -930,11 +930,11 @@ public final class LoadXMLFileDialog extends JDialog {
 					stepPostp.setModel(model);
 					postpModel.getModelList().add(stepPostp);
 
-					if (allStepsCheckBox.isSelected()) {
-						loadCont++;
-					} else {
+//					if (allStepsCheckBox.isSelected()) {
+//						loadCont++;
+//					} else {
 						loadCont += (int) stepField.getValue();
-					}
+//					}
 
 					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
 					loadDialog.getTextArea().append("  " + aux + "\n");

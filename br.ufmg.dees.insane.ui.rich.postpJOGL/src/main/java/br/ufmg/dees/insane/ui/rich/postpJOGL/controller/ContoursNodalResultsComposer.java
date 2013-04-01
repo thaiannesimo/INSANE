@@ -121,8 +121,13 @@ public class ContoursNodalResultsComposer implements Composable {
 	private void contoursNodalResultsCompose() {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> faces = new LinkedList<Face>();
-		faces = modelFemMesh.getFacesList();
-
+		
+		if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+			faces = modelFemMesh.getFacesList();
+		} else {
+			//faces = ((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList();
+		}
+		
 		double min;
 		double max;
 
@@ -560,8 +565,8 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					if (!contour.isLine()) {
-						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-
+						Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
+						
 						gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 						gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 						gl.glPolygonOffset(inc, inc);
@@ -585,7 +590,8 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					if (contour.isLine()) {
-						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+						Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
+						
 						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
 						gl.glEnable(GL.GL_LINE_SMOOTH);
 						gl.glBegin(GL.GL_LINES);
@@ -615,7 +621,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				// Bidimensional faces
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
-					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+					Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
 					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
@@ -640,7 +646,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					if (contour.isLine()) {
-						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+						Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
 						gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 						gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);

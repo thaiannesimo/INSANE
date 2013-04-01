@@ -948,57 +948,103 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
-	 * 
+	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
+	 * @param nRow number of values
+	 * @param nCols number of integration points
+	 * @param isNormalized indicates if the extrapolated values are normalized
+	 * @param supValue superior value of normalization
+	 * @param infValue inferior value of normalization
 	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
 	 */
-	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.degenerations.size());
-		for (int i = 0; i < this.degenerations.size(); i++) {
+		IMatrix allValues = new IMatrix(nRow, nCols);
+		for (int i = 0; i < nCols; i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
-			// IVector iv = this.getPointInternalVariables(dg);
-			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
 			for (int j = 0; j < iv.getSize(); j++) {
 				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.incidence.size());
+		
+		IMatrix values = new IMatrix(nRow, this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords, a);
+			if (isNormalized) {
+				double[] normalizing = new double[extrapolated.getSize()];
+				for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+					double value = extrapolated.getElement(cont);
+					if (value > supValue) {
+						value = supValue;
+					}
+					if (value < infValue) {
+						value = infValue;
+					}
+					normalizing[cont] = value;
+				}
+				extrapolated = new IVector(normalizing);
+			} 
 			values.setRow(i, extrapolated);
 		}
+		
 		return values;
 	}
-
-	/**
-	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
-	 * 
-	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
-		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.degenerations.size());
-		for (int i = 0; i < this.degenerations.size(); i++) {
-			Degeneration dg = (this.degenerations.get(i));
-			coords.add(dg.getRepresentation().getNaturalcoords());
-			// IVector iv =
-			// this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
-			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-			for (int j = 0; j < iv.getSize(); j++) {
-				allValues.setElement(j, i, iv.getElement(j));
-			}
-		}
-		IMatrix values = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.incidence.size());
-		for (int i = 0; i < allValues.getNumRow(); i++) {
-			ArrayList<Double> a = allValues.getRow(i);
-			IVector extrapolated = extrapolatesToNodes(coords, a);
-			values.setRow(i, extrapolated);
-		}
-		return values;
-	}
+	
+//	/**
+//	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+//	 * 
+//	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+//	 */
+//	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+//		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.degenerations.size());
+//		for (int i = 0; i < this.degenerations.size(); i++) {
+//			Degeneration dg = (this.degenerations.get(i));
+//			coords.add(dg.getRepresentation().getNaturalcoords());
+//			// IVector iv = this.getPointInternalVariables(dg);
+//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//			for (int j = 0; j < iv.getSize(); j++) {
+//				allValues.setElement(j, i, iv.getElement(j));
+//			}
+//		}
+//		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.incidence.size());
+//		for (int i = 0; i < allValues.getNumRow(); i++) {
+//			ArrayList<Double> a = allValues.getRow(i);
+//			IVector extrapolated = extrapolatesToNodes(coords, a);
+//			values.setRow(i, extrapolated);
+//		}
+//		return values;
+//	}
+//
+//	/**
+//	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+//	 * 
+//	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+//	 * @throws Exception An Exception can be thrown
+//	 */
+//	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
+//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+//		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.degenerations.size());
+//		for (int i = 0; i < this.degenerations.size(); i++) {
+//			Degeneration dg = (this.degenerations.get(i));
+//			coords.add(dg.getRepresentation().getNaturalcoords());
+//			// IVector iv =
+//			// this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
+//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+//			for (int j = 0; j < iv.getSize(); j++) {
+//				allValues.setElement(j, i, iv.getElement(j));
+//			}
+//		}
+//		IMatrix values = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.incidence.size());
+//		for (int i = 0; i < allValues.getNumRow(); i++) {
+//			ArrayList<Double> a = allValues.getRow(i);
+//			IVector extrapolated = extrapolatesToNodes(coords, a);
+//			values.setRow(i, extrapolated);
+//		}
+//		return values;
+//	}
 
 	/**
 	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This method places all Extrapolated damage Variables at each node in one column of output matrix.

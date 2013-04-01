@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -111,7 +112,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
 		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
 		double dGamma = 0.0;
-
+		IVector q = null;
 		do {
 			// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
 			// hardening law
@@ -121,7 +122,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
 			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
 			// computing hardening law
-			IVector q = this.getInternalVariables(am, mat, cv, previous);
+			q = this.getInternalVariables(am, mat, cv, previous);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
 			// computing the yielding condition
 			double f = this.getLoadingFunction(am, mat, cv, previous);
@@ -183,7 +184,15 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 
 		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
-
+		
+		double[] intvar = new double[3];
+		intvar[0] = alpha.getElement(0);
+		intvar[1] = q.getElement(0);
+		intvar[2] = dGamma;
+		IVector aux = new IVector(intvar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+		
+		
 	} // end of "closest point" method
 
 	/** 

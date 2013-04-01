@@ -1143,14 +1143,16 @@
         		<xs:all>
             		<xs:element minOccurs="0" ref="IntVarLabels"/>
             		<xs:element minOccurs="0" ref="DualIntVarLabels"/>
-					<xs:element minOccurs="0" ref="DamageVarLabels"/>
-					<xs:element minOccurs="0" ref="EquivalentStrainLabels"/>
+			<xs:element minOccurs="0" ref="ConstitutiveVariablesLabels"/>
+			<xs:element minOccurs="0" ref="DamageVarLabels"/>
+			<xs:element minOccurs="0" ref="EquivalentStrainLabels"/>
         		</xs:all>
     		</xs:complexType>
 	</xs:element>
 	
 	<xs:element name="IntVarLabels" type="xs:string"/>
 	<xs:element name="DualIntVarLabels" type="xs:string"/>
+	<xs:element name="ConstitutiveVariablesLabels" type="xs:string"/>
 	<xs:element name="DamageVarLabels" type="xs:string"/>
 	<xs:element name="EquivalentStrainLabels" type="xs:string"/>
 	<xs:element name="ElmDegenerations" type="xs:string"/>
@@ -1228,9 +1230,10 @@
     		<xs:complexType>
         		<xs:all>
            			<xs:element minOccurs="0" ref="NodalGeneralizedStrains"/>
-            		<xs:element minOccurs="0" ref="NodalGeneralizedStresses"/>
-					<xs:element minOccurs="0" ref="NodalDamage"/>
-					<xs:element minOccurs="0" ref="NodalEquivalentStrain"/>
+            			<xs:element minOccurs="0" ref="NodalGeneralizedStresses"/>
+				<xs:element minOccurs="0" ref="NodalConstitutiveVariables"/>
+				<xs:element minOccurs="0" ref="NodalDamage"/>
+				<xs:element minOccurs="0" ref="NodalEquivalentStrain"/>
             		<xs:element minOccurs="0" ref="NodalTemperatureGradient"/>
             		<xs:element minOccurs="0" ref="NodalThermalFlux"/>
         		</xs:all>
@@ -1241,6 +1244,7 @@
 	<xs:element name="NodalGeneralizedStrains" type="xs:string"/>
 	<xs:element name="NodalGeneralizedStresses" type="xs:string"/>
 	<xs:element name="NodalDamage" type="xs:string"/>
+	<xs:element name="NodalConstitutiveVariables" type="xs:string"/>
 	<xs:element name="NodalEquivalentStrain" type="xs:string"/>
 	<xs:element name="NodalTemperatureGradient" type="xs:string"/>
 	<xs:element name="NodalThermalFlux" type="xs:string"/>

@@ -276,6 +276,15 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public void setFilter(UnifiedConstitutiveModelFilter filter) {
 		this.filter = filter;
 	}
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		return this.filter.getConstitutiveVariablesLabels();
+	}
 
 	/**
 	 * @param constModel the label of the constitutive model.

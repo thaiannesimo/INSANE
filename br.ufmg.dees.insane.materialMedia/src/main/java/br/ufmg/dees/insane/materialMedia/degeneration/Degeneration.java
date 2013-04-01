@@ -60,6 +60,8 @@ public abstract class Degeneration implements Serializable {
 
 	public static final String EIGENVALUES_DIVAR = "EIGENVALUES_DIVAR";
 
+	public static final String CONSTITUTIVE_VARIABLES = "CONSTITUTIVE_VARIABLES";
+	
 	public static final String DAMAGE_VALUES = "DAMAGE_VALUES";
 
 	public static final String DOMAIN = "DOMAIN";

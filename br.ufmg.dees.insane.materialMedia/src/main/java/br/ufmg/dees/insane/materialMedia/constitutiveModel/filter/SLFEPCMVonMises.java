@@ -109,9 +109,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
-		if (hsModulus < 0.0) {
-			h.scale(-1.0);
-		}
+		h.scale(-1.0);
 		if (h.getElement(0, 0) != 0) {
 			h.setElement(0, 0, 1.0 / h.getElement(0, 0));
 		} else {
@@ -522,7 +520,20 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	public int getNumHardeningInternalVariables() {
 		return numHardeningInternalVar;
 	}
-
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[3];
+		labels[0] = "Alpha";
+		labels[1] = "q";
+		labels[2] = "Plastic_Multiplier";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		IVector aux = new IVector(getNumHardeningInternalVariables());
@@ -547,6 +558,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */

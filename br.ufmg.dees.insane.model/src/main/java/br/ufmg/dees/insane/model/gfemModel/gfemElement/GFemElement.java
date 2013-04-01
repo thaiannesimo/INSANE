@@ -915,30 +915,30 @@ public class GFemElement extends ParametricElement {
 		return this.elm.getPointGreenInternalVariables(dg);
 	}
 
-	/**
-	 * Return the IMatrix containing the Extrapolated Internal Variables in all
-	 * element nodes. This method places all Extrapolated Internal Variables at
-	 * each node in one column of output matrix.
-	 * 
-	 * @return nodalInternalVar The Extrapolated Internal Variables in all
-	 *         element nodes.
-	 */
-	public IMatrix getExtrapolatedNodalPointInternalVariables() {
-		return this.elm.getExtrapolatedNodalPointInternalVariables();
-	}
-
-	/**
-	 * Return the IMatrix containing the Extrapolated Internal Variables in all
-	 * element nodes. This method places all Extrapolated Internal Variables at
-	 * each node in one column of output matrix.
-	 * 
-	 * @return nodalInternalVar The Extrapolated Internal Variables in all
-	 *         element nodes.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
-		return this.elm.getExtrapolatedNodalPointDualInternalVariables();
-	}
+//	/**
+//	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+//	 * element nodes. This method places all Extrapolated Internal Variables at
+//	 * each node in one column of output matrix.
+//	 * 
+//	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+//	 *         element nodes.
+//	 */
+//	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+//		return this.elm.getExtrapolatedNodalPointInternalVariables();
+//	}
+//
+//	/**
+//	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+//	 * element nodes. This method places all Extrapolated Internal Variables at
+//	 * each node in one column of output matrix.
+//	 * 
+//	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+//	 *         element nodes.
+//	 * @throws Exception An Exception can be thrown
+//	 */
+//	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
+//		return this.elm.getExtrapolatedNodalPointDualInternalVariables();
+//	}
 
 	/**
 	 * Return the Internal Variables in a provided degeneration.
@@ -1364,9 +1364,9 @@ public class GFemElement extends ParametricElement {
 	//
 	// int problemDimension;
 	//
-	// //verifica se o j� est� na fase 3 - se tiver o elemento e agora � o
-	// elemento global - para verificar se j� est� na fase 3 verifica se o
-	// elemento pai j� tem setado mais de um elemento filho
+	// //verifica se o j��� est��� na fase 3 - se tiver o elemento e agora ��� o
+	// elemento global - para verificar se j��� est��� na fase 3 verifica se o
+	// elemento pai j��� tem setado mais de um elemento filho
 	// if (this.isStep3()) {
 	// GFemElement elementFather = ((GFemElement)
 	// this.getElementValues("GLOBAL_ELEMENT"));
@@ -1387,7 +1387,7 @@ public class GFemElement extends ParametricElement {
 	// for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in
 	// number of nodes --> contNode=currentNode
 	//
-	// // 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
+	// // 1 - Armazena a parti������o da unidade do n��� que est��� sendo analizado
 	// if (problemDimension == 1) {
 	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
 	// }
@@ -1402,8 +1402,8 @@ public class GFemElement extends ParametricElement {
 	// }
 	// //
 	//
-	// // 2 - Pega todos os tipos de enriquecimento que est�o associados ao n�
-	// em quest�o
+	// // 2 - Pega todos os tipos de enriquecimento que est���o associados ao n���
+	// em quest���o
 	// enrichmentArray =
 	// incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");
 	// //storing the enrichment matrix
@@ -1416,11 +1416,11 @@ public class GFemElement extends ParametricElement {
 	// ArrayList<ArrayList<Double>>();
 	// //
 	//
-	// // 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
+	// // 4 - Percorre cada n��� e soma os multiplicadores parciais aos totais
 	// for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes;
 	// contEnrich++) { //loop in types of enrichment
 	//
-	// // 4.1 - Pega os multiplicadores parciais associados ao n�
+	// // 4.1 - Pega os multiplicadores parciais associados ao n���
 	// ArrayList<ArrayList<Double>> nodalParcialMultipliers =
 	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 	// incidence.get(contNode));
@@ -1430,8 +1430,8 @@ public class GFemElement extends ParametricElement {
 	// if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
 	// //multipliers.add(indexMult,
 	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null,
-	// elementSon)); //para o caso do enriquecimento do tipo global local - s�
-	// essas informa��es � que precisam ser do elemento filho
+	// elementSon)); //para o caso do enriquecimento do tipo global local - s���
+	// essas informa������es ��� que precisam ser do elemento filho
 	// } else {
 	// if(problemDimension == 1){
 	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
@@ -1450,7 +1450,7 @@ public class GFemElement extends ParametricElement {
 	// }
 	// //
 	//
-	// // 5 - Multiplica a parti��o da unidade pelos multiplicadores
+	// // 5 - Multiplica a parti������o da unidade pelos multiplicadores
 	// if(problemDimension == 1){
 	// for (int countMultiplier = 0; countMultiplier <
 	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
@@ -1504,7 +1504,7 @@ public class GFemElement extends ParametricElement {
 	// for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in
 	// number of nodes --> contNode=currentNode
 	//
-	// // 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
+	// // 1 - Armazena a parti������o da unidade do n��� que est��� sendo analizado
 	// if (problemDimension == 1) {
 	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
 	// }
@@ -1519,8 +1519,8 @@ public class GFemElement extends ParametricElement {
 	// }
 	// //
 	//
-	// // 2 - Pega todos os tipos de enriquecimento que est�o associados ao n�
-	// em quest�o
+	// // 2 - Pega todos os tipos de enriquecimento que est���o associados ao n���
+	// em quest���o
 	// enrichmentArray =
 	// incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");
 	// //storing the enrichment matrix
@@ -1533,11 +1533,11 @@ public class GFemElement extends ParametricElement {
 	// ArrayList<ArrayList<Double>>();
 	// //
 	//
-	// // 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
+	// // 4 - Percorre cada n��� e soma os multiplicadores parciais aos totais
 	// for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes;
 	// contEnrich++) { //loop in types of enrichment
 	//
-	// // 4.1 - Pega os multiplicadores parciais associados ao n�
+	// // 4.1 - Pega os multiplicadores parciais associados ao n���
 	// ArrayList<ArrayList<Double>> nodalParcialMultipliers =
 	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 	// incidence.get(contNode));
@@ -1547,8 +1547,8 @@ public class GFemElement extends ParametricElement {
 	// if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
 	// //multipliers.add(indexMult,
 	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null,
-	// elementSon)); //para o caso do enriquecimento do tipo global local - s�
-	// essas informa��es � que precisam ser do elemento filho
+	// elementSon)); //para o caso do enriquecimento do tipo global local - s���
+	// essas informa������es ��� que precisam ser do elemento filho
 	// } else {
 	// if(problemDimension == 1){
 	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
@@ -1567,7 +1567,7 @@ public class GFemElement extends ParametricElement {
 	// }
 	// //
 	//
-	// // 5 - Multiplica a parti��o da unidade pelos multiplicadores
+	// // 5 - Multiplica a parti������o da unidade pelos multiplicadores
 	// if(problemDimension == 1){
 	// for (int countMultiplier = 0; countMultiplier <
 	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {

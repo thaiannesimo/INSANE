@@ -201,6 +201,15 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public int getNumberOfVariables() {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
+	
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
 
 	/**
 	 * @param previous The previous constitutives variables.
