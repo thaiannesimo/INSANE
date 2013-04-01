@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 21/07/2010
  */
-public class SLFOCMPseudoRankine extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

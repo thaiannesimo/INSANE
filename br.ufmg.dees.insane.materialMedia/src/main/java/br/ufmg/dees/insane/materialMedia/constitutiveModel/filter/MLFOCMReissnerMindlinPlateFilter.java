@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFOCMReissnerMindlinPlateFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

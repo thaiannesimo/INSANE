@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
-public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFilter implements NonLocalApproach, Serializable {
+public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter implements NonLocalApproach, Serializable {
 
 	private static final long serialVersionUID = 1L;
 

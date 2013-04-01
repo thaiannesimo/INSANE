@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
-public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFOCMFixedSCPlaneStressFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

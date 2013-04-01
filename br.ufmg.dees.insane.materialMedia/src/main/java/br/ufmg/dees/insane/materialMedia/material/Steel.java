@@ -33,15 +33,13 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 
-
-
 /**
  * A class representing Steel Material.
  *
  * @author Jamile Fuina
  * @since 12/06/2008
  */
-public class Steel extends Material implements Damageable {
+public abstract class Steel extends Material implements Damageable {
 	
 	
 	private static final long serialVersionUID = 1L;
@@ -49,14 +47,10 @@ public class Steel extends Material implements Damageable {
 	public static final String YIELDING = "YIELDING";
 	
 	/** {@inheritDoc} */
-	public double getDamage(double eps) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
+	public abstract double getDamage(double eps);
+	
 	/** {@inheritDoc} */
-	public double getInelasticModulus(double eps) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
+	public abstract double getInelasticModulus(double eps);
 	
 	/** {@inheritDoc} */
 	@Override

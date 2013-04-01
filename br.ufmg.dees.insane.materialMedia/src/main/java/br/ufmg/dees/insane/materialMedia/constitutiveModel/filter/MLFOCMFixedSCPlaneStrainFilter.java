@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
-public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

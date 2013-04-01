@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  *
  */
-public abstract class MLFBiDissipativeConstitutiveModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public abstract class MLFBiDissipativeConstitutiveModelFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	protected static final long serialVersionUID = 1L;
 
