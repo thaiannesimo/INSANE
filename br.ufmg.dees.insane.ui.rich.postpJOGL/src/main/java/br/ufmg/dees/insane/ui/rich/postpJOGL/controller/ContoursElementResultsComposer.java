@@ -132,6 +132,20 @@ public class ContoursElementResultsComposer implements Composable {
 			min = this.findMinDiscontinuosValue();
 			max = this.findMaxDiscontinuosValue();
 		}
+		
+		this.scaleColorsVisualizable.setScaleMax(max);
+		this.scaleColorsVisualizable.setScaleMin(min);
+		
+		if (this.scaleColorsVisualizable.getSpecifiedMax() != null) {
+			if (max > this.scaleColorsVisualizable.getSpecifiedMax()) {
+				max = this.scaleColorsVisualizable.getSpecifiedMax();
+			}
+		}
+		if (this.scaleColorsVisualizable.getSpecifiedMin() != null) {
+			if (min < this.scaleColorsVisualizable.getSpecifiedMin()) {
+				min = this.scaleColorsVisualizable.getSpecifiedMin();
+			}
+		}
 
 		for (int i = 0; i < modelFemMesh.getSolidsList().size(); i++) {
 			Solid solid = modelFemMesh.getSolidsList().get(i);

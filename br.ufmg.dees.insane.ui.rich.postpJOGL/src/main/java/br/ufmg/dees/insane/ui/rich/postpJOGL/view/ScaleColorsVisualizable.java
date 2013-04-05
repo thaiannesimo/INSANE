@@ -65,8 +65,10 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	private int scaleLocationY = 1;
 	private int infoLocationX = 1;
 	private int infoLocationY = 1;
-	private Double especifiedMax = null;
-	private Double especifiedMin = null;
+	private Double scaleMax = 0.0;
+	private Double scaleMin = 0.0;
+	private Double specifiedMax = null;
+	private Double specifiedMin = null;
 
 	/**
 	 * The class constructor.
@@ -498,29 +500,57 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	/**The method return the getEspecifiedMax.
 	 * @return the especifiedMax
 	 */
-	public Double getEspecifiedMax() {
-		return especifiedMax;
+	public Double getSpecifiedMax() {
+		return specifiedMax;
 	}
 
 	/**The method sets the double.
-	 * @param especifiedMax the especifiedMax to set
+	 * @param specifiedMax the specifiedMax to set
 	 */
-	public void setEspecifiedMax(double especifiedMax) {
-		this.especifiedMax = especifiedMax;
+	public void setSpecifiedMax(double specifiedMax) {
+		this.specifiedMax = specifiedMax;
 	}
 
 	/**The method return the getEspecifiedMin.
 	 * @return the especifiedMin
 	 */
-	public Double getEspecifiedMin() {
-		return especifiedMin;
+	public Double getSpecifiedMin() {
+		return specifiedMin;
 	}
 
 	/**The method sets the double.
-	 * @param especifiedMin the especifiedMin to set
+	 * @param specifiedMin the specifiedMin to set
 	 */
-	public void setEspecifiedMin(double especifiedMin) {
-		this.especifiedMin = especifiedMin;
+	public void setSpecifiedMin(double specifiedMin) {
+		this.specifiedMin = specifiedMin;
+	}
+
+	/**
+	 * @return the maximum scale value.
+	 */
+	public Double getScaleMax() {
+		return scaleMax;
+	}
+
+	/** Sets the maximum scale value.
+	 * @param scaleMax the maximum scale value.
+	 */
+	public void setScaleMax(Double scaleMax) {
+		this.scaleMax = scaleMax;
+	}
+
+	/**
+	 * @return the minimum scale value.
+	 */
+	public Double getScaleMin() {
+		return scaleMin;
+	}
+
+	/**Sets the minimum scale value.
+	 * @param scaleMin the minimum scale value.
+	 */
+	public void setScaleMin(Double scaleMin) {
+		this.scaleMin = scaleMin;
 	}
 
 }

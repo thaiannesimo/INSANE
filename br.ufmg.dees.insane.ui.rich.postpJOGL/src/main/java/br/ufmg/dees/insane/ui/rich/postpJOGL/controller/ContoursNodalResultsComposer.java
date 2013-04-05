@@ -142,17 +142,22 @@ public class ContoursNodalResultsComposer implements Composable {
 			max = this.findMaxNodeValue();
 		}
 
-		if (this.scaleColorsState.getEspecifiedMax() != null) {
-			if (max > this.scaleColorsState.getEspecifiedMax()) {
-				max = this.scaleColorsState.getEspecifiedMax();
+		this.scaleColorsState.setScaleMax(max);
+		this.scaleColorsState.setScaleMin(min);
+		
+		if (this.scaleColorsState.getSpecifiedMax() != null) {
+			if (max > this.scaleColorsState.getSpecifiedMax()) {
+				max = this.scaleColorsState.getSpecifiedMax();
 			}
 		}
-		if (this.scaleColorsState.getEspecifiedMin() != null) {
-			if (min < this.scaleColorsState.getEspecifiedMin()) {
-				min = this.scaleColorsState.getEspecifiedMin();
+		if (this.scaleColorsState.getSpecifiedMin() != null) {
+			if (min < this.scaleColorsState.getSpecifiedMin()) {
+				min = this.scaleColorsState.getSpecifiedMin();
 			}
 		}
+		
 
+		
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 
@@ -213,14 +218,14 @@ public class ContoursNodalResultsComposer implements Composable {
 					} else {
 						he.getVertex().getValues().put(key, 0.0);
 					}
-					if (this.scaleColorsState.getEspecifiedMax() != null) {
-						if (value > this.scaleColorsState.getEspecifiedMax()) {
-							value = this.scaleColorsState.getEspecifiedMax();
+					if (this.scaleColorsState.getSpecifiedMax() != null) {
+						if (value > this.scaleColorsState.getSpecifiedMax()) {
+							value = this.scaleColorsState.getSpecifiedMax();
 						}
 					}
-					if (this.scaleColorsState.getEspecifiedMin() != null) {
-						if (value < this.scaleColorsState.getEspecifiedMin()) {
-							value = this.scaleColorsState.getEspecifiedMin();
+					if (this.scaleColorsState.getSpecifiedMin() != null) {
+						if (value < this.scaleColorsState.getSpecifiedMin()) {
+							value = this.scaleColorsState.getSpecifiedMin();
 						}
 					}
 					Vertex v = he.getVertex();
@@ -257,7 +262,21 @@ public class ContoursNodalResultsComposer implements Composable {
 			min = this.findMinNodeValueSelection();
 			max = this.findMaxNodeValueSelection();
 		}
-
+		
+		this.scaleColorsState.setScaleMax(max);
+		this.scaleColorsState.setScaleMin(min);
+		
+		if (this.scaleColorsState.getSpecifiedMax() != null) {
+			if (max > this.scaleColorsState.getSpecifiedMax()) {
+				max = this.scaleColorsState.getSpecifiedMax();
+			}
+		}
+		if (this.scaleColorsState.getSpecifiedMin() != null) {
+			if (min < this.scaleColorsState.getSpecifiedMin()) {
+				min = this.scaleColorsState.getSpecifiedMin();
+			}
+		}
+		
 		// run trough the selected list
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
@@ -324,14 +343,28 @@ public class ContoursNodalResultsComposer implements Composable {
 		double max;
 
 		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-			min = this.findMinNodeValue();
-			max = this.findMaxNodeValue();
+			min = this.findMinNodeValueSelection();
+			max = this.findMaxNodeValueSelection();
 		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
-			min = this.findMinNodeValueGlobal();
-			max = this.findMaxNodeValueGlobal();
+			min = this.findMinNodeValueGlobalSelection();
+			max = this.findMaxNodeValueGlobalSelection();
 		} else {
-			min = this.findMinNodeValue();
-			max = this.findMaxNodeValue();
+			min = this.findMinNodeValueSelection();
+			max = this.findMaxNodeValueSelection();
+		}
+		
+		this.scaleColorsState.setScaleMax(max);
+		this.scaleColorsState.setScaleMin(min);
+		
+		if (this.scaleColorsState.getSpecifiedMax() != null) {
+			if (max > this.scaleColorsState.getSpecifiedMax()) {
+				max = this.scaleColorsState.getSpecifiedMax();
+			}
+		}
+		if (this.scaleColorsState.getSpecifiedMin() != null) {
+			if (min < this.scaleColorsState.getSpecifiedMin()) {
+				min = this.scaleColorsState.getSpecifiedMin();
+			}
 		}
 
 		for (int k = 0; k < faces.size(); k++) {
@@ -371,14 +404,14 @@ public class ContoursNodalResultsComposer implements Composable {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 
-				if (this.scaleColorsState.getEspecifiedMax() != null) {
-					if (max > this.scaleColorsState.getEspecifiedMax()) {
-						max = this.scaleColorsState.getEspecifiedMax();
+				if (this.scaleColorsState.getSpecifiedMax() != null) {
+					if (max > this.scaleColorsState.getSpecifiedMax()) {
+						max = this.scaleColorsState.getSpecifiedMax();
 					}
 				}
-				if (this.scaleColorsState.getEspecifiedMin() != null) {
-					if (min < this.scaleColorsState.getEspecifiedMin()) {
-						min = this.scaleColorsState.getEspecifiedMin();
+				if (this.scaleColorsState.getSpecifiedMin() != null) {
+					if (min < this.scaleColorsState.getSpecifiedMin()) {
+						min = this.scaleColorsState.getSpecifiedMin();
 					}
 				}
 
@@ -405,14 +438,14 @@ public class ContoursNodalResultsComposer implements Composable {
 					if (v.getValues().containsKey(key)) {
 						value = ((Double) v.getValue(key)).doubleValue();
 					}
-					if (this.scaleColorsState.getEspecifiedMax() != null) {
-						if (value > this.scaleColorsState.getEspecifiedMax()) {
-							value = this.scaleColorsState.getEspecifiedMax();
+					if (this.scaleColorsState.getSpecifiedMax() != null) {
+						if (value > this.scaleColorsState.getSpecifiedMax()) {
+							value = this.scaleColorsState.getSpecifiedMax();
 						}
 					}
-					if (this.scaleColorsState.getEspecifiedMin() != null) {
-						if (value < this.scaleColorsState.getEspecifiedMin()) {
-							value = this.scaleColorsState.getEspecifiedMin();
+					if (this.scaleColorsState.getSpecifiedMin() != null) {
+						if (value < this.scaleColorsState.getSpecifiedMin()) {
+							value = this.scaleColorsState.getSpecifiedMin();
 						}
 					}
 
@@ -447,6 +480,20 @@ public class ContoursNodalResultsComposer implements Composable {
 		} else {
 			min = this.findMinNodeValueSelection();
 			max = this.findMaxNodeValueSelection();
+		}
+		
+		this.scaleColorsState.setScaleMax(max);
+		this.scaleColorsState.setScaleMin(min);
+		
+		if (this.scaleColorsState.getSpecifiedMax() != null) {
+			if (max > this.scaleColorsState.getSpecifiedMax()) {
+				max = this.scaleColorsState.getSpecifiedMax();
+			}
+		}
+		if (this.scaleColorsState.getSpecifiedMin() != null) {
+			if (min < this.scaleColorsState.getSpecifiedMin()) {
+				min = this.scaleColorsState.getSpecifiedMin();
+			}
 		}
 
 		// run trough the selected list
@@ -495,14 +542,14 @@ public class ContoursNodalResultsComposer implements Composable {
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 
-			if (this.scaleColorsState.getEspecifiedMax() != null) {
-				if (max > this.scaleColorsState.getEspecifiedMax()) {
-					max = this.scaleColorsState.getEspecifiedMax();
+			if (this.scaleColorsState.getSpecifiedMax() != null) {
+				if (max > this.scaleColorsState.getSpecifiedMax()) {
+					max = this.scaleColorsState.getSpecifiedMax();
 				}
 			}
-			if (this.scaleColorsState.getEspecifiedMin() != null) {
-				if (min < this.scaleColorsState.getEspecifiedMin()) {
-					min = this.scaleColorsState.getEspecifiedMin();
+			if (this.scaleColorsState.getSpecifiedMin() != null) {
+				if (min < this.scaleColorsState.getSpecifiedMin()) {
+					min = this.scaleColorsState.getSpecifiedMin();
 				}
 			}
 
@@ -529,14 +576,14 @@ public class ContoursNodalResultsComposer implements Composable {
 				if (v.getValues().containsKey(key)) {
 					value = ((Double) v.getValue(key)).doubleValue();
 				}
-				if (this.scaleColorsState.getEspecifiedMax() != null) {
-					if (value > this.scaleColorsState.getEspecifiedMax()) {
-						value = this.scaleColorsState.getEspecifiedMax();
+				if (this.scaleColorsState.getSpecifiedMax() != null) {
+					if (value > this.scaleColorsState.getSpecifiedMax()) {
+						value = this.scaleColorsState.getSpecifiedMax();
 					}
 				}
-				if (this.scaleColorsState.getEspecifiedMin() != null) {
-					if (value < this.scaleColorsState.getEspecifiedMin()) {
-						value = this.scaleColorsState.getEspecifiedMin();
+				if (this.scaleColorsState.getSpecifiedMin() != null) {
+					if (value < this.scaleColorsState.getSpecifiedMin()) {
+						value = this.scaleColorsState.getSpecifiedMin();
 					}
 				}
 
