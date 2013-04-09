@@ -86,7 +86,7 @@ public class FillHEDSFromElementsData {
 
 				Iterator<OMElement> elementListIter = elementListElement.getChildElements();
 				while (elementListIter.hasNext()) {
-					OMElement elementNode = (OMElement) elementListIter.next();
+					OMElement elementNode = elementListIter.next();
 					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
 
 					// Read "<Incidence ...>"
@@ -793,7 +793,9 @@ public class FillHEDSFromElementsData {
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(heModel, vList, label, solid);
 
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ4") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ4") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BQ4")) {
 							solid.setValue("Shape", "BQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -802,14 +804,15 @@ public class FillHEDSFromElementsData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ8")) {
-							solid.setValue("Shape", "BQ8");
 
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ8") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ8") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BQ8")) {
+							solid.setValue("Shape", "BQ8");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 							}
-
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(4)));
@@ -819,7 +822,6 @@ public class FillHEDSFromElementsData {
 							vList.add(verticesMap.get(incidence.get(6)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							vList.add(verticesMap.get(incidence.get(7)));
-
 							createFace(heModel, vList, label, solid);
 
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BU1")) {
@@ -848,35 +850,6 @@ public class FillHEDSFromElementsData {
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ4")) {
-							solid.setValue("Shape", "BQ4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ8")) {
-							solid.setValue("Shape", "BQ8");
-
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-
 							createFace(heModel, vList, label, solid);
 
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BH8")) {
@@ -1042,7 +1015,7 @@ public class FillHEDSFromElementsData {
 						if (!(xmlElement == null)) {
 							Iterator<OMElement> elmIntValIter = xmlElement.getChildElements();
 							while (elmIntValIter.hasNext()) {
-								OMElement elmIntVal = (OMElement) elmIntValIter.next();
+								OMElement elmIntVal = elmIntValIter.next();
 
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
@@ -1074,8 +1047,8 @@ public class FillHEDSFromElementsData {
 										damageVar.addPointValue(stk.nextToken());
 									}
 								} // End of <DamageVarLabels>
-								
-								
+
+
 								// Read <ConstitutiveVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ConstitutiveVariablesLabels"))) {
 									constVar = new StringPointValues();
@@ -1086,7 +1059,7 @@ public class FillHEDSFromElementsData {
 										constVar.addPointValue(stk.nextToken());
 									}
 								} // End of <ConstitutiveVarLabels>
-								
+
 
 							}
 						}
@@ -1096,7 +1069,7 @@ public class FillHEDSFromElementsData {
 						if (!(xmlElement == null)) {
 							Iterator<OMElement> elmNodeValIter = xmlElement.getChildElements();
 							while (elmNodeValIter.hasNext()) {
-								OMElement elmNodeVal = (OMElement) elmNodeValIter.next();
+								OMElement elmNodeVal = elmNodeValIter.next();
 
 								// Read <ElmNode>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmNode"))) {
@@ -1115,7 +1088,7 @@ public class FillHEDSFromElementsData {
 									}
 
 									while (elmNodeIter.hasNext()) {
-										OMElement elmNode = (OMElement) elmNodeIter.next();
+										OMElement elmNode = elmNodeIter.next();
 										// Read <NodalGeneralizedStrains>
 										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
 											text = elmNode.getText().trim();
@@ -1293,7 +1266,7 @@ public class FillHEDSFromElementsData {
 							Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
 
 							while (elmDGIter.hasNext()) {
-								OMElement elmDGVal = (OMElement) elmDGIter.next();
+								OMElement elmDGVal = elmDGIter.next();
 
 								Vertex gaussPoint = new Vertex();
 								// Read <ElmDegeneration>
@@ -1303,7 +1276,7 @@ public class FillHEDSFromElementsData {
 									String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
 									gaussPoint.setId(gpID);
 									while (dgIter.hasNext()) {
-										OMElement dgValue = (OMElement) dgIter.next();
+										OMElement dgValue = dgIter.next();
 
 										// Read <IPCoord>
 										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("IPCoord"))) {
@@ -1358,7 +1331,7 @@ public class FillHEDSFromElementsData {
 						if (!(forceDiagrams == null)) {
 							Iterator<String> itLabels = forceDiagrams.keySet().iterator();
 							while (itLabels.hasNext()) {
-								String s = (String) itLabels.next();
+								String s = itLabels.next();
 								ISequence diagram = forceDiagrams.get(s);
 								String diagramLabel = "DIAGRAM_" + s;
 								solid.setValue(diagramLabel, diagram);
@@ -1371,7 +1344,7 @@ public class FillHEDSFromElementsData {
 						if (!(displacementDiagrams == null)) {
 							Iterator<String> itLabels = displacementDiagrams.keySet().iterator();
 							while (itLabels.hasNext()) {
-								String s = (String) itLabels.next();
+								String s = itLabels.next();
 								ISequence diagram = displacementDiagrams.get(s);
 								String diagramLabel = "DIAGRAM_" + s;
 								solid.setValue(diagramLabel, diagram);
@@ -1448,7 +1421,7 @@ public class FillHEDSFromElementsData {
 	public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
 		LinkedList<Edge> edges = heModel.getEdgesList();
 		LinkedList<Face> faces = heModel.getFacesList();
-		
+
 		int i;
 		Edge edge;
 		HalfEdge he;
@@ -1511,7 +1484,7 @@ public class FillHEDSFromElementsData {
 		planarSubdivision.getFacesList().add(face);
 		faces.add(face);
 	}
-	
+
 	/**
 	 * Returns the vertex.
 	 * 
@@ -1635,5 +1608,5 @@ public class FillHEDSFromElementsData {
 		}
 		return edgeReturn;
 	}
-	
+
 }

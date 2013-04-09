@@ -35,17 +35,17 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
+	@Override
 	public String getType() {
 		return "BQ4";
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public Shape getSubElementShape() {
 		return new BQ4();
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
 
 		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
@@ -108,12 +108,12 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public Shape getBoundaryShape() {
 		return new BL2();
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
 
 		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
@@ -140,6 +140,17 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 
 		return eBoundary;
 
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		return 2;
+	}
+
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		int[] a = {2, 2};
+		return a;
 	}
 
 }

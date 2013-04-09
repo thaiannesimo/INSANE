@@ -41,12 +41,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	private Q8 q8 = new Q8();
 
-	/** {@inheritDoc} */
+	@Override
 	public String getType() {
 		return "BQ8";
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
 
 		IVector temp = q8.getShapeFunction(g, cN);
@@ -66,7 +66,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
 		IMatrix temp = q8.getDerivedShapeFunction(g, cN);
@@ -94,7 +94,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return (dl);
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getNaturalNodalCoords() {
 
 		IMatrix temp = q8.getNaturalNodalCoords();
@@ -122,47 +122,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return natCoords;
 	}
 
-	/** {@inheritDoc} */
-	public int getIntegrationOrder() {
-		return q8.getIntegrationOrder();
-	}
-
-	/** {@inheritDoc} */
-	public int[] getDerivedIntegrationOrder() {
-		return q8.getDerivedIntegrationOrder();
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfNodes() {
-		return q8.getNumberOfNodes();
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfNaturalCoords() {
-		return q8.getNumberOfNaturalCoords();
-	}
-
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getLineShape() {
-		return new BL3();
-	}
-
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getAreaShape() {
-		return new BQ8();
-	}
-
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getVolumeShape() {
-		return new BQ8();
-	}
-
-	/** {@inheritDoc} */
-	public Shape getSubElementShape() {
-		return new BQ4();
-	}
-
-	/** {@inheritDoc} */
+	@Override
 	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
 
 		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
@@ -286,12 +246,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public Shape getBoundaryShape() {
 		return new BL3();
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
 
 		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
@@ -322,6 +282,46 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 		return eBoundary;
 
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		return q8.getIntegrationOrder();
+	}
+
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		return q8.getDerivedIntegrationOrder();
+	}
+
+	@Override
+	public int getNumberOfNodes() {
+		return q8.getNumberOfNodes();
+	}
+
+	@Override
+	public int getNumberOfNaturalCoords() {
+		return q8.getNumberOfNaturalCoords();
+	}
+
+	@Override
+	public NaturalCoordsShape getLineShape() {
+		return new BL3();
+	}
+
+	@Override
+	public NaturalCoordsShape getAreaShape() {
+		return new BQ8();
+	}
+
+	@Override
+	public NaturalCoordsShape getVolumeShape() {
+		return new BQ8();
+	}
+
+	@Override
+	public Shape getSubElementShape() {
+		return new BQ4();
 	}
 
 }

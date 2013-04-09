@@ -60,7 +60,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
 
-		System.out.print("  - Due to P \n");
+		//System.out.print("  - Due to P \n");
 
 		//print("     - Evaluating strain {ep}. \n");
 		ep = (new LinearEquationSystems()).croutSolver(c, p);
@@ -80,7 +80,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
 
-		System.out.print("  - Due to Q \n");
+		//System.out.print("  - Due to Q \n");
 
 		//print("     - Evaluating strain increment {deq}. \n");
 		deq = (new LinearEquationSystems()).croutSolver(c, q);
@@ -121,7 +121,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 	@Override
 	public void assignAndUpdateSolverVariables(double lambda) {
 
-		System.out.print(lambda + " \n");
+		//System.out.print(lambda + " \n");
 
 		// print("     - for the boundary solution increment {db}. \n");
 		db.add(bp.scale2(lambda), dbq);

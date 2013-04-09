@@ -109,7 +109,10 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
-		h.scale(-1.0);
+		if (hsModulus < 0.0) {
+			h.scale(-1.0);
+		}
+
 		if (h.getElement(0, 0) != 0) {
 			h.setElement(0, 0, 1.0 / h.getElement(0, 0));
 		} else {
@@ -305,17 +308,17 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		// 2nd order identity tensor
 		Tensor aux = d.ijVECkl(d);
 		// aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
-		
+
 		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-//		if (am instanceof PlaneStress) {
-//			Tensor p = new Tensor(4);
-//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-//			p.setValue(3, 3, 3, 3, 2.0);
-//			aux1 = p;
-//		}
+		//		if (am instanceof PlaneStress) {
+		//			Tensor p = new Tensor(4);
+		//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+		//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+		//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+		//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+		//			p.setValue(3, 3, 3, 3, 2.0);
+		//			aux1 = p;
+		//		}
 
 		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
 		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
@@ -489,7 +492,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		
+
 	}
 
 	/**
@@ -520,7 +523,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	public int getNumHardeningInternalVariables() {
 		return numHardeningInternalVar;
 	}
-	
+
 	/**
 	 * Returns the constitutive variables labels.
 	 * 
@@ -533,7 +536,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		labels[2] = "Plastic_Multiplier";
 		return labels;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		IVector aux = new IVector(getNumHardeningInternalVariables());

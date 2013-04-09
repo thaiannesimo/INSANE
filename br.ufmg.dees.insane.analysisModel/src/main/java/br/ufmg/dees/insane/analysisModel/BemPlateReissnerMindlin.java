@@ -67,13 +67,13 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz"};
+		String[] dLabels = {"GeneralizedStrains_kxx", "GeneralizedStrains_kxy", "GeneralizedStrains_kyy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz"};
 		return dLabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz"};
+		String[] dLabels = {"GeneralizedStress_Mxx", "GeneralizedStress_Mxy", "GeneralizedStress_Myy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz"};
 		return dLabels;
 	}
 

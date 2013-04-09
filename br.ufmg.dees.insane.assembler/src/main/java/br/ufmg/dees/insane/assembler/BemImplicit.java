@@ -322,33 +322,33 @@ public class BemImplicit extends BemAssembler {
 
 		BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
-		print("     - Getting [dS/dE] matrix. \n");
+		//print("     - Getting [dS/dE] matrix. \n");
 		IMatrix mCdSdE = getmCdSde();
 
-		print("     - Getting [Ms] matrix. \n");
+		//print("     - Getting [Ms] matrix. \n");
 		IMatrix mMs = new IMatrix(getmMs());
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			print("     - DIVAR Preparing [IncrementalCuu] matrix (pI, ");
+			//print("     - DIVAR Preparing [IncrementalCuu] matrix (pI, ");
 			//IMatrix aux = mMs.mul2(mCdSdE);
 			IMatrix aux = specialMatrixReducedMultiplicationFullByDiagonal(mMs, mCdSdE, getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
 
-			print("pII). \n");
+			//print("pII). \n");
 			IMatrix c = getmC().sub2(aux);
 
 			return c;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-			print("     - IVAR Preparing [IncrementalCuu] matrix (pI, ");
+			//print("     - IVAR Preparing [IncrementalCuu] matrix (pI, ");
 			IMatrix aux = mMs.mul2(mCdSdE);
 
-			print("pII, ");
+			//print("pII, ");
 			IMatrix mI = new IMatrix(getSizeOfS(), getSizeOfS());
 			mI.setIdentity();
 
-			print("pIII). \n");
+			//print("pIII). \n");
 			IMatrix c = mI.sub2(aux);
 
 			return c;
@@ -366,27 +366,27 @@ public class BemImplicit extends BemAssembler {
 
 		// ----------------------
 		// ATTENTION! YET TO CLARIFY NEED FOR THIS. //TODO
-		//normalizeSecondVariable(Degeneration.IVAR, 1E-4);
+		normalizeSecondVariable(Degeneration.IVAR, 1E-4);
 		// ----------------------
 
-		print("     - Getting [Enn] vector. \n");
+		//print("     - Getting [Enn] vector. \n");
 		IVector vEnn = getStrainSolutionVector();
 
-		print("     - Getting {So} vector (may use a return algorithm). \n");
+		//print("     - Getting {So} vector (may use a return algorithm). \n");
 		IVector vSo = getSo();
 
-		print("     - Getting [Ms] matrix. \n");
+		//print("     - Getting [Ms] matrix. \n");
 		IMatrix mMs = new IMatrix(getmMs());
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-			print("     - DIVAR Preparing {fp} vector. \n");
+			//print("     - DIVAR Preparing {fp} vector. \n");
 			IVector fp = (getmC().mul(vEnn)).sub2(mMs.mul(vSo));
 			return fp;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-			print("     - IVAR Preparing {fp} vector. \n");
+			//print("     - IVAR Preparing {fp} vector. \n");
 			IVector fp = (vEnn).sub2(mMs.mul(vSo));
 			return fp;
 
@@ -399,7 +399,7 @@ public class BemImplicit extends BemAssembler {
 	/**@return A IVector. */
 	public IVector getSo() {
 
-		IVector vSoii = new IVector(getSizeOfS());
+		IVector vSo = new IVector(getSizeOfS());
 
 		try {
 
@@ -411,12 +411,12 @@ public class BemImplicit extends BemAssembler {
 				if (node.isActive()) {
 
 					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
-					IVector nodalEnn = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-					IVector nodalSnn =  new IVector(node.getDgn().mountDualInternalVariableVector(nodalEnn));
+					IVector nodalE = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+					IVector nodalS =  new IVector(node.getDgn().mountDualInternalVariableVector(nodalE));
 
 					// ------------------
 
-					vSoii.add2((nodalC.mul(nodalEnn)).sub2(nodalSnn) , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+					vSo.add2((nodalC.mul(nodalE)).sub2(nodalS) , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
 				}
 
@@ -424,7 +424,7 @@ public class BemImplicit extends BemAssembler {
 
 		} catch (Exception e) { e.printStackTrace(); }
 
-		return vSoii;
+		return vSo;
 
 	}
 
