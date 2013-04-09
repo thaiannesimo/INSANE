@@ -141,6 +141,7 @@ import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
@@ -3030,9 +3031,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				double k0 = yielding / elasticity;
 				((HardeningLawLinear) inl).setKappa0(k0);
 			}
-
 		}
-
 		if (inl instanceof HardeningLawExponential) {
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "ALPHA"));
 			if (!(internalXMLElement == null)) {
@@ -3079,7 +3078,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				((HardeningLawExponentialGeneral) inl).setFy(fy);
 			}
 		}
-
 		if (inl instanceof HardeningLawSouza) {
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "a"));
 			if (!(internalXMLElement == null)) {
@@ -6689,16 +6687,25 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((LeukartRammMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
+				if (material instanceof LemaitreMaterial) {
+					OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+					elmHardLaw.addAttribute("class", "" + ((LemaitreMaterial) material).getInelasticLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmHardLaw);
+
+					InelasticLaw inelasticLaw = ((LemaitreMaterial) material).getInelasticLaw();
+					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+				}
+				
 				if (material instanceof ThermoForceMaterial) {
 					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
 					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof IFIMaterial) {
@@ -6707,7 +6714,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((IFIMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof SimoJuMaterial) {
@@ -6716,7 +6723,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((SimoJuMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof JuMaterial) {
@@ -6725,7 +6732,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((JuMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof MazarsMaterial) {
@@ -6734,7 +6741,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((MazarsMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof MazarsLemaitreMaterial) {
@@ -6743,7 +6750,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((MazarsLemaitreMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof DeVreeMaterial) {
@@ -6752,7 +6759,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((DeVreeMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof LemaitreChabocheMaterial) {
@@ -6761,7 +6768,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					InelasticLaw damLaw = ((LemaitreChabocheMaterial) material).getDamageLaw();
-					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+					fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
 				}
 
 				if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
@@ -6770,14 +6777,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmTensionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricTensionLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTensionDamLaw);
 					InelasticLaw tensionDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
-					fillFileFromDamageLaw(elmTensionDamLaw, tensionDamLaw);
+					fillFileFromInelasticDamageLaw(elmTensionDamLaw, material, tensionDamLaw);
 
 					// Compression
 					OMElement elmCompressionDamLaw = fac.createOMElement("VolumetricCompressionEvolution", "http://www.dees.ufmg.br", null);
 					elmCompressionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricCompressionLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmCompressionDamLaw);
 					InelasticLaw compressionDamLaw = ((VolumetricMaterial) material).getVolumetricCompressionLaw();
-					fillFileFromDamageLaw(elmCompressionDamLaw, compressionDamLaw);
+					fillFileFromInelasticDamageLaw(elmCompressionDamLaw, material, compressionDamLaw);
 
 					// Deviatoric
 					if (material instanceof VolumetricDeviatoricMaterial) {
@@ -6785,7 +6792,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmDeviatoricDamLaw.addAttribute("class", "" + ((VolumetricDeviatoricMaterial) material).getDeviatoricLaw().getClass().getSimpleName(), null);
 						elmMaterial.addChild(elmDeviatoricDamLaw);
 						InelasticLaw deviatoricDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
-						fillFileFromDamageLaw(elmDeviatoricDamLaw, deviatoricDamLaw);
+						fillFileFromInelasticDamageLaw(elmDeviatoricDamLaw, material, deviatoricDamLaw);
 					}
 				}
 
@@ -6822,143 +6829,208 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * @param elmTagDamLaw omelement.
-	 * @param damLaw damage law
+	 * @param elmTagILaw Tags for inelastic law.
+	 * @param material material
+	 * @param inelasticLaw inelastic law.
 	 */
-	public void fillFileFromDamageLaw(OMElement elmTagDamLaw, InelasticLaw damLaw) {
-		OMElement elmDLV = fac.createOMElement("DamageLawVariables", "http://www.dees.ufmg.br", null);
-		if (damLaw instanceof DamageLawExponential) {
+	public void fillFileFromInelasticDamageLaw(OMElement elmTagILaw, Material material, InelasticLaw inelasticLaw) {
+		OMElement elmILV = fac.createOMElement("DamageLawVariables", "http://www.dees.ufmg.br", null);
+		if (inelasticLaw instanceof DamageLawExponential) {
 			OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getAlpha())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getAlpha())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getBetha())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getBetha())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getKappa())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getKappa())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawExponentialGeers) {
+		if (inelasticLaw instanceof DamageLawExponentialGeers) {
 			OMElement elmMatPar = fac.createOMElement("n", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) damLaw).getN())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("n1", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) damLaw).getN1())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN1())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("n2", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) damLaw).getN2())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN2())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) damLaw).getK0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("cg", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) damLaw).getCg())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getCg())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawContinuumPolynomial) {
+		if (inelasticLaw instanceof DamageLawContinuumPolynomial) {
 			OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getTLim())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getTLim())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getDLim())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getDLim())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getEeq())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getEeq())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawPolynomial) {
+		if (inelasticLaw instanceof DamageLawPolynomial) {
 			OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getAlpha())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getAlpha())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getBetha())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getBetha())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getKappa())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getKappa())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawLinear) {
+		if (inelasticLaw instanceof DamageLawLinear) {
 			OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) damLaw).getK0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) damLaw).getKf())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) inelasticLaw).getKf())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawBiLinear) {
+		if (inelasticLaw instanceof DamageLawBiLinear) {
 			OMElement elmMatPar = fac.createOMElement("Kdbl0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getK0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("KdblCR", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getKcr())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getKcr())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("KdblU", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getKu())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getKu())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("Fdbl0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getF0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getF0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("FdblCR", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getFcr())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getFcr())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("FdblU", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getFu())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getFu())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawPotential) {
+		if (inelasticLaw instanceof DamageLawPotential) {
 			OMElement elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) damLaw).getA())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getA())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) damLaw).getB())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getB())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) damLaw).getK0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("kf", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) damLaw).getKf())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getKf())));
+			elmILV.addChild(elmMatPar);
 		}
-		if (damLaw instanceof DamageLawPotentialSimplified) {
+		if (inelasticLaw instanceof DamageLawPotentialSimplified) {
 			OMElement elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) damLaw).getA())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getA())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) damLaw).getK0())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("kf", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) damLaw).getKf())));
-			elmDLV.addChild(elmMatPar);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getKf())));
+			elmILV.addChild(elmMatPar);
+		}
+		if (inelasticLaw instanceof HardeningLawLinear) {
+			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.YIELDING))));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinear) inelasticLaw).getInelaticModulus())));
+			elmILV.addChild(elmMatPar);
+		}
+		if (inelasticLaw instanceof HardeningLawExponential) {
+			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.YIELDING))));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getAlpha())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getBetha())));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getKappa())));
+			elmILV.addChild(elmMatPar);
+		}
+		if (inelasticLaw instanceof HardeningLawSouza) {
+			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getFy())));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getA())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getB())));
+			elmILV.addChild(elmMatPar);
+		}
+		if (inelasticLaw instanceof HardeningLawExponentialGeneral) {
+			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getFy())));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getA())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getB())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("n", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponentialGeneral) inelasticLaw).getN())));
+			elmILV.addChild(elmMatPar);
 		}
 
 		OMElement elmMatPar = fac.createOMElement("DamageThreshold", "http://www.dees.ufmg.br", null);
-		elmMatPar.addChild(fac.createOMText(String.valueOf(damLaw.getDamageThreshold())));
-		elmDLV.addChild(elmMatPar);
+		elmMatPar.addChild(fac.createOMText(String.valueOf(inelasticLaw.getDamageThreshold())));
+		elmILV.addChild(elmMatPar);
 
-		elmTagDamLaw.addChild(elmDLV);
+		elmTagILaw.addChild(elmILV);
 	}
-
+	
 	/**
 	 * @param elmTagBondLaw omelement.
 	 * @param bondLaw damage law
