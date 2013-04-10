@@ -34,7 +34,10 @@ import java.util.ArrayList;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Debora Cordeiro, Tulio Antunes
@@ -42,7 +45,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public abstract class PreStrainDraw extends Draw {
 
-	private IPoint3d vo;
+	private Edge e;
+	private IMatrix m;
 
 	/**
 	 * Inner class DXP.
@@ -55,8 +59,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DXP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -64,27 +68,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+						IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 2, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 2, this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(this.getVo().getX() + delta / 2, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 30.0, vo.getZ());
+			IPoint3d p4 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p5 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX() + delta / 2 - delta / 30.0, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
-			IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 2 - delta / 30.0, this.getVo().getY() + delta / 30.0, this.getVo().getZ());
-			IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta / 2 + delta / 30.0, this.getVo().getY() + delta / 30.0, this.getVo().getZ());
-			IPoint3d p9 = new IPoint3d(this.getVo().getX() + delta / 2 + delta / 30.0, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
+			IPoint3d p6 = new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ());
+			IPoint3d p7 = new IPoint3d(vo.getX() + delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ());
+			IPoint3d p8 = new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ());
+			IPoint3d p9 = new IPoint3d(vo.getX() + delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ());
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX() + delta / 2 - delta / 16.0, this.getVo().getY() - delta / 6.0 + delta / 20.0, this.getVo().getZ());
-			IPoint3d p11 = new IPoint3d(this.getVo().getX() + delta / 2 - delta / 16.0, this.getVo().getY() - delta / 6.0 - delta / 20.0, this.getVo().getZ());
+			IPoint3d p10 = new IPoint3d(vo.getX() + delta / 2 - delta / 16.0, vo.getY() - delta / 6.0 + delta / 20.0, vo.getZ());
+			IPoint3d p11 = new IPoint3d(vo.getX() + delta / 2 - delta / 16.0, vo.getY() - delta / 6.0 - delta / 20.0, vo.getZ());
 
-			Color color1 = new Color(0.25f, 0.25f, 0.50f);
+			Color color1 = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -155,8 +163,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DXN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -164,27 +172,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 2, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 2, this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(this.getVo().getX() - delta / 2, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 30.0, vo.getZ());
+			IPoint3d p4 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p5 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 2 - delta / 30.0, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
-			IPoint3d p7 = new IPoint3d(this.getVo().getX() - delta / 2 - delta / 30.0, this.getVo().getY() + delta / 30.0, this.getVo().getZ());
-			IPoint3d p8 = new IPoint3d(this.getVo().getX() - delta / 2 + delta / 30.0, this.getVo().getY() + delta / 30.0, this.getVo().getZ());
-			IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 2 + delta / 30.0, this.getVo().getY() - delta / 30.0, this.getVo().getZ());
+			IPoint3d p6 = new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() - delta / 30.0, vo.getZ());
+			IPoint3d p7 = new IPoint3d(vo.getX() - delta / 2 - delta / 30.0, vo.getY() + delta / 30.0, vo.getZ());
+			IPoint3d p8 = new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() + delta / 30.0, vo.getZ());
+			IPoint3d p9 = new IPoint3d(vo.getX() - delta / 2 + delta / 30.0, vo.getY() - delta / 30.0, vo.getZ());
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta / 2 + delta / 16.0, this.getVo().getY() - delta / 6.0 + delta / 20.0, this.getVo().getZ());
-			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 2 + delta / 16.0, this.getVo().getY() - delta / 6.0 - delta / 20.0, this.getVo().getZ());
+			IPoint3d p10 = new IPoint3d(vo.getX() - delta / 2 + delta / 16.0, vo.getY() - delta / 6.0 + delta / 20.0, vo.getZ());
+			IPoint3d p11 = new IPoint3d(vo.getX() - delta / 2 + delta / 16.0, vo.getY() - delta / 6.0 - delta / 20.0, vo.getZ());
 
-			Color color1 = new Color(0.25f, 0.25f, 0.50f);
+			Color color1 = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -255,8 +267,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DYP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -264,27 +276,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 6.0, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() + delta / 2, this.getVo().getZ());
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 6.0, this.getVo().getY() + delta / 2, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta / 2, this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2, vo.getZ());
+			IPoint3d p4 = new IPoint3d(vo.getX() - delta / 6.0, vo.getY() + delta / 2, vo.getZ());
+			IPoint3d p5 = new IPoint3d(vo.getX() - delta / 3.0, vo.getY() + delta / 2, vo.getZ());
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() + delta / 2 - delta / 30.0, this.getVo().getZ());
-			IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 30.0, this.getVo().getY() + delta / 2 - delta / 30.0, this.getVo().getZ());
-			IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta / 30.0, this.getVo().getY() + delta / 2 + delta / 30.0, this.getVo().getZ());
-			IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() + delta / 2 + delta / 30.0, this.getVo().getZ());
+			IPoint3d p6 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ());
+			IPoint3d p7 = new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 - delta / 30.0, vo.getZ());
+			IPoint3d p8 = new IPoint3d(vo.getX() + delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ());
+			IPoint3d p9 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() + delta / 2 + delta / 30.0, vo.getZ());
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta / 6.0 + delta / 20.0, this.getVo().getY() + delta / 2 - delta / 16.0, this.getVo().getZ());
-			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 6.0 - delta / 20.0, this.getVo().getY() + delta / 2 - delta / 16.0, this.getVo().getZ());
+			IPoint3d p10 = new IPoint3d(vo.getX() - delta / 6.0 + delta / 20.0, vo.getY() + delta / 2 - delta / 16.0, vo.getZ());
+			IPoint3d p11 = new IPoint3d(vo.getX() - delta / 6.0 - delta / 20.0, vo.getY() + delta / 2 - delta / 16.0, vo.getZ());
 
-			Color color1 = new Color(0.50f, 0.25f, 0.25f);
+			Color color1 = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -355,8 +371,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DYN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -364,27 +380,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 6.0, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() - delta / 6.0, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() - delta / 3.0, vo.getY(), vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() - delta / 2, this.getVo().getZ());
-			IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 6.0, this.getVo().getY() - delta / 2, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta / 2, this.getVo().getZ());
+			IPoint3d p3 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2, vo.getZ());
+			IPoint3d p4 = new IPoint3d(vo.getX() - delta / 6.0, vo.getY() - delta / 2, vo.getZ());
+			IPoint3d p5 = new IPoint3d(vo.getX() - delta / 3.0, vo.getY() - delta / 2, vo.getZ());
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() - delta / 2 + delta / 30.0, this.getVo().getZ());
-			IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 30.0, this.getVo().getY() - delta / 2 + delta / 30.0, this.getVo().getZ());
-			IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta / 30.0, this.getVo().getY() - delta / 2 - delta / 30.0, this.getVo().getZ());
-			IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 30.0, this.getVo().getY() - delta / 2 - delta / 30.0, this.getVo().getZ());
+			IPoint3d p6 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ());
+			IPoint3d p7 = new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 + delta / 30.0, vo.getZ());
+			IPoint3d p8 = new IPoint3d(vo.getX() + delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ());
+			IPoint3d p9 = new IPoint3d(vo.getX() - delta / 30.0, vo.getY() - delta / 2 - delta / 30.0, vo.getZ());
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX() - delta / 6.0 + delta / 20.0, this.getVo().getY() - delta / 2 + delta / 16.0, this.getVo().getZ());
-			IPoint3d p11 = new IPoint3d(this.getVo().getX() - delta / 6.0 - delta / 20.0, this.getVo().getY() - delta / 2 + delta / 16.0, this.getVo().getZ());
+			IPoint3d p10 = new IPoint3d(vo.getX() - delta / 6.0 + delta / 20.0, vo.getY() - delta / 2 + delta / 16.0, vo.getZ());
+			IPoint3d p11 = new IPoint3d(vo.getX() - delta / 6.0 - delta / 20.0, vo.getY() - delta / 2 + delta / 16.0, vo.getZ());
 
-			Color color1 = new Color(0.50f, 0.25f, 0.25f);
+			Color color1 = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -455,8 +475,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DZP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -464,27 +484,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() + delta / 2);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ() + delta / 2);
-			IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() + delta / 2);
+			IPoint3d p3 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2);
+			IPoint3d p4 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() + delta / 2);
+			IPoint3d p5 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() + delta / 2);
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() + delta / 2 + delta / 30.0);
-			IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 30.0, this.getVo().getZ() + delta / 2 + delta / 30.0);
-			IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 30.0, this.getVo().getZ() + delta / 2 - delta / 30.0);
-			IPoint3d p9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() + delta / 2 - delta / 30.0);
+			IPoint3d p6 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0);
+			IPoint3d p7 = new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 + delta / 30.0);
+			IPoint3d p8 = new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0);
+			IPoint3d p9 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() + delta / 2 - delta / 30.0);
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0 + delta / 20.0, this.getVo().getZ() + delta / 2 - delta / 16.0);
-			IPoint3d p11 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0 - delta / 20.0, this.getVo().getZ() + delta / 2 - delta / 16.0);
+			IPoint3d p10 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0 + delta / 20.0, vo.getZ() + delta / 2 - delta / 16.0);
+			IPoint3d p11 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0 - delta / 20.0, vo.getZ() + delta / 2 - delta / 16.0);
 
-			Color color1 = new Color(0.25f, 0.50f, 0.25f);
+			Color color1 = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -555,8 +579,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public DZN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -564,27 +588,31 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			// delta value;
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ());
 
-			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() - delta / 2);
-			IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0, this.getVo().getZ() - delta / 2);
-			IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta / 2);
+			IPoint3d p3 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2);
+			IPoint3d p4 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0, vo.getZ() - delta / 2);
+			IPoint3d p5 = new IPoint3d(vo.getX(), vo.getY() - delta / 3.0, vo.getZ() - delta / 2);
 
-			IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() - delta / 2 - delta / 30.0);
-			IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 30.0, this.getVo().getZ() - delta / 2 - delta / 30.0);
-			IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 30.0, this.getVo().getZ() - delta / 2 + delta / 30.0);
-			IPoint3d p9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 30.0, this.getVo().getZ() - delta / 2 + delta / 30.0);
+			IPoint3d p6 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0);
+			IPoint3d p7 = new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 - delta / 30.0);
+			IPoint3d p8 = new IPoint3d(vo.getX(), vo.getY() + delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0);
+			IPoint3d p9 = new IPoint3d(vo.getX(), vo.getY() - delta / 30.0, vo.getZ() - delta / 2 + delta / 30.0);
 
-			IPoint3d p10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0 + delta / 20.0, this.getVo().getZ() - delta / 2 + delta / 16.0);
-			IPoint3d p11 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 6.0 - delta / 20.0, this.getVo().getZ() - delta / 2 + delta / 16.0);
+			IPoint3d p10 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0 + delta / 20.0, vo.getZ() - delta / 2 + delta / 16.0);
+			IPoint3d p11 = new IPoint3d(vo.getX(), vo.getY() - delta / 6.0 - delta / 20.0, vo.getZ() - delta / 2 + delta / 16.0);
 
-			Color color1 = new Color(0.25f, 0.50f, 0.25f);
+			Color color1 = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors1 = new float[3];
 			color1.getRGBColorComponents(colors1);
 
@@ -655,8 +683,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RXP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -664,25 +692,29 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double z = -1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + y, this.getVo().getZ() + z);
+				IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
 				plist.add(p);
 			}
 
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 1.5 * delta / 2);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), this.getVo().getZ() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0));
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - 1.5 * delta / 2);
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0));
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
 			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  - delta / 20.0);
 			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() + delta / 1200.0);
 
-			Color color = new Color(0.25f, 0.25f, 0.50f);
+			Color color = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -734,8 +766,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RXN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -743,25 +775,29 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double z = 1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + y, this.getVo().getZ() + z);
+				IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
 				plist.add(p);
 			}
 
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 1.5 * delta / 2);
-			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), this.getVo().getZ() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0));
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + 1.5 * delta / 2);
+			IPoint3d p2 = new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0));
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
 			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  + delta / 20.0);
 			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() - delta / 1200.0);
 
-			Color color = new Color(0.25f, 0.25f, 0.50f);
+			Color color = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -812,8 +848,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RYN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -821,25 +857,29 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double z = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX() - x, this.getVo().getY(), this.getVo().getZ() - z);
+				IPoint3d p = new IPoint3d(vo.getX() - x, vo.getY(), vo.getZ() - z);
 				plist.add(p);
 			}
 
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 2, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), this.getVo().getY(), this.getVo().getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0));
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY(), vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0));
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
 			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0);
 			
-			Color color = new Color(0.50f, 0.25f, 0.25f);
+			Color color = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -890,8 +930,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RYP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -899,25 +939,29 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double z = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY(), this.getVo().getZ() - z);
+				IPoint3d p = new IPoint3d(vo.getX() + x, vo.getY(), vo.getZ() - z);
 				plist.add(p);
 			}
 						
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 1.5 * delta / 2, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), this.getVo().getY() , this.getVo().getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0));
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() , vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0));
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
 			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0);
 						
-			Color color = new Color(0.50f, 0.25f, 0.25f);
+			Color color = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -969,8 +1013,8 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZP(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RZP(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -978,26 +1022,30 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY() + y, this.getVo().getZ());
+				IPoint3d p = new IPoint3d(vo.getX() + x, vo.getY() + y, vo.getZ());
 				plist.add(p);
 			}
 						
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 1.5 * delta / 2, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), this.getVo().getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ());
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 20.0, p3.getY() - delta / 20.0, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 1200.0, p3.getY() - delta / 15.0, this.getVo().getZ());
+			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 20.0, p3.getY() - delta / 20.0, vo.getZ());
+			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ());
 					
 						
-			Color color = new Color(0.25f, 0.50f, 0.25f);
+			Color color = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -1045,12 +1093,12 @@ public abstract class PreStrainDraw extends Draw {
 
 		/**
 		 * Constructor.
-		 * @param vo vo
+		 * @param e e
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZN(IPoint3d vo, IViewJOGL view, Object represents) {
-			this.setVo(vo);
+		public RZN(Edge e, IViewJOGL view, Object represents) {
+			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
 		}
@@ -1058,25 +1106,29 @@ public abstract class PreStrainDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
+			
+			// origin point
+			IPoint3d vo = this.getE().getVStart().getCoords();
+			
 			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(this.getVo().getX() - x, this.getVo().getY() + y, this.getVo().getZ());
+				IPoint3d p = new IPoint3d(vo.getX() - x, vo.getY() + y, vo.getZ());
 				plist.add(p);
 			}
 						
-			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p1 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 2, this.getVo().getY(), this.getVo().getZ());
-			IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), this.getVo().getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), this.getVo().getZ());
+			IPoint3d p0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			IPoint3d p1 = new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ());
+			IPoint3d p2 = new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ());
 
 			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 20.0, p3.getY() - delta / 20.0, this.getVo().getZ());
-			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 1200.0, p3.getY() - delta / 15.0, this.getVo().getZ());
+			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 20.0, p3.getY() - delta / 20.0, vo.getZ());
+			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ());
 						
-			Color color = new Color(0.25f, 0.50f, 0.25f);
+			Color color = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 			
@@ -1118,19 +1170,32 @@ public abstract class PreStrainDraw extends Draw {
 	}
 
 	/**
-	 * @return the vo
+	 * @return the e
 	 */
-	public IPoint3d getVo() {
-		return vo;
+	public Edge getE() {
+		return e;
+	}
+	
+	/**
+	 * @return the m
+	 */
+	public IMatrix getM() {
+		return m;
 	}
 
 	/**
-	 * @param vo the vo to set
+	 * @param m the m to set
 	 */
-	public void setVo(IPoint3d vo) {
-		this.vo = vo;
+	public void setM(IMatrix m) {
+		this.m = m;
 	}
 
+	/**
+	 * @param e the e to set
+	 */
+	public void setE(Edge e) {
+		this.e = e;
+	}
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		return null;
@@ -1165,5 +1230,75 @@ public abstract class PreStrainDraw extends Draw {
 		// TODO Auto-generated method stub
 
 	}
+	
+	/**
+	 * Transforms a point from local to global coordinate system.
+	 * 
+	 * @param point A point in local coordinate system
+	 * @param r A boolean to an extra rotation
+	 * @return The point in global coordinate system.
+	 */
+	public IPoint3d toGlobalI(IPoint3d point, boolean r) {
 
+		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
+		IVector pVector = p.toVector();
+
+		IPoint3d ini = new IPoint3d(e.getVStart().getCoords());
+		IVector iniVector = ini.toVector();
+
+		pVector.add(iniVector.scaleVector(-1));
+
+		IMatrix rot = new IMatrix(this.getM());
+		if (r) {
+			if (this.getE().getVEnd().getCoords().getX() <= this.getE().getVStart().getCoords().getX()) {
+				rot.scale(-1);
+			}
+		}
+
+		rot.transpose();
+
+		IVector temp = new IVector(pVector.getSize());
+		temp.mul(rot, pVector);
+
+		temp.add(e.getVStart().getCoords().toVector());
+
+		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
+	}
+
+	/**
+	 * Transforms a point from local to global coordinate system.
+	 * 
+	 * @param point A point in local coordinate system
+	 * @param r A boolean to an extra rotation
+	 * @return The point in global coordinate system.
+	 */
+	public IPoint3d toGlobalF(IPoint3d point, boolean r) {
+
+		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
+		IVector pVector = p.toVector();
+
+		IPoint3d fin = new IPoint3d(e.getVEnd().getCoords());
+		IVector finVector = fin.toVector();
+
+		pVector.add(finVector.scaleVector(-1));
+
+		IMatrix rot = new IMatrix(this.getM());
+		if (r) {
+			if (this.getE().getVEnd().getCoords().getX() < this.getE().getVStart().getCoords().getX()) {
+				rot.scale(-1);
+			}
+		}
+
+		rot.transpose();
+
+		IVector temp = new IVector(pVector.getSize());
+		temp.mul(rot, pVector);
+
+		temp.add(e.getVEnd().getCoords().toVector());
+
+		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
+	}
+
+	
+	
 }
