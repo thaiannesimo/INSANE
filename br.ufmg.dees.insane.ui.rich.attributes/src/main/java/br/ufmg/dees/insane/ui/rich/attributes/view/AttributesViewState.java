@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
@@ -51,6 +52,7 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
+	private PreStrainVisualizable preStrainVisualizable = new PreStrainVisualizable();
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
 	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
@@ -275,6 +277,21 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	 */
 	public void setMinLoadValue(double minLoadValue) {
 		this.minLoadValue = minLoadValue;
+	}
+
+	/**
+	 * Return the preStrainVisualizable.
+	 * @return the preStrainVisualizable
+	 */
+	public PreStrainVisualizable getPreStrainVisualizable() {
+		return preStrainVisualizable;
+	}
+
+	/**
+	 * @param preStrainVisualizable the preStrainVisualizable to set
+	 */
+	public void setPreStrainVisualizable(PreStrainVisualizable preStrainVisualizable) {
+		this.preStrainVisualizable = preStrainVisualizable;
 	}
 
 }
