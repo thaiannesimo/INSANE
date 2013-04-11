@@ -1,0 +1,248 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.femModel.element;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/**
+ * A class representing an emdedded layer.
+ * @author Saulo Silvestre de castro
+ * @since Março 2013
+ */
+public abstract class Layer implements java.io.Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	/** The label of this layer. */
+	private String label;
+
+	/** The incidence of this layer. */
+	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+	
+	/** The ConstitutiveModel of this layer. */
+	private ConstitutiveModel constitutiveModel;
+
+	/** The Shape of this layer. */
+	private Shape shape;
+	
+	/** The AnalysisModel of this Layer. */
+	private AnalysisModel analysisModel;
+	
+	/** The Degeneration list of this layer. */
+	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+
+	
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/**
+	 * @return the incidence
+	 */
+	public ArrayList<ElementNode> getIncidence() {
+		return incidence;
+	}
+
+	/**
+	 * @param incidence the incidence to set
+	 */
+	public void setIncidence(ArrayList<ElementNode> incidence) {
+		this.incidence = incidence;
+	}
+
+	/**
+	 * @return the constitutiveModel
+	 */
+	public ConstitutiveModel getConstitutiveModel() {
+		return constitutiveModel;
+	}
+
+	/**
+	 * @param constitutiveModel the constitutiveModel to set
+	 */
+	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+		this.constitutiveModel = constitutiveModel;
+	}
+
+	/**
+	 * @return the shape
+	 */
+	public Shape getShape() {
+		return shape;
+	}
+
+	/**
+	 * @param shape the shape to set
+	 */
+	public void setShape(Shape shape) {
+		this.shape = shape;
+	}
+
+	/**
+	 * @return the analysisModel
+	 */
+	public AnalysisModel getAnalysisModel() {
+		return analysisModel;
+	}
+
+	/**
+	 * @param analysisModel the analysisModel to set
+	 */
+	public void setAnalysisModel(AnalysisModel analysisModel) {
+		this.analysisModel = analysisModel;
+	}
+
+	/**
+	 * @return the degenerations
+	 */
+	public ArrayList<Degeneration> getDegenerations() {
+		return degenerations;
+	}
+	
+	/**
+	 * Adds the specified Node to the incidence.
+	 * 
+	 * @param a The Node to be added to the incidence.
+	 */
+	public void addNode(Node a) {
+		incidence.add(new ElementNode(a));
+	}
+
+	/**
+	 * Add a degeneration to this Layer(cloned from model).
+	 * 
+	 * @param dg The Degeneration to clone.
+	 */
+	public abstract void addDegeneration(Degeneration dg);
+	
+	
+	/** Init Degenerations of this Element. */
+	public abstract void initDegenerations();
+	
+	/**
+	 * Returns the cartesian nodal coordinates matrix of the layer.
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getCartesianNodalCoordsMatrix() {
+
+		int position = 0;
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int j = 0; j < this.getAnalysisModel().getDominion(); j++) {
+				cN.setElement((position), j, node.getCoords()[j]);
+			}
+			position++;
+		}
+		return (cN);
+
+	}
+	
+	/**
+	 * Method responsible for returning a vector with the nodal coordinates of the reinforced layer.
+	 * @return layerCoorVector .
+	 */
+	public IVector getCartesianNodalCoordsVector() {
+		
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		IVector layerCoor = new IVector(this.getIncidence().size() * this.getAnalysisModel().getDominion());
+		int k = 0;
+
+		while (nds.hasNext()) {
+			
+			Node node = nds.next();
+			double x = node.getCoords()[0];
+			double y = node.getCoords()[1];
+			layerCoor.setElement(k, x);
+			layerCoor.setElement(k + this.getIncidence().size(), y);
+			k++;
+		}
+
+		return layerCoor;
+
+	}
+	
+	/**
+	 * Creates a instance of Layer according with its label.
+	 * 
+	 * @param s The string label of the Layer to be created
+	 * @return A instance of layer according with its label
+	 */
+	public static Layer createInstance(String s) {
+		
+		if (s.equals("ReinforcedLayer")) {
+			return new ReinforcedLayer();
+		}
+		return null;
+		
+	}
+
+	/**
+	 * Updates all variables of this element based on the nodal variables state.
+	 */
+	public abstract void update();
+
+	/**
+	 * Returns the embedded layer transformation.
+	 * @param g g
+	 * @return j jacobian transformation.
+	 */
+	public abstract double getCoordTransformation(double[] g);
+	
+	/**
+	 * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
+	 * @param g g
+	 * @return cosines
+	 */
+	public abstract IVector getDirectorsCosines(double[] g);
+	
+	/** Method init the layer. */
+	public abstract void init();
+	
+}

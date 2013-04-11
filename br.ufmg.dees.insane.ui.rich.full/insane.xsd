@@ -1100,19 +1100,14 @@
             		<xs:element minOccurs="0" ref="IntegrationOrder"/>
          		   	<xs:element minOccurs="0" ref="ConstitutiveModel"/>
          		   	<xs:element minOccurs="0" ref="ElementInternalValues"/>
-         		   	<xs:element  minOccurs="0" ref="ElmDegenerations"/>
+         		   	<xs:element minOccurs="0" ref="ElmDegenerations"/>
          		   	<xs:element minOccurs="0" ref="ElmDegenerationList"/>
          		   	<xs:element minOccurs="0" ref="ElementNodeValues"/>
          		   	<xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
         		    <xs:element minOccurs="0" ref="GlobalElement"/>
        			    <xs:element minOccurs="0" ref="BoundaryInformation"/>
-					<xs:element minOccurs="0" ref="EmbeddedAnalysisModel"/>
-					<xs:element minOccurs="0" ref="BondAnalysisModel"/>
-					<xs:element minOccurs="0" ref="EmbeddedConstitutiveModel"/>
-					<xs:element minOccurs="0" ref="BondConstitutiveModel"/>
-					<xs:element minOccurs="0" ref="EmbeddedElemDegenerations"/>
-					<xs:element minOccurs="0" ref="BondElemDegenerations"/>
 					<xs:element minOccurs="0" ref="MyProblemDriver"/>
+					<xs:element minOccurs="0" ref="LayerList"/>
 					
         		    <!-- BEM begin -->
             		<xs:element minOccurs="0" ref="TractionPrescribed"/>
@@ -1130,14 +1125,47 @@
 	<xs:element name="ValuesInterpolationFrom" type="xs:string"/>
 	<xs:element name="GlobalElement" type="xs:string"/>
 	<xs:element name="BoundaryInformation" type="xs:string"/>
-	<xs:element name="EmbeddedAnalysisModel" type="xs:NCName"/>
+	<xs:element name="MyProblemDriver" type="xs:NCName"/>
+	
+	<!-- Begin layer_LIST -->
+	<xs:element name="LayerList">
+    		<xs:complexType>
+        		<xs:sequence>
+            		<xs:element maxOccurs="unbounded" ref="Layer"/>
+        		</xs:sequence>
+    		</xs:complexType>
+	</xs:element>
+    <!-- End layer_LIST -->
+	
+	<!-- begin layer schema -->
+ 	<xs:element name="Layer">
+    	<xs:complexType>
+        	<xs:all>
+			    <xs:element ref="LayerType"/>
+				<xs:element ref="LayerShape"/>
+				<xs:element ref="LayerIncidence"/>
+				<xs:element ref="LayerAnalysisModel"/>
+				<xs:element ref="LayerConstitutiveModel"/>
+				<xs:element ref="LayerDegenerations"/>
+				<xs:element minOccurs="0" ref="BondAnalysisModel"/>
+				<xs:element minOccurs="0" ref="BondConstitutiveModel"/>
+				<xs:element minOccurs="0" ref="BondDegenerations"/>
+        	</xs:all>
+        	<xs:attribute name="label" type="xs:string" use="required"/>
+    	</xs:complexType>
+	</xs:element>
+	<!-- End layer schema -->
+	
+	<xs:element name="LayerType" type="xs:NCName"/>	
+	<xs:element name="LayerShape" type="xs:NCName"/>	
+	<xs:element name="LayerIncidence" type="xs:string"/>
+	<xs:element name="LayerAnalysisModel" type="xs:NCName"/>
+	<xs:element name="LayerConstitutiveModel" type="xs:NCName"/>
+	<xs:element name="LayerDegenerations" type="xs:string"/>
 	<xs:element name="BondAnalysisModel" type="xs:NCName"/>
 	<xs:element name="BondConstitutiveModel" type="xs:NCName"/>
-	<xs:element name="EmbeddedConstitutiveModel" type="xs:NCName"/>
-	<xs:element name="BondElemDegenerations" type="xs:string"/>
-	<xs:element name="EmbeddedElemDegenerations" type="xs:string"/>
-	<xs:element name="MyProblemDriver" type="xs:NCName"/>
- 	
+	<xs:element name="BondDegenerations" type="xs:string"/>
+	
 	<xs:element name="ElementInternalValues">
     		<xs:complexType>
         		<xs:all>

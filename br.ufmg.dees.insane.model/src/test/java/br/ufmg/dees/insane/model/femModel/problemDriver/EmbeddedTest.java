@@ -26,13 +26,15 @@
 
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.analysisModel.EmbeddedBond;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
-import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedPlaneElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
@@ -48,7 +50,7 @@ import junit.framework.TestCase;
  */
 public class EmbeddedTest extends TestCase {
 
-	private CompositeElement element;
+	private ReinforcedPlaneElement element;
 	private Shape concreteShape;
 	private Shape stellShape;
 	private Node n1;
@@ -63,7 +65,7 @@ public class EmbeddedTest extends TestCase {
 	private Node n10;
 	private Node n11;
 	private EmbeddedBond bondAnalModel;
-	private PlaneStress globalAnalysisModel;
+	private CompositeQuadrilateral globalAnalysisModel;
 	private Line_2D stellAnalModel;
 	private PlaneStress concreteAnalModel;
 	private LinearElasticIsotropic bondMaterial;
@@ -76,6 +78,7 @@ public class EmbeddedTest extends TestCase {
 	private LinearElasticConstModel concreteConstModel;
 	private LinearElasticConstModel steelConstModel;
 	private LinearElasticConstModel bondConstModel;
+	private ReinforcedLayer layer;
 
 	/**
 	 * fadfa.
@@ -84,52 +87,37 @@ public class EmbeddedTest extends TestCase {
 	protected void setUp()  {
 
 		problemDrive = new EmbeddedReinforcement();
-		element = new CompositeElement();
-
-		// Incicialização das instácias inerentes a aderência do elemento embutido (aderência da camada de armadura)
-
+		element = new ReinforcedPlaneElement();
+		layer = new ReinforcedLayer();
+		
 		bondConstModel = new LinearElasticConstModel();
-		element.setBondConstitutiveModel(bondConstModel);
 		bondAnalModel = new EmbeddedBond();
-		element.setBondAnalysisModel(bondAnalModel);
 		bondMaterial = new LinearElasticIsotropic();
 		bondMaterial.setMaterialValues("ELASTICITY", 200);
 		bondDege = new PrescribedDegeneration();
 		bondDege.setMaterial(bondMaterial);
 		bondDege.setArea(6);
-		element.addBondDegeneration(bondDege);
-
-		// Inicialização das instâncias inerentes ao elemento embutido (camada de armadura)
-
 		steelConstModel = new LinearElasticConstModel();
-		element.setEmbeddedLayerConstitutiveModel(steelConstModel);
 		stellShape = new L3();
-		element.setEmbeddedLayerShape(stellShape);
 		stellAnalModel = new Line_2D();
-		element.setEmbeddedlayerAnalysisModel(stellAnalModel);
 		steelMaterial = new LinearElasticIsotropic();
 		steelMaterial.setMaterialValues("ELASTICITY", 20000);
 		steelDege = new PrescribedDegeneration();
 		steelDege.setMaterial(steelMaterial);
 		steelDege.setArea(3);
-		element.addEmbeddedLayerDegeneration(steelDege);
-
-		// Inicialização das instâncias ineretes o elemento Mães (concreto)
-
 		concreteConstModel = new LinearElasticConstModel();
 		element.setConstitutiveModel(concreteConstModel);
 		concreteShape = new Q8();
 		element.setShape(concreteShape);
 		concreteAnalModel = new PlaneStress();
-		element.setAnalysisModel(concreteAnalModel);
+		element.setParentAnalysisModel(concreteAnalModel);
 		concreteMaterial = new LinearElasticIsotropic();
 		concreteMaterial.setMaterialValues("ELASTICITY", 2000);
 		concreteDege = new PrescribedDegeneration();
 		concreteDege.setThickness(5);
 		concreteDege.setMaterial(concreteMaterial);
 		element.addDegeneration(concreteDege);
-
-		// Incidencia do elemento
+		
 		n1 = new Node();
 		n1.setPoint(new IPoint3d());
 		n1.setX(2.0);
@@ -184,7 +172,18 @@ public class EmbeddedTest extends TestCase {
 		n11.setPoint(new IPoint3d());
 		n11.setX(4.0);
 		n11.setY(4.9);
-
+		
+		layer.setAnalysisModel(stellAnalModel);
+		layer.setConstitutiveModel(steelConstModel);
+		layer.setShape(stellShape);
+		layer.addDegeneration(steelDege);
+		layer.setBondAnalysisModel(bondAnalModel);
+		layer.setBondConstitutiveModel(bondConstModel);
+		layer.addBondDegeneration(bondDege);
+		layer.addNode(n9);
+		layer.addNode(n10);
+		layer.addNode(n11);
+		element.addLayer(layer);
 		element.addNode(n1);
 		element.addNode(n2);
 		element.addNode(n3);
@@ -193,14 +192,9 @@ public class EmbeddedTest extends TestCase {
 		element.addNode(n6);
 		element.addNode(n7);
 		element.addNode(n8);
-		element.addNode(n9);
-		element.addNode(n10);
-		element.addNode(n11);
-
-		globalAnalysisModel = new PlaneStress();
+		globalAnalysisModel = new CompositeQuadrilateral();
 		element.setGlobalAnalysisModel(globalAnalysisModel);
 		element.setProblemDriver(problemDrive);
-
 		element.init();
 	}
 
@@ -211,7 +205,7 @@ public class EmbeddedTest extends TestCase {
 	 */
 	public void testgetIncrementalKbb() throws Exception {
 
-		IMatrix kbb = problemDrive.getIncrementalKbb(element);
+		IMatrix kbb = problemDrive.getIncrementalKbb(element, 0);
 
 		IMatrix exp = new IMatrix(3, 3);
 		exp.setElement(0, 0, 52461.1062068079188594);
@@ -238,7 +232,7 @@ public class EmbeddedTest extends TestCase {
 	 */
 	public void testgetIncrementalKbs() throws Exception  {
 
-		IMatrix ks = problemDrive.getIncrementalKbs(element);
+		IMatrix ks = problemDrive.getIncrementalKbs(element, 0);
 		IMatrix exp = new IMatrix(3, 16);
 
 		exp.setElement(0, 0, 44116.02209944745);
@@ -307,7 +301,7 @@ public class EmbeddedTest extends TestCase {
 	public void testgetIncrementalKss() throws Exception {
 
 		
-		IMatrix kss = problemDrive.getIncrementalKss(element);
+		IMatrix kss = problemDrive.getIncrementalKss(element, 0);
 
 		IMatrix exp = new IMatrix(16, 16);
 
@@ -590,19 +584,19 @@ public class EmbeddedTest extends TestCase {
 		}
 		
 	}
-
-	/**
-	 * Class under test method responsible for mounting the sub matrix kss.
-	 * @throws Exception 
-	 * 
-	 */
-	public void testgetIncrementalC() throws Exception {
-		
-		@SuppressWarnings("unused")
-		IMatrix kc  = problemDrive.getIncrementalC(element);
-	}
-	
-	
+//
+//	/**
+//	 * Class under test method responsible for mounting the sub matrix kss.
+//	 * @throws Exception 
+//	 * 
+//	 */
+//	public void testgetIncrementalC() throws Exception {
+//		
+//		@SuppressWarnings("unused")
+//		IMatrix kc  = problemDrive.getIncrementalC(element);
+//	}
+//	
+//	
 }
     
 

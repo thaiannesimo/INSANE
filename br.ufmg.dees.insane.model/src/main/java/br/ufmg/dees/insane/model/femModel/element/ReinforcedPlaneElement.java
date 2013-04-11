@@ -1,0 +1,450 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.model.femModel.element;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
+import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
+import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
+import br.ufmg.dees.insane.analysisModel.Line;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
+
+/**
+ * A class representing a Composite elemente with one layer.
+ * @author Saulo Silvestre, Roque Pitangueira
+ * @since January 2013
+ */
+
+public class ReinforcedPlaneElement extends CompositeElement {
+
+	private static final long serialVersionUID = 1L;
+
+	/** The CompositeQuadrilateral of this Element. */
+	private AnalysisModel compositeQuadrilateral;
+	
+	/**
+	 * Constructs a CompositeElement.
+     */
+	public ReinforcedPlaneElement() {
+     	compositeQuadrilateral = new CompositeQuadrilateral();
+		this.setAnalysisModel(compositeQuadrilateral);
+	}
+
+	/**
+	 * Return the number of degress of freedom of this parent.
+	 * @return The number of degrees of freedom.
+	 */
+	public int getParentNumberOfDegreesOfFreedom() {
+
+		return ((CompositeQuadrilateral) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
+		
+	}
+
+	/** {@inheritDoc} */
+	public double getElmCoefficient() {
+		return 1.0;
+	}
+	
+	/**
+	 * Returns the parent cartesian nodal coordinates matrix of this Element.
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getParentCartesianNodalCoordsMatrix() {
+
+		IMatrix cN = new IMatrix(this.getParentIncidence().size(), ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getParentIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getDominion(); i++) {
+				cN.setElement((position), i, node.getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
+	}
+
+	/**
+	 * Return the IVector containing the cartesian coordinates of a point.
+	 * @param point The natural coordinates of the point.
+	 * @return The IVector containing the cartesian coordinates of a point.
+	 */
+	public IVector getParentCartesianPointCoords(double[] point) {
+
+		IMatrix n = new IMatrix(1, this.getShape().getNumberOfNodes());
+		n.setRow(0, this.getShape().getShapeFunction(point, null));
+		IMatrix cn = this.getParentCartesianNodalCoordsMatrix();
+		n.mul(cn);
+
+		return n.getRowInVectorForm(0);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public void setDOFLabels() {
+
+		ArrayList<ElementNode> incidence = this.getParentIncidence();
+		ArrayList<StringPointValues> nodalDOFlabels = ((CompositeQuadrilateral) (this.getAnalysisModel())).getParentAnalysisModel().getDOFLabels(incidence.size());
+		ListIterator<ElementNode> nodes = incidence.listIterator();
+		int i = 0;
+		StringPointValues oldDOFs = new StringPointValues();
+		StringPointValues newDOFs = new StringPointValues();
+		while (nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			newDOFs = nodalDOFlabels.get(i);
+			node.setDofLables(newDOFs);
+			if (node.getNodeValues(Node.DOF_LABELS) == null) {
+				this.getNode(i).init(newDOFs);
+			} else {
+				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+				if (newDOFs.getSize() > oldDOFs.getSize()) {
+					this.getNode(i).init(newDOFs);
+				}
+			}
+			i++;
+		}
+
+		ListIterator<Layer> layers = this.getLayers().listIterator();
+		while (layers.hasNext()) {
+
+			ArrayList<ElementNode> layerincidence = layers.next().getIncidence();
+
+			ArrayList<StringPointValues> layerNodalDOFlabels = this.getAnalysisModel().getDOFLabels(layerincidence.size());
+			ListIterator<ElementNode> layerNodes = layerincidence.listIterator();
+			i = 0;
+			StringPointValues layerOldDOFs = new StringPointValues();
+			StringPointValues layerNewDOFs = new StringPointValues();
+			while (layerNodes.hasNext()) {
+				ElementNode node = layerNodes.next();
+				layerNewDOFs = layerNodalDOFlabels.get(i);
+				node.setDofLables(layerNewDOFs);
+				if (node.getNodeValues(Node.DOF_LABELS) == null) {
+					this.getNode(i).init(layerNewDOFs);
+				} else {
+					layerOldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+					if (layerNewDOFs.getSize() > layerOldDOFs.getSize()) {
+						this.getNode(i).init(layerNewDOFs);
+					}
+				}
+				i++;
+			}
+
+		}
+	}
+	
+	 /** {@inheritDoc} */
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		
+	}
+	
+	/**
+	 * Sets the bond analysis.
+	 * @param f at f 
+	 */
+	public void setParentAnalysisModel(AnalysisModel f) {
+		((CompositeQuadrilateral) this.getAnalysisModel()).setParentAnalysisModel(f);
+	}
+
+	/** {@inheritDoc} */
+	public void init() {
+	
+		//Ajustando a incidencia
+		
+		this.getIncidence().listIterator();
+		ListIterator<ElementNode> inc = this.getIncidence().listIterator();
+		while (inc.hasNext()) {
+			this.addParentNode(inc.next());
+			
+		}
+		
+        super.initIntegrationOrder();
+        
+		//creating correct number of degenerations
+		int dgNumber = this.getIntegrationOrder()[0];
+		if (this.getIntegrationOrder()[1] != 0) {
+			dgNumber = dgNumber * this.getIntegrationOrder()[1]; 
+		}
+		if (this.getIntegrationOrder()[2] != 0) {
+			dgNumber = dgNumber * this.getIntegrationOrder()[2];
+		}
+		for (int i = 1; i < dgNumber; i++) {
+			this.addDegeneration(this.getDegenerations().get(0));
+		}
+		super.initLayers();
+        this.initAnalysisModel();
+        this.initDegenerations();
+        this.setDOFLabels();
+		//super.setElementGlobalIndexes();
+		super.setProblemDriver();
+	}
+
+	 /** 
+	  * {@inheritDoc} 
+	 */
+	public void initDegenerations() {
+
+		int k = 1;
+		IntegrationPoint ip = new GaussPoint();
+		int int1 = this.getIntegrationOrder()[0];
+		int int2 = this.getIntegrationOrder()[1];
+		
+		for (int i = 0; i < int1; i++) {
+			for (int j = 0; j < int2; j++) {
+				Representation representation = new Representation();
+				INaturalCoords nc = new INaturalCoords();
+				nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
+				nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
+				representation.setNaturalcoords(nc);
+				representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
+				representation.setAnalysisModel(((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel());
+				representation.setCm(this.getConstitutiveModel());
+				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+				k++;
+			}
+		}
+
+	}
+
+	
+	/** {@inheritDoc} */
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
+		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
+		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+			values.setElement(i, extra.extrapolateTo(p));
+		}
+		return values;
+	}
+
+	/**
+	 * Updates all variables of this element based on the nodal variables state.
+	 */
+	public void update() {
+
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();
+		ListIterator<Layer> layer = this.getLayers().listIterator();
+		while (mps.hasNext()) {
+			Degeneration degeneration = mps.next();
+			degeneration.update();
+		}
+		while (layer.hasNext()) {
+			Layer lay = layer.next();
+			lay.update();
+		}
+
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Line || am instanceof TimoshenkoSpaceFrame || am instanceof ContactLinePlane || am instanceof ContactLineSolid) {
+
+			return true;
+		}
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public IVector extrapolatesToLayerNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value, int id) {
+		
+		Layer layer = this.getLayer(id);
+		LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords, value);
+		IMatrix nodeNatCoords = layer.getShape().getNaturalNodalCoords();
+		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < value.size(); i++) {
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), 0.0);
+			values.setElement(i, extra.extrapolateTo(p));
+		}
+		return values;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 */
+	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+		
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		
+		int parentNIV = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfInternalVariables();
+		int parentDegSize = this.getDegenerations().size();
+		IMatrix allValues = new IMatrix(parentNIV, parentDegSize);
+		for (int i = 0; i < parentDegSize; i++) {
+			Degeneration dg = (this.getDegenerations().get(i));
+			coords.add(dg.getRepresentation().getNaturalcoords());
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+			for (int j = 0; j < iv.getSize(); j++) {
+				allValues.setElement(j, i, iv.getElement(j));
+			}
+		}
+		IMatrix values = new IMatrix(parentNIV, this.getParentIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
+		}
+		return values;
+
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+	 *@param id id
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 */
+	public IMatrix getLayerExtrapolatedNodalPointInternalVariables(int id) {
+
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		//Layer layer = this.getLayer(id);
+
+		int parentNIV = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfInternalVariables();
+		int parentDegSize = this.getDegenerations().size();
+		IMatrix allValues = new IMatrix(parentNIV, parentDegSize);
+		for (int i = 0; i < parentDegSize; i++) {
+			Degeneration dg = (this.getDegenerations().get(i));
+			coords.add(dg.getRepresentation().getNaturalcoords());
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+			for (int j = 0; j < iv.getSize(); j++) {
+				allValues.setElement(j, i, iv.getElement(j));
+			}
+		}
+		IMatrix values = new IMatrix(parentNIV, this.getParentIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
+		}
+		return values;
+	}
+
+	/** inicializa o modelo de análise composto. */
+	public void initAnalysisModel() {
+
+		ListIterator<Layer> layers = this.getLayers().listIterator();
+		String text = "";
+
+		while (layers.hasNext()) {
+
+			ReinforcedLayer layer = (ReinforcedLayer) layers.next();
+			text = layer.getAnalysisModel().getLabel();
+			if (((CompositeQuadrilateral) this.getAnalysisModel()).getLayerAnalysisModel(text) == null) {
+				((CompositeQuadrilateral) this.getAnalysisModel()).addlayerAnalysisModel(AnalysisModel.createInstance(text));
+			}
+
+			text = layer.getBondAnalysisModel().getLabel();
+			if (((CompositeQuadrilateral) this.getAnalysisModel()).getBondAnalysisModel(text) == null) {
+				((CompositeQuadrilateral) this.getAnalysisModel()).addBondAnalysisModel(AnalysisModel.createInstance(text));
+			}
+
+		}
+		
+	}
+
+	/**
+	 * Returns the given point in natural coordinates.
+	 * 
+	 * @param aPoint The XYZ coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public IPoint3d getParentNaturalCoords(IPoint3d aPoint) {
+		
+		IMatrix cn = this.getParentCartesianNodalCoordsMatrix(); // Nodes Coordinates
+		IMatrix dl = this.getShape().getDerivedShapeFunction(new double[3], cn); // Local
+		// derivatives
+		int numberOfComponents = dl.getNumRow();
+		IVector stepXYZ = aPoint.toVector(); // Cartesian coordinates
+		stepXYZ.setSize(numberOfComponents);
+		IVector stepRST = new IVector(numberOfComponents); // Natural
+		// coordinates
+		IVector rstInc = new IVector(numberOfComponents); // Natural
+		// coordinates
+		// increment
+
+		double tol = 1.0e-8; // Tolerance for convergence
+		int numberOfIterations = 100;
+		for (int j = 0; j < numberOfIterations; j++) {
+			IMatrix tangent = this.getShape().getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
+			tangent.mul(cn);
+			double detOfTangent = tangent.determinantLU();
+			if (Math.abs(detOfTangent) < 1.0e-8) {
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+			}
+			IMatrix inverseOfTangent = tangent.pseudoInverse();
+
+			if (Math.abs(detOfTangent) <= tol) {
+				rstInc.zero();
+			} else {
+				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
+				iterationXYZ.setSize(numberOfComponents);
+				IVector xyzInc = new IVector(numberOfComponents);
+				xyzInc.sub(stepXYZ, iterationXYZ);
+				inverseOfTangent.transpose();
+				rstInc = inverseOfTangent.mul(xyzInc);
+				stepRST.add(rstInc);
+				if (convergence(rstInc, stepRST, tol) && convergence(xyzInc, stepXYZ, tol)) {
+					break;
+				}
+			}
+		}
+		stepRST.setSize(3);
+		return (new IPoint3d(stepRST.getElement(0), stepRST.getElement(1), stepRST.getElement(2)));
+	}
+	
+	/**
+	 * 
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
+	 * @return convergence
+	 */
+	private boolean convergence(IVector dV, IVector v, double tol) {
+		return dV.norm() / v.norm() < tol;
+	}
+
+		
+	}

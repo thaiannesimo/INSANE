@@ -1078,7 +1078,11 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(EmbeddedBond.class.getSimpleName())) {
 			return new EmbeddedBond();
 		}
-						
+		if (s.equals(CompositeQuadrilateral.class.getSimpleName())) {
+			return new CompositeQuadrilateral();
+		}	
+		
+		
 		return null;
 	}
 

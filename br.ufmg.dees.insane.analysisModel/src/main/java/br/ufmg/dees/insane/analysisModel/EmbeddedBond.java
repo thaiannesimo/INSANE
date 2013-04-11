@@ -86,7 +86,7 @@ public class EmbeddedBond extends AnalysisModel {
 	/** {@inheritDoc} */
 	public int getDOFindex(String s) {
 		if (s.trim().equals("w")) {
-			return 3;
+			return 2;
 		} else {
 			return -1;
 		}
@@ -104,110 +104,17 @@ public class EmbeddedBond extends AnalysisModel {
 		prov.setIdentity();
 		return prov;
 	}
-	
-	/**
-	 * Returns the Steel Internal Variable Operator (Bs).
-	 * @param d The matrix containing local derivates of parent shape functions.
-     * @param cN The matrix containing the  parent nodal coordinates in cartesian system.
-     * @param cosDir The vector containing directors cosines.
-	 * @return The matrix representing the transformation between internal variable and state variable in the steel (Bs)
-	 */
-	
-	public IMatrix getSteelInternalVariablesOperator(IMatrix d, IMatrix cN, IVector cosDir) {
-
-		IMatrix bS = new IMatrix(1, 2 * cN.getNumRow());
-		IMatrix j = (d.mul2(cN)).inverse();
-		double cos = cosDir.getElement(0);
-		double sin = cosDir.getElement(1);
-		IMatrix dG = j.mul2(d);
-
-		IMatrix dGX = dG.getRow2(0);
-		IMatrix dGY = dG.getRow2(1);
-		dGX.scale(cos * cos);
-		dGY.scale(cos * sin);
-		bS.add(dGX.add2(dGY), 0, 0);
-
-		dGX = dG.getRow2(0);
-		dGY = dG.getRow2(1);
-		dGX.scale(cos * sin);
-		dGY.scale(sin * sin);
-		bS.add(dGX.add2(dGY), 0, cN.getNumRow());
-
-		return bS;
-	}
-	
-	/**
-	 * Returns the Bond Internal Variable Operator (Bb).
-	 * @param d The matrix containing local derivates of embedde shape functions.
-     * @param cN The matrix containing the  layer nodal coordinates in cartesian system.
-	 * @return The matrix representing the transformation between internal variable and state variable (B)
-	 */
-	
-	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN) {
-		
-		IMatrix bB = new IMatrix(1, d.getNumCol());
-		IMatrix derivedShapeFunction = d;
-		double j = this.getlayerJacobianTransformation(d, cN);
-		derivedShapeFunction.scale(j);
-		bB.add(derivedShapeFunction);
-		return bB;
-	}
-	
-
+			
 	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
-		IMatrix matrixN = getStateVariablesOperator(d, n, c);
-
-		IMatrix a = new IMatrix(2, 4);
-		a.setZero();
-		a.setElement(0, 0, -1);
-		a.setElement(0, 2, 1);
-
-		a.setElement(1, 1, -1);
-		a.setElement(1, 3, 1);
-
-		IMatrix b = new IMatrix(2, this.getNumberOfDOF(c.getNumRow()));
-		b.setZero();
-		b.mul(a, matrixN);
-
-		return b;
+		IMatrix bB = new IMatrix(1, d.getNumCol());
+		IMatrix derivedShapeFunction = d;
+		bB.add(derivedShapeFunction);
+		return bB;
 
 	}
 	
-	/**
-	 * Returns the Embedded jacobian transformation ac.
-	 * 
-	 * @param dl The matrix containing local derivates of shape functions.
-	 * @param cN The matrix containing the nodal coordinates in cartesian system.
-	 * @return The Embedded jacobian transformation.
-	 */
-	public double getlayerJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IVector derivadas = new IVector(2);
-		IVector layerCoor = new IVector(cN.getNumRow() * 2);
-		layerCoor.add2(cN.getColumn(0), 0);
-		layerCoor.add2(cN.getColumn(1), cN.getNumRow());
-		IMatrix aux = dl;
-		IMatrix derivedShape = new IMatrix(2, layerCoor.getSize());
-		derivedShape.add(aux, 0, 0);
-		derivedShape.add(aux, 1, cN.getNumRow());
-		derivadas = derivedShape.mul(layerCoor);
-		double a = Math.pow(derivadas.getElement(0), 2);
-		double b = Math.pow(derivadas.getElement(1), 2);
-		double j = 1 / (Math.sqrt(a + b));
-		return j;
-	}
-
-	/** {@inheritDoc} */
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
-	}
-
 	/** {@inheritDoc} */
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 	return gps.getArea();
