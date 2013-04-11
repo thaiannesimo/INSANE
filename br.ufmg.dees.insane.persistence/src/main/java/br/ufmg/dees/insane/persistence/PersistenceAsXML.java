@@ -3848,10 +3848,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elm = Element.createInstance(elmID);
 						elm.setShape(model.getShape(shapeID));
 
-						if (elm instanceof CompositeElement) {
-							model.add(Shape.createInstance(embeddedShape));
-							((CompositeElement) elm).setEmbeddedLayerShape(model.getShape(embeddedShape));
-						}
+//						if (elm instanceof CompositeElement) {
+//							model.add(Shape.createInstance(embeddedShape));
+//							((CompositeElement) elm).setEmbeddedLayerShape(model.getShape(embeddedShape));
+//						}
 
 						elm.setMyProblemDriver(model.getProblemDriver());
 
@@ -3953,7 +3953,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							cm = model.getConstitutiveModel(text);
 							if (elm instanceof CompositeElement) {
 
-								((CompositeElement) elm).setEmbeddedLayerConstitutiveModel(cm);
+								//((CompositeElement) elm).setEmbeddedLayerConstitutiveModel(cm);
 							}
 
 						} // end of Read "<EmbeddedConstitutiveModel...>"
@@ -3973,7 +3973,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							cm = model.getConstitutiveModel(text);
 							if (elm instanceof CompositeElement) {
 
-								((CompositeElement) elm).setBondConstitutiveModel(cm);
+								//((CompositeElement) elm).setBondConstitutiveModel(cm);
 							}
 
 						} // end of Read "<BondConstitutiveModel...>"
@@ -3991,7 +3991,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedElemDegenerations"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							((CompositeElement) elm).addEmbeddedLayerDegeneration(model.getDegeneration(text));
+							//((CompositeElement) elm).addEmbeddedLayerDegeneration(model.getDegeneration(text));
 						} // end a Read "<EmbeddedElmDegenerations>
 
 
@@ -3999,7 +3999,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondElemDegenerations"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							((CompositeElement) elm).addBondDegeneration(model.getDegeneration(text));
+							//((CompositeElement) elm).addBondDegeneration(model.getDegeneration(text));
 						} // end a Read "<BondElmDegenerations>
 
 
@@ -4021,7 +4021,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							if (model.getAnalysisModel(text) == null) {
 								model.add(AnalysisModel.createInstance(text));
 							}
-							((CompositeElement) elm).setEmbeddedlayerAnalysisModel(model.getAnalysisModel(text));
+							//((CompositeElement) elm).setEmbeddedlayerAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<EmbeddedAnalysisModel...>"
 
 
@@ -4032,7 +4032,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							if (model.getAnalysisModel(text) == null) {
 								model.add(AnalysisModel.createInstance(text));
 							}
-							((CompositeElement) elm).setBondAnalysisModel((EmbeddedBond) model.getAnalysisModel(text));
+							//((CompositeElement) elm).setBondAnalysisModel((EmbeddedBond) model.getAnalysisModel(text));
 						} // end of Read "<BondAnalysisModel...>"
 
 
