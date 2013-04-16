@@ -41,25 +41,20 @@ import java.util.Observable;
 import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.XMLStreamWriter;
-
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMDocument;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.EmbeddedBond;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -164,12 +159,14 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
+import br.ufmg.dees.insane.model.femModel.element.Layer;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedPlaneElement;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
@@ -3828,32 +3825,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						int beginIndex = att.lastIndexOf(".");
 						String shapeID = att.substring(beginIndex + 1, endIndex);
 						String elmID = att.substring(0, beginIndex);
-						String embeddedShape = "";
 						if (model.getShape(shapeID) == null) {
 							shp = Shape.createInstance(shapeID);
 							model.add(shp);
 						}
 
-						// definicao do Shape para o elemento embutido
-						if (elmID.equals("ParametricElement.Quadrilateral.Composed")) {
-
-							if (shapeID.endsWith("Q8")) {
-								embeddedShape = "L3";
-							}
-							if (shapeID.endsWith("Q4")) {
-								embeddedShape = "L2";
-							}
-						}
-
 						elm = Element.createInstance(elmID);
 						elm.setShape(model.getShape(shapeID));
-
-//						if (elm instanceof CompositeElement) {
-//							model.add(Shape.createInstance(embeddedShape));
-//							((CompositeElement) elm).setEmbeddedLayerShape(model.getShape(embeddedShape));
-//						}
-
-						elm.setMyProblemDriver(model.getProblemDriver());
+     					elm.setMyProblemDriver(model.getProblemDriver());
 
 						if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
 							Element oldElm = elm;
@@ -3938,70 +3917,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm.setConstitutiveModel(cm);
 						} // end of Read "<ConstitutiveModel...>"
 
-
-						// Read "<EmbeddedConstitutiveModel>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedConstitutiveModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							String anlModel = model.getGlobalAnalysisModel().getLabel();
-							cm = ConstitutiveModel.createInstance(text, anlModel);
-							if (cm != null) {
-								model.add(cm);
-							} else {
-								throw new Exception("Invalid ConstitutiveModel");
-							}
-							cm = model.getConstitutiveModel(text);
-							if (elm instanceof CompositeElement) {
-
-								//((CompositeElement) elm).setEmbeddedLayerConstitutiveModel(cm);
-							}
-
-						} // end of Read "<EmbeddedConstitutiveModel...>"
-
-
-						// Read "<BondConstitutiveModel>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							String anlModel = model.getGlobalAnalysisModel().getLabel();
-							cm = ConstitutiveModel.createInstance(text, anlModel);
-							if (cm != null) {
-								model.add(cm);
-							} else {
-								throw new Exception("Invalid ConstitutiveModel");
-							}
-							cm = model.getConstitutiveModel(text);
-							if (elm instanceof CompositeElement) {
-
-								//((CompositeElement) elm).setBondConstitutiveModel(cm);
-							}
-
-						} // end of Read "<BondConstitutiveModel...>"
-
-
 						// Read "<ElmDegenerations>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							elm.addDegeneration(model.getDegeneration(text));
 						} // end a Read "<ElmDegenerations>"
-
-
-						// Read "<EmbeddedElmDegenerations>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedElemDegenerations"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							//((CompositeElement) elm).addEmbeddedLayerDegeneration(model.getDegeneration(text));
-						} // end a Read "<EmbeddedElmDegenerations>
-
-
-						// Read "<BondElmDegenerations>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondElemDegenerations"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							//((CompositeElement) elm).addBondDegeneration(model.getDegeneration(text));
-						} // end a Read "<BondElmDegenerations>
-
 
 						// Read "<AnalysisModel...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
@@ -4013,29 +3934,116 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<AnalysisModel...>"
 
-
-						// Read "<EmbeddedAnalysisModel...>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "EmbeddedAnalysisModel"));
+						// end of Read "<LayerList...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
 						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							if (model.getAnalysisModel(text) == null) {
-								model.add(AnalysisModel.createInstance(text));
+						
+							Iterator<OMElement> layerListIter = xmlElement.getChildElements();
+														
+							while (layerListIter.hasNext()) {
+								OMElement omElement = (OMElement) layerListIter.next();
+								Layer layer = new ReinforcedLayer();
+								
+								// Read "<LayerType...>"
+								OMElement layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerType"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									layer = Layer.createInstance(text);
+								} 
+								//end of read "<LayerType...>"
+								layer.setLabel(omElement.getAttributeValue(new QName(null, "label")).trim());
+								// Read "<LayerShape...>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerShape"));
+								if (!(layerElement == null)) {
+
+									text = layerElement.getText().trim();
+									if (model.getShape(text) == null) {
+										shp = Shape.createInstance(text);
+										model.add(shp);
+									}
+									layer.setShape(model.getShape(text));
+								} // end of read "<LayerShape...>"
+								
+								// Read "<LayerIncidence...>"
+								layerElement =  omElement.getFirstChildWithName(new QName(ns, "LayerIncidence"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									while (stk.hasMoreTokens()) {
+										layer.addNode(model.getNode(stk.nextToken()));
+										}
+									} //end of read "<LayerIncidence...>"	
+								
+								// Read "<LayerAnalysisModel...>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerAnalysisModel"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									if (model.getAnalysisModel(text) == null) {
+										model.add(AnalysisModel.createInstance(text));
+									}
+									layer.setAnalysisModel(model.getAnalysisModel(text));
+								} // end of read "<LayerAnalysisModel...>"
+								
+								// Read "<LayerConstitutiveModel...>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerConstitutiveModel"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									String anlModel = model.getGlobalAnalysisModel().getLabel();
+									cm = ConstitutiveModel.createInstance(text, anlModel);
+									if (cm != null) {
+										model.add(cm);
+									} else {
+										throw new Exception("Invalid ConstitutiveModel");
+									}
+									cm = model.getConstitutiveModel(text);
+									layer.setConstitutiveModel(cm);
+								} // end of read "<LayerConstitutiveModel...>"
+								
+								// Read "<BondConstitutiveModel...>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									String anlModel = model.getGlobalAnalysisModel().getLabel();
+									cm = ConstitutiveModel.createInstance(text, anlModel);
+									if (cm != null) {
+										model.add(cm);
+									} else {
+										throw new Exception("Invalid ConstitutiveModel");
+									}
+									cm = model.getConstitutiveModel(text);
+									((ReinforcedLayer) layer).setBondConstitutiveModel(cm);
+								} // end of read "<LayerConstitutiveModel...>"
+								
+								// Read "<LayerDegenerations>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerDegenerations"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									layer.addDegeneration(model.getDegeneration(text));
+								} // end a Read "<LayerDegenerations>"
+								
+								// Read "<BondDegenerations>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "BondDegenerations"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									((ReinforcedLayer) layer).addBondDegeneration(model.getDegeneration(text));
+								} // end a Read "<BondDegenerations>"
+								
+								// Read "<LayerAnalysisModel...>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									if (model.getAnalysisModel(text) == null) {
+										model.add(AnalysisModel.createInstance(text));
+									}
+									((ReinforcedLayer) layer).setBondAnalysisModel(model.getAnalysisModel(text));
+								} // end of read "<LayerAnalysisModel...>"
+
+								((ReinforcedPlaneElement) elm).addLayer(layer);
+																				
 							}
-							//((CompositeElement) elm).setEmbeddedlayerAnalysisModel(model.getAnalysisModel(text));
-						} // end of Read "<EmbeddedAnalysisModel...>"
-
-
-						// Read "<BondAnalysisModel...>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							if (model.getAnalysisModel(text) == null) {
-								model.add(AnalysisModel.createInstance(text));
-							}
-							//((CompositeElement) elm).setBondAnalysisModel((EmbeddedBond) model.getAnalysisModel(text));
-						} // end of Read "<BondAnalysisModel...>"
-
-
+						}
+						// end of read "<LayerList...>"
+												
 						// Read "<ValuesInterpolationFrom ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ValuesInterpolationFrom"));
 						if (!(xmlElement == null)) {
