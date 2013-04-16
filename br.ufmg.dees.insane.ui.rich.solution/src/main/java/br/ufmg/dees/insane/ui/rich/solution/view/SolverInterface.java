@@ -148,12 +148,16 @@ public class SolverInterface extends JFrame {
 				fileChooser = new JFileChooser();
 				fileChooser.setFileFilter(filter);
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				
+
+				int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 7 / 10;
+				int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 7 / 10;
+				fileChooser.setPreferredSize(new Dimension(width, height));
+
 				if (path != null) {
 					fileChooser.setSelectedFile(new File(path));
 				}
 				int	retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
-				
+
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -188,8 +192,8 @@ public class SolverInterface extends JFrame {
 			}
 		});
 
-		
-		
+
+
 		loadPathTextField.setText("");
 		loadPanel.add(loadPathTextField);
 		loadPathTextField.setBounds(110, 20, 615, 25);

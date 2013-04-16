@@ -92,6 +92,14 @@ public abstract class FundamentalSolution {
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
+	
+
+	/** Returns the requested material constant.
+	 * @param matValues A map containing the material properties values.
+	 * @return The double containing the requested material constant. */
+	public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+	}
 
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -192,7 +193,9 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		}
 
-		removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions();
+		addBoundaryElementsIncidencesAsModelNodes();
+		
+		removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions();		
 
 	}
 
@@ -208,12 +211,27 @@ public class BemModel extends Model implements java.io.Serializable {
 				if (nodeElements.size() == 1) {
 					BemElement be = nodeElements.get(0);
 					int loc = be.whichNode(node);
-					if (be.getShape() instanceof BL2 || be.getShape() instanceof BL3) {
+					if (be.getShape() instanceof BL1 || be.getShape() instanceof BL2 || be.getShape() instanceof BL3) {
 						if (loc != 2) {
 							setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.whichNode(node)));
 						}
 					}
 				}
+			}
+		}
+	}
+	
+	/** Checks and adds element incidences in model as nodes. */
+	public void addBoundaryElementsIncidencesAsModelNodes() {
+
+		ListIterator<Element> elementsList = getElementsList().listIterator();
+		while (elementsList.hasNext()) {
+			BemElement e = (BemElement) elementsList.next();			
+			for (int i = 0; i < e.getIncidence().size(); i++) {				
+				ArrayList<Node> nodesList = getNodesList();				
+				if (!nodesList.contains(e.getIncidence().get(i).getNode())) {
+					nodesList.add(e.getIncidence().get(i).getNode());
+				}				
 			}
 		}
 	}

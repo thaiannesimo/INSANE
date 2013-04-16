@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** An interface for singular integration classes.
@@ -84,7 +85,14 @@ public abstract class BemIntegrator {
 
 		if (singularity.equals(WEAKLY_SINGULAR)) {
 			switch (nNaturalCoords) {
-			case 1: return new Weakly1DHuang();
+			case 1:
+				
+			if (be.getShape() instanceof BL1) {
+				return new BemAnalyticalIntegrator();
+			} else {
+				return new Weakly1DHuang();
+			}
+			
 			case 2: return new Weakly2D3DLachatWatson();
 			case 3: return new Weakly2D3DLachatWatson();
 			default: throw new UnsupportedOperationException("Error defining singular integration technique.");
@@ -93,12 +101,21 @@ public abstract class BemIntegrator {
 
 		if (singularity.equals(STRONGLY_SINGULAR)) {
 			switch (domain) {
+			
 			case 2:
 				switch (nNaturalCoords) {
-				case 1: return new Strongly1DGuiggianiCasalini();
+				case 1:
+					
+				if (be.getShape() instanceof BL1) {
+					return new BemAnalyticalIntegrator();
+				} else {
+					return new Strongly1DGuiggianiCasalini();
+				}
+				
 				case 2: return new Strongly2D3DGaoDavies();
 				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
 				}
+				
 			case 3:
 				switch (nNaturalCoords) {
 				case 1: return new Strongly1DGuiggianiCasalini();
