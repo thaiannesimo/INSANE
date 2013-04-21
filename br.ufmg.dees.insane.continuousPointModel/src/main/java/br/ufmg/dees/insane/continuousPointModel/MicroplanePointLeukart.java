@@ -80,24 +80,6 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 		return "MicroplanePointModelLeukart";
 	}
 
-//	 /**
-//	 * Returns the deviatoric projection third order tensor.
-//	 *
-//	 * The Unit Testing was performed in this method. (OK!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Metodo com arredondamento.
-//	 * @param normal A vector representing the normal of one microplane.
-//	 * @return The deviatoric projection third order tensor.
-//	 */
-//	 public Tensor getDevInternalVariableOperator(IVector normal) {
-//		 Tensor dev = new Tensor(3);
-//		 Tensor n = new Tensor(1);
-//		 n.setElement(0, 0, normal.getElement(0));
-//		 n.setElement(1, 0, normal.getElement(1));
-//		 n.setElement(2, 0, normal.getElement(2));
-//		 Tensor iDev = dev.deviatoricIdentity();
-//		 dev = dev.iDOTimno(n, iDev);
-//		 return dev;
-//	 }
-
 	/**
 	 * Returns the deviatoric projection third order tensor.
 	 * 

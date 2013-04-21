@@ -30,8 +30,9 @@ import java.io.Serializable;
 /**
  * A class representing Damage Material of the type Exponential (Peerlings et. al., 1996).
  * 
- * @author Samuel Silva Penna
- * @since March 2011
+ * @author Samuel Silva Penna, Anderson Wolenski
+ * @since 30/08/2012
+ * @version 14/02/2013, last modified February 2012
  */
 public class DamageLawExponential extends InelasticLaw implements Serializable {
 
@@ -83,7 +84,8 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 				dw = 0.0;
 			}
 			if (eps > kappa) {
-				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
+//				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
+				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 + alpha * ((1 + eps * betha) * Math.exp((-betha * (eps - kappa))) - 1)); // Forma mais simplificada para função dw.	
 			}
 		}
 		if (eps < 0.0) {

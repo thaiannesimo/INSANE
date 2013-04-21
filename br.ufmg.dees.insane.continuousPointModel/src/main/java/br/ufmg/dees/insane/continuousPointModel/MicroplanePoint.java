@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @since 08/10/2007
  * @version 21/11/2012, last modified November 2012
  */
-public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable { // Mudar o nome desta classe - MicroplanePointModel
+public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable { // Mudar o nome desta classe - VDSplitPointModel
 
 	private static final long serialVersionUID = 1L;
 
