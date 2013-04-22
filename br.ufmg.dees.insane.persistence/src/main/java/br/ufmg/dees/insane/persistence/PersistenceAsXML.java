@@ -55,6 +55,7 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -159,6 +160,7 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
@@ -3906,7 +3908,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							String anlModel = model.getGlobalAnalysisModel().getLabel();
+							String anlModel;
+							if (model.getGlobalAnalysisModel() instanceof CompositeQuadrilateral) {
+								anlModel = ((CompositeQuadrilateral) model.getGlobalAnalysisModel()).getParentAnalysisModel().getLabel();
+							} else {
+								anlModel = model.getGlobalAnalysisModel().getLabel();
+							}
+							
 							cm = ConstitutiveModel.createInstance(text, anlModel);
 							if (cm != null) {
 								model.add(cm);
@@ -8507,7 +8515,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				// Creating element "Incidence"
 				OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
-				ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
+				ListIterator<ElementNode> elementNodes;
+				if (elm instanceof CompositeElement) {
+					elementNodes = ((CompositeElement) elm).getParentIncidence().listIterator();
+					
+				} else {
+					elementNodes = elm.getIncidence().listIterator();
+				}
+				
 				while (elementNodes.hasNext()) {
 					ElementNode en = elementNodes.next();
 					elmIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
@@ -8516,10 +8531,23 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					}
 					elmElement.addChild(elmIncidence);
 				}
-
+				
+				
+				//Creatin element "MyProblemDrive"
+				if (elm instanceof CompositeElement) {
+					OMElement elmElementAnalysisModel = fac.createOMElement("MyProblemDrive", "http://www.dees.ufmg.br", null);
+					elmElementAnalysisModel.addChild(fac.createOMText(((CompositeElement) elm).getMyProblemDriver().getClass().getSimpleName()));
+					elmElement.addChild(elmElementAnalysisModel);
+				}
+				
 				// Creating element "AnalysisModel"
 				OMElement elmElementAnalysisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
-				elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getClass().getSimpleName()));
+				if (elm instanceof CompositeElement) {
+					elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
+				} else {
+					elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getClass().getSimpleName()));
+				}
+				
 				elmElement.addChild(elmElementAnalysisModel);
 
 				// Creating DOM element "IntegrationOrder"
@@ -8542,13 +8570,98 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
 					elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
 					elmElement.addChild(elmElementConstitutiveModel);
+					
 				}
 
+				// Creating element "LayerList"
+				if (elm instanceof CompositeElement) {
+					OMElement elmElementLayerList = fac.createOMElement("LayerList", "http://www.dees.ufmg.br", null);
+					ListIterator<Layer> layers = ((CompositeElement) elm).getLayers().listIterator();
+					while (layers.hasNext()) {
+						Layer layer = (Layer) layers.next();
+						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
+						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
+						
+						//Creatin elemet "layer Type"
+						OMElement elmElementLayerType = fac.createOMElement("LayerType", "http://www.dees.ufmg.br", null);
+						elmElementLayerType.addChild(fac.createOMText(layer.getClass().getSimpleName()));
+						elmElementLayer.addChild(elmElementLayerType);
+						
+						//Creatin elemet "layer Shape"
+						OMElement elmElementLayerShape = fac.createOMElement("LayerShape", "http://www.dees.ufmg.br", null);
+						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));
+						elmElementLayer.addChild(elmElementLayerShape);
+						
+						//Creatin elemet "layer Incidence"
+						OMElement layerIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
+						ListIterator<ElementNode> layerNodes = layer.getIncidence().listIterator();
+																		
+						while (layerNodes.hasNext()) {
+							ElementNode en = layerNodes.next();
+							layerIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
+							if (layerNodes.hasNext()) {
+								layerIncidence.addChild(fac.createOMText(" "));
+							}
+							elmElementLayer.addChild(layerIncidence);
+						}
+						
+						//Creatin elemet "layer AnalisisModel"
+						OMElement layerAnalisisModel = fac.createOMElement("LayerAnalysisModel", "http://www.dees.ufmg.br", null);
+						layerAnalisisModel.addChild(fac.createOMText(layer.getAnalysisModel().getClass().getSimpleName()));
+						elmElementLayer.addChild(layerAnalisisModel);
+						
+						//Creatin elemet "layer Constitutivel Model"
+						OMElement layerConstitutiveModel = fac.createOMElement("LayerConstitutiveModel", "http://www.dees.ufmg.br", null);
+						layerConstitutiveModel.addChild(fac.createOMText(layer.getConstitutiveModel().getLabel()));
+						elmElementLayer.addChild(layerConstitutiveModel);
+						
+						// Creatin elemet "Layer Deggenerations"
+						
+							OMElement layerDegenerations = fac.createOMElement("LayerDegenerations", "http://www.dees.ufmg.br", null);
+							layerDegenerations.addChild(fac.createOMText(layer.getDegenerations().get(0).getOriginalLabel()));
+							elmElementLayer.addChild(layerDegenerations);
+						
+						
+						//Creatin elemet Bond Constitutivel Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondConstitutiveModel = fac.createOMElement("BondConstitutiveModel", "http://www.dees.ufmg.br", null);
+							layerBondConstitutiveModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondConstitutiveModel().getLabel()));
+							elmElementLayer.addChild(layerBondConstitutiveModel);
+						}
+						
+						//Creatin elemet Bond Analysis Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondAnalysisModel = fac.createOMElement("BondAnalysisModel", "http://www.dees.ufmg.br", null);
+							layerBondAnalysisModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondAnalysisModel().getLabel()));
+							elmElementLayer.addChild(layerBondAnalysisModel);
+						}
+
+						// Creatin elemet Bond Analysis Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondDegenerations = fac.createOMElement("BondDegenerations", "http://www.dees.ufmg.br", null);
+							layerBondDegenerations.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondDegenerations().get(0).getOriginalLabel()));
+							elmElementLayer.addChild(layerBondDegenerations);
+						}
+						
+    					elmElementLayerList.addChild(elmElementLayer);	
+					}
+					elmElement.addChild(elmElementLayerList);
+				}
+				
+				
+				
 				OMElement elmInternalValues = fac.createOMElement("ElementInternalValues", "http://www.dees.ufmg.br", null);
 
 				// Creating elements "IntVarLabels" associated with AnalysisModel
 				OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br", null);
-				String[] labels = elm.getAnalysisModel().getInternalVariablesLabels();
+				String[] labels;
+				
+				if (elm instanceof CompositeElement) {
+					labels = ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getInternalVariablesLabels();
+				} else {
+					labels = elm.getAnalysisModel().getInternalVariablesLabels();
+				}
+
 				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
 					elmIntVarLabels.addChild(fac.createOMText(labels[i]));
 					if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {

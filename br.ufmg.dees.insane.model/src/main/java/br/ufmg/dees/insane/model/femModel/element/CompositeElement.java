@@ -71,6 +71,13 @@ public abstract class CompositeElement extends ParametricElement {
 				
 	}
 	
+	/**
+	 * Adiciona um elemento node na incidencia. 
+	 * @param n n
+	 */
+	public void addNode(ElementNode n) {
+		this.getIncidence().add(n);
+	};
 	
 	/**
 	 * @return the parentIncidence

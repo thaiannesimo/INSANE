@@ -493,7 +493,7 @@ public abstract class ConstitutiveModel {
 			MLFICMVolumetricDeviatoricDamageModelFilter filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeAnalysisModel")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeQuadrilateral")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
 			MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();

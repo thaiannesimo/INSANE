@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
+
 /**
  * 
  * A class representing an analysis model Composite Quadrilateral.
@@ -53,7 +54,17 @@ public class CompositeQuadrilateral extends AnalysisModel {
 	
 	/** instance responsible to represent the analysis model of the bond element. */
 	private ArrayList<AnalysisModel> bondAnalysisModel = new ArrayList<AnalysisModel>();
+	
+	/** Label analysis Model. */
+	private String label = "CompositeQuadrilateral";
 		
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
 	/** 
 	 * Returns the layer AnalysisModel with the specified label.
 	 * @param a The label of the desired AnalysisModel.
@@ -479,7 +490,7 @@ public class CompositeQuadrilateral extends AnalysisModel {
 	@Override
 	public String getLabel() {
 		
-		return "CompositeQuadrilateral";
+		return label;
 	}
 
 	/** {@inheritDoc} */
@@ -493,9 +504,9 @@ public class CompositeQuadrilateral extends AnalysisModel {
 	@Override
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
-		spv.addPointValue("w");
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
+		spv.addPointValue("w");
 		return spv;
 	}
 
@@ -523,12 +534,12 @@ public class CompositeQuadrilateral extends AnalysisModel {
 	@Override
 	public int getDOFindex(String s) {
 	
-		if (s.trim().equals("w")) {
+		if (s.trim().equals("DX")) {
 			return 0;
 		} else
-		if (s.trim().equals("Dx")) {
+		if (s.trim().equals("Dy")) {
 			return 1;
-		} else if (s.trim().equals("Dy")) {
+		} else if (s.trim().equals("w")) {
 			return 2;
 		} else {
 			return -1;

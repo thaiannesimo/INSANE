@@ -60,17 +60,6 @@ public class ReinforcedPlaneElement extends CompositeElement {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The CompositeQuadrilateral of this Element. */
-	private AnalysisModel compositeQuadrilateral;
-	
-	/**
-	 * Constructs a CompositeElement.
-     */
-	public ReinforcedPlaneElement() {
-     	compositeQuadrilateral = new CompositeQuadrilateral();
-		this.setAnalysisModel(compositeQuadrilateral);
-	}
-
 	/**
 	 * Return the number of degress of freedom of this parent.
 	 * @return The number of degrees of freedom.
@@ -84,6 +73,17 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	/** {@inheritDoc} */
 	public double getElmCoefficient() {
 		return 1.0;
+	}
+
+	/**
+	 * returna o número de graus de liberdade de cada camada. 
+	 * @return nDOF DnOF
+	 */
+	public int getLayerNDOF() {
+
+		int nDOF = this.getLayer(0).getIncidence().size();
+
+		return nDOF;
 	}
 	
 	/**
@@ -105,19 +105,41 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		return (cN);
 	}
 
+	
+	
+	/**
+	 * Returns the cartesian nodal coordinates vector of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates vector.
+	 */
+	public IVector getParentCartesianNodalCoordsVector() {
+	
+		IVector elmNodeCoords = new IVector(3 * this.getParentIncidence().size());
+		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			for (int i = 0; i < 3; i++) {
+				elmNodeCoords.setElement(i + j, node.getCoords()[i]);
+			}
+			j = j + 3;
+		}
+		return (elmNodeCoords);
+	}
+	
 	/**
 	 * Return the IVector containing the cartesian coordinates of a point.
+	 * 
 	 * @param point The natural coordinates of the point.
 	 * @return The IVector containing the cartesian coordinates of a point.
 	 */
 	public IVector getParentCartesianPointCoords(double[] point) {
 
-		IMatrix n = new IMatrix(1, this.getShape().getNumberOfNodes());
-		n.setRow(0, this.getShape().getShapeFunction(point, null));
-		IMatrix cn = this.getParentCartesianNodalCoordsMatrix();
-		n.mul(cn);
-
-		return n.getRowInVectorForm(0);
+		IMatrix matrixN = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, 
+				this.getCartesianNodalCoordsMatrix()));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, this.getParentCartesianNodalCoordsVector());
+		return pointCoords;
 	}
 
 	/**
@@ -136,22 +158,24 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			newDOFs = nodalDOFlabels.get(i);
 			node.setDofLables(newDOFs);
 			if (node.getNodeValues(Node.DOF_LABELS) == null) {
-				this.getNode(i).init(newDOFs);
+				incidence.get(i).init(newDOFs);
 			} else {
 				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
 				if (newDOFs.getSize() > oldDOFs.getSize()) {
-					this.getNode(i).init(newDOFs);
+					incidence.get(i).init(newDOFs);
 				}
 			}
 			i++;
 		}
 
 		ListIterator<Layer> layers = this.getLayers().listIterator();
+		
 		while (layers.hasNext()) {
 
-			ArrayList<ElementNode> layerincidence = layers.next().getIncidence();
+			Layer l = layers.next();
+			ArrayList<ElementNode> layerincidence = l.getIncidence();
 
-			ArrayList<StringPointValues> layerNodalDOFlabels = this.getAnalysisModel().getDOFLabels(layerincidence.size());
+			ArrayList<StringPointValues> layerNodalDOFlabels = ((ReinforcedLayer) l).getBondAnalysisModel().getDOFLabels(layerincidence.size());
 			ListIterator<ElementNode> layerNodes = layerincidence.listIterator();
 			i = 0;
 			StringPointValues layerOldDOFs = new StringPointValues();
@@ -161,11 +185,11 @@ public class ReinforcedPlaneElement extends CompositeElement {
 				layerNewDOFs = layerNodalDOFlabels.get(i);
 				node.setDofLables(layerNewDOFs);
 				if (node.getNodeValues(Node.DOF_LABELS) == null) {
-					this.getNode(i).init(layerNewDOFs);
+					layerincidence.get(i).init(layerNewDOFs);
 				} else {
 					layerOldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
 					if (layerNewDOFs.getSize() > layerOldDOFs.getSize()) {
-						this.getNode(i).init(layerNewDOFs);
+						layerincidence.get(i).init(layerNewDOFs);
 					}
 				}
 				i++;
@@ -190,14 +214,23 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	/** {@inheritDoc} */
 	public void init() {
 	
+	
 		//Ajustando a incidencia
-		
 		this.getIncidence().listIterator();
 		ListIterator<ElementNode> inc = this.getIncidence().listIterator();
 		while (inc.hasNext()) {
 			this.addParentNode(inc.next());
-			
 		}
+	
+		ListIterator<Layer> lay = this.getLayers().listIterator();
+		while (lay.hasNext()) {
+			ListIterator<ElementNode> layerInc = lay.next().getIncidence().listIterator();
+			while (layerInc.hasNext()) {
+				this.addNode(layerInc.next());
+			}
+		}
+		
+		// fim do ajuste de incidencia
 		
         super.initIntegrationOrder();
         
@@ -216,7 +249,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
         this.initAnalysisModel();
         this.initDegenerations();
         this.setDOFLabels();
-		//super.setElementGlobalIndexes();
+		super.setElementGlobalIndexes();
 		super.setProblemDriver();
 	}
 
@@ -419,7 +452,8 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			if (Math.abs(detOfTangent) <= tol) {
 				rstInc.zero();
 			} else {
-				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
+							
+				IVector iterationXYZ = this.getParentCartesianPointCoords(stepRST.toDoubleArray());
 				iterationXYZ.setSize(numberOfComponents);
 				IVector xyzInc = new IVector(numberOfComponents);
 				xyzInc.sub(stepXYZ, iterationXYZ);

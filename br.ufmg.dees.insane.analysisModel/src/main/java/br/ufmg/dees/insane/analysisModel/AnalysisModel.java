@@ -1078,11 +1078,21 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(EmbeddedBond.class.getSimpleName())) {
 			return new EmbeddedBond();
 		}
-		if (s.equals(CompositeQuadrilateral.class.getSimpleName())) {
-			return new CompositeQuadrilateral();
+		if (s.equals("CompositeQuadrilateral_PlaneStress")) {
+			CompositeQuadrilateral am = new CompositeQuadrilateral();
+			am.setParentAnalysisModel(new PlaneStress());
+			am.setLabel(s);
+			return am;
+			
 		}	
 		
-		
+		if (s.equals("CompositeQuadrilateral_PlaneStrain")) {
+			CompositeQuadrilateral am = new CompositeQuadrilateral();
+			am.setParentAnalysisModel(new PlaneStrain());
+			am.setLabel(s);
+			return am;
+			
+		}
 		return null;
 	}
 
