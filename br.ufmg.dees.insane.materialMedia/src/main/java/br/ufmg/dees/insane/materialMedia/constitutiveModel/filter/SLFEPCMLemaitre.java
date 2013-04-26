@@ -183,7 +183,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double d =  ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // D_i+1 - unknown
 		double dn = ((Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); // D_n - trial
 		double alpha = ((Double) previous.get(SLFEPCMLemaitre.ALPHA));
-
+		double q = 0.0;
 		do {
 			// (ii) COMPUTE THE RESIDUAL FUNCTIONS X and Z
 
@@ -253,7 +253,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 			// Residual loading function (rX) - equa��o para dGamma - obtida combinando a yield function e as tens�es da eq. (18)
 			double h = ((Hardenable) mat).getInelasticModulus(alpha);
-			double q = alpha * h; 
+			q = alpha * h; 
 			double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
 			double residualX = (j2Intermediate / (1.0 - d))  - (s0 + q) - ((3.0 * shear * dGamma) / (1.0 - d)); 
 
@@ -332,7 +332,15 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		dv[0] = d;
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam);
-
+		
+		double[] intvar = new double[3];
+		intvar[0] = alpha;
+		intvar[1] = q;
+		intvar[2] = dGamma;
+		IVector aux = new IVector(intvar);
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);		
+				
+				
 	//			System.out.println(dGamma);
 
 		System.out.println(d);
@@ -522,6 +530,19 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		return numHardeningInternalVar;
 	}
 
+	/**
+	 * Returns the constitutive variables labels.
+	 * 
+	 * @return Returns the constitutive variables labels.
+	 */
+	public String[] getConstitutiveVariablesLabels() {
+		String[] labels = new String[3];
+		labels[0] = "Alpha";
+		labels[1] = "q";
+		labels[2] = "Plastic_Multiplier";
+		return labels;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -549,6 +570,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
 
 	}
 
