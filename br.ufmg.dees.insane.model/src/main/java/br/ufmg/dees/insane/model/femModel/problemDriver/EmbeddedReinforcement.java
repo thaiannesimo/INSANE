@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
@@ -38,7 +39,9 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -540,7 +543,47 @@ public class EmbeddedReinforcement extends Parametric {
 		return stiffnessMatrix;
 		
 	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getC(Element e) throws Exception {
+		return this.getTotalC(e);
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getFParent(Element e) throws Exception {
+		
+		int id = 0;
 
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
+		IVector  internalForce = new IVector(parentNDF);
+	
+		ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations().listIterator();
+		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (el.getAnalysisModel());
+		IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
+		IPoint3d ePG = new IPoint3d();
+		
+		while (gnsEmbedded.hasNext()) {
+
+			Degeneration embeddedDegeneration = gnsEmbedded.next();
+			double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector coCar = ((ReinforcedLayer) el.getLayer(id)).getCartesianPointCoords(embeddedNaturalCoords);
+			ePG.setX(coCar.getElement(0));
+			ePG.setY(coCar.getElement(1));
+			IPoint3d pPG = el.getParentNaturalCoords(ePG);
+			double[] parentNaturalCoords = pPG.getCoords();
+			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
+			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
+			
+			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir).transpose3();
+			IVector sigmaS = el.getLayerPointInternalVariables(embeddedDegeneration, id);
+			
+		}
+		return internalForce;	
+	}
+	
+	
+	
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {

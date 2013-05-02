@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  *  @since February 2012,
  */
 
-public class CompositeQuadrilateral extends AnalysisModel {
+public class CompositeQuadrilateral extends CompositAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
   
@@ -256,12 +256,11 @@ public class CompositeQuadrilateral extends AnalysisModel {
 	 * Returns the Bond Internal Variable Operator (Bb).
 	 * @param d The matrix containing local derivates of embedde shape functions.
 	 * @param cN The matrix containing the layer nodal coordinates in cartesian system.
-	 * @param bondAnalysisModel bondAnalysisModel
 	 * @return The matrix representing the transformation between internal variable and state variable (B)
 	 */
-	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN, String bondAnalysisModel) {
-
-		IMatrix bB = this.getBondAnalysisModel(bondAnalysisModel).getInternalVariablesOperator(d, null, null, null);
+	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN) {
+		
+		IMatrix bB = d;
 		bB.scale(getEmbeddedlayerJacobianTransformation(d, cN));
 		return bB;
 

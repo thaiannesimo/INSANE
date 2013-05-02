@@ -184,7 +184,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+		AnalysisModel contact = am;
 		IVector e = (IVector) cv.get(ContactConstitutiveModel.TANGENT_MODULUS);
 		IMatrix tangModulus = new IMatrix(e.getSize(), e.getSize());
         
@@ -212,7 +212,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+		AnalysisModel contact =  am;
 
 		IVector e = (IVector) cv.get(ContactConstitutiveModel.SECANT_MODULUS);
 		IMatrix secModulus = new IMatrix(e.getSize(), e.getSize());

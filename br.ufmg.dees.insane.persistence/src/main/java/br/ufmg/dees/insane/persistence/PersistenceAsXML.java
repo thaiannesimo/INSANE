@@ -3901,7 +3901,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						} // end a Read "<IntegrationOrder>"
 
 						// Read "<ProblemDriver>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "MyProblemDriver"));
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							ProblemDriver pr = ProblemDriver.createInstance(text);
@@ -3954,18 +3954,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 														
 							while (layerListIter.hasNext()) {
 								OMElement omElement = (OMElement) layerListIter.next();
-								Layer layer = new ReinforcedLayer();
-								
-								// Read "<LayerType...>"
-								OMElement layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerType"));
-								if (!(layerElement == null)) {
-									text = layerElement.getText().trim();
-									layer = Layer.createInstance(text);
-								} 
-								//end of read "<LayerType...>"
-								layer.setLabel(omElement.getAttributeValue(new QName(null, "label")).trim());
+								// Creating Element
+								String attlayer = omElement.getAttributeValue(new QName(null, "class")).trim();
+								Layer layer = Layer.createInstance(attlayer);
+														
+							   layer.setLabel(omElement.getAttributeValue(new QName(null, "label")).trim());
 								// Read "<LayerShape...>"
-								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerShape"));
+								OMElement layerElement = omElement.getFirstChildWithName(new QName(ns, "Shape"));
 								if (!(layerElement == null)) {
 
 									text = layerElement.getText().trim();
@@ -3977,7 +3972,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								} // end of read "<LayerShape...>"
 								
 								// Read "<LayerIncidence...>"
-								layerElement =  omElement.getFirstChildWithName(new QName(ns, "LayerIncidence"));
+								layerElement =  omElement.getFirstChildWithName(new QName(ns, "Incidence"));
 								if (!(layerElement == null)) {
 									text = layerElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -3987,7 +3982,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									} //end of read "<LayerIncidence...>"	
 								
 								// Read "<LayerAnalysisModel...>"
-								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerAnalysisModel"));
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 								if (!(layerElement == null)) {
 									text = layerElement.getText().trim();
 									if (model.getAnalysisModel(text) == null) {
@@ -3997,7 +3992,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								} // end of read "<LayerAnalysisModel...>"
 								
 								// Read "<LayerConstitutiveModel...>"
-								layerElement = omElement.getFirstChildWithName(new QName(ns, "LayerConstitutiveModel"));
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 								if (!(layerElement == null)) {
 									text = layerElement.getText().trim();
 									String anlModel = model.getGlobalAnalysisModel().getLabel();
@@ -8584,15 +8579,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					while (layers.hasNext()) {
 						Layer layer = (Layer) layers.next();
 						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
+						elmElementLayer.addAttribute("class", "" + layer.getClass().getSimpleName(), null);
 						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
 						
-						//Creatin elemet "layer Type"
-						OMElement elmElementLayerType = fac.createOMElement("LayerType", "http://www.dees.ufmg.br", null);
-						elmElementLayerType.addChild(fac.createOMText(layer.getClass().getSimpleName()));
-						elmElementLayer.addChild(elmElementLayerType);
+
 						
 						//Creatin elemet "layer Shape"
-						OMElement elmElementLayerShape = fac.createOMElement("LayerShape", "http://www.dees.ufmg.br", null);
+						OMElement elmElementLayerShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
 						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));
 						elmElementLayer.addChild(elmElementLayerShape);
 						
@@ -8610,12 +8603,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						}
 						
 						//Creatin elemet "layer AnalisisModel"
-						OMElement layerAnalisisModel = fac.createOMElement("LayerAnalysisModel", "http://www.dees.ufmg.br", null);
+						OMElement layerAnalisisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
 						layerAnalisisModel.addChild(fac.createOMText(layer.getAnalysisModel().getClass().getSimpleName()));
 						elmElementLayer.addChild(layerAnalisisModel);
 						
 						//Creatin elemet "layer Constitutivel Model"
-						OMElement layerConstitutiveModel = fac.createOMElement("LayerConstitutiveModel", "http://www.dees.ufmg.br", null);
+						OMElement layerConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
 						layerConstitutiveModel.addChild(fac.createOMText(layer.getConstitutiveModel().getLabel()));
 						elmElementLayer.addChild(layerConstitutiveModel);
 						
@@ -8661,7 +8654,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				String[] labels;
 				
 				if (elm instanceof CompositeElement) {
-					labels = ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getInternalVariablesLabels();
+					labels = ((CompositeQuadrilateral) (elm.getAnalysisModel())).getInternalVariablesLabels();
 				} else {
 					labels = elm.getAnalysisModel().getInternalVariablesLabels();
 				}
@@ -8735,13 +8728,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					} else {
 						int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
 						int nCols = elm.getDegenerations().size();
-						intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-						intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+//						intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+//						intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
 					}
 					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
 						int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
 						int nCols = elm.getDegenerations().size();
-						intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+//						intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
 					}
 					
 					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
@@ -8758,6 +8751,342 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 				Shape shape = elm.getShape();
 
+//				boolean existsElementNodeValues = false;
+//				int cont = 0;
+//				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+//				while (enIter.hasNext()) {
+//					ElementNode en = enIter.next();
+//					if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+//						existsElementNodeValues = true;
+//						OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
+//						elmNode.addAttribute("label", "" + en.getLabel(), null);
+//
+//						// Creating elements "NodalGeneralizedStrains"
+//						OMElement elmNodalStrain = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+//						fmt.applyPattern("0.000000000E00"); // rps
+//
+//						IVector var = intVar.getColumn(cont);
+//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//							elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(var.getElement(i)))));
+//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//								elmNodalStrain.addChild(fac.createOMText(" "));
+//							}
+//						}
+//						elmNode.addChild(elmNodalStrain);
+//
+//						// Creating elements "NodalGeneralizedStress"
+//						OMElement elmNodalStress = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//						fmt.applyPattern("0.000000000E00"); // rps
+//						IVector dvar = intDualVar.getColumn(cont);
+//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(dvar.getElement(i)))));
+//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//								elmNodalStress.addChild(fac.createOMText(" "));
+//							}
+//						}
+//						elmNode.addChild(elmNodalStress);
+//						
+//						// Creating elements "NodalGeneralizedDam"
+//						if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+//							if (intDamageVar != null) {
+//								OMElement elmNodalDam = fac.createOMElement("Nodal" + "Damage", "http://www.dees.ufmg.br", null);
+//								fmt.applyPattern("0.000000000E00"); // rps
+//								IVector damVar = intDamageVar.getColumn(cont);
+//								int size = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+//								for (int i = 0; i < size; i++) {
+//									elmNodalDam.addChild(fac.createOMText(String.valueOf(fmt.format(damVar.getElement(i)))));
+//									if (i != size - 1) {
+//										elmNodalDam.addChild(fac.createOMText(" "));
+//									}
+//								}
+//								elmNode.addChild(elmNodalDam);
+//							}
+//						}
+//						
+//						// Creating elements "Constitutive variables"
+//						if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+//							OMElement elmNodalConstVar = fac.createOMElement("NodalConstitutiveVariables", "http://www.dees.ufmg.br", null);
+//							fmt.applyPattern("0.000000000E00"); 
+//							IVector cVar = constVar.getColumn(cont);
+//							for (int i = 0; i < cVar.getSize(); i++) {
+//								elmNodalConstVar.addChild(fac.createOMText(String.valueOf(fmt.format(cVar.getElement(i)))));
+//								if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//									elmNodalConstVar.addChild(fac.createOMText(" "));
+//								}
+//							}
+//							elmNode.addChild(elmNodalConstVar);
+//						}
+//						elmNodeValues.addChild(elmNode);
+//						cont++;
+//					}
+//				}
+//
+//				Iterator<ElementNode> enIter2 = elm.getIncidence().iterator();
+//				while (enIter2.hasNext()) {
+//					ElementNode en = enIter2.next();
+//					if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+//						existsElementNodeValues = true;
+//						// Creating element "Liberations"
+//						if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+//							existsElementNodeValues = true;
+//							OMElement elmLiberations = fac.createOMElement("Liberations", "http://www.dees.ufmg.br", null);
+//							elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+//							PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+//							for (int i = 0; i < pv.getSize(); i++) {
+//								elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+//								if (i != pv.getSize() - 1) {
+//									elmLiberations.addChild(fac.createOMText(" "));
+//								}
+//							}
+//							elmNodeValues.addChild(elmLiberations);
+//						}
+//						// Creating element "ElmPreDisplacements"
+//						if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+//							existsElementNodeValues = true;
+//							OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", "http://www.dees.ufmg.br", null);
+//							elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+//							PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+//							for (int i = 0; i < pv.getSize(); i++) {
+//								elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+//								if (i != pv.getSize() - 1) {
+//									elmElmPreDispl.addChild(fac.createOMText(" "));
+//								}
+//							}
+//							elmNodeValues.addChild(elmElmPreDispl);
+//						}
+//					}
+//				}
+//
+//				if (existsElementNodeValues) {
+//					elmElement.addChild(elmNodeValues);
+//				}
+//
+//				// ***ELEMENTS' DEGENERATIONS TREE***
+//
+//				// Creating element "ElmDegenerations"
+//				OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
+//				elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+//				elmElement.addChild(elmElmDegenerations);
+//
+//				if (!(solution instanceof ModalVibration)) {
+//					if (!(model instanceof BemModel)) {
+//						if (elm.getDegenerations().size() != 0) {
+//
+//							// Creating element "ElmDegenerationList"
+//							OMElement elmElmDegenerationList = fac.createOMElement("ElmDegenerationList", "http://www.dees.ufmg.br", null);
+//							elmElement.addChild(elmElmDegenerationList);
+//
+//							// Creating DOM elements "ElmDegeneration"
+//							ListIterator<Degeneration> elemDgns2;
+//							if (elm instanceof XFEMElement) {
+//								List<Degeneration> dgns2D;
+//								if (((XFEMElement) elm).wasUpdated()) {
+//									dgns2D = new ArrayList<Degeneration>();
+//									List<Degeneration> dgs = ((XFEMElement) elm).getDegenerations();
+//									int lastPosition = ((XFEMElement) elm).getDegenerations().size() - 1;
+//									for (int i = 0; i < lastPosition - 1; i++) {
+//										dgns2D.add(dgs.get(i));
+//									}
+//								} else {
+//									dgns2D = ((XFEMElement) elm).getDegenerations();
+//								}
+//								elemDgns2 = dgns2D.listIterator();
+//							} else {
+//								elemDgns2 = elm.getDegenerations().listIterator();
+//							}
+//							while (elemDgns2.hasNext()) {
+//
+//								dg = elemDgns2.next();
+//
+//								if (!(dg instanceof PrescribedDegeneration)) {
+//									OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", "http://www.dees.ufmg.br", null);
+//									elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
+//
+//									elmElmDegenerationList.addChild(elmElmDegeneration);
+//
+//									// Creating elements "IPCoord"
+//									OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
+//									fmt.applyPattern("0.000E00");
+//									IVector ipCoords = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+//									for (int i = 0; i < ipCoords.getSize(); i++) {
+//										elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+//										if (i != ipCoords.getSize() - 1) {
+//											elmIPCoord.addChild(fac.createOMText(" "));
+//										}
+//									}
+//									elmElmDegeneration.addChild(elmIPCoord);
+//
+//									// Creating elements "GeneralizedStrains"
+//									OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+//									fmt.applyPattern("0.000000000E00");
+//									IVector intvar = elm.getPointInternalVariables(dg);
+//									for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//										elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
+//										if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//											elmSectionStrain.addChild(fac.createOMText(" "));
+//										}
+//									}
+//									elmElmDegeneration.addChild(elmSectionStrain);
+//
+//									// Creating elements "GeneralizedStresses"
+//									OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//									fmt.applyPattern("0.000000000E00");
+//									IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
+//									for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+//										elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
+//										if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+//											elmSectionStress.addChild(fac.createOMText(" "));
+//										}
+//									}
+//									elmElmDegeneration.addChild(elmSectionStress);
+//
+//									// Creating elements "MPIntVarLabels"
+//									OMElement elmMPIntVarLabels = fac.createOMElement("MPIntVarLabels", "http://www.dees.ufmg.br", null);
+//									String[] labels3 = dg.getMaterialPoint(0).getContinuousPointModel().getInternalVariablesLabels();
+//									for (int i = 0; i < dg.getMaterialPoint(0).getContinuousPointModel().getNumberOfInternalVariables(); i++) {
+//										elmMPIntVarLabels.addChild(fac.createOMText((labels3[i] + " ")));
+//										if (i != dg.getMaterialPoint(0).getContinuousPointModel().getNumberOfInternalVariables() - 1) {
+//											elmMPIntVarLabels.addChild(fac.createOMText(" "));
+//										}
+//									}
+//									elmElmDegeneration.addChild(elmMPIntVarLabels);
+//
+//									// Creating elements "MPDualIntVarLabels"
+//									OMElement mpDualIntVarLabels = fac.createOMElement("MPDualIntVarLabels", "http://www.dees.ufmg.br", null);
+//									String[] labels4 = dg.getMaterialPoint(0).getContinuousPointModel().getDualInternalVariablesLabels();
+//									for (int i = 0; i < dg.getMaterialPoint(0).getContinuousPointModel().getNumberOfDualInternalVariables(); i++) {
+//										mpDualIntVarLabels.addChild(fac.createOMText((labels4[i] + " ")));
+//									}
+//									elmElmDegeneration.addChild(mpDualIntVarLabels);
+//
+//									// Creating elements "SectionPoint"
+//									ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
+//									while (pnts.hasNext()) {
+//										elemDegenerationPoint = pnts.next();
+//										OMElement elmSectionPoint = fac.createOMElement("SectionPoint", "http://www.dees.ufmg.br", null);
+//										elmSectionPoint.addAttribute("label", "" + elemDegenerationPoint.getLabel(), null);
+//										elmElmDegeneration.addChild(elmSectionPoint);
+//
+//										// Creating elements "Strains"
+//										OMElement elmPointStrain = fac.createOMElement("Strains", "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000E00");
+//										IVector strain = elm.getMPInternalVariables(dg, elemDegenerationPoint.getLabel());
+//										for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables(); i++) {
+//											elmPointStrain.addChild(fac.createOMText(String.valueOf(fmt.format(strain.getElement(i)))));
+//											if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables() - 1) {
+//												elmPointStrain.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmSectionPoint.addChild(elmPointStrain);
+//
+//										// Creating elements "Stresses"
+//										OMElement elmPointStress = fac.createOMElement("Stresses", "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000E00");
+//										IVector stress = dg.getMPDualInternalVariables(elemDegenerationPoint.getLabel(), strain);
+//										for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfDualInternalVariables(); i++) {
+//											elmPointStress.addChild(fac.createOMText(String.valueOf(fmt.format(stress.getElement(i)))));
+//											if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfDualInternalVariables() - 1) {
+//												elmPointStress.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmSectionPoint.addChild(elmPointStress);
+//									}
+//
+//								} else {
+//									if (!(model instanceof MfreeModel)) {
+//										OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", "http://www.dees.ufmg.br", null);
+//										elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
+//
+//										// Creating elements "IPCoord"
+//										OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000E00");
+//										IVector ipCoords = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+//										for (int i = 0; i < ipCoords.getSize(); i++) {
+//											elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+//											if (i != ipCoords.getSize() - 1) {
+//												elmIPCoord.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmIPCoord);
+//
+//										elmElmDegenerationList.addChild(elmElmDegeneration);
+//										// Creating elements
+//										// "GeneralizedStrains"
+//										OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000E00");
+//										IVector intvar = elm.getPointInternalVariables(dg);
+//										for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//											elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
+//											if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//												elmSectionStrain.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmSectionStrain);
+//
+//										// Creating elements
+//										// "GeneralizedStresses"
+//										OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000E00");
+//										IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
+//										for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+//											elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualIntVar.getElement(i)))));
+//											if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+//												elmSectionStress.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmSectionStress);
+//									} else { // end if not mesh free model ?
+//										// if ((Boolean)
+//										// dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST))
+//										// {
+//										OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", "http://www.dees.ufmg.br", null);
+//										elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
+//
+//										// Creating elements "IPCoord"
+//										OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000000000E00"); // rps
+//										IVector ipCoords = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+//										for (int i = 0; i < ipCoords.getSize(); i++) {
+//											elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+//											if (i != ipCoords.getSize() - 1) {
+//												elmIPCoord.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmIPCoord);
+//
+//										elmElmDegenerationList.addChild(elmElmDegeneration);
+//										// Creating elements
+//										// "GeneralizedStrains"
+//										OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000000000E00"); // rps
+//										IVector intvar = elm.getPointInternalVariables(dg);
+//										for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//											elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
+//											if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//												elmSectionStrain.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmSectionStrain);
+//
+//										// Creating elements
+//										// "GeneralizedStresses"
+//										OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+//										fmt.applyPattern("0.000000000E00"); // rps
+//										IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
+//										for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+//											elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
+//											if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+//												elmSectionStress.addChild(fac.createOMText(" "));
+//											}
+//										}
+//										elmElmDegeneration.addChild(elmSectionStress);
+//										// } // end if should persist
+//									} // end if model not instance meshfree
+//								}
+//							} // End of creating elements "Degeneration"
+//						} // End of creating elements "DegenerationList"
+//					}
+//				}
 				boolean existsElementNodeValues = false;
 				int cont = 0;
 				Iterator<ElementNode> enIter = elm.getIncidence().iterator();

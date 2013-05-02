@@ -28,17 +28,20 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
 import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
 import br.ufmg.dees.insane.analysisModel.Line;
+import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -65,8 +68,8 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	 * @return The number of degrees of freedom.
 	 */
 	public int getParentNumberOfDegreesOfFreedom() {
-
-		return ((CompositeQuadrilateral) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
+	
+		return ((CompositAnalysisModel) this.getAnalysisModel()).getParentNumberOfDOF(this.getParentIncidence().size());
 		
 	}
 
@@ -248,6 +251,11 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		super.initLayers();
         this.initAnalysisModel();
         this.initDegenerations();
+		ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+		while (dgs.hasNext()) {
+			Degeneration dgn = dgs.next();
+			dgn.init();
+		}
         this.setDOFLabels();
 		super.setElementGlobalIndexes();
 		super.setProblemDriver();
@@ -480,5 +488,126 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		return dV.norm() / v.norm() < tol;
 	}
 
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * @param a The array containing the tree natural coordinates of the point.
+	 * @param i index of layer.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getLayerPointInternalVariables(double[] a, int i) {
+
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		IVector layerDispl = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
+		IVector parentDispl = new IVector(this.getParentStateVariables());
+		IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
+		
+		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
+		IMatrix parentCn = this.getParentCartesianNodalCoordsMatrix();
+		IPoint3d ePG = new IPoint3d();
+		double[] embeddedNaturalCoords = a;
+		IVector coCar = layer.getCartesianPointCoords(embeddedNaturalCoords);
+		ePG.setX(coCar.getElement(0));
+		ePG.setY(coCar.getElement(1));
+		IPoint3d pPG = this.getParentNaturalCoords(ePG);
+		double[] parentNaturalCoords = pPG.getCoords();
+		IMatrix patentD = this.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
+		IVector cosDir = this.getLayerDirectorsCosines(embeddedNaturalCoords, i);
+		IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+		
+		IMatrix embeddedCn = this.getLayerCartesianNodalCoordsMatrix(i);
+		IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
+		String bonAm = ((ReinforcedLayer) layer).getBondAnalysisModel().getLabel();
+		IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm));
+
+		IMatrix b = new IMatrix(1, bB.getNumCol() + bS.getNumCol());
+		b.add(bS, 0, 0);
+		b.add(bB, 0, bS.getNumCol());
+		
+		
+		IVector layerPointInternalVariables = b.mul(displ);
+		
+		return layerPointInternalVariables;
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * @param a The array containing the tree natural coordinates of the point.
+	 * @param i index of layer.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getLayerPointInternalVariables(Degeneration dg, int i) {
+		
+		
+		
+		
+		dg.getOriginalLabel();
+		
+		
+		return null;		
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * 
+	 * @param a The array containing the tree natural coordinates of the point.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getParentPointInternalVariables(double[] a) {
+
+		AnalysisModel analysisModel = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel();
+		Shape shape = this.getShape();
+		IMatrix c = this.getParentCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getParentStateVariables());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
+		IMatrix matrixB;
+		if (analysisModel instanceof PlaneShell) {
+			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
+			IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+		} else {
+			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
+		}
+		matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+		return (matrixB.mul(t.mul(displ)));
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	/**
+	 * Return the parent nodal state variable of this Element.
+	 * 
+	 * @return state variables array
+	 */
+	public double[] getParentStateVariables() {
+		
+	    double[] elmNodeStateVariables = new double[((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
+		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			int k = 0;
+			ElementNode node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			for (int i = 0; i < nDOF; i++) {
+				if (nDOF == this.getGlobalAnalysisModel().getNumberOfDOF(1)) {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+				} else {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				}
+				k++;
+			}
+			j = (j + nDOF);
+		}
+		return (elmNodeStateVariables);
+	}
 		
 	}

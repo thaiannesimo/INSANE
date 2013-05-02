@@ -44,11 +44,14 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing an emdedded layer.
@@ -477,8 +480,50 @@ public class ReinforcedLayer extends Layer {
 		}
 			
 		this.initDegenerations();
+		ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+		while (dgs.hasNext()) {
+			Degeneration dgn = dgs.next();
+			dgn.init();
+		}
 		this.initBondDegenerations();
+		ListIterator<Degeneration> bondDgs = this.getBondDegenerations().listIterator();
+		while (bondDgs.hasNext()) {
+			Degeneration bonddgn = bondDgs.next();
+			bonddgn.init();
+		}
 		
 	}
+	
+	/**
+	 * Return the nodal state variable of this layer.
+	 * @param gNOfDOF gNOfDOF é o numero de graus de liberdade globlal do elemento
+	 * @return state variables array
+	 */
+	public double[] getStateVariables(int gNOfDOF) {
+		
+		double[] elmNodeStateVariables = new double[this.getIncidence().size()];
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			int k = 0;
+			ElementNode node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			for (int i = 0; i < nDOF; i++) {
+				if (nDOF == gNOfDOF) {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+				} else {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				}
+				k++;
+			}
+			j = (j + nDOF);
+		}
+		return (elmNodeStateVariables);
+	}	
+	
+	 
+
+	
 }
 

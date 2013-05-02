@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 
+import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
@@ -69,6 +71,11 @@ public abstract class CompositeElement extends ParametricElement {
 		
 	integrationOrder = new int[3];
 				
+	}
+	
+	/** {@inheritDoc} */
+	public double getElmCoefficient() {
+		return 1.0;
 	}
 	
 	/**
@@ -280,6 +287,15 @@ public abstract class CompositeElement extends ParametricElement {
 	}
 	
 	/**
+	* Return the number of degrees of freedom of this Layer "i".
+	* @return The number of degrees of freedom.
+	*/
+	public int getParentNumberOfDegreesOfFreedom() {
+		
+		return ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size());
+	}
+	
+	/**
 	 * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
 	 * @param g g
 	 * @param i index of layer
@@ -325,6 +341,25 @@ public abstract class CompositeElement extends ParametricElement {
 			layer.next().init();
 		}
 	};
+	
+	/**
+	 * Returns the parent cartesian nodal coordinates matrix of this Element.
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getParentCartesianNodalCoordsMatrix() {
+
+		IMatrix cN = new IMatrix(this.getParentIncidence().size(), ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getParentIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getDominion(); i++) {
+				cN.setElement((position), i, node.getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
+	}
 	
 	/** Init composite Element. */
 	public abstract void init();

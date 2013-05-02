@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+
 /**
  * A class representing an emdedded layer.
  * @author Saulo Silvestre de castro
@@ -245,4 +246,10 @@ public abstract class Layer implements java.io.Serializable {
 	/** Method init the layer. */
 	public abstract void init();
 	
+	/**
+	 * Return the nodal state variable of this layer.
+	 * @param gNOfDOF gNOfDOF é o numero de graus de liberdade globlal do elemento
+	 * @return state variables array
+	 */
+	public abstract double[] getStateVariables(int gNOfDOF);
 }
