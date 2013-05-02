@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.persistence;
 
 /**
  * A interface containnig variables referring to tags of Insane persistence.
- * @author sSamuel Silva Penna
+ * @author Samuel Silva Penna
  * @since 05/09/2012
  */
 public interface InsanePersistenceTags {

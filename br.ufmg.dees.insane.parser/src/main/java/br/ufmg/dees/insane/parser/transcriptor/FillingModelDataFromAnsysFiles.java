@@ -546,7 +546,55 @@ public class FillingModelDataFromAnsysFiles {
 
 							el.add(aux);
 						}
+						if (nt == 12) {
 
+							for (int i = 0; i < qV.length; i++) {
+								qV[i] = st.nextToken();
+							}
+
+							String[] qN = new String[6];
+							for (int i = 0; i < qN.length; i++) {
+								qN[i] = st.nextToken();
+							}
+
+							ArrayList<String> incNosArray = new ArrayList<String>();
+							incNosArray.add(qN[0]);
+							boolean verifique = false;
+							for (int i = 1; i < qN.length; i++) {
+								for (int j = 0; j < incNosArray.size(); j++) {
+									if (!incNosArray.get(j).equalsIgnoreCase(qN[i])) {
+										verifique = true;
+									} else {
+										verifique = false;
+										j = incNosArray.size() - 1;
+									}
+								}
+								if (verifique) {
+									incNosArray.add(qN[i]);
+								}
+							}
+
+							NodeTranscription[] incA = new NodeTranscription[incNosArray.size()];
+							NodeTranscription[] incNos = new NodeTranscription[incNosArray.size()];
+							for (int i = 0; i < incNosArray.size(); i++) {
+								incA[i] = md.getNode(incNosArray.get(i));
+							}
+
+							if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 8) {
+								classeE = "ParametricElement.Quadrilateral.Q8";
+								NodeTranscription[] incC = { incA[0], incA[4], incA[1], incA[5], incA[2], incA[6], incA[3], incA[7] };
+								incNos = incC;
+							} else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE183") && incA.length == 6) {
+								classeE = "ParametricElement.Triangular.T6";
+								NodeTranscription[] incC = { incA[0], incA[3], incA[1], incA[4], incA[2], incA[5] };
+								incNos = incC;
+							}
+
+							String nome = "E" + qV[0].trim();
+							aux = new ElementTranscription(incNos, nome, classeE, s, md);
+
+							el.add(aux);
+						}
 						break;
 					default:
 						break;
@@ -646,6 +694,8 @@ public class FillingModelDataFromAnsysFiles {
 						analise = "Axisymmetric";
 					} else if (gL == 2 & analiseNum == 2) {
 						analise = "PlaneStrain";
+					} else if (gL == 2 & analiseNum == 3) {
+						analise = "PlaneStress";
 					}
 					md.setAnalysis(analise);
 

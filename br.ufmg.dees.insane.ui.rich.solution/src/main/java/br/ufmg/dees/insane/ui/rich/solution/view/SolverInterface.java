@@ -343,8 +343,6 @@ public class SolverInterface extends JFrame {
 			if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 				SolverClass solver = new SolverClass(this.parent, persistence);
-				solver.setBinObj(true);
-				solver.setXML(true);
 				Thread t1 = new Thread(console);
 				t2 = new Thread(solver);
 				console.setCurrentThread(t2);
@@ -376,8 +374,6 @@ public class SolverInterface extends JFrame {
 			} else if (binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 				SolverClass solver = new SolverClass(this.parent, persistence);
-				solver.setBinObj(true);
-				solver.setXML(false);
 				Thread t1 = new Thread(console);
 				t2 = new Thread(solver);
 				t1.start();
@@ -409,8 +405,6 @@ public class SolverInterface extends JFrame {
 			} else if (!binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 				SolverClass solver = new SolverClass(this.parent, persistence);
-				solver.setBinObj(false);
-				solver.setXML(true);
 				Thread t1 = new Thread(console);
 				final Thread t2 = new Thread(solver);
 				t1.start();

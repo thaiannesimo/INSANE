@@ -251,9 +251,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 		Color color = new Color(200, 200, 200);
 
-		double xGridInc = Math.abs(xMax - xMin) / 20;
-		double yGridInc = Math.abs(yMax - yMin) / 20;
-		// double zGridInc = Math.abs(zMax - zMin) / 20;
+		double xGridInc = Math.abs(xMax - xMin) / 20.0;
+		double yGridInc = Math.abs(yMax - yMin) / 20.0;
+		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -270,7 +270,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMax;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -298,7 +298,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = this.xMax;
 			double yf = ymn + yGridInc * cont;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -325,11 +325,11 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(0.1f);
 
-		Color color = new Color(175, 00, 00);
+		Color color = new Color(175, 0, 0);
 
-		double xGridInc = Math.abs(xMax - xMin) / 20;
-		double yGridInc = Math.abs(yMax - yMin) / 20;
-		// double zGridInc = Math.abs(zMax - zMin) / 20;
+		double xGridInc = Math.abs(xMax - xMin) / 20.0;
+		double yGridInc = Math.abs(yMax - yMin) / 20.0;
+		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -346,7 +346,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMax;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -374,7 +374,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = this.xMax;
 			double yf = ymn + yGridInc * cont;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -401,13 +401,13 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(1.0f);
 
-		double xGridInc = Math.abs(xMax - xMin) / 20;
-		double yGridInc = Math.abs(yMax - yMin) / 20;
-		// double zGridInc = Math.abs(zMax - zMin) / 20;
+		double xGridInc = Math.abs(xMax - xMin) / 20.0;
+		double yGridInc = Math.abs(yMax - yMin) / 20.0;
+		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
 
-		double dx = Math.abs(xMax - xMin) / 200;
-		double dy = Math.abs(yMax - yMin) / 200;
-		// double dz = Math.abs(zMax - zMin) / 200;
+		double dx = Math.abs(xMax - xMin) / 200.0;
+		double dy = Math.abs(yMax - yMin) / 200.0;
+		// double dz = Math.abs(zMax - zMin) / 200.0;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -424,7 +424,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMin + dy;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 			cont++;
@@ -451,7 +451,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = this.xMin + dx;
 			double yf = ymn + yGridInc * cont;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 			cont++;
@@ -477,13 +477,13 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(0.1f);
 
-		double xGridInc = Math.abs(xMax - xMin) / 20;
-		double yGridInc = Math.abs(yMax - yMin) / 20;
-		// double zGridInc = Math.abs(zMax - zMin) / 20;
+		double xGridInc = Math.abs(xMax - xMin) / 20.0;
+		double yGridInc = Math.abs(yMax - yMin) / 20.0;
+		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
 
-		double dx = Math.abs(xMax - xMin) / 150;
-		double dy = Math.abs(yMax - yMin) / 150;
-		// double dz = Math.abs(zMax - zMin) / 150;
+		double dx = Math.abs(xMax - xMin) / 150.0;
+		double dy = Math.abs(yMax - yMin) / 150.0;
+		// double dz = Math.abs(zMax - zMin) / 150.0;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -500,7 +500,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMin + dy;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -523,7 +523,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 			double xf = this.xMin + dx;
 			double yf = ymn + yGridInc * cont;
-			double zf = 0;
+			double zf = 0.0;
 			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 
@@ -620,18 +620,18 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		fmt.setDecimalFormatSymbols(fsym);
 		fmt.applyPattern("0.00000E00");
 		
-		double xGridInc = Math.abs(xMax - xMin) / 20;
-		double yGridInc = Math.abs(yMax - yMin) / 20;
-		// double zGridInc = Math.abs(zMax - zMin) / 20;
+		double xGridInc = Math.abs(xMax - xMin) / 20.0;
+		double yGridInc = Math.abs(yMax - yMin) / 20.0;
+		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
 
-		double dx = Math.abs(xMax - xMin) / 200;
-		double dy = Math.abs(yMax - yMin) / 200;
+		double dx = Math.abs(xMax - xMin) / 200.0;
+		double dy = Math.abs(yMax - yMin) / 200.0;
 
 		int cont = 0;
 		for (double xmn = this.xMin; (xmn + xGridInc * cont) < (this.xMax + dx / 2.0); xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
 			double yi = this.yMin - 5.0 * dy;
-			IPoint3d position = toView(new IPoint3d(xi - 3 * dx, yi, 0.0));
+			IPoint3d position = toView(new IPoint3d(xi - 3.0 * dx, yi, 0.0));
 
 			//gl.glLoadIdentity();
 			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
