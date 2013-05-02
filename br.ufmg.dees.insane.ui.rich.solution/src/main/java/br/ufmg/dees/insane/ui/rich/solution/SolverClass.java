@@ -59,10 +59,11 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable {
+	
 	private final PersistenceAsXML p;
-	private boolean isXML = true;
-	private boolean isBinObj = true;
 	private final Interface parent;
+	private boolean isSynchSolver;
+	private SynchronizedSolverManager syncSolverManager;
 
 	/**
 	 * Constructor method.
@@ -72,6 +73,7 @@ public class SolverClass implements Runnable {
 	public SolverClass(Interface parent, PersistenceAsXML p) {
 		this.parent = parent;
 		this.p = p;
+		syncSolverManager = new SynchronizedSolverManager();
 	}
 
 	/**
@@ -104,6 +106,9 @@ public class SolverClass implements Runnable {
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
+			if (isSynchSolver) {
+				p.addObserver(syncSolverManager);
+			}
 			p.getSolution().setAssembler(a);
 
 			//Reading Local Models from file (local models files may be located at the same folder where Global Model is located)
@@ -158,7 +163,7 @@ public class SolverClass implements Runnable {
 						ValueCombination restraintCombination;
 
 						//adding restraints (related with penalty method)
-						if ((pl.getModel() instanceof GFemModel) && (((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+						if ((pl.getModel() instanceof GFemModel) && (!((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) {
 							ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
 							restraintCombination = ite.next();
 						} else {
@@ -178,7 +183,7 @@ public class SolverClass implements Runnable {
 				p.getSolution().setLoadCombination(loadCombination);
 
 				// applying penalty method (only in GFemModel)
-				if ((p.getModel() instanceof GFemModel) && (((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
+				if ((p.getModel() instanceof GFemModel) && (!((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) {
 					Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
 					ValueCombination restraintCombination = ite.next();
 					p.getSolution().setRestraintCombination(restraintCombination);
@@ -198,35 +203,17 @@ public class SolverClass implements Runnable {
 	}
 
 	/**
-	 * The method return the isBinObj.
-	 * @return Returns The isBinObj.
+	 * @return true or false
 	 */
-	public boolean isBinObj() {
-		return isBinObj;
+	public boolean isSynchSolver() {
+		return isSynchSolver;
 	}
 
 	/**
-	 * The method set the field isBinObj from the parameter isBinObj.
-	 * @param isBinObj The isBinObj to set.
+	 * @param isSynchSolver true or false
 	 */
-	public void setBinObj(boolean isBinObj) {
-		this.isBinObj = isBinObj;
-	}
-
-	/**
-	 * The method return the isXML.
-	 * @return Returns The isXML.
-	 */
-	public boolean isXML() {
-		return isXML;
-	}
-
-	/**
-	 * The method set the field isXML from the parameter isXML.
-	 * @param isXML The isXML to set.
-	 */
-	public void setXML(boolean isXML) {
-		this.isXML = isXML;
+	public void setSynchSolver(boolean isSynchSolver) {
+		this.isSynchSolver = isSynchSolver;
 	}
 
 }
