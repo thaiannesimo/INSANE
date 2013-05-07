@@ -791,14 +791,16 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 				for (int k = 0; k < leftList.size(); k++) {
 					valuesI.addPointValue((Double) tablePreStrains.getComponentValue(k, 1));
-					this.edgeList.get(c).setValue("PreStrain-" + leftList.get(k), valuesI);
+					this.edgeList.get(c).setValue("PreStrain-" + leftList.get(k) + "-I", valuesI.getDoublePointValue(k));
+				}
 					
-					
+				for (int k = 0; k < leftList.size(); k++) {
 					valuesF.addPointValue((Double) tablePreStrains.getComponentValue(k, 2));
-					this.edgeList.get(c).setValue("PreStrain-" + leftList.get(k), valuesF);
+					this.edgeList.get(c).setValue("PreStrain-" + leftList.get(k) + "-F", valuesF.getDoublePointValue(k));
+				}
 				}
 				
-					}
+					
 
 		} else if (e.getSource() == btnAcceptEN) {
 
