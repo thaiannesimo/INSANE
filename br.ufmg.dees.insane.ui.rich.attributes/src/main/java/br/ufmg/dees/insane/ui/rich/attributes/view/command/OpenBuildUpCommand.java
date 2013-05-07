@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import javax.swing.JFrame;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.OpenBuildUpDialog;
@@ -37,18 +39,21 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.OpenBuildUpDialog;
  */
 public class OpenBuildUpCommand implements Command {
 	
-	private InsaneInterface frame;
+	private JFrame frame;
+	private InsaneInterface parent;
 
 	/** This Constructor default.
 	 *  @param parent the parent
+	 *  @param frame the frame
 	 */
-	public OpenBuildUpCommand(InsaneInterface parent) {
-		this.frame = parent;
+	public OpenBuildUpCommand(InsaneInterface parent, JFrame frame) {
+		this.parent = parent;
+		this.frame = frame;
 	}
 	
 	/** {@inheritDoc} */
 	public void execute() {
-		OpenBuildUpDialog dlg = new OpenBuildUpDialog(frame);
+		OpenBuildUpDialog dlg = new OpenBuildUpDialog(parent);
 	}
 
 	/** {@inheritDoc} */

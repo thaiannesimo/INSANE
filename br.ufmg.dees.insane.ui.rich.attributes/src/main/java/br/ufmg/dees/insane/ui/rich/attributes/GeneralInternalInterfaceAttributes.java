@@ -104,6 +104,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCom
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
@@ -227,7 +228,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdListElements = new ListElementsCommand(this);
 
 	private Command cmdCheckData = new VerifyDataConsistenceCommand(this);
-	private Command cmdExportFemModel; // = new ExportXMLCommand(this);
+	private Command cmdExportFemModel = new ExportXMLCommand(intFrame);
 
 	private Command showNodalLoadsCmd = new ShowNodalLoadsCommand(this);
 	private Command showElementLoadsCmd = new ShowElementLoadsCommand(this);
@@ -1397,7 +1398,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemExportFEM.removeListeners();
 		itemExportFEM.setCommand(cmdExportFemModel);
 		itemExportFEM.addActionListener(this);
-		itemExportFEM.setEnabled(false);
 
 		return menuModel;
 	}
@@ -1569,7 +1569,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnExportXMLFem.removeListeners();
 		btnExportXMLFem.setCommand(cmdExportFemModel);
 		btnExportXMLFem.addActionListener(this);
-		btnExportXMLFem.setEnabled(false);
 
 		return modelToolBar;
 	}

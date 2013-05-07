@@ -296,13 +296,6 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 				}
 
 				if ((vCoords != null) & (dx > 0) & (dz > 0) & (subX > 0) & (subZ > 0)) {
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(vCoords);
-						ConstructVertex opMV = new ConstructVertex(dataStructure);
-						opMV.addVertex(vCoords);
-						v = dataStructure.getVerticesList().getLast();
-						v = dataStructure.getVertex(vCoords);
-
 					create();
 					initAttributtes();
 				} else {
@@ -345,6 +338,9 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 	 * This method creates the new frame wall.
 	 */
 	private void create() {
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		v = dataStructure.getVertex(vCoords);
 		if ((v != null) & (dx > 0) & (subX > 0) & (dz > 0) & (subZ > 0)) {
 
 			for (int i = 1; i <= subZ; i++) {
@@ -363,7 +359,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 					p4 = new IPoint3d(p1.getX(), y, p2.getZ());
 
 					if ((j == 1) & (i == 1)) {
-						vList.add(dataStructure.getVertex(p1));
+						vList.add(v);
 
 						opMV.addVertex(p3);
 						a3 = dataStructure.getVerticesList().getLast();

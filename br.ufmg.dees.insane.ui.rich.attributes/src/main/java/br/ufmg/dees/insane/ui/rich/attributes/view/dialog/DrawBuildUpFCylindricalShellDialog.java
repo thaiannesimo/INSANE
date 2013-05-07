@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -368,38 +367,19 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 					p3 = new IPoint3d(x + dy * (i), y, z + ray);
 				}
 
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
-
+				InitHEDS opMVFS = new InitHEDS(dataStructure);
+				
 				if ((j == 1) & (i == 1)) {
-					if (dataStructure.getVerticesList().size() == 0) {
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(p1);
-						vList.add(dataStructure.getVerticesList().getLast());
-					} else {
-						if (dataStructure.getFacesList().size() != 0) {
-							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-								dataStructure.getFacesList().removeFirst();
-							}
-						}
-					}
-					if (dataStructure.verifyVertex(p1)) {
-						opMV.addVertex(p1);
-						vList.add(dataStructure.getVerticesList().getLast());
-					}
-
-					if (dataStructure.getFacesList().size() != 0) {
-						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-							dataStructure.getFacesList().removeFirst();
-						}
-					}
-
-					opMV.addVertex(p2);
+					opMVFS.addVertex(p1);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(p3);
+					opMVFS.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(p4);
+					opMVFS.addVertex(p3);
+					vList.add(dataStructure.getVerticesList().getLast());
+
+					opMVFS.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 
 					opME.addEdge(vList.get(0), vList.get(1));
@@ -417,9 +397,9 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 						vList.add(dataStructure.getVertex(p3));
 						opME.addEdge(vList.get(0), vList.get(1));
 					} else {
-						opMV.addVertex(p2);
+						opMVFS.addVertex(p2);
 						vList.add(dataStructure.getVerticesList().getLast());
-						opMV.addVertex(p3);
+						opMVFS.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
 						opME.addEdge(vList.get(0), vList.get(1));
 						opME.addEdge(vList.get(1), vList.get(2));
@@ -432,9 +412,9 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 				if ((i > 1) & (j == 1)) {
 					vList.add(dataStructure.getVertex(p1));
 					vList.add(dataStructure.getVertex(p2));
-					opMV.addVertex(p3);
+					opMVFS.addVertex(p3);
 					vList.add(dataStructure.getVerticesList().getLast());
-					opMV.addVertex(p4);
+					opMVFS.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 
 					opME.addEdge(vList.get(1), vList.get(2));
@@ -448,7 +428,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 					if ((j == subVer) & ((angle == 360) || (angle == -360))) {
 						vList.add(dataStructure.getVertex(p3));
 					} else {
-						opMV.addVertex(p3);
+						opMVFS.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
 						opME.addEdge(vList.get(1), vList.get(2));
 					}

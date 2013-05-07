@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -401,7 +400,10 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 	 * This method creates the dome.
 	 */
 	private void create() {
-
+		
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		
 		int coefZ;
 
 		if (zPositive.isSelected()) {
@@ -409,8 +411,6 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 		} else {
 			coefZ = -1;
 		}
-
-		ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 		// Creates the dome
 		double dangV = (Math.toRadians(angleVer)) / (subTropic);
@@ -449,35 +449,17 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 				}
 
 				if ((i == 1) & (j == 1)) {
-
-					if (dataStructure.getVerticesList().size() == 0) {
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(p1);
-					} else {
-						if (dataStructure.getFacesList().size() != 0) {
-							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-								dataStructure.getFacesList().removeFirst();
-							}
-						}
-					}
-					if (dataStructure.verifyVertex(p1)) {
-						opMV.addVertex(p1);
-					}
+					
+					opMVFS.addVertex(p1);
 					vList.add(dataStructure.getVertex(p1));
 
-					if (dataStructure.getFacesList().size() != 0) {
-						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-							dataStructure.getFacesList().removeFirst();
-						}
-					}
-
-					opMV.addVertex(p2);
+					opMVFS.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(p3);
+					opMVFS.addVertex(p3);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(p4);
+					opMVFS.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 				}
 
@@ -490,21 +472,21 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 					if ((j == subMeridian) & (angleHor == 360)) {
 						vList.add(dataStructure.getVertex(p3));
 					} else {
-						opMV.addVertex(p3);
+						opMVFS.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
 					}
 
 					if ((j == subMeridian) & (angleHor == 360)) {
 						vList.add(dataStructure.getVertex(p4));
 					} else {
-						opMV.addVertex(p4);
+						opMVFS.addVertex(p4);
 						vList.add(dataStructure.getVerticesList().getLast());
 					}
 				}
 
 				if ((i > 1) & (j == 1)) {
 
-					opMV.addVertex(p1);
+					opMVFS.addVertex(p1);
 					vList.add(dataStructure.getVerticesList().getLast());
 
 					vList.add(dataStructure.getVertex(p2));
@@ -512,7 +494,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 					vList.add(dataStructure.getVertex(p3));
 
 					if (!((angleVer == 90) & (i == subTropic))) {
-						opMV.addVertex(p4);
+						opMVFS.addVertex(p4);
 						vList.add(dataStructure.getVerticesList().getLast());
 					} else {
 						vList.add(dataStructure.getVertex(p4));
@@ -530,7 +512,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 					if (((angleVer == 90) & (i == subTropic)) || ((angleHor == 360) & (j == subMeridian))) {
 						vList.add(dataStructure.getVertex(p4));
 					} else {
-						opMV.addVertex(p4);
+						opMVFS.addVertex(p4);
 						vList.add(dataStructure.getVerticesList().getLast());
 					}
 				}

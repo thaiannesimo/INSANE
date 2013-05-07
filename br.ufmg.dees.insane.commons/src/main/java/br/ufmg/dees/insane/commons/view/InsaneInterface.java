@@ -137,7 +137,7 @@ public class InsaneInterface extends Interface {
 
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
-	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined");
+	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined Model");
 	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");

@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -294,10 +293,8 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
 	private void create() {
 
 		// creates the solid subdivision before the loop
-		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		InitHEDS opMVFS = new InitHEDS(dataStructure);
 		opMVFS.addVertex(vCoords);
-		opMV.addVertex(vCoords);
 
 		// Create the truss
 		ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -317,15 +314,15 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
 				a1 = dataStructure.getVertex(p1);
 				vList.add(a1);
 
-				opMV.addVertex(p2);
+				opMVFS.addVertex(p2);
 				a2 = dataStructure.getVerticesList().getLast();
 				vList.add(a2);
 
-				opMV.addVertex(p3);
+				opMVFS.addVertex(p3);
 				a3 = dataStructure.getVerticesList().getLast();
 				vList.add(a3);
 
-				opMV.addVertex(p4);
+				opMVFS.addVertex(p4);
 				a4 = dataStructure.getVerticesList().getLast();
 				vList.add(a4);
 			}
@@ -333,11 +330,11 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
 				a1 = dataStructure.getVertex(p1);
 				vList.add(a1);
 
-				opMV.addVertex(p2);
+				opMVFS.addVertex(p2);
 				a2 = dataStructure.getVerticesList().getLast();
 				vList.add(a2);
 
-				opMV.addVertex(p3);
+				opMVFS.addVertex(p3);
 				a3 = dataStructure.getVerticesList().getLast();
 				vList.add(a3);
 
@@ -348,11 +345,11 @@ public class DrawBuildUpRHoweTrussDialog extends JDialog implements ActionListen
 				a1 = dataStructure.getVertex(p1);
 				vList.add(a1);
 
-				opMV.addVertex(p2);
+				opMVFS.addVertex(p2);
 				a2 = dataStructure.getVerticesList().getLast();
 				vList.add(a2);
 
-				opMV.addVertex(p3);
+				opMVFS.addVertex(p3);
 				a3 = dataStructure.getVerticesList().getLast();
 				vList.add(a3);
 

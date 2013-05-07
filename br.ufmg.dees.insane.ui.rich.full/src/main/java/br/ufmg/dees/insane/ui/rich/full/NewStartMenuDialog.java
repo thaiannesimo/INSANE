@@ -66,7 +66,7 @@ public class NewStartMenuDialog extends JFrame {
 	
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
-	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined");
+	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined Models");
 	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
@@ -175,7 +175,7 @@ public class NewStartMenuDialog extends JFrame {
 		this.getToolLinarPlaneModels().setFont(toolFont);
 		this.getToolLinearPlaneModels().removeListeners();
 		this.getToolLinearPlaneModels().addActionListener(frame);
-		this.getToolLinearPlaneModels().setCommand(new OpenBuildUpCommand(this.frame));
+		this.getToolLinearPlaneModels().setCommand(new OpenBuildUpCommand(frame, this));
 		this.getPanel().add(this.getToolLinearPlaneModels());
 
 		// Plates

@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -297,12 +296,6 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 
 				if ((vCoords != null) & (dx > 0) & (dy > 0) & (subHorizontal > 0) & (subVertical > 0)) {
 
-					InitHEDS opMVFS = new InitHEDS(dataStructure);
-					opMVFS.addVertex(vCoords);
-					ConstructVertex opMV = new ConstructVertex(dataStructure);
-					opMV.addVertex(vCoords);
-					v = dataStructure.getVertex(vCoords);
-
 					create();
 					initAttributtes();
 				} else {
@@ -345,6 +338,10 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 	 * This method creates the new frame wall.
 	 */
 	private void create() {
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		v = dataStructure.getVertex(vCoords);
+		
 		if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
 
 			for (int i = 1; i <= subVertical; i++) {
@@ -352,7 +349,6 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 
 					// Creates the vertices of the rectangles
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
-					ConstructVertex opMV = new ConstructVertex(dataStructure);
 					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
 					Vertex a1, a2, a3, a4;
@@ -365,15 +361,15 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 					if ((j == 1) & (i == 1)) {
 						vList.add(v);
 
-						opMV.addVertex(p3);
+						opMVFS.addVertex(p3);
 						a3 = dataStructure.getVerticesList().getLast();
 						vList.add(a3);
 
-						opMV.addVertex(p2);
+						opMVFS.addVertex(p2);
 						a2 = dataStructure.getVerticesList().getLast();
 						vList.add(a2);
 
-						opMV.addVertex(p4);
+						opMVFS.addVertex(p4);
 						a4 = dataStructure.getVerticesList().getLast();
 						vList.add(a4);
 					}
@@ -382,11 +378,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 						a1 = dataStructure.getVertex(p1);
 						vList.add(a1);
 
-						opMV.addVertex(p3);
+						opMVFS.addVertex(p3);
 						a3 = dataStructure.getVerticesList().getLast();
 						vList.add(a3);
 
-						opMV.addVertex(p2);
+						opMVFS.addVertex(p2);
 						a2 = dataStructure.getVerticesList().getLast();
 						vList.add(a2);
 
@@ -401,11 +397,11 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 						a3 = dataStructure.getVertex(p3);
 						vList.add(a3);
 
-						opMV.addVertex(p2);
+						opMVFS.addVertex(p2);
 						a2 = dataStructure.getVerticesList().getLast();
 						vList.add(a2);
 
-						opMV.addVertex(p4);
+						opMVFS.addVertex(p4);
 						a4 = dataStructure.getVerticesList().getLast();
 						vList.add(a4);
 					}
@@ -417,7 +413,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 						a3 = dataStructure.getVertex(p3);
 						vList.add(a3);
 
-						opMV.addVertex(p2);
+						opMVFS.addVertex(p2);
 						a2 = dataStructure.getVerticesList().getLast();
 						vList.add(a2);
 
@@ -480,7 +476,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 
 		intAtrFrame.setModel(dataStructure);
 		intAtrFrame.setInitialInterface();
-		intAtrFrame.setTitle("HoweTruss" + dataStructure.getId());
+		intAtrFrame.setTitle("Plane Frame" + dataStructure.getId());
 		this.owner.addInternalFrame(intAtrFrame);
 		this.owner.getItemSave().setVisible(true);
 		this.owner.getItemSaveAs().setVisible(true);

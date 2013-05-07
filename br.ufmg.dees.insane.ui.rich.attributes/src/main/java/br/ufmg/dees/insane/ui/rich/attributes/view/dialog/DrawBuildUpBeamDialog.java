@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -318,7 +317,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 		addButton.setText(bundle.getString("dlgDBAdd"));
 		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(addButton);
-		addButton.setBounds(170, 80, 110, 25);
+		addButton.setBounds(170, 105, 110, 25);
 		addButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
@@ -338,7 +337,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 		createButton.setText(bundle.getString("dlgDBCreate"));
 		createButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(createButton);
-		createButton.setBounds(170, 150, 110, 25);
+		createButton.setBounds(170, 145, 110, 25);
 		createButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -368,13 +367,6 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 					}
 
 					if ((vCoords != null) & (l > 0) & (sub > 0)) {
-
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(vCoords);
-						ConstructVertex opMV = new ConstructVertex(dataStructure);
-						opMV.addVertex(vCoords);
-						v = dataStructure.getVertex(vCoords);
-
 						create();
 						initAttributtes();
 					} else {
@@ -390,12 +382,6 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 							vCoords = new IPoint3d(x, y, z);
 						}
 						span = Integer.parseInt((String) fieldSpan.getValueAt(0, 1));
-						for (int i = 0; i <= fieldSpan.getRowCount() - 1; i++) {
-							int vec = Integer.parseInt((String) fieldSpan.getValueAt(i, 1));
-							if (vec < span) {
-								span = vec;  
-							}
-						}
 					} catch (NumberFormatException nfe) {
 						span = 0;
 					} catch (NullPointerException npe) {
@@ -406,16 +392,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 						JOptionPane.showMessageDialog(owner, bundle.getString("dlgDBError1") + bundle.getString("dlgDBError4"), bundle.getString("dlgDBError"), 2);
 					} else {
 						if (idList.size() == 0) {
-							for (int i = 0; i <= fieldSpan.getRowCount() - 1; i++) {
-								span = Integer.parseInt((String) fieldSpan.getValueAt(i, 1));
-								InitHEDS opMVFS = new InitHEDS(dataStructure);
-								opMVFS.addVertex(vCoords);
-								ConstructVertex opMV = new ConstructVertex(dataStructure);
-								opMV.addVertex(vCoords);
-								v = dataStructure.getVerticesList().getLast();
-								v = dataStructure.getVertex(vCoords);
-								addSpan();
-							}
+							addSpan();
 							initAttributtes();
 						}
 					}
@@ -474,8 +451,15 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 	 * This method creates a new span.
 	 */
 	private void addSpan() {
-		if ((v != null) & (span > 0)) {
-			if (idList.size() == 0) {
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		v = dataStructure.getVertex(vCoords);
+
+		for (int i = 0; i < fieldSpan.getRowCount(); i++) {
+			span = Integer.parseInt((String) fieldSpan.getValueAt(i, 1));
+
+			if (span > 0) {
+
 				labelVCoordX.setEnabled(false);
 				labelVCoordY.setEnabled(false);
 				labelVCoordZ.setEnabled(false);
@@ -483,26 +467,28 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 				fieldVCoordY.setEnabled(false);
 				fieldVCoordZ.setEnabled(false);
 
-				idList.add(v.getId());
-
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				ConstructEdge opME = new ConstructEdge(dataStructure);
-				IPoint3d p2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), v.getCoords().getZ());
-				opMV.addVertex(p2);
-				opME.addEdge(v, dataStructure.getVerticesList().getLast());
+
+				Vertex a1 = dataStructure.getVerticesList().getLast();
+				IPoint3d p1 = new IPoint3d(a1.getCoords().getX(), a1.getCoords().getY(), a1.getCoords().getZ());
+
+				IPoint3d p2 = new IPoint3d(p1.getX() + span, y, z);
+				opMVFS.addVertex(p2);
+				Vertex a2 = dataStructure.getVertex(p2);
+
+				opME.addEdge(a1, a2);
 
 				idList.add(dataStructure.getVerticesList().getLast().getId());
 
 			} else {
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				ConstructEdge opME = new ConstructEdge(dataStructure);
 				Vertex v1 = dataStructure.getVertex(idList.getLast());
 				IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
-				opMV.addVertex(p2);
+				opMVFS.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
-
 				idList.add(dataStructure.getVerticesList().getLast().getId());
 			}
+			//o else faz o que!?
 		}
 	}
 
@@ -510,6 +496,9 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 	 * This method creates the new beam.
 	 */
 	private void create() {
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		v = dataStructure.getVertex(vCoords);
 		if (idList.size() > 0) {
 			v = dataStructure.getVertex(idList.getLast());
 		} else {
@@ -519,16 +508,14 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 			fieldVCoordX.setEnabled(false);
 			fieldVCoordY.setEnabled(false);
 			fieldVCoordZ.setEnabled(false);
-
 			idList.add(v.getId());
 		}
 
-		double dx = (l / sub);
+		double dx = l;
 
 		for (int j = 1; j <= sub; j++) {
 
 			// Creates the vertices of the rectangles
-			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			IPoint3d p1, p2;
 			Vertex a1, a2;
@@ -538,7 +525,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 
 			a1 = dataStructure.getVertex(p1);
 
-			opMV.addVertex(p2);
+			opMVFS.addVertex(p2);
 			a2 = dataStructure.getVerticesList().getLast();
 			idList.add(a2.getId());
 
@@ -546,7 +533,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 			opME.addEdge(a1, a2);
 		}
 	}
-	
+
 	/**
 	 * This method opens the attributtes window.
 	 */

@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -196,7 +195,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 		// panel distances
 		panelDistances = new JPanel();
 		panelDistances.setLayout(null);
-		panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPSPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDistances.setBounds(160, 5, 245, 50);
 		getContentPane().add(panelDistances);
 
@@ -334,12 +333,6 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 				}
 
 				if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0) & (subZ > 0) & (subHorizontal > 0) & (subVertical > 0)) {
-					InitHEDS opMVFS = new InitHEDS(dataStructure);
-					opMVFS.addVertex(vCoords);
-					ConstructVertex opMV = new ConstructVertex(dataStructure);
-					opMV.addVertex(vCoords);
-					v = dataStructure.getVertex(vCoords);
-
 					create();
 					initAttributtes();
 				} else {
@@ -382,6 +375,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 	 * This method creates the new frame wall.
 	 */
 	private void create() {
+		
+		InitHEDS opMVFS = new InitHEDS(dataStructure);
+		opMVFS.addVertex(vCoords);
+		v = dataStructure.getVertex(vCoords);
+		
 		if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
 
 			for (int k = 1; k <= subZ; k++) {
@@ -390,7 +388,6 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 
 						// Creates the vertices of the rectangles
 						LinkedList<Vertex> vList = new LinkedList<Vertex>();
-						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						ConstructEdge opME = new ConstructEdge(dataStructure);
 						IPoint3d p1, p2, p3, p4, p5, p6, p7, p8;
 						Vertex a1, a2, a3, a4, a5, a6, a7, a8;
@@ -408,31 +405,31 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 						if ((j == 1) & (i == 1) & (k == 1)) {
 							vList.add(v);
 
-							opMV.addVertex(p3);
+							opMVFS.addVertex(p3);
 							a3 = dataStructure.getVerticesList().getLast();
 							vList.add(a3);
 
-							opMV.addVertex(p2);
+							opMVFS.addVertex(p2);
 							a2 = dataStructure.getVerticesList().getLast();
 							vList.add(a2);
 
-							opMV.addVertex(p4);
+							opMVFS.addVertex(p4);
 							a4 = dataStructure.getVerticesList().getLast();
 							vList.add(a4);
 
-							opMV.addVertex(p5);
+							opMVFS.addVertex(p5);
 							a5 = dataStructure.getVerticesList().getLast();
 							vList.add(a5);
 
-							opMV.addVertex(p7);
+							opMVFS.addVertex(p7);
 							a7 = dataStructure.getVerticesList().getLast();
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
-							opMV.addVertex(p8);
+							opMVFS.addVertex(p8);
 							a8 = dataStructure.getVerticesList().getLast();
 							vList.add(a8);
 						}
@@ -441,11 +438,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a1 = dataStructure.getVertex(p1);
 							vList.add(a1);
 
-							opMV.addVertex(p3);
+							opMVFS.addVertex(p3);
 							a3 = dataStructure.getVerticesList().getLast();
 							vList.add(a3);
 
-							opMV.addVertex(p2);
+							opMVFS.addVertex(p2);
 							a2 = dataStructure.getVerticesList().getLast();
 							vList.add(a2);
 
@@ -455,11 +452,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a5 = dataStructure.getVertex(p5);
 							vList.add(a5);
 
-							opMV.addVertex(p7);
+							opMVFS.addVertex(p7);
 							a7 = dataStructure.getVerticesList().getLast();
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
@@ -474,11 +471,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a3 = dataStructure.getVertex(p3);
 							vList.add(a3);
 
-							opMV.addVertex(p2);
+							opMVFS.addVertex(p2);
 							a2 = dataStructure.getVerticesList().getLast();
 							vList.add(a2);
 
-							opMV.addVertex(p4);
+							opMVFS.addVertex(p4);
 							a4 = dataStructure.getVerticesList().getLast();
 							vList.add(a4);
 
@@ -488,11 +485,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a7 = dataStructure.getVertex(p7);
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
-							opMV.addVertex(p8);
+							opMVFS.addVertex(p8);
 							a8 = dataStructure.getVerticesList().getLast();
 							vList.add(a8);
 						}
@@ -504,7 +501,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a3 = dataStructure.getVertex(p3);
 							vList.add(a3);
 
-							opMV.addVertex(p2);
+							opMVFS.addVertex(p2);
 							a2 = dataStructure.getVerticesList().getLast();
 							vList.add(a2);
 
@@ -517,7 +514,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a7 = dataStructure.getVertex(p7);
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
@@ -538,19 +535,19 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a4 = dataStructure.getVertex(p4);
 							vList.add(a4);
 
-							opMV.addVertex(p5);
+							opMVFS.addVertex(p5);
 							a5 = dataStructure.getVerticesList().getLast();
 							vList.add(a5);
 
-							opMV.addVertex(p7);
+							opMVFS.addVertex(p7);
 							a7 = dataStructure.getVerticesList().getLast();
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
-							opMV.addVertex(p8);
+							opMVFS.addVertex(p8);
 							a8 = dataStructure.getVerticesList().getLast();
 							vList.add(a8);
 						}
@@ -571,11 +568,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a5 = dataStructure.getVertex(p5);
 							vList.add(a5);
 
-							opMV.addVertex(p7);
+							opMVFS.addVertex(p7);
 							a7 = dataStructure.getVerticesList().getLast();
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
@@ -602,11 +599,11 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a7 = dataStructure.getVertex(p7);
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
-							opMV.addVertex(p8);
+							opMVFS.addVertex(p8);
 							a8 = dataStructure.getVerticesList().getLast();
 							vList.add(a8);
 						}
@@ -630,7 +627,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 							a7 = dataStructure.getVertex(p7);
 							vList.add(a7);
 
-							opMV.addVertex(p6);
+							opMVFS.addVertex(p6);
 							a6 = dataStructure.getVerticesList().getLast();
 							vList.add(a6);
 
@@ -731,7 +728,7 @@ public class DrawBuildUpSpaceFrameDialog extends JDialog implements ActionListen
 		
 		intAtrFrame.setModel(dataStructure);
 		intAtrFrame.setInitialInterface();
-		intAtrFrame.setTitle("HoweTruss" + dataStructure.getId());
+		intAtrFrame.setTitle("Space Frame" + dataStructure.getId());
 		this.owner.addInternalFrame(intAtrFrame);
         this.owner.getItemSave().setVisible(true);
         this.owner.getItemSaveAs().setVisible(true);
