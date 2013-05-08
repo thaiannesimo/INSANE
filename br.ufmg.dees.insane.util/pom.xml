@@ -17,24 +17,6 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
     </dependency>
-    <dependency>
-      <groupId>mtj</groupId>
-      <artifactId>mtj</artifactId>
-      <version>0.9.12</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>mtj</groupId>
-      <artifactId>arpack_combo</artifactId>
-      <version>0.1</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>mtj</groupId>
-      <artifactId>netlib-java</artifactId>
-      <version>0.9.1</version>
-      <type>jar</type>
-    </dependency>
   </dependencies>
   
   <!-- More Project Information -->
