@@ -30,8 +30,6 @@ import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
 
-import no.uib.cipr.matrix.Matrix;
-import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
@@ -289,32 +287,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	 */
 	public LinearEquationSystems getSel() {
 		return sel;
-	}
-
-	/**
-	 * @param iM IMatrix
-	 * @param m Matrix
-	 */
-	public void iMatrixToMatrix(IMatrix iM, Matrix m) {
-		for (int i = 0; i < m.numRows(); i++) {
-			for (int j = 0; j < m.numColumns(); j++) {
-				if (iM.getElement(i, j) != 0) {
-					m.set(i, j, iM.getElement(i, j));
-				}
-			}
-		}
-	}
-
-	/**
-	 * @param iV IVector
-	 * @param v vector
-	 */
-	public void iVectorToVector(IVector iV, Vector v) {
-		for (int i = 0; i < v.size(); i++) {
-			if (iV.getElement(i) != 0) {
-				v.set(i, iV.getElement(i));
-			}
-		}
 	}
 
 }
