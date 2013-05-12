@@ -494,11 +494,11 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	 * @param i index of layer.
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
-	public IVector getLayerPointInternalVariables(double[] a, int i) {
+	public IVector getPointInternalVariablesOfLayer(double[] a, int i) {
 
 		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
 		IVector layerDispl = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
-		IVector parentDispl = new IVector(this.getParentStateVariables());
+		IVector parentDispl = new IVector(this.getStateVariablesOfParent());
 		IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
 		
 		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
@@ -522,42 +522,129 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		IMatrix b = new IMatrix(1, bB.getNumCol() + bS.getNumCol());
 		b.add(bS, 0, 0);
 		b.add(bB, 0, bS.getNumCol());
-		
-		
+				
 		IVector layerPointInternalVariables = b.mul(displ);
 		
 		return layerPointInternalVariables;
 	}
 	
 	/**
-	 * Return the Internal Variables in a provided point.
+	 * Return the slip in a provided point of layer.
 	 * @param a The array containing the tree natural coordinates of the point.
 	 * @param i index of layer.
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
-	public IVector getLayerPointInternalVariables(Degeneration dg, int i) {
+	public IVector getPointInternalVariablesOfBond(double[] a, int i) {
+
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		IVector nodalSlip = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
+		Shape shape = layer.getShape();				
+		IMatrix shapeFunction = (shape.getShapeFunction(a, null).toMatrix()).transpose3();
+		IVector slip = shapeFunction.mul(nodalSlip);
+		return slip;
+	}
+	
+	
+	/**
+	 * Return the Internal Variables in a provided point of layer.
+	 * @param dg degeneration of layer.
+	 * @param i index of layer.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getPointInternalVariablesOfLayer(Degeneration dg, int i) {
 		
-		
-		
-		
-		dg.getOriginalLabel();
-		
-		
-		return null;		
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		int gNOfDOF = this.getGlobalAnalysisModel().getNumberOfDOF(1);
+		if (dg.getOriginalLabel().equals(layer.getDegenerations().get(0).getOriginalLabel())) {
+			
+			IVector layerDispl = new IVector(layer.getStateVariables(gNOfDOF));
+			IVector parentDispl = new IVector(this.getStateVariablesOfParent());
+			IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
+			
+			CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
+			IMatrix parentCn = this.getParentCartesianNodalCoordsMatrix();
+			IPoint3d ePG = new IPoint3d();
+			double[] embeddedNaturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+			IVector coCar = layer.getCartesianPointCoords(embeddedNaturalCoords);
+			ePG.setX(coCar.getElement(0));
+			ePG.setY(coCar.getElement(1));
+			IPoint3d pPG = this.getParentNaturalCoords(ePG);
+			double[] parentNaturalCoords = pPG.getCoords();
+			IMatrix parentD = this.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
+			IVector cosDir = this.getLayerDirectorsCosines(embeddedNaturalCoords, i);
+			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(parentD, parentCn, cosDir);
+			
+			IMatrix embeddedCn = this.getLayerCartesianNodalCoordsMatrix(i);
+			IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
+			String bonAm = ((ReinforcedLayer) layer).getBondAnalysisModel().getLabel();
+			IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm));
+
+			IMatrix b = new IMatrix(1, bB.getNumCol() + bS.getNumCol());
+			b.add(bS, 0, 0);
+			b.add(bB, 0, bS.getNumCol());
+					
+			IVector layerPointInternalVariables = b.mul(displ);
+			
+			return layerPointInternalVariables;
+			
+		} else {
+
+			return null;
+		}
 	}
 	
 	/**
-	 * Return the Internal Variables in a provided point.
+	 * Return the slip in a provided degeneration of layer surface .
+	 * @param dg degeneration of bond.
+	 * @param i index of layer.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getPointInternalVariablesOfBond(Degeneration dg, int i) {
+		
+		if (dg.getOriginalLabel().equals(((ReinforcedLayer) this.getLayer(i)).getBondDegenerations().get(0).getOriginalLabel())) {
+			
+			double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+			return this.getPointInternalVariablesOfBond(a, i);
+			
+		} else {
+
+			return null;
+		}
+	}
+	
+		
+	/**
+	 * Método que converte as coordenadas naturais no sistema de coordenadas da layer para o sistema de coordenadas do elemento mãe.
+	 * 
+	 * @param i Index of Layer
+	 * @param embeddedNaturalCoords coordenadas naturais no layer
+	 * @return parentNaturalCoords Coordenadas naturais segundo o sistema de coordenadas do elemento mae
+	 * 
+	 */
+	public double[] coordinateConversion(int i, double[] embeddedNaturalCoords) {
+
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		IPoint3d ePG = new IPoint3d();
+		IVector coCar = layer.getCartesianPointCoords(embeddedNaturalCoords);
+		ePG.setX(coCar.getElement(0));
+		ePG.setY(coCar.getElement(1));
+		IPoint3d pPG = this.getParentNaturalCoords(ePG);
+		double[] parentNaturalCoords = pPG.getCoords();
+		return parentNaturalCoords;
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided point of Parent element.
 	 * 
 	 * @param a The array containing the tree natural coordinates of the point.
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
-	public IVector getParentPointInternalVariables(double[] a) {
+	public IVector getPointInternalVariablesOfParent(double[] a) {
 
 		AnalysisModel analysisModel = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel();
 		Shape shape = this.getShape();
 		IMatrix c = this.getParentCartesianNodalCoordsMatrix();
-		IVector displ = new IVector(this.getParentStateVariables());
+		IVector displ = new IVector(this.getStateVariablesOfParent());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
@@ -573,21 +660,12 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		return (matrixB.mul(t.mul(displ)));
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	/**
 	 * Return the parent nodal state variable of this Element.
 	 * 
 	 * @return state variables array
 	 */
-	public double[] getParentStateVariables() {
+	public double[] getStateVariablesOfParent() {
 		
 	    double[] elmNodeStateVariables = new double[((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
 		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
@@ -610,4 +688,171 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		return (elmNodeStateVariables);
 	}
 		
+	/**
+	 * Return the Stresses in a provided point of parent Element.
+	 * 
+	 * @param a The array containing the tree natural coordinates of point.
+	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getPointDualInternalVariablesOfParent(double[] a) throws Exception {
+		return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesOfParent(a));
+	}
+	
+	/**
+	 * Return the Stresses in a provided point of layer index i.
+	 * 
+	 * @param a The array containing the tree natural coordinates of point.
+	 * @param i Index of layer
+	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getPointDualInternalVariablesOfLayer(double[] a, int i) throws Exception {
+		
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		return layer.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointDualInternalVariablesOfLayer(a, i));
+	}
+	
+	/**
+	 * Return the BondStresses in a provided point of layer index i.
+	 * 
+	 * @param a The array containing the tree natural coordinates of point.
+	 * @param i Index of layer
+	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getPointDualInternalVariablesOfBond(double[] a, int i) throws Exception {
+		
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
+		return layer.getBondDegenerations().get(0).mountDualInternalVariableVector(this.getPointDualInternalVariablesOfBond(a, i));
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes of Parent Element. This method places all Internal Variables at each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 */
+	public IMatrix getNodalPointInternalVariablesOfParetElement() {
+		
+		Shape shape = this.getShape();
+		AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+		
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// to nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// to natural coords. (xi, eta, zeta)
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalInternalVar.setColumn(i, this.getPointInternalVariablesOfParent(aNodeNatCoord));
+		}
+		return nodalInternalVar;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal Variables at each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getNodalPointDualInternalVariablesOfParent() throws Exception {
+		
+		Shape shape = this.getShape();
+		AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+		
+		
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// this for is to look for all nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// this for is to look for the coordinates xi, eta, zeta.
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariablesOfParent(aNodeNatCoord));
+		}
+		return nodalDualInternalVar;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes of Parent Element. This method places all Internal Variables at each node in one column of output matrix.
+	 * @param id index of layer
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 */
+	public IMatrix getNodalPointInternalVariablesOfLayer(int id) {
+		
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(id);
+		Shape shape = layer.getShape();
+		AnalysisModel analysisModel = layer.getAnalysisModel();
+
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// to nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// to natural coords. (xi, eta, zeta)
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalInternalVar.setColumn(i, this.getPointInternalVariablesOfLayer(aNodeNatCoord, id));
+		}
+		return nodalInternalVar;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal Variables at each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes
+	 * @param id index of Layer.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getNodalPointDualInternalVariablesOfLayer(int id) throws Exception {
+
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(id);
+		Shape shape = layer.getShape();
+		AnalysisModel analysisModel = layer.getAnalysisModel();
+
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// this for is to look for all nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// this for is to look for the coordinates xi, eta, zeta.
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariablesOfLayer(aNodeNatCoord, id));
+		}
+		return nodalDualInternalVar;
+	}
+
+	/**
+	 * Return the IMatrix containing the Bond Stress in all element nodes. This method places all bond stress at each node in one column of output matrix.
+	 * 
+	 * @return nodal Bond stress in all element nodes
+	 * @param id index of Layer.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getNodalPointDualInternalVariablesOfBond(int id) throws Exception {
+
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(id);
+		Shape shape = layer.getShape();
+		AnalysisModel analysisModel = layer.getBondAnalysisModel();
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix bondStress = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// this for is to look for all nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// this for is to look for the coordinates xi, eta, zeta.
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			bondStress.setColumn(i, this.getPointDualInternalVariablesOfBond(aNodeNatCoord, id));
+		}
+		return bondStress;
+	}
+	
 	}

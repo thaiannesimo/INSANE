@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
@@ -39,7 +38,6 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
@@ -550,38 +548,158 @@ public class EmbeddedReinforcement extends Parametric {
 	}
 	
 	/** {@inheritDoc} */
-	public IVector getFParent(Element e) throws Exception {
+	public IVector getQs(Element e, int i) throws Exception {
 		
-		int id = 0;
-
 		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
 		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
-		IVector  internalForce = new IVector(parentNDF);
-	
-		ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations().listIterator();
+		IVector finalQs = new IVector(parentNDF);
+
+		ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations().listIterator();
 		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (el.getAnalysisModel());
 		IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
 		IPoint3d ePG = new IPoint3d();
-		
+
 		while (gnsEmbedded.hasNext()) {
 
 			Degeneration embeddedDegeneration = gnsEmbedded.next();
 			double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector coCar = ((ReinforcedLayer) el.getLayer(id)).getCartesianPointCoords(embeddedNaturalCoords);
+			IVector coCar = ((ReinforcedLayer) el.getLayer(i)).getCartesianPointCoords(embeddedNaturalCoords);
 			ePG.setX(coCar.getElement(0));
 			ePG.setY(coCar.getElement(1));
 			IPoint3d pPG = el.getParentNaturalCoords(ePG);
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
-			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
-			
+			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, i);
 			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir).transpose3();
-			IVector sigmaS = el.getLayerPointInternalVariables(embeddedDegeneration, id);
+			IVector steelStress = el.getPointInternalVariablesOfLayer(embeddedDegeneration, i);
 			
-		}
-		return internalForce;	
+			double weight = embeddedDegeneration.getRepresentation().getWeight();
+			double j = 1 / el.getLayerTransformation(embeddedNaturalCoords, i);
+			double aS = embeddedDegeneration.getGeometricProperties().getArea();
+			double intFactor = 1;
+
+			IVector steelPart = bS.mul(steelStress).scale2(aS);
+			steelPart.scale(j * weight * intFactor);
+			finalQs.add(steelPart);
+			steelPart.zero();
+			}
+			
+		return finalQs;
 	}
 	
+	/** {@inheritDoc} */
+	public IVector getQb(Element e, int i) throws Exception {
+		
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (el.getAnalysisModel());
+		ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el.getLayer(i)).getBondDegenerations().listIterator();
+		ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations().listIterator();
+		IMatrix cN = el.getLayerCartesianNodalCoordsMatrix(i);
+		String bonAm = ((ReinforcedLayer) el.getLayer(i)).getBondAnalysisModel().getLabel();
+		Shape embeddedShape = el.getLayer(i).getShape();
+		int bondNDF = el.getLayer(i).getShape().getNumberOfNodes();
+		IVector qs = new IVector(bondNDF);
+		IVector finalQs = new IVector(bondNDF);
+		finalQs.zero();
+
+		while (gnsBond.hasNext()) {
+
+			Degeneration bondDegeneration = gnsBond.next();
+			Degeneration embeddedDegeneration = gnsEmbedded.next();
+			double[] naturalCoords = bondDegeneration.getRepresentation().getNaturalcoords().toDouble();
+
+			IVector shapeFunction = embeddedShape.getShapeFunction(naturalCoords, cN);
+			IMatrix shapeFunctionColuna = new IMatrix(shapeFunction.getSize(), 1);
+			IMatrix shapeFunctionLinha = new IMatrix(1, shapeFunction.getSize());
+			shapeFunctionColuna.setColumn(0, shapeFunction);
+			shapeFunctionLinha.setRow(0, shapeFunction);
+			IMatrix d = embeddedShape.getDerivedShapeFunction(naturalCoords, cN);
+			IMatrix bB = analysisModel.getBondInternalVariablesOperator(d, cN, bonAm).transpose3();
+			IVector steelStress = el.getPointInternalVariablesOfLayer(embeddedDegeneration, i);
+			IVector bondStress = el.getPointInternalVariablesOfBond(bondDegeneration, i);
+
+			double oS = bondDegeneration.getGeometricProperties().getArea();
+			double aS = embeddedDegeneration.getGeometricProperties().getArea();
+			double j = 1 / el.getLayerTransformation(naturalCoords, i);
+			double weight = bondDegeneration.getRepresentation().getWeight();
+			double intFactor = 1;
+
+			IVector steelPart = bB.mul(steelStress).scale2(aS);
+			IVector bondPart = shapeFunctionColuna.mul(bondStress).scale2(oS);
+			qs = steelPart.add2(bondPart);
+			qs.scale(j * weight * intFactor);
+			finalQs.add(qs);
+			qs.zero();
+			}
+			
+		return finalQs;
+	}
+	
+	/**
+	 * Mounts the problem equation's matrix F for parent part.
+	 * @return a matrix with the F values
+	 * @param e The element for which the matrix will be mounted
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getFParent(Element e) throws Exception {
+
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		int numberOfDegreesOfFreedom = el.getParentNumberOfDegreesOfFreedom();
+		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
+		internalForce.zero();
+		ListIterator<Degeneration> gns = el.getDegenerations().listIterator();
+		AnalysisModel analysisModel = ((CompositeQuadrilateral) el.getAnalysisModel()).getParentAnalysisModel();
+		Shape shape = el.getShape();
+		IMatrix cartesianNodalCoordsMatrix = el.getParentCartesianNodalCoordsMatrix();
+
+		while (gns.hasNext()) {
+
+			Degeneration degeneration = gns.next();
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IVector f = new IVector(numberOfDegreesOfFreedom);
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			matrixB.transpose();
+			f.mul(matrixB, ((ParametricElement) el).getDegenerationDualInternalVariables(degeneration));
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double weight = degeneration.getRepresentation().getWeight();
+			double integrationCoef = (weight * jac * intFactor * (el.getElmCoefficient()));
+			f.scale(integrationCoef);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			matrixT.transpose();
+			internalForce.add(matrixT.mul(f));
+		}
+		return internalForce;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getF(Element e) throws Exception {
+
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		int nDOFLayer = el.getLayerNDOF() * el.getLayers().size();
+		int nDOFParent = el.getParentNumberOfDegreesOfFreedom();
+		IVector internalForce = new IVector(nDOFLayer + nDOFParent);
+		internalForce.zero();
+
+		// alocação dos valores refentes ao elemento mãe
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			internalForce.add(this.getQs(el, i), 0);
+		}
+
+		int j = nDOFParent;
+		// Alocando os valores referentes as camadas de armadura
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			internalForce.add(this.getQb(el, i), j);
+			j = j + el.getLayerNDOF();
+		}
+
+		return internalForce;
+	}
 	
 	
 	/** {@inheritDoc} */
