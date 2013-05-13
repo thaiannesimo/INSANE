@@ -1,0 +1,84 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package selectors;
+
+import main.Solver;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.Solution;
+
+
+/** */
+public class ConstitutiveModelSelector {
+
+    public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
+    public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+    public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
+    public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
+
+    /**@param model A BemModel.
+     * @param solution A Solution. */
+    public static void set(Model model, Solution solution) {
+
+        if (Solver.ANALYSIS.equals(SolutionSelector.STEADY_STATE)) {
+
+            if (Solver.CONSTITUTIVE_MODEL.equals(CM_LINEAR_ELASTIC)) {
+                model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
+                return;
+            }
+
+        }
+
+        if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+
+            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
+                model.add(ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", ""));
+                return;
+            }
+
+            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_SLF_MAZARS)) {
+                model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
+                return;
+            }
+
+            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_MLF_OSCM_FD)) {
+                if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+                    model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
+                    return;
+                }
+            }
+
+        }
+
+        System.out.print("\nUnable to set constitutive model. \n"
+                + "Undefined constitutive model, or chosen constitutive model and solution are incompatible. \n\n");
+        throw new UnsupportedOperationException();
+
+    }
+
+}

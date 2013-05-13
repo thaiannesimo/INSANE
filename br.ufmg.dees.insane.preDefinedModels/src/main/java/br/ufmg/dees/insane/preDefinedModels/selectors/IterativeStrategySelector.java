@@ -1,0 +1,101 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package selectors;
+
+import main.Solver;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
+
+/** */
+public class IterativeStrategySelector {
+
+    public static final String NONE = "NONE";
+    public static final String LOAD_CONTROL = "LC";
+    public static final String DISPLACEMENT_CONTROL = "DC";
+
+    public static final String DISPLACEMENT_GENERALIZED_CONTROL = "GDC";
+    public static final String ARC_LENGHT_CYLINDRICAL = "ALC";
+    public static final String ARC_LENGHT_INITIAL_ORTHOGONAL = "ALIO";
+
+
+    /**@param loadFactor A double.
+     * @param solution A StaticEquilibriumPath. */
+    public static void setUplIterativeStrategy(double loadFactor, StaticEquilibriumPath solution) {
+
+        IterativeStrategy[] its = new IterativeStrategy[1];
+
+        if (Solver.ITERATIVE_STRATEGY.equals(LOAD_CONTROL)) {
+            its[0] = new LoadControl(loadFactor / solution.getNumMaxSteps());
+        }
+
+        if (Solver.ITERATIVE_STRATEGY.equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
+            its[0] = new GeneralizedDisplacementControl(loadFactor / solution.getNumMaxSteps());
+        }
+
+        if (Solver.ITERATIVE_STRATEGY.equals(ARC_LENGHT_CYLINDRICAL)) {
+            its[0] = new CilindricalArcLengthControl(loadFactor / solution.getNumMaxSteps());
+        }
+
+        if (Solver.ITERATIVE_STRATEGY.equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+            its[0] = new InitialOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
+        }
+
+        solution.setIterativeStrategy(its);
+
+    }
+
+    /**@param dispTotalFactor A double.
+     * @param nodeControl A String.
+     * @param directionControl An int.
+     * @param solution A StaticEquilibriumPath. */
+    public static void setUpDisplacementControlIterativeStrategy(double dispTotalFactor, String nodeControl, int directionControl, StaticEquilibriumPath solution) {
+
+        IterativeStrategy[] its = new IterativeStrategy[1];
+        its[0] = new DisplacementControl(dispTotalFactor / solution.getNumMaxSteps(), nodeControl, directionControl);
+        solution.setIterativeStrategy(its);
+
+    }
+
+    /**@param elasticFactor A double.
+     * @param solution A StaticEquilibriumPath. */
+    public static void setUpJumpStartValue(double elasticFactor, StaticEquilibriumPath solution) {
+
+        double originalTotalFactor = solution.getIterativeStrategy()[0].getLoadFactor() * solution.getNumMaxSteps();
+        BEMSolverAdapter bsa = (BEMSolverAdapter) solution.getStep().getSolverAdapter();
+        bsa.setJumpElasticPart(true);
+        bsa.setOriginalTotalFactor(originalTotalFactor);
+        bsa.setElasticFactor(elasticFactor);
+
+    }
+
+}
