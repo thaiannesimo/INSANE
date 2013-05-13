@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -45,8 +46,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegenerat
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a Composite elemente with layers.
@@ -361,6 +365,128 @@ public abstract class CompositeElement extends ParametricElement {
 		return (cN);
 	}
 	
+	/**
+	 * Returns the cartesian nodal coordinates vector of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates vector.
+	 */
+	public IVector getParentCartesianNodalCoordsVector() {
+	
+		IVector elmNodeCoords = new IVector(3 * this.getParentIncidence().size());
+		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			for (int i = 0; i < 3; i++) {
+				elmNodeCoords.setElement(i + j, node.getCoords()[i]);
+			}
+			j = j + 3;
+		}
+		return (elmNodeCoords);
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
+	 * @param nRow number of values
+	 * @param nCols number of integration points
+	 * @param isNormalized indicates if the extrapolated values are normalized
+	 * @param supValue superior value of normalization
+	 * @param infValue inferior value of normalization
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 */
+	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		IMatrix allValues = new IMatrix(nRow, nCols);
+		for (int i = 0; i < nCols; i++) {
+			Degeneration dg = (this.getDegenerations().get(i));
+			coords.add(dg.getRepresentation().getNaturalcoords());
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+			for (int j = 0; j < iv.getSize(); j++) {
+				allValues.setElement(j, i, iv.getElement(j));
+			}
+		}
+		
+		IMatrix values = new IMatrix(nRow, this.getParentIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			if (isNormalized) {
+				double[] normalizing = new double[extrapolated.getSize()];
+				for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+					double value = extrapolated.getElement(cont);
+					if (value > supValue) {
+						value = supValue;
+					}
+					if (value < infValue) {
+						value = infValue;
+					}
+					normalizing[cont] = value;
+				}
+				extrapolated = new IVector(normalizing);
+			} 
+			values.setRow(i, extrapolated);
+		}
+		
+		return values;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getCartesianPointCoords(double[] point) {
+		IMatrix matrixN = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		this.getParentCartesianNodalCoordsMatrix();
+		pointCoords.mul(matrixN, this.getParentCartesianNodalCoordsVector()); 
+		return pointCoords;
+	}
+	/**
+	 * Return the parent nodal state variable of this Element.
+	 * 
+	 * @return state variables array
+	 */
+	public double[] getParentStateVariables() {
+		
+	    double[] elmNodeStateVariables = new double[((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
+		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			int k = 0;
+			ElementNode node = nodes.next();
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			for (int i = 0; i < nDOF; i++) {
+				if (nDOF == this.getGlobalAnalysisModel().getNumberOfDOF(1)) {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+				} else {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				}
+				k++;
+			}
+			j = (j + nDOF);
+		}
+		return (elmNodeStateVariables);
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * 
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Internal Variables in a provided point
+	 */
+	public IVector getPointInternalVariables(Degeneration dg) {
+		
+		AnalysisModel analysisModel = ((CompositAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel();
+		Shape shape = this.getShape();
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IMatrix b = this.getParentCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getParentStateVariables());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		IVector res = (matrixB.mul(t.mul(displ)));
+		return res;
+	}
 	/** Init composite Element. */
 	public abstract void init();
 	

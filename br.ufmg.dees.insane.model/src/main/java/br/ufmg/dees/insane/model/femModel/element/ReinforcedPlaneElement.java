@@ -110,25 +110,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 
 	
 	
-	/**
-	 * Returns the cartesian nodal coordinates vector of this Element.
-	 * 
-	 * @return The cartesian nodal coordinates vector.
-	 */
-	public IVector getParentCartesianNodalCoordsVector() {
 	
-		IVector elmNodeCoords = new IVector(3 * this.getParentIncidence().size());
-		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
-		int j = 0;
-		while (nodes.hasNext()) {
-			ElementNode node = nodes.next();
-			for (int i = 0; i < 3; i++) {
-				elmNodeCoords.setElement(i + j, node.getCoords()[i]);
-			}
-			j = j + 3;
-		}
-		return (elmNodeCoords);
-	}
 	
 	/**
 	 * Return the IVector containing the cartesian coordinates of a point.
@@ -498,7 +480,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 
 		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
 		IVector layerDispl = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
-		IVector parentDispl = new IVector(this.getStateVariablesOfParent());
+		IVector parentDispl = new IVector(this.getParentStateVariables());
 		IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
 		
 		CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
@@ -558,7 +540,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		if (dg.getOriginalLabel().equals(layer.getDegenerations().get(0).getOriginalLabel())) {
 			
 			IVector layerDispl = new IVector(layer.getStateVariables(gNOfDOF));
-			IVector parentDispl = new IVector(this.getStateVariablesOfParent());
+			IVector parentDispl = new IVector(this.getParentStateVariables());
 			IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
 			
 			CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
@@ -644,7 +626,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		AnalysisModel analysisModel = ((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel();
 		Shape shape = this.getShape();
 		IMatrix c = this.getParentCartesianNodalCoordsMatrix();
-		IVector displ = new IVector(this.getStateVariablesOfParent());
+		IVector displ = new IVector(this.getParentStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
@@ -660,33 +642,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		return (matrixB.mul(t.mul(displ)));
 	}
 	
-	/**
-	 * Return the parent nodal state variable of this Element.
-	 * 
-	 * @return state variables array
-	 */
-	public double[] getStateVariablesOfParent() {
-		
-	    double[] elmNodeStateVariables = new double[((CompositeQuadrilateral) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
-		ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
-		int j = 0;
-		while (nodes.hasNext()) {
-			int k = 0;
-			ElementNode node = nodes.next();
-			StringPointValues dofLabels = node.getDofLables();
-			int nDOF = dofLabels.getSize();
-			for (int i = 0; i < nDOF; i++) {
-				if (nDOF == this.getGlobalAnalysisModel().getNumberOfDOF(1)) {
-					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-				} else {
-					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-				}
-				k++;
-			}
-			j = (j + nDOF);
-		}
-		return (elmNodeStateVariables);
-	}
+	
 		
 	/**
 	 * Return the Stresses in a provided point of parent Element.
