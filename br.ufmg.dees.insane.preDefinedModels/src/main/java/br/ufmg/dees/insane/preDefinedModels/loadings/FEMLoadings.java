@@ -24,19 +24,18 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package loadings;
-
-import geometry.Geometry;
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.loadings;
 
 import java.util.HashMap;
 
-import main.Solver;
-import meshing.Mesh;
-import meshing.Shapes;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;

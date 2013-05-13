@@ -24,27 +24,26 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsbem;
-
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import loadings.BEMLoadings;
-import main.Solver;
-import meshing.Mesh;
-import meshingbem.BemMesh;
-import meshingbem.BemMesh2D;
-import selectors.ConstitutiveModelSelector;
-import selectors.IterativeStrategySelector;
-import selectors.MaterialSelector;
-import selectors.SolutionSelector;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.loadings.BEMLoadings;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
+import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 

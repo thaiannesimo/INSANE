@@ -24,18 +24,17 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshingfem;
-
-import geometry.Geometry;
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.meshingfem;
 
 import java.util.ArrayList;
 
-import meshing.AreaMeshing;
-import meshing.Mesh;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 
 /**  */
 public class FemMesh2D extends FemMesh {

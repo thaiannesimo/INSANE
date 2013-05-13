@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshing;
-
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.meshing;
 
 import java.util.ArrayList;
 
@@ -34,6 +32,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 

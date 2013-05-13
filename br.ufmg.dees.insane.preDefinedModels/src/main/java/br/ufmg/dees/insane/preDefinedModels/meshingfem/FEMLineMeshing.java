@@ -24,17 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshingfem;
-
-import geometry.Geometry;
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.meshingfem;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import meshing.Mesh;
-import meshing.Shapes;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -42,6 +36,11 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */

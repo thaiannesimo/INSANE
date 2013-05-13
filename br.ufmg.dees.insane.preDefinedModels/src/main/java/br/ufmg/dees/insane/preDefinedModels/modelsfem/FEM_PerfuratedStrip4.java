@@ -24,30 +24,29 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsfem;
-
-import geometry.Geometry;
-import geometry.GeometryCircle;
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
-import geometry.GeometryLine;
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
 import java.util.ArrayList;
 
-import loadings.FEMLoadings;
-import main.Solver;
-import meshing.Mesh;
-import meshing.Shapes;
-import meshingfem.FemMesh;
-import meshingfem.FemMesh2D;
-import selectors.MaterialSelector;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCircle;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryLine;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.preDefinedModels.loadings.FEMLoadings;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
+import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
+import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */

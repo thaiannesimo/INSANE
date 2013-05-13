@@ -24,17 +24,17 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package geometry;
+package br.ufmg.dees.insane.preDefinedModels.geometry;
 
 import java.util.ArrayList;
 
-import meshing.AreaMeshing;
-import meshing.AreaMeshingLayer;
-import meshing.AreaMeshingTypeI;
-import meshing.AreaMeshingTypeII;
-import meshing.AreaMeshingTypeIII;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingLayer;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingTypeI;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingTypeII;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingTypeIII;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 
 /**  */

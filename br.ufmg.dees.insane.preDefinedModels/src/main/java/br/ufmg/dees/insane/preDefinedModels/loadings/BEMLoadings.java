@@ -24,16 +24,10 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package loadings;
-
-import geometry.Geometry;
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.loadings;
 
 import java.util.ArrayList;
 
-import main.Solver;
-import meshing.Mesh;
-import selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
@@ -49,6 +43,11 @@ import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.BU1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;

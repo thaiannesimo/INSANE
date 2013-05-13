@@ -24,22 +24,21 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshingbem;
-
-import geometry.Geometry;
-import geometry.GeometryCircle;
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
-import geometry.GeometryLine;
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.meshingbem;
 
 import java.util.ArrayList;
 
-import meshing.AreaMeshing;
-import meshing.LineMeshing;
-import meshing.Mesh;
-import meshing.Shapes;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCircle;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryLine;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.LineMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 

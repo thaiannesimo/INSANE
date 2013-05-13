@@ -24,12 +24,12 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package selectors;
+package br.ufmg.dees.insane.preDefinedModels.selectors;
 
-import main.Solver;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 
 /** */
 public class AssemblerSelector {

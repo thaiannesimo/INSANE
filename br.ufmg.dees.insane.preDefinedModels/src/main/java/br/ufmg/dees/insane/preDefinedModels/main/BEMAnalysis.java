@@ -24,21 +24,21 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package main;
+package br.ufmg.dees.insane.preDefinedModels.main;
 
 import java.util.Observable;
 import java.util.Observer;
 
-import modelsbem.BEMModelCreator;
-import modelsbem.BEMModelInstance;
-import output.CompactOutput;
-import output.MaxValuesOutput;
-import output.SequenceOutput;
-import selectors.AssemblerSelector;
-import selectors.SolutionSelector;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEMModelCreator;
+import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEMModelInstance;
+import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
+import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
+import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AssemblerSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 

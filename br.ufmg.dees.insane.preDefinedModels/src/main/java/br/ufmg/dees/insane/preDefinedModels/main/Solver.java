@@ -24,26 +24,26 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package main;
+package br.ufmg.dees.insane.preDefinedModels.main;
 
-import meshing.Mesh;
-import selectors.AssemblerSelector;
-import selectors.ConstitutiveModelSelector;
-import selectors.ContinuitySelector;
-import selectors.FirstBIEFormulationSelector;
-import selectors.IterativeStrategySelector;
-import selectors.MaterialSelector;
-import selectors.MethodSelector;
-import selectors.ModelSelector;
-import selectors.SecondBIEFormulationSelector;
-import selectors.SecondBIESelector;
-import selectors.ShapeTypeSelector;
-import selectors.SolutionSelector;
 import br.ufmg.dees.insane.analysisModel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AssemblerSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ContinuitySelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.FirstBIEFormulationSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MethodSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIEFormulationSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIESelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 
 /** */
 public class Solver {

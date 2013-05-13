@@ -25,7 +25,7 @@
  */
 
 
-package meshing;
+package br.ufmg.dees.insane.preDefinedModels.meshing;
 
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;

@@ -24,16 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsbem;
-
-import geometry.Geometry;
-import geometry.GeometryEdge;
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 import java.util.ArrayList;
 
-import meshing.AreaMeshingLayer;
-import meshingbem.BemMesh;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingLayer;
+import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 
 /**  */
 public class BEM_PerfuratedStrip2AreaMeshingTypeI extends BEM_PerfuratedStrip2 {

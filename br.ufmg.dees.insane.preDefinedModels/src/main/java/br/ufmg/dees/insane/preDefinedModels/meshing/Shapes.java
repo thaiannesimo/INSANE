@@ -24,9 +24,8 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshing;
+package br.ufmg.dees.insane.preDefinedModels.meshing;
 
-import main.Solver;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
@@ -34,6 +33,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 
 /**  */
 public class Shapes {

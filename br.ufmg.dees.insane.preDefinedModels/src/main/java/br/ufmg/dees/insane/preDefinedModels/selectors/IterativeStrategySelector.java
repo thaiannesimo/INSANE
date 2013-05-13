@@ -24,9 +24,9 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package selectors;
+package br.ufmg.dees.insane.preDefinedModels.selectors;
 
-import main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;

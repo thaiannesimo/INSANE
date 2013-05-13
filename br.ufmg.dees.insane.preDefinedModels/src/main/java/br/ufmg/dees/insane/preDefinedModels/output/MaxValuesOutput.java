@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package output;
+package br.ufmg.dees.insane.preDefinedModels.output;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -38,13 +38,13 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import main.Solver;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**  */

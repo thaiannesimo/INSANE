@@ -24,12 +24,12 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsbem;
+package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
-import main.Solver;
-import selectors.ModelSelector;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /** */

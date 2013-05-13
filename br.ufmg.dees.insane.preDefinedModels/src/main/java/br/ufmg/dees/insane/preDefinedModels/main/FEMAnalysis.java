@@ -24,21 +24,21 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package main;
+package br.ufmg.dees.insane.preDefinedModels.main;
 
 import java.io.File;
 import java.util.Observable;
 import java.util.Observer;
 
-import modelsfem.FEMModelInstance;
-import modelsfem.FEMModelCreator;
-import output.CompactOutput;
-import output.MaxValuesOutput;
-import output.SequenceOutput;
-import selectors.SolutionSelector;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.preDefinedModels.modelsfem.FEMModelCreator;
+import br.ufmg.dees.insane.preDefinedModels.modelsfem.FEMModelInstance;
+import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
+import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
+import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 

@@ -24,14 +24,14 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package selectors;
+package br.ufmg.dees.insane.preDefinedModels.selectors;
 
-import main.Solver;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;
 
 

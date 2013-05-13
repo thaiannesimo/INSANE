@@ -24,22 +24,22 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsfem;
+package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
 import java.util.ArrayList;
 
-import loadings.FEMLoadings;
-import main.Solver;
-import meshingfem.FemMesh;
-import selectors.ConstitutiveModelSelector;
-import selectors.IterativeStrategySelector;
-import selectors.MaterialSelector;
-import selectors.SolutionSelector;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
+import br.ufmg.dees.insane.preDefinedModels.loadings.FEMLoadings;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 

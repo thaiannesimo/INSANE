@@ -25,19 +25,18 @@
  */
 
 
-package meshingbem;
-
-import geometry.Geometry;
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
-import geometry.GeometrySurface;
+package br.ufmg.dees.insane.preDefinedModels.meshingbem;
 
 import java.util.ArrayList;
 
-import meshing.AreaMeshingTypeIII;
-import meshing.LineMeshing;
-import meshing.Mesh;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingTypeIII;
+import br.ufmg.dees.insane.preDefinedModels.meshing.LineMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 
 /**  */
 public class BemMesh3D extends BemMesh {

@@ -24,27 +24,26 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsbem;
-
-import geometry.GeometryCorner;
-import geometry.GeometryEdge;
-import geometry.GeometryLine;
+package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 import java.util.ArrayList;
 
-import main.Solver;
-import meshing.LineMeshing;
-import meshing.Mesh;
-import meshing.Shapes;
-import meshing.StrayNodes;
-import meshingbem.BemMesh;
-import meshingbem.BemMesh2D;
-import selectors.MaterialSelector;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryLine;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.meshing.LineMeshing;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
+import br.ufmg.dees.insane.preDefinedModels.meshing.StrayNodes;
+import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
+import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 

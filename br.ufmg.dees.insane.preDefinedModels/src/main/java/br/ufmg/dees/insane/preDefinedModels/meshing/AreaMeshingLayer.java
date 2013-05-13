@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package meshing;
-
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.meshing;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,6 +32,7 @@ import java.util.Collections;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 
 /**  */
 public class AreaMeshingLayer {

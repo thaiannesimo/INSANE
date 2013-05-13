@@ -24,11 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package modelsfem;
+package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
-import main.Solver;
-import selectors.ModelSelector;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /** */

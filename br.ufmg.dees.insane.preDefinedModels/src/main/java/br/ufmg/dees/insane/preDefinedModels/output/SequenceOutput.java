@@ -25,9 +25,7 @@
  */
 
 
-package output;
-
-import geometry.GeometryEdge;
+package br.ufmg.dees.insane.preDefinedModels.output;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -37,12 +35,13 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import main.Solver;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**  */
