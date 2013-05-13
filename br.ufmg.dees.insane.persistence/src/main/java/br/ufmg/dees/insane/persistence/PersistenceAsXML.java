@@ -8534,7 +8534,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				
 				//Creatin element "MyProblemDrive"
 				if (elm instanceof CompositeElement) {
-					OMElement elmElementAnalysisModel = fac.createOMElement("ProblemDrive", "http://www.dees.ufmg.br", null);
+					OMElement elmElementAnalysisModel = fac.createOMElement("ProblemDriver", "http://www.dees.ufmg.br", null);
 					elmElementAnalysisModel.addChild(fac.createOMText(((CompositeElement) elm).getMyProblemDriver().getClass().getSimpleName()));
 					elmElement.addChild(elmElementAnalysisModel);
 				}
@@ -8583,7 +8583,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
 								
 						//Creatin elemet "layer Shape"
-						OMElement elmElementLayerShape = fac.createOMElement("LayerShape", "http://www.dees.ufmg.br", null);
+						OMElement elmElementLayerShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
 						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));
 						elmElementLayer.addChild(elmElementLayerShape);
 						
@@ -8601,12 +8601,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						}
 						
 						//Creatin elemet "layer AnalisisModel"
-						OMElement layerAnalisisModel = fac.createOMElement("LayerAnalysisModel", "http://www.dees.ufmg.br", null);
+						OMElement layerAnalisisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
 						layerAnalisisModel.addChild(fac.createOMText(layer.getAnalysisModel().getClass().getSimpleName()));
 						elmElementLayer.addChild(layerAnalisisModel);
 						
 						//Creatin elemet "layer Constitutivel Model"
-						OMElement layerConstitutiveModel = fac.createOMElement("LayerConstitutiveModel", "http://www.dees.ufmg.br", null);
+						OMElement layerConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
 						layerConstitutiveModel.addChild(fac.createOMText(layer.getConstitutiveModel().getLabel()));
 						elmElementLayer.addChild(layerConstitutiveModel);
 						
