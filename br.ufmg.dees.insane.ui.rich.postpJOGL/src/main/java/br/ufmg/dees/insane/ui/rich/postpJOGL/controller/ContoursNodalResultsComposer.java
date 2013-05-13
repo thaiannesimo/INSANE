@@ -332,27 +332,32 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/**
-	 * The method compose the contours nodal results on mesh state.
+	 * The method compose the nodal results contours.
 	 */
 	private void contoursNodalResultsOnMeshStateCompose() {
-		contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
+		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> faces = new LinkedList<Face>();
-		faces = modelFemMesh.getFacesList();
-
+		
+		if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+			faces = modelFemMesh.getFacesList();
+		} else {
+			//faces = ((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList();
+		}
+		
 		double min;
 		double max;
 
 		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-			min = this.findMinNodeValueSelection();
-			max = this.findMaxNodeValueSelection();
+			min = this.findMinNodeValue();
+			max = this.findMaxNodeValue();
 		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
-			min = this.findMinNodeValueGlobalSelection();
-			max = this.findMaxNodeValueGlobalSelection();
+			min = this.findMinNodeValueGlobal();
+			max = this.findMaxNodeValueGlobal();
 		} else {
-			min = this.findMinNodeValueSelection();
-			max = this.findMaxNodeValueSelection();
+			min = this.findMinNodeValue();
+			max = this.findMaxNodeValue();
 		}
-		
+
 		this.scaleColorsState.setScaleMax(max);
 		this.scaleColorsState.setScaleMin(min);
 		
@@ -366,12 +371,15 @@ public class ContoursNodalResultsComposer implements Composable {
 				min = this.scaleColorsState.getSpecifiedMin();
 			}
 		}
+		
 
+		
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 
 			boolean isLine = false;
 			String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
+			String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
 			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
 				isLine = true;
 			} else if (aux.trim().equals("EulerSpaceFrame")) {
@@ -398,28 +406,46 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			}
-
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemHeatTransfer2D")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
+				isLine = true;
+			} 
+			
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-
-				if (this.scaleColorsState.getSpecifiedMax() != null) {
-					if (max > this.scaleColorsState.getSpecifiedMax()) {
-						max = this.scaleColorsState.getSpecifiedMax();
-					}
-				}
-				if (this.scaleColorsState.getSpecifiedMin() != null) {
-					if (min < this.scaleColorsState.getSpecifiedMin()) {
-						min = this.scaleColorsState.getSpecifiedMin();
-					}
-				}
-
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min, isLine);
-				resLimits = calc.getRespLimits();
+				this.resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
+
+					double value = 0.0;
+					if (he.getVertex().getValues().containsKey(key)) {
+						value = ((Double) he.getVertex().getValue(key)).doubleValue();
+					} else {
+						he.getVertex().getValues().put(key, 0.0);
+					}
+					if (this.scaleColorsState.getSpecifiedMax() != null) {
+						if (value > this.scaleColorsState.getSpecifiedMax()) {
+							value = this.scaleColorsState.getSpecifiedMax();
+						}
+					}
+					if (this.scaleColorsState.getSpecifiedMin() != null) {
+						if (value < this.scaleColorsState.getSpecifiedMin()) {
+							value = this.scaleColorsState.getSpecifiedMin();
+						}
+					}
 					Vertex v = he.getVertex();
+					
 					if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
 						v.setValue(meshvisualizable.getXKey(), new Double(0));
 					}
@@ -433,22 +459,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
 					double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 					IPoint3d p = new IPoint3d(x, y, z);
-
-					double value = 0.0;
-					if (v.getValues().containsKey(key)) {
-						value = ((Double) v.getValue(key)).doubleValue();
-					}
-					if (this.scaleColorsState.getSpecifiedMax() != null) {
-						if (value > this.scaleColorsState.getSpecifiedMax()) {
-							value = this.scaleColorsState.getSpecifiedMax();
-						}
-					}
-					if (this.scaleColorsState.getSpecifiedMin() != null) {
-						if (value < this.scaleColorsState.getSpecifiedMin()) {
-							value = this.scaleColorsState.getSpecifiedMin();
-						}
-					}
-
+					
 					calc.addVertex(p, value);
 				}
 				calc.end();
@@ -460,6 +471,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		((PostpJOGLController) this.view.getControllerJOGL()).setResLimits(resLimits);
 	}
 
+	
 	/**
 	 * The method compose the contours nodal results on mesh state.
 	 */

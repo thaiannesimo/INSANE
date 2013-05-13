@@ -80,6 +80,12 @@ public class MeshStateOnCommand implements Command {
 			state.getFaceStateVisualizable().setIsOn(true);
 			state.getRestraintsStateVisualizable().setIsOn(true);
 			
+			state.getMeshVisualizable().setMeshOnOff(false);
+			state.getVertexVisualizable().setIsOn(false);
+			state.getEdgeVisualizable().setIsOn(false);
+			state.getFaceVisualizable().setIsOn(false);
+			state.getRestraintsVisualizable().setIsOn(false);
+			
 			state.getMeshVisualizable().setXKey("Displacements-Dx");
 			state.getMeshVisualizable().setYKey("Displacements-Dy");
 			state.getMeshVisualizable().setZKey("Displacements-Dz");

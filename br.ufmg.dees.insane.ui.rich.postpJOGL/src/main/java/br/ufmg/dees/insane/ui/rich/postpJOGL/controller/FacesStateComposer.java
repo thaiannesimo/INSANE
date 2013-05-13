@@ -184,7 +184,7 @@ public class FacesStateComposer implements Composable {
 						Vertex v2 = deformedFacePoints.get(1);
 						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
 						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+						FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
 						draw.setNormal(normal);
 						this.faceOnMeshStateDraw.add(draw);
 					}
@@ -276,7 +276,8 @@ public class FacesStateComposer implements Composable {
 						Vertex v2 = deformedFacePoints.get(1);
 						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
 						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+						
+						FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
 						draw.setNormal(normal);
 						this.faceOnMeshStateDraw.add(draw);
 					}
@@ -400,40 +401,6 @@ public class FacesStateComposer implements Composable {
 
 		}
 	}
-
-	// /** {@inheritDoc} */
-	// public void display(GLAutoDrawable dr) {
-	// GL gl = dr.getGL();
-	// if (faceStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() &&
-	// !this.view.getViewState().isInAction()) {
-	// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-	// // Drawing the faces state
-	// if (meshVisualizable.isMeshStateOnOff()) {
-	// for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
-	// FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
-	// face.setColor(faceStateVisualizable.getColor());
-	// face.setBasePoint(this.view.getViewStateJOGL().getBasePoint());
-	// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-	// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-	// gl.glPolygonOffset(0.75f, 0.75f);
-	// face.draw(gl);
-	// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-	// }
-	//
-	// // drawing the faces labels
-	// if (this.faceStateVisualizable.isLabelOn()) {
-	// for (int k = 0; k < faces.size(); k++) {
-	// if (faceStateVisualizable.isLabelOn()) {
-	// Face face = faces.get(k);
-	// double[] center = center(face);
-	// gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
-	// }
-	// }
-	// }
-	// }
-	// }
-	// }
 
 	/**
 	 * The method return the center's coordinates of the face passed as parameter.
