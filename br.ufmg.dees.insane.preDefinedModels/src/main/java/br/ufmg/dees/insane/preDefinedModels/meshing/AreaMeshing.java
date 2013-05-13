@@ -1,0 +1,251 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package meshing;
+
+import geometry.GeometryEdge;
+import geometry.GeometryLine;
+import geometry.GeometrySurface;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+
+/**  */
+public abstract class AreaMeshing {
+
+    private ArrayList<AreaMeshingLayer> layersForElements;
+
+    /**@return The layersForElements. */
+    public ArrayList<AreaMeshingLayer> getLayersForElements() { return layersForElements; }
+
+    /**@param layersForElements The layersForElements to be set. */
+    public void setLayersForElements(ArrayList<AreaMeshingLayer> layersForElements) { this.layersForElements = layersForElements; }
+
+    /**@param model A BemModel.
+     * @param surfaceGeometry An ArrayList<GeometrySurface>.
+     * @param nodesinternal A boolean.
+     * @param nodesactive A boolean.
+     * @param elementsinternal A boolean.
+     * @param elementsactive A boolean. */
+    public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+
+        for (int i = 0; i < surfaceGeometry.size(); i++) {
+            GeometrySurface s = surfaceGeometry.get(i);
+            s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal, elementsactive);
+        }
+
+    }
+
+    /**@param model A BemModel.
+     * @param surfaceGeometry An ArrayList<GeometrySurface>.
+     * @param nodesinternal A boolean.
+     * @param nodesactive A boolean.
+     * @param elementsinternal A boolean.
+     * @param elementsactive A boolean. */
+    public abstract void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive);
+
+    /**@param model A BemModel.
+     * @param surfaceGeometry An ArrayList<GeometrySurface>.
+     * @param internal A boolean.
+     * @param active A boolean.
+     * @param previousRow A CellMeshingLayer.
+     * @param row A CellMeshingLayer. */
+    protected static void createElementsForGivenRow(Model model, GeometrySurface surfaceGeometry,
+            boolean internal, boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
+
+        String elementType = Shapes.getElementType(surfaceGeometry.getElementType());
+
+        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.SURFACE, elementType, model);
+
+        int elementsCount = model.getElementsList().size();
+
+        int aux = 0;
+        if (!row.hasOpenSides()) { aux = 1; }
+        int b = (2 * row.getNodesList().size() + aux - 1) / 3;
+
+        int numberOfElements = 0;
+        if (elementType.equals(Shapes.LINEAR)) { numberOfElements = previousRow.getNodesList().size() - 1; }
+        if (elementType.equals(Shapes.QUADRATIC)) { numberOfElements = (b - 1) / 2; }
+
+        for (Integer j = 0; j < numberOfElements + aux; j++) {
+
+            Element e = null;
+
+            if (model instanceof BemModel) { e = new BemElement(); }
+            if (model instanceof FemModel) { e = new Quadrilateral(); }
+
+            elementsCount++;
+            e.setLabel("E" + elementsCount);
+
+
+            if (j != numberOfElements) {
+
+                if (elementType.equals(Shapes.LINEAR)) {
+                    e.addNode(previousRow.getNodesList().get(j));
+                    e.addNode(previousRow.getNodesList().get(j + 1));
+                    e.addNode(row.getNodesList().get(j + 1));
+                    e.addNode(row.getNodesList().get(j));
+                }
+                if (elementType.equals(Shapes.QUADRATIC)) {
+                    e.addNode(previousRow.getNodesList().get(2 * j));
+                    e.addNode(previousRow.getNodesList().get(2 * j + 2));
+                    e.addNode(row.getNodesList().get(2 * j + 2));
+                    e.addNode(row.getNodesList().get(2 * j));
+                    e.addNode(previousRow.getNodesList().get(2 * j + 1));
+                    e.addNode(row.getNodesList().get(b + j + 1));
+                    e.addNode(row.getNodesList().get(2 * j + 1));
+                    e.addNode(row.getNodesList().get(b + j));
+                }
+
+            } else {
+
+                // (* Creating Last Internal Cell For Given Row if its closed. *)
+
+                if (elementType.equals(Shapes.LINEAR)) {
+                    e.addNode(previousRow.getNodesList().get(j));
+                    e.addNode(previousRow.getNodesList().get(0));
+                    e.addNode(row.getNodesList().get(0));
+                    e.addNode(row.getNodesList().get(j));
+                }
+                if (elementType.equals(Shapes.QUADRATIC)) {
+                    e.addNode(previousRow.getNodesList().get(2 * j));
+                    e.addNode(previousRow.getNodesList().get(0));
+                    e.addNode(row.getNodesList().get(0));
+                    e.addNode(row.getNodesList().get(2 * j));
+                    e.addNode(previousRow.getNodesList().get(2 * j + 1));
+                    e.addNode(row.getNodesList().get(b));
+                    e.addNode(row.getNodesList().get(2 * j + 1));
+                    e.addNode(row.getNodesList().get(b + j));
+                }
+
+            }
+
+            e.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+            e.setAnalysisModel(model.getGlobalAnalysisModel());
+            e.setProblemDriver(model.getProblemDriver());
+            e.setShape(shape);
+            model.add(e);
+            row.add(e);
+            surfaceGeometry.add(e);
+
+            if (model instanceof BemModel) {
+
+                ((BemElement) e).setInternal(internal);
+                ((BemElement) e).setActive(active);
+                ((BemElement) e).initDefaultLambdaValues();
+
+                if (!internal) {
+                    for (int k = 0; k < e.getIncidence().size(); k++) {
+                        HashMap<String, Object> hash = new HashMap<String, Object>();
+                        hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
+                        e.getIncidence().get(k).setElementNodeValues(hash);
+                    }
+                }
+
+            }
+
+            if (model instanceof FemModel) {
+
+                PrescribedDegeneration dgn = new PrescribedDegeneration();
+                dgn.setOriginalLabel("PrescribedDegeneration");
+                dgn.setMaterial(model.getMaterialsList().get(0));
+                //Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+                //rep.init();
+                //rep.setCartesianCoords(node.getPoint());
+                //rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+                //dgn.setRepresentation(rep);
+
+                e.addDegeneration(dgn);
+
+            }
+
+
+
+        }
+
+    }
+
+    /**@param initialLayer A CellMeshLayer.
+     * @param finalLayer A CellMeshLayer.
+     * @param nodeIndex A Integer.
+     * @param rowIndex A Integer.
+     * @param numberOfRows A Integer.
+     * @param factor A double.
+     * @return The new node coordinate. */
+    protected static double[] getCoordsByline(AreaMeshingLayer initialLayer, AreaMeshingLayer finalLayer, Integer nodeIndex, Integer rowIndex, Integer numberOfRows, double factor) {
+
+        double[] coords = new double[3];
+
+        factor /= numberOfRows;
+
+        int numberOfNodes = finalLayer.getNodesList().size() - 1;
+
+        Node initialNode = initialLayer.getNodesList().get(nodeIndex);
+        Node finalNode = finalLayer.getNodesList().get(numberOfNodes - nodeIndex);
+
+        GeometryEdge g = new GeometryLine("L", initialNode.getPoint(), finalNode.getPoint());
+
+        coords[0] = g.getXCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
+        coords[1] = g.getYCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
+        coords[2] = g.getZCoordAt(rowIndex / numberOfRows.doubleValue() + factor);
+
+        return coords;
+
+    }
+
+    /**@param row A CellMeshingLayer.
+     * @return The sideLength. */
+    protected double getAvgSideLengthOfARow(AreaMeshingLayer row) {
+
+        double sideLength = 0.0;
+
+        ArrayList<Element> rowElements = row.getElementsList();
+        for (int k = 0; k < rowElements.size(); k++) {
+            if (rowElements.get(k) instanceof BemElement) {
+                sideLength = sideLength + ((BemElement) rowElements.get(k)).getElementLength().norm();
+            }
+        }
+
+        sideLength = sideLength / rowElements.size();
+
+        return sideLength;
+
+    }
+
+
+
+}

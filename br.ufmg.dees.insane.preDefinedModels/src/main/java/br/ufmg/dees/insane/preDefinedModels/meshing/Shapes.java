@@ -1,0 +1,128 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package meshing;
+
+import main.Solver;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femModel.shape.BL1;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BQ8;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+
+/**  */
+public class Shapes {
+
+	public static final String CONSTANT = "CONSTANT";
+	public static final String LINEAR = "LINEAR";
+    public static final String QUADRATIC = "QUADRATIC";
+
+    public static final String EDGE = "EDGE";
+    public static final String SURFACE = "SURFACE";
+
+    /**@param loc A String.
+     * @param elemType A String.
+     * @param model A BemModel.
+     * @return A Shape*/
+    public static Shape getShapeForMeshGeneration(String loc, String elemType, Model model) {
+
+        Shape shape = null;
+
+        if (loc.equals(Shapes.EDGE)) {
+        	
+        	if (elemType.equals(Shapes.CONSTANT)) {
+                shape = model.getShape(BL1.class.getSimpleName());
+                if (shape == null) { shape = new BL1(); model.add(shape); }
+                return shape;
+            }
+
+            if (elemType.equals(Shapes.LINEAR)) {
+                shape = model.getShape(BL2.class.getSimpleName());
+                if (shape == null) { shape = new BL2(); model.add(shape); }
+                return shape;
+            }
+            
+            if (elemType.equals(Shapes.QUADRATIC)) {
+                shape = model.getShape(BL3.class.getSimpleName());
+                if (shape == null) { shape = new BL3(); model.add(shape); }
+                return shape;
+            }
+
+        }
+
+        if (loc.equals(Shapes.SURFACE)) {
+
+            //            if (Solver.METHOD.equals(MethodSelector.FEM)) {
+            //
+            //                if (elemType.equals(Shapes.LINEAR)) {
+            //                    shape = model.getShape(Q4.class.getSimpleName());
+            //                    if (shape == null) { shape = new Q4(); model.add(shape); }
+            //                    return shape;
+            //                }
+            //
+            //            }
+            //
+            //            if (Solver.METHOD.equals(MethodSelector.BEM)) {
+
+            if (elemType.equals(Shapes.LINEAR)) {
+                shape = model.getShape(BQ4.class.getSimpleName());
+                if (shape == null) { shape = new BQ4(); model.add(shape); }
+                return shape;
+            }
+            if (elemType.equals(Shapes.QUADRATIC)) {
+                shape = model.getShape(BQ8.class.getSimpleName());
+                if (shape == null) { shape = new BQ8(); model.add(shape); }
+                return shape;
+            }
+
+        }
+
+        //        }
+
+        System.out.print("\nError defining shape function while generating mesh.\n\n");
+
+        throw new UnsupportedOperationException();
+
+    }
+
+    /**@param elemType A String.
+     * @return A String*/
+    public static String getElementType(String elemType) {
+
+    	if (Solver.SHAPE_TYPE.equals(Mesh.CONSTANT)) { return CONSTANT; }
+    	if (Solver.SHAPE_TYPE.equals(Mesh.LINEAR)) { return LINEAR; }
+        if (Solver.SHAPE_TYPE.equals(Mesh.QUADRATIC)) { return QUADRATIC; }
+        if (Solver.SHAPE_TYPE.equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
+
+        System.out.print("\nError defining shape function order while generating mesh.\n"
+                + "<< " + Solver.SHAPE_TYPE + " >> is not a valid option.\n\n");
+
+        throw new UnsupportedOperationException();
+    }
+
+}

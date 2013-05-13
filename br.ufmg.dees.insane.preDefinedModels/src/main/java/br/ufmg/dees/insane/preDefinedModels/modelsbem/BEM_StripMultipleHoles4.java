@@ -1,0 +1,200 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package modelsbem;
+
+import geometry.Geometry;
+import geometry.GeometryCircle;
+import geometry.GeometryCorner;
+import geometry.GeometryEdge;
+import geometry.GeometryLine;
+
+import java.util.ArrayList;
+
+import loadings.BEMLoadings;
+import main.Solver;
+import meshing.Mesh;
+import meshing.Shapes;
+import meshingbem.BemMesh;
+import meshingbem.BemMesh2D;
+import selectors.MaterialSelector;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**  */
+public class BEM_StripMultipleHoles4  extends BEMModelInstance {
+
+    private static double dE = 73000.0;
+    private static double dNu = 0.33;
+
+    // ----------------------------------------------
+
+    private static Double radiusMiddleHole = 12.7 / 2.0;
+    private static Double radiusUpperHole = 35.75 / 2.0;
+    private static Double radiusOuter = 406.4 / 2.0;
+
+    private static Double upperHoleUpperOffset = 40.4;
+
+    private static Double halfMiddleBase = 35.5 / 2.0;
+    private static Double halfUpperBase = 101.6 / 2.0;
+
+    private static Double halfHeight = 334.8 / 2.0;
+
+    // ----------------------------------------------
+
+    private static int numberElementsMiddleHole = 1;
+    private static int numberElementsUpperHole = 2;
+    private static int numberElementsOuter = 3;
+
+    private static int numberElementsMiddleBase = 1;
+    private static int numberElementsUpperBase = 1;
+
+    private static int numberElementsHeightRight = 1;
+    private static int numberElementsHeightLeft1 = 1;
+    private static int numberElementsHeightLeft2 = 2;
+
+    // ----------------------------------------------
+
+    @Override
+    public void setModelIdentification(BemModel model) {
+
+        model.setLabel(model.getLabel() + "_"
+                + "r" + radiusMiddleHole.intValue()
+                + "r" + radiusUpperHole.intValue()
+                + "r" + radiusOuter.intValue()
+                + "b" + halfMiddleBase.intValue()
+                + "b" + halfUpperBase.intValue()
+                + "h" + halfHeight.intValue()
+                + "u" + upperHoleUpperOffset.intValue());
+
+        setFactorLessCode("" + numberElementsMiddleHole + numberElementsUpperHole + numberElementsOuter
+                + numberElementsMiddleBase + numberElementsUpperBase
+                + numberElementsHeightRight + numberElementsHeightLeft1 + numberElementsHeightLeft2);
+
+    }
+
+    @Override
+    public void setUpModelParameters(BemModel model) {
+
+        BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+        pd.setFundamentalSolution(new Kelvin2DPlaneStress());
+        model.setGlobalAnalysisModel(new BemPlaneStress());
+
+        model.setLabel(this.getClass().getSimpleName());
+
+    }
+
+    @Override
+    public boolean setUpMaterialParameters(BemModel model) {
+
+        if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+            return true;
+        }
+
+        return false;
+
+    }
+
+    @Override
+    public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+
+        // ------------------------------------
+
+        ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+
+        double theta = Math.acos((radiusOuter - (halfUpperBase - halfMiddleBase)) / radiusOuter);
+
+        double c2y = halfHeight - upperHoleUpperOffset;
+        double c3x = halfMiddleBase + radiusOuter;
+
+        IPoint3d c1 = new IPoint3d(0.0, 0.0);
+        IPoint3d c2 = new IPoint3d(0.0, c2y);
+        IPoint3d c3 = new IPoint3d(c3x, 0.0);
+
+        GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(radiusMiddleHole, 0.0));
+        GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(halfMiddleBase, 0.0));
+        GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(halfUpperBase, radiusOuter * Math.sin(theta)));
+        GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(halfUpperBase,  halfHeight));
+        GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TF, new IPoint3d(0.0,  halfHeight));
+        GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(0.0,  halfHeight - upperHoleUpperOffset + radiusUpperHole));
+        GeometryCorner g = new GeometryCorner("g", Mesh.BPV_TF, new IPoint3d(0.0,  halfHeight - upperHoleUpperOffset - radiusUpperHole));
+        GeometryCorner h = new GeometryCorner("h", Mesh.BPV_TF, new IPoint3d(0.0,  radiusMiddleHole));
+
+        cornersGeometryI.add(a);
+        cornersGeometryI.add(b);
+        cornersGeometryI.add(c);
+        cornersGeometryI.add(d);
+        cornersGeometryI.add(e);
+        cornersGeometryI.add(f);
+        cornersGeometryI.add(g);
+        cornersGeometryI.add(h);
+
+        ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+
+        edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FT, a, b, numberElementsMiddleBase, Shapes.LINEAR));
+
+        edgesGeometryI.add(new GeometryCircle("B", Mesh.BPV_FF, b, c, radiusOuter, c3, Math.PI, Math.PI - theta, numberElementsOuter, Shapes.QUADRATIC));
+
+        edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FF, c, d, numberElementsHeightRight, Shapes.LINEAR));
+        edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FF, d, e, numberElementsUpperBase, Shapes.LINEAR));
+        edgesGeometryI.add(new GeometryLine("E", Mesh.BPV_TF, e, f, numberElementsHeightLeft1, Shapes.LINEAR));
+
+        edgesGeometryI.add(new GeometryCircle("F", Mesh.BPV_FF, f, g, radiusUpperHole, c2, Math.PI / 2.0, -Math.PI / 2.0, numberElementsUpperHole, Shapes.QUADRATIC));
+
+        edgesGeometryI.add(new GeometryLine("G", Mesh.BPV_TF, g, h, numberElementsHeightLeft2, Shapes.LINEAR));
+
+        edgesGeometryI.add(new GeometryCircle("H", Mesh.BPV_FF, h, a, radiusMiddleHole, c1, Math.PI / 2.0, 0.0, numberElementsMiddleHole, Shapes.QUADRATIC));
+
+        BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
+
+        // ------------------------------------
+
+        bemMesh.add(boundaryI);
+
+    }
+
+    @Override
+    public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+
+        BemModel model = bemMesh.get(0).getModel();
+        ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
+
+        // ------------------------------------
+
+        double[] dLoad1 = new double[] {0.0, 10.0};
+        BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("D", boundaryGeometry), model);
+
+        // ------------------------------------
+
+    }
+
+}
