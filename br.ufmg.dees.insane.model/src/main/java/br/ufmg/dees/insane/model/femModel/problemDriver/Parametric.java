@@ -72,35 +72,32 @@ public class Parametric extends SolidMech {
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		Shape shape = e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+			matrixB.mul(matrixT);
 			IMatrix matrixC = degeneration.mountC();
-			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
+			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1, matrixB);
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
-			double coeff = e.getElmCoefficient() * integrationFactor;
-			stiffnessMatrix.setScale(weight * jac * coeff);
-			
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			stiffnessMatrix.mul(matrixT);
-			matrixT.transpose();
-			matrixT.mul(stiffnessMatrix);
-			finalStiffnessMatrix.add(matrixT);
+			double coeff = e.getElmCoefficient();
+			stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+			finalStiffnessMatrix.add(stiffnessMatrix);
 		}
 		return (finalStiffnessMatrix);
 	}
@@ -174,17 +171,17 @@ public class Parametric extends SolidMech {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IVector f = new IVector(numberOfDegreesOfFreedom);
 			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			matrixB.mul(matrixT);
 			matrixB.transpose();
 			f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double weight = degeneration.getRepresentation().getWeight();
 			double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
 			f.scale(integrationCoef);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			matrixT.transpose();
-			internalForce.add(matrixT.mul(f));
+			internalForce.add(f);
 		}
 		return internalForce;	
 	}

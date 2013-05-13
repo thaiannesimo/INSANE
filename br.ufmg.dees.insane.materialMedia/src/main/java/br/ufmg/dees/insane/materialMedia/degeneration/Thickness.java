@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -37,6 +38,8 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -75,8 +78,6 @@ public class Thickness extends Degeneration {
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
-			//mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			//mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
@@ -91,8 +92,6 @@ public class Thickness extends Degeneration {
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
-			//mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			//mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
@@ -121,6 +120,23 @@ public class Thickness extends Degeneration {
 		return generalizedStress;
 	}
 
+	/**
+	 * Returns the GeometricProperties of this Degeneration.
+	 * 
+	 * @return Returns the GeometricProperties of this Degeneration.
+	 */
+	public GeometricProperties getGeometricProperties() {
+		PrescribedGeometricProperties gp = new PrescribedGeometricProperties();
+		ArrayList<Double> properties = new ArrayList<Double>();
+		properties.add(0,1.0);
+		properties.add(1,1.0);
+		properties.add(2,1.0);
+		properties.add(3,1.0);
+		properties.add(4,1.0);
+		gp.setProperties(properties);
+		return gp;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void update() {

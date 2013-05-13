@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /** 
  * A class representing analysis model referring to the
  * elements of Kirchhoff Plate.
- * @author Samir Silva
- * @since 19/09/2006, last modified October 2007
+ * @author Samir Silva, Samuel Penna, Roque Pitangueira
+ * @since 19/09/2006, last modified may 2013
  */
 public class KirchhoffPlatePoint extends ContinuousPointModel implements Serializable  {
 
@@ -65,6 +65,28 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(3, 3);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(2, 2, 1.0 / gxy);
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 		double ex = e.getElement(0, 0);
@@ -81,7 +103,7 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 		d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
 		return (d);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {

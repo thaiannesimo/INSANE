@@ -1,0 +1,175 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.materialMedia.degeneration;
+
+import java.util.HashMap;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PolarPlane;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/** 
+ * A class representing Thickness Degeneration.
+ * @author Marcos Fonseca
+ * @since 02/12/2005
+ */
+public class PlaneShellThickness extends Thickness {
+
+	private static final long serialVersionUID = 1L;
+
+	/** The generalized strain of the CrossSection.*/
+	public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountC() throws Exception {
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mpt = mps.next();
+			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+			IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			aux4.setScale(mpt.getVolume().getDz());
+			aux.add(aux4);
+		}
+		return aux;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCt() throws Exception {
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mpt = mps.next();
+			//mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+			//mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+			aux4.setScale(mpt.getVolume().getDz());
+			aux.add(aux4);
+		}
+		return aux;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCs() throws Exception {
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mpt = mps.next();
+			//mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+			//mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			aux4.setScale(mpt.getVolume().getDz());
+			aux.add(aux4);
+		}
+		return aux;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		this.getRepresentation().getConstitutiveVariables().put(PlaneShellThickness.GENERALIZED_STRAINS, v);
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mpt = mps.next();
+			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+			IVector strains = this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(PlaneShellThickness.GENERALIZED_STRAINS));
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
+			if (mpt.getCm() instanceof UnifiedConstitutiveModel) {
+				((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strains, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+			}
+		}
+		IMatrix aux = this.mountCs();
+		IVector generalizedStress = aux.mul(v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, generalizedStress);
+		return generalizedStress;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void update() {
+		this.getRepresentation().getPreviousVariables().put(PlaneShellThickness.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(PlaneShellThickness.GENERALIZED_STRAINS));
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.update();
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void init() {
+		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
+		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
+		this.getRepresentation().getPreviousVariables().put(PlaneShellThickness.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(PlaneShellThickness.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.init();
+		}
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
+	}
+
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain 
+			|| am instanceof PlaneStress 
+			|| am instanceof ReissnerMindlinPlate
+			|| am instanceof KirchhoffPlate
+			|| am instanceof PolarPlane) {
+			return true;
+		}
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setDegenerationValues(String key, double d) {
+		// TODO Auto-generated method stub
+		
+	}
+}

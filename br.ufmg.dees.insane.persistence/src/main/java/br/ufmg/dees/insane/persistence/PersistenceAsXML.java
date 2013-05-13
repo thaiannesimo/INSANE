@@ -64,17 +64,22 @@ import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
+import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
+import br.ufmg.dees.insane.continuousPointModel.MembranePoint;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
+import br.ufmg.dees.insane.continuousPointModel.PlaneShellPoint;
+import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -101,6 +106,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
@@ -3394,8 +3400,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							CrossSection csdg = new CrossSection();
 							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
-							Thickness csdg = new Thickness();
-							dg = csdg;
+							if(this.model.getGlobalAnalysisModel() instanceof  PlaneShell){
+								PlaneShellThickness csdg = new PlaneShellThickness();
+								dg = csdg;
+							} else {
+								Thickness csdg = new Thickness();
+								dg = csdg;
+							}
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
 							PrescribedDegeneration xFEMpdg = new XFEMPrescribedDegeneration();
 							dg = xFEMpdg;
@@ -3489,23 +3500,42 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									if (text.equals("TimoshenkoPoint")) {
-										if (model.getAnalysisModel(text) == null) {
+										if (model.getContinuousPointModel(text) == null) {
 											cpm = new TimoPoint();
 											model.add(cpm);
 										}
 									} else if (text.equals("EulerPoint")) {
-										if (model.getAnalysisModel(text) == null) {
+										if (model.getContinuousPointModel(text) == null) {
 											cpm = new EulerPoint();
 											model.add(cpm);
 										}
 									} else if (text.equals("ReissnerMindlinPlatePoint")) {
-										if (model.getAnalysisModel(text) == null) {
+										if (model.getContinuousPointModel(text) == null) {
 											cpm = new ReissnerMindlinPlatePoint();
 											model.add(cpm);
 										}
 									} else if (text.equals("KirchhoffPlatePoint")) {
-										if (model.getAnalysisModel(text) == null) {
+										if (model.getContinuousPointModel(text) == null) {
 											cpm = new KirchhoffPlatePoint();
+											model.add(cpm);
+										}
+									} else if (text.equals("MembranePoint")) {
+										if (model.getContinuousPointModel(text) == null) {
+											cpm = new MembranePoint();
+											model.add(cpm);
+										}
+									} else if (text.equals("ReissnerMindlinPlaneShellPoint")) {
+										if (model.getContinuousPointModel(text) == null) {
+											cpm = new PlaneShellPoint();
+											((PlaneShellPoint) cpm).setBendingPointModel(new ReissnerMindlinPlaneShellPoint());
+											((PlaneShellPoint) cpm).setMembranePointModel(new MembranePoint());
+											model.add(cpm);
+										}
+									} else if (text.equals("KirchhoffPlaneShellPoint")) {
+										if (model.getContinuousPointModel(text) == null) {
+											cpm = new PlaneShellPoint();
+											((PlaneShellPoint) cpm).setBendingPointModel(new KirchhoffPlaneShellPoint());
+											((PlaneShellPoint) cpm).setMembranePointModel(new MembranePoint());
 											model.add(cpm);
 										}
 									} else {

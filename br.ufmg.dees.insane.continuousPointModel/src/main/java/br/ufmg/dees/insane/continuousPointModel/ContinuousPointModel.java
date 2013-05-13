@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * A class representing an analysis model for a material point.
  * 
- * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina, Anderson Wolenski
+ * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina, Anderson Wolenski, Samuel Penna
  * @since September 2006
- * @version 18/11/2012, last modified November 2012
+ * @version 13/05/2013, last modified may 2013
  */
 public abstract class ContinuousPointModel {
 
@@ -58,6 +58,16 @@ public abstract class ContinuousPointModel {
 	 * @return The matrix that transform the internal variable to dual internal variable.
 	 */
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Mounts the compliance matrix of the material properties for the analysis model type.
+	 * 
+	 * @param e The matrix of material properties.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
+	 */
+	public IMatrix getCompliance(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -169,6 +179,15 @@ public abstract class ContinuousPointModel {
 	}
 
 	/**
+	 * @param v The vector with all variables.
+	 * @return The vector with the current variables.
+	 */
+	public IVector getCurrentVariables(IVector v) {
+		return v;
+	}
+
+	
+	/**
 	 * Reduce a tensor to a matrix.
 	 * 
 	 * @param tensor the tensor to be reduced.
@@ -205,6 +224,9 @@ public abstract class ContinuousPointModel {
 		}
 		if (ReissnerMindlinPlatePoint.class.getSimpleName().equals(continuousPModel)) {
 			cpm = new ReissnerMindlinPlatePoint();
+		}
+		if (PlaneShellPoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new PlaneShellPoint();
 		}
 		if (TimoPoint.class.getSimpleName().equals(continuousPModel)) {
 			cpm = new TimoPoint();

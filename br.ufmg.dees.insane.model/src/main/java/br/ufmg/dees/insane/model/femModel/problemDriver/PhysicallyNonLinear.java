@@ -73,8 +73,10 @@ public class PhysicallyNonLinear extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			matrixB.mul(matrixT);
 			IMatrix matrixC = degeneration.mountCt();
 			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -84,11 +86,7 @@ public class PhysicallyNonLinear extends Parametric {
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double coeff = e.getElmCoefficient();
 			stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			stiffnessMatrix.mul(matrixT);
-			matrixT.transpose();
-			matrixT.mul(stiffnessMatrix);
-			finalStiffnessMatrix.add(matrixT);
+			finalStiffnessMatrix.add(stiffnessMatrix);
 		}
 		return (finalStiffnessMatrix);
 	}
@@ -109,8 +107,10 @@ public class PhysicallyNonLinear extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			matrixB.mul(matrixT);
 			IMatrix matrixC = degeneration.mountCs();
 			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -120,11 +120,7 @@ public class PhysicallyNonLinear extends Parametric {
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double coeff = e.getElmCoefficient();
 			stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			stiffnessMatrix.mul(matrixT);
-			matrixT.transpose();
-			matrixT.mul(stiffnessMatrix);
-			finalStiffnessMatrix.add(matrixT);
+			finalStiffnessMatrix.add(stiffnessMatrix);
 		}
 		return (finalStiffnessMatrix);
 	}

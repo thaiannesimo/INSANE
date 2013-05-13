@@ -366,6 +366,10 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("ReissnerMindlinThinPlate")) {
 			return new ReissnerMindlinThinPlate();
 		}
+		if (s.equals("RMThinPlateSubstituteShearStrain")) {
+			return new RMThinPlateSubstituteShearStrain();
+		}
+		
 		if (s.equals("FlatShell")) {
 			FlatShell probDriver = new FlatShell();
 			probDriver.setBendingProblemDriver(new Parametric());

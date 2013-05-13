@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing an ReissnerMindlinPlatePoint analysis model.
- * @author Samir Silva
- * @since 19/09/2006, last modified October 2007
+ * @author Samir Silva, Samuel Penna, Roque Pitangueira
+ * @since 19/09/2006, last modified may 2013
  */
 public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements Serializable  {
 
@@ -60,6 +60,33 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(5, 5);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(2, 2, 1.0 / gxy);
+
+		c.setElement(3, 3, (6 / (gxz * 5)));
+		c.setElement(4, 4, (6 / (gyz * 5)));
+				
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(5, 5);
 		double ex = e.getElement(0, 0);
@@ -81,7 +108,7 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 		d.setElement(4, 4, (5 * gyz / 6));
 		return (d);
 	}
-
+		
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {

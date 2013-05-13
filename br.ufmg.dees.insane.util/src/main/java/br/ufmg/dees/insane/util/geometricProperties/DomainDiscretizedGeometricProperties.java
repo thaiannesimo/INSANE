@@ -137,7 +137,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 			g = gs.next();
 			volume += g.getVolume().getDy() * g.getVolume().getDz();
 		}
-		return (volume);
+		return volume;
 	}
 
 	/** {@inheritDoc} */
@@ -177,7 +177,14 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 	/** {@inheritDoc} */
 	
 	public double getThickness() {
-		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size() - 1)).getPoint());
+		IGeometricPoint g;
+		double thickness = 0.0;
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
+		while (gs.hasNext()) {
+			g = gs.next();
+			thickness += g.getVolume().getDz();
+		}
+		return thickness;
 	}
 
 	/** {@inheritDoc} */
