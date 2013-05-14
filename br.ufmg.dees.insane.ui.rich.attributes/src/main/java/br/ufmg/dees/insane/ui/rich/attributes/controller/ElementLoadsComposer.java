@@ -171,7 +171,8 @@ public class ElementLoadsComposer implements Composable {
 										if (values.get(g) instanceof DomainPontualLoad) {
 
 											IPoint3d vo = this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
-
+											IPoint3d v1 = this.toGlobal(new IPoint3d(0, values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
+											
 											HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
 											for (int i = 0; i < directions.size(); i++) {
@@ -310,6 +311,30 @@ public class ElementLoadsComposer implements Composable {
 												}
 												loadDraw.add(draw);
 											}
+											
+											// Axis x,y,z
+											LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
+											draw1.setRepresents(edges);
+											draw1.setOrientation(1);
+											draw1.setLabelOn(false);
+											
+											loadDraw.add(draw1);
+											
+											LoadDraw draw2 = new LoadDraw.DYA(v1, view, null, rot);
+											draw2.setRepresents(edges);
+											draw2.setOrientation(1);
+											draw2.setLabelOn(false);
+											
+											loadDraw.add(draw2);
+											
+											LoadDraw draw3 = new LoadDraw.DZA(v1, view, null, rot);
+											draw3.setRepresents(edges);
+											draw3.setOrientation(1);
+											draw3.setLabelOn(false);
+											
+											loadDraw.add(draw3);
+											
+											
 
 										} else if (values.get(g) instanceof DomainLineLoad) {
 
@@ -321,7 +346,8 @@ public class ElementLoadsComposer implements Composable {
 
 											IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
 											IPoint3d vb = new IPoint3d(values.get(g).getList().get(1).getCoord());
-
+											IPoint3d v1 = this.toGlobal(new IPoint3d(0, values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
+											
 											listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
 											listXLocal.add(va.getX());
 
@@ -478,6 +504,30 @@ public class ElementLoadsComposer implements Composable {
 
 												}
 												loadDraw.add(draw);
+												
+											}
+												
+												// Axis x,y,z
+												LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
+												draw1.setRepresents(edges);
+												draw1.setOrientation(1);
+												draw1.setLabelOn(false);
+												
+												loadDraw.add(draw1);
+												
+												LoadDraw draw2 = new LoadDraw.DYA(v1, view, null, rot);
+												draw2.setRepresents(edges);
+												draw2.setOrientation(1);
+												draw2.setLabelOn(false);
+												
+												loadDraw.add(draw2);
+												
+												LoadDraw draw3 = new LoadDraw.DZA(v1, view, null, rot);
+												draw3.setRepresents(edges);
+												draw3.setOrientation(1);
+												draw3.setLabelOn(false);
+												
+												loadDraw.add(draw3);
 
 											}
 										}
@@ -490,7 +540,7 @@ public class ElementLoadsComposer implements Composable {
 					}
 				}
 
-			}
+			
 
 		} catch (Exception e) {
 

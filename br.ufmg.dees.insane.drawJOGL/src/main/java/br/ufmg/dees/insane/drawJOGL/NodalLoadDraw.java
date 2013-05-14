@@ -79,7 +79,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -105,7 +105,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x2, y2, z2);
 
 				double x3 = this.getVo().getX() - delta / 3;
-				double y3 = this.getVo().getY() + delta / 3.1;
+				double y3 = this.getVo().getY() + delta / 10;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
 
@@ -115,7 +115,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x4, y4, z4);
 
 				double x5 = this.getVo().getX() - delta / 3;
-				double y5 = this.getVo().getY() - delta / 3.1;
+				double y5 = this.getVo().getY() - delta / 10;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
 
@@ -139,7 +139,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x2, y2, z2);
 
 				double x3 = this.getVo().getX() + delta / 3;
-				double y3 = this.getVo().getY() + delta / 3.1;
+				double y3 = this.getVo().getY() + delta / 10;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
 
@@ -149,7 +149,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x4, y4, z4);
 
 				double x5 = this.getVo().getX() + delta / 3;
-				double y5 = this.getVo().getY() - delta / 3.1;
+				double y5 = this.getVo().getY() - delta / 10;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
 
@@ -205,7 +205,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -230,7 +230,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY() - delta / 3;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
@@ -240,7 +240,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY() - delta / 3;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
@@ -264,7 +264,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY() + delta / 3;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
@@ -274,7 +274,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY() + delta / 3;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
@@ -331,7 +331,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -356,7 +356,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY();
 				double z3 = this.getVo().getZ() - delta / 3;
 				gl.glVertex3d(x3, y3, z3);
@@ -366,7 +366,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY();
 				double z5 = this.getVo().getZ() - delta / 3;
 				gl.glVertex3d(x5, y5, z5);
@@ -390,7 +390,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY();
 				double z3 = this.getVo().getZ() + delta / 3;
 				gl.glVertex3d(x3, y3, z3);
@@ -400,7 +400,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY();
 				double z5 = this.getVo().getZ() + delta / 3;
 				gl.glVertex3d(x5, y5, z5);
@@ -458,7 +458,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -485,7 +485,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x2, y2, z2);
 
 				double x3 = this.getVo().getX() + 5 * delta / 3;
-				double y3 = this.getVo().getY() + delta / 3;
+				double y3 = this.getVo().getY() + delta / 10;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
 
@@ -495,7 +495,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x4, y4, z4);
 
 				double x5 = this.getVo().getX() + 5 * delta / 3;
-				double y5 = this.getVo().getY() - delta / 3;
+				double y5 = this.getVo().getY() - delta / 10;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
 
@@ -505,7 +505,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x6, y6, z6);
 
 				double x7 = this.getVo().getX() + 4 * delta / 3;
-				double y7 = this.getVo().getY() + delta / 3;
+				double y7 = this.getVo().getY() + delta / 10;
 				double z7 = this.getVo().getZ();
 				gl.glVertex3d(x7, y7, z7);
 
@@ -515,7 +515,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x8, y8, z8);
 
 				double x9 = this.getVo().getX() + 4 * delta / 3;
-				double y9 = this.getVo().getY() - delta / 3;
+				double y9 = this.getVo().getY() - delta / 10;
 				double z9 = this.getVo().getZ();
 				gl.glVertex3d(x9, y9, z9);
 
@@ -539,7 +539,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x2, y2, z2);
 
 				double x3 = this.getVo().getX() - 5 * delta / 3;
-				double y3 = this.getVo().getY() + delta / 3;
+				double y3 = this.getVo().getY() + delta / 10;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
 
@@ -549,7 +549,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x4, y4, z4);
 
 				double x5 = this.getVo().getX() - 5 * delta / 3;
-				double y5 = this.getVo().getY() - delta / 3;
+				double y5 = this.getVo().getY() - delta / 10;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
 
@@ -559,7 +559,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x6, y6, z6);
 
 				double x7 = this.getVo().getX() - 4 * delta / 3;
-				double y7 = this.getVo().getY() + delta / 3;
+				double y7 = this.getVo().getY() + delta / 10;
 				double z7 = this.getVo().getZ();
 				gl.glVertex3d(x7, y7, z7);
 
@@ -569,7 +569,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glVertex3d(x8, y8, z8);
 
 				double x9 = this.getVo().getX() - 4 * delta / 3;
-				double y9 = this.getVo().getY() - delta / 3;
+				double y9 = this.getVo().getY() - delta / 10;
 				double z9 = this.getVo().getZ();
 				gl.glVertex3d(x9, y9, z9);
 
@@ -627,7 +627,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -653,7 +653,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY() + 5 * delta / 3;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
@@ -663,7 +663,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY() + 5 * delta / 3;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
@@ -673,7 +673,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z6 = this.getVo().getZ();
 				gl.glVertex3d(x6, y6, z6);
 
-				double x7 = this.getVo().getX() - delta / 3;
+				double x7 = this.getVo().getX() - delta / 10;
 				double y7 = this.getVo().getY() + 4 * delta / 3;
 				double z7 = this.getVo().getZ();
 				gl.glVertex3d(x7, y7, z7);
@@ -683,7 +683,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z8 = this.getVo().getZ();
 				gl.glVertex3d(x8, y8, z8);
 
-				double x9 = this.getVo().getX() + delta / 3;
+				double x9 = this.getVo().getX() + delta / 10;
 				double y9 = this.getVo().getY() + 4 * delta / 3;
 				double z9 = this.getVo().getZ();
 				gl.glVertex3d(x9, y9, z9);
@@ -707,7 +707,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ();
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY() - 5 * delta / 3;
 				double z3 = this.getVo().getZ();
 				gl.glVertex3d(x3, y3, z3);
@@ -717,7 +717,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ();
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY() - 5 * delta / 3;
 				double z5 = this.getVo().getZ();
 				gl.glVertex3d(x5, y5, z5);
@@ -727,7 +727,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z6 = this.getVo().getZ();
 				gl.glVertex3d(x6, y6, z6);
 
-				double x7 = this.getVo().getX() - delta / 3;
+				double x7 = this.getVo().getX() - delta / 10;
 				double y7 = this.getVo().getY() - 4 * delta / 3;
 				double z7 = this.getVo().getZ();
 				gl.glVertex3d(x7, y7, z7);
@@ -737,7 +737,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z8 = this.getVo().getZ();
 				gl.glVertex3d(x8, y8, z8);
 
-				double x9 = this.getVo().getX() + delta / 3;
+				double x9 = this.getVo().getX() + delta / 10;
 				double y9 = this.getVo().getY() - 4 * delta / 3;
 				double z9 = this.getVo().getZ();
 				gl.glVertex3d(x9, y9, z9);
@@ -795,7 +795,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -821,7 +821,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ() + 2 * delta;
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY();
 				double z3 = this.getVo().getZ() + 5 * delta / 3;
 				gl.glVertex3d(x3, y3, z3);
@@ -831,7 +831,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ() + 2 * delta;
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY();
 				double z5 = this.getVo().getZ() + 5 * delta / 3;
 				gl.glVertex3d(x5, y5, z5);
@@ -841,7 +841,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z6 = this.getVo().getZ() + 2 * delta;
 				gl.glVertex3d(x6, y6, z6);
 
-				double x7 = this.getVo().getX() - delta / 3;
+				double x7 = this.getVo().getX() - delta / 10;
 				double y7 = this.getVo().getY();
 				double z7 = this.getVo().getZ() + 4 * delta / 3;
 				gl.glVertex3d(x7, y7, z7);
@@ -851,7 +851,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z8 = this.getVo().getZ() + 5 * delta / 3;
 				gl.glVertex3d(x8, y8, z8);
 
-				double x9 = this.getVo().getX() + delta / 3;
+				double x9 = this.getVo().getX() + delta / 10;
 				double y9 = this.getVo().getY();
 				double z9 = this.getVo().getZ() + 4 * delta / 3;
 				gl.glVertex3d(x9, y9, z9);
@@ -875,7 +875,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z2 = this.getVo().getZ() - 2 * delta;
 				gl.glVertex3d(x2, y2, z2);
 
-				double x3 = this.getVo().getX() - delta / 3;
+				double x3 = this.getVo().getX() - delta / 10;
 				double y3 = this.getVo().getY();
 				double z3 = this.getVo().getZ() - 5 * delta / 3;
 				gl.glVertex3d(x3, y3, z3);
@@ -885,7 +885,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z4 = this.getVo().getZ() - 2 * delta;
 				gl.glVertex3d(x4, y4, z4);
 
-				double x5 = this.getVo().getX() + delta / 3;
+				double x5 = this.getVo().getX() + delta / 10;
 				double y5 = this.getVo().getY();
 				double z5 = this.getVo().getZ() - 5 * delta / 3;
 				gl.glVertex3d(x5, y5, z5);
@@ -895,7 +895,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z6 = this.getVo().getZ() - 2 * delta;
 				gl.glVertex3d(x6, y6, z6);
 
-				double x7 = this.getVo().getX() - delta / 3;
+				double x7 = this.getVo().getX() - delta / 10;
 				double y7 = this.getVo().getY();
 				double z7 = this.getVo().getZ() - 4 * delta / 3;
 				gl.glVertex3d(x7, y7, z7);
@@ -905,7 +905,7 @@ public abstract class NodalLoadDraw extends Draw {
 				double z8 = this.getVo().getZ() - 5 * delta / 3;
 				gl.glVertex3d(x8, y8, z8);
 
-				double x9 = this.getVo().getX() + delta / 3;
+				double x9 = this.getVo().getX() + delta / 10;
 				double y9 = this.getVo().getY();
 				double z9 = this.getVo().getZ() - 4 * delta / 3;
 				gl.glVertex3d(x9, y9, z9);

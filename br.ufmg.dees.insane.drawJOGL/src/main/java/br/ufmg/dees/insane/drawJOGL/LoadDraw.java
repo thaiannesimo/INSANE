@@ -83,7 +83,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -109,12 +109,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - delta / 3.1, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + delta / 3.1, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -143,12 +143,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - delta / 3.1, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + delta / 3.1, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -211,7 +211,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -238,12 +238,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - delta / 3.1, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - delta / 3.1, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - delta / 3, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -269,12 +269,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + delta / 3.1, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + delta / 3, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + delta / 3.1, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + delta / 3, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -335,7 +335,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -362,12 +362,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() - delta / 3.1);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - delta / 3);
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() - delta / 3.1);
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - delta / 3);
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -392,12 +392,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() + delta / 3.1);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + delta / 3);
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() + delta / 3.1);
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + delta / 3);
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -459,7 +459,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -485,12 +485,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 3.1, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 3.1, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -500,12 +500,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 3, this.getVo().getZ());
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 3, this.getVo().getZ());
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() + 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -534,12 +534,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 3, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 3, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() - 5 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -549,12 +549,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 3, this.getVo().getZ());
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 3, this.getVo().getZ());
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() - 4 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -620,7 +620,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -646,12 +646,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 5 * delta / 3, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -661,12 +661,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() + 4 * delta / 3, this.getVo().getZ());
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -696,12 +696,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 5 * delta / 3, this.getVo().getZ());
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -711,12 +711,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() - 4 * delta / 3, this.getVo().getZ());
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -783,7 +783,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(this.getWidth());
+			gl.glLineWidth(0.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -808,12 +808,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + 5 * delta / 3);
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -823,12 +823,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() + 4 * delta / 3);
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -857,12 +857,12 @@ public abstract class LoadDraw extends Draw {
 				p2 = rotate(p2);
 				p2 = translateBack(p2);
 
-				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
+				IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
 				p3 = translate(p3);
 				p3 = rotate(p3);
 				p3 = translateBack(p3);
 
-				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
+				IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - 5 * delta / 3);
 				p4 = translate(p4);
 				p4 = rotate(p4);
 				p4 = translateBack(p4);
@@ -872,12 +872,12 @@ public abstract class LoadDraw extends Draw {
 				p5 = rotate(p5);
 				p5 = translateBack(p5);
 
-				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 3, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
+				IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
 				p6 = translate(p6);
 				p6 = rotate(p6);
 				p6 = translateBack(p6);
 
-				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 3, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
+				IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() - 4 * delta / 3);
 				p7 = translate(p7);
 				p7 = rotate(p7);
 				p7 = translateBack(p7);
@@ -907,6 +907,290 @@ public abstract class LoadDraw extends Draw {
 			}
 		}
 	}
+		
+		/**
+		 * Inner class DXA.
+		 */
+		public static class DXA extends LoadDraw {
+
+			/**
+			 * Constructor.
+			 * @param vo vo
+			 * @param view view
+			 * @param represents represents
+			 * @param m the matrix
+			 */
+			public DXA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+				this.setVo(vo);
+				this.setView(view);
+				this.setRepresents(represents);
+				this.setColor(Color.BLUE);
+				this.setM(m);
+				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+
+			}
+
+			/** {@inheritDoc} */
+			@Override
+			public void draw(GL gl) {
+				double delta = this.getDelta();
+				
+				if (isBlend()) {
+					gl.glEnable(GL.GL_BLEND);
+					gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+					gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+				} else {
+					gl.glEnable(GL.GL_DEPTH_TEST);
+				}
+
+				gl.glLineWidth(this.getWidth());
+				gl.glBegin(GL.GL_LINES);
+
+				if (isBlend()) {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+				} else {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor3f(colors[0], colors[1], colors[2]);
+				}
+
+			
+				// Draw Arrows
+				
+					IPoint3d p1 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY(), this.getVo().getZ());
+					p1 = translate(p1);
+					p1 = rotate(p1);
+					p1 = translateBack(p1);
+
+					IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+					p2 = translate(p2);
+					p2 = rotate(p2);
+					p2 = translateBack(p2);
+
+					IPoint3d p3 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() + delta / 10, this.getVo().getZ());
+					p3 = translate(p3);
+					p3 = rotate(p3);
+					p3 = translateBack(p3);
+
+					IPoint3d p4 = new IPoint3d(this.getVo().getX() + 2 * delta / 3, this.getVo().getY() - delta / 10, this.getVo().getZ());
+					p4 = translate(p4);
+					p4 = rotate(p4);
+					p4 = translateBack(p4);
+
+					
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+
+					
+					gl.glEnd();
+					
+
+				
+				gl.glLineWidth(1.0f);
+
+				if (isBlend()) {
+					gl.glDisable(GL.GL_BLEND);
+				} else {
+					gl.glDisable(GL.GL_DEPTH_TEST);
+
+					gl.glDisable(GL.GL_LINE_STIPPLE);
+				}
+			}
+		}
+
+		/**
+		 * Inner class DYA.
+		 */
+		public static class DYA extends LoadDraw {
+
+			/**
+			 * Constructor.
+			 * 
+			 * @param vo vo
+			 * @param view view
+			 * @param m the Matrix m
+			 * @param represents represents
+			 */
+			public DYA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+				this.setVo(vo);
+				this.setView(view);
+				this.setRepresents(represents);
+				this.setColor(Color.RED);
+				this.setM(m);
+				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			}
+
+			/** {@inheritDoc} */
+			@Override
+			public void draw(GL gl) {
+				double delta = this.getDelta();
+
+				if (isBlend()) {
+					gl.glEnable(GL.GL_BLEND);
+					gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+					gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+				} else {
+					gl.glEnable(GL.GL_DEPTH_TEST);
+				}
+
+				gl.glLineWidth(this.getWidth());
+				gl.glBegin(GL.GL_LINES);
+
+				if (isBlend()) {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+				} else {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor3f(colors[0], colors[1], colors[2]);
+				}
+
+
+				// Draw Arrows
+				
+					IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta, this.getVo().getZ());
+					p1 = translate(p1);
+					p1 = rotate(p1);
+					p1 = translateBack(p1);
+
+					IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+					p2 = translate(p2);
+					p2 = rotate(p2);
+					p2 = translateBack(p2);
+
+					IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY() +  2 * delta / 3, this.getVo().getZ());
+					p3 = translate(p3);
+					p3 = rotate(p3);
+					p3 = translateBack(p3);
+
+					IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY() + 2 * delta / 3, this.getVo().getZ());
+					p4 = translate(p4);
+					p4 = rotate(p4);
+					p4 = translateBack(p4);
+
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+
+					gl.glEnd();
+
+				
+				gl.glLineWidth(1.0f);
+
+				if (isBlend()) {
+					gl.glDisable(GL.GL_BLEND);
+				} else {
+					gl.glDisable(GL.GL_DEPTH_TEST);
+
+					gl.glDisable(GL.GL_LINE_STIPPLE);
+				}
+			}
+		}
+
+		/**
+		 * Inner class DZA.
+		 */
+		public static class DZA extends LoadDraw {
+
+			/**
+			 * Constructor.
+			 * 
+			 * @param vo vo
+			 * @param view view
+			 * @param m the Matrix m
+			 * @param represents represents
+			 */
+			public DZA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+				this.setVo(vo);
+				this.setView(view);
+				this.setRepresents(represents);
+				this.setColor(Color.GREEN);
+				this.setM(m);
+				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			}
+
+			/** {@inheritDoc} */
+			@Override
+			public void draw(GL gl) {
+				double delta = this.getDelta();
+
+				if (isBlend()) {
+					gl.glEnable(GL.GL_BLEND);
+					gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+					gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+				} else {
+					gl.glEnable(GL.GL_DEPTH_TEST);
+				}
+
+				gl.glLineWidth(this.getWidth());
+				gl.glBegin(GL.GL_LINES);
+
+				if (isBlend()) {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+				} else {
+					float[] colors = new float[3];
+					this.getColor().getRGBColorComponents(colors);
+					gl.glColor3f(colors[0], colors[1], colors[2]);
+				}
+
+		
+				// Draw Arrows
+				
+					IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + delta);
+					p1 = translate(p1);
+					p1 = rotate(p1);
+					p1 = translateBack(p1);
+
+					IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+					p2 = translate(p2);
+					p2 = rotate(p2);
+					p2 = translateBack(p2);
+
+					IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta / 10, this.getVo().getY(), this.getVo().getZ() +  2 * delta / 3);
+					p3 = translate(p3);
+					p3 = rotate(p3);
+					p3 = translateBack(p3);
+
+					IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 10, this.getVo().getY(), this.getVo().getZ() + 2 * delta / 3);
+					p4 = translate(p4);
+					p4 = rotate(p4);
+					p4 = translateBack(p4);
+
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+					gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+					gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+
+					gl.glEnd();
+
+				gl.glLineWidth(1.0f);
+
+				if (isBlend()) {
+					gl.glDisable(GL.GL_BLEND);
+				} else {
+					gl.glDisable(GL.GL_DEPTH_TEST);
+
+					gl.glDisable(GL.GL_LINE_STIPPLE);
+				}
+			}
+		}
+		
+	
+
 
 	/**
 	 * @return 0
