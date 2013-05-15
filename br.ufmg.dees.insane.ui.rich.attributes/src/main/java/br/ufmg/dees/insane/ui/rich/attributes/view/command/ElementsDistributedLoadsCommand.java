@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingElementsDistrib
  */
 public class ElementsDistributedLoadsCommand implements Command, Cloneable {
 
-	private /*General*/InternalInterfaceAttributes	intFrame;
+	private InternalInterfaceAttributes	intFrame;
 	private AttributesController		controller;
 	private ArrayList<Edge>			selected;
 
@@ -51,7 +51,7 @@ public class ElementsDistributedLoadsCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public ElementsDistributedLoadsCommand(/*General*/InternalInterfaceAttributes parent) {
+	public ElementsDistributedLoadsCommand(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 	}
 

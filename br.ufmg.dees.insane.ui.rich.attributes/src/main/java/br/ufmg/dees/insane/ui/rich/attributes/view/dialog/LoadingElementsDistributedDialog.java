@@ -113,7 +113,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 	 * @param parent The InternalInterfaceAttributes
 	 * @param edgeList ArrayList of edges
 	 */
-	public LoadingElementsDistributedDialog(/* General */InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
+	public LoadingElementsDistributedDialog(InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();
@@ -566,8 +566,9 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 
 			try {
 				boolean control = false;
+
 				for (int i = 0; i < edgeList.size(); i++) {
-					if (edgeList.get(0).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(0).getLength() >= Double.parseDouble(fieldDistB.getText())) {
+					if (edgeList.get(i).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(i).getLength() >= Double.parseDouble(fieldDistB.getText())) {
 						control = true;
 					} else {
 						control = false;
@@ -577,7 +578,53 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 
 				if (control) {
 
-					for (int i = 0; i < edgeList.size(); i++) {
+					if (edgeList.size() > 1) {
+						for (int i = 0; i < edgeList.size(); i++) {
+							ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
+
+							DoublePointValues valuesA = new DoublePointValues();
+							DoublePointValues valuesB = new DoublePointValues();
+							for (int k = 0; k < leftList.size(); k++) {
+								valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
+								valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
+								((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
+								((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
+							}
+
+							// Point Load A
+							PointLoad plA = new PointLoad();
+							plA.setLoad(valuesA);
+							plA.setCoord(0.0, 0.0, 0.0);
+							pl.add(plA);
+
+							// Point Load B
+							PointLoad plB = new PointLoad();
+							plB.setLoad(valuesB);
+							plB.setCoord(edgeList.get(i).getLength(), 0.0, 0.0);
+							pl.add(plB);
+
+							// Creating the line load
+							DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
+							load.setList(pl);
+							load.setId((String) lineLoads.getSelectedItem());
+
+							try {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
+							} catch (NullPointerException n) {
+								try {
+									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+								} catch (Exception f) {
+									ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+									loads.add(load);
+									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+								}
+
+							}
+						}
+
+						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+					} else {
 						ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 
 						DoublePointValues valuesA = new DoublePointValues();
@@ -607,14 +654,14 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 						load.setId((String) lineLoads.getSelectedItem());
 
 						try {
-							this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(0).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
 						} catch (NullPointerException n) {
 							try {
-								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(0).getId()).add(load);
 							} catch (Exception f) {
 								ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
 								loads.add(load);
-								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(0).getId(), loads);
 							}
 
 						}

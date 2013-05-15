@@ -361,6 +361,13 @@ public class ElementLoadsComposer implements Composable {
 												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
 												listVo.add(vo);
 											}
+											
+											for (int i = 1; i <= size; i++) {
+												IPoint3d vLocal = new IPoint3d(vb.getX(), va.getY(), va.getZ());
+												listXLocal.add(vLocal.getX());
+												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
+												listVo.add(vo);
+											}
 
 											HashMap<String, Double> vdMapA = new HashMap<String, Double>();
 											HashMap<String, Double> vdMapB = new HashMap<String, Double>();

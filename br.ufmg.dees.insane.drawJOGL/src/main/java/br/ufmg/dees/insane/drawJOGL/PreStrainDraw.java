@@ -710,10 +710,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - 1.5 * delta / 2), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0)), false);
 
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  - delta / 20.0), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() + delta / 1200.0), false);
-
 			Color color = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
@@ -740,15 +736,7 @@ public abstract class PreStrainDraw extends Draw {
 			}
 						
 			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
-			gl.glEnd();
-			gl.glFlush();
+			gl.glFlush();			
 			gl.glLineWidth(1.0f);
 			
 		}
@@ -793,10 +781,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + 1.5 * delta / 2), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0)), false);
 
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  + delta / 20.0), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() - delta / 1200.0), false);
-
 			Color color = new Color(0.25f, 0.25f, 0.70f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
@@ -822,14 +806,6 @@ public abstract class PreStrainDraw extends Draw {
 				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 			}
 						
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 			gl.glEnd();
 			gl.glFlush();
 			gl.glLineWidth(1.0f);	
@@ -874,10 +850,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY(), vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0)), false);
-
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX() - delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX() + delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0), false);
 			
 			Color color = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors = new float[3];
@@ -905,15 +877,7 @@ public abstract class PreStrainDraw extends Draw {
 			}
 						
 			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
-			gl.glEnd();
-			gl.glFlush();
+			gl.glFlush();		
 			gl.glLineWidth(1.0f);
 		}
 
@@ -956,10 +920,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() , vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0)), false);
-
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX() + delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX() - delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0), false);
 						
 			Color color = new Color(0.70f, 0.25f, 0.25f);
 			float[] colors = new float[3];
@@ -986,14 +946,6 @@ public abstract class PreStrainDraw extends Draw {
 				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 			}
 						
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 			gl.glEnd();
 			gl.glFlush();
 			gl.glLineWidth(1.0f);
@@ -1040,11 +992,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ()), false);
 
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX() + delta / 20.0, p3.getY() - delta / 20.0, vo.getZ()), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX() - delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ()), false);
-					
-						
 			Color color = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
@@ -1070,14 +1017,6 @@ public abstract class PreStrainDraw extends Draw {
 				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 			}
 						
-			gl.glEnd();
-			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 			gl.glEnd();
 			gl.glFlush();
 			gl.glLineWidth(1.0f);
@@ -1123,10 +1062,6 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
 			IPoint3d p1 = this.toGlobalI(new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 			IPoint3d p2 = this.toGlobalI(new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ()), false);
-
-			IPoint3d p3 = plist.get(plist.size() - 1);
-			IPoint3d p4 = this.toGlobalI(new IPoint3d(p3.getX() - delta / 20.0, p3.getY() - delta / 20.0, vo.getZ()), false);
-			IPoint3d p5 = this.toGlobalI(new IPoint3d(p3.getX() + delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ()), false);
 						
 			Color color = new Color(0.25f, 0.70f, 0.25f);
 			float[] colors = new float[3];
@@ -1155,15 +1090,6 @@ public abstract class PreStrainDraw extends Draw {
 						
 			gl.glEnd();
 			gl.glFlush();
-			
-			gl.glBegin(GL.GL_LINE_STRIP);
-			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
-			gl.glEnd();
-			gl.glFlush();
-			
 			gl.glLineWidth(1.0f);
 		}
 	}
@@ -1830,10 +1756,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - 1.5 * delta / 2), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0)), false);
 
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = this.toGlobalF(new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  - delta / 20.0), false);
-				IPoint3d p5 = this.toGlobalF(new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() + delta / 1200.0), false);
-
 				Color color = new Color(0.25f, 0.25f, 0.70f);
 				float[] colors = new float[3];
 				color.getRGBColorComponents(colors);
@@ -1859,14 +1781,6 @@ public abstract class PreStrainDraw extends Draw {
 					gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 				}
 							
-				gl.glEnd();
-				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 				gl.glEnd();
 				gl.glFlush();
 				gl.glLineWidth(1.0f);
@@ -1913,10 +1827,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ() + 1.5 * delta / 2), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0)), false);
 
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = this.toGlobalF(new IPoint3d(p3.getX(), p3.getY() - delta / 20.0, p3.getZ()  + delta / 20.0), false);
-				IPoint3d p5 = this.toGlobalF(new IPoint3d(p3.getX(), p3.getY() - delta / 15.0, p3.getZ() - delta / 1200.0), false);
-
 				Color color = new Color(0.25f, 0.25f, 0.70f);
 				float[] colors = new float[3];
 				color.getRGBColorComponents(colors);
@@ -1942,14 +1852,6 @@ public abstract class PreStrainDraw extends Draw {
 					gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 				}
 							
-				gl.glEnd();
-				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 				gl.glEnd();
 				gl.glFlush();
 				gl.glLineWidth(1.0f);	
@@ -1995,10 +1897,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY(), vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0)), false);
 
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = this.toGlobalF(new IPoint3d(p3.getX() - delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0), false);
-				IPoint3d p5 = this.toGlobalF(new IPoint3d(p3.getX() + delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0), false);
-				
 				Color color = new Color(0.70f, 0.25f, 0.25f);
 				float[] colors = new float[3];
 				color.getRGBColorComponents(colors);
@@ -2024,14 +1922,6 @@ public abstract class PreStrainDraw extends Draw {
 					gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 				}
 							
-				gl.glEnd();
-				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 				gl.glEnd();
 				gl.glFlush();
 				gl.glLineWidth(1.0f);
@@ -2076,10 +1966,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() , vo.getZ() - 1.5 * delta / 2 * Math.sin(Math.PI / 8.0)), false);
-
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = this.toGlobalF(new IPoint3d(p3.getX() + delta / 20.0, p3.getY() , p3.getZ() + delta / 20.0), false);
-				IPoint3d p5 = this.toGlobalF(new IPoint3d(p3.getX() - delta / 1200.0, p3.getY(), p3.getZ() + delta / 15.0), false);
 							
 				Color color = new Color(0.70f, 0.25f, 0.25f);
 				float[] colors = new float[3];
@@ -2106,14 +1992,6 @@ public abstract class PreStrainDraw extends Draw {
 					gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 				}
 							
-				gl.glEnd();
-				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 				gl.glEnd();
 				gl.glFlush();
 				gl.glLineWidth(1.0f);
@@ -2160,11 +2038,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() + 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ()), false);
 
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = new IPoint3d(p3.getX() + delta / 20.0, p3.getY() - delta / 20.0, vo.getZ());
-				IPoint3d p5 = new IPoint3d(p3.getX() - delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ());
-						
-							
 				Color color = new Color(0.25f, 0.70f, 0.25f);
 				float[] colors = new float[3];
 				color.getRGBColorComponents(colors);
@@ -2190,14 +2063,6 @@ public abstract class PreStrainDraw extends Draw {
 					gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
 				}
 							
-				gl.glEnd();
-				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
 				gl.glEnd();
 				gl.glFlush();
 				gl.glLineWidth(1.0f);
@@ -2244,10 +2109,6 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d p1 = this.toGlobalF(new IPoint3d(vo.getX() - 1.5 * delta / 2, vo.getY(), vo.getZ()), false);
 				IPoint3d p2 = this.toGlobalF(new IPoint3d(vo.getX() - 1.5 * delta / 2 * Math.cos(Math.PI / 8.0), vo.getY() + 1.5 * delta / 2 * Math.sin(Math.PI / 8.0), vo.getZ()), false);
 
-				IPoint3d p3 = plist.get(plist.size() - 1);
-				IPoint3d p4 = this.toGlobalF(new IPoint3d(p3.getX() - delta / 20.0, p3.getY() - delta / 20.0, vo.getZ()), false);
-				IPoint3d p5 = this.toGlobalF(new IPoint3d(p3.getX() + delta / 1200.0, p3.getY() - delta / 15.0, vo.getZ()), false);
-							
 				Color color = new Color(0.25f, 0.70f, 0.25f);
 				float[] colors = new float[3];
 				color.getRGBColorComponents(colors);
@@ -2275,15 +2136,6 @@ public abstract class PreStrainDraw extends Draw {
 							
 				gl.glEnd();
 				gl.glFlush();
-				
-				gl.glBegin(GL.GL_LINE_STRIP);
-				gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
-				gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-				gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-				gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
-				gl.glEnd();
-				gl.glFlush();
-				
 				gl.glLineWidth(1.0f);
 			}
 
