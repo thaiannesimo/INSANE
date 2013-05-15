@@ -403,7 +403,7 @@ public class DrawBuildUpPrattTrussDialog extends JDialog implements ActionListen
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("PrattTruss");
+		combinable.setAnalysisModel("PlaneTruss");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();

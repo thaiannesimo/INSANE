@@ -402,7 +402,7 @@ public class DrawBuildUpHoweTrussDialog extends JDialog implements ActionListene
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("HoweTruss");
+		combinable.setAnalysisModel("PlaneTruss");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();

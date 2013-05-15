@@ -412,7 +412,7 @@ public class DrawBuildUpRPrattTrussDialog extends JDialog implements ActionListe
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("RPrattTruss");
+		combinable.setAnalysisModel("PlaneTruss");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();

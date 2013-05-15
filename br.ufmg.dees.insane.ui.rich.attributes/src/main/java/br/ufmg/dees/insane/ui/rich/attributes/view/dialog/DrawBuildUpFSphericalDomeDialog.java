@@ -586,7 +586,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("FSphericalDome");
+		combinable.setAnalysisModel("SpacePlaneFrame");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();
