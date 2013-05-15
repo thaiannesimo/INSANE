@@ -454,7 +454,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("SpacePlaneFrame");
+		combinable.setAnalysisModel("SpaceFrame");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();
