@@ -54,6 +54,45 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
 		return l;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getMaterialDirectionMatrix(double angle) {
+
+		// .................[  c*c     s*s      s*c     0  0  ]
+		// .................[  s*s     c*c     -s*c     0  0  ]
+		// transformation = [ -2*s*c  2*s*c   c*c-s*s   0  0  ]
+		// .................[   0       0       0       1  0  ]
+		// .................[   0       0       0       0  1  ]
+
+		double c = Math.cos(angle);
+		double s = Math.sin(angle);
+
+		if (Math.abs(c) < ContinuousPointModel.ZERO) {
+			c = 0.0;
+		}
+		if (Math.abs(s) < ContinuousPointModel.ZERO) {
+			s = 0.0;
+		}
+
+		IMatrix te = new IMatrix(5, 5);
+		te.setElement(0, 0, c * c);
+		te.setElement(0, 1, s * s);
+		te.setElement(0, 2, s * c);
+
+		te.setElement(1, 0, s * s);
+		te.setElement(1, 1, c * c);
+		te.setElement(1, 2, -s * c);
+
+		te.setElement(2, 0, -2 * c * s);
+		te.setElement(2, 1, 2 * c * s);
+		te.setElement(2, 2, c * c - s * s);
+		
+		te.setElement(3, 3, 1.0);
+		te.setElement(4, 4, 1.0);
+
+		return te;
+	}
+	
 	/**
 	 * @param v The vector with all variables.
 	 * @return The vector with the current variables.

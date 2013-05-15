@@ -49,15 +49,13 @@ public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Ser
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix l = new IMatrix(5, 8);
+		IMatrix l = new IMatrix(3, 6);
 		l.setElement(0, 0, 1.0);
 		l.setElement(1, 1, 1.0);
 		l.setElement(2, 2, 1.0);
 		l.setElement(0, 3, c.getElement(2, 0));
 		l.setElement(1, 4, c.getElement(2, 0));
 		l.setElement(2, 5, c.getElement(2, 0));
-		l.setElement(3, 6, 1.0);
-		l.setElement(4, 7, 1.0);
 		return l;
 	}
 	

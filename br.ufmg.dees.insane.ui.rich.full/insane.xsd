@@ -905,6 +905,7 @@
     		<xs:complexType>
         		<xs:all>
             		<xs:element minOccurs="0" ref="PointMaterial"/>
+			<xs:element minOccurs="0" ref="Angle"/>
             		<xs:element minOccurs="0" ref="PointAnalysisModel"/>
             		<xs:element minOccurs="0" ref="PointConstitutiveModel"/>
             		<xs:element minOccurs="0" ref="Area"/>

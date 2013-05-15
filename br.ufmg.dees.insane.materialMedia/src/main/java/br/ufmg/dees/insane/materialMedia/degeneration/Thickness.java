@@ -63,9 +63,15 @@ public class Thickness extends Degeneration {
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			IVector strains = this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS));
+			IVector strainsL = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle()).mul(strains);
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strainsL);
 			IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
+			IMatrix transform = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle());
+			aux4.mul(transform);
+			transform.transpose();
+			transform.mul(aux4);
 			aux.add(aux4);
 		}
 		return aux;
@@ -80,6 +86,10 @@ public class Thickness extends Degeneration {
 			MaterialPoint mpt = mps.next();
 			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			aux4.setScale(mpt.getVolume().getDz());
+			IMatrix transform = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle());
+			aux4.mul(transform);
+			transform.transpose();
+			transform.mul(aux4);
 			aux.add(aux4);
 		}
 		return aux;
@@ -94,6 +104,10 @@ public class Thickness extends Degeneration {
 			MaterialPoint mpt = mps.next();
 			IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
+			IMatrix transform = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle());
+			aux4.mul(transform);
+			transform.transpose();
+			transform.mul(aux4);
 			aux.add(aux4);
 		}
 		return aux;
@@ -108,9 +122,10 @@ public class Thickness extends Degeneration {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
 			IVector strains = this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS));
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
+			IVector strainsL = mpt.getContinuousPointModel().getMaterialDirectionMatrix(mpt.getAngle()).mul(strains);
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strainsL);
 			if (mpt.getCm() instanceof UnifiedConstitutiveModel) {
-				((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strains, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+				((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strainsL, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			}
 		}
 		IMatrix aux = this.mountCs();
@@ -128,11 +143,11 @@ public class Thickness extends Degeneration {
 	public GeometricProperties getGeometricProperties() {
 		PrescribedGeometricProperties gp = new PrescribedGeometricProperties();
 		ArrayList<Double> properties = new ArrayList<Double>();
-		properties.add(0,1.0);
-		properties.add(1,1.0);
-		properties.add(2,1.0);
-		properties.add(3,1.0);
-		properties.add(4,1.0);
+		properties.add(0, 1.0);
+		properties.add(1, 1.0);
+		properties.add(2, 1.0);
+		properties.add(3, 1.0);
+		properties.add(4, 1.0);
 		gp.setProperties(properties);
 		return gp;
 	}

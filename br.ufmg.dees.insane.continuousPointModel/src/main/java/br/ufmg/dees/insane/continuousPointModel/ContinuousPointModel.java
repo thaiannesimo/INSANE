@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  */
 public abstract class ContinuousPointModel {
 
+	protected static final double ZERO = 0.000000001;
+	
 	/**
 	 * Obtains the matrix that transform the state variable to internal variable.
 	 * 
@@ -71,6 +73,16 @@ public abstract class ContinuousPointModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
+	/**
+	 * @param angle material direction.
+	 * @return the transformation matrix
+	 */
+	public IMatrix getMaterialDirectionMatrix(double angle)  {
+		IMatrix transformation = new IMatrix(this.getNumberOfInternalVariables(), this.getNumberOfInternalVariables());
+		transformation.setIdentity();
+		return transformation;
+	}
+	
 	/**
 	 * Modifies the internal variable operator accordingly the material properties.
 	 * 
@@ -225,8 +237,11 @@ public abstract class ContinuousPointModel {
 		if (ReissnerMindlinPlatePoint.class.getSimpleName().equals(continuousPModel)) {
 			cpm = new ReissnerMindlinPlatePoint();
 		}
-		if (PlaneShellPoint.class.getSimpleName().equals(continuousPModel)) {
-			cpm = new PlaneShellPoint();
+		if (ReissnerMindlinPlaneShellPoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new ReissnerMindlinPlaneShellPoint();
+		}
+		if (KirchhoffPlaneShellPoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new KirchhoffPlaneShellPoint();
 		}
 		if (TimoPoint.class.getSimpleName().equals(continuousPModel)) {
 			cpm = new TimoPoint();

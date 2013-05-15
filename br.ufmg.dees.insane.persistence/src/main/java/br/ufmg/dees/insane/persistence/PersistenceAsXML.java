@@ -64,7 +64,6 @@ import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
@@ -78,7 +77,6 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
-import br.ufmg.dees.insane.continuousPointModel.PlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
@@ -106,7 +104,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
-import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
@@ -3400,13 +3397,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							CrossSection csdg = new CrossSection();
 							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
-							if(this.model.getGlobalAnalysisModel() instanceof  PlaneShell){
-								PlaneShellThickness csdg = new PlaneShellThickness();
-								dg = csdg;
-							} else {
-								Thickness csdg = new Thickness();
-								dg = csdg;
-							}
+							Thickness csdg = new Thickness();
+							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
 							PrescribedDegeneration xFEMpdg = new XFEMPrescribedDegeneration();
 							dg = xFEMpdg;
@@ -3526,16 +3518,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										}
 									} else if (text.equals("ReissnerMindlinPlaneShellPoint")) {
 										if (model.getContinuousPointModel(text) == null) {
-											cpm = new PlaneShellPoint();
-											((PlaneShellPoint) cpm).setBendingPointModel(new ReissnerMindlinPlaneShellPoint());
-											((PlaneShellPoint) cpm).setMembranePointModel(new MembranePoint());
+											cpm = new ReissnerMindlinPlaneShellPoint();
 											model.add(cpm);
 										}
 									} else if (text.equals("KirchhoffPlaneShellPoint")) {
 										if (model.getContinuousPointModel(text) == null) {
-											cpm = new PlaneShellPoint();
-											((PlaneShellPoint) cpm).setBendingPointModel(new KirchhoffPlaneShellPoint());
-											((PlaneShellPoint) cpm).setMembranePointModel(new MembranePoint());
+											cpm = new KirchhoffPlaneShellPoint();
 											model.add(cpm);
 										}
 									} else {
@@ -3551,6 +3539,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									degenerationPoint.setMaterial(model.getMaterial(text));
 								} // end of Read "<PointMaterial ...>"
 
+								// Read "<Angle ...>"
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Angle"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									degenerationPoint.setAngle(Double.parseDouble(text));
+								} // end of Read "<Angle ...>"
+								
 								// Read "<Area ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
 								if (!(xmlElement == null)) {

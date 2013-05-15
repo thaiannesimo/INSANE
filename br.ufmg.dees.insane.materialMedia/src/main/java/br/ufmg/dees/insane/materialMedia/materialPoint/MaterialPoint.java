@@ -64,6 +64,9 @@ public class MaterialPoint implements Cloneable, Serializable {
 
 	/** The Volume of this MaterialPoint. */
 	private IVolume volume;
+	
+	/** The angle of orientation of this MaterialPoint. */
+	private double angle = 0.0;
 
 	/** The map with constitutive variables of this MaterialPoint. */
 	private HashMap<Object, Object> constitutiveVariables;
@@ -79,6 +82,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 	public MaterialPoint(IPoint3d p) {
 		this.point = p;
 		this.volume = new IVolume();
+		this.angle = 0.0;
 	}
 
 	/**
@@ -91,6 +95,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.point = p;
 		this.cm = constm;
 		this.volume = new IVolume();
+		this.angle = 0.0;
 	}
 
 	/**
@@ -105,6 +110,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.cm = constm;
 		this.material = mat;
 		this.volume = new IVolume();
+		this.angle = 0.0;
 	}
 
 	/**
@@ -121,6 +127,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.material = mat;
 		this.continuousPointModel = cpm;
 		this.volume = new IVolume();
+		this.angle = 0.0;
 	}
 
 	/**
@@ -133,6 +140,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 	public MaterialPoint(IPoint3d p, double d1, double d2) {
 		this.point = p;
 		this.setArea(d1, d2);
+		this.angle = 0.0;
 	}
 
 	/**
@@ -147,6 +155,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.point = p;
 		this.cm = constm;
 		this.setArea(d1, d2);
+		this.angle = 0.0;
 	}
 
 	/**
@@ -163,6 +172,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.cm = constm;
 		this.setArea(d1, d2);
 		this.material = mat;
+		this.angle = 0.0;
 	}
 
 	/**
@@ -181,11 +191,13 @@ public class MaterialPoint implements Cloneable, Serializable {
 		this.setArea(d1, d2);
 		this.material = mat;
 		this.continuousPointModel = cpm;
+		this.angle = 0.0;
 	}
 
 	/** Constructs a MaterialPoint without fields. */
 	public MaterialPoint() {
 		this.volume = new IVolume();
+		this.angle = 0.0;
 	}
 
 	/**
@@ -473,6 +485,7 @@ public class MaterialPoint implements Cloneable, Serializable {
 		mp.cm = this.cm;
 		mp.continuousPointModel = this.continuousPointModel;
 		mp.volume = this.volume;
+		mp.angle = this.angle;
 		return mp;
 	}
 
@@ -499,5 +512,19 @@ public class MaterialPoint implements Cloneable, Serializable {
 	 */
 	public HashMap<Object, Object> getPreviousVariables() {
 		return previousVariables;
+	}
+
+	/**
+	 * @return the angle of material point direction
+	 */
+	public double getAngle() {
+		return angle;
+	}
+
+	/**
+	 * @param angle the to set
+	 */
+	public void setAngle(double angle) {
+		this.angle = angle;
 	}
 }
