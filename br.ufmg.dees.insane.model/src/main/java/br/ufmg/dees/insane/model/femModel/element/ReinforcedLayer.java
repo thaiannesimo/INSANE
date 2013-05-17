@@ -522,6 +522,5 @@ public class ReinforcedLayer extends Layer {
 		return (elmNodeStateVariables);
 	}	
 
-	
 }
 

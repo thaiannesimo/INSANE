@@ -542,6 +542,8 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			IVector layerDispl = new IVector(layer.getStateVariables(gNOfDOF));
 			IVector parentDispl = new IVector(this.getParentStateVariables());
 			IVector displ = new IVector(layerDispl.getSize() + parentDispl.getSize());
+			displ.add(parentDispl, 0);
+			displ.add(layerDispl, parentDispl.getSize());
 			
 			CompositeQuadrilateral analysisModel = (CompositeQuadrilateral) (this.getAnalysisModel());
 			IMatrix parentCn = this.getParentCartesianNodalCoordsMatrix();
@@ -809,6 +811,30 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			bondStress.setColumn(i, this.getPointDualInternalVariablesOfBond(aNodeNatCoord, id));
 		}
 		return bondStress;
+	}
+	
+	/** 
+	 * Returns the Dual Internal Variables in a degeneration of layer.
+	 * @param dg The degeneration.
+	 * @param i id of layer
+	 * @return The IVector containing the Dual Internal Variables in a material point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getDegenerationDualInternalVariablesofLayer(Degeneration dg, int i) throws Exception {
+		
+		return dg.mountDualInternalVariableVector(this.getPointInternalVariablesOfLayer(dg, i));
+	}
+
+	/** 
+	 * Returns the Dual Internal Variables in a degeneration of bond.
+	 * @param dg The degeneration.
+	 *  * @param i id of layer
+	 * @return The IVector containing the Dual Internal Variables in a material point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getDegenerationDualInternalVariablesofBond(Degeneration dg, int i) throws Exception {
+		
+		return dg.mountDualInternalVariableVector(this.getPointInternalVariablesOfBond(dg, i));
 	}
 	
 	}

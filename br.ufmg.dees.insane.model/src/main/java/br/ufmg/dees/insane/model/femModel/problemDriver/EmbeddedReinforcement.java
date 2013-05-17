@@ -571,7 +571,7 @@ public class EmbeddedReinforcement extends Parametric {
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, i);
 			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir).transpose3();
-			IVector steelStress = el.getPointInternalVariablesOfLayer(embeddedDegeneration, i);
+			IVector steelStress = el.getDegenerationDualInternalVariablesofLayer(embeddedDegeneration, i);
 			
 			double weight = embeddedDegeneration.getRepresentation().getWeight();
 			double j = 1 / el.getLayerTransformation(embeddedNaturalCoords, i);
@@ -615,8 +615,9 @@ public class EmbeddedReinforcement extends Parametric {
 			shapeFunctionLinha.setRow(0, shapeFunction);
 			IMatrix d = embeddedShape.getDerivedShapeFunction(naturalCoords, cN);
 			IMatrix bB = analysisModel.getBondInternalVariablesOperator(d, cN, bonAm).transpose3();
-			IVector steelStress = el.getPointInternalVariablesOfLayer(embeddedDegeneration, i);
-			IVector bondStress = el.getPointInternalVariablesOfBond(bondDegeneration, i);
+			
+			IVector steelStress = el.getDegenerationDualInternalVariablesofLayer(embeddedDegeneration, i);
+			IVector bondStress = el.getDegenerationDualInternalVariablesofBond(bondDegeneration, i);
 
 			double oS = bondDegeneration.getGeometricProperties().getArea();
 			double aS = embeddedDegeneration.getGeometricProperties().getArea();
@@ -688,13 +689,14 @@ public class EmbeddedReinforcement extends Parametric {
 
 		// alocação dos valores refentes ao elemento mãe
 		for (int i = 0; i < el.getLayers().size(); i++) {
-			internalForce.add(this.getQs(el, i), 0);
+			internalForce.add(this.getQs(el, i).scale2(-1), 0);
 		}
 
 		int j = nDOFParent;
 		// Alocando os valores referentes as camadas de armadura
 		for (int i = 0; i < el.getLayers().size(); i++) {
-			internalForce.add(this.getQb(el, i), j);
+			IVector aux = (this.getQb(el, i).scale2(-1));
+			internalForce.add2(aux, j);
 			j = j + el.getLayerNDOF();
 		}
 

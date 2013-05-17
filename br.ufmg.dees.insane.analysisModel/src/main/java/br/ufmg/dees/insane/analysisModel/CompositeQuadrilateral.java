@@ -241,14 +241,26 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
 		IMatrix dGY = dG.getRow2(1);
 		dGX.scale(cos * cos);
 		dGY.scale(cos * sin);
-		bS.add(dGX.add2(dGY), 0, 0);
+		IMatrix aux = dGX.add2(dGY);
+		int k = 0;
+
+		for (int i = 0; i < aux.getNumCol(); i++) {
+			bS.setElement(0, k, aux.getElement(0, i));
+			k = k + 2;
+		}
 
 		dGX = dG.getRow2(0);
 		dGY = dG.getRow2(1);
 		dGX.scale(cos * sin);
 		dGY.scale(sin * sin);
-		bS.add(dGX.add2(dGY), 0, cN.getNumRow());
 
+		aux = dGX.add2(dGY);
+		k = 1;
+		for (int i = 0; i < aux.getNumCol(); i++) {
+			bS.setElement(0, k, aux.getElement(0, i));
+			k = k + 2;
+		}
+		
 		return bS;
 	}
 	
@@ -582,14 +594,14 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
 	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		
-		return null;
+		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 	
-		return null;
+		return s;
 	}
 
 	/** {@inheritDoc} */
