@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeuk
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicropolar;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretch;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
@@ -149,10 +150,21 @@ public class Quadrilateral extends ParametricElement {
 				e1.printStackTrace();
 			}
 			this.getDegenerations().add(dgn);
-		} 
-		else if (dg instanceof Thickness){
+		} else if (dg instanceof Thickness) {
 			Degeneration dgn;
 			dgn = new Thickness();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
+			for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+				try {
+					(dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+				} catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.getDegenerations().add(dgn);
+		} else if (dg instanceof PlaneShellThickness) {
+			Degeneration dgn;
+			dgn = new PlaneShellThickness();
 			dgn.setOriginalLabel(dg.getOriginalLabel());
 			for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 				try {

@@ -45,8 +45,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing Thickness Degeneration.
- * @author Marcos Fonseca
+ * @author Marcos Fonseca, Samuel Penna, Roque Pitangueira
  * @since 02/12/2005
+ * @version 17/05/2013
  */
 public class Thickness extends Degeneration {
 

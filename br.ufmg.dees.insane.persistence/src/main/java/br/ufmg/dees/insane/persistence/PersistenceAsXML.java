@@ -104,6 +104,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
@@ -3398,6 +3399,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
 							Thickness csdg = new Thickness();
+							dg = csdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PlaneShellThickness")) {
+							PlaneShellThickness csdg = new PlaneShellThickness();
 							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
 							PrescribedDegeneration xFEMpdg = new XFEMPrescribedDegeneration();
