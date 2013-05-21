@@ -82,6 +82,7 @@ import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
+import br.ufmg.dees.insane.commons.command.ShowEdgesAxisCommand;
 import br.ufmg.dees.insane.commons.command.ShowEdgesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
@@ -237,6 +238,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command cmdShowNodesLabels = new ShowVerticesLabelCommand(this);
 	private Command cmdShowNodesCoords = new ShowVerticesCoordsCommand(this);
 	private Command cmdShowElementsLabels = new ShowEdgesLabelCommand(this);
+	private Command cmdShowElementsAxis = new ShowEdgesAxisCommand(this);
 	private Command cmdShowElementsSection = new ShowCrossSectionsCommand(this);
 
 	// Menu Itens
@@ -453,6 +455,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static JToolBar showToolBar = new JToolBar();
 	private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton showElementsAxisButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
 	private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
 	private static CmdButton showElementsSectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));
 	private static CmdButton btnShowSelected = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
@@ -1003,6 +1006,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		showNodesLabelButton.setToolTipText(bundle.getString("uiShowNodeLabels"));
 		showNodesCoordsButton.setToolTipText(bundle.getString("uiShowNodeCoords"));
 		showElementsLabelsButton.setToolTipText(bundle.getString("uiShowElementCoords"));
+		showElementsAxisButton.setToolTipText(bundle.getString("uiShowAxisCoords"));
 		showElementsSectionButton.setToolTipText(bundle.getString("uiShowSectionId"));
 
 	}
@@ -2042,6 +2046,12 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
 		showElementsLabelsButton.addActionListener(this);
+		
+		onOffToolBar.add(showElementsAxisButton);
+		setDimensionButtons(showElementsAxisButton);
+		showElementsAxisButton.removeListeners();
+		showElementsAxisButton.setCommand(cmdShowElementsAxis);
+		showElementsAxisButton.addActionListener(this);
 
 		this.updateShowButtons();
 
@@ -2202,6 +2212,13 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return showElementsLabelsButton;
 	}
 
+	/**
+	 * @return the showElementsAxisButton
+	 */
+	public static CmdButton getShowElementsAxisButton() {
+		return showElementsAxisButton;
+	}
+	
 	/**
 	 * @return the showElementsSectionButton
 	 */

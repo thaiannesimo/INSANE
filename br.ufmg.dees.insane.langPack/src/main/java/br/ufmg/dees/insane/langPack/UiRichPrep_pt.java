@@ -282,6 +282,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiShowNodeLabels", "Mostrar identificador dos n\u00f3s."},
 		{"uiShowNodeCoords", "Mostrar coordenadas dos n\u00f3s."},
 		{"uiShowElementCoords", "Mostrar identificador dos elementos."},
+		{"uiShowAxisCoords", "Mostrar eixo local do elemento."},
 		{"uiShowSectionId", "Mostrar identificador das se\u00e7\u00f5es transversais."},
 
 

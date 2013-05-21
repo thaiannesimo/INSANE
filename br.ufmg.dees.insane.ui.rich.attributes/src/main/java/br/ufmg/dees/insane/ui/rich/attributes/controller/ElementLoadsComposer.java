@@ -38,6 +38,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
@@ -66,7 +67,7 @@ public class ElementLoadsComposer implements Composable {
 
 	private IViewJOGL view;
 	private ArrayList<Draw> loadDraw = new ArrayList<Draw>();
-
+	private EdgeVisualizable edgeVisualizable;
 	private AttributesViewState attributesViewState;
 	private LinkedList<Edge> edges;
 	private ElementLoadVisualizable elementLoadVisualizable;
@@ -88,6 +89,7 @@ public class ElementLoadsComposer implements Composable {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
 		this.edges = model.getEdgesList();
+		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
 
 		 try {
 		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
@@ -312,6 +314,7 @@ public class ElementLoadsComposer implements Composable {
 												loadDraw.add(draw);
 											}
 											
+											if (this.edgeVisualizable.isAxisOn()) {
 											// Axis x,y,z
 											LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
 											draw1.setRepresents(edges);
@@ -333,7 +336,7 @@ public class ElementLoadsComposer implements Composable {
 											draw3.setLabelOn(false);
 											
 											loadDraw.add(draw3);
-											
+											}
 											
 
 										} else if (values.get(g) instanceof DomainLineLoad) {

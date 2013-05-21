@@ -82,6 +82,7 @@ import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
+import br.ufmg.dees.insane.commons.command.ShowEdgesAxisCommand;
 import br.ufmg.dees.insane.commons.command.ShowEdgesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
@@ -235,6 +236,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdShowNodesLabels = new ShowVerticesLabelCommand(this);
 	private Command cmdShowNodesCoords = new ShowVerticesCoordsCommand(this);
 	private Command cmdShowElementsLabels = new ShowEdgesLabelCommand(this);
+	private Command cmdShowElementsAxis = new ShowEdgesAxisCommand(this);
 	private Command cmdShowElementsSection = new ShowCrossSectionsCommand(this);
 
 	// Menu Itens
@@ -450,6 +452,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
 	private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
 	private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+	private static CmdButton showElementsAxisButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
 	private static CmdButton showElementsSectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));
 	private static CmdButton btnShowSelected = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
 	private static CmdButton btnShowAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
@@ -1010,6 +1013,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		showNodesLabelButton.setToolTipText(bundle.getString("uiShowNodeLabels"));
 		showNodesCoordsButton.setToolTipText(bundle.getString("uiShowNodeCoords"));
 		showElementsLabelsButton.setToolTipText(bundle.getString("uiShowElementCoords"));
+		showElementsAxisButton.setToolTipText(bundle.getString("uiShowAxisCoords"));
 		showElementsSectionButton.setToolTipText(bundle.getString("uiShowSectionId"));
 
 	}
@@ -2044,6 +2048,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
 		showElementsLabelsButton.addActionListener(this);
+		
+		onOffToolBar.add(showElementsAxisButton);
+		setDimensionButtons(showElementsAxisButton);
+		showElementsAxisButton.removeListeners();
+		showElementsAxisButton.setCommand(cmdShowElementsAxis);
+		showElementsAxisButton.addActionListener(this);
 
 		this.updateShowButtons();
 
@@ -2203,6 +2213,13 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	public static CmdButton getShowElementsLabelsButton() {
 		return showElementsLabelsButton;
 	}
+	
+	/**
+	 * @return the showElementsAxisButton
+	 */
+	public static CmdButton getShowElementsAxisButton() {
+		return showElementsAxisButton;
+	}
 
 	/**
 	 * @return the showElementsSectionButton
@@ -2276,10 +2293,16 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			GeneralInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+		if (this.getView().getViewStateJOGL().getElementLoadVisualizable().isLabelOn()) {
 			GeneralInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
 			GeneralInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
+		}
+		
+		if (this.getView().getViewStateJOGL().getEdgeVisualizable().isAxisOn()) {
+			GeneralInternalInterfaceAttributes.getShowElementsAxisButton().setBackground(Color.cyan);
+		} else {
+			GeneralInternalInterfaceAttributes.getShowElementsAxisButton().setBackground(c);
 		}
 
 		if (this.getView().getViewStateJOGL().getFaceVisualizable().isSectionIdOn()) {
