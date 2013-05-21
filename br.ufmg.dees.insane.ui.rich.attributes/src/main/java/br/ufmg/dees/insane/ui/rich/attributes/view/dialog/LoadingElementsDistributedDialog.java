@@ -159,6 +159,13 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		container.add(getPanelModify());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
+		
+		//Habilita o botao modify se existir algum carregamento selecionado.
+		if(loadings.getSelectedItem()!=null&&lineLoads.getSelectedItem()!=null){
+			btnModify.setEnabled(true);
+		} else {
+			btnModify.setEnabled(false);
+		}
 	}
 
 	/**
@@ -220,9 +227,9 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		btnNewLineLoad = new JButton(bundle2.getString("new"));
 		this.setDimensionComponent(btnNewLineLoad, dimButtons);
 		btnNewLineLoad.addActionListener(this);
-		if (loadings.getSelectedItem() != null) {
+		//if (loadings.getSelectedItem() != null) {
 			btnNewLineLoad.setEnabled(true);
-		}
+		//}
 
 		loadingPanel.add(lineLoads);
 		loadingPanel.add(btnNewLineLoad);
@@ -349,7 +356,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		btnModify = new JButton(bundle2.getString("modify"));
 		this.setDimensionComponent(btnModify, dimButtons);
 		btnModify.addActionListener(this);
-		btnModify.setEnabled(false);
+//		btnModify.setEnabled(false);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
@@ -513,7 +520,16 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 	/** {@inheritDoc} */
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void actionPerformed(ActionEvent e) {
-
+		
+		if(loadings.getModel()!=null&&lineLoads.getModel()!=null){
+			btnModify.setEnabled(true);
+		} else {
+			btnModify.setEnabled(false);
+		}
+		
+		
+		
+		
 		if (e.getSource() == btnNewLoading) {
 			btnNewLineLoad.setEnabled(true);
 			JComboBox[] a = new JComboBox[1];
@@ -531,19 +547,19 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		} else if (e.getSource() == btnNewLineLoad) {
 			Command cmd = new CreateNewLineLoadCommand(intFrame, this);
 			cmd.execute();
-			btnModify.setEnabled(true);
+//			btnModify.setEnabled(true);
 
-			lineLoads.setEnabled(false);
-			loadings.setEnabled(false);
+//			lineLoads.setEnabled(false);
+//			loadings.setEnabled(false);
 
 		} else if (e.getSource() == lineLoads) {
 			this.updateValues();
 		} else if (e.getSource() == btnModify) {
 
 			tableLoads.setEnabled(true);
-			loadings.setEnabled(false);
-			lineLoads.setEnabled(false);
-			btnModify.setEnabled(false);
+//			loadings.setEnabled(false);
+//			lineLoads.setEnabled(false);
+//			btnModify.setEnabled(false);
 			btnClose.setEnabled(false);
 			btnAccept.setEnabled(true);
 			btnNewLoading.setEnabled(false);
@@ -554,9 +570,9 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		} else if (e.getSource() == btnAccept) {
 
 			tableLoads.setEnabled(false);
-			loadings.setEnabled(true);
-			lineLoads.setEnabled(true);
-			btnModify.setEnabled(true);
+//			loadings.setEnabled(true);
+//			lineLoads.setEnabled(true);
+//			btnModify.setEnabled(true);
 			btnClose.setEnabled(true);
 			btnAccept.setEnabled(false);
 			btnNewLoading.setEnabled(true);
