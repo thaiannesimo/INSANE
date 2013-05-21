@@ -30,9 +30,8 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-//import com.sun.opengl.util.GLUT;
+import com.sun.opengl.util.GLUT;
 
-//import com.sun.opengl.util.GLUT;
 
 /**
  * A class representing the visualization properties.
@@ -88,7 +87,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte) 1;
-//		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
 		isTemperatureOn = true;
 		isCrossSectionOn = true;
 		intensity = 1.0f;

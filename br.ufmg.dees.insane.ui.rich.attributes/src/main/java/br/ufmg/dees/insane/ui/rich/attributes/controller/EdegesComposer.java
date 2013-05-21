@@ -33,6 +33,8 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import com.sun.opengl.util.GLUT;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -56,6 +58,7 @@ public class EdegesComposer implements Composable {
 	private AttributesController controller;
 	private EdgeVisualizable edgeVisualizable;
 	private ArrayList<LineDraw> edgesList;
+	private GLUT 					glut = new GLUT();
 	private LinkedList<Edge> eList;
 	public static final String ELEMENTS_COMPOSER = "EDGES_COMPOSER";
 
@@ -148,6 +151,11 @@ public class EdegesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = da.getViewUnity(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
+		double delta = aux2.distance(aux);
 
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
@@ -163,6 +171,13 @@ public class EdegesComposer implements Composable {
 			}
 
 			lD.draw(gl);
+			
+			if (this.getVisualizable().isLabelOn()) {
+				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2 )  - delta),
+						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2 ) - delta),
+						(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2 ));
+				glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+			}
 
 			// if (((EdgeVisualizable) this.getVisualizable()).isTemperatureOn()) {
 			// DoublePointValues values = null;
