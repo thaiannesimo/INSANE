@@ -204,7 +204,7 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The Embedded jacobian transformation.
 	 */
-	public double getEmbeddedlayerJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getlayerJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		IVector derivadas = new IVector(2);
 		IVector layerCoor = new IVector(cN.getNumRow() * 2);
@@ -229,9 +229,10 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
      * @param cosDir The vector containing directors cosines.
 	 * @return The matrix representing the transformation between internal variable and state variable in the steel (Bs)
 	 */
-	public IMatrix getEmbeddedlayerInternalVariablesOperator(IMatrix d, IMatrix cN, IVector cosDir) {
+	public IMatrix getBs(IMatrix d, IMatrix cN, IVector cosDir) {
 
 		IMatrix bS = new IMatrix(1, 2 * cN.getNumRow());
+				
 		IMatrix j = (d.mul2(cN)).inverse();
 		double cos = cosDir.getElement(0);
 		double sin = cosDir.getElement(1);
@@ -273,7 +274,7 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
 	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN) {
 		
 		IMatrix bB = d;
-		bB.scale(getEmbeddedlayerJacobianTransformation(d, cN));
+		bB.scale(getlayerJacobianTransformation(d, cN));
 		return bB;
 
 	}
@@ -293,32 +294,23 @@ public class CompositeQuadrilateral extends CompositAnalysisModel {
 	
 	/**
 	 * Returns the Internal Variable Operator matrix related to analysis model the bond element.
-	 * @param d The matrix containing local derivates of shape functions.
-	 * @param d2 The matrix containing local second derivates of shape functions.
-	 * @param n The vector containing shape functions in natural coordinates.
-	 * @param c The matrix containing nodal coordinates in cartesian system.
-	 * @param layerAnalysisModel layerAnalysisModel
+	 * @param d The matrix containing local derivates of parent shape functions.
+     * @param cN The matrix containing the  parent nodal coordinates in cartesian system.
+     * @param dlayer The matrix containing local derivates of embedde shape functions.
+	 * @param cNLayer The matrix containing the layer nodal coordinates in cartesian system.
+	 * @param cosDir The vector containing directors cosines.
 	 * @return The matrix representing the transformation between internal variable and state variable (B)
 	 */
-	public IMatrix getLayerInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, String layerAnalysisModel) {
+	public IMatrix getLayerInternalVariablesOperator(IMatrix d, IMatrix cN, IMatrix dlayer, IMatrix cNLayer, IVector cosDir) {
 
-		return this.getLayerAnalysisModel(layerAnalysisModel).getInternalVariablesOperator(d, d2, n, c);
-	
-	}
-	
-	/**
-	 * Returns the Internal Variable Operator matrix related to analysis model the bond element.
-	 * @param d The matrix containing local derivates of shape functions.
-	 * @param d2 The matrix containing local second derivates of shape functions.
-	 * @param n The vector containing shape functions in natural coordinates.
-	 * @param c The matrix containing nodal coordinates in cartesian system.
-	 * @param bondAnalysisModel 
-	 * @return The matrix representing the transformation between internal variable and state variable (B)
-	 */
-	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, String bondAnalysisModel) {
-			
-		return this.getBondAnalysisModel(bondAnalysisModel).getInternalVariablesOperator(d, d2, n, c);
-	}
+		IMatrix bs = this.getBs(d, cN, cosDir);
+		IMatrix bb = this.getBondInternalVariablesOperator(dlayer, cNLayer);
+		IMatrix b = new IMatrix(1, bs.getNumCol() + bb.getNumCol());
+		b.add(bs, 0, 0);
+		b.add(bb, 0, bs.getNumCol());
+
+		return b;
+		}
 	
 	/**
 	 * Mounts the matrix of the material properties for the analysis model the Parent Element.

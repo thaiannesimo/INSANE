@@ -494,7 +494,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		double[] parentNaturalCoords = pPG.getCoords();
 		IMatrix patentD = this.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 		IVector cosDir = this.getLayerDirectorsCosines(embeddedNaturalCoords, i);
-		IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+		IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir);
 		
 		IMatrix embeddedCn = this.getLayerCartesianNodalCoordsMatrix(i);
 		IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
@@ -556,7 +556,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix parentD = this.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = this.getLayerDirectorsCosines(embeddedNaturalCoords, i);
-			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(parentD, parentCn, cosDir);
+			IMatrix bS = analysisModel.getBs(parentD, parentCn, cosDir);
 			
 			IMatrix embeddedCn = this.getLayerCartesianNodalCoordsMatrix(i);
 			IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);

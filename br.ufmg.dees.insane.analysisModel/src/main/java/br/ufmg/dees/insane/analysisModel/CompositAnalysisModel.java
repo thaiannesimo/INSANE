@@ -189,14 +189,6 @@ public class CompositAnalysisModel extends AnalysisModel {
 		return this.getBondAnalysisModel(bondAnalysisModel).getNumberOfDOF(n);
 	}
 	
-	/** {@inheritDoc} */
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
-	}
 	
 	/**
 	 * Returns the Embedded layer jacobian transformation ac.
@@ -204,7 +196,7 @@ public class CompositAnalysisModel extends AnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The Embedded jacobian transformation.
 	 */
-	public double getEmbeddedlayerJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getlayerJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		IVector derivadas = new IVector(2);
 		IVector layerCoor = new IVector(cN.getNumRow() * 2);
@@ -229,7 +221,7 @@ public class CompositAnalysisModel extends AnalysisModel {
      * @param cosDir The vector containing directors cosines.
 	 * @return The matrix representing the transformation between internal variable and state variable in the steel (Bs)
 	 */
-	public IMatrix getEmbeddedlayerInternalVariablesOperator(IMatrix d, IMatrix cN, IVector cosDir) {
+	public IMatrix getBs(IMatrix d, IMatrix cN, IVector cosDir) {
 
 		IMatrix bS = new IMatrix(1, 2 * cN.getNumRow());
 		IMatrix j = (d.mul2(cN)).inverse();
@@ -262,7 +254,7 @@ public class CompositAnalysisModel extends AnalysisModel {
 	public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN, String bondAnalysisModel) {
 
 		IMatrix bB = this.getBondAnalysisModel(bondAnalysisModel).getInternalVariablesOperator(d, null, null, null);
-		bB.scale(getEmbeddedlayerJacobianTransformation(d, cN));
+		bB.scale(getlayerJacobianTransformation(d, cN));
 		return bB;
 
 	}

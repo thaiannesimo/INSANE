@@ -207,7 +207,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
-			IMatrix bSLinha = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+			IMatrix bSLinha = analysisModel.getBs(patentD, parentCn, cosDir);
 			IMatrix bSColuna = bSLinha.transpose3();
 			IMatrix eS = embeddedDegeneration.mountCt();
 			double weight = embeddedDegeneration.getRepresentation().getWeight();
@@ -252,7 +252,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
-			IMatrix bSLinha = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+			IMatrix bSLinha = analysisModel.getBs(patentD, parentCn, cosDir);
 			IMatrix bSColuna = bSLinha.transpose3();
 			IMatrix eS = embeddedDegeneration.mountCs();
 			double weight = embeddedDegeneration.getRepresentation().getWeight();
@@ -299,7 +299,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
-			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+			IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir);
 			IMatrix eS = embeddedDegeneration.mountCt();
 			IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
 			String bonAm = ((ReinforcedLayer) el.getLayer(id)).getBondAnalysisModel().getLabel();
@@ -345,7 +345,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
-			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir);
+			IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir);
 			IMatrix eS = embeddedDegeneration.mountCs();
 			IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
 			String bonAm = ((ReinforcedLayer) el.getLayer(id)).getBondAnalysisModel().getLabel();
@@ -570,7 +570,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double[] parentNaturalCoords = pPG.getCoords();
 			IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, i);
-			IMatrix bS = analysisModel.getEmbeddedlayerInternalVariablesOperator(patentD, parentCn, cosDir).transpose3();
+			IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir).transpose3();
 			IVector steelStress = el.getDegenerationDualInternalVariablesofLayer(embeddedDegeneration, i);
 			
 			double weight = embeddedDegeneration.getRepresentation().getWeight();
