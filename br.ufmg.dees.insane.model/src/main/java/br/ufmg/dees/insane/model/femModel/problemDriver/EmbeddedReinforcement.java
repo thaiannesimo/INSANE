@@ -457,42 +457,15 @@ public class EmbeddedReinforcement extends Parametric {
 		
 		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
 		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
-		int emdeddedNDF = ((ReinforcedPlaneElement) (el)).getLayers().size() * ((ReinforcedPlaneElement) (el)).getLayerNDOF();
+		int emdeddedNDF = 0;
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			emdeddedNDF = emdeddedNDF + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+				
 		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
-
-		int nlayers = ((ReinforcedPlaneElement) (el)).getLayers().size();
-		int j = 0;
-
-		// Locação das matrizes Ksb
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getIncrementalKbs(el, i).transpose3(), 0, j);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
-		}
-
-		// Locação das matrizes Kss
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getIncrementalKss(el, i), 0, emdeddedNDF);
-		}
 		
-		stiffnessMatrix.add(this.getIncrementalKc(el), 0, emdeddedNDF);
-		
-
-		// Locação das matrizes Kbb
-		j = 0;
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getIncrementalKbb(el, i), parentNDF + j, j);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
-
-		}
-
-		// Locação das matrizes Kbs
-		j = 0;
-
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getIncrementalKbs(el, i), parentNDF + j, emdeddedNDF);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
-		}
-		
+		stiffnessMatrix.add(this.getIncrementalK(e), 0, 0);
+		stiffnessMatrix.add(this.getIncrementalKc(el), 0, 0);
 		
 		return stiffnessMatrix;
 	}
@@ -503,41 +476,16 @@ public class EmbeddedReinforcement extends Parametric {
 		
 		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
 		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
-		int emdeddedNDF = ((ReinforcedPlaneElement) (el)).getLayers().size() * ((ReinforcedPlaneElement) (el)).getLayerNDOF();
+		int emdeddedNDF = 0;
+		
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			emdeddedNDF = emdeddedNDF + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
 		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
-
-		int nlayers = ((ReinforcedPlaneElement) (el)).getLayers().size();
-		int j = 0;
-
-		// Locação das matrizes Ksb
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getTotalKbs(el, i).transpose3(), 0, j);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
-		}
-
-		// Locação das matrizes Kss
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getTotalKss(el, i), 0, emdeddedNDF);
-		}
-
-		stiffnessMatrix.add(this.getIncrementalKc(el), 0, emdeddedNDF);
 		
-		// Locação das matrizes Kbb
-		j = 0;
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getTotalKbb(el, i), parentNDF + j, j);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
+		stiffnessMatrix.add(this.getTotalK(e), 0, 0);
+		stiffnessMatrix.add(this.getTotalKc(el), 0, 0);
 
-		}
-
-		// Locação das matrizes Kbs
-		j = 0;
-
-		for (int i = 0; i < nlayers; i++) {
-			stiffnessMatrix.add(this.getTotalKbs(el, i), parentNDF + j, emdeddedNDF);
-			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF();
-		}
-		
 		return stiffnessMatrix;
 		
 	}
@@ -636,6 +584,95 @@ public class EmbeddedReinforcement extends Parametric {
 		return finalQs;
 	}
 	
+	/** {@inheritDoc} */
+	public IMatrix getTotalK(Element e) throws Exception {
+		
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
+		int emdeddedNDF = 0;
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			emdeddedNDF = emdeddedNDF + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
+
+		int nlayers = ((ReinforcedPlaneElement) (el)).getLayers().size();
+		int j = 0;
+
+		// Locação das matrizes Kss
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getTotalKss(el, i), 0, 0);
+		}
+				
+		// Locação das matrizes Ksb
+		j = parentNDF;
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getTotalKbs(el, i).transpose3(), 0, j);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+
+		// Locação das matrizes Kbs
+		j = 0;
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getTotalKbs(el, i), parentNDF + j, 0);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+			
+		// Locação das matrizes Kbb
+		j = 0;
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getTotalKbb(el, i), parentNDF + j, parentNDF + j);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+
+		}
+		return stiffnessMatrix;
+			
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getIncrementalK(Element e) throws Exception {
+		
+		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
+		int parentNDF = el.getParentNumberOfDegreesOfFreedom();
+		int emdeddedNDF = 0;
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			emdeddedNDF = emdeddedNDF + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
+
+		int nlayers = ((ReinforcedPlaneElement) (el)).getLayers().size();
+		int j = 0;
+
+		// Locação das matrizes Kss
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getIncrementalKss(el, i), 0, 0);
+		}
+
+		// Locação das matrizes Ksb
+		j = parentNDF;
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getIncrementalKbs(el, i).transpose3(), 0, j);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+
+		// Locação das matrizes Kbs
+		j = 0;
+
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getIncrementalKbs(el, i), parentNDF + j, 0);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+		}
+
+		// Locação das matrizes Kbb
+		j = 0;
+		for (int i = 0; i < nlayers; i++) {
+			stiffnessMatrix.add(this.getIncrementalKbb(el, i), parentNDF + j, parentNDF + j);
+			j = j + ((ReinforcedPlaneElement) (el)).getLayerNDOF(i);
+
+		}
+		return stiffnessMatrix;
+
+	}
+	
 	/**
 	 * Mounts the problem equation's matrix F for parent part.
 	 * @return a matrix with the F values
@@ -682,7 +719,11 @@ public class EmbeddedReinforcement extends Parametric {
 	public IVector getF(Element e) throws Exception {
 
 		ReinforcedPlaneElement el = (ReinforcedPlaneElement) e;
-		int nDOFLayer = el.getLayerNDOF() * el.getLayers().size();
+		int nDOFLayer = 0;
+		for (int i = 0; i < el.getLayers().size(); i++) {
+			nDOFLayer = nDOFLayer + el.getLayerNDOF(i);
+		}
+
 		int nDOFParent = el.getParentNumberOfDegreesOfFreedom();
 		IVector internalForce = new IVector(nDOFLayer + nDOFParent);
 		internalForce.zero();
@@ -697,7 +738,7 @@ public class EmbeddedReinforcement extends Parametric {
 		for (int i = 0; i < el.getLayers().size(); i++) {
 			IVector aux = (this.getQb(el, i).scale2(-1));
 			internalForce.add2(aux, j);
-			j = j + el.getLayerNDOF();
+			j = j + el.getLayerNDOF(i);
 		}
 
 		return internalForce;

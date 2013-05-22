@@ -101,26 +101,63 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 			//verificação se ocorre carregamento
 			if ((f2.getElement(i) == 0) && (f == 0)) {
-				System.out.println("Carregamento");
+				System.out.println("Carregamento - sentido" + (i + 1));
 				secModulus.setElement(i, bondMat.getPs(e).getElement(i));
 				tangModulus.setElement(i, bondMat.getPt(e).getElement(i));
+		
+				System.out.println("Escorregamento Máximo:" + k.getElement(i));
+				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
+				System.out.println("Modulo Tang:" + bondMat.getPt().getElement(i, i));
+				System.out.println("Modulo Sec:" + bondMat.getPs(e).getElement(i));
 			}
 
 			//Verificação se ocorre descarregamento
 			if (f2.getElement(i) < 0 && f < 0) {
-				System.out.println("Descarregamento");
-				secModulus.setElement(i, bondMat.getPt().getElement(i, i));
-				tangModulus.setElement(i, bondMat.getPt().getElement(i, i));
+				
+				System.out.println("Descarregamento sentido" + (i + 1));
+				double tang = bondMat.getPt().getElement(i, i);
+				double stressHistorico = bondMat.getStress(k).getElement(i);
+				double stressCorrente = stressHistorico - tang * (k.getElement(i) - e.getElement(i));
+				double secant = 0;
+				if (stressCorrente < 0 || stressCorrente == 0) {
+					stressCorrente = 0.000001;
+					secant = 0.000001;
+				} else {
+					secant = Math.abs(stressCorrente / e.getElement(i));
+				}
+				secModulus.setElement(i, secant);
+				tangModulus.setElement(i, -bondMat.getPt().getElement(i, i));
+
+				System.out.println("Escorregamento Máximo:" + k.getElement(i));
+				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
+				System.out.println("tensão:" + stressCorrente);
+				System.out.println("Modulo Tang:" + -bondMat.getPt().getElement(i, i));
+				System.out.println("Modulo Sec:" + secant);
 			}
 			
 			//Verificação se ocorre recarregamento
 
 			if (f2.getElement(i) < 0 && f > 0) {
 
-				System.out.println("Recarregamento");
-				secModulus.setElement(i, bondMat.getPt().getElement(i, i));
+				System.out.println("Recarregamento sentido" + (i + 1));
+				double tang = bondMat.getPt().getElement(i, i);
+				double stressHistorico = bondMat.getStress(k).getElement(i);
+				double stressCorrente = stressHistorico - tang * (k.getElement(i) - e.getElement(i));
+				double secant = 0;
+				if (stressCorrente < 0 || stressCorrente == 0) {
+					stressCorrente = 0.000001;
+					secant = 0.000001;
+				} else {
+					secant = Math.abs(stressCorrente / e.getElement(i));
+				}
+				secModulus.setElement(i, secant);
 				tangModulus.setElement(i, bondMat.getPt().getElement(i, i));
 
+				System.out.println("Escorregamento Máximo:" + k.getElement(i));
+				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
+				System.out.println("tensão:" + stressCorrente);
+				System.out.println("Modulo Tang:" + bondMat.getPt().getElement(i, i));
+				System.out.println("Modulo Sec:" + secant);
 			}
 		}
 

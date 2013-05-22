@@ -80,11 +80,12 @@ public class ReinforcedPlaneElement extends CompositeElement {
 
 	/**
 	 * returna o número de graus de liberdade de cada camada. 
+	 * @param i index of layer
 	 * @return nDOF DnOF
 	 */
-	public int getLayerNDOF() {
+	public int getLayerNDOF(int i) {
 
-		int nDOF = this.getLayer(0).getIncidence().size();
+		int nDOF = this.getLayer(i).getIncidence().size();
 
 		return nDOF;
 	}
