@@ -48,13 +48,13 @@ public class Q8 extends NCSQuadrilateral implements Serializable {
 
 		IVector n = new IVector(8);
 
-		double n0 = ((-0.25) * (1 - a) * (1 - b) * (1 + a + b));
+		double n0 = ((-0.25) * (a - 1) * (b - 1) * (1 + a + b));
 		double n1 = ((0.5) * (1 - (a * a)) * (1 - b)); 
 		double n2 = ((0.25) * (1 + a) * (1 - b) * (a - b - 1));
 		double n3 = ((0.5) * (1 + a) * (1 - (b * b)));
-		double n4 = ((-0.25) * (1 + a) * (1 + b) * (1 - a - b));
+		double n4 = ((-0.25) * (-1 - a) * (-1 - b) * (1 - a - b));
 		double n5 = ((0.5) * (1 - (a * a)) * (1 + b));
-		double n6 = ((-0.25) * (1 - a) * (1 + b) * (1 + a - b));
+		double n6 = ((-0.25) * (a - 1) * (-1 - b) * (1 + a - b));
 		double n7 = ((0.5) * (1 - a) * (1 - (b * b)));
 
 		n.setElement(0, n0);
