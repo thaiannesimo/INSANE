@@ -1145,6 +1145,7 @@
 			    
 				<xs:element ref="Shape"/>
 				<xs:element ref="Incidence"/>
+				<xs:element minOccurs="0" ref="IntegrationOrder"/>
 				<xs:element ref="AnalysisModel"/>
 				<xs:element ref="ConstitutiveModel"/>
 				<xs:element ref="LayerDegenerations"/>

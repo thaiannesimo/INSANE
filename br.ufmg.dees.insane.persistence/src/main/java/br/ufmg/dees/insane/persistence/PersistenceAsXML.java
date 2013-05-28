@@ -4000,6 +4000,21 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									layer.setShape(model.getShape(text));
 								} // end of read "<LayerShape...>"
 								
+								// Read "<IntegrationOrder>"
+								layerElement = omElement.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
+								if (!(layerElement == null)) {
+									text = layerElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int[] io = new int[stk.countTokens()];
+									int i = 0;
+									while (stk.hasMoreTokens()) {
+										io[i] = Integer.parseInt(stk.nextToken());
+										i++;
+									}
+									((ReinforcedLayer) layer).setIntegrationOrder(io);
+								} // end a Read "<IntegrationOrder>"
+
+								
 								// Read "<LayerIncidence...>"
 								layerElement =  omElement.getFirstChildWithName(new QName(ns, "Incidence"));
 								if (!(layerElement == null)) {
@@ -8667,11 +8682,82 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elmElementLayer.addChild(layerBondDegenerations);
 						}
 						
+						OMElement layerInternalValues = fac.createOMElement("LayerInternalValues", "http://www.dees.ufmg.br", null);
+	
+						// Creating elements "IntVarLabels" associated with AnalysisModel
+						OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br", null);
+						elmIntVarLabels.addChild(fac.createOMText("Reinforced_Strain "));
+						elmIntVarLabels.addChild(fac.createOMText("Reinforced_Slip"));
+						layerInternalValues.addChild(elmIntVarLabels);
+						
+						// Creating elements "IntVarLabels" associated with AnalysisModel
+						OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br", null);
+						
+						dualIntVarLabels.addChild(fac.createOMText("Reinforced_Stress "));
+						dualIntVarLabels.addChild(fac.createOMText("Bond_Stress"));
+						layerInternalValues.addChild(dualIntVarLabels);
+					
+						//OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
+						// Computing elements internal variables, dual internal variables 
+						// and the nodes naturals coords.
+//						IMatrix intVar = null;
+//						IMatrix intDualVar = null;
+
+//						Iterator<ElementNode> enIter;
+//						enIter = layer.getIncidence().iterator();
+//						
+//						IMatrix deformation = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfLayer(0);
+						
+						
+						Iterator<Degeneration> layerDg = layer.getDegenerations().listIterator();
+						int i = 1;
+						System.out.println(elm.getLabel());
+					    
+						while (layerDg.hasNext()) {
+					    	Degeneration lDg = layerDg.next();
+					    	System.out.println("Layer: "+layer.getLabel());				
+							System.out.println("Deformação do Ponto de Gaus " + i + ": " + ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, 0).getElement(0));
+							System.out.println("Tensão do Ponto de Gaus " + i + ": " + ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, 0).getElement(0));
+							System.out.println("");
+							i++;
+							
+						}
+			
+						layerInternalValues.addChild(layerInternalValues);
+						
+						elmElementLayer.addChild(layerInternalValues);
+						
     					elmElementLayerList.addChild(elmElementLayer);	
 					}
 					elmElement.addChild(elmElementLayerList);
 				}
-								
+				
+				if (!(elm instanceof ReinforcedPlaneElement)) {
+
+					double[] coord = new double[3];
+
+					coord[0] = -0.774596669241483;
+					coord[1] = 0;
+
+					System.out.println(elm.getLabel());
+					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+					System.out.println("");
+
+					coord[0] = 0;
+					coord[1] = 0;
+
+					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+					System.out.println("");
+
+					coord[0] = 0.774596669241483;
+					coord[1] = 0;
+
+					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+					System.out.println("");
+				}
 				OMElement elmInternalValues = fac.createOMElement("ElementInternalValues", "http://www.dees.ufmg.br", null);
 
 				// Creating elements "IntVarLabels" associated with AnalysisModel
@@ -9242,6 +9328,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						} // End of creating elements "DegenerationList"
 					}
 				}
+				
+
 			} // End of creating elements "Element"
 
 			docOutput = root;

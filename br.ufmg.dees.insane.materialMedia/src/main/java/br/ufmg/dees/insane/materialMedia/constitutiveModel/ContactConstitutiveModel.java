@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
@@ -42,12 +43,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public class ContactConstitutiveModel extends ConstitutiveModel {
 
-	
+	private static final String SLIP_PREVIOUS = "SLIP_PREVIOUS";
 	private static final String SLIP_CURRENT = "SLIP_CURRENT";
-	private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
-	private static final String SECANT_MODULUS = "SECANT_MODULUS";
-	private static final String HISTORY_STRESS = "STRESS_REFERENCE";
-	private static final String HISTORY_SLIP = "SLIP_REFERENCE";
+	private static final String ELASTIC_MODULUS = "ELASTIC_MODULUS";
+	private static final String STRESS_REFERENCE = "STRESS_REFERENCE";
+	private static final String SLIP_REFERENCE = "SLIP_REFERENCE";
 	private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
 
 	/** {@inheritDoc} */
@@ -55,16 +55,21 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 		int nIV = am.getNumberOfInternalVariables();
 
-		cv.put(ContactConstitutiveModel.HISTORY_STRESS, new IVector(nIV));
-		cv.put(ContactConstitutiveModel.HISTORY_SLIP, new IVector(nIV));
 		cv.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-		cv.put(ContactConstitutiveModel.TANGENT_MODULUS, new IVector(nIV));
-		cv.put(ContactConstitutiveModel.SECANT_MODULUS, new IVector(nIV));
-		cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new IVector(nIV));
-				
-		previous.put(ContactConstitutiveModel.HISTORY_STRESS, new IVector(nIV));
-		previous.put(ContactConstitutiveModel.HISTORY_SLIP, new IVector(nIV));
-		previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new IVector(nIV));
+		cv.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIV));
+		cv.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIV));
+		cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIV));
+		
+		previous.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
+		previous.put(ContactConstitutiveModel.STRESS_REFERENCE, new IVector(nIV));
+		previous.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIV));
+		previous.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIV));
+		
+		cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+		
+		
+		previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+		previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
 
 	}
 
@@ -75,95 +80,25 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(HashMap<Object, Object> cv, HashMap<Object, Object> previous, Material mat) {
-		
-		System.out.println("verificação do regime de carregamento");
+
 		BondMaterial bondMat = (BondMaterial) mat;
-		IVector k = (IVector) previous.get(ContactConstitutiveModel.HISTORY_SLIP);
-		IVector f1 = (IVector) previous.get(ContactConstitutiveModel.LOADING_FUNCTION);
-		IVector e = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
-		IVector f2 = new IVector(k.getSize());
-		IVector secModulus = new IVector(k.getSize());
-		IVector tangModulus = new IVector(k.getSize());
-		double f;
+		IVector slipRef = (IVector) previous.get(ContactConstitutiveModel.SLIP_REFERENCE);
+		IVector slipcurrent = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
+		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModel.ELASTIC_MODULUS);
+		IVector c = bondMat.getPs(slipcurrent);
+		IMatrix t = bondMat.getPt();
 
-		for (int i = 0; i < k.getSize(); i++) {
-
-			//verificação da variável histórica (verifica se já ouve escorregamento superior)
-			if (k.getElement(i) < Math.abs(e.getElement(i))) {
-				k.setElement(i, Math.abs(e.getElement(i)));
-			}
-			
-            //determinação da função de carga atual
-			f2.setElement(i, Math.abs(e.getElement(i)) - k.getElement(i));
-			
-			//Determinação da variação da função de carga (função de carga atual menos a função anterior)
-			f = f2.getElement(i) - f1.getElement(i);
-
-			//verificação se ocorre carregamento
-			if ((f2.getElement(i) == 0) && (f == 0)) {
-				System.out.println("Carregamento - sentido" + (i + 1));
-				secModulus.setElement(i, bondMat.getPs(e).getElement(i));
-				tangModulus.setElement(i, bondMat.getPt(e).getElement(i));
-		
-				System.out.println("Escorregamento Máximo:" + k.getElement(i));
-				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
-				System.out.println("Modulo Tang:" + bondMat.getPt().getElement(i, i));
-				System.out.println("Modulo Sec:" + bondMat.getPs(e).getElement(i));
-			}
-
-			//Verificação se ocorre descarregamento
-			if (f2.getElement(i) < 0 && f < 0) {
-				
-				System.out.println("Descarregamento sentido" + (i + 1));
-				double tang = bondMat.getPt().getElement(i, i);
-				double stressHistorico = bondMat.getStress(k).getElement(i);
-				double stressCorrente = stressHistorico - tang * (k.getElement(i) - e.getElement(i));
-				double secant = 0;
-				if (stressCorrente < 0 || stressCorrente == 0) {
-					stressCorrente = 0.000001;
-					secant = 0.000001;
-				} else {
-					secant = Math.abs(stressCorrente / e.getElement(i));
-				}
-				secModulus.setElement(i, secant);
-				tangModulus.setElement(i, -bondMat.getPt().getElement(i, i));
-
-				System.out.println("Escorregamento Máximo:" + k.getElement(i));
-				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
-				System.out.println("tensão:" + stressCorrente);
-				System.out.println("Modulo Tang:" + -bondMat.getPt().getElement(i, i));
-				System.out.println("Modulo Sec:" + secant);
-			}
-			
-			//Verificação se ocorre recarregamento
-
-			if (f2.getElement(i) < 0 && f > 0) {
-
-				System.out.println("Recarregamento sentido" + (i + 1));
-				double tang = bondMat.getPt().getElement(i, i);
-				double stressHistorico = bondMat.getStress(k).getElement(i);
-				double stressCorrente = stressHistorico - tang * (k.getElement(i) - e.getElement(i));
-				double secant = 0;
-				if (stressCorrente < 0 || stressCorrente == 0) {
-					stressCorrente = 0.000001;
-					secant = 0.000001;
-				} else {
-					secant = Math.abs(stressCorrente / e.getElement(i));
-				}
-				secModulus.setElement(i, secant);
-				tangModulus.setElement(i, bondMat.getPt().getElement(i, i));
-
-				System.out.println("Escorregamento Máximo:" + k.getElement(i));
-				System.out.println("Escorregamento Atual:" + Math.abs(e.getElement(i)));
-				System.out.println("tensão:" + stressCorrente);
-				System.out.println("Modulo Tang:" + bondMat.getPt().getElement(i, i));
-				System.out.println("Modulo Sec:" + secant);
+		for (int i = 0; i < slipRef.getSize(); i++) {
+			if (slipcurrent.getElement(i) < slipRef.getElement(i)) {
+				elasticModulus.setElement(i, t.getElement(i, i));
+			} else {
+				elasticModulus.setElement(i, c.getElement(i));
+				slipRef.setElement(i, slipcurrent.getElement(i));
 			}
 		}
 
-		cv.put(ContactConstitutiveModel.HISTORY_SLIP, k);
-		cv.put(ContactConstitutiveModel.SECANT_MODULUS, secModulus);
-		cv.put(ContactConstitutiveModel.LOADING_FUNCTION, f2);
+		cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, elasticModulus);
+		cv.put(ContactConstitutiveModel.SLIP_REFERENCE, slipRef);
 
 	};
 			
@@ -172,37 +107,32 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		cv.put(ContactConstitutiveModel.SLIP_CURRENT, e);
-		BondMaterial material = (BondMaterial) mat;
+		AnalysisModel contact = am;
 		this.unLoadLaw(cv, previous, mat);
+		IMatrix cs = this.mountCs(contact, mat, cv);
+		IVector stress = cs.mul(e);
 
-		IVector historyStress = (IVector) previous.get(ContactConstitutiveModel.HISTORY_STRESS);
-		IVector loadingFunction = (IVector) cv.get(ContactConstitutiveModel.LOADING_FUNCTION);
-		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModel.SECANT_MODULUS);
-		IVector cStress = material.getStress(e);
-		
-		double aux;
+		IVector slipRef = (IVector) cv.get(ContactConstitutiveModel.SLIP_REFERENCE);
+		IVector stressRef = (IVector) cv.get(ContactConstitutiveModel.STRESS_REFERENCE);
 
-		for (int i = 0; i < loadingFunction.getSize(); i++) {
+		for (int i = 0; i < e.getSize(); i++) {
+			if (slipRef.getElement(i) > e.getElement(i)) {
+				double delta = Math.abs(slipRef.getElement(i)) - Math.abs(e.getElement(i));
+				double aux = stressRef.getElement(i) - Math.abs(delta * cs.getElement(i, i));
 
-			if (loadingFunction.getElement(i) < 0) {
-
-				double slipLimite = historyStress.getElement(i) / elasticModulus.getElement(i);
-				if (e.getElement(i) < Math.abs(slipLimite)) {
-					aux = 0;
-				} else {
-					aux = (Math.abs(e.getElement(i)) - Math.abs(slipLimite)) * elasticModulus.getElement(i);
+				if (aux < 0.0) {
+					aux = 0.0;
 				}
-
-				cStress.setElement(i, aux);
+				stress.setElement(i, aux);
 			} else {
-
-				historyStress.setElement(i, cStress.getElement(i));
+				stressRef.setElement(i, stress.getElement(i));
 			}
 		}
 
-		cv.put(ContactConstitutiveModel.HISTORY_STRESS, historyStress);
+		cv.put(ContactConstitutiveModel.SLIP_CURRENT, slipRef);
+		cv.put(ContactConstitutiveModel.STRESS_REFERENCE, stressRef);
 
-		return cStress;
+		return stress;
 	}
 
 	/** {@inheritDoc} */
@@ -213,25 +143,26 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		
-		previous.put(ContactConstitutiveModel.HISTORY_STRESS, cv.get(ContactConstitutiveModel.HISTORY_STRESS));
-		previous.put(ContactConstitutiveModel.HISTORY_SLIP, cv.get(ContactConstitutiveModel.HISTORY_SLIP));
-		previous.put(ContactConstitutiveModel.LOADING_FUNCTION, cv.get(ContactConstitutiveModel.LOADING_FUNCTION));
-				
+		previous.put(ContactConstitutiveModel.STRESS_REFERENCE, cv.get(ContactConstitutiveModel.STRESS_REFERENCE));
+		previous.put(ContactConstitutiveModel.SLIP_REFERENCE, cv.get(ContactConstitutiveModel.SLIP_REFERENCE));
+		previous.put(ContactConstitutiveModel.ELASTIC_MODULUS, cv.get(ContactConstitutiveModel.ELASTIC_MODULUS));
+		
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		AnalysisModel contact = am;
-	    IVector e = (IVector) cv.get(ContactConstitutiveModel.TANGENT_MODULUS);
-		IMatrix tangModulus = new IMatrix(e.getSize(), e.getSize());
-      
-        for (int i = 0; i < e.getSize(); i++) {
-			
-        	tangModulus.setElement(i, i, e.getElement(i));
-        	}
-		
-		IMatrix c = contact.getDualInternalVariablesOperator(tangModulus);
+		AnalysisModel contact =  am;
+
+		BondMaterial bondMat = (BondMaterial) mat;
+		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
+		IMatrix slip = new IMatrix(3, 3);
+
+		for (int i = 0; i < b.getSize(); i++) {
+			slip.setElement(i, i, b.getElement(i));
+		}
+
+		IMatrix c = contact.getDualInternalVariablesOperator(bondMat.getPt(slip));
 
 		return c;
 	}
@@ -239,7 +170,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+		AnalysisModel contact = am;
 		BondMaterial bondMat = (BondMaterial) mat;
 		IMatrix c = contact.getDualInternalVariablesOperator(bondMat.getPs());
 
@@ -250,17 +181,14 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		
-		AnalysisModel contact = am;
-		IVector e = (IVector) cv.get(ContactConstitutiveModel.SECANT_MODULUS);
-		IMatrix secModulus = new IMatrix(e.getSize(), e.getSize());
-		
-        for (int i = 0; i < e.getSize(); i++) {
-			
-        	secModulus.setElement(i, i, e.getElement(i));
+		AnalysisModel contact =  am;
+		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModel.ELASTIC_MODULUS);
+		IMatrix k = new IMatrix(elasticModulus.getSize(), elasticModulus.getSize());
+		for (int i = 0; i < elasticModulus.getSize(); i++) {
+			k.setElement(i, i, elasticModulus.getElement(i));
 		}
-		
-		IMatrix c = contact.getDualInternalVariablesOperator(secModulus);
+
+		IMatrix c = contact.getDualInternalVariablesOperator(k);
 
 		return c;
 
