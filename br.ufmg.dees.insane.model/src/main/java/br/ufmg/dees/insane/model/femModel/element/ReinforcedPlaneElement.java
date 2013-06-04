@@ -520,7 +520,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	public IVector getPointInternalVariablesOfBond(double[] a, int i) {
 
 		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
-		IVector nodalSlip = new IVector(layer.getStateVariables(this.getAnalysisModel().getNumberOfDOF(1)));
+		IVector nodalSlip = new IVector(layer.getStateVariables(layer.getIncidence().size()));
 		Shape shape = layer.getShape();				
 		IMatrix shapeFunction = (shape.getShapeFunction(a, null).toMatrix()).transpose3();
 		IVector slip = shapeFunction.mul(nodalSlip);
@@ -706,7 +706,8 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	public IVector getPointDualInternalVariablesOfBond(double[] a, int i) throws Exception {
 		
 		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(i);
-		return layer.getBondDegenerations().get(0).mountDualInternalVariableVector(this.getPointDualInternalVariablesOfBond(a, i));
+		IVector slip = this.getPointInternalVariablesOfBond(a, i); 
+		return layer.getBondDegenerations().get(0).mountDualInternalVariableVector(slip);
 	}
 	
 	/**
@@ -784,6 +785,31 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	}
 	
 	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes of layer Element. This method places all Internal Variables at each node in one column of output matrix.
+	 * @param id index of layer
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 */
+	public IMatrix getNodalPointInternalVariablesOfBond(int id) {
+		
+		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(id);
+		Shape shape = layer.getShape();
+		AnalysisModel analysisModel = layer.getAnalysisModel();
+		IMatrix natCoords = shape.getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// to nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// to natural coords. (xi, eta, zeta)
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalInternalVar.setColumn(i, this.getPointInternalVariablesOfBond(aNodeNatCoord, id));
+		}
+		return nodalInternalVar;
+	}
+	
+	
+	/**
 	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places all Internal Variables at each node in one column of output matrix.
 	 * 
 	 * @return nodalInternalVar The Internal Variables in all element nodes
@@ -797,7 +823,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		AnalysisModel analysisModel = layer.getAnalysisModel();
 
 		IMatrix natCoords = shape.getNaturalNodalCoords();
-		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		IMatrix nodalDualInternalVar = new IMatrix(1, natCoords.getNumCol());
 		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
 		// this for is to look for all nodal points
 		for (int i = 0; i < natCoords.getNumCol(); i++) {

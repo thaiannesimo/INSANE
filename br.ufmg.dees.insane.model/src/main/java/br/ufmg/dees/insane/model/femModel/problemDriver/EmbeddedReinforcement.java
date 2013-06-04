@@ -464,7 +464,7 @@ public class EmbeddedReinforcement extends Parametric {
 				
 		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
 		
-		stiffnessMatrix.add(this.getIncrementalK(e), 0, 0);
+		stiffnessMatrix.add(this.getIncrementalK(el), 0, 0);
 		stiffnessMatrix.add(this.getIncrementalKc(el), 0, 0);
 		
 		return stiffnessMatrix;
@@ -483,7 +483,7 @@ public class EmbeddedReinforcement extends Parametric {
 		}
 		IMatrix stiffnessMatrix = new IMatrix(parentNDF + emdeddedNDF, parentNDF + emdeddedNDF);
 		
-		stiffnessMatrix.add(this.getTotalK(e), 0, 0);
+		stiffnessMatrix.add(this.getTotalK(el), 0, 0);
 		stiffnessMatrix.add(this.getTotalKc(el), 0, 0);
 
 		return stiffnessMatrix;
@@ -727,16 +727,18 @@ public class EmbeddedReinforcement extends Parametric {
 		int nDOFParent = el.getParentNumberOfDegreesOfFreedom();
 		IVector internalForce = new IVector(nDOFLayer + nDOFParent);
 		internalForce.zero();
+		
+		internalForce.add(this.getFParent(el), 0);
 
-		// alocação dos valores refentes ao elemento mãe
+		// Alocando os valores referentes as camadas de armadura
 		for (int i = 0; i < el.getLayers().size(); i++) {
-			internalForce.add(this.getQs(el, i).scale2(-1), 0);
+			internalForce.add(this.getQs(el, i), 0);
 		}
 
 		int j = nDOFParent;
-		// Alocando os valores referentes as camadas de armadura
+		
 		for (int i = 0; i < el.getLayers().size(); i++) {
-			IVector aux = (this.getQb(el, i).scale2(-1));
+			IVector aux = (this.getQb(el, i));
 			internalForce.add2(aux, j);
 			j = j + el.getLayerNDOF(i);
 		}
