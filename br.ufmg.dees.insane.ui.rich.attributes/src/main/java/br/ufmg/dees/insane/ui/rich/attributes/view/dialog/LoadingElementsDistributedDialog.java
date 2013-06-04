@@ -161,7 +161,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		container.add(getPanelButtons());
 		
 		//Habilita o botao modify se existir algum carregamento selecionado.
-		if(loadings.getSelectedItem()!=null&&lineLoads.getSelectedItem()!=null){
+		if (loadings.getSelectedItem() != null && lineLoads.getSelectedItem() != null) {
 			btnModify.setEnabled(true);
 		} else {
 			btnModify.setEnabled(false);
@@ -521,7 +521,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void actionPerformed(ActionEvent e) {
 		
-		if(loadings.getModel()!=null&&lineLoads.getModel()!=null){
+		if (loadings.getModel() != null && lineLoads.getModel() != null) {
 			btnModify.setEnabled(true);
 		} else {
 			btnModify.setEnabled(false);
