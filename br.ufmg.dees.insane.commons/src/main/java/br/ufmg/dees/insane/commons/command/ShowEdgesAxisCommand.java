@@ -54,10 +54,10 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 		/** {@inheritDoc} */
 		public void execute() {
-			if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().isAxisOn()) {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setAxisOn(false);
+			if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().isAxisOn()) {
+				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setAxisOn(false);
 			} else {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setAxisOn(true);
+				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setAxisOn(true);
 			}
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
 		}

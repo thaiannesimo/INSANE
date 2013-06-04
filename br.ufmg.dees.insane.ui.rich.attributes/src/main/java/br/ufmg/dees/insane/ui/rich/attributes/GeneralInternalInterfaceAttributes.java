@@ -2299,7 +2299,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			GeneralInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getEdgeVisualizable().isAxisOn()) {
+		if (this.getView().getViewStateJOGL().getElementLoadVisualizable().isAxisOn()) {
 			GeneralInternalInterfaceAttributes.getShowElementsAxisButton().setBackground(Color.cyan);
 		} else {
 			GeneralInternalInterfaceAttributes.getShowElementsAxisButton().setBackground(c);

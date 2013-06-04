@@ -766,9 +766,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 				for (int k = 0; k < leftListTemp.size(); k++) {
 					valuesT.addPointValue((Double) tableTemperature.getComponentValue(k));
+					this.edgeList.get(c).setValue("Temperature-" + leftListTemp.get(k), valuesT.getDoublePointValue(k));
 				}
 
-				this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().put(edgeList.get(c).getId(), valuesT);
 			}
 
 		} else if (e.getSource() == btnAcceptPS) {

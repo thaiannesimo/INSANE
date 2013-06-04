@@ -47,6 +47,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 	private String label;
 	private Color labelColor;
 	private String labelFontType;
+	private boolean isAxisOn;
 	private int labelSize;
 	private byte labelStyle;
 	private boolean isLabelOn;
@@ -72,6 +73,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 		isOn = false;
 		colorLineLoad = Color.RED;
 		colorAreaLoad = Color.RED;
+		isAxisOn = false;
 		colorVolumeLoad = Color.RED;
 		colorPointLoad = Color.RED;
 		labelPlace = (byte) 1;
@@ -89,6 +91,21 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 	 */
 	public void setColor(Color color) {
 		this.color = color;
+	}
+	
+	/**
+	 * Return the isAxisOn.
+	 * @return the isAxisOn
+	 */
+	public boolean isAxisOn() {
+		return isAxisOn;
+	}
+
+	/**
+	 * @param isAxisOn the isAxisOn to set
+	 */
+	public void setAxisOn(boolean isAxisOn) {
+		this.isAxisOn = isAxisOn;
 	}
 
 	/**The method return the getColorLineLoad.

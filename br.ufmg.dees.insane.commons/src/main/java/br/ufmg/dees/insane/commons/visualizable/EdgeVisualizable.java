@@ -62,7 +62,6 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private ArrayList<Object> invisibleList;
 	private int fontOpenGL;
 	private boolean isTemperatureOn;
-	private boolean isAxisOn;
 	private boolean isCrossSectionOn;
 	private double offSetFactor;
 
@@ -90,7 +89,6 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		labelPlace = (byte) 1;
 		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
 		isTemperatureOn = true;
-		isAxisOn = false;
 		isCrossSectionOn = true;
 		intensity = 1.0f;
 		isBlend = false;
@@ -279,21 +277,6 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		this.fontOpenGL = fontOpenGL;
 	}
 
-	/**
-	 * Return the isAxisOn.
-	 * @return the isAxisOn
-	 */
-	public boolean isAxisOn() {
-		return isAxisOn;
-	}
-
-	/**
-	 * @param isAxisOn the isAxisOn to set
-	 */
-	public void setAxisOn(boolean isAxisOn) {
-		this.isAxisOn = isAxisOn;
-	}
-	
 	/**
 	 * Return the isTemperatureOn.
 	 * @return the isTemperatureOn

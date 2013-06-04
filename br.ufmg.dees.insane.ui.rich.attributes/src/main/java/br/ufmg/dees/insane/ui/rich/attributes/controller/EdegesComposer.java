@@ -173,9 +173,9 @@ public class EdegesComposer implements Composable {
 			lD.draw(gl);
 			
 			if (this.getVisualizable().isLabelOn()) {
-				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2 )  - delta),
-						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2 ) - delta),
-						(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2 ));
+				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2)  - delta),
+						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),
+						(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));
 				glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
 			}
 
