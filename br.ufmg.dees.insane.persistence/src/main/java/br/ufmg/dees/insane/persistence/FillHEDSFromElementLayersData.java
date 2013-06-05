@@ -44,13 +44,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.plotModel.ISequence;
-import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * @author Samuel Silva Penna
@@ -59,39 +54,36 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
 public class FillHEDSFromElementLayersData {
 
 	/**
-	 * @param elementListElement xmlElement
+	 * @param elementLayersListElement xmlElement
 	 * @param ns namespace
-	 * @param heModel data structure.
+	 * @param solidParent solidParent.
 	 * @param verticesMap auxiliar map.
 	 * @throws Exception Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillElementsListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns) throws Exception {
+	public static void fillElementsLayersListFromFile(Solid solidParent, HashMap<String, Vertex> verticesMap, OMElement elementLayersListElement, String ns) throws Exception {
+		HalfEdgeDataStructure heModel = new HalfEdgeDataStructure();
 		LinkedList<Solid> solids = heModel.getSolidsList();
-		LinkedList<Vertex> vertices = heModel.getVerticesList();
 		Solid solid;
 		String label = "";
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
-		StringPointValues damageVar = new StringPointValues();
-		StringPointValues constVar = new StringPointValues();
-		ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
 		try {
 			String text;
 			OMElement xmlElement;
 
-			// Read "<ElementList ...>"
-			if (!(elementListElement == null)) {
+			// Read "<LayerList ...>"
+			if (!(elementLayersListElement == null)) {
 
-				Iterator<OMElement> elementListIter = elementListElement.getChildElements();
-				while (elementListIter.hasNext()) {
-					OMElement elementNode = elementListIter.next();
-					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
+				Iterator<OMElement> layerListIter = elementLayersListElement.getChildElements();
+				while (layerListIter.hasNext()) {
+					OMElement elementLayerNode = layerListIter.next();
+					label = elementLayerNode.getAttributeValue(new QName(null, "label")).trim();
 
 					// Read "<Incidence ...>"
 					incidence = new ArrayList<String>();
-					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
+					xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Incidence"));
 					if (!(xmlElement == null)) {
 						text = xmlElement.getText().trim();
 						StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -102,564 +94,11 @@ public class FillHEDSFromElementLayersData {
 
 					// read each Element
 					solid = new Solid(label);
-					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
-						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.ContactQ4")) {
-							solid.setValue("Shape", "ContactQ4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.ContactQ8")) {
-							solid.setValue("Shape", "ContactQ8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedPlaneElement.Q8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							solid.setValue("Shape", "RMCIQ4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP1")) {
-							solid.setValue("Shape", "Q8QP1");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QPC")) {
-							solid.setValue("Shape", "Q8QPC");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP2")) {
-							solid.setValue("Shape", "Q8QP2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							solid.setValue("Shape", "RMCIQ8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							solid.setValue("Shape", "Q9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							solid.setValue("Shape", "RMCIQ9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
-							solid.setValue("Shape", "Q9H");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue("Shape", "MZC");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							solid.setValue("Shape", "BFS");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							solid.setValue("Shape", "T6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							solid.setValue("Shape", "Q9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue("Shape", "T6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
-							solid.setValue("Shape", "Q9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							solid.setValue("Shape", "Q9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							solid.setValue("Shape", "T3");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							solid.setValue("Shape", "T6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							solid.setValue("Shape", "T10");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							solid.setValue("Shape", "T3");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue("Shape", "T3");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							solid.setValue("Shape", "T3");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							solid.setValue("Shape", "T6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6QP") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6QP")) {
-							solid.setValue("Shape", "T6QP");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
-							solid.setValue("Shape", "RMCIT6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							solid.setValue("Shape", "T10");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue("Shape", "CKZ");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
-							solid.setValue("Shape", "H8");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(1))); // 6
-							vList.add(verticesMap.get(incidence.get(2))); // 2
-							vList.add(verticesMap.get(incidence.get(6))); // 1
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
-							solid.setValue("Shape", "H20");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(12)));
-							vList.add(verticesMap.get(incidence.get(13)));
-							vList.add(verticesMap.get(incidence.get(14)));
-							vList.add(verticesMap.get(incidence.get(15)));
-							vList.add(verticesMap.get(incidence.get(16)));
-							vList.add(verticesMap.get(incidence.get(17)));
-							vList.add(verticesMap.get(incidence.get(18)));
-							vList.add(verticesMap.get(incidence.get(19)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(10)));
-							vList.add(verticesMap.get(incidence.get(16)));
-							vList.add(verticesMap.get(incidence.get(15)));
-							vList.add(verticesMap.get(incidence.get(14)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							vList.add(verticesMap.get(incidence.get(12)));
-							vList.add(verticesMap.get(incidence.get(19)));
-							vList.add(verticesMap.get(incidence.get(18)));
-							vList.add(verticesMap.get(incidence.get(11)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(11)));
-							vList.add(verticesMap.get(incidence.get(18)));
-							vList.add(verticesMap.get(incidence.get(17)));
-							vList.add(verticesMap.get(incidence.get(16)));
-							vList.add(verticesMap.get(incidence.get(10)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							vList.add(verticesMap.get(incidence.get(14)));
-							vList.add(verticesMap.get(incidence.get(13)));
-							vList.add(verticesMap.get(incidence.get(12)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
-							solid.setValue("Shape", "Tetra4");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
-							solid.setValue("Shape", "Tetra10");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
+					if (!(elementLayerNode == null) && (elementLayerNode.getLocalName().trim().equals("Layer"))) {
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Shape"));
+						text = xmlElement.getText().trim();
+												
+						if (text.equals("L2")) {
 							solid.setValue("Shape", "L2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -668,7 +107,7 @@ public class FillHEDSFromElementLayersData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
+						} else if (text.equals("L3")) {
 							solid.setValue("Shape", "L3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -677,7 +116,7 @@ public class FillHEDSFromElementLayersData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
+						} else if (text.equals("L4")) {
 							solid.setValue("Shape", "L4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -686,310 +125,12 @@ public class FillHEDSFromElementLayersData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL2")) {
-							solid.setValue("Shape", "ContactL2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL3")) {
-							solid.setValue("Shape", "ContactL3");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL4")) {
-							solid.setValue("Shape", "ContactL4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
-							solid.setValue("Shape", "HermiteL2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue("Shape", "MZC");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							solid.setValue("Shape", "BFS");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue("Shape", "CKZ");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.Cowper") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
-							solid.setValue("Shape", "Cowper");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement.LinearCubic1DCart")) {
-							solid.setValue("Shape", "LinearCubic1DCart");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
-							solid.setValue("Shape", "T6");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BL2")) {
-							solid.setValue("Shape", "BL2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BL3")) {
-							solid.setValue("Shape", "BL3");
-
-							verticesMap.get(incidence.get(0)).getFacesID().add(label);
-							verticesMap.get(incidence.get(2)).getFacesID().add(label);
-							verticesMap.get(incidence.get(1)).getFacesID().add(label);
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ4")
-								|| elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ4")
-								|| elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BQ4")) {
-							solid.setValue("Shape", "BQ4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ8")
-								|| elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ8")
-								|| elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BQ8")) {
-							solid.setValue("Shape", "BQ8");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BU1")) {
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BL2")) {
-							solid.setValue("Shape", "BL2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BL3")) {
-							solid.setValue("Shape", "BL3");
-
-							verticesMap.get(incidence.get(0)).getFacesID().add(label);
-							verticesMap.get(incidence.get(2)).getFacesID().add(label);
-							verticesMap.get(incidence.get(1)).getFacesID().add(label);
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BH8")) {
-							solid.setValue("Shape", "BH8");
-
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							createFace(heModel, vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BH20")) {
-							solid.setValue("Shape", "BH20");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(11)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(10)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(12)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(13)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(14)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(15)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(8)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(17)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(12)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(16)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(19)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(14)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(18)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(10)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(11)));
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(16)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(15)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(19)));
-							createFace(heModel, vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(9)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(18)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(13)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(17)));
-							createFace(heModel, vList, label, solid);
-
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
 
 						// Read "<IntegrationOrder>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1003,28 +144,35 @@ public class FillHEDSFromElementLayersData {
 						} // end of Read "<IntegrationOrder>"
 
 						// Read "<ConstitutiveModel>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							solid.setValue("ConstitutiveModel", text);
 						} // end of Read "<ConstitutiveModel>"
-
-						// Read "<AnalysisModel ...>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+						
+						// Read "<BondConstitutiveModel>"
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							solid.setValue("AnalysisModel", text);
-						} // end of Read "<AnalysisModel>"
+							solid.setValue("BondConstitutiveModel", text);
+						} // end of Read "<BondConstitutiveModel>"
+
+						// Read "<BondAnalysisModel ...>"
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							solid.setValue("BondAnalysisModel", text);
+						} // end of Read "<BondAnalysisModel>"
 
 						intVar = new StringPointValues();
 						intDualVar = new StringPointValues();
 
-						// Read <ElementInternalValues>
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
+						// Read <LayerInternalValues>
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerInternalValues"));
 						if (!(xmlElement == null)) {
-							Iterator<OMElement> elmIntValIter = xmlElement.getChildElements();
-							while (elmIntValIter.hasNext()) {
-								OMElement elmIntVal = elmIntValIter.next();
+							Iterator<OMElement> elmLayerIntValIter = xmlElement.getChildElements();
+							while (elmLayerIntValIter.hasNext()) {
+								OMElement elmIntVal = elmLayerIntValIter.next();
 
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
@@ -1046,48 +194,22 @@ public class FillHEDSFromElementLayersData {
 									}
 								} // End of <IntVarLabels>
 
-								// Read <DamageVarLabels>
-								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
-									damageVar = new StringPointValues();
-									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										damageVar.addPointValue(stk.nextToken());
-									}
-								} // End of <DamageVarLabels>
-
-
-								// Read <ConstitutiveVarLabels>
-								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ConstitutiveVariablesLabels"))) {
-									constVar = new StringPointValues();
-									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										constVar.addPointValue(stk.nextToken());
-									}
-								} // End of <ConstitutiveVarLabels>
-
-
 							}
 						}
 
 						// Read <ElementNodeValues>
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElementLayerNodeValues"));
 						if (!(xmlElement == null)) {
 							Iterator<OMElement> elmNodeValIter = xmlElement.getChildElements();
 							while (elmNodeValIter.hasNext()) {
 								OMElement elmNodeVal = elmNodeValIter.next();
 
 								// Read <ElmNode>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmNode"))) {
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmLayerNode"))) {
 									Iterator<OMElement> elmNodeIter = elmNodeVal.getChildElements();
 									String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
 
 									Vertex v = verticesMap.get(nodeID);
-
-									// v = getVertex(nodeID, solid);
 
 									if (v.getValues().containsKey("cont")) {
 										int value = (Integer) v.getValue("cont") + 1;
@@ -1098,8 +220,8 @@ public class FillHEDSFromElementLayersData {
 
 									while (elmNodeIter.hasNext()) {
 										OMElement elmNode = elmNodeIter.next();
-										// Read <NodalGeneralizedStrains>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
+										// Read <NodalStrains>
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Strains"))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
@@ -1129,8 +251,8 @@ public class FillHEDSFromElementLayersData {
 											}
 										} // End of <NodalGeneralizedStrains>
 
-										// Read <NodalGeneralizedStresses>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalDualVariableLabel()))) {
+										// Read <NodalStresses>
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Stress"))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
@@ -1159,118 +281,25 @@ public class FillHEDSFromElementLayersData {
 												}
 
 											}
-										} // End of <NodalGeneralizedStresses>
-
-										// Read <NodalConstitutiveVariables>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalConstitutiveVariables"))) {
-											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
-											int cont = stk.countTokens();
-											for (int i = 0; i < cont; i++) {
-												String key = constVar.getPointValue(i);
-												double token = Double.parseDouble(stk.nextToken());
-												if (v.getValues().containsKey(key)) {
-													double value = (Double) v.getValue(key);
-													if (token > value) {
-														v.setValue(key, token);
-													} else {
-														v.setValue(key, value);
-													}
-												} else {
-													double value = token;
-													v.setValue(key, value);
-												}
-
-												if (solid.getValues().containsKey(key)) {
-													double value = token;
-													ArrayList<Double> elmConstVar = (ArrayList<Double>) solid.getValue(key);
-													elmConstVar.add(value);
-													solid.setValue(key, elmConstVar);
-												} else {
-													double value = token;
-													ArrayList<Double> elmConstVar = new ArrayList<Double>();
-													elmConstVar.add(value);
-													solid.setValue(key, elmConstVar);
-												}
-
-											}
-										} // End of <NodalConstitutiveVariables>
-
-										// Read <NodalDamage>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalDamage"))) {
-											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
-											int cont = stk.countTokens();
-											for (int i = 0; i < cont; i++) {
-												String key = damageVar.getPointValue(i);
-												double token = Double.parseDouble(stk.nextToken());
-												if (v.getValues().containsKey(key)) {
-													double value = (Double) v.getValue(key);
-													if (token > value) {
-														v.setValue(key, token);
-													} else {
-														v.setValue(key, value);
-													}
-												} else {
-													double value = token;
-													v.setValue(key, value);
-												}
-
-												if (solid.getValues().containsKey(key)) {
-													double value = token;
-													ArrayList<Double> elmDamageVar = (ArrayList<Double>) solid.getValue(key);
-													elmDamageVar.add(value);
-													solid.setValue(key, elmDamageVar);
-												} else {
-													double value = token;
-													ArrayList<Double> elmDamageVar = new ArrayList<Double>();
-													elmDamageVar.add(value);
-													solid.setValue(key, elmDamageVar);
-												}
-
-											}
-										} // End of <NodalGeneralizedDamage>
+										} // End of <NodalStresses>
 
 									}
 								} // End of <ElmNode>
 
-								// Read <Liberations>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
-									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									BooleanPointValues bpv = new BooleanPointValues();
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
-									}
-									solid.setValue("Liberations" + "-" + label, bpv);
-								} // End of <Liberations>
-
-								// Read <ElmPreDisplacements>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPre" + prbDriver.getStateVariableLabel()))) {
-									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									DoublePointValues dpv = new DoublePointValues();
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-									}
-									solid.setValue("ElmPreDisplacements" + "-" + label, dpv);
-								} // End of <ElmPreDisplacements>
 
 							}
 						} // end of Read "<ElementNodeValues>"
 
-						// Read "<ElmDegenerations>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
+						// Read "<LayerDegenerations>"
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerDegenerations"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							solid.setValue("ElmDegenerations", text);
-						} // end of Read "<ElmDegenerations>"
+							solid.setValue("LayerDegenerations", text);
+						} // end of Read "<LayerDegenerations>"
 
-						// Read <ElmDegenerationList>
+						// Read <ElmLayersDegenerationList>
 						LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerationList"));
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElmLayersDegenerationList"));
 						if (!(xmlElement == null)) {
 							Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
 
@@ -1278,8 +307,8 @@ public class FillHEDSFromElementLayersData {
 								OMElement elmDGVal = elmDGIter.next();
 
 								Vertex gaussPoint = new Vertex();
-								// Read <ElmDegeneration>
-								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
+								// Read <layerDegeneration>
+								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("layerDegeneration"))) {
 									Iterator<OMElement> dgIter = elmDGVal.getChildElements();
 
 									String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
@@ -1299,7 +328,7 @@ public class FillHEDSFromElementLayersData {
 										} // End of <IPCoord>
 
 										// Read <GeneralizedStrains>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalVariableLabel()))) {
+										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStrain"))) {
 											text = dgValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int tokens = stk.countTokens();
@@ -1309,7 +338,7 @@ public class FillHEDSFromElementLayersData {
 										} // End of <GeneralizedStrains>
 
 										// Read <GeneralizedStresses>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalDualVariableLabel()))) {
+										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStress"))) {
 											text = dgValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int tokens = stk.countTokens();
@@ -1325,105 +354,13 @@ public class FillHEDSFromElementLayersData {
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 
-					
-					//********************
-					// Read "<LayerList>"
-					//********************
-					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
-					if (!(xmlElement == null)) {
-						FillHEDSFromElementLayersData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
-					}
-					
-					
-					
-					
-					
-					
-					
-					
-					//
-					//
-					// Drawing The Efforts Diagrams
-					//
-					//
-					// computing diagrams for framed elements
-					if (solid.getValue("AnalysisModel").equals("Grid") || solid.getValue("AnalysisModel").equals("Beam") || solid.getValue("AnalysisModel").equals("PlaneFrame") || solid.getValue("AnalysisModel").equals("PlaneTruss") || solid.getValue("AnalysisModel").equals("SpaceFrame") || solid.getValue("AnalysisModel").equals("SpaceTruss")) {
-
-						BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
-						String solidLabel = solid.getId().trim();
-						// force diagrams
-						HashMap<String, ISequence> forceDiagrams = bd.getForceDiagram(solidLabel, 0.001);
-						if (!(forceDiagrams == null)) {
-							Iterator<String> itLabels = forceDiagrams.keySet().iterator();
-							while (itLabels.hasNext()) {
-								String s = itLabels.next();
-								ISequence diagram = forceDiagrams.get(s);
-								String diagramLabel = "DIAGRAM_" + s;
-								solid.setValue(diagramLabel, diagram);
-								solid.setValue("RotationMatrix", bd.getRotationMatrix());
-							}
-						}
-
-						// displacement diagrams
-						HashMap<String, ISequence> displacementDiagrams = bd.getDisplacementDiagram(solidLabel, forceDiagrams);
-						if (!(displacementDiagrams == null)) {
-							Iterator<String> itLabels = displacementDiagrams.keySet().iterator();
-							while (itLabels.hasNext()) {
-								String s = itLabels.next();
-								ISequence diagram = displacementDiagrams.get(s);
-								String diagramLabel = "DIAGRAM_" + s;
-								solid.setValue(diagramLabel, diagram);
-							}
-						}
-
-						// deformed shape
-						Increment deformed = bd.getDeformedShape(solidLabel, displacementDiagrams);
-						if (!(deformed == null)) {
-							solid.setValue("DeformedShape", deformed);
-						}
-					}
-
 					solids.add(solid);
 
 				} // end of while (ElementListIter.hasNext())
 
 				heModel.setSolidsList(solids);
 
-				// Smoothing node internal variables and dual variables by node
-				// average.
-				for (int i = 0; i < vertices.size(); i++) {
-					Vertex v = vertices.get(i);
-					double cont = v.getFacesID().size();
-					for (int j = 0; j < intVar.getSize(); j++) {
-						String key = intVar.getPointValue(j);
-						if (v.getValues().containsKey(key)) {
-							double value = ((Double) v.getValue(key)) / cont;
-							v.getValues().put(new String(key), new Double(value));
-							key = intDualVar.getPointValue(j);
-							value = ((Double) v.getValue(key)) / cont;
-							v.getValues().put(new String(key), new Double(value));
-						} else {
-							v.getValues().put(new String(key), 0.0);
-						}
-
-					}
-				}
-
-				// // Smoothing node damage by max value.
-				// for (int i = 0; i < vertices.size(); i++) {
-				// Vertex v = vertices.get(i);
-				// double cont = v.getFacesID().size();
-				// for (int j = 0; j < damageVar.getSize(); j++) {
-				// String key = damageVar.getPointValue(j);
-				// if (v.getValues().containsKey(key)) {
-				// double value = ((Double) v.getValue(key)) / cont;
-				// v.getValues().put(new String(key), new Double(value));
-				// } else {
-				// v.getValues().put(new String(key), 0.0);
-				// }
-				//
-				// }
-				// }
+				solidParent.setValue("LayersList", heModel);
 
 			} // end of ElementListElement
 		} catch (Exception e) {

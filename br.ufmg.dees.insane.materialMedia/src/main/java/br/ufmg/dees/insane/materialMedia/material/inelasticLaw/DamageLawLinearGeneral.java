@@ -57,7 +57,7 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 		double w = 0.0;
 		if (eps > k0) {
 			if (eps > 0.0) {
-				w = 1.0 - (1.0 / (elasticModulus * eps)) * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus)))) ;
+				w = 1.0 - (1.0 / (elasticModulus * eps)) * (inelasticModulus * (eps - k0 * (1.0 - (elasticModulus / inelasticModulus))));
 			}
 			if (eps == 0.0) {
 				w = 0.0;

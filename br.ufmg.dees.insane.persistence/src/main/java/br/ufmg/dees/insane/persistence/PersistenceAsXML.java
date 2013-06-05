@@ -9321,7 +9321,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmLayerDualIntVarLabels.addChild(fac.createOMText("Bond_Stress"));
 						layerInternalValues.addChild(elmLayerDualIntVarLabels);
 					
-						elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
+						elmNodeValues = fac.createOMElement("ElementLayerNodeValues", "http://www.dees.ufmg.br", null);
 						// Computing elements internal variables, dual internal variables 
 						// and the nodes naturals coords.
 						IMatrix intVarL = null;
@@ -9340,7 +9340,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							
 							ElementNode en = (ElementNode) enIter.next();
 														
-							OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
+							OMElement elmNode = fac.createOMElement("ElmLayerNode", "http://www.dees.ufmg.br", null);
 							elmNode.addAttribute("label", "" + en.getLabel(), null);
 							
 							//Creating elements "NodalDeformation"
@@ -9366,8 +9366,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 													
 						}
 						
-						// Creating element "ElmDegenerationList"
-						OMElement elmElmDegenerationList = fac.createOMElement("ElmDegenerationList", "http://www.dees.ufmg.br", null);
+						// Creating element "ElmLayersDegenerationList"
+						OMElement elmElmDegenerationList = fac.createOMElement("ElmLayerDegenerationList", "http://www.dees.ufmg.br", null);
 						Iterator<Degeneration> layerDeg = layer.getDegenerations().listIterator();
 
 						while (layerDeg.hasNext()) {
@@ -9390,7 +9390,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elmElmDegeneration.addChild(elmIPCoord);
 							
 							// Creating elements "GeneralizedStrains"
-							OMElement elmSectionStrain = fac.createOMElement("LayerStrain", "http://www.dees.ufmg.br", null);
+							OMElement elmSectionStrain = fac.createOMElement("LayerStrains", "http://www.dees.ufmg.br", null);
 							fmt.applyPattern("0.000000000E00");
 							IVector layerIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
 							IVector bondIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
@@ -9399,7 +9399,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elmSectionStrain.addChild(fac.createOMText(String.valueOf(bondIntvar.getElement(0))));							
 							elmElmDegeneration.addChild(elmSectionStrain);
 							
-							OMElement elmSectionStress = fac.createOMElement("LayerStress", "http://www.dees.ufmg.br", null);
+							OMElement elmSectionStress = fac.createOMElement("LayerStresses", "http://www.dees.ufmg.br", null);
 							IVector layerDualIntvar = ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
 							IVector bondDualIntvar =  ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
 							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(layerDualIntvar.getElement(0)))));

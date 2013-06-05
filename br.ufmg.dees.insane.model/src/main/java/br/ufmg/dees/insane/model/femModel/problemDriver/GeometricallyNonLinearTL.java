@@ -74,7 +74,7 @@ public class GeometricallyNonLinearTL extends Parametric {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		IMatrix displacements = e.getCartesianNodalDisplacementsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
