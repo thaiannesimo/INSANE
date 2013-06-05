@@ -526,7 +526,7 @@ public class EmbeddedReinforcement extends Parametric {
 			double aS = embeddedDegeneration.getGeometricProperties().getArea();
 			double intFactor = 1;
 
-			IVector steelPart = bS.mul(steelStress).scale2(aS);
+			IVector steelPart = bS.mul(steelStress);
 			steelPart.scale(j * weight * intFactor);
 			finalQs.add(steelPart);
 			steelPart.zero();
