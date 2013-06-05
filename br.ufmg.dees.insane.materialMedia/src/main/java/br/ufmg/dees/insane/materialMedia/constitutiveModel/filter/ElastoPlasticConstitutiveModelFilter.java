@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -194,7 +195,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 
 
 	} // end of "closest point" method
-
+	
 	/**
 	 * @param am am
 	 * @param mat mat
@@ -265,15 +266,37 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param am am
 	 * @return the plastic strains increments
 	 */
-	protected abstract Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am);
+	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
 
 	/**
 	 * @param vector vector
 	 * @param am am
 	 * @return the plastic strains increments
 	 */
-	protected abstract IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am);
+	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
 
+	/**
+	 * @param vector vector
+	 * @param cpm cpm
+	 * @return the plastic strains increments
+	 */
+	protected Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
+	
+	/**
+	 * @param vector vector
+	 * @param cpm cpm
+	 * @return the plastic strains increments
+	 */
+	protected IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
+	
 }
 
 /**

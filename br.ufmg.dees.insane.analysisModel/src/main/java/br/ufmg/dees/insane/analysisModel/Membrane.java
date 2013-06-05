@@ -65,8 +65,8 @@ public class Membrane extends PlaneStress {
 			localCoords.setElement(i, 1, lc.getElement(1));
 		}
 		return localCoords;
-	}
-
+	}	
+	
 	/**
 	 * Returns the rotation matrix for a frame in the space.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.

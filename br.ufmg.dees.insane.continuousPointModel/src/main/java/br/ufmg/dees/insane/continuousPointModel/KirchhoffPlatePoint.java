@@ -106,6 +106,54 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	
 	/** {@inheritDoc} */
 	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double gxy = e.getElement(3, 3);
+
+		double k = 1.0 / (1.0 - vxy * vyx);
+		s.setElement(0, 0, k * ex);
+		s.setElement(1, 1, k * vxy * ex);
+		s.setElement(3, 3, k * vyx * ey);
+		s.setElement(4, 4, k * ey);
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 3; 
 	}

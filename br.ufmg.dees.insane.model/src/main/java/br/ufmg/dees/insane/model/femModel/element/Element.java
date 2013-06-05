@@ -566,7 +566,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Returns the cartesian nodal coordinates matrix of this Element.
-	 * 
 	 * @return The cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getCartesianNodalCoordsMatrix() {

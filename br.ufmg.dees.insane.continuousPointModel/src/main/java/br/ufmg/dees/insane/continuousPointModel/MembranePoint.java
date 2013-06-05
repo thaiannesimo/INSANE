@@ -44,6 +44,7 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 	 * Constructs a KirchhoffPlate AnalysisModel.
 	 */
 	public MembranePoint() {
+		
 	}
 
 	/** {@inheritDoc} */
@@ -54,12 +55,6 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 		l.setElement(1, 1, 1.0);
 		l.setElement(2, 2, 1.0);
 		return l;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		return e;
 	}
 
 	/** {@inheritDoc} */
@@ -101,6 +96,54 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 		d.setElement(1, 1, (k * ey));
 		d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
 		return (d);
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double gxy = e.getElement(3, 3);
+
+		double k = 1.0 / (1.0 - vxy * vyx);
+		s.setElement(0, 0, k * ex);
+		s.setElement(1, 1, k * vxy * ex);
+		s.setElement(3, 3, k * vyx * ey);
+		s.setElement(4, 4, k * ey);
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+
+		return c;
 	}
 	
 	/** {@inheritDoc} */
@@ -154,7 +197,7 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		return toTensor(a);	
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
@@ -228,18 +271,49 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		return tensor;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1));
+		return vec;
+	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
  
-        //                [ l1    m1    n1 ] eigenvector 1
+        //................[ l1    m1    n1 ] eigenvector 1
 		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
-		// 				  [ l3    m3    n3 ] eigenvector 3
+		//................[ l3    m3    n3 ] eigenvector 3
 		
-		//                 [ l1*l1        m1*m1       l1*m1   ]
+		//.................[ l1*l1        m1*m1       l1*m1   ]
 		// transfomation = [ l2*l2        m2*m2       l2*m2   ]
-		// 				   [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
+		//.................[ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
 
 		IMatrix te = new IMatrix(3, 3);
 		
@@ -276,6 +350,12 @@ public class MembranePoint extends ContinuousPointModel implements Serializable 
 		s.setElement(2, 2, tensor.getElement(0, 4));
 
 		return s;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+		return e;
 	}
 	
 }

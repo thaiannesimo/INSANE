@@ -78,6 +78,9 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			j.mul(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix apt = ((Colocation) shape).getAPT(naturalCoords, cartesianNodalCoordsMatrix);
 			matrixB = this.modifyInternalVariableOperator(matrixB, this.getSubstituteMatrix(j, apt, c, bc));
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			matrixB.mul(matrixT);
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -87,11 +90,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			stiffnessMatrix.setScale(weight * jac * coeff);
-			IMatrix matrixT =  analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			stiffnessMatrix.mul(matrixT);
-			matrixT.transpose();
-			matrixT.mul(stiffnessMatrix);
-			finalStiffnessMatrix.add(matrixT);
+			finalStiffnessMatrix.add(stiffnessMatrix);
 		}
 		return (finalStiffnessMatrix);
 	}

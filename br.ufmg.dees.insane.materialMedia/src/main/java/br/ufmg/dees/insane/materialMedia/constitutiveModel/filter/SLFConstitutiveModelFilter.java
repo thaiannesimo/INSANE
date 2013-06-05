@@ -64,5 +64,4 @@ public class SLFConstitutiveModelFilter extends UnifiedConstitutiveModelFilter i
 		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		return secantOperator;
 	}
-	
 }

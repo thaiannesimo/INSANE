@@ -64,6 +64,16 @@ public abstract class ContinuousPointModel {
 	}
 	
 	/**
+	 * Obtains the matrix that transform the internal variable to dual internal variable.
+	 * 
+	 * @param e The material properties.
+	 * @return The matrix that transform the internal variable to dual internal variable.
+	 */
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
 	 * Mounts the compliance matrix of the material properties for the analysis model type.
 	 * 
 	 * @param e The matrix of material properties.
@@ -72,7 +82,17 @@ public abstract class ContinuousPointModel {
 	public IMatrix getCompliance(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
+	
+	/**
+	 * Mounts the compliance matrix of the material properties for the analysis model type.
+	 * 
+	 * @param e The matrix of material properties.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
+	 */
+	public Tensor getComplianceTensor(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/**
 	 * @param angle material direction.
 	 * @return the transformation matrix
@@ -179,6 +199,32 @@ public abstract class ContinuousPointModel {
 	 * @return The active internal variable tensor.
 	 */
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * This method active the Internal Variables Vector.
+	 * 
+	 * @param a The internal variable vector.
+	 * @return The active internal variable tensor.
+	 */
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @param a The internal variable vector.
+	 * @return The active internal variable
+	 */
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @param a The internal variable vector.
+	 * @return The active internal variable
+	 */
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

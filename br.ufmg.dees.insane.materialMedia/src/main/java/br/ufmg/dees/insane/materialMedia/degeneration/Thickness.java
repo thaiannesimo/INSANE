@@ -117,6 +117,7 @@ public class Thickness extends Degeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		IVector generalizedStress = null;
 		this.getRepresentation().getConstitutiveVariables().put(Thickness.GENERALIZED_STRAINS, v);
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
@@ -128,17 +129,20 @@ public class Thickness extends Degeneration {
 			if (mpt.getCm() instanceof UnifiedConstitutiveModel) {
 				((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strainsL, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			}
+//			Tensor s = (Tensor)  mpt.getConstitutiveVariables().get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+//			generalizedStress = mpt.getContinuousPointModel().getActiveDualInternalVariablesVector(s.getTensor());
 		}
+
 		IMatrix aux = this.mountCs();
-		IVector generalizedStress = aux.mul(v);
+		generalizedStress = aux.mul(v);
 		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
 		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, generalizedStress);
+
 		return generalizedStress;
 	}
 
 	/**
 	 * Returns the GeometricProperties of this Degeneration.
-	 * 
 	 * @return Returns the GeometricProperties of this Degeneration.
 	 */
 	public GeometricProperties getGeometricProperties() {
@@ -195,14 +199,13 @@ public class Thickness extends Degeneration {
 	/** {@inheritDoc} */
 	@Override
 	public HashMap<String, Double> getDegenerationValues() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void setDegenerationValues(String key, double d) {
-		// TODO Auto-generated method stub
 		
 	}
+	
 }

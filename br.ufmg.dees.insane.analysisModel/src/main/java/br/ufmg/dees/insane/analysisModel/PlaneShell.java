@@ -117,8 +117,6 @@ public abstract class PlaneShell extends AnalysisModel {
 			lyz = lyz / dy;
 		}
 		
-
-		
 		IMatrix l = new IMatrix(5, 6);
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);

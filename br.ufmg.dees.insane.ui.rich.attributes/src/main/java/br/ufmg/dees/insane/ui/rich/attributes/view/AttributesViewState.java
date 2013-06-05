@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.TemperatureVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
@@ -53,7 +52,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
-	private TemperatureVisualizable temperatureVisualizable = new TemperatureVisualizable();
 	private PreStrainVisualizable preStrainVisualizable = new PreStrainVisualizable();
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
@@ -296,19 +294,4 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 		this.preStrainVisualizable = preStrainVisualizable;
 	}
 	
-	/**
-	 * Return the temperatureVisualizable.
-	 * @return the temperatureVisualizable
-	 */
-	public TemperatureVisualizable getTemperatureVisualizable() {
-		return temperatureVisualizable;
-	}
-
-	/**
-	 * @param temperatureVisualizable the temperatureVisualizable to set
-	 */
-	public void setTemperatureVisualizable(TemperatureVisualizable temperatureVisualizable) {
-		this.temperatureVisualizable = temperatureVisualizable;
-	}
-
 }

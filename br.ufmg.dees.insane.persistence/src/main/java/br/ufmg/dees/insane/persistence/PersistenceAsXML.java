@@ -151,6 +151,7 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuu
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponentialGeers;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawLinear;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawLinearGeneral;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawPotentialSimplified;
@@ -2793,6 +2794,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			inelasticLaw = new DamageLawContinuumPolynomial();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPolynomial")) {
 			inelasticLaw = new DamageLawPolynomial();
+		}  else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearGeneral")) {
+			inelasticLaw = new DamageLawLinearGeneral();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinear")) {
 			inelasticLaw = new DamageLawLinear();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawBiLinear")) {
@@ -2930,6 +2933,33 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				((DamageLawPolynomial) inl).setKappa(kappa0);
 				inl.setKappa0(kappa0);
 			}
+		} else if (inl instanceof DamageLawLinearGeneral) {
+			// Linear variables to fill
+//			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "FL"));
+//			if (!(internalXMLElement == null)) {
+//				text = internalXMLElement.getText().trim();
+//				double dlim = Double.parseDouble(text);
+//				((DamageLawLinearGeneral) inl).setFl(dlim);
+//			}
+//			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KdlF"));
+//			if (!(internalXMLElement == null)) {
+//				text = internalXMLElement.getText().trim();
+//				((DamageLawLinearGeneral) inl).setKf(Double.parseDouble(text));
+//			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Kdl0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double dlim = Double.parseDouble(text);
+				((DamageLawLinearGeneral) inl).setK0(dlim);
+				inl.setKappa0(dlim);
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "H"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double dlim = Double.parseDouble(text);
+				((DamageLawLinearGeneral) inl).setInelasticModulus(dlim);
+			}
+			((DamageLawLinearGeneral) inl).setElasticModulus(mat.getMaterialValues(Material.ELASTICITY));
 		} else if (inl instanceof DamageLawLinear) {
 			// Linear variables to fill
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KdlF"));
@@ -6954,6 +6984,23 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getKappa())));
 			elmILV.addChild(elmMatPar);
 		}
+		if (inelasticLaw instanceof DamageLawLinearGeneral) {
+			OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getK0())));
+			elmILV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("Kdlf", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getKf())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("FL", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getFl())));
+			elmILV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("H", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getInelasticModulus())));
+			elmILV.addChild(elmMatPar);
+		}
 		if (inelasticLaw instanceof DamageLawLinear) {
 			OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) inelasticLaw).getK0())));
@@ -8616,217 +8663,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					
 				}
 
-				// Creating element "LayerList"
-				if (elm instanceof CompositeElement) {
-					
-					int id = 0;
-					OMElement elmElementLayerList = fac.createOMElement("LayerList", "http://www.dees.ufmg.br", null);
-					ListIterator<Layer> layers = ((CompositeElement) elm).getLayers().listIterator();
-					while (layers.hasNext()) {
-						Layer layer = (Layer) layers.next();
-						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
-						elmElementLayer.addAttribute("class", "" + layer.getClass().getSimpleName(), null);
-						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
-								
-						//Creatin elemet "layer Shape"
-						OMElement elmElementLayerShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
-						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));
-						elmElementLayer.addChild(elmElementLayerShape);
-						
-						//Creatin elemet "layer Incidence"
-						OMElement layerIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
-						ListIterator<ElementNode> layerNodes = layer.getIncidence().listIterator();
-																		
-						while (layerNodes.hasNext()) {
-							ElementNode en = layerNodes.next();
-							layerIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
-							if (layerNodes.hasNext()) {
-								layerIncidence.addChild(fac.createOMText(" "));
-							}
-							elmElementLayer.addChild(layerIncidence);
-						}
-						
-						//Creatin elemet "layer AnalisisModel"
-						OMElement layerAnalisisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
-						layerAnalisisModel.addChild(fac.createOMText(layer.getAnalysisModel().getClass().getSimpleName()));
-						elmElementLayer.addChild(layerAnalisisModel);
-						
-						//Creatin elemet "layer Constitutivel Model"
-						OMElement layerConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
-						layerConstitutiveModel.addChild(fac.createOMText(layer.getConstitutiveModel().getLabel()));
-						elmElementLayer.addChild(layerConstitutiveModel);
-						
-						// Creatin elemet "Layer Deggenerations"
-						
-							OMElement layerDegenerations = fac.createOMElement("LayerDegenerations", "http://www.dees.ufmg.br", null);
-							layerDegenerations.addChild(fac.createOMText(layer.getDegenerations().get(0).getOriginalLabel()));
-							elmElementLayer.addChild(layerDegenerations);
-						
-						
-						//Creatin elemet Bond Constitutivel Model
-						if (layer instanceof ReinforcedLayer) {
-							OMElement layerBondConstitutiveModel = fac.createOMElement("BondConstitutiveModel", "http://www.dees.ufmg.br", null);
-							layerBondConstitutiveModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondConstitutiveModel().getLabel()));
-							elmElementLayer.addChild(layerBondConstitutiveModel);
-						}
-						
-						//Creatin elemet Bond Analysis Model
-						if (layer instanceof ReinforcedLayer) {
-							OMElement layerBondAnalysisModel = fac.createOMElement("BondAnalysisModel", "http://www.dees.ufmg.br", null);
-							layerBondAnalysisModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondAnalysisModel().getLabel()));
-							elmElementLayer.addChild(layerBondAnalysisModel);
-						}
-
-						// Creatin elemet Bond Analysis Model
-						if (layer instanceof ReinforcedLayer) {
-							OMElement layerBondDegenerations = fac.createOMElement("BondDegenerations", "http://www.dees.ufmg.br", null);
-							layerBondDegenerations.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondDegenerations().get(0).getOriginalLabel()));
-							elmElementLayer.addChild(layerBondDegenerations);
-						}
-						
-						OMElement layerInternalValues = fac.createOMElement("LayerInternalValues", "http://www.dees.ufmg.br", null);
-	
-						// Creating elements "IntVarLabels" associated with AnalysisModel
-						OMElement elmIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br", null);
-						elmIntVarLabels.addChild(fac.createOMText("Reinforced_Strain "));
-						elmIntVarLabels.addChild(fac.createOMText("Reinforced_Slip"));
-						layerInternalValues.addChild(elmIntVarLabels);
-						
-						// Creating elements "IntVarLabels" associated with AnalysisModel
-						OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br", null);
-						
-						dualIntVarLabels.addChild(fac.createOMText("Reinforced_Stress "));
-						dualIntVarLabels.addChild(fac.createOMText("Bond_Stress"));
-						layerInternalValues.addChild(dualIntVarLabels);
-					
-						OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
-						// Computing elements internal variables, dual internal variables 
-						// and the nodes naturals coords.
-						IMatrix intVarL = null;
-						IMatrix intDualVarL = null;
-						IMatrix intVarB = null;
-						IMatrix intDualVarB = null;
-
-						Iterator<ElementNode> enIter;
-						enIter = layer.getIncidence().iterator();
-						int cont = 0;
-						intDualVarL = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfLayer(id);
-						intDualVarB = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfBond(id);
-						intVarL = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfLayer(id);
-						intVarB = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfBond(id);
-						
-						while (enIter.hasNext()) {
-							
-							ElementNode en = (ElementNode) enIter.next();
-														
-							OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
-							elmNode.addAttribute("label", "" + en.getLabel(), null);
-							
-							//Creating elements "NodalDeformation"
-							OMElement elmNodalStrains = fac.createOMElement("Nodal" + "Strains", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000000000E00"); // rps
-							elmNodalStrains.addChild(fac.createOMText(String.valueOf(fmt.format(intVarL.getElement(0, cont)))));
-							elmNodalStrains.addChild(fac.createOMText(" "));
-							elmNodalStrains.addChild(fac.createOMText(String.valueOf(fmt.format(intVarB.getElement(0, cont)))));
-							elmNode.addChild(elmNodalStrains);
-							
-
-							// Creating elements "NodalGeneralizedStrains"
-							OMElement elmNodalStress = fac.createOMElement("Nodal" + "Stress", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000000000E00"); // rps
-							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(intDualVarL.getElement(0, cont)))));
-							elmNodalStress.addChild(fac.createOMText(" "));
-							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(intDualVarB.getElement(0, cont)))));
-
-							elmNode.addChild(elmNodalStress);
-							
-							elmNodeValues.addChild(elmNode);
-						    cont++;
-													
-						}
-						
-						// Creating element "ElmDegenerationList"
-						OMElement elmElmDegenerationList = fac.createOMElement("ElmDegenerationList", "http://www.dees.ufmg.br", null);
-						Iterator<Degeneration> layerDeg = layer.getDegenerations().listIterator();
-						Iterator<Degeneration> bondDeg = layer.getDegenerations().listIterator();
-
-						while (layerDeg.hasNext()) {
-							Degeneration lDg = (Degeneration) layerDeg.next();
-							Degeneration bDg = (Degeneration) bondDeg.next();
-							
-							OMElement elmElmDegeneration = fac.createOMElement("layerDegeneration", "http://www.dees.ufmg.br", null);
-							elmElmDegeneration.addAttribute("label", "" + lDg.getLabel(), null);
-							elmElmDegenerationList.addChild(elmElmDegeneration);
-							
-							// Creating elements "IPCoord"
-							OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000E00");
-							IVector ipCoords = elm.getCartesianPointCoords(lDg.getRepresentation().getNaturalcoords().toDouble());
-							for (int i = 0; i < ipCoords.getSize(); i++) {
-								elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
-								if (i != ipCoords.getSize() - 1) {
-									elmIPCoord.addChild(fac.createOMText(" "));
-								}
-							}
-							elmElmDegeneration.addChild(elmIPCoord);
-							
-							// Creating elements "GeneralizedStrains"
-							OMElement elmSectionStrain = fac.createOMElement("LayerStrain", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000000000E00");
-							IVector layerIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
-							IVector bondIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
-							elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(layerIntvar.getElement(0)))));
-							elmSectionStrain.addChild(fac.createOMText(" "));
-							elmSectionStrain.addChild(fac.createOMText(String.valueOf(bondIntvar.getElement(0))));							
-							elmElmDegeneration.addChild(elmSectionStrain);
-							
-							OMElement elmSectionStress = fac.createOMElement("LayerStress", "http://www.dees.ufmg.br", null);
-							IVector layerDualIntvar = ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
-							IVector bondDualIntvar =  ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
-							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(layerDualIntvar.getElement(0)))));
-							elmSectionStress.addChild(fac.createOMText(" "));
-							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(bondDualIntvar.getElement(0)))));
-							
-							elmElmDegeneration.addChild(elmSectionStress);
-										
-						}
-					 id++;
-
-				
-						elmElementLayer.addChild(layerInternalValues);
-						elmElementLayer.addChild(elmNodeValues);
-						elmElementLayer.addChild(elmElmDegenerationList);
-						elmElementLayerList.addChild(elmElementLayer);	
-					}
-					elmElement.addChild(elmElementLayerList);
-				}
-				
-				if (!(elm instanceof ReinforcedPlaneElement)) {
-
-					double[] coord = new double[3];
-
-					coord[0] = -0.774596669241483;
-					coord[1] = 0;
-
-					System.out.println(elm.getLabel());
-					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-					System.out.println("");
-
-					coord[0] = 0;
-					coord[1] = 0;
-
-					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-					System.out.println("");
-
-					coord[0] = 0.774596669241483;
-					coord[1] = 0;
-
-					System.out.println("Deformação do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-					System.out.println("Tensão do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-					System.out.println("");
-				}
 				OMElement elmInternalValues = fac.createOMElement("ElementInternalValues", "http://www.dees.ufmg.br", null);
 
 				// Creating elements "IntVarLabels" associated with AnalysisModel
@@ -9397,6 +9233,221 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						} // End of creating elements "DegenerationList"
 					}
 				}
+				
+				
+				
+				
+
+				// Creating element "LayerList"
+				if (elm instanceof CompositeElement) {
+					
+					int id = 0;
+					OMElement elmElementLayerList = fac.createOMElement("LayerList", "http://www.dees.ufmg.br", null);
+					ListIterator<Layer> layers = ((CompositeElement) elm).getLayers().listIterator();
+					while (layers.hasNext()) {
+						Layer layer = (Layer) layers.next();
+						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
+						elmElementLayer.addAttribute("class", "" + layer.getClass().getSimpleName(), null);
+						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
+								
+						//Creatin elemet "layer Shape"
+						OMElement elmElementLayerShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
+						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));
+						elmElementLayer.addChild(elmElementLayerShape);
+						
+						//Creatin elemet "layer Incidence"
+						OMElement layerIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
+						ListIterator<ElementNode> layerNodes = layer.getIncidence().listIterator();
+																		
+						while (layerNodes.hasNext()) {
+							ElementNode en = layerNodes.next();
+							layerIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
+							if (layerNodes.hasNext()) {
+								layerIncidence.addChild(fac.createOMText(" "));
+							}
+							elmElementLayer.addChild(layerIncidence);
+						}
+						
+						//Creatin elemet "layer AnalisisModel"
+						OMElement layerAnalisisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
+						layerAnalisisModel.addChild(fac.createOMText(layer.getAnalysisModel().getClass().getSimpleName()));
+						elmElementLayer.addChild(layerAnalisisModel);
+						
+						//Creatin elemet "layer Constitutivel Model"
+						OMElement layerConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
+						layerConstitutiveModel.addChild(fac.createOMText(layer.getConstitutiveModel().getLabel()));
+						elmElementLayer.addChild(layerConstitutiveModel);
+						
+						// Creatin elemet "Layer Deggenerations"
+						
+							OMElement layerDegenerations = fac.createOMElement("LayerDegenerations", "http://www.dees.ufmg.br", null);
+							layerDegenerations.addChild(fac.createOMText(layer.getDegenerations().get(0).getOriginalLabel()));
+							elmElementLayer.addChild(layerDegenerations);
+						
+						
+						//Creatin elemet Bond Constitutivel Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondConstitutiveModel = fac.createOMElement("BondConstitutiveModel", "http://www.dees.ufmg.br", null);
+							layerBondConstitutiveModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondConstitutiveModel().getLabel()));
+							elmElementLayer.addChild(layerBondConstitutiveModel);
+						}
+						
+						//Creatin elemet Bond Analysis Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondAnalysisModel = fac.createOMElement("BondAnalysisModel", "http://www.dees.ufmg.br", null);
+							layerBondAnalysisModel.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondAnalysisModel().getLabel()));
+							elmElementLayer.addChild(layerBondAnalysisModel);
+						}
+
+						// Creatin elemet Bond Analysis Model
+						if (layer instanceof ReinforcedLayer) {
+							OMElement layerBondDegenerations = fac.createOMElement("BondDegenerations", "http://www.dees.ufmg.br", null);
+							layerBondDegenerations.addChild(fac.createOMText(((ReinforcedLayer) layer).getBondDegenerations().get(0).getOriginalLabel()));
+							elmElementLayer.addChild(layerBondDegenerations);
+						}
+						
+						OMElement layerInternalValues = fac.createOMElement("LayerInternalValues", "http://www.dees.ufmg.br", null);
+	
+						// Creating elements "IntVarLabels" associated with AnalysisModel
+						OMElement elmLayerIntVarLabels = fac.createOMElement("IntVarLabels", "http://www.dees.ufmg.br", null);
+						elmLayerIntVarLabels.addChild(fac.createOMText("Reinforced_Strain "));
+						elmLayerIntVarLabels.addChild(fac.createOMText("Reinforced_Slip"));
+						layerInternalValues.addChild(elmLayerIntVarLabels);
+						
+						// Creating elements "IntVarLabels" associated with AnalysisModel
+						OMElement elmLayerDualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br", null);
+						
+						elmLayerDualIntVarLabels.addChild(fac.createOMText("Reinforced_Stress "));
+						elmLayerDualIntVarLabels.addChild(fac.createOMText("Bond_Stress"));
+						layerInternalValues.addChild(elmLayerDualIntVarLabels);
+					
+						elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
+						// Computing elements internal variables, dual internal variables 
+						// and the nodes naturals coords.
+						IMatrix intVarL = null;
+						IMatrix intDualVarL = null;
+						IMatrix intVarB = null;
+						IMatrix intDualVarB = null;
+						
+						enIter = layer.getIncidence().iterator();
+						cont = 0;
+						intDualVarL = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfLayer(id);
+						intDualVarB = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfBond(id);
+						intVarL = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfLayer(id);
+						intVarB = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfBond(id);
+						
+						while (enIter.hasNext()) {
+							
+							ElementNode en = (ElementNode) enIter.next();
+														
+							OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
+							elmNode.addAttribute("label", "" + en.getLabel(), null);
+							
+							//Creating elements "NodalDeformation"
+							OMElement elmNodalStrains = fac.createOMElement("Nodal" + "Strains", "http://www.dees.ufmg.br", null);
+							fmt.applyPattern("0.000000000E00"); // rps
+							elmNodalStrains.addChild(fac.createOMText(String.valueOf(fmt.format(intVarL.getElement(0, cont)))));
+							elmNodalStrains.addChild(fac.createOMText(" "));
+							elmNodalStrains.addChild(fac.createOMText(String.valueOf(fmt.format(intVarB.getElement(0, cont)))));
+							elmNode.addChild(elmNodalStrains);
+							
+
+							// Creating elements "NodalGeneralizedStrains"
+							OMElement elmNodalStress = fac.createOMElement("Nodal" + "Stress", "http://www.dees.ufmg.br", null);
+							fmt.applyPattern("0.000000000E00"); // rps
+							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(intDualVarL.getElement(0, cont)))));
+							elmNodalStress.addChild(fac.createOMText(" "));
+							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(intDualVarB.getElement(0, cont)))));
+
+							elmNode.addChild(elmNodalStress);
+							
+							elmNodeValues.addChild(elmNode);
+						    cont++;
+													
+						}
+						
+						// Creating element "ElmDegenerationList"
+						OMElement elmElmDegenerationList = fac.createOMElement("ElmDegenerationList", "http://www.dees.ufmg.br", null);
+						Iterator<Degeneration> layerDeg = layer.getDegenerations().listIterator();
+
+						while (layerDeg.hasNext()) {
+							Degeneration lDg = (Degeneration) layerDeg.next();
+							
+							OMElement elmElmDegeneration = fac.createOMElement("layerDegeneration", "http://www.dees.ufmg.br", null);
+							elmElmDegeneration.addAttribute("label", "" + lDg.getLabel(), null);
+							elmElmDegenerationList.addChild(elmElmDegeneration);
+							
+							// Creating elements "IPCoord"
+							OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
+							fmt.applyPattern("0.000E00");
+							IVector ipCoords = elm.getCartesianPointCoords(lDg.getRepresentation().getNaturalcoords().toDouble());
+							for (int i = 0; i < ipCoords.getSize(); i++) {
+								elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+								if (i != ipCoords.getSize() - 1) {
+									elmIPCoord.addChild(fac.createOMText(" "));
+								}
+							}
+							elmElmDegeneration.addChild(elmIPCoord);
+							
+							// Creating elements "GeneralizedStrains"
+							OMElement elmSectionStrain = fac.createOMElement("LayerStrain", "http://www.dees.ufmg.br", null);
+							fmt.applyPattern("0.000000000E00");
+							IVector layerIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
+							IVector bondIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
+							elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(layerIntvar.getElement(0)))));
+							elmSectionStrain.addChild(fac.createOMText(" "));
+							elmSectionStrain.addChild(fac.createOMText(String.valueOf(bondIntvar.getElement(0))));							
+							elmElmDegeneration.addChild(elmSectionStrain);
+							
+							OMElement elmSectionStress = fac.createOMElement("LayerStress", "http://www.dees.ufmg.br", null);
+							IVector layerDualIntvar = ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
+							IVector bondDualIntvar =  ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
+							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(layerDualIntvar.getElement(0)))));
+							elmSectionStress.addChild(fac.createOMText(" "));
+							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(bondDualIntvar.getElement(0)))));
+							
+							elmElmDegeneration.addChild(elmSectionStress);
+										
+						}
+					 id++;
+
+				
+						elmElementLayer.addChild(layerInternalValues);
+						elmElementLayer.addChild(elmNodeValues);
+						elmElementLayer.addChild(elmElmDegenerationList);
+						elmElementLayerList.addChild(elmElementLayer);	
+					}
+					elmElement.addChild(elmElementLayerList);
+				}
+				
+//				if (!(elm instanceof ReinforcedPlaneElement)) {
+//
+//					double[] coord = new double[3];
+//
+//					coord[0] = -0.774596669241483;
+//					coord[1] = 0;
+//
+//					System.out.println(elm.getLabel());
+//					System.out.println("Deformaï¿½ï¿½o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+//					System.out.println("Tensï¿½o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+//					System.out.println("");
+//
+//					coord[0] = 0;
+//					coord[1] = 0;
+//
+//					System.out.println("Deformaï¿½ï¿½o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+//					System.out.println("Tensï¿½o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+//					System.out.println("");
+//
+//					coord[0] = 0.774596669241483;
+//					coord[1] = 0;
+//
+//					System.out.println("Deformaï¿½ï¿½o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
+//					System.out.println("Tensï¿½o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
+//					System.out.println("");
+//				}
+				
+				
 				
 
 			} // End of creating elements "Element"

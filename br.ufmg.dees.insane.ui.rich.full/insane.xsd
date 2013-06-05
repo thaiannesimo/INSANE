@@ -706,20 +706,22 @@
 	<xs:element name="DamageLawVariables">
 		<xs:complexType>
 			<xs:all>
-	            <xs:element minOccurs="0" ref="ALPHA"/>
-	            <xs:element minOccurs="0" ref="BETHA"/>
-	            <xs:element minOccurs="0" ref="KAPPA"/>
+	            		<xs:element minOccurs="0" ref="ALPHA"/>
+	            		<xs:element minOccurs="0" ref="BETHA"/>
+	            		<xs:element minOccurs="0" ref="KAPPA"/>
 				<xs:element minOccurs="0" ref="TLim"/>
-	            <xs:element minOccurs="0" ref="DLim"/>
-	            <xs:element minOccurs="0" ref="Eeq"/>
+	            		<xs:element minOccurs="0" ref="DLim"/>
+	            		<xs:element minOccurs="0" ref="Eeq"/>
 				<xs:element minOccurs="0" ref="Kdl0"/>
-	            <xs:element minOccurs="0" ref="KdlF"/>
+	            		<xs:element minOccurs="0" ref="KdlF"/>
 				<xs:element minOccurs="0" ref="Kdbl0"/>
-	            <xs:element minOccurs="0" ref="KdblCR"/>
+	            		<xs:element minOccurs="0" ref="KdblCR"/>
 				<xs:element minOccurs="0" ref="KdblU"/>
 				<xs:element minOccurs="0" ref="Fdbl0"/>
-	            <xs:element minOccurs="0" ref="FdblCR"/>
+	            		<xs:element minOccurs="0" ref="FdblCR"/>
 				<xs:element minOccurs="0" ref="FdblU"/>
+				<xs:element minOccurs="0" ref="H"/>
+				<xs:element minOccurs="0" ref="FL"/>
 				<xs:element minOccurs="0" ref="a"/>
 				<xs:element minOccurs="0" ref="b"/>
 				<xs:element minOccurs="0" ref="fy"/>
@@ -748,6 +750,7 @@
 	<xs:element name="Fdbl0" type="xs:double"/>
 	<xs:element name="FdblCR" type="xs:double"/>
 	<xs:element name="FdblU" type="xs:double"/>
+	<xs:element name="FL" type="xs:double"/>
 	<xs:element name="DamageThreshold" type="xs:double"/>
 	<xs:element name="n" type="xs:double"/>
 	<xs:element name="n1" type="xs:double"/>

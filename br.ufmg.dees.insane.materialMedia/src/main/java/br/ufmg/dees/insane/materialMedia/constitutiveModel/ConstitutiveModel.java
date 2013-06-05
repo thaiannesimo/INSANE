@@ -45,12 +45,14 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotation
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMaterialPointLemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
@@ -582,6 +584,18 @@ public abstract class ConstitutiveModel {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Damage_KirchhoffPlate");
 			MLFICMVolumetricDamageKirchhoffPlateFilter filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("SLFEPCM_MP_VonMises")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_MP_VonMises");
+			SLFEPCMMaterialPointVonMises filter = new SLFEPCMMaterialPointVonMises();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("SLFICM_MP_LemaitreChaboche")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MP_LemaitreChaboche");
+			SLFICMMaterialPointLemaitreChaboche filter = new SLFICMMaterialPointLemaitreChaboche();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		// Constitutive Models with Equivalent Strain

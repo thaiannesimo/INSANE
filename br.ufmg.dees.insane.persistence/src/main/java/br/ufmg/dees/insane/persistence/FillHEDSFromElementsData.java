@@ -1325,6 +1325,22 @@ public class FillHEDSFromElementsData {
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 
+					
+					//********************
+					// Read "<LayerList>"
+					//********************
+					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
+					if (!(xmlElement == null)) {
+						FillHEDSFromElementLayersData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
+					}
+					
+					
+					
+					
+					
+					
+					
+					
 					//
 					//
 					// Drawing The Efforts Diagrams

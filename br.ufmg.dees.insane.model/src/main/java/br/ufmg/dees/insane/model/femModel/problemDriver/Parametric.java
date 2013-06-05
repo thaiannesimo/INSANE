@@ -77,7 +77,7 @@ public class Parametric extends SolidMech {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -162,7 +162,7 @@ public class Parametric extends SolidMech {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -193,7 +193,7 @@ public class Parametric extends SolidMech {
 		IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		IMatrix points = shape.getIntegrationPointsNaturalCoords();
 		IVector weights = shape.getIntegrationPointsWeights();
 
@@ -230,7 +230,7 @@ public class Parametric extends SolidMech {
 		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		IMatrix points = shape.getIntegrationPointsNaturalCoords();
 		IVector weights = shape.getIntegrationPointsWeights();
 

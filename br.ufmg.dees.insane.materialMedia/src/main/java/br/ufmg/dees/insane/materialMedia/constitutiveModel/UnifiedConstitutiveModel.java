@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotation
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
@@ -219,6 +220,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IVector stress = null;
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			stress = (IVector) cv.get(SLFMMLeukartRamm.STRESS);
+		} else if (this.getFilter() instanceof SLFEPCMMaterialPointVonMises) {
+			//((SLFEPCMMaterialPointVonMises) this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
 		} else {
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
