@@ -1355,8 +1355,7 @@ public class FillHEDSFromElementsData {
 					// ********************
 					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
 					if (!(xmlElement == null)) {
-						// FillHEDSFromElementLayersData.fillElementsLayersListFromFile(solid,
-						// verticesMap, xmlElement, ns);
+						FillHEDSFromElementLayersData.fillElementsLayersListFromFile(solid, verticesMap, xmlElement, ns);
 					}
 
 					//

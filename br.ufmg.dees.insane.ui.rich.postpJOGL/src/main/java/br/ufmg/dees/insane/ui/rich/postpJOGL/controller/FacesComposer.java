@@ -178,6 +178,14 @@ public class FacesComposer implements Composable {
 
 			}
 
+//			if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
+//				LayersComposer layersCompose = new LayersComposer(this.view, (HalfEdgeDataStructure) face.getPlanarSubdivision().getValue("LayersList"));
+//				this.view.getControllerJOGL().addComposer(layersCompose);
+//			}
+				
+			
+			
+			
 		}
 	}
 

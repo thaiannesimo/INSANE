@@ -50,6 +50,7 @@ public class LineDraw extends Draw {
 	private float width = 1.0f;
 	private float intensity = 1.0f;
 	private boolean isBlend = false;
+	private boolean isStippled = false;
 	private int tol = 10;
 
 	/**
@@ -90,6 +91,14 @@ public class LineDraw extends Draw {
 			gl.glEnable(GL.GL_DEPTH_TEST);
 		}
 
+		if (isStippled) {
+			gl.glEnable(GL.GL_LINE_STIPPLE);
+			gl.glLineStipple(2, (short)0xF0F0);
+		} else {
+			gl.glDisable(GL.GL_LINE_STIPPLE);
+		}
+		
+		
 		gl.glLineWidth(this.width);
 		gl.glBegin(GL.GL_LINES);
 
@@ -413,6 +422,14 @@ public class LineDraw extends Draw {
 	 */
 	public void setBlend(boolean isBlend) {
 		this.isBlend = isBlend;
+	}
+
+	public boolean isStippled() {
+		return isStippled;
+	}
+
+	public void setStippled(boolean isStippled) {
+		this.isStippled = isStippled;
 	}
 
 }

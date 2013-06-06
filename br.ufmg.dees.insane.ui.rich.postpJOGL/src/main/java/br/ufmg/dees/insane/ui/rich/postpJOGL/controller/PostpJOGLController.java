@@ -69,6 +69,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private RestraintsComposer restraintsComposer;
 	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
+	private LayersComposer layersCompose;
 	private MaterialsComposer materialsComposer;
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
@@ -128,6 +129,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 		facesComposer = new FacesComposer(this.view, this.model);
 		this.addComposer(facesComposer);
+		
+		layersCompose = new LayersComposer(this.view, this.model);
+		this.addComposer(layersCompose);
 		
 		materialsComposer = new MaterialsComposer(this.view, this.model);
 		this.addComposer(materialsComposer);

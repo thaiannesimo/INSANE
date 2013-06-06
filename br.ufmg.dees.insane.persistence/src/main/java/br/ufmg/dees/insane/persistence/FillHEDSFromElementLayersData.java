@@ -150,6 +150,13 @@ public class FillHEDSFromElementLayersData {
 							solid.setValue("ConstitutiveModel", text);
 						} // end of Read "<ConstitutiveModel>"
 						
+						// Read "<AnalysisModel ...>"
+						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							solid.setValue("AnalysisModel", text);
+						} // end of Read "<AnalysisModel>"
+						
 						// Read "<BondConstitutiveModel>"
 						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
 						if (!(xmlElement == null)) {
