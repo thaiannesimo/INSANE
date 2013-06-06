@@ -32,6 +32,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
@@ -348,7 +349,7 @@ public class BemExplicit extends BemAssembler {
 		//---------------------------------------------------------
 
 		HashMap<String, IVector> boundaryNormal = new HashMap<String, IVector>();
-		IVector vNormal = new IVector(nDoF);
+		IVector vNormal = new IVector(am.getDominion());
 		HashMap<String, IVector> nodalDisplacementGradient = new HashMap<String, IVector>();
 		IVector dGrad = new IVector(nDoF * nDoF);
 		BemNode nearestBoundaryNode = null;
@@ -487,6 +488,7 @@ public class BemExplicit extends BemAssembler {
 
 							if (((BemProblemDriver) e.getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 								if (mFreeTerm.getNumRow() == mFreeTerm.getNumCol()) {
+
 									if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) {
 										for (int q = 0; q < mFreeTerm.getNumRow(); q++) {
 											mFreeTerm.addElement(q, q, 1.0);
@@ -528,6 +530,16 @@ public class BemExplicit extends BemAssembler {
 		if (formulation.equals(BemProblemDriver.SELFREGULAR) || formulation.equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
 			IMatrix mRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBIETMatrix(ccp, am);
 			recoveredBoundaryValues.add(mRecoveryT.mul(nodalDisplacementGradient.get("AVERAGE")));
+
+			if (am instanceof BemPlateReissnerMindlin) {
+
+				IVector load = ((BemModel) getModel()).getConstantDomainLoadValue();
+
+				if (load != null) {
+					IMatrix qContribution = ((BemPlateReissnerMindlin) am).getQContributionForBoundaryRecovery(ccp.getDgn().getMaterial().getMaterialValues());
+					recoveredBoundaryValues.add(qContribution.mul(load));
+				}
+			}
 		}
 
 		//---------------------------------------------------------

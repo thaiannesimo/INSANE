@@ -26,7 +26,10 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BemPlateReissnerMindlin analysis model.
@@ -88,7 +91,103 @@ public class BemPlateReissnerMindlin extends BemPlane {
 		return d;
 
 	}
+	
+	@Override
+	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
 
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dTh = matValues.get("THICKNESS");
+
+		double dM = dE * Math.pow(dTh, 3) / (12.0 * (1.0 - (Math.pow(dNu, 2))));
+		
+		IMatrix mAklr = new IMatrix(9, 3);
+
+		mAklr.setElement(0, 0, 1.0 / dM);
+
+		return mAklr;
+
+	}
+
+	@Override
+	public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
+
+		int iNodesPerElem = cN.getNumRow();
+		int iDoF = getNumberOfDOF(1);
+
+		double dNu = matValues.get("POISSON");
+
+		IMatrix mJac = dl.mul2(cN);
+
+		double jac21 = mJac.getElement(0, 0); // x1/xsi2
+		double jac22 = mJac.getElement(0, 1); // x2/xsi2
+
+		double m1 = Math.pow(jac21 * jac21 + jac22 * jac22, 0.5);
+
+		double xsi2xl2 = 1 / m1;
+
+		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
+
+		for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
+
+			mBkmia.setElement(0, alpha * iDoF + 1, dl.getElement(0, alpha) * xsi2xl2 * (-dNu));
+			mBkmia.setElement(4, alpha * iDoF + 1, dl.getElement(0, alpha) * xsi2xl2);
+			
+		}
+
+		return mBkmia;
+	}
+
+	@Override
+	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
+
+	//	double n1 = n.getElement(0);
+	//	double n2 = n.getElement(1);
+
+		IMatrix coefficients = new IMatrix(3, 3);
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(1, 1, 1.0);
+		coefficients.setElement(2, 2, 1.0);
+
+		return coefficients;
+
+	}
+	
+	@Override
+	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dTh = matValues.get("THICKNESS");
+
+		double dM = dE * Math.pow(dTh, 3) / (12.0 * (1.0 - (Math.pow(dNu, 2))));
+		
+		IMatrix coefficients = new IMatrix(5, 9);
+
+		coefficients.setElement(2, 0, dM);
+		coefficients.setElement(2, 4, dM * dNu);
+
+		return coefficients;
+
+	}
+	
+	/**
+	 * Free term to be added in the vector recoveredBoundaryValues.
+	 * @param matValues HashMap
+	 * @return coefficients
+	 */
+	public IMatrix getQContributionForBoundaryRecovery(HashMap<String, Double> matValues) {
+	
+		double dNu = matValues.get("POISSON");
+		double dTh = matValues.get("THICKNESS");
+
+		double alamb = Math.sqrt(10) / dTh;
+		
+		IMatrix coefficients = new IMatrix(5, 3);
+
+		coefficients.setElement(2, 2, dNu / Math.pow(alamb, 2));
+
+		return coefficients;
+	}
 }
-
 
