@@ -46,6 +46,14 @@ public class MarkDraw extends Draw {
 
 	private Polygon shape;
 	private IPoint3d point;
+	public float getWidth() {
+		return width;
+	}
+
+	public void setWidth(float width) {
+		this.width = width;
+	}
+
 	private int tol = 20;
 	private boolean isSelected = false;
 	private boolean labelOn;
@@ -54,6 +62,7 @@ public class MarkDraw extends Draw {
 	private int fontSize;
 	private String font;
 	private double size = 1.0;
+	private float width = 1.0f;	
 	private Color labelColor = Color.RED;
 	private Color markColor = Color.RED;
 	private byte type;
@@ -109,6 +118,7 @@ public class MarkDraw extends Draw {
 		double deltaX = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * size * scaleX;
 		double deltaY = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * size * scaleY;
 		float[] colors = new float[3];
+		gl.glLineWidth(this.width);
 		// drawing the mark
 		switch (this.type) {
 		case VLINE:
@@ -145,7 +155,20 @@ public class MarkDraw extends Draw {
 			gl.glFlush();
 			break;
 		case TIMES:
+			double l = 0.5 * Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(point.getX() - l, point.getY() - l, point.getZ());
+			gl.glVertex3d(point.getX() + l, point.getY() + l, point.getZ());
+			gl.glEnd();
 
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glVertex3d(point.getX() + l, point.getY() - l, point.getZ());
+			gl.glVertex3d(point.getX() - l, point.getY() + l, point.getZ());
+			gl.glEnd();
+			gl.glFlush();
 			break;
 		case STAR:
 

@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ContoursElementsResultsVisualizable;
@@ -65,8 +66,6 @@ public class ContoursElementResultsComposer implements Composable {
 	private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
 	private ScaleColorsVisualizable scaleColorsVisualizable;
 
-	// private GeometricTransformation geoTransform;
-
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -89,20 +88,6 @@ public class ContoursElementResultsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
-//		if (this.elementsPlotContoursVisualizable.isOn() && !this.view.getViewStateJOGL().isInAction()) {
-//			if (this.elementsPlotContoursVisualizable.isContourOnOff()) {
-//				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-//				if (this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()) {
-//					contoursElementResultsCompose();
-//				}
-//				if (this.elementsPlotContoursVisualizable.isTriangulateOnOff()) {
-//					contoursGaussResultsCompose();
-//				}
-//				if (this.elementsPlotContoursVisualizable.isNodalContoursOn()) {
-//					contoursNodeResultsCompose();
-//				}
-//			}
-//		}
 		if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			if (this.elementsPlotContoursVisualizable.isOn()) {
 				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
@@ -114,7 +99,6 @@ public class ContoursElementResultsComposer implements Composable {
 	/**
 	 * The method compose the elements contours discontinuous results.
 	 */
-	@SuppressWarnings("unchecked")
 	private void contourElementsDiscontinuousCompose() {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
@@ -190,7 +174,11 @@ public class ContoursElementResultsComposer implements Composable {
 				resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
-					calc.addVertex(he.getVertex().getCoords(), ((ArrayList<Double>) solid.getValue(key)).get(j));
+					if (he.getVertex().getValues().containsKey(key)) {
+						double value = (Double) he.getVertex().getValue(key);
+						Vertex v = he.getVertex();
+						calc.addVertex(v.getCoords(), value);
+					}
 				}
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -201,282 +189,16 @@ public class ContoursElementResultsComposer implements Composable {
 		((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 	}
 
-//	/**
-//	 * Compute the contours values of node results for elements values.
-//	 */
-//	private void contoursNodeResultsCompose() {
-//		contours = new ArrayList<LinkedList<Contour>>();
-//		LinkedList<Face> faces = new LinkedList<Face>();
-//		faces = modelFemMesh.getFacesList();
-//		double min;
-//		double max;
-//
-//		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-//			min = this.findMinNodeValue();
-//			max = this.findMaxNodeValue();
-//		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
-//			min = this.findMinNodeValueGlobal();
-//			max = this.findMaxNodeValueGlobal();
-//		} else {
-//			min = this.findMinNodeValue();
-//			max = this.findMaxNodeValue();
-//		}
-//
-//		for (int k = 0; k < faces.size(); k++) {
-//			Face t = faces.get(k);
-//			Loop loop = t.getLoopList().get(0);
-//			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-//			ContourCalculator calc = new ContourCalculator(scaleColorsVisualizable.getColorsPalette(), max, min);
-//			this.resLimits = calc.getRespLimits();
-//			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-//				HalfEdge he = loop.getHalfEdgeList().get(j);
-//				calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
-//			}
-//			calc.end();
-//			LinkedList<Contour> contoursList = new LinkedList<Contour>();
-//			contoursList = calc.getContoursMap();
-//			contours.add(contoursList);
-//		}
-//		((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
-//	}
-//
-//	/**
-//	 * Compute the contours values of Gauss results for elements values.
-//	 */
-//	private void contoursGaussResultsCompose() {
-//		contours = new ArrayList<LinkedList<Contour>>();
-//		// creating a polygon list
-//		this.triangulateGaussPoints();
-//		LinkedList<Face> facesTriangle = new LinkedList<Face>();
-//
-//		double min;
-//		double max;
-//
-//		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-//			min = this.findMinGaussValue();
-//			max = this.findMaxGaussValue();
-//		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
-//			min = this.findMinGaussGlobalValue();
-//			max = this.findMaxGaussGlobalValue();
-//		} else {
-//			min = this.findMinGaussValue();
-//			max = this.findMaxGaussValue();
-//		}
-//
-//		for (int i = 0; i < this.trianglesHalfEdgesList.size(); i++) {
-//			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
-//			facesTriangle = triangulation.getFacesList();
-//			for (int k = 0; k < facesTriangle.size(); k++) {
-//				Face t = facesTriangle.get(k);
-//				Loop loop = t.getLoopList().get(0);
-//				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-//				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
-//				this.resLimits = calc.getRespLimits();
-//				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-//					HalfEdge he = loop.getHalfEdgeList().get(j);
-//					calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
-//				}
-//				calc.end();
-//				LinkedList<Contour> contoursList = new LinkedList<Contour>();
-//				contoursList = calc.getContoursMap();
-//				contours.add(contoursList);
-//			}
-//			((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
-//		}
-//	}
-//
-//	/**
-//	 * Compute the contours values of node and Gauss results for elements values.
-//	 */
-//	private void contoursElementResultsCompose() {
-//		contours = new ArrayList<LinkedList<Contour>>();
-//		// creating a polygon list
-//		this.triangulate();
-//		LinkedList<Face> facesTriangle = new LinkedList<Face>();
-//
-//		double min;
-//		double max;
-//
-//		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-//			min = this.findMinValue();
-//			max = this.findMaxValue();
-//		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
-//			min = this.findMinValueGlobal();
-//			max = this.findMaxValueGlobal();
-//		} else {
-//			min = this.findMinValue();
-//			max = this.findMaxValue();
-//		}
-//
-//		for (int i = 0; i < this.trianglesHalfEdgesList.size(); i++) {
-//			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
-//			facesTriangle = triangulation.getFacesList();
-//			for (int k = 0; k < facesTriangle.size(); k++) {
-//				Face t = facesTriangle.get(k);
-//				Loop loop = t.getLoopList().get(0);
-//				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-//				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
-//				this.resLimits = calc.getRespLimits();
-//				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-//					HalfEdge he = loop.getHalfEdgeList().get(j);
-//					calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
-//				}
-//				calc.end();
-//				LinkedList<Contour> contoursList = new LinkedList<Contour>();
-//				contoursList = calc.getContoursMap();
-//				contours.add(contoursList);
-//			}
-//			((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
-//		}
-//	}
-//
-//
-//	/**
-//	 * The method create a triangles mesh (gauss and nodes points).
-//	 */
-//	public void triangulate() {
-//		trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-//		NumberFormat f;
-//		f = NumberFormat.getNumberInstance(Locale.UK);
-//		f.setMaximumFractionDigits(5);
-//		HalfEdgeDataStructure fem = modelFemMesh;
-//		HalfEdgeDataStructure gauss = modelDegenerationMesh;
-//		LinkedList<Face> faces = modelFemMesh.getFacesList();
-//		for (int i = 0; i < faces.size(); i++) {
-//			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-//			// adding the first vertex of fem mesh of this face i.
-//			Face faceFem = new Face((fem.getFacesList().get(i)).getId(), (fem.getFacesList().get(i)).getLoopList().get(0));
-//			Vertex vertexAuxFem = fem.getVerticesFace(faceFem).get(0);
-//			IPoint3d pfem = new IPoint3d(new Double(f.format((vertexAuxFem).getCoords().getX())), new Double(f.format((vertexAuxFem).getCoords().getY())), new Double(f.format((vertexAuxFem).getCoords().getZ())));
-//			Vertex vfem = new Vertex(vertexAuxFem.getId(), pfem);
-//			vfem.setValues((vertexAuxFem).getValues());
-//			vertices.add(vfem);
-//
-//			// adding the first vertex of gauss mesh of this face i.
-//			Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
-//			Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-//			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().getX())), new Double(f.format((vertexAuxGauss).getCoords().getY())), new Double(f.format((vertexAuxGauss).getCoords().getZ())));
-//			Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
-//			vgauss.setValues((vertexAuxGauss).getValues());
-//			vertices.add(vgauss);
-//
-//			// adding the others vertices of the fem mesh
-//			Face face = fem.getFacesList().get(i);
-//			for (int j = 1; j < fem.getVerticesFace(face).size(); j++) {
-//				LinkedList<Vertex> aux = new LinkedList<Vertex>();
-//				aux = fem.getVerticesFace(face);
-//				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
-//				Vertex v = new Vertex((aux.get(j)).getId(), p);
-//				v.setValues((aux.get(j)).getValues());
-//				vertices.add(v);
-//			}
-//
-//			// adding the others vertices of the gauss mesh
-//			face = gauss.getFacesList().get(i);
-//			for (int j = 0; j < gauss.getVerticesFace(face).size() - 1; j++) {
-//				LinkedList<Vertex> aux = new LinkedList<Vertex>();
-//				aux = fem.getVerticesFace(face);
-//				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
-//				Vertex v = new Vertex((aux.get(j)).getId(), p);
-//				v.setValues((aux.get(j)).getValues());
-//				vertices.add(v);
-//			}
-//			Delaunay del = new Delaunay(vertices);
-//			del.compute();
-//			trianglesHalfEdgesList.add(del.fillHalfEdge());
-//		}
-//	}
-//
-//	/**
-//	 * The method create a triangles mesh only in gauss points of each element.
-//	 */
-//	public void triangulateGaussPoints() {
-//		trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
-//		NumberFormat f;
-//		f = NumberFormat.getNumberInstance(Locale.UK);
-//		f.setMaximumFractionDigits(5);
-//		HalfEdgeDataStructure fem = modelFemMesh;
-//		HalfEdgeDataStructure gauss = modelDegenerationMesh;
-//		LinkedList<Face> faces = modelFemMesh.getFacesList();
-//		for (int i = 0; i < faces.size(); i++) {
-//			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-//			// adding the first vertex of gauss mesh of this face i.
-//			Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
-//			Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-//			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().getX())), new Double(f.format((vertexAuxGauss).getCoords().getY())), new Double(f.format((vertexAuxGauss).getCoords().getZ())));
-//			Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
-//			vgauss.setValues((vertexAuxGauss).getValues());
-//			vertices.add(vgauss);
-//
-//			// adding the others vertices of the gauss mesh
-//			Face face = gauss.getFacesList().get(i);
-//			for (int j = 0; j < gauss.getVerticesFace(face).size() - 1; j++) {
-//				LinkedList<Vertex> aux = new LinkedList<Vertex>();
-//				aux = fem.getVerticesFace(face);
-//				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
-//				Vertex v = new Vertex((aux.get(j)).getId(), p);
-//				v.setValues((aux.get(j)).getValues());
-//				vertices.add(v);
-//			}
-//			Delaunay del = new Delaunay(vertices);
-//			del.compute();
-//			trianglesHalfEdgesList.add(del.fillHalfEdge());
-//		}
-//	}
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
 		if (!this.view.getViewStateJOGL().isInAction()) {
 			if (this.elementsPlotContoursVisualizable.isOn()) {
-//				if (this.elementsPlotContoursVisualizable.isContourOnOff()) {
-//					drawContours(gl);
-//				}
-//				if (this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff()) {
 					drawDiscontinuousContours(gl);
-//				}
 			}
 		}
 	}
 
-//	/**
-//	 * @param gl jogl Graphic library.
-//	 */
-//	private void drawContours(GL gl) {
-//
-//		// IMatrix m = geoTransform.getMatrix();
-//		for (int k = 0; k < this.contours.size(); k++) {
-//			LinkedList<Contour> contoursList = new LinkedList<Contour>();
-//			contoursList = this.contours.get(k);
-//			float inc = 1.0f;
-//			// This "for" is in regressive way
-//			for (int j = (contoursList.size() - 2); j > 0; j--) {
-//				Contour contour = contoursList.get(j - 1);
-//				Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
-//
-//				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-//				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-//				gl.glPolygonOffset(inc, inc);
-//				
-//				gl.glBegin(GL.GL_POLYGON);
-//				float[] colorsB = new float[3];
-//				color.getRGBColorComponents(colorsB);
-//				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-//				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-//					IPoint3d p = contour.getContoursVertices().get(i);
-//					gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-//				}
-//				gl.glEnd();
-//				gl.glFlush();
-//				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-//				inc -= 0.01;
-//			}
-//		}
-//
-//		if (this.elementsPlotContoursVisualizable.isTriangleMeshOn() && !this.postpViewState.isInAction()) {
-//			drawTriangulation(gl);
-//		}
-//	}
 
 	/**
 	 * @param gl jogl Graphic library.
@@ -537,382 +259,6 @@ public class ContoursElementResultsComposer implements Composable {
 			}
 		}
 	}
-
-//	/**
-//	 * @param gl jogl Graphic library.
-//	 */
-//	private synchronized void drawTriangulation(GL gl) {
-//		LinkedList<Face> tfaces = new LinkedList<Face>();
-//		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-//		// Drawing the faces
-//		ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
-//		int cont = 0;
-//		for (int i = 0; i < trianglesHalfEdgesList.size(); i++) {
-//			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
-//			tfaces = triangulation.getFacesList();
-//			for (int k = 0; k < tfaces.size(); k++) {
-//				verticesList = new LinkedList<Vertex>();
-//				verticesList = triangulation.getVerticesFace(tfaces.get(k));
-//				facePoints = new ArrayList<IPoint3d>();
-//				for (int j = 0; j < verticesList.size(); j++) {
-//					facePoints.add(verticesList.get(j).getCoords());
-//				}
-//				// FaceDraw face = new FaceDraw(facePoints, this.view, tfaces.get(k));
-//				// face.setFillType((byte) 1);
-//				// face.setFillOn(false);
-//				// face.setBoundaryOn(true);
-//				// g.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND,
-//				// BasicStroke.JOIN_ROUND));
-//				// face.draw(g);
-//				cont++;
-//				if (cont == 36) {
-//					cont = 0;
-//				}
-//			}
-//		}
-//	}
-//
-//	/**
-//	 * The method return the max node value.
-//	 * @return The max node value
-//	 */
-//	private double findMaxNodeValue() {
-//		double vMax = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-//			if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//				double aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-//				if (vMax < aux) {
-//					vMax = aux;
-//				}
-//			}
-//		}
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min node value.
-//	 * @return The min node value
-//	 */
-//	private double findMinNodeValue() {
-//		double vMin = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-//			if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//				double aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-//				if (vMin > aux) {
-//					vMin = aux;
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
-// 
-//	/**
-//	 * The method return the max node value.
-//	 * @return The max node Value.
-//	 */
-//	private double findMaxNodeValueGlobal() {
-//		double vMax = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMax < aux) {
-//						vMax = aux;
-//					}
-//				}
-//			}
-//
-//		}
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min node value.
-//	 * @return The min node Value.
-//	 */
-//	private double findMinNodeValueGlobal() {
-//		double vMin = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMin > aux) {
-//						vMin = aux;
-//					}
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
-//
-//	/**
-//	 * The method return the max node value.
-//	 * @return The max node value
-//	 */
-//	private double findMaxValueGlobal() {
-//		double vMax = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMax < aux) {
-//						vMax = aux;
-//					}
-//				}
-//			}
-//		}
-//
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMax < aux) {
-//						vMax = aux;
-//					}
-//				}
-//			}
-//		}
-//
-//		// for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-//		// if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//		// double aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-//		// if (vMax < aux) {
-//		// vMax = aux;
-//		// }
-//		// }
-//		// }
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min node value.
-//	 * @return The min node value
-//	 */
-//	private double findMinValueGlobal() {
-//		double vMin = 0;
-//		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMin > aux) {
-//						vMin = aux;
-//					}
-//				}
-//			}
-//		}
-//
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMin > aux) {
-//						vMin = aux;
-//					}
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
-//
-//	/**
-//	 * The method return the max gauss value.
-//	 * @return The max gauss value
-//	 */
-//	private double findMaxGaussValue() {
-//		double vMax = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelDegenerationMesh.getVerticesList().size(); i++) {
-//			if ((this.modelDegenerationMesh.getVerticesList().get(i)).getValues().containsKey(key)) {
-//				if (vMax < (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key)) {
-//					vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
-//				}
-//			}
-//		}
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min gauss value.
-//	 * @return The min gauss value
-//	 */
-//	private double findMinGaussValue() {
-//		double vMin = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelDegenerationMesh.getVerticesList().size(); i++) {
-//			if ((this.modelDegenerationMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//				double aux = (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
-//				if (vMin > aux) {
-//					vMin = aux;
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
-//
-//	/**
-//	 * The method return the max gauss value.
-//	 * @return The max gauss value
-//	 */
-//	private double findMaxGaussGlobalValue() {
-//		double vMax = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMax < aux) {
-//						vMax = aux;
-//					}
-//				}
-//			}
-//		}
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min gauss value.
-//	 * @return The min gauss value
-//	 */
-//	private double findMinGaussGlobalValue() {
-//		double vMin = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		PostpModel postp = (((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).getIntFrame()).getPostpModel();
-//		for (int j = 0; j < postp.getStepList().size(); j++) {
-//			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
-//			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
-//				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
-//					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
-//					if (vMin > aux) {
-//						vMin = aux;
-//					}
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
-//
-//	/**
-//	 * The method return the max value.
-//	 * @return The max value
-//	 */
-//	private double findMaxValue() {
-//		double vMax = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelDegenerationMesh.getVerticesList().size(); i++) {
-//			if ((this.modelDegenerationMesh.getVerticesList().get(i)).getValues().containsKey(key)) {
-//				if (vMax < (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key)) {
-//					vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
-//				}
-//			}
-//		}
-//
-//		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-//			if ((this.modelFemMesh.getVerticesList().get(i)).getValues().containsKey(key)) {
-//				if (vMax < (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key)) {
-//					vMax = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-//				}
-//			}
-//		}
-//		return vMax;
-//	}
-//
-//	/**
-//	 * The method return the min value.
-//	 * @return The min value
-//	 */
-//	private double findMinValue() {
-//		double vMin = 0;
-//		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
-//		} else {
-//			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
-//		}
-//		for (int i = 0; i < this.modelDegenerationMesh.getVerticesList().size(); i++) {
-//			if ((this.modelDegenerationMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//				double aux = (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
-//				if (vMin > aux) {
-//					vMin = aux;
-//				}
-//			}
-//		}
-//
-//		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-//			if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-//				double aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-//				if (vMin > aux) {
-//					vMin = aux;
-//				}
-//			}
-//		}
-//		return vMin;
-//	}
 	
 	/**
 	 * The method return the max dicontinuos value.
@@ -970,47 +316,82 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 
 	/**
-	 * The method return the max dicontinuos value.
-	 * @return The max dicontinuos value
+	 * The method return the max node value.
+	 * @return The max node Value.
 	 */
-	@SuppressWarnings("unchecked")
 	private double findMaxDiscontinuosValue() {
-		double vMax = 0;
-		for (int i = 0; i < this.modelFemMesh.getSolidsList().size(); i++) {
-			Solid solid = this.modelFemMesh.getSolidsList().get(i);
-			if (solid.getValues().containsKey(key)) {
-				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
-					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
-					if (vMax < value) {
-						vMax = value;
+		double vMax = 0.0;
+		Vertex v = null;
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				break;
+			}
+		}
+
+		if (v == null) {
+			v = this.modelFemMesh.getVerticesList().get(0);
+		}
+
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (v.valuesContainsKey(key)) {
+				vMax = (Double) v.getValue(key);
+				break;
+			} 
+		}
+		
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			double aux = 0.0;
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
+					aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
 					}
 				}
-			} else {
-				// solid.getValues().put(key,new Double(0.0));
 			}
-			
 		}
 		return vMax;
 	}
-
+	
 	/**
-	 * The method return the min dicontinuos value.
-	 * @return The min dicontinuos value
+	 * The method return the min node value.
+	 * @return The min node Value.
 	 */
-	@SuppressWarnings("unchecked")
 	private double findMinDiscontinuosValue() {
-		double vMin = 0;
-		for (int i = 0; i < this.modelFemMesh.getSolidsList().size(); i++) {
-			Solid solid = this.modelFemMesh.getSolidsList().get(i);
-			if (solid.getValues().containsKey(key)) {
-				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
-					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
-					if (vMin > value) {
-						vMin = value;
+		double vMin = 0.0;
+		Vertex v = null;
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				break;
+			}
+		}
+
+		if (v == null) {
+			v = this.modelFemMesh.getVerticesList().get(0);
+		}
+		
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (v.valuesContainsKey(key)) {
+				vMin = (Double) v.getValue(key);
+				break;
+			} 
+		}
+
+		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+			double aux = 0.0;
+			v = this.modelFemMesh.getVerticesList().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				if (v.valuesContainsKey(key)) {
+					aux = (Double) v.getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
 					}
 				}
-			} else {
-				// solid.getValues().put(key,new Double(0.0));
 			}
 		}
 		return vMin;

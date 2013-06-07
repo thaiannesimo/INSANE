@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawJOGL.MarkDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -77,6 +78,7 @@ public class LayersComposer implements Composable {
 	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
 	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
+	private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
 
 	/* Jogl Variables */
 	private int startList;
@@ -123,12 +125,12 @@ public class LayersComposer implements Composable {
 	private synchronized void facesCompose() {
 		facesDraw = new ArrayList<Draw>();
 		facesDraw2 = new ArrayList<Draw>();
+		verticesDraw = new ArrayList<Draw>();
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
 				HalfEdgeDataStructure model = (HalfEdgeDataStructure) face.getPlanarSubdivision().getValue("LayersList");
-
 				LinkedList<Face> layersList = model.getFacesList();
 				for (int i = 0; i < layersList.size(); i++) {
 					Face layer = layersList.get(i);
@@ -176,20 +178,30 @@ public class LayersComposer implements Composable {
 								this.facesDraw.add(draw);
 							}
 						} else {
-							
 							if (verticesList.size() == 2) {
 								LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
+								((LineDraw) line).setWidth(1.0f);
 								line.setStippled(true);
 								line.setColor(new Color(0, 0, 255));
 								this.facesDraw2.add(line);
 							}
 							if (verticesList.size() == 3) {
 								LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(2).getCoords());
+								((LineDraw) line).setWidth(1.0f);
 								line.setStippled(true);
 								line.setColor(new Color(0, 0, 255));
 								this.facesDraw2.add(line);
 							}
-													
+							
+							
+							for (int j = 0; j < verticesList.size(); j++) {
+								Vertex v = verticesList.get(j);
+								MarkDraw draw = new MarkDraw(v.getCoords(), 0.15, 0.15, MarkDraw.TIMES, view, v);
+								draw.setSize(5.0);
+								draw.setColor(new Color(255, 0, 0));
+								draw.setWidth(2.0f);
+								verticesDraw.add(draw);
+							}
 							
 						}
 
@@ -360,45 +372,21 @@ public class LayersComposer implements Composable {
 			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
 		}
 		gl.glDisable(GL.GL_DEPTH_TEST);
-
-		// for (int k = 0; k < this.facesDraw.size(); k++) {
-		//
-		// // if (selectedFaces.contains(face.getRepresents())) {
-		// //
-		// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-		// // } else {
-		// // face.setColor(faceVisualizable.getColor());
-		// // }
-		//
-		 Draw draw;
-		 ListIterator<Draw> sts = facesDraw2.listIterator();
-		 while (sts.hasNext()) {
-		 draw = sts.next();
-		 draw.setColor(new Color(0, 0, 255));
-		 ((LineDraw) draw).setWidth(1);
-		 draw.draw(gl);
-		 }
 		
-		// }
-
-		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-		// for (int k = 0; k < this.facesDraw.size(); k++) {
-		// ExtrudedFaceDraw face = ((ExtrudedFaceDraw) this.facesDraw.get(k));
-		//
-		// if (selectedFaces.contains(face.getRepresents())) {
-		// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-		// } else {
-		// face.setColor(faceVisualizable.getColor());
-		// }
-		//
-		// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-		// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-		// gl.glPolygonOffset(1f, 1f);
-		// face.draw(gl);
-		// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-		//
-		// }
-
+		Draw draw;
+		ListIterator<Draw> sts = facesDraw2.listIterator();
+		while (sts.hasNext()) {
+			draw = sts.next();
+			draw.draw(gl);
+		}
+		
+		Draw marks;
+		ListIterator<Draw> mIt = verticesDraw.listIterator();
+		while (mIt.hasNext()) {
+			marks = mIt.next();
+			marks.draw(gl);
+		}
+		
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((PostpJOGLView) this.view).getDrawingAreaJOGL().getViewUnity(aux);

@@ -173,18 +173,7 @@ public class FacesComposer implements Composable {
 					this.facesDraw2.add(line);
 				}
 
-				// ExtrudedFaceDraw draw = new ExtrudedFaceDraw(verticesList, this.view, face);
-				// this.facesDraw.add(daraw);
-
 			}
-
-//			if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
-//				LayersComposer layersCompose = new LayersComposer(this.view, (HalfEdgeDataStructure) face.getPlanarSubdivision().getValue("LayersList"));
-//				this.view.getControllerJOGL().addComposer(layersCompose);
-//			}
-				
-			
-			
 			
 		}
 	}
@@ -334,8 +323,8 @@ public class FacesComposer implements Composable {
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.6f, 0.6f);
-			// double[] factor = new double[10];
-			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
+//			// double[] factor = new double[10];
+//			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
 			face.setIntensity(faceVisualizable.getIntensity());
 			face.setBlend(faceVisualizable.isBlend());
 			face.draw(gl);
@@ -344,24 +333,12 @@ public class FacesComposer implements Composable {
 		}
 		gl.glDisable(GL.GL_DEPTH_TEST);
 
-//		for (int k = 0; k < this.facesDraw.size(); k++) {
-//
-//			// if (selectedFaces.contains(face.getRepresents())) {
-//			// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//			// } else {
-//			// face.setColor(faceVisualizable.getColor());
-//			// }
-//
-//			Draw draw;
-//			ListIterator<Draw> sts = facesDraw2.listIterator();
-//			while (sts.hasNext()) {
-//				draw = sts.next();
-//				draw.setColor(new Color(0, 0, 255));
-//				((LineDraw) draw).setWidth(1);
-//				draw.draw(gl);
-//			}
-//
-//		}
+		Draw draw;
+		ListIterator<Draw> sts = facesDraw2.listIterator();
+		while (sts.hasNext()) {
+			draw = sts.next();
+			draw.draw(gl);
+		}
 
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		// for (int k = 0; k < this.facesDraw.size(); k++) {

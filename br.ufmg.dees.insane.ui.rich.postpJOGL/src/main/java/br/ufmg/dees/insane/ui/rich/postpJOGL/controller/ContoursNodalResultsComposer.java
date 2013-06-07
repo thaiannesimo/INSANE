@@ -213,22 +213,20 @@ public class ContoursNodalResultsComposer implements Composable {
 					double value = 0.0;
 					if (he.getVertex().getValues().containsKey(key)) {
 						value = ((Double) he.getVertex().getValue(key)).doubleValue();
-					} else {
-						he.getVertex().getValues().put(key, 0.0);
-					}
-					if (this.scaleColorsState.getSpecifiedMax() != null) {
-						if (value > this.scaleColorsState.getSpecifiedMax()) {
-							value = this.scaleColorsState.getSpecifiedMax();
+						if (this.scaleColorsState.getSpecifiedMax() != null) {
+							if (value > this.scaleColorsState.getSpecifiedMax()) {
+								value = this.scaleColorsState.getSpecifiedMax();
+							}
 						}
-					}
-					if (this.scaleColorsState.getSpecifiedMin() != null) {
-						if (value < this.scaleColorsState.getSpecifiedMin()) {
-							value = this.scaleColorsState.getSpecifiedMin();
+						if (this.scaleColorsState.getSpecifiedMin() != null) {
+							if (value < this.scaleColorsState.getSpecifiedMin()) {
+								value = this.scaleColorsState.getSpecifiedMin();
+							}
 						}
-					}
-					Vertex v = he.getVertex();
-					IPoint3d p = v.getCoords();
-					calc.addVertex(p, value);
+						Vertex v = he.getVertex();
+						IPoint3d p = v.getCoords();
+						calc.addVertex(p, value);
+					} 
 				}
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();

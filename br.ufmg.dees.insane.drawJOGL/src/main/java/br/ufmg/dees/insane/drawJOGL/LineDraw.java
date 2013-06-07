@@ -93,7 +93,7 @@ public class LineDraw extends Draw {
 
 		if (isStippled) {
 			gl.glEnable(GL.GL_LINE_STIPPLE);
-			gl.glLineStipple(2, (short)0xF0F0);
+			gl.glLineStipple(2, (short) 0xF0F0);
 		} else {
 			gl.glDisable(GL.GL_LINE_STIPPLE);
 		}
@@ -424,10 +424,16 @@ public class LineDraw extends Draw {
 		this.isBlend = isBlend;
 	}
 
+	/**
+	 * @return stipple
+	 */
 	public boolean isStippled() {
 		return isStippled;
 	}
 
+	/**
+	 * @param isStippled true or false
+	 */
 	public void setStippled(boolean isStippled) {
 		this.isStippled = isStippled;
 	}

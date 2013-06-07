@@ -69,10 +69,12 @@ public class PostpJOGLController extends ControllerJOGL {
 	private RestraintsComposer restraintsComposer;
 	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
-	private LayersComposer layersCompose;
+	private LayersComposer layersComposer;
 	private MaterialsComposer materialsComposer;
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
+	private ContoursNodalLayersResultsComposer contoursNodalLayersResultsComposer;
+	private ContoursElementLayersResultsComposer contoursElementsLayersResultsComposer;
 	private ContoursElementResultsComposer contoursElementsResultsComposer;
 	private DiagramsComposer diagramsComposer;
 	private InfluenceLineComposer influenceLineComposer;
@@ -130,14 +132,20 @@ public class PostpJOGLController extends ControllerJOGL {
 		facesComposer = new FacesComposer(this.view, this.model);
 		this.addComposer(facesComposer);
 		
-		layersCompose = new LayersComposer(this.view, this.model);
-		this.addComposer(layersCompose);
+		layersComposer = new LayersComposer(this.view, this.model);
+		this.addComposer(layersComposer);
 		
 		materialsComposer = new MaterialsComposer(this.view, this.model);
 		this.addComposer(materialsComposer);
 
 		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.model);
 		this.addComposer(contoursNodalResultsComposer);
+		
+		contoursNodalLayersResultsComposer = new ContoursNodalLayersResultsComposer(this.view, this.model);
+		this.addComposer(contoursNodalLayersResultsComposer);
+		
+		contoursElementsLayersResultsComposer = new ContoursElementLayersResultsComposer(this.view, this.model);
+		this.addComposer(contoursElementsLayersResultsComposer);
 		
 		contoursElementsResultsComposer = new ContoursElementResultsComposer(this.view, this.model);
 		this.addComposer(contoursElementsResultsComposer);
@@ -174,8 +182,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		edgesStateComposer = new EdgesStateComposer(this.view, this.model);
 		this.addComposer(edgesStateComposer);
 
-		 verticesStateComposer = new VerticesStateComposer(this.view, this.model);
-		 this.addComposer(verticesStateComposer);
+		verticesStateComposer = new VerticesStateComposer(this.view, this.model);
+		this.addComposer(verticesStateComposer);
 
 		scaleColorsComposer = new ScaleColorsComposer(this.view, this.model);
 		this.addComposer(scaleColorsComposer);
