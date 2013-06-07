@@ -61,6 +61,7 @@ public class AttributesController extends ControllerJOGL {
 	private ReleasesComposer			releasesComposer;
 	private NodalLoadsComposer			nodalLoadsComposer;
 	private PreStrainComposer           preStrainComposer;
+	private TemperatureComposer         temperatureComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
 	private InternalInterfaceAttributes intFrame;
@@ -116,7 +117,9 @@ public class AttributesController extends ControllerJOGL {
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 		
-		
+		temperatureComposer = new TemperatureComposer(this.view, this.getDataStructure());
+		temperatureComposer.getVisualizable().setIsOn(true);
+		this.addComposer(temperatureComposer);
 		
 		preStrainComposer = new PreStrainComposer(this.view, this.getDataStructure());
 		preStrainComposer.getVisualizable().setIsOn(true);
