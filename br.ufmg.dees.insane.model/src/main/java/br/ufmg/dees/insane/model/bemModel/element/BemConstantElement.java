@@ -26,10 +26,15 @@
 
 package br.ufmg.dees.insane.model.bemModel.element;
 
+import java.util.HashMap;
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
+import br.ufmg.dees.insane.model.femModel.shape.BT1;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -49,6 +54,45 @@ public class BemConstantElement extends BemElement {
 		return cN;
 
 	}
+	
+	@Override
+	public boolean checkIfSingular(BemNode n) {
+		
+			HashMap<String, IPoint3d> limitPoints = getLimitPoints();
+			
+			for (Iterator<String> points = limitPoints.keySet().iterator(); points.hasNext();) {
+				
+				String pointKey = points.next();
+				IPoint3d p = limitPoints.get(pointKey);			
+//				double l = e.getElementLength().getElement(0);				
+//				if (Math.abs(p.distance(cp.getPoint()) / l) < 1.0e-6) { aux = 1; }
+				if (p.distance(n.getPoint()) == 0.0) { return true; }
+				
+			}
+			
+			return false;
+			
+	}
+	
+	/** Returns a map with the limit points of a constant Boundary Element or Cell.
+	 * @return limitPoints A HashMap<String, IPoint3d> with the limit points of the constant element. */
+	public HashMap<String, IPoint3d> getLimitPoints() {
+
+		IMatrix mLimitPoints = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
+		HashMap<String, IPoint3d> limitPoints = new HashMap<String, IPoint3d>();
+		
+		for (int i = 0; i < mLimitPoints.getNumRow(); i++) {
+			IPoint3d p = new IPoint3d();
+			p.setX(mLimitPoints.getElement(i, 0));
+			p.setY(mLimitPoints.getElement(i, 1));
+			if (mLimitPoints.getNumCol() > 2) { p.setZ(mLimitPoints.getElement(i, 2)); }
+			String point = "p" + i;
+			limitPoints.put(point, p);
+		}
+		
+		return limitPoints;
+
+	}
 
 	@Override
 	public IVector getCartesianPointCoords(double[] point, double [] lb) {
@@ -61,6 +105,14 @@ public class BemConstantElement extends BemElement {
 			pointCoords.mul(vectorN, cN);
 			return pointCoords;
 
+		} else if (getShape() instanceof BT1) {
+			
+			IVector vectorN = (new BT3()).getShapeFunction(point, getCartesianNodalCoordsMatrix());
+			IMatrix cN = getCartesianNodalCoordsMatrix();
+			IVector pointCoords = new IVector(cN.getNumCol());
+			pointCoords.mult(vectorN, cN);
+			return pointCoords;
+			
 		} else {
 
 			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined not defined.\n\n");
@@ -94,7 +146,7 @@ public class BemConstantElement extends BemElement {
 
 		n.setPoint(new IPoint3d(nodeCoords));
 
-
+		if (!(getShape() instanceof BL1)) { n.setInternal(true); }
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
 
@@ -104,7 +156,7 @@ public class BemConstantElement extends BemElement {
 		elmNode.setNode(n);
 		this.getIncidence().clear();
 		this.getIncidence().add(elmNode);
-
+		
 		// --------------------------------
 
 		super.init();
@@ -123,10 +175,43 @@ public class BemConstantElement extends BemElement {
 			double distance = p2.distance(p1);
 			vLength.setElement(0, distance);
 			return vLength;
+			
+		} else if (getShape() instanceof BT1) {
+
+			double distance1 = 0;
+			double distance2 = 0;
+			double distance3 = 0;
+
+			IVector vLength = new IVector(2);
+			
+			IMatrix lim = (IMatrix) this.getElementValues(GEOMETRY_LIMITS);
+			IPoint3d p1 = new IPoint3d(lim.getElement(0, 0), lim.getElement(0, 1));
+			IPoint3d p2 = new IPoint3d(lim.getElement(1, 0), lim.getElement(1, 1));
+			IPoint3d p3 = new IPoint3d(lim.getElement(2, 0), lim.getElement(2, 1));
+
+			distance1 = p1.distance(p2);
+			distance2 = p1.distance(p3);
+			distance3 = p2.distance(p3);
+
+			if (distance1 > distance2) {
+				if (distance1 > distance3) {
+					vLength.setElement(0, distance1);
+				} else {
+					vLength.setElement(0, distance3);
+				}
+			} else {
+				if (distance2 > distance3) {
+					vLength.setElement(0, distance2);
+				} else {
+					vLength.setElement(0, distance3);
+				}
+			}
+
+			return vLength;
 
 		} else {
 
-			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined not defined.\n\n");
+			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined.\n\n");
 
 		}
 

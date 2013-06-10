@@ -45,6 +45,7 @@ public class IntegrationPoint {
 	public static final int AREA_GAUSS = 2;
 	public static final int VOLUME_GAUSS = 3;
 	public static final int LOGARITHMIC = 4;
+	public static final int TRIANG_AREA_GAUSS = 5;
 	
 	/** 
 	 * Returns the gaussCoord of this IntegrationPoint.
@@ -117,6 +118,10 @@ public class IntegrationPoint {
 		case 4:
 			ip = new LogarithmicGaussPoint();
 			break;
+			
+		case 5:
+			ip = new TriangularAreaGaussPoint();
+			break;
 		
 		default:
 			throw new UnsupportedOperationException("undefined integration point type!");
@@ -136,7 +141,18 @@ public class IntegrationPoint {
 
 		IntegrationPoint iIntegrationPoints = IntegrationPoint.createInstance(integrationPointType);
 		gaussPoints.clear();
-		gaussWeights.clear();		
+		gaussWeights.clear();
+		
+		if (iIntegrationPoints instanceof TriangularAreaGaussPoint) {
+			for (int i = 0; i < integrationOrder; i++) {
+				double[] point = new double[2];
+				point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, 2 * i);
+				point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, 2 * i + 1);
+				gaussPoints.add(point);
+				double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i);
+				gaussWeights.add(weight);
+			}
+		} else {
 
 		switch (iNumberNaturalCoords) {
 		
@@ -192,7 +208,7 @@ public class IntegrationPoint {
 		default:
 			throw new UnsupportedOperationException("Integration points array not supported!");
 		}	
-
+		}
 	}
 	
 }

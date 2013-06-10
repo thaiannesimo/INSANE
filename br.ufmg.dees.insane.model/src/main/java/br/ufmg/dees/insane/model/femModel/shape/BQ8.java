@@ -122,7 +122,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return natCoords;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
 
 		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
@@ -246,12 +246,12 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
 		return new BL3();
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
 
 		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
@@ -319,7 +319,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return new BQ8();
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
 	}

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -218,6 +219,10 @@ public class BemModel extends Model implements java.io.Serializable {
 					}
 				}
 			}
+			if (node.isInternal()) {
+				ArrayList<BemElement> nodeInternalElements = getNodeInternalElements(node);
+				if (nodeInternalElements.size() == 0) { nodesList.remove(); }
+			}
 		}
 	}
 	
@@ -388,12 +393,31 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
-			if (e.isInternal() && e.containNode(node)) {
+				if (e.isInternal() && e.containNode(node)) {
 				nie.add(e);
 			}
 		}
 
 		return nie;
+
+	}
+	
+	/** @param node A BemNode
+	 * @return The internal constant elements which share the given node. */
+	public ArrayList<BemElement> getNodeInternalConstantElements(BemNode node) {
+
+		ArrayList<BemElement> nice = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();			
+			
+			if (e instanceof BemConstantElement && e.isInternal() && ((BemConstantElement) e).checkIfSingular(node)) {				
+					nice.add(e);
+			}
+			
+		}
+
+		return nice;
 
 	}
 

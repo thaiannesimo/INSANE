@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/** A class which is responsible for 1D weakly singular integrations.
+/** A class which is responsible for 1D weakly and Strongly singular integrations.
  * @author Filipe Emanuel and Rodrigo Peixoto
  * @since April 2013 */
 public class BemAnalyticalIntegrator extends BemIntegrator {

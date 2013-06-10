@@ -155,8 +155,8 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @param bieKernelsToIntegrate A HashMap<String, int[]> with the kernels to be integrated.
 	 * @param singularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
 	public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients, HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
-
-		if (e.containNode(cp)) {
+		
+		if (e.checkIfSingular(cp)) {
 
 			for (Iterator<String> kernels = singularIntegrators.keySet().iterator(); kernels.hasNext();) {
 

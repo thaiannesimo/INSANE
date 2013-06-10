@@ -40,12 +40,12 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 		return "BQ4";
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
 
 		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
@@ -108,12 +108,12 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
 		return new BL2();
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
 
 		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();

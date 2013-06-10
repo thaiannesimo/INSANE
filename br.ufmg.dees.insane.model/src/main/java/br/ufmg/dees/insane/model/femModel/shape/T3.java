@@ -48,9 +48,10 @@ public class T3 extends NCSTriangular implements Serializable {
 
 		IVector n = new IVector(3);
 
-		double n0 = (1 - a - b);
-		double n1 = (a);
-		double n2 = (b);
+		
+		double n0 = (a);
+		double n1 = (b);
+		double n2 = (1 - a - b);
 
 		n.setElement(0, n0);
 		n.setElement(1, n1);

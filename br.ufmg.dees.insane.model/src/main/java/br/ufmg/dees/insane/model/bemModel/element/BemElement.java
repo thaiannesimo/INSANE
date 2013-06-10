@@ -498,6 +498,13 @@ public class BemElement extends ParametricElement {
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
 	}
+	
+	/** Check if the element contains the given node.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean checkIfSingular(BemNode n) {
+		return this.containNode(n);		
+	}
 
 	/** Gets the number of equations per node for the current field.
 	 * @return The number of equations per node for the current field. */

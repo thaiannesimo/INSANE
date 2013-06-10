@@ -306,4 +306,5 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		return dR;
 	}
+	
 }

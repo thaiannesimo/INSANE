@@ -30,9 +30,9 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing a shape function for L2 discontinuous elements. When lambda = 1.0 behave as continuous.
+/** A class representing a shape function for L1 constant elements.
  * @author Rodrigo Peixoto, Filipe Emanuel 
- * @since June 2011 */
+ * @since April 2013 */
 public class BL1 extends L2 implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
