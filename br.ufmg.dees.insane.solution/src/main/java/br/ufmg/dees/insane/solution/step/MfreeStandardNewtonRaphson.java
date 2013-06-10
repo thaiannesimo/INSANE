@@ -30,6 +30,8 @@ import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -62,10 +64,16 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	private IVector dxqMfree;
 	private IVector p;
 	private IVector r;
+	private IVector rPhysical;
 	private IVector constantLoad;
 	private IMatrix cuu;
 	private IVector f;
+	private IVector fPhysical;
 	private IVector q;
+	private IVector qPhysical;
+	private IVector lambdaP;
+	private IVector lambdaQ;
+	private IMatrix g;
 	private double loadFactorTotal;
 	private double initialLoadFactor;
 	private int numEq;
@@ -126,15 +134,14 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
 
-		//		if (assembler instanceof MfreeAssembler) {
 		dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
+		this.lambdaP = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxpMfree);
+		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxpMfree);
 		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
 		dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
+		this.lambdaQ = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxqMfree);
+		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxqMfree);
 		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
-		//		} else {
-		//			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-		//			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
-		//		}
 	}
 
 	/** {@inheritDoc} */
@@ -143,6 +150,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		IVector aux1 = new IVector(this.numEq);
 		aux1.scale(lambda, p);
 		r.add(r, aux1);
+		rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
 
 		IVector aux2 = new IVector(numEq);
 		aux2.scale(lambda, dxp);
@@ -167,7 +175,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		Convergence conv = new Convergence(tolerance);
 
 		if (convType == FORCE) {
-			convResult = conv.checkConvergence(q, r);
+			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				convResult = conv.checkConvergence(qPhysical, rPhysical);
+			} else {
+				convResult = conv.checkConvergence(q, r);
+			}
 		} else if (convType == DISPLACEMENT) {
 			convResult = conv.checkConvergence(dx, assembler.getXu());
 		} else if (convType == BOTH) {
@@ -497,6 +509,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
+		this.qPhysical = new IVector(numEq);
+		this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(qPhysical);
+		this.g = new IMatrix(((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda(), ((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
+		this.lambdaP = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
+		this.lambdaQ = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
 		this.dxqMfree = new IVector(numEq);
 		this.dxpMfree = new IVector(numEq);
 		this.dxMfree = new IVector(numEq);
@@ -507,6 +524,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 
 		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
 		this.r.add(this.getConstantLoad());
+
+		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
 
 		dxq.zero();
 		dxqMfree.zero();
@@ -523,18 +542,40 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
+			
+			this.cuu.copySubMatrix(0, this.g.getNumRow(), this.g.getNumRow(), this.g.getNumCol(), 0, 0, this.g);
+
 			//			this.getXP();
 			//			this.getXQ();
 			this.setXPXQ();
+			
+			
+			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxpMfree);
+			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxqMfree);
+			
 			double lf;
 			if (currentIteration == 1) {
 				lf = is.getPredictor();
 			} else {
 				lf = is.getCorrector();
-			}		
+			}
+			
+			//this.dxpMfree.add2(this.lambdaP, ((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda());
+			//this.dxqMfree.add2(this.lambdaQ, ((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda());
+			
+			
+			
 			this.assignStepState(lf);
 			this.f = assembler.getFp();
+			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(f);
+
+			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				qPhysical.sub(rPhysical, this.fPhysical);
+				//qPhysical.sub(this.g.mul(this.lambdaP.add2(this.lambdaQ)));
+			}
+
 			q.sub(r, this.f);
+
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();

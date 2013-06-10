@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -297,7 +298,7 @@ public class MfreeModel extends FemModel {
 			node = new Node(pvList.get(i).getCoord());
 			String lab = label + " " + i;
 			node.setLabel(lab);
-			
+
 			if (type) {
 				node.setNodeValues(Node.PRE_STATE_VARIABLE, pvList.get(i).getValues());
 				node.setNodeValues(Node.RESTRAINTS, pvList.get(i).getNatures());
@@ -602,7 +603,11 @@ public class MfreeModel extends FemModel {
 			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 			//			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
 			if (getGlobalAnalysisModel().getDominion() == 2) {
-				((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
+				if (cell instanceof QuadrilateralCell) {
+					((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
+				} else if (cell instanceof TriangularCell) {
+					((TriangularCell) cell).setListOfSegments(listOfSegments);	
+				}
 			} else {
 				((HexahedralCell) cell).setListOfSegments(listOfSegments);
 			}
@@ -617,7 +622,11 @@ public class MfreeModel extends FemModel {
 
 			// Sets the list of coupling elements to this cell
 			if (getGlobalAnalysisModel().getDominion() == 2) {
-				((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+				if (cell instanceof QuadrilateralCell) {
+					((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+				} else if (cell instanceof TriangularCell) {
+					((TriangularCell) cell).setCouplingElementsList(getElementsList());	
+				}
 			} else {
 				((HexahedralCell) cell).setCouplingElementsList(getElementsList());
 			}
@@ -637,7 +646,11 @@ public class MfreeModel extends FemModel {
 					}
 					if (foundElement) {
 						if (getGlobalAnalysisModel().getDominion() == 2) {
-							((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+							if (cell instanceof QuadrilateralCell) {
+								((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+							} else if (cell instanceof TriangularCell) {
+								((TriangularCell) cell).setCouplingElement(couplingElement);
+							}
 						} else {
 							((HexahedralCell) cell).setCouplingElement(couplingElement);
 						}

@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
@@ -51,6 +52,12 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
  * |  Auu  |  Aup  | |X"u|   |  Buu  |  Bup  | |X'u|   |  Cuu  |  Cup  | |Xu|   |Rp|   |Fp| <br>
  * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
  * |  Apu  |  App  | |X"p|   |  Bpu  |  Bpp  | |X'p|   |  Cpu  |  Cpp  | |Xp|   |Ru|   |Fu| <br>	
+ * 
+ * or, when using the Lagrange Multipliers Constraint Imposition Method:
+ * 
+ * |  Cuu  |   G   | |  Xu   |   |Rp |   |Fp| <br>
+ * |-------|-------| |-------| = |---| - |--| <br>
+ * |  G^T  |   0   | |Lambda |   |Qlm|   |0 | <br>
  *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified October 2009
@@ -277,7 +284,7 @@ public class MfreeAssembler extends FemAssembler {
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
 		// If Element is a cell, loop over element's support domain.
 		// Otherwise, loop over element's incidence.
-		if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell) {
+		if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell || e instanceof TriangularCell) {
 			MfreeNode node;
 			Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
 			int i = 0;
@@ -914,45 +921,16 @@ public class MfreeAssembler extends FemAssembler {
 	 */
 	public IVector getXuFromMLS(IVector xu) {
 		IVector mlsDisplacement = new IVector(xu.getSize());
-
 		MfreeNode node;
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
 		MfreeShape mfShape = ((MfreeModel) this.getModel()).getMfreeShape();
 
-		// Loop over all mesh free nodes of this model 
 		while (nodes.hasNext()) {
 			node = nodes.next();
-			// Check whether mesh free node should be initialized
 			if (node.getNumberOfDegreesOfFreedom() == 0) {
 				System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0) + ", " + node.getDofLables().getStringPointValue(1) + " [nDOF = " + node.getNumberOfDegreesOfFreedom() + "]");				
 			}
-
-			// Check whether an element in the coupled region has any contribution to the displacement of this element
-			//			boolean foundElement = false;
 			Element couplingElement = node.getConnectedElement();
-			//			Iterator<Element> elements = ((MfreeModel) getModel()).getElementsList().iterator();
-			//			if (node.getConnectedElements() != null) {
-			//				couplingElement = node.getConnectedElements().first();
-			//				Iterator<Element> elements = node.getConnectedElements().iterator();
-			//				while (elements.hasNext() && !foundElement) {
-			//					couplingElement = elements.next();
-			//					double[] naturalCoords = couplingElement.getNaturalCoords(node.getPoint()).getCoords();
-			//					// Check whether node is inside this element
-			//					boolean insideElement = true;			
-			//					for (int i = 0; i < naturalCoords.length; i++) {
-			//						insideElement = insideElement && (Math.abs(naturalCoords[i]) <= (1.0 + 1.0e-8));
-			//						//					insideElement = insideElement && (Math.abs(naturalCoords[i]) <= 1.0);
-			//						//					insideElement = insideElement && (Math.abs(Math.abs(naturalCoords[i]) - 1.0) <= 1.0e-16);
-			//					}
-			//					if (insideElement) {
-			//						foundElement = true;
-			//					} else {
-			//						couplingElement = null;
-			//					}
-			//				} // end while
-			//			} // end if
-
-			// Get the shape function (phi) of this node
 			IMatrix aux = null;
 			if (node.getShapeFunctions() != null) {
 				aux = node.getShapeFunctions();
@@ -960,14 +938,11 @@ public class MfreeAssembler extends FemAssembler {
 				aux = mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), couplingElement);
 				node.setShapeFunctions(aux);
 			}
-			IVector phi = new IVector(aux.getNumCol());							// shape function in global coordinates
+			IVector phi = new IVector(aux.getNumCol());
 			aux.getRow(0, phi);
-
 			IMatrix xuDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), node.getSupportDomain().size());
 			IVector dFEM = new IVector(node.getNumberOfDegreesOfFreedom());
 			IVector x = new IVector(node.getNumberOfDegreesOfFreedom());
-
-			// First, gather the solution parameters in xu that belong to the support domain of this node.
 			Iterator<MfreeNode> sdNodes = node.getSupportDomain().iterator();
 			int countNodes = 0;
 			int numEq = 0;
@@ -979,33 +954,20 @@ public class MfreeAssembler extends FemAssembler {
 						xuDOF.setElement(i, countNodes, xu.getElement(numEq - 1));
 					} else {
 						xuDOF.setElement(i, countNodes, 0.0);
-					} // end if
-				} // end for
+					} 
+				} 
 				countNodes++;
-			} // end while
+			} 
 
-			// Evaluates the displacement of this node by d_k = sum over j phi(x_k)_j . xu_j
-			// Thus, each node (k) has a set of mls parameters (xu_j) which should be used
-			// to approximate such displacement
 			IVector d = new IVector(node.getNumberOfDegreesOfFreedom());
 			d.mul(xuDOF, phi);
 
-			// Check whether an element in the coupled region has any contribution to the displacement of this element
 			if (couplingElement != null) {
 				double[] naturalCoords = couplingElement.getNaturalCoords(node.getPoint()).getCoords();
-				//				// Check whether node is inside this element
-				//				boolean insideElement = true;			
-				//				for (int i = 0; i < naturalCoords.length; i++) {
-				//					insideElement = insideElement && (Math.abs(naturalCoords[i]) <= (1.0 + 1.0e-8));
-				//					//					insideElement = insideElement && (Math.abs(naturalCoords[i]) <= 1.0);
-				//					//					insideElement = insideElement && (Math.abs(Math.abs(naturalCoords[i]) - 1.0) <= 1.0e-16);
-				//				}
-				//				if (insideElement) {
 				IMatrix cartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 				IVector femShapeFunction = couplingElement.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);			
 				IMatrix femDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), femShapeFunction.getSize());
 
-				// Gather the solution parameters 
 				for (int j = 0; j < couplingElement.getIncidence().size(); j++) {
 					Node incNode = couplingElement.getIncidence().get(j);
 					if (!incNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
@@ -1017,12 +979,12 @@ public class MfreeAssembler extends FemAssembler {
 							femDOF.setElement(i, j, xu.getElement(numEq - 1));
 						} else {
 							femDOF.setElement(i, j, 0.0);
-						} // end if
-					} // end for i
-				} // end for j
+						}
+					}
+				}
 				dFEM.mul(femDOF, femShapeFunction);
-				//				} // end inside
-			} // end if != null
+
+			}
 
 			x.add(d, dFEM);
 
@@ -1716,5 +1678,93 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 		return (rpm);
+	}
+
+	/**
+	 * @return The size of the Lagrange Multipliers Vector (Lambda).
+	 */
+	public int getSizeOfLambdaVector() {
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
+			MfreeModel m = (MfreeModel) this.getModel();
+			int i = m.getMfreeBoundaryNodesList(MfreeModel.ESSENTIAL_BOUNDARIES).size();
+			int j = m.getGlobalAnalysisModel().getNumberOfDOF(i);
+			return j;
+		} else {
+			return 0;
+		}
+	}
+
+	/**
+	 * @return The size of Xu minus Lambda.  
+	 */
+	public int getSizeOfXuMinusLambda() {
+		return this.getSizeOfXu() - this.getSizeOfLambdaVector();
+	}
+
+	/**
+	 * When using the Lagrange Multiplier Constraint Imposition Method there are
+	 * two parts of each system's vectors: one part that refers only to physical nodes
+	 * and other part that refers to non-physical nodes. 
+	 * This method reduces the incoming complete vector (physical + non-physical terms) to 
+	 * a vetor that refers only to physical nodes.  Originally writed for the 
+	 * error estimative in physically non-linear problens.
+	 * @param v The incoming complete vector (physical + non-physical terms) to be reduced;
+	 * @return The part of the vector that refers only to physical nodes. 
+	 */
+	public IVector getPhysicalVector(IVector v) {
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
+			int s = this.getSizeOfXuMinusLambda();
+			IVector vP = new IVector(s);
+			for (int i = 0; i < s; ++i) {
+				vP.setElement(i, v.getElement(i));
+			}
+			return vP;
+		} else {
+			return null;
+		}
+	}
+
+	/**
+	 * When using the Lagrange Multiplier Constraint Imposition Method there are
+	 * two parts of each system's vectors: one part that refers only to physical nodes
+	 * and other part that refers to non-physical nodes. 
+	 * This method reduces the incoming complete vector (physical + non-physical terms) to 
+	 * a vetor that refers only to nom-physical nodes.  Originally writed for the 
+	 * error estimative in physically non-linear problens.
+	 * @param v The incoming complete vector (physical + non-physical terms) to be reduced;
+	 * @return The part of the vector that refers only to nom-physical nodes.
+	 */
+	public IVector getNonPhysicalVector(IVector v) {
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
+			int j = 0;
+			int s = this.getSizeOfLambdaVector();
+			int p = this.getSizeOfXuMinusLambda();
+			IVector vNP = new IVector(s);
+			for (int i = p; i < p + s; ++i) {
+				vNP.setElement(j, v.getElement(i));
+				++j;
+			}
+			return vNP;
+		} else {
+			return null;
+		}
+	}
+
+	/**
+	 * When using the Lagrange Multiplier Constraint Imposition Method there are
+	 * two parts of each system's vectors: one part that refers only to physical nodes
+	 * and other part that refers to non-physical nodes. 
+	 * This method sets to zero the non-physical terms (lambdas) of the complete incoming vector.  Originally writed for the 
+	 * error estimative in physically non-linear problens.
+	 * @param v The incoming complete vector (physical + non-physical terms) to be modified;
+	 */
+	public void clearNonPhysicalFromPhysicalVector(IVector v) {
+		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
+			int s = this.getSizeOfLambdaVector();
+			int p = this.getSizeOfXuMinusLambda();
+			for (int i = p; i < p + s; ++i) {
+				v.setElement(i, 0.0);
+			}
+		}
 	}
 }

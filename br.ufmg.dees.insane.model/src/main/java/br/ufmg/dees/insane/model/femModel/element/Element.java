@@ -1424,6 +1424,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.BarCell")) {
 			return new BarCell();
 		}
+		if (s.equals("ParametricElement.TriangularCell")) {	
+			return new TriangularCell();
+		}	
 		if (s.equals("ParametricElement.Triangular")) {
 			return new Triangular();
 		}

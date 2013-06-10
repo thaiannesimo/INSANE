@@ -178,6 +178,7 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedPlaneElement;
+import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
@@ -4215,7 +4216,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 						} // end of Read "<TractionPrescribed>"
 
-						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell)) {
+						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell || elm instanceof TriangularCell)) {
 							((MfreeModel) model).addMfreeElement(elm);
 						} else {
 							model.add(elm);

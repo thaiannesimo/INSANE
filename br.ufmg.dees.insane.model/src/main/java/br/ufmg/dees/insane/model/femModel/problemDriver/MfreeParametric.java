@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
@@ -355,7 +356,7 @@ public class MfreeParametric extends SolidMech {
 
 		IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-		if (e instanceof BarCell || e instanceof QuadrilateralCell || e instanceof HexahedralCell){
+		if (e instanceof BarCell || e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof TriangularCell) {
 			e1.add(getN(e));	
 		} else {
 
@@ -449,7 +450,7 @@ public class MfreeParametric extends SolidMech {
 			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			qLM.scale(weight * jac * coeff);
-			
+
 			finalQLM.add(qLM);
 			qLM.zero();
 		}
@@ -656,7 +657,11 @@ public class MfreeParametric extends SolidMech {
 			matrixB.transpose();
 			matrixB.add(femMatrixB);
 			if (domain == 2) {
-				f.mul(matrixB, ((QuadrilateralCell) e).getDegenerationDualInternalVariables(degeneration));
+				if (e instanceof QuadrilateralCell) {
+					f.mul(matrixB, ((QuadrilateralCell) e).getDegenerationDualInternalVariables(degeneration));
+				} else if (e instanceof TriangularCell) {
+					f.mul(matrixB, ((TriangularCell) e).getDegenerationDualInternalVariables(degeneration));	
+				}
 			} else {
 				f.mul(matrixB, ((HexahedralCell) e).getDegenerationDualInternalVariables(degeneration));
 			}
@@ -855,7 +860,7 @@ public class MfreeParametric extends SolidMech {
 	public IMatrix getTotalC(Element e) throws Exception {
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getRpmCauchy(Element e) {
@@ -951,7 +956,6 @@ public class MfreeParametric extends SolidMech {
 	 * from Cpm in order to impose a mixed boundary condition at a boundary node.
 	 * @param e The Boundary Element.
 	 * @return The complement of matrix Cpm from Penalty Method.
-	 * @throws Exception An Exception can be thrown
 	 */
 	@SuppressWarnings("unchecked")
 	private IMatrix getComplementaryCpm(Element e) {
@@ -1058,7 +1062,7 @@ public class MfreeParametric extends SolidMech {
 			}
 
 			for (int i = 0; i < d; i++) {
-				for (int j = 0; j < dgDOF; j++){
+				for (int j = 0; j < dgDOF; j++) {
 					stateVariableOperator.setElement(i, degLocalEqn[j], dGstateVariableOperator.getElement(i, j));			
 				}
 			}
@@ -1067,7 +1071,7 @@ public class MfreeParametric extends SolidMech {
 			prescribedStateVariable.setZero();
 			for (int dir = 0; dir < d; ++dir) {
 				for (int node = 0; node < nod; ++node) {
-					for (int i = 0; i < mfDOF; ++i){
+					for (int i = 0; i < mfDOF; ++i) {
 						prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i) + prescribedX.getElement(dir, (node * mfDOF) + i) * shapeFunction.getElement(node));
 					}
 				}
@@ -1162,7 +1166,7 @@ public class MfreeParametric extends SolidMech {
 					cellG.setElement(degLocalEqn[i], j, gLM.getElement(i, j));
 				}
 			}
-			
+
 			finalG.add(cellG);
 			cellG.setZero();
 		}
@@ -1175,7 +1179,6 @@ public class MfreeParametric extends SolidMech {
 	 * from Glm in order to impose a mixed boundary condition at a boundary node.
 	 * @param e The Boundary Element.
 	 * @return The complement of matrix Glm from Lagrange Multipliers Method.
-	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getComplementaryGlm(Element e) {
 		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
@@ -1260,7 +1263,7 @@ public class MfreeParametric extends SolidMech {
 			prescribedStateVariable.setZero();
 			for (int dir = 0; dir < d; ++dir) {
 				for (int node = 0; node < nod; ++node) {
-					for (int i = 0; i < mfDOF; ++i){
+					for (int i = 0; i < mfDOF; ++i) {
 						prescribedStateVariable.setElement(dir, i, prescribedStateVariable.getElement(dir, i) + prescribedX.getElement(dir, (node * mfDOF) + i) * shapeFunction.getElement(node));
 					}
 				}
@@ -1273,11 +1276,11 @@ public class MfreeParametric extends SolidMech {
 			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			compGlm.scale(weight * jac * coeff);
-			
+
 			//IMatrix matrixT = boundaryElementAnalysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			//matrixT.transpose();
 			//compGlm.mul(matrixT, compGlm);
-			
+
 			finalCompGlm.add(compGlm);
 			compGlm.setZero();
 		}
