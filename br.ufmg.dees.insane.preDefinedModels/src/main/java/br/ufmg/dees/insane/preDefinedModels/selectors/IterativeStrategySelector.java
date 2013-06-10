@@ -34,7 +34,9 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementCon
 import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.StrainControl;
 import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** */
 public class IterativeStrategySelector {
@@ -46,7 +48,8 @@ public class IterativeStrategySelector {
     public static final String DISPLACEMENT_GENERALIZED_CONTROL = "GDC";
     public static final String ARC_LENGHT_CYLINDRICAL = "ALC";
     public static final String ARC_LENGHT_INITIAL_ORTHOGONAL = "ALIO";
-
+    
+    public static final String STRAIN_CONTROL = "SC";
 
     /**@param loadFactor A double.
      * @param solution A StaticEquilibriumPath. */
@@ -82,6 +85,18 @@ public class IterativeStrategySelector {
 
         IterativeStrategy[] its = new IterativeStrategy[1];
         its[0] = new DisplacementControl(dispTotalFactor / solution.getNumMaxSteps(), nodeControl, directionControl);
+        solution.setIterativeStrategy(its);
+
+    }
+    
+    /**@param strainTotalFactor A double.
+     * @param nodeControl A String.
+     * @param mC An IVector.
+     * @param solution A StaticEquilibriumPath. */
+    public static void setUpStrainControlIterativeStrategy(double strainTotalFactor, String nodeControl, IVector mC, StaticEquilibriumPath solution) {
+
+        IterativeStrategy[] its = new IterativeStrategy[1];
+        its[0] = new StrainControl(strainTotalFactor / solution.getNumMaxSteps(), nodeControl, mC);
         solution.setIterativeStrategy(its);
 
     }

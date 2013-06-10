@@ -56,6 +56,15 @@ public class BEMSolverAdapter extends SolverAdapter {
 	private IVector du;
 	private IVector up;
 	private IVector duq;
+	
+	public IVector getEp() {
+		return ep;
+	}
+	
+	public IVector getdEq() {
+		return deq;
+	}
+
 
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
@@ -75,6 +84,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 		IVector xp = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(bp);
 
 		return xp;
+		
 	}
 
 	@Override

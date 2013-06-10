@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**  */
 public class BEM_RectangularStrip4  extends BEMModelInstance {
@@ -337,6 +338,15 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
             String nodeControl = "2";
             int directionControl = 1;
             IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+            return true;
+        }
+        
+        if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.STRAIN_CONTROL)) {
+            double strainTotalFactor = -0.1;
+            String nodeControl = "2";
+            IVector mC = new IVector(3);
+            mC.setElement(1, 1.0);
+            IterativeStrategySelector.setUpStrainControlIterativeStrategy(strainTotalFactor, nodeControl, mC, solution);
             return true;
         }
 

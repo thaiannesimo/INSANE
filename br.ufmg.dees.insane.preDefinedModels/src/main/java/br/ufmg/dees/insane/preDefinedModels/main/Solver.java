@@ -68,7 +68,7 @@ public class Solver {
     
     //-------------------------------------------------------------------------------
     
-    public static final String ELEMENTS_2D_GEOMETRY = TwoDimensionalElementsGeometrySelector.TRIANGULAR;
+    public static final String ELEMENTS_2D_GEOMETRY = TwoDimensionalElementsGeometrySelector.QUADRILATERAL;
     public static final String ELEMENTS_3D_GEOMETRY = ThreeDimensionalElementsGeometrySelector.NONE;
     
     //-------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ public class Solver {
 
     //-------------------------------------------------------------------------------
 
-    public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.LOAD_CONTROL;
+    public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.STRAIN_CONTROL;
     public static final double CONVERGENCE_TOLERANCE = 1E-4;
     public static final int CONVERGENCE_TYPE = 1;
 
@@ -89,8 +89,8 @@ public class Solver {
     public static final Integer FINAL_DISCRETIZATION_FACTOR = 2;
     public static final Integer DISCRETIZATION_FACTOR_STEP = 1;
 
-    public static final Integer INITIAL_NUMBER_OF_STEPS = 30;
-    public static final Integer FINAL_NUMBER_OF_STEPS = 30;
+    public static final Integer INITIAL_NUMBER_OF_STEPS = 50;
+    public static final Integer FINAL_NUMBER_OF_STEPS = 50;
     public static final Integer NUMBER_OF_STEPS_STEP = 20;
 
     public static final Integer INITIAL_SIZE_FACTOR = 1;
