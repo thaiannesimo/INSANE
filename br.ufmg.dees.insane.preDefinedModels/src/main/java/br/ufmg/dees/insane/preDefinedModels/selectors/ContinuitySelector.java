@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 
+
 /** */
 public class ContinuitySelector {
 

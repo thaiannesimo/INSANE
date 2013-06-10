@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -248,13 +249,24 @@ public abstract class BEMModelInstance {
 
         if (Solver.DOMAIN_DISCRETIZATION) {
             s += "D_";
+            if (model.getGlobalAnalysisModel().getDominion() == 2) {
+            	s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY + "Cells_";
+            }
+            if (model.getGlobalAnalysisModel().getDominion() == 3) {
+            	s += Solver.SHAPE_TYPE_3D + "_" + Solver.ELEMENTS_3D_GEOMETRY + "Cells_";
+            }
         }
-
-        if (Solver.ALLOW_STRAY_NODES) {
+        
+         if (Solver.ALLOW_STRAY_NODES) {
             s += "SN_";
         }
 
-        s += Solver.SHAPE_TYPE;
+        if (model.getGlobalAnalysisModel().getDominion() == 2) {
+        	s += Solver.SHAPE_TYPE_1D + "_";
+        }
+        if (model.getGlobalAnalysisModel().getDominion() == 3) {
+        	s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY;
+        }
 
         s += "_" + Solver.ELEMENTS_CONTINUITY;
 

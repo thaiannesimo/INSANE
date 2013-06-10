@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.meshing;
 
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -150,7 +151,7 @@ public abstract class LineMeshing {
 
             if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
 
-                Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.getElementType(g.getElementType()), model);
+                Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null, model);
 
                 Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
 
@@ -160,7 +161,7 @@ public abstract class LineMeshing {
 
                     BemElement be = new BemElement();
                     
-                    if (Shapes.CONSTANT.equals(Shapes.getElementType(g.getElementType()))) { be = new BemConstantElement(); }
+                    if (Shapes.CONSTANT.equals(Shapes.get1DElementType(g.getElementType()))) { be = new BemConstantElement(); }
 
                     elementsCount++;
                     be.setLabel("E" + elementsCount);

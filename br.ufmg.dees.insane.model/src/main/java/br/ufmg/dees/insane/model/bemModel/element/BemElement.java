@@ -1180,6 +1180,9 @@ public class BemElement extends ParametricElement {
 		s += "\n";
 		return s;
 	}
+	
+	
+
 
 	@Override
 	public void addDegeneration(Degeneration dg) {

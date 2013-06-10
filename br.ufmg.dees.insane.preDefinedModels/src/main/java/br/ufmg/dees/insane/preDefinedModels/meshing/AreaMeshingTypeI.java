@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.meshing;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.Model;
@@ -126,7 +127,7 @@ public class AreaMeshingTypeI extends AreaMeshing {
      * @param nodesactive A boolean. */
     private void createInternalNodesForGivenRow(BemModel model, GeometrySurface surfaceGeometry, AreaMeshingLayer initialRow, AreaMeshingLayer previousRow, AreaMeshingLayer row, double clength, boolean nodesinternal, boolean nodesactive) {
 
-        String elementType = Shapes.getElementType(surfaceGeometry.getElementType());
+        String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
 
         int nodesCount = model.getNodesList().size();
         int numberOfNodes = initialRow.getNodesList().size();

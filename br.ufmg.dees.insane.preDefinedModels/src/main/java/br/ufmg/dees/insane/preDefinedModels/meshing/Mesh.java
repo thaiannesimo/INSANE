@@ -36,6 +36,10 @@ public class Mesh {
 	public static final String CONSTANT = "ImConstE";
 	public static final String LINEAR = "ImLE";
     public static final String QUADRATIC = "ImQE";
+    
+    public static final String TRIANGULAR = "TRIANG";
+    public static final String QUADRILATERAL = "QUAD";
+    public static final String NONE = "";
 
     public static final String AS_DEFINED_BY_MODEL = "aDbM";
 

@@ -57,8 +57,12 @@ public class BemRegularIntegrator extends BemIntegrator {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 
+		if (e.getShape() instanceof T3) {
+			integrate(coefficientsMap, integrations, e, cp, 13, fs);
+		} else {
 		integrate(coefficientsMap, integrations, e, cp, 12, fs);
-
+		}
+		
 	}
 
 	/** Evaluates BEM regular integrations.

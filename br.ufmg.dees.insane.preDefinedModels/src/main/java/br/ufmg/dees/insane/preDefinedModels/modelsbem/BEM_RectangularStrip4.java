@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
@@ -61,7 +62,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
     private static double a = 1000.0;
 
-    private static double dE = 20000.0 * a;
+    private static double dE = 1.0 * a;
     private static double dNu = 0.2;
 
     // ----------------------------------------------
@@ -113,7 +114,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
             model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
             model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
             model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 0.5 * a);
-            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.5 * dE);
+//            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.5 * dE);
 
             HardeningLawLinear vlinear = new HardeningLawLinear();
             vlinear.setInelaticModulus(0.5 * dE);
@@ -207,8 +208,8 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
         // -----------------------------------------------------------------------------------
 
-        //double [] qLoad = new double[] { q, 0.0, 0.0};
-        //Loadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+//        double [] qLoad = new double[] { q, 0.0, 0.0};
+//        BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
         // -----------------------------------------------------------------------------------
 
@@ -217,38 +218,38 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
         // -----------------------------------------------------------------------------------
 
-        //      double xCenterCoord = 0.50 * length;
-        //      double yCenterCoord = 0.50 * height;
+        //		double xCenterCoord = 0.50 * length;
+        //		double yCenterCoord = 0.50 * height;
         //
-        //      Integer sizeFactor = this.getSizeFactor();
+        //		Integer sizeFactor = this.getSizeFactor();
         //
-        //      double qp = 5.0e5;
+        //		double qp = 5.0e5;
 
         // (* Changing size 4Q internal cell. *)
 
-        //      double hql = 0.50 * length / sizeFactor.doubleValue();
-        //      double lql = 0.50 * height / sizeFactor.doubleValue();
-        //      double qql = qp / (lql * hql);
+        //		double hql = 0.50 * length / sizeFactor.doubleValue();
+        //		double lql = 0.50 * height / sizeFactor.doubleValue();
+        //		double qql = qp / (lql * hql);
         //
-        //      double [] qlLoad = new double[] { +qql, 0.0 };
-        //      double [][] qlLoads = new double [][] { qlLoad, qlLoad, qlLoad, qlLoad };
+        //		double [] qlLoad = new double[] { +qql, 0.0 };
+        //		double [][] qlLoads = new double [][] { qlLoad, qlLoad, qlLoad, qlLoad };
         //
-        //      IPoint3d qlp1 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord - hql / 2.0);
-        //      IPoint3d qlp2 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord - hql / 2.0);
-        //      IPoint3d qlp3 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord + hql / 2.0);
-        //      IPoint3d qlp4 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord + hql / 2.0);
-        //      IPoint3d[] qlCoords = new IPoint3d[] {qlp1, qlp2, qlp3, qlp4};
+        //		IPoint3d qlp1 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord - hql / 2.0);
+        //		IPoint3d qlp2 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord - hql / 2.0);
+        //		IPoint3d qlp3 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord + hql / 2.0);
+        //		IPoint3d qlp4 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord + hql / 2.0);
+        //		IPoint3d[] qlCoords = new IPoint3d[] {qlp1, qlp2, qlp3, qlp4};
         //
-        //      Loadings.intLoad(qlLoads, qlCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+        //		Loadings.intLoad(qlLoads, qlCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
         // (* Equivalent limiting state: BU1 internal cell. *)
 
-        //      double [] pLoad = new double[] { qp, 0.0 };
-        //      double [][] pLoads = new double [][] {pLoad};
+        //		double [] pLoad = new double[] { qp, 0.0 };
+        //		double [][] pLoads = new double [][] {pLoad};
         //
-        //      IPoint3d p = new IPoint3d(xCenterCoord, yCenterCoord);
-        //      IPoint3d[] pCoords = new IPoint3d[] {p};
-        //      Loadings.intLoad(pLoads, pCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+        //		IPoint3d p = new IPoint3d(xCenterCoord, yCenterCoord);
+        //		IPoint3d[] pCoords = new IPoint3d[] {p};
+        //		Loadings.intLoad(pLoads, pCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
         // -----------------------------------------------------------------------------------
 

@@ -28,12 +28,14 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 
+
 /** */
 public class ShapeTypeSelector {
 
 	public static final String CONSTANT = Mesh.CONSTANT;
 	public static final String LINEAR = Mesh.LINEAR;
     public static final String QUADRATIC = Mesh.QUADRATIC;
+    public static final String NONE = Mesh.NONE;
     public static final String AS_DEFINED_BY_MODEL = Mesh.AS_DEFINED_BY_MODEL;
 
 }

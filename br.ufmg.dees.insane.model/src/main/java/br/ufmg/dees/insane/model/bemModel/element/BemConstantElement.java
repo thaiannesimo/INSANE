@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.bemModel.element;
 import java.util.HashMap;
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
@@ -46,6 +47,8 @@ public class BemConstantElement extends BemElement {
 	private static final long serialVersionUID = 1L;
 
 	public static final String GEOMETRY_LIMITS = "GEOMETRY_LIMITS";
+	
+	private ElementNode elmNode;
 
 	@Override
 	public IMatrix getCartesianNodalCoordsMatrix() {
@@ -152,15 +155,26 @@ public class BemConstantElement extends BemElement {
 
 		// (* Deleting old incidences and setting new one. *)
 
-		ElementNode elmNode = this.getIncidence().get(0);
+		elmNode = this.getIncidence().get(0);
 		elmNode.setNode(n);
-		this.getIncidence().clear();
-		this.getIncidence().add(elmNode);
 		
-		// --------------------------------
+		// --------------------------------		
+		//
 
 		super.init();
 
+	}
+	
+	public void removeInternalNodesWithNoMoreElement(BemModel model) {
+		
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			BemNode n = (BemNode) this.getIncidence().get(i).getNode();
+			if(model.getNodeElements(n).size() == 0) { model.remove(n); } 
+		}
+		
+		this.getIncidence().clear();
+		this.getIncidence().add(elmNode);
+		
 	}
 
 	@Override

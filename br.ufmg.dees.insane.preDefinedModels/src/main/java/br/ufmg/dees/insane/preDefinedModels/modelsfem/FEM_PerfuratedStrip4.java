@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class FEM_PerfuratedStrip4  extends FEMModelInstance {
 
-    private static double a = 1000.0;
+    private static double a = 1.0;
 
     // ----------------------------------------------
 
@@ -61,9 +61,9 @@ public class FEM_PerfuratedStrip4  extends FEMModelInstance {
 
     // ----------------------------------------------
 
-    private static Double halfbase = 10.0 * a;
-    private static Double halfheight = 18.0 * a;
-    private static Double radius = 5.0 * a;
+    private static Double halfbase = 9.0 * a;
+    private static Double halfheight = 20.0 * a;
+    private static Double radius = 4.0 * a;
 
     // ----------------------------------------------
 
@@ -115,18 +115,6 @@ public class FEM_PerfuratedStrip4  extends FEMModelInstance {
             vlinear.setInelaticModulus(0.032 * dE);
             ((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
 
-            return true;
-        }
-
-        if (Solver.MATERIAL.equals(MaterialSelector.M_MAZARS)) {
-            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.E0, dE);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.ALPHA_T, 0.5);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.BETHA_T, 10.0);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.ALPHA_C, 0.5);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.BETHA_C, 3.0);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.KAPPA_0, 0.005);
             return true;
         }
 

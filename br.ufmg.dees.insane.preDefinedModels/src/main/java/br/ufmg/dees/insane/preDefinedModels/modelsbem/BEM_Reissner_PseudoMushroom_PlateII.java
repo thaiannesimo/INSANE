@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;

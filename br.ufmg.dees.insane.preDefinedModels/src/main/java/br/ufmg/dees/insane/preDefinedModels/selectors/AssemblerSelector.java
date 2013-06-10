@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.selectors;
 
+
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;

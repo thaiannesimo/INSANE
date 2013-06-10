@@ -191,6 +191,10 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 
 			be.init();
+			
+			if(be instanceof BemConstantElement) {
+			((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
+			}
 
 		}
 
@@ -219,10 +223,6 @@ public class BemModel extends Model implements java.io.Serializable {
 					}
 				}
 			}
-//			if (node.isInternal()) {
-//				ArrayList<BemElement> nodeInternalElements = getNodeInternalElements(node);
-//				if (nodeInternalElements.size() == 0) { nodesList.remove(); }
-//			}
 		}
 	}
 	

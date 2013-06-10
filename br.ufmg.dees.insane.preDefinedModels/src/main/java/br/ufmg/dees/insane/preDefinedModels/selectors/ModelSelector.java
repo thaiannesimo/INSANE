@@ -83,7 +83,6 @@ public class ModelSelector {
 
     // - 3D Elasticity
 
-    public static final String BEM_3D_BAR = "BEM_3D_BAR";
     public static final String BEM_3D_RECTANGULAR_STRIP_8 = "BEM_3D_RECTANGULAR_STRIP_8";
     public static final String BEM_3D_PERFORATED_STRIP_8 = "BEM_3D_PERFORATED_STRIP_8";
     public static final String BEM_3D_PRESSURIZED_CYLINDER_4 = "BEM_3D_PRESSURIZED_CYLINDER_4";

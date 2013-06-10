@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.loadings;
 
+
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.Model;
@@ -79,14 +80,14 @@ public class FEMLoadings {
                 if (pointValues.containsKey(n)) {
                     PointValues pv = pointValues.get(n);
                     for (int j = 0; j < pv.getSize(); j++) {
-                        if (Shapes.getElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-                        if (Shapes.getElementType(g.getElementType()).equals(Shapes.QUADRATIC)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
+                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
+                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
                     }
                 } else {
                     PointValues pv = new DoublePointValues();
                     for (int j = 0; j < dT.length; j++) {
-                        if (Shapes.getElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.addPointValue(dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-                        if (Shapes.getElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.addPointValue(dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
+                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
                             if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
                             if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0) / nNodes.doubleValue())); }
                         }

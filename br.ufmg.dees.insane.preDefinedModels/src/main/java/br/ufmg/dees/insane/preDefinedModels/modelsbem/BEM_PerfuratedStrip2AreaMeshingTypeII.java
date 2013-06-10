@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
@@ -33,6 +34,7 @@ import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingLayer;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
+
 
 /**  */
 public class BEM_PerfuratedStrip2AreaMeshingTypeII extends BEM_PerfuratedStrip2 {

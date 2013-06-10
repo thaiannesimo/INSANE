@@ -82,7 +82,6 @@ public class BEMModelCreator {
 
         // ----------------------------------------------------------------
 
-        if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_BAR)) { mI = new BEM_3D_Bar(); }
         if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) { mI = new BEM_3D_RectangularStrip8(); }
         if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_PERFORATED_STRIP_8)) { mI = new BEM_3D_PerforatedStrip8(); }
         if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) { mI = new BEM_3D_PressurizedCylinder4(); }

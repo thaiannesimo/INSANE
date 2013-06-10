@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.selectors;
 
+
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.Model;

@@ -101,7 +101,7 @@ public class AreaMeshingTypeII extends AreaMeshing {
         AreaMeshingLayer initialRow = layersForCells.get(0);
         int numberOfNodes = initialRow.getNodesList().size();
 
-        String elementType = Shapes.getElementType(surfaceGeometry.getElementType());
+        String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
 
         if (layersForCells.indexOf(row) < numberOfRows) {
 

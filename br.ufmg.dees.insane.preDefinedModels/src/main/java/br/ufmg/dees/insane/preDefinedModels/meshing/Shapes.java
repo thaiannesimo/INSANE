@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
+import br.ufmg.dees.insane.model.femModel.shape.BT1;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 
@@ -41,6 +43,9 @@ public class Shapes {
 	public static final String CONSTANT = "CONSTANT";
 	public static final String LINEAR = "LINEAR";
     public static final String QUADRATIC = "QUADRATIC";
+    
+    public static final String TRIANGULAR = "TRIANGULAR";
+    public static final String QUADRILATERAL = "QUADRILATERAL";
 
     public static final String EDGE = "EDGE";
     public static final String SURFACE = "SURFACE";
@@ -49,7 +54,7 @@ public class Shapes {
      * @param elemType A String.
      * @param model A BemModel.
      * @return A Shape*/
-    public static Shape getShapeForMeshGeneration(String loc, String elemType, Model model) {
+    public static Shape getShapeForMeshGeneration(String loc, String elemType, String elemGeometry, Model model) {
 
         Shape shape = null;
 
@@ -88,12 +93,25 @@ public class Shapes {
             //            }
             //
             //            if (Solver.METHOD.equals(MethodSelector.BEM)) {
-
-            if (elemType.equals(Shapes.LINEAR)) {
-                shape = model.getShape(BQ4.class.getSimpleName());
-                if (shape == null) { shape = new BQ4(); model.add(shape); }
-                return shape;
+        	if (elemType.equals(Shapes.CONSTANT)) {
+        		if (elemGeometry.equals(Shapes.TRIANGULAR)) {
+            		shape = model.getShape(BT1.class.getSimpleName());
+                    if (shape == null) { shape = new BT1(); model.add(shape); }
+                    return shape;
+            	}
             }
+        	if (elemType.equals(Shapes.LINEAR)) {
+        		if (elemGeometry.equals(Shapes.TRIANGULAR)) {
+            		shape = model.getShape(BT3.class.getSimpleName());
+                    if (shape == null) { shape = new BT3(); model.add(shape); }
+                    return shape;
+            	}
+            	if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
+            		shape = model.getShape(BQ4.class.getSimpleName());
+                    if (shape == null) { shape = new BQ4(); model.add(shape); }
+                    return shape;            		
+            	}
+        	}
             if (elemType.equals(Shapes.QUADRATIC)) {
                 shape = model.getShape(BQ8.class.getSimpleName());
                 if (shape == null) { shape = new BQ8(); model.add(shape); }
@@ -112,15 +130,58 @@ public class Shapes {
 
     /**@param elemType A String.
      * @return A String*/
-    public static String getElementType(String elemType) {
+    public static String get1DElementType(String elemType) {
 
-    	if (Solver.SHAPE_TYPE.equals(Mesh.CONSTANT)) { return CONSTANT; }
-    	if (Solver.SHAPE_TYPE.equals(Mesh.LINEAR)) { return LINEAR; }
-        if (Solver.SHAPE_TYPE.equals(Mesh.QUADRATIC)) { return QUADRATIC; }
-        if (Solver.SHAPE_TYPE.equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
+    	if (Solver.SHAPE_TYPE_1D.equals(Mesh.CONSTANT)) { return CONSTANT; }
+    	if (Solver.SHAPE_TYPE_1D.equals(Mesh.LINEAR)) { return LINEAR; }
+        if (Solver.SHAPE_TYPE_1D.equals(Mesh.QUADRATIC)) { return QUADRATIC; }
+        if (Solver.SHAPE_TYPE_1D.equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
 
         System.out.print("\nError defining shape function order while generating mesh.\n"
-                + "<< " + Solver.SHAPE_TYPE + " >> is not a valid option.\n\n");
+                + "<< " + Solver.SHAPE_TYPE_1D + " >> is not a valid option.\n\n");
+
+        throw new UnsupportedOperationException();
+    }
+    
+    /**@param elemType A String.
+     * @return A String*/
+    public static String get2DElementType(String elemType) {
+
+    	if (Solver.SHAPE_TYPE_2D.equals(Mesh.CONSTANT)) { return CONSTANT; }
+    	if (Solver.SHAPE_TYPE_2D.equals(Mesh.LINEAR)) { return LINEAR; }
+        if (Solver.SHAPE_TYPE_2D.equals(Mesh.QUADRATIC)) { return QUADRATIC; }
+        if (Solver.SHAPE_TYPE_2D.equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
+
+        System.out.print("\nError defining shape function order while generating mesh.\n"
+                + "<< " + Solver.SHAPE_TYPE_2D + " >> is not a valid option.\n\n");
+
+        throw new UnsupportedOperationException();
+    }
+    
+    /**@param elemType A String.
+     * @return A String*/
+    public static String get3DElementType(String elemType) {
+
+    	if (Solver.SHAPE_TYPE_3D.equals(Mesh.CONSTANT)) { return CONSTANT; }
+    	if (Solver.SHAPE_TYPE_3D.equals(Mesh.LINEAR)) { return LINEAR; }
+        if (Solver.SHAPE_TYPE_3D.equals(Mesh.QUADRATIC)) { return QUADRATIC; }
+        if (Solver.SHAPE_TYPE_3D.equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
+
+        System.out.print("\nError defining shape function order while generating mesh.\n"
+                + "<< " + Solver.SHAPE_TYPE_3D + " >> is not a valid option.\n\n");
+
+        throw new UnsupportedOperationException();
+    }
+    
+    /**@param elemGeometry A String.
+     * @return A String*/
+    public static String get2DElementGeometry(String elemGeometry) {
+
+        if (Solver.ELEMENTS_2D_GEOMETRY.equals(Mesh.TRIANGULAR)) { return TRIANGULAR; }
+    	if (Solver.ELEMENTS_2D_GEOMETRY.equals(Mesh.QUADRILATERAL)) { return QUADRILATERAL; }
+
+        System.out.print("\nError defining 2D Elements geometry while generating mesh.\n"
+                + "<< " + Solver.ELEMENTS_2D_GEOMETRY + " >> is not a valid option.\n\n");
 
         throw new UnsupportedOperationException();
     }

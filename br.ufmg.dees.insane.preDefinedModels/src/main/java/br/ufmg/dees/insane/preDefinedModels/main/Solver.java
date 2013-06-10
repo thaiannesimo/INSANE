@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.main;
 
+
 import br.ufmg.dees.insane.analysisModel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -44,40 +45,52 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIEFormulationSelect
 import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIESelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ThreeDimensionalElementsGeometrySelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.TwoDimensionalElementsGeometrySelector;
 
 /** */
 public class Solver {
 
-    public static final String MAIN_FOLDER = "D:\\INSANE\\ARQUIVOS\\";
+    public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
 
     //-------------------------------------------------------------------------------
 
     public static final boolean SOLVE = true;
 
     public static final String METHOD = MethodSelector.BEM;
-    public static final String PROBLEM = ModelSelector.BEM_3D_BAR;
-    public static final String SHAPE_TYPE = ShapeTypeSelector.QUADRATIC;
+    public static final String PROBLEM = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+    
+    //-------------------------------------------------------------------------------
+    
+    public static final String SHAPE_TYPE_1D = ShapeTypeSelector.LINEAR;
+    public static final String SHAPE_TYPE_2D = ShapeTypeSelector.LINEAR;
+    public static final String SHAPE_TYPE_3D = ShapeTypeSelector.NONE;
+    
+    //-------------------------------------------------------------------------------
+    
+    public static final String ELEMENTS_2D_GEOMETRY = TwoDimensionalElementsGeometrySelector.TRIANGULAR;
+    public static final String ELEMENTS_3D_GEOMETRY = ThreeDimensionalElementsGeometrySelector.NONE;
+    
+    //-------------------------------------------------------------------------------
+
+    public static final String MATERIAL = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+    public static final String CONSTITUTIVE_MODEL = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
+    public static final String ANALYSIS = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
 
     //-------------------------------------------------------------------------------
 
-    public static final String MATERIAL = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
-    public static final String CONSTITUTIVE_MODEL = ConstitutiveModelSelector.CM_LINEAR_ELASTIC;
-    public static final String ANALYSIS = SolutionSelector.STEADY_STATE;
-
-    //-------------------------------------------------------------------------------
-
-    public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+    public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.LOAD_CONTROL;
     public static final double CONVERGENCE_TOLERANCE = 1E-4;
     public static final int CONVERGENCE_TYPE = 1;
 
     //-------------------------------------------------------------------------------
 
-    public static final Integer INITIAL_DISCRETIZATION_FACTOR = 1;
-    public static final Integer FINAL_DISCRETIZATION_FACTOR = 3;
+    public static final Integer INITIAL_DISCRETIZATION_FACTOR = 2;
+    public static final Integer FINAL_DISCRETIZATION_FACTOR = 2;
     public static final Integer DISCRETIZATION_FACTOR_STEP = 1;
 
-    public static final Integer INITIAL_NUMBER_OF_STEPS = 100;
-    public static final Integer FINAL_NUMBER_OF_STEPS = 100;
+    public static final Integer INITIAL_NUMBER_OF_STEPS = 30;
+    public static final Integer FINAL_NUMBER_OF_STEPS = 30;
     public static final Integer NUMBER_OF_STEPS_STEP = 20;
 
     public static final Integer INITIAL_SIZE_FACTOR = 1;
@@ -88,9 +101,9 @@ public class Solver {
     //-------------------------------------------------------------------------------
     //-------------------------------------------------------------------------------
 
-    public static final int THREADS_ASSEMBLY = 4;
+    public static final int THREADS_ASSEMBLY = 1;
 
-    public static final String ASSEMBLER = AssemblerSelector.EXPLICIT;
+    public static final String ASSEMBLER = AssemblerSelector.IMPLICIT;
 
     public static final boolean DOMAIN_DISCRETIZATION = true;
 
@@ -108,14 +121,14 @@ public class Solver {
     //-------------------------------------------------------------------------------
 
     public static final String FIRST_BIE = BemProblemDriver.STATE_VARIABLE_BIE;
-    public static final String FIRST_BIE_BOUNDARY_FORMULATION = FirstBIEFormulationSelector.SELFREGULAR;
+    public static final String FIRST_BIE_BOUNDARY_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
     public static final String FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
 
-    public static final String SECOND_BIE = SecondBIESelector.DUAL_INTERNAL_VARIABLE;
-    public static final String SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulationSelector.SELFREGULAR;
+    public static final String SECOND_BIE = SecondBIESelector.INTERNAL_VARIABLE;
+    public static final String SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulationSelector.BOUNDARY_RECOVERY;
     public static final String SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulationSelector.CLASSICAL;
 
-    public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.DIVAR;
+    public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.IVAR;
 
     //-------------------------------------------------------------------------------
 
@@ -191,14 +204,28 @@ public class Solver {
 
 
 
-        if (SHAPE_TYPE.equals(Mesh.QUADRATIC) && INITIAL_DISCRETIZATION_FACTOR == 0) {
+        if (SHAPE_TYPE_1D.equals(Mesh.QUADRATIC) && INITIAL_DISCRETIZATION_FACTOR == 0) {
             System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
                     + "SHAPES for models with geometric entities using number of factorless\n"
                     + "elements equal to ONE are incompatible. \n\n");
             throw new UnsupportedOperationException();
         }
-
-
+        
+        
+        if (SHAPE_TYPE_2D.equals(Mesh.QUADRATIC) && INITIAL_DISCRETIZATION_FACTOR == 0) {
+            System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
+                    + "SHAPES for models with geometric entities using number of factorless\n"
+                    + "elements equal to ONE are incompatible. \n\n");
+            throw new UnsupportedOperationException();
+        }
+        
+        
+        if (SHAPE_TYPE_3D.equals(Mesh.QUADRATIC) && INITIAL_DISCRETIZATION_FACTOR == 0) {
+            System.out.print("\n\nAn overall discretization factor equal to ZERO together with QUADRATIC\n"
+                    + "SHAPES for models with geometric entities using number of factorless\n"
+                    + "elements equal to ONE are incompatible. \n\n");
+            throw new UnsupportedOperationException();
+        }
 
 
         if (ASSEMBLER.equals(AssemblerSelector.IMPLICIT) && SECOND_BIE.equals(BemProblemDriver.NONE)) {

@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -49,7 +49,9 @@ import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.preDefinedModels.meshing.StrayNodes;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */
@@ -120,18 +122,6 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
             vlinear.setInelaticModulus(0.032 * dE);
             ((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
 
-            return true;
-        }
-
-        if (Solver.MATERIAL.equals(MaterialSelector.M_MAZARS)) {
-            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.E0, dE);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.ALPHA_T, 0.5);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.BETHA_T, 10.0);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.ALPHA_C, 0.5);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.BETHA_C, 3.0);
-            model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.KAPPA_0, 0.005);
             return true;
         }
 
@@ -242,6 +232,18 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
         StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
 
+    }
+
+    @Override
+    public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+
+        if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
+            double elasticLoadFactor = 0.45;
+            IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
+            return true;
+        }
+
+        return false;
     }
 
 }

@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.preDefinedModels.loadings;
 
+
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
@@ -340,7 +342,7 @@ public class BEMLoadings {
 
                 IVector vNormal = new IVector(local.getSize());
 
-                if (!Solver.SHAPE_TYPE.equals(ShapeTypeSelector.CONSTANT)) {
+                if (!Solver.SHAPE_TYPE_1D.equals(ShapeTypeSelector.CONSTANT)) {
 
                     if (g.getElementsList().contains(nodeElements.get(0))) {
                         vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));

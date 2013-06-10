@@ -186,7 +186,12 @@ public abstract class FEMModelInstance {
             s += factorLessCode + "_";
         }
 
-        s += Solver.SHAPE_TYPE;
+        if (model.getGlobalAnalysisModel().getDominion() == 2) {
+        	s += Solver.SHAPE_TYPE_2D;
+        }
+        if (model.getGlobalAnalysisModel().getDominion() == 3) {
+        	s += Solver.SHAPE_TYPE_3D;
+        }
 
         if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
             s += "_" + Solver.ITERATIVE_STRATEGY;

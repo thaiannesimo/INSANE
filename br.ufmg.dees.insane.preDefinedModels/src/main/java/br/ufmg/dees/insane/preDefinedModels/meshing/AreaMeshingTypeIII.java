@@ -135,7 +135,7 @@ public class AreaMeshingTypeIII extends AreaMeshing {
         int nodesCount = model.getNodesList().size();
         int numberOfNodes = initialRow.getNodesList().size();
 
-        String elementType = Shapes.getElementType(surfaceGeometry.getElementType());
+        String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
 
         Integer numberOfRows = rightLayer.getElementsList().size();
         int rowIndex = layersForCells.indexOf(row);
@@ -146,12 +146,12 @@ public class AreaMeshingTypeIII extends AreaMeshing {
 
             if (nodeIndex == 0)	{ // (* First node of a row. *)
 
-                if (elementType.equals(Shapes.LINEAR)) { index = numberOfRows - rowIndex; }
+                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) { index = numberOfRows - rowIndex; }
                 if (elementType.equals(Shapes.QUADRATIC)) { index = (numberOfRows - rowIndex) * 2; }
                 row.add(leftLayer.getNodesList().get(index));
 
             } else if (nodeIndex == numberOfNodes - 1)	{ // (* Last node of a row. *)
-                if (elementType.equals(Shapes.LINEAR)) { index = rowIndex; }
+                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) { index = rowIndex; }
                 if (elementType.equals(Shapes.QUADRATIC)) { index = rowIndex * 2; }
                 row.add(rightLayer.getNodesList().get(index));
 

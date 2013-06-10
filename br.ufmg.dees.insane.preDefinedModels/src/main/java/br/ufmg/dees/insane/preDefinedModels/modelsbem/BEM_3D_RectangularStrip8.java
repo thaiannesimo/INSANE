@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemSolidElasticity;
@@ -65,6 +66,10 @@ public class BEM_3D_RectangularStrip8  extends BEMModelInstance {
 
     // ----------------------------------------------
 
+    private static boolean xyzFixed = false;
+
+    // ----------------------------------------------
+
     private static int nunFactorlessElementsX = 5;
     private static int nunFactorlessElementsY = 5;
     private static int nunFactorlessElementsZ = 1;
@@ -90,7 +95,10 @@ public class BEM_3D_RectangularStrip8  extends BEMModelInstance {
         pd.setFundamentalSolution(new Kelvin3D());
         model.setGlobalAnalysisModel(new BemSolidElasticity());
 
-        model.setLabel(this.getClass().getSimpleName());
+        String aux = null;
+        if (xyzFixed) { aux = "xyzFixed"; } else { aux = "xFixed"; }
+
+        model.setLabel(this.getClass().getSimpleName() + "_" + aux);
 
     }
 

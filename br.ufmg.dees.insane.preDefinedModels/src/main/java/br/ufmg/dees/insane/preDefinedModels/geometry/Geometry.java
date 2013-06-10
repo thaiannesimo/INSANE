@@ -41,6 +41,7 @@ public abstract class Geometry {
     private String label = "";
 
     private String elementType;
+    private String elementGeometry;
     private int nunFactorlessElements;
     private BooleanPointValues bpv;
 
@@ -55,6 +56,9 @@ public abstract class Geometry {
 
     /**@return The elementType. */
     public String getElementType() { return elementType; }
+    
+    /**@return The elementGeometry. */
+    public String getElementGeometry() { return elementGeometry; }
 
     /**@return The nunFactorlessElements. */
     public int getFactorlessNumberOfLinearElements() { return nunFactorlessElements; }
@@ -78,6 +82,9 @@ public abstract class Geometry {
 
     /**@param elementType The elementType to be set. */
     public void setElementType(String elementType) { this.elementType = elementType; }
+    
+    /**@param elementGeometry The elementGeometry to be set. */
+    public void setElementGeometry(String elementGeometry) { this.elementGeometry = elementGeometry; }
 
     /**@param nunFactorlessElements The nunFactorlessElements to be set. */
     public void setNunOfFactorlessElements(int nunFactorlessElements) { this.nunFactorlessElements = nunFactorlessElements; }

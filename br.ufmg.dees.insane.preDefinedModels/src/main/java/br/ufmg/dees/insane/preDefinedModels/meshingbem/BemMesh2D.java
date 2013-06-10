@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.preDefinedModels.meshingbem;
 
+
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.bemModel.BemModel;
