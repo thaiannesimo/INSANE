@@ -65,7 +65,7 @@ public class TriangularCell extends Triangular {
 
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
-	
+
 	/**
 	 * 
 	 * @return A list of inner boundaries.
@@ -98,7 +98,7 @@ public class TriangularCell extends Triangular {
 				}
 			}
 		}
-		
+
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
 		Iterator<MfreeNode> nodeIterator = sn.iterator();
 
@@ -281,7 +281,7 @@ public class TriangularCell extends Triangular {
 		int i = 0;
 		StringPointValues oldDOFs = new StringPointValues();
 		StringPointValues newDOFs = new StringPointValues();
-		
+
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			newDOFs = nodalDOFlabels.get(i);
@@ -308,7 +308,7 @@ public class TriangularCell extends Triangular {
 	public void setElementGlobalIndexes() {
 		MfreeNode node;
 		Iterator<MfreeNode> nodes = getSupportDomain().iterator();
-		
+
 		while (nodes.hasNext()) {
 			node = nodes.next();
 			StringPointValues dofLabels = node.getDofLables();
@@ -405,31 +405,25 @@ public class TriangularCell extends Triangular {
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
 		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
-			for (int j = 0; j < (this.getIntegrationOrder()[1]); j++) {
-				Representation representation = new Representation();
-				INaturalCoords nc = new INaturalCoords();
-				nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
-				nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
-				representation.setNaturalcoords(nc);
-				representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
-				representation.setAnalysisModel(this.getAnalysisModel());
-				representation.setCm(this.getConstitutiveModel());
-				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
-				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-				HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
-				meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
-				IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
-				ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
-				meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
-				meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
-				if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1))) {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
-				} else {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
-				}
-				(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
-				k++;
-			}
+			Representation representation = new Representation();
+			INaturalCoords nc = new INaturalCoords();
+			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i)));
+			nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i + 1)));
+			representation.setNaturalcoords(nc);
+			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
+			representation.setAnalysisModel(this.getAnalysisModel());
+			representation.setCm(this.getConstitutiveModel());
+			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+			HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
+			meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
+			IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
+			ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
+			meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
+			meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
+			meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+			(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
+			k++;
 		}
 	}
 
@@ -468,7 +462,7 @@ public class TriangularCell extends Triangular {
 		IMatrix natCoords = getShape().getNaturalNodalCoords();
 		IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
 		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
-		
+
 		for (int i = 0; i < natCoords.getNumCol(); i++) {
 			for (int j = 0; j < natCoords.getNumRow(); j++) {
 				aNodeNatCoord[j] = c.getElement(i, j);

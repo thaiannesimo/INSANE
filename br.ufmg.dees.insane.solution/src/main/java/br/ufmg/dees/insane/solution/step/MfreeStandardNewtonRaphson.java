@@ -31,7 +31,7 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
+//import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -71,8 +71,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	private IVector fPhysical;
 	private IVector q;
 	private IVector qPhysical;
-	private IVector lambdaP;
-	private IVector lambdaQ;
+	//private IVector lambdaP;
+	//private IVector lambdaQ;
 	private IMatrix g;
 	private double loadFactorTotal;
 	private double initialLoadFactor;
@@ -135,11 +135,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.cuu.lud(lu, permutation);
 
 		dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-		this.lambdaP = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxpMfree);
+		//this.lambdaP = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxpMfree);
 		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxpMfree);
 		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
 		dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-		this.lambdaQ = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxqMfree);
+		//this.lambdaQ = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxqMfree);
 		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxqMfree);
 		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
 	}
@@ -512,8 +512,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.qPhysical = new IVector(numEq);
 		this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(qPhysical);
 		this.g = new IMatrix(((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda(), ((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
-		this.lambdaP = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
-		this.lambdaQ = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
+		//this.lambdaP = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
+		//this.lambdaQ = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
 		this.dxqMfree = new IVector(numEq);
 		this.dxpMfree = new IVector(numEq);
 		this.dxMfree = new IVector(numEq);
