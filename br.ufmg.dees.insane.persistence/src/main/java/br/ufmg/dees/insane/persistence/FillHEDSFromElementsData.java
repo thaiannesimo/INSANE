@@ -873,8 +873,7 @@ public class FillHEDSFromElementsData {
 							}
 							createFace(heModel, vList, label, solid);
 							
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BT3") ||
-								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BT3")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BT3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BT3")) {
 							solid.setValue("Shape", "BT3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {

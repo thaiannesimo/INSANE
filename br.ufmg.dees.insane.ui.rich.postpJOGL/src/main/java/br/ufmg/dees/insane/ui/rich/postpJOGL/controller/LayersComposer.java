@@ -126,7 +126,6 @@ public class LayersComposer implements Composable {
 		facesDraw = new ArrayList<Draw>();
 		facesDraw2 = new ArrayList<Draw>();
 		verticesDraw = new ArrayList<Draw>();
-		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (face.getPlanarSubdivision().getValues().containsKey("LayersList")) {
@@ -192,8 +191,6 @@ public class LayersComposer implements Composable {
 								line.setColor(new Color(0, 0, 255));
 								this.facesDraw2.add(line);
 							}
-							
-							
 							for (int j = 0; j < verticesList.size(); j++) {
 								Vertex v = verticesList.get(j);
 								MarkDraw draw = new MarkDraw(v.getCoords(), 0.15, 0.15, MarkDraw.TIMES, view, v);
@@ -202,13 +199,7 @@ public class LayersComposer implements Composable {
 								draw.setWidth(2.0f);
 								verticesDraw.add(draw);
 							}
-							
 						}
-
-						// ExtrudedFaceDraw draw = new
-						// ExtrudedFaceDraw(verticesList, this.view, face);
-						// this.facesDraw.add(daraw);
-
 					}
 				}
 			}
@@ -220,7 +211,6 @@ public class LayersComposer implements Composable {
 	 */
 	private synchronized void facesComposeSelection() {
 		facesDraw = new ArrayList<Draw>();
-		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {

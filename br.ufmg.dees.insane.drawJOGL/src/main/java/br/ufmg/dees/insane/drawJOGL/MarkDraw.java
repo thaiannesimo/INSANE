@@ -46,13 +46,6 @@ public class MarkDraw extends Draw {
 
 	private Polygon shape;
 	private IPoint3d point;
-	public float getWidth() {
-		return width;
-	}
-
-	public void setWidth(float width) {
-		this.width = width;
-	}
 
 	private int tol = 20;
 	private boolean isSelected = false;
@@ -125,8 +118,10 @@ public class MarkDraw extends Draw {
 			gl.glBegin(GL.GL_LINES);
 			this.getColor().getRGBColorComponents(colors);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
+
 			gl.glVertex3d(point.getX(), point.getY() - deltaY, point.getZ());
 			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+
 			gl.glEnd();
 			gl.glFlush();
 			break;
@@ -134,8 +129,10 @@ public class MarkDraw extends Draw {
 			gl.glBegin(GL.GL_LINES);
 			this.getColor().getRGBColorComponents(colors);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
+
 			gl.glVertex3d(point.getX() - deltaX, point.getY(), point.getZ());
 			gl.glVertex3d(point.getX() + deltaX, point.getY(), point.getZ());
+
 			gl.glEnd();
 			gl.glFlush();
 			break;
@@ -143,72 +140,141 @@ public class MarkDraw extends Draw {
 			this.getColor().getRGBColorComponents(colors);
 			gl.glBegin(GL.GL_LINES);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
+
 			gl.glVertex3d(point.getX(), point.getY() - deltaY, point.getZ());
 			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
-			gl.glEnd();
 
-			gl.glBegin(GL.GL_LINES);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glVertex3d(point.getX() - deltaX, point.getY(), point.getZ());
 			gl.glVertex3d(point.getX() + deltaX, point.getY(), point.getZ());
+
 			gl.glEnd();
 			gl.glFlush();
 			break;
 		case TIMES:
-			double l = 0.5 * Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 			this.getColor().getRGBColorComponents(colors);
-			gl.glBegin(GL.GL_LINES);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			gl.glVertex3d(point.getX() - l, point.getY() - l, point.getZ());
-			gl.glVertex3d(point.getX() + l, point.getY() + l, point.getZ());
-			gl.glEnd();
+			double l = 0.5 * Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 
 			gl.glBegin(GL.GL_LINES);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(point.getX() - l, point.getY() - l, point.getZ());
+			gl.glVertex3d(point.getX() + l, point.getY() + l, point.getZ());
+
 			gl.glVertex3d(point.getX() + l, point.getY() - l, point.getZ());
 			gl.glVertex3d(point.getX() - l, point.getY() + l, point.getZ());
+
 			gl.glEnd();
 			gl.glFlush();
 			break;
 		case STAR:
+			this.getColor().getRGBColorComponents(colors);
+			double h = 0.5 * Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(point.getX() - h, point.getY() - h, point.getZ());
+			gl.glVertex3d(point.getX() + h, point.getY() + h, point.getZ());
+
+			gl.glVertex3d(point.getX() + h, point.getY() - h, point.getZ());
+			gl.glVertex3d(point.getX() - h, point.getY() + h, point.getZ());
+
+			gl.glVertex3d(point.getX(), point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX() - deltaX, point.getY(), point.getZ());
+			gl.glVertex3d(point.getX() + deltaX, point.getY(), point.getZ());
+
+			gl.glEnd();
+			gl.glFlush();
 
 			break;
 		case CIRC:
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < 360; i += 18) {
+				double degInRad = 2.0 * Math.PI * i / 360.0;
+				gl.glVertex3d(point.getX() + Math.cos(degInRad) * deltaX, point.getY() + Math.sin(degInRad) * deltaX, point.getZ());
+			}
+			gl.glEnd();
 
 			break;
 		case SQUARE:
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(point.getX() - deltaX, point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX() - deltaX, point.getY() + deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX() - deltaX, point.getY() + deltaY, point.getZ());
+			gl.glVertex3d(point.getX() + deltaX, point.getY() + deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX() + deltaX, point.getY() + deltaY, point.getZ());
+			gl.glVertex3d(point.getX() + deltaX, point.getY() - deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX() + deltaX, point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX() - deltaX, point.getY() - deltaY, point.getZ());
+
+			gl.glEnd();
+			gl.glFlush();
 
 			break;
 		case TRIANGLE:
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(point.getX() - deltaX, point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+			gl.glVertex3d(point.getX() + deltaX, point.getY() - deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX() + deltaX, point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX() - deltaX, point.getY() - deltaY, point.getZ());
+
+			gl.glEnd();
+			gl.glFlush();
 
 			break;
 		case DIAMOND:
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_LINES);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+
+			gl.glVertex3d(point.getX() - deltaX, point.getY(), point.getZ());
+			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX(), point.getY() + deltaY, point.getZ());
+			gl.glVertex3d(point.getX() + deltaX, point.getY(), point.getZ());
+
+			gl.glVertex3d(point.getX() + deltaX, point.getY(), point.getZ());
+			gl.glVertex3d(point.getX(), point.getY() - deltaY, point.getZ());
+
+			gl.glVertex3d(point.getX(), point.getY() - deltaY, point.getZ());
+			gl.glVertex3d(point.getX() - deltaX, point.getY(), point.getZ());
+
+			gl.glEnd();
+			gl.glFlush();
 
 			break;
 		case POINT:
-
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < 360; i += 18) {
+				double degInRad = 2.0 * Math.PI * i / 360.0;
+				gl.glVertex3d(point.getX() + Math.cos(degInRad) * deltaX, point.getY() + Math.sin(degInRad) * deltaX, point.getZ());
+			}
+			gl.glEnd();
 			break;
 		case NONE:
 			break;
 		default:
 			break;
 		}
-
-		// if(!isSelected){
-		// gl.glPointSize(size);
-		// gl.glBegin(GL.GL_POINTS);
-		// float[] colors = new float[3];
-		// this.getColor().getRGBColorComponents(colors);
-		// gl.glColor3f(colors[0], colors[1], colors[2]);
-		// double x = point.getX();
-		// double y = point.getY();
-		// double z = point.getZ();
-		// gl.glVertex3d(x, y, z);
-		// gl.glEnd();
-		// gl.glFlush();
-		// } else{
-		//
-		// }
 
 	}
 
@@ -398,6 +464,20 @@ public class MarkDraw extends Draw {
 	/** {@inheritDoc} */
 	public void setLabelOn(boolean labelOn) {
 		this.labelOn = labelOn;
+	}
+	
+	/**
+	 * @return line width 
+	 */
+	public float getWidth() {
+		return width;
+	}
+
+	/**
+	 * @param width line width 
+	 */
+	public void setWidth(float width) {
+		this.width = width;
 	}
 
 }
