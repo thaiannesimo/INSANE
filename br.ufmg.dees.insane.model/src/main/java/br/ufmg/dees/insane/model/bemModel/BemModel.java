@@ -191,16 +191,16 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 
 			be.init();
-			
-			if(be instanceof BemConstantElement) {
-			((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
+
+			if (be instanceof BemConstantElement) {
+				((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
 			}
 
 		}
 
 		addBoundaryElementsIncidencesAsModelNodes();
-		
-		removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions();		
+
+		removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions();
 
 	}
 
@@ -225,18 +225,18 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 		}
 	}
-	
+
 	/** Checks and adds element incidences in model as nodes. */
 	public void addBoundaryElementsIncidencesAsModelNodes() {
 
 		ListIterator<Element> elementsList = getElementsList().listIterator();
 		while (elementsList.hasNext()) {
-			BemElement e = (BemElement) elementsList.next();			
-			for (int i = 0; i < e.getIncidence().size(); i++) {				
-				ArrayList<Node> nodesList = getNodesList();				
+			BemElement e = (BemElement) elementsList.next();
+			for (int i = 0; i < e.getIncidence().size(); i++) {
+				ArrayList<Node> nodesList = getNodesList();
 				if (!nodesList.contains(e.getIncidence().get(i).getNode())) {
 					nodesList.add(e.getIncidence().get(i).getNode());
-				}				
+				}
 			}
 		}
 	}
@@ -393,7 +393,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
-				if (e.isInternal() && e.containNode(node)) {
+			if (e.isInternal() && e.containNode(node)) {
 				nie.add(e);
 			}
 		}
@@ -401,7 +401,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		return nie;
 
 	}
-	
+
 	/** @param node A BemNode
 	 * @return The internal constant elements which share the given node. */
 	public ArrayList<BemElement> getNodeInternalConstantElements(BemNode node) {
@@ -409,12 +409,12 @@ public class BemModel extends Model implements java.io.Serializable {
 		ArrayList<BemElement> nice = new ArrayList<BemElement>();
 
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
-			BemElement e = (BemElement) el.next();			
-			
-			if (e instanceof BemConstantElement && e.isInternal() && ((BemConstantElement) e).checkIfSingular(node)) {				
-					nice.add(e);
+			BemElement e = (BemElement) el.next();
+
+			if (e instanceof BemConstantElement && e.isInternal() && ((BemConstantElement) e).checkIfSingular(node)) {
+				nice.add(e);
 			}
-			
+
 		}
 
 		return nice;

@@ -303,7 +303,6 @@ public abstract class BemAssembler implements Assembler {
 	public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
 
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
-		ArrayList<Integer> ccpDIVEquations = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 
 		if (!element.isInternal()) {
 
@@ -388,8 +387,9 @@ public abstract class BemAssembler implements Assembler {
 
 					if (element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 
-						for (int r = 0; r < ccpDIVEquations.size(); r++) {
-							mQ.addElement(ccpEquations.get(k) - 1, ccpDIVEquations.get(r) - 1, mRijk.getElement(k, ccpDIVEquations.size() * i + r));
+						ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+						for (int r = 0; r < cenDIVEquations.size(); r++) {
+							mQ.addElement(ccpEquations.get(k) - 1, cenDIVEquations.get(r) - 1, mRijk.getElement(k, cenDIVEquations.size() * i + r));
 						}
 
 					}

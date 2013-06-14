@@ -107,8 +107,13 @@ public class Weakly2DSemiAnalyticalTelles extends BemIntegrator {
 		double phi1 = Math.atan2(phi1DirectionCos.getElement(1), phi1DirectionCos.getElement(0));
 		double phi2 = Math.atan2(phi2DirectionCos.getElement(1), phi2DirectionCos.getElement(0));
 		
-		if ((phi1 == Math.PI && phi2 < 0.0) || (phi1 == -Math.PI && phi2 > 0.0)) { phi1 = -1.0 * phi1; }
-		if ((phi2 == Math.PI && phi1 < 0.0) || (phi2 == -Math.PI && phi1 > 0.0)) { phi2 = -1.0 * phi2; }
+//		if ((phi1 == Math.PI && phi2 < 0.0) || (phi1 == -Math.PI && phi2 > 0.0)) { phi1 = -1.0 * phi1; }
+//		if ((phi2 == Math.PI && phi1 < 0.0) || (phi2 == -Math.PI && phi1 > 0.0)) { phi2 = -1.0 * phi2; }
+		
+		if (Math.abs(phi2 - phi1) > Math.PI) {
+			if (phi1 < 0.0) { phi1 = (2.0 * Math.PI) + phi1; }
+			if (phi2 < 0.0) { phi2 = (2.0 * Math.PI) + phi2; }
+		}
 		
 		double jac = Math.abs(phi2 - phi1) / 2.0;
 

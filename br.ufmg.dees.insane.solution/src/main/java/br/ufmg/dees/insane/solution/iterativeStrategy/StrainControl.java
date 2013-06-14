@@ -49,17 +49,17 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
 	private Step step;
 	private double loadFactor;
-	
+
 	private String nodeControl;
 	private IVector mC;
-	
+
 	private double lambda;
-	
+
 	/**
 	 * Creates new Displacement Control with given attributes.
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 * @param nodeControl node label
-	 * @param directionControl direction
+	 * @param mC A vector which defines which components to consider.
 	 */
 	public StrainControl(double loadFactor, String nodeControl, IVector mC) {
 		this.loadFactor = loadFactor;
@@ -95,31 +95,31 @@ public class StrainControl implements IterativeStrategy, Serializable {
 
 	/** {@inheritDoc} */
 	public double getPredictor() {
-		
+
 		IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
-		
+
 		int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
 		int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
-		
+
 		IVector strainCtrl = ep.getVector(position, size);
-		
+
 		lambda = loadFactor / mC.dot(strainCtrl);
-		
+
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
 	public double getCorrector() throws Exception {
-		
+
 		IVector deq = ((BEMSolverAdapter) this.step.getSolverAdapter()).getdEq();
 		IVector ep = ((BEMSolverAdapter) this.step.getSolverAdapter()).getEp();
-				
+
 		int position = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
 		int size = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.DIVEQUATIONS).getSize();
-		
+
 		IVector strainCtrlQ = deq.getVector(position, size);
 		IVector strainCtrlP = ep.getVector(position, size);
-		
+
 		lambda = -mC.dot(strainCtrlQ) / mC.dot(strainCtrlP);
 		return lambda;
 	}
@@ -143,7 +143,7 @@ public class StrainControl implements IterativeStrategy, Serializable {
 	public void setLambda(double lambda) {
 		this.lambda = lambda;
 	}
-	
+
 	/** @return Returns the nodeControl. */
 	public String getNodeControl() {
 		return nodeControl;
@@ -163,8 +163,8 @@ public class StrainControl implements IterativeStrategy, Serializable {
 	}
 
 	/**
-	 * Sets direction control.
-	 * @param dir direction
+	 * Sets mC control vector.
+	 * @param mC A IVector
 	 */
 	public void setComponentsControl(IVector mC) {
 		this.mC = mC;
