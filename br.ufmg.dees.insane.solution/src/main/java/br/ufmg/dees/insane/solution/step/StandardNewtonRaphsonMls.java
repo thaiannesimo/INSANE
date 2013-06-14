@@ -30,6 +30,7 @@ import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -62,10 +63,13 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 //	private IVector dxqMfree;
 	private IVector p;
 	private IVector r;
+	private IVector rPhysical;
 	private IVector constantLoad;
 	private IMatrix cuu;
 	private IVector f;
+	private IVector fPhysical;
 	private IVector q;
+	private IVector qPhysical;
 	private double loadFactorTotal;
 	private double initialLoadFactor;
 	private int numEq;
@@ -143,6 +147,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		IVector aux1 = new IVector(this.numEq);
 		aux1.scale(lambda, p);
 		r.add(r, aux1);
+		rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
 		IVector aux2 = new IVector(numEq);
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
@@ -170,7 +175,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		Convergence conv = new Convergence(tolerance);
 
 		if (convType == FORCE) {
-			convResult = conv.checkConvergence(q, r);
+			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				convResult = conv.checkConvergence(qPhysical, rPhysical);
+			} else {
+				convResult = conv.checkConvergence(q, r);
+			}
 		} else if (convType == DISPLACEMENT) {
 			convResult = conv.checkConvergence(dx, x);
 		} else if (convType == BOTH) {
@@ -500,6 +509,8 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
+		this.qPhysical = new IVector(numEq);
+		this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(qPhysical);
 		if (assembler instanceof MfreeAssembler) {
 //			this.dxqMfree = new IVector(numEq);
 //			this.dxpMfree = new IVector(numEq);
@@ -514,6 +525,19 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
 		this.r.add(this.getConstantLoad());
+		
+		if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+			IVector v = null;
+			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				v = ((MfreeAssembler) this.assembler).getQlm();
+			} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+				v = ((MfreeAssembler) this.assembler).getRpm();
+			}
+
+			this.r.add(v);
+		}
+		
+		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
 
 		dxq.zero();
 //		dxqMfree.zero();
@@ -560,11 +584,18 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			
 //			start = System.currentTimeMillis();
 			this.f = assembler.getFp();
+			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(f);
+			
+			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+				qPhysical.sub(rPhysical, this.fPhysical);
+			}
+			
 //			end = System.currentTimeMillis();
 //			t1 = end - start;
 //			System.out.println("    Tempo getFp() = " + (t1) + " ms.");
 			
 			q.sub(r, this.f);
+			
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();

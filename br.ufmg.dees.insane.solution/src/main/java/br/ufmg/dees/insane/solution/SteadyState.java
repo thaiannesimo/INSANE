@@ -56,6 +56,8 @@ import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -78,7 +80,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	private LoadCombination loadCombination;
 	private ValueCombination restraintCombination;
 	private int solverType;
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {
@@ -125,10 +127,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(v);
 			sel.addToBVector(assembler.getEp());		
 			sel.addToBVector(this.getCupXp());
+
+			if (this.assembler.getModel() instanceof MfreeModel) {
+				if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+					IVector f = null;
+					if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+						f = ((MfreeAssembler) this.assembler).getQlm();
+					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+						f = ((MfreeAssembler) this.assembler).getRpm();
+					}
+
+					sel.addToBVector(f);
+				}
+			}
+
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-			
-			
+
+
 			// Choice of the solver:
 			if (solverType == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
@@ -140,7 +156,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (solverType == 4) { // Babuska Method
-				
+
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
 			} else {
@@ -148,7 +164,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 
 			assembler.setXu(sel.getXVector());
-			
+
 			sel.setAMatrix(assembler.getCpu());
 			sel.setXVector(assembler.getXu());
 			sel.solverB();
@@ -160,18 +176,18 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
-			
+
 			if (solverType == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
 				IVector desl = assembler.getX();
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
-//				for (int i = 0; i < desl.getSize(); i++) {
-//					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
-//				}
+				//				for (int i = 0; i < desl.getSize(); i++) {
+				//					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
+				//				}
 				System.out.println(" Strain Energy = " + strainEnergy);
 			}
-			
+
 		} else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
@@ -237,7 +253,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ValueCombination getRestraintCombination() {
@@ -250,7 +266,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
 		this.loadCombination = lc;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setRestraintCombination(ValueCombination lc) {

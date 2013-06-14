@@ -716,6 +716,7 @@ public class MfreeAssembler extends FemAssembler {
 				boundaryNode = boundaryNodes.next();
 				for (int i = 0; i < boundaryNode.getNumberOfDegreesOfFreedom(); i++) {
 					boundaryNode.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+					boundaryNode.getNodeValues(MfreeNode.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(boundaryNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
 				}
 			}
 		}
@@ -1205,16 +1206,6 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 
-		try {
-			if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-				pr.add(this.getQlm());
-			} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-				pr.add(this.getRpm());
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-
 		return pr;
 	}
 
@@ -1631,7 +1622,7 @@ public class MfreeAssembler extends FemAssembler {
 	 * @return The force vector Qlm from Lagrange Multipliers Method, to be added to R.
 	 * @throws Exception An exception can be trown.
 	 */
-	protected IVector getQlm() throws Exception {
+	public IVector getQlm() throws Exception {
 		IVector qlm = new IVector(this.getSizeOfXu());
 		qlm.zero();
 		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
@@ -1659,7 +1650,7 @@ public class MfreeAssembler extends FemAssembler {
 	 * @return The force vector Rpm from Penalty Method, to be added to R.
 	 * @throws Exception An exception can be trown.
 	 */
-	protected IVector getRpm() throws Exception {
+	public IVector getRpm() throws Exception {
 		IVector rpm = new IVector(this.getSizeOfXu());
 		rpm.zero();
 		ListIterator<Element> restElements = ((MfreeModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
