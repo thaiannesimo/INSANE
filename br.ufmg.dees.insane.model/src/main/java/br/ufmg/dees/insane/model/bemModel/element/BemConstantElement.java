@@ -61,6 +61,8 @@ public class BemConstantElement extends BemElement {
 	@Override
 	public boolean checkIfSingular(BemNode n) {
 
+		if (this.containNode(n)) { return true; }
+
 		HashMap<String, IPoint3d> limitPoints = getLimitPoints();
 
 		for (Iterator<String> points = limitPoints.keySet().iterator(); points.hasNext();) {
@@ -153,10 +155,9 @@ public class BemConstantElement extends BemElement {
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
 
-		// (* Deleting old incidences and setting new one. *)
-
-		elmNode = this.getIncidence().get(0);
+		elmNode = new ElementNode();
 		elmNode.setNode(n);
+		this.getIncidence().add(elmNode);
 
 		// --------------------------------
 		//
@@ -169,12 +170,23 @@ public class BemConstantElement extends BemElement {
 	 * @param model A BemModel. */
 	public void removeInternalNodesWithNoMoreElement(BemModel model) {
 
+		HashMap<String, BemNode> localNodes = new HashMap<String, BemNode>();
+
 		for (int i = 0; i < this.getIncidence().size(); i++) {
 			BemNode n = (BemNode) this.getIncidence().get(i).getNode();
-			if (model.getNodeElements(n).size() == 0) { model.remove(n); }
+			localNodes.put(n.getLabel(), n);
 		}
 
 		this.getIncidence().clear();
+
+		for (Iterator<String> ln = localNodes.keySet().iterator(); ln.hasNext();) {
+
+			String nodeLabel = ln.next();
+			BemNode node = localNodes.get(nodeLabel);
+			if (model.getNodeElements(node).size() == 0) { model.getNodesList().remove(node); }
+
+		}
+
 		this.getIncidence().add(elmNode);
 
 	}
