@@ -369,6 +369,12 @@ public abstract class ConstitutiveModel {
 		if (ContactConstitutiveModel.class.getSimpleName().equals(constModel)) {
 			cm = new ContactConstitutiveModel();
 		}
+		if (ContactConstitutiveModelDE.class.getSimpleName().equals(constModel)) {
+			cm = new ContactConstitutiveModelDE();
+		}
+		if (ContactConstitutiveModelDI.class.getSimpleName().equals(constModel)) {
+			cm = new ContactConstitutiveModelDI();
+		}
 		if (VonMisesConstModel.class.getSimpleName().equals(constModel)) {
 			cm = new VonMisesConstModel();
 		}
