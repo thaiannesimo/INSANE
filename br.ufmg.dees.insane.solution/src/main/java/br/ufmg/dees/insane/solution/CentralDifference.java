@@ -30,6 +30,7 @@ import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -50,6 +51,11 @@ public class CentralDifference extends DirectIntegration {
 
 	/** An IVector which stores the state variables of step i+1. */
 	private IVector nextX;
+	
+	/** A LinearEquationSystems instance to enable kinematicSolver() to use different methods. */
+	private final LinearEquationSystems sel = new LinearEquationSystems();
+	
+	private int solverType;
 
 	/**
 	 * Initializes the solution from a map.
@@ -185,12 +191,38 @@ public class CentralDifference extends DirectIntegration {
 
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
 		IVector fTilde = this.fTilde(f, deltaT);
+		sel.setAMatrix(kTilde);
+		sel.setBVector(fTilde);
 
 		// Calculating displacements
-		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-		IVector p = new IVector(kTilde.getNumRow());
-		kTilde.lud(lu, p);
-		nextX.ludBackSolve(lu, fTilde, p);
+		// Choice of the solver:
+		if (solverType == 1) { // Cholesky method
+			sel.choleskySolver(kTilde, fTilde);
+			nextX = sel.getXVector();
+			
+		} else if (solverType == 2) { // Crout method
+			sel.croutSolver(kTilde, fTilde);
+			nextX = sel.getXVector();
+			
+		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+			sel.preconditionedConjugateGradientsSolver(kTilde, fTilde);
+			nextX = sel.getXVector();
+			
+		} else if (solverType == 4) { // Babuska Method
+			sel.babuskaSolverWithPCCGDiag(kTilde, fTilde);
+			nextX = sel.getXVector();
+			
+		} else {
+			IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+			IVector p = new IVector(kTilde.getNumRow());
+			kTilde.lud(lu, p);
+			nextX.ludBackSolve(lu, fTilde, p);
+			}
+					
+//		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+//		IVector p = new IVector(kTilde.getNumRow());
+//		kTilde.lud(lu, p);
+//		nextX.ludBackSolve(lu, fTilde, p);
 
 		// Calculating velocities
 		IVector velocities = new IVector(nextX);
@@ -269,12 +301,37 @@ public class CentralDifference extends DirectIntegration {
 		f.sub(aux);
 		aux.mul(this.getCuu(), this.getActualX());
 		f.sub(aux);
-
-		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-		IVector p = new IVector(this.getAuu().getNumRow());
-		this.getAuu().lud(lu, p);
-		aux.ludBackSolve(lu, f, p);
-		this.setSecondDerivedX(new IVector(aux));
+		
+		if (solverType == 1) { // Cholesky method
+			sel.choleskySolver(this.getAuu(), f);
+			this.setSecondDerivedX(sel.getXVector());
+			
+		} else if (solverType == 2) { // Crout method
+			sel.croutSolver(this.getAuu(), f);
+			this.setSecondDerivedX(sel.getXVector());
+			
+		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+			sel.preconditionedConjugateGradientsSolver(this.getAuu(), f);
+			this.setSecondDerivedX(sel.getXVector());
+			
+		} else if (solverType == 4) { // Babuska Method
+			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
+			this.setSecondDerivedX(sel.getXVector());
+			
+		} else {
+			IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
+			IVector p = new IVector(this.getAuu().getNumRow());
+			this.getAuu().lud(lu, p);
+			aux.ludBackSolve(lu, f, p);
+			this.setSecondDerivedX(new IVector(aux));
+			}		
+		
+//		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
+//		IVector p = new IVector(this.getAuu().getNumRow());
+//		this.getAuu().lud(lu, p);
+//		aux.ludBackSolve(lu, f, p);
+//		this.setSecondDerivedX(new IVector(aux));
+		
 	}
 
 	/**
@@ -344,6 +401,27 @@ public class CentralDifference extends DirectIntegration {
 	public void setRestraintCombination(ValueCombination rc) {
 		// TODO Auto-generated method stub
 		
+	}
+	
+	/**
+	 * @return int.
+	 */
+	public int getSolverType() {
+		return solverType;
+	}
+
+	/**
+	 * @param solverType int
+	 */
+	public void setSolverType(int solverType) {
+		this.solverType = solverType;
+	}
+
+	/**
+	 * @return the sel
+	 */
+	public LinearEquationSystems getSel() {
+		return sel;
 	}
 
 }
