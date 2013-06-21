@@ -79,7 +79,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	private Assembler assembler;
 	private LoadCombination loadCombination;
 	private ValueCombination restraintCombination;
-	private int solverType;
 
 	/** {@inheritDoc} */
 	@Override
@@ -146,16 +145,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 
 			// Choice of the solver:
-			if (solverType == 1) { // Cholesky method
+			if (this.getSolverType() == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
 
-			} else if (solverType == 2) { // Crout method
+			} else if (this.getSolverType() == 2) { // Crout method
 				sel.croutSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+			} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 4) { // Babuska Method
+			} else if (this.getSolverType() == 4) { // Babuska Method
 
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
@@ -177,7 +176,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setXp();
 			assembler.update();
 
-			if (solverType == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
+			if (this.getSolverType() == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
 				IVector desl = assembler.getX();
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
@@ -283,21 +282,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		}
 		return false;
 	}
-
-	/**
-	 * @return int.
-	 */
-	public int getSolverType() {
-		return solverType;
-	}
-
-	/**
-	 * @param solverType int
-	 */
-	public void setSolverType(int solverType) {
-		this.solverType = solverType;
-	}
-
+	
 	/**
 	 * @return the sel
 	 */

@@ -67,21 +67,13 @@ public class FillHEDSFromLoadingsData {
 	public static void fillLoadingsFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
 			// All the classes which will be instantiated are declared here
 			ArrayList<Loading> loadingList = new ArrayList<Loading>();
-
 			ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
-
 			Loading loading;
-
 			ArrayList<LoadCombination> loadCombs = new ArrayList<LoadCombination>();
-
 			LoadCombination loadComb;
-
 			ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
-
 			ScalarFunction scalarFunction;
-
 			LoadCase loadCase;
-
 			PointLoad ptLoad;
 
 			try {

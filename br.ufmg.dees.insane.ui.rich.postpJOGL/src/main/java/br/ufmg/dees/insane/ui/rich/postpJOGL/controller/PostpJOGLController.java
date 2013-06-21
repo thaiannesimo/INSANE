@@ -395,12 +395,12 @@ public class PostpJOGLController extends ControllerJOGL {
 		this.view = (PostpJOGLView) view;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void select(Point p) {
-		// TODO Auto-generated method stub
-
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public void select(Point p) {
+//		// TODO Auto-generated method stub
+//
+//	}
 
 	/**
 	 * Return the HalfEdgeDataStructure.

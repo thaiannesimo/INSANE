@@ -67,8 +67,6 @@ public class DegenerationComposer implements Composable {
 	private DegenerationVisualizable degenerationVisualizable;
 	private GLUT glut = new GLUT();
 
-	// private NumberFormat nf;
-
 	/**
 	 * The Default constructor.
 	 */
@@ -90,7 +88,6 @@ public class DegenerationComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-
 	public void compose() {
 		if (degenerationVisualizable.isOn()) {
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
@@ -183,67 +180,6 @@ public class DegenerationComposer implements Composable {
 			}
 		}
 	}
-
-	// /**
-	// * The method draws the degeneration.
-	// * @param dr The jogl graphics.
-	// */
-	// private void degenerationsDraw(GLAutoDrawable dr) {
-	// GL gl = dr.getGL();
-	//
-	// nf = NumberFormat.getNumberInstance();
-	// // Drawing the gaussMarks
-	// for (int i = 0; i < this.degenerationDraw.size(); i++) {
-	// VertexDraw gaussMark = ((VertexDraw) degenerationDraw.get(i));
-	// Vertex dg = (Vertex)gaussMark.getRepresents();
-	// gaussMark.setColor(degenerationVisualizable.getColor());
-	//
-	// if (degenerationVisualizable.isLabelOn() & !degenerationVisualizable.isCoordsOn()) {
-	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-	// String lb = dg.getId();
-	// // gaussMark.setLabelOn(true);
-	// // gaussMark.setLabel(lb);
-	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	//
-	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
-	// dg.getCoords().getZ());
-	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-	//
-	// }
-	// if (!degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
-	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-	// String lb = ("(" + nf.format((dg.getCoords()).getX()) + ";" +
-	// nf.format((dg.getCoords()).getY()) + ")");
-	// // gaussMark.setLabelOn(true);
-	// // gaussMark.setLabel(lb);
-	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	//
-	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
-	// dg.getCoords().getZ());
-	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-	// }
-	// if (degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
-	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-	// String lb = dg.getId() + " - " + "(" + nf.format((dg.getCoords()).getX()) + ";" +
-	// nf.format((dg.getCoords()).getY()) + ")";
-	// // gaussMark.setLabelOn(true);
-	// // gaussMark.setLabel(lb);
-	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-	//
-	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
-	// dg.getCoords().getZ());
-	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-	// }
-	// gaussMark.draw(gl);
-	// }
-	//
-	// }
 
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {

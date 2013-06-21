@@ -105,7 +105,7 @@ public class BEMAnalysis implements Observer {
 
     }
 
-    @Override
+    /** {@inheritDoc} */
     public void update(Observable arg0, Object arg1) {
 
         String label = modelId2;

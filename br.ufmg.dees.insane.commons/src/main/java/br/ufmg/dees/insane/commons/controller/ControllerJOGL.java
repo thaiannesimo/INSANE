@@ -110,16 +110,16 @@ public abstract class ControllerJOGL {
 	 */
 	public abstract Object get(Point2D po);
 
-	/**
-	 * Selects a draw that contains the given point.
-	 * @param p The given point
-	 */
-	public void select(Point p) {
-		Iterator<Composable> it = this.composers.iterator();
-		while (it.hasNext()) {
-			it.next().select(p);
-		}
-	}
+//	/**
+//	 * Selects a draw that contains the given point.
+//	 * @param p The given point
+//	 */
+//	public void select(Point p) {
+//		Iterator<Composable> it = this.composers.iterator();
+//		while (it.hasNext()) {
+//			it.next().select(p);
+//		}
+//	}
 
 	/**
 	 * Selects a draw that contains the given point.

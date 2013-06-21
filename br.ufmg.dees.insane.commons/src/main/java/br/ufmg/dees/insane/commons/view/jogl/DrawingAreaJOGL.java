@@ -458,14 +458,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * @return the world point.
-	 */
-	public Point getViewPoint() {
-		Point p = new Point((int) vcoord[0], (int) vcoord[1]);
-		return p;
-	}
-
-	/**
 	 * @param pv the view point.
 	 * @return the world point.
 	 */
@@ -1420,10 +1412,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflect�ncia do material
+			// Define a reflect���ncia do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentra��o do brilho
+			// Define a concentra������o do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

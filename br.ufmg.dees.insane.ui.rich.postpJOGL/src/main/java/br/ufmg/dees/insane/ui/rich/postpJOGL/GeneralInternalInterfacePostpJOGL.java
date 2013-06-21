@@ -163,23 +163,17 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	// Commands
 
-	/********************************************************************************/
 	// Report command
 	private final Command cmdReport = new GenerateReportCommand(this);
-	/********************************************************************************/
 	
 	// Results commands
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
 	private final Command meshStateScaleCommand = new MeshStateScaleCommand(this);
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
 	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
-//	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
-//	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
 	private final Command diagramCmd = new DiagramSelectionCommand(this);
 	private final Command influenceLineCmd = new InfluenceLineSelectionCommand(this);
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
-//	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
-//	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
 
 	// File commands
@@ -188,10 +182,6 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
 	private final Command closeCmd = new CloseCommand(this);
 
-//	private final Command exportXMLCmd = new ExportXMLCommand(this);
-//	private final Command exportJPEGCmd = new ExportJPEGCommand(this);
-//	private final Command exportPNGCmd = new ExportPNGCommand(this);
-//	private final Command exportPSCmd = new ExportPSCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
 	private final Command informationCmd = new InformationCommand(this);
 

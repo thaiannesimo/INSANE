@@ -580,31 +580,29 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		PlotModel model = xyzPlotModel;
 		GL gl = dr.getGL();
 		int cont = 0;
+		int mark = 0;
 		gl.glLineWidth(1.5f);
 		for (int i = 0; i < model.getSequencesList().size(); i++) {
 			ISequence seq = model.getSequencesList().get(i);
-			// gl.glPointSize(5);
-			// gl.glBegin(GL.GL_POINTS);
 			float[] colors = new float[3];
-
 			if (cont > ColorSelection.colorList().length) {
 				cont = 0;
+			}
+			if (mark > 10) {
+				mark = 0;
 			}
 			(ColorSelection.colorList()[cont]).getRGBColorComponents(colors);
 			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 			List<IPoint3d> points = seq.getPointsList();
 			for (int j = 0; j < points.size(); j++) {
 				IPoint3d pi = toView(points.get(j));
-
-				MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte) 2, view, pi);
+				MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte) mark, view, pi);
 				draw.setSize(5.0);
 				draw.setColor(ColorSelection.colorList()[cont]);
 				draw.draw(gl);
-
-				// gl.glVertex3d(xi, yi, zi);
 			}
-			// gl.glEnd();
 			cont++;
+			mark++;
 		}
 	}
 

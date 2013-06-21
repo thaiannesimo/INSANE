@@ -107,14 +107,14 @@ public class ContoursElementResultsComposer implements Composable {
 		double max;
 
 		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
-			min = this.findMinDiscontinuosValue();
-			max = this.findMaxDiscontinuosValue();
+			min = this.findMinValue();
+			max = this.findMaxValue();
 		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
 			min = this.findMinDiscontinuosGlobalValue();
 			max = this.findMaxDiscontinuosGlobalValue();
 		} else {
-			min = this.findMinDiscontinuosValue();
-			max = this.findMaxDiscontinuosValue();
+			min = this.findMinValue();
+			max = this.findMaxValue();
 		}
 		
 		this.scaleColorsVisualizable.setScaleMax(max);
@@ -319,7 +319,7 @@ public class ContoursElementResultsComposer implements Composable {
 	 * The method return the max node value.
 	 * @return The max node Value.
 	 */
-	private double findMaxDiscontinuosValue() {
+	private double findMaxValue() {
 		double vMax = 0.0;
 		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
@@ -360,7 +360,7 @@ public class ContoursElementResultsComposer implements Composable {
 	 * The method return the min node value.
 	 * @return The min node Value.
 	 */
-	private double findMinDiscontinuosValue() {
+	private double findMinValue() {
 		double vMin = 0.0;
 		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {

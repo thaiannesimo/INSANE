@@ -573,7 +573,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((SteadyState) solution).setSolverType(Integer.parseInt(text));
+				solution.setSolverType(Integer.parseInt(text));
 			}
 
 			// Read "<GlobalEnrichedNodes ...>"

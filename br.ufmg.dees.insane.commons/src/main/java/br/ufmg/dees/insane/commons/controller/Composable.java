@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.controller;
 
-import java.awt.Point;
-
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -56,12 +54,12 @@ public interface Composable {
 	 */
 	public void display(GLAutoDrawable drawable);
 
-	/**
-	 * Selects the draws that contains a given point.
-	 * @param p The given point
-	 */
-	public void select(Point p);
-	
+//	/**
+//	 * Selects the draws that contains a given point.
+//	 * @param p The given point
+//	 */
+//	public void select(Point p);
+//	
 	/**
 	 * Selects the draws that contains a given point.
 	 * @param p The given point

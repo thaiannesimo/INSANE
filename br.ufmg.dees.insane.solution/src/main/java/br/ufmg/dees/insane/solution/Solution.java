@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  */
 public abstract class Solution extends Observable {
 
+	private int solverType;
+	
 	/** 
 	 * Solves the discretized equation Ax" + Bx' + Cx = R - F.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -141,5 +143,19 @@ public abstract class Solution extends Observable {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * @return solvertupe
+	 */
+	public int getSolverType() {
+		return solverType;
+	}
+
+	/**
+	 * @param solverType solverType
+	 */
+	public void setSolverType(int solverType) {
+		this.solverType = solverType;
 	}
 }

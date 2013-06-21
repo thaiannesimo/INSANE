@@ -77,7 +77,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 
 	private TwoPanelsTable tableLoads;
 
-	private/* General */InternalInterfaceAttributes intFrame;
+	private InternalInterfaceAttributes intFrame;
 	private int w;
 	private Container container;
 	private JComboBox<String> loadings;

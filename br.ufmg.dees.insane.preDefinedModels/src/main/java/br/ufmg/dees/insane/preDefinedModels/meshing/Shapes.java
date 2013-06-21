@@ -53,7 +53,9 @@ public class Shapes {
     /**@param loc A String.
      * @param elemType A String.
      * @param model A BemModel.
-     * @return A Shape*/
+     * @param elemGeometry elemGeometry.
+     * @return A Shape
+     */
     public static Shape getShapeForMeshGeneration(String loc, String elemType, String elemGeometry, Model model) {
 
         Shape shape = null;

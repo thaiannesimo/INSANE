@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
-import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.TemperatureVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -55,7 +54,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
 	private TemperatureVisualizable temperatureVisualizable = new TemperatureVisualizable();
 	private PreStrainVisualizable preStrainVisualizable = new PreStrainVisualizable();
-	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
 	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
 	private PreDisplacementsVisualizable preDispVisualizable = new PreDisplacementsVisualizable();
@@ -140,21 +138,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	 */
 	public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
 		this.nodalLoadVisualizable = nodalLoadVisualizable;
-	}
-
-	/**
-	 * Return the restraintsVisualizable.
-	 * @return the restraintsVisualizable
-	 */
-	public RestraintsVisualizable getRestraintsVisualizable() {
-		return restraintsVisualizable;
-	}
-
-	/**
-	 * @param restraintsVisualizable the restraintsVisualizable to set
-	 */
-	public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
-		this.restraintsVisualizable = restraintsVisualizable;
 	}
 
 	/**
