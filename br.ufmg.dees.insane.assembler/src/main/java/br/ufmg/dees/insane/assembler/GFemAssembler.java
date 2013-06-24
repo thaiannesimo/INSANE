@@ -384,8 +384,6 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-//		System.out.println("imprimendo efv");
-//		System.out.println(efv);
 		return (efv);
 	}
 	
@@ -649,24 +647,24 @@ public class GFemAssembler extends FemAssembler {
 		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 		while (iterator.hasNext()) {
 			LoadCase lcase = iterator.next();
-
+			
 			//Setting nodal loads
 			HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 			Set<Node> keys = lmap.keySet();
 			Iterator<Node> iter = keys.iterator();
 			while (iter.hasNext()) {
 				Node node = iter.next();
-				int dof = node.getNumberOfDegreesOfFreedom();
+//				int dof = node.getNumberOfDegreesOfFreedom();
 				DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
 				dpv.scale(lcase.getValue(time));
-				DoublePointValues dpvEnrich = new DoublePointValues();
-				for (int j = 0; j < dpv.getSize(); j++) {
-					dpvEnrich.setPointValueAsDouble(j, dpv.getDoublePointValue(j));
-				}
-				for (int i = dpv.getSize(); i < dof; i++) {
-					dpvEnrich.setPointValueAsDouble(i, 0.0);
-				}
-				node.addNodeValues(Node.DUAL_VARIABLE, dpvEnrich);
+//				DoublePointValues dpvEnrich = new DoublePointValues();
+//				for (int j = 0; j < dpv.getSize(); j++) {
+//					dpvEnrich.setPointValueAsDouble(j, dpv.getDoublePointValue(j));
+//				}
+//				for (int i = dpv.getSize(); i < dof; i++) {
+//					dpvEnrich.setPointValueAsDouble(i, 0.0);
+//				}
+				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
 			}
 
 			//Setting initial equivalent nodal loads
