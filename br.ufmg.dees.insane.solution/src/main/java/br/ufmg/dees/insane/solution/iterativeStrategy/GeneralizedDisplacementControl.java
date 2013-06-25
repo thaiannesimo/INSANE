@@ -87,9 +87,12 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	public double getPredictor() {
 		if (q == 1) {
 			IVector xp = this.step.getDxp();
-			sumdx = new IVector(step.getAssembler().getSizeOfXu());
-			dxi = new IVector(step.getAssembler().getSizeOfXu());
-			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
+			sumdx = new IVector(xp.getSize());
+			dxi = new IVector(xp.getSize());
+			dxi1 = new IVector(xp.getSize());
+//			sumdx = new IVector(step.getAssembler().getSizeOfXu());
+//			dxi = new IVector(step.getAssembler().getSizeOfXu());
+//			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
 			dxi = xp;
 			dxi1 = xp;
 			aux1 = xp.dot(xp);
@@ -115,8 +118,10 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 		IVector unbalancedX = this.step.getDxq();
 		IVector xp = this.step.getDxp();
 		lambda = -dxi1.dot(unbalancedX) / dxi1.dot(xp);
-		IVector aux2 = new IVector(this.step.getAssembler().getSizeOfXu());
-		IVector aux3 = new IVector(this.step.getAssembler().getSizeOfXu());
+//		IVector aux2 = new IVector(this.step.getAssembler().getSizeOfXu());
+//		IVector aux3 = new IVector(this.step.getAssembler().getSizeOfXu());
+		IVector aux2 = new IVector(xp.getSize());
+		IVector aux3 = new IVector(unbalancedX.getSize());
 		aux2.scale(lambda, xp);
 		aux3.add(aux2, unbalancedX);
 		sumdx.add(sumdx, aux3);

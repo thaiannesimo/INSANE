@@ -1711,7 +1711,7 @@ public class MfreeAssembler extends FemAssembler {
 			}
 			return vP;
 		} else {
-			return null;
+			return v; // null;
 		}
 	}
 
@@ -1737,7 +1737,7 @@ public class MfreeAssembler extends FemAssembler {
 			}
 			return vNP;
 		} else {
-			return null;
+			return v; // null;
 		}
 	}
 

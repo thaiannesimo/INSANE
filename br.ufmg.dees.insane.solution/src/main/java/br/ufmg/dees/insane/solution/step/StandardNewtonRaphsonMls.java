@@ -170,25 +170,52 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		return convResult;
 	}
 
+//	/** {@inheritDoc} */
+//	public void setConvergence() {
+//		Convergence conv = new Convergence(tolerance);
+//
+//		if (convType == FORCE) {
+//			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+//				convResult = conv.checkConvergence(qPhysical, rPhysical);
+//			} else {
+//				convResult = conv.checkConvergence(q, r);
+//			}
+//		} else if (convType == DISPLACEMENT) {
+//			convResult = conv.checkConvergence(dx, x);
+//		} else if (convType == BOTH) {
+//			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+//		}
+//
+//		this.currentError = conv.getError();
+//	}
+
 	/** {@inheritDoc} */
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 
 		if (convType == FORCE) {
 			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-				convResult = conv.checkConvergence(qPhysical, rPhysical);
+//				convResult = conv.checkConvergence(qPhysical, rPhysical);
+				convResult = conv.checkConvergence(q, r);
 			} else {
 				convResult = conv.checkConvergence(q, r);
 			}
 		} else if (convType == DISPLACEMENT) {
-			convResult = conv.checkConvergence(dx, x);
+
+			IVector dx2 = this.dx;
+			IVector xu2 = assembler.getXu();
+			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dx2);
+			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(xu2);
+			convResult = conv.checkConvergence(dx2, xu2);
+
+			//convResult = conv.checkConvergence(dx, assembler.getXu());
 		} else if (convType == BOTH) {
-			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, assembler.getXu());
 		}
 
 		this.currentError = conv.getError();
 	}
-
+	
 	/** {@inheritDoc} */
 	public int getCurrentIteration() {
 		return currentIteration;	
@@ -250,7 +277,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 * @return the dxp
 	 */
 	public IVector getDxp() {
-		return dxp;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dxp);
+		} else {
+			return dxp;
+		}
 	}
 
 	/**
@@ -264,7 +295,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 * @return the dxq
 	 */
 	public IVector getDxq() {
-		return dxq;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dxq);
+		} else {
+			return dxq;
+		}
 	}
 
 	/**

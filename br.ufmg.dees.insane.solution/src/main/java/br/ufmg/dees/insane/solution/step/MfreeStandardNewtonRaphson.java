@@ -177,6 +177,12 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		if (convType == FORCE) {
 			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 				convResult = conv.checkConvergence(qPhysical, rPhysical);
+//				convResult = conv.checkConvergence(q, r);
+//				IVector q2 = this.q;
+//				IVector r2 = this.r;
+//				((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(q2);
+//				((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(r2);
+//				convResult = conv.checkConvergence(q2, r2);
 			} else {
 				convResult = conv.checkConvergence(q, r);
 			}
@@ -257,7 +263,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 * @return the dxp
 	 */
 	public IVector getDxp() {
-		return dxp;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dxp);
+		} else {
+			return dxp;
+		}
 	}
 
 	/**
@@ -271,7 +281,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 * @return the dxq
 	 */
 	public IVector getDxq() {
-		return dxq;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dxq);
+		} else {
+			return dxq;
+		}
 	}
 
 	/**
@@ -543,7 +557,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			this.r.add(v);
 		}	
 
-		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
+		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
 
 		dxq.zero();
 		dxqMfree.zero();
@@ -587,15 +601,16 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 
 			this.assignStepState(lf);
 			this.f = assembler.getFp();
-			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(f);
+			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.f);
 
-			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-				qPhysical.sub(rPhysical, this.fPhysical);
-				//qPhysical.sub(this.g.mul(this.lambdaP.add2(this.lambdaQ)));
-			}
+//			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+//				this.qPhysical.sub(this.rPhysical, this.fPhysical);
+//				//qPhysical.sub(this.g.mul(this.lambdaP.add2(this.lambdaQ)));
+//			}
 
-			q.sub(r, this.f);
-
+			this.q.sub(this.r, this.f);
+			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
+			
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();

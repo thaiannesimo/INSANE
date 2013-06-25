@@ -546,7 +546,7 @@ public class MfreeModel extends FemModel {
 		// Begin Test
 		//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
 		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
-		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0,   0.0), new IPoint3d(250.0, 250.0))); // this one should do the trick
+//				this.listOfSegments.add(new Segment(new IPoint3d(  0.0,   0.0), new IPoint3d(250.0, 250.0))); // this one should do the trick
 		// End
 
 		// List of mesh free nodes.
