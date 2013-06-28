@@ -1471,8 +1471,7 @@ public class MfreeParametric extends SolidMech {
 
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-			double coeff = e.getElmCoefficient() * integrationFactor;
+			double coeff = e.getElmCoefficient();
 			prescribedN.scale(weight * jac * coeff);
 
 			Iterator<MfreeNode> dgNodes = degsd.iterator();
