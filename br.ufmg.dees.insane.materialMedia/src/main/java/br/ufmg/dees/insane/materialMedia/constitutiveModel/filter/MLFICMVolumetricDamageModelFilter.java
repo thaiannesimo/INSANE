@@ -415,7 +415,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		cv.put(MLFICMVolumetricDamageModelFilter.W_P, 0.0);
 		cv.put(MLFICMVolumetricDamageModelFilter.W_N, 0.0);
 		cv.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
-		cv.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
+		cv.put(MLFICMVolumetricDamageModelFilter.DW_N, 0.0);
 		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, k0P);
 		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, k0N);
 		cv.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, -k0P);

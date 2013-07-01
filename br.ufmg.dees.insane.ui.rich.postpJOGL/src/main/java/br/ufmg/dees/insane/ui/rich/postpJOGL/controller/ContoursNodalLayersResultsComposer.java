@@ -135,64 +135,64 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 
 				for (int j = 0; j < model.getSolidsList().size(); j++) {
 					Solid layer = model.getSolidsList().get(j);
+					if (layer.valuesContainsKey(key)) {
+						polygons = layer.getFacesList();
 
-					polygons = layer.getFacesList();
+						for (int k = 0; k < polygons.size(); k++) {
+							Face t = polygons.get(k);
 
-					for (int k = 0; k < polygons.size(); k++) {
-						Face t = polygons.get(k);
+							boolean isLine = false;
+							String aux = (String) layer.getValue("AnalysisModel");
+							if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+								isLine = true;
+							} else if (aux.trim().equals("EulerSpaceFrame")) {
+								isLine = true;
+							} else if (aux.trim().equals("LineStretch")) {
+								isLine = true;
+							} else if (aux.trim().equals("PlaneTruss")) {
+								isLine = true;
+							} else if (aux.trim().equals("Beam")) {
+								isLine = true;
+							} else if (aux.trim().equals("Grid")) {
+								isLine = true;
+							} else if (aux.trim().equals("PlaneFrame")) {
+								isLine = true;
+							} else if (aux.trim().equals("SpaceTruss")) {
+								isLine = true;
+							} else if (aux.trim().equals("SpaceFrame")) {
+								isLine = true;
+							} else if (aux.trim().equals("Line_1D")) {
+								isLine = true;
+							} else if (aux.trim().equals("Line_2D")) {
+								isLine = true;
+							} else if (aux.trim().equals("Line_3D")) {
+								isLine = true;
+							} else if (aux.trim().equals("HeatTransfer_1D")) {
+								isLine = true;
+							}
 
-						boolean isLine = false;
-						String aux = (String) layer.getValue("AnalysisModel");
-						if (aux.trim().equals("TimoshenkoSpaceFrame")) {
-							isLine = true;
-						} else if (aux.trim().equals("EulerSpaceFrame")) {
-							isLine = true;
-						} else if (aux.trim().equals("LineStretch")) {
-							isLine = true;
-						} else if (aux.trim().equals("PlaneTruss")) {
-							isLine = true;
-						} else if (aux.trim().equals("Beam")) {
-							isLine = true;
-						} else if (aux.trim().equals("Grid")) {
-							isLine = true;
-						} else if (aux.trim().equals("PlaneFrame")) {
-							isLine = true;
-						} else if (aux.trim().equals("SpaceTruss")) {
-							isLine = true;
-						} else if (aux.trim().equals("SpaceFrame")) {
-							isLine = true;
-						} else if (aux.trim().equals("Line_1D")) {
-							isLine = true;
-						} else if (aux.trim().equals("Line_2D")) {
-							isLine = true;
-						} else if (aux.trim().equals("Line_3D")) {
-							isLine = true;
-						} else if (aux.trim().equals("HeatTransfer_1D")) {
-							isLine = true;
-						}
-
-						Loop loop = t.getLoopList().get(0);
-						ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-						ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
-						resLimits = calc.getRespLimits();
-						for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
-							HalfEdge he = loop.getHalfEdgeList().get(l);
-							if (he.getVertex().getValues().containsKey(key)) {
-								double value = (Double) he.getVertex().getValue(key);
+							Loop loop = t.getLoopList().get(0);
+							ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
+							ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
+							resLimits = calc.getRespLimits();
+							for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
+								HalfEdge he = loop.getHalfEdgeList().get(l);
+								@SuppressWarnings("unchecked")
+								double value = (Double) ((ArrayList<Double>) layer.getValue(key)).get(j);
 								Vertex v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
+							calc.end();
+							LinkedList<Contour> contoursList = new LinkedList<Contour>();
+							contoursList = calc.getContoursMap();
+							contours.add(contoursList);
 						}
-						calc.end();
-						LinkedList<Contour> contoursList = new LinkedList<Contour>();
-						contoursList = calc.getContoursMap();
-						contours.add(contoursList);
+						((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 					}
 				}
-				((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 			}
 		}
-		
+
 	}
 
 	

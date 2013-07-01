@@ -315,6 +315,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		}
 		this.state.getScaleColorsViewState().setIsOn(true);
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

@@ -369,6 +369,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
 			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
 		}
 		this.state.getScaleColorsViewState().setIsOn(true);
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

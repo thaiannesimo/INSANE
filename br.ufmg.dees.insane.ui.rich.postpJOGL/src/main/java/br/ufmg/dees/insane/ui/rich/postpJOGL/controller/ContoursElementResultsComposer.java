@@ -116,10 +116,10 @@ public class ContoursElementResultsComposer implements Composable {
 			min = this.findMinValue();
 			max = this.findMaxValue();
 		}
-		
+
 		this.scaleColorsVisualizable.setScaleMax(max);
 		this.scaleColorsVisualizable.setScaleMin(min);
-		
+
 		if (this.scaleColorsVisualizable.getSpecifiedMax() != null) {
 			if (max > this.scaleColorsVisualizable.getSpecifiedMax()) {
 				max = this.scaleColorsVisualizable.getSpecifiedMax();
@@ -134,61 +134,64 @@ public class ContoursElementResultsComposer implements Composable {
 		for (int i = 0; i < modelFemMesh.getSolidsList().size(); i++) {
 			Solid solid = modelFemMesh.getSolidsList().get(i);
 			polygons = solid.getFacesList();
-			
-			for (int k = 0; k < polygons.size(); k++) {
-				Face t = polygons.get(k);
-				
-				boolean isLine = false;
-				String aux = (String) solid.getValue("AnalysisModel");
-				if (aux.trim().equals("TimoshenkoSpaceFrame")) {
-					isLine = true;
-				} else if (aux.trim().equals("EulerSpaceFrame")) {
-					isLine = true;
-				} else if (aux.trim().equals("LineStretch")) {
-					isLine = true;
-				} else if (aux.trim().equals("PlaneTruss")) {
-					isLine = true;
-				} else if (aux.trim().equals("Beam")) {
-					isLine = true;
-				} else if (aux.trim().equals("Grid")) {
-					isLine = true;
-				} else if (aux.trim().equals("PlaneFrame")) {
-					isLine = true;
-				} else if (aux.trim().equals("SpaceTruss")) {
-					isLine = true;
-				} else if (aux.trim().equals("SpaceFrame")) {
-					isLine = true;
-				} else if (aux.trim().equals("Line_1D")) {
-					isLine = true;
-				} else if (aux.trim().equals("Line_2D")) {
-					isLine = true;
-				} else if (aux.trim().equals("Line_3D")) {
-					isLine = true;
-				} else if (aux.trim().equals("HeatTransfer_1D")) {
-					isLine = true;
-				}
-				
-				
-				
-				Loop loop = t.getLoopList().get(0);
-				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
-				resLimits = calc.getRespLimits();
-				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-					HalfEdge he = loop.getHalfEdgeList().get(j);
-					if (he.getVertex().getValues().containsKey(key)) {
-						double value = (Double) he.getVertex().getValue(key);
+			if (solid.getValues().containsKey(key)) {
+				for (int k = 0; k < polygons.size(); k++) {
+					Face t = polygons.get(k);
+
+					boolean isLine = false;
+					String aux = (String) solid.getValue("AnalysisModel");
+					if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+						isLine = true;
+					} else if (aux.trim().equals("EulerSpaceFrame")) {
+						isLine = true;
+					} else if (aux.trim().equals("LineStretch")) {
+						isLine = true;
+					} else if (aux.trim().equals("PlaneTruss")) {
+						isLine = true;
+					} else if (aux.trim().equals("Beam")) {
+						isLine = true;
+					} else if (aux.trim().equals("Grid")) {
+						isLine = true;
+					} else if (aux.trim().equals("PlaneFrame")) {
+						isLine = true;
+					} else if (aux.trim().equals("SpaceTruss")) {
+						isLine = true;
+					} else if (aux.trim().equals("SpaceFrame")) {
+						isLine = true;
+					} else if (aux.trim().equals("Line_1D")) {
+						isLine = true;
+					} else if (aux.trim().equals("Line_2D")) {
+						isLine = true;
+					} else if (aux.trim().equals("Line_3D")) {
+						isLine = true;
+					} else if (aux.trim().equals("HeatTransfer_1D")) {
+						isLine = true;
+					}
+
+					Loop loop = t.getLoopList().get(0);
+					ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
+					ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
+					resLimits = calc.getRespLimits();
+					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+						HalfEdge he = loop.getHalfEdgeList().get(j);
+						// if (solid.getValues().containsKey(key)) {
+						@SuppressWarnings("unchecked")
+						double value = (Double) ((ArrayList<Double>) solid.getValue(key)).get(j);
 						Vertex v = he.getVertex();
 						calc.addVertex(v.getCoords(), value);
+						// }
 					}
+					calc.end();
+					LinkedList<Contour> contoursList = new LinkedList<Contour>();
+					contoursList = calc.getContoursMap();
+					contours.add(contoursList);
+
 				}
-				calc.end();
-				LinkedList<Contour> contoursList = new LinkedList<Contour>();
-				contoursList = calc.getContoursMap();
-				contours.add(contoursList);
+				((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 			}
+
 		}
-		((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
+
 	}
 
 	/** {@inheritDoc} */
@@ -200,7 +203,6 @@ public class ContoursElementResultsComposer implements Composable {
 			}
 		}
 	}
-
 
 	/**
 	 * @param gl jogl Graphic library.
@@ -323,32 +325,28 @@ public class ContoursElementResultsComposer implements Composable {
 	 */
 	private double findMaxValue() {
 		double vMax = 0.0;
-		Vertex v = null;
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidsList();
+		
+		//inicializando o vMax com o primeiro valor existente na lista.
+		for (int i = 0; i < solids.size(); i++) {
+			Solid solid = solids.get(i);
+			if (solid.valuesContainsKey(key)) {
+				@SuppressWarnings("unchecked")
+				ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+				vMax = values.get(0);
 				break;
 			}
 		}
-
-		if (v == null) {
-			v = this.modelFemMesh.getVerticesList().get(0);
-		}
-
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (v.valuesContainsKey(key)) {
-				vMax = (Double) v.getValue(key);
-				break;
-			} 
-		}
 		
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+		//calculando o vMax		
+		for (int i = 0; i < solids.size(); i++) {
+			Solid solid = solids.get(i);
 			double aux = 0.0;
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-					aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+			if (solid.valuesContainsKey(key)) {
+				@SuppressWarnings("unchecked")
+				ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+				for (int j = 0; j < values.size(); j++) {
+					aux = values.get(j);
 					if (vMax < aux) {
 						vMax = aux;
 					}
@@ -359,42 +357,41 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 	
 	/**
-	 * The method return the min node value.
-	 * @return The min node Value.
+	 * The method return the max node value.
+	 * @return The max node Value.
 	 */
 	private double findMinValue() {
 		double vMin = 0.0;
-		Vertex v = null;
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidsList();
+		
+		//inicializando o vMin com o primeiro valor existente na lista.
+		for (int i = 0; i < solids.size(); i++) {
+			Solid solid = solids.get(i);
+			if (solid.valuesContainsKey(key)) {
+				@SuppressWarnings("unchecked")
+				ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+				vMin = values.get(0);
 				break;
 			}
-		}
 
-		if (v == null) {
-			v = this.modelFemMesh.getVerticesList().get(0);
 		}
 		
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (v.valuesContainsKey(key)) {
-				vMin = (Double) v.getValue(key);
-				break;
-			} 
-		}
-
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+		//calculando o vMin		
+		for (int i = 0; i < solids.size(); i++) {
+			Solid solid = solids.get(i);
 			double aux = 0.0;
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				if (v.valuesContainsKey(key)) {
-					aux = (Double) v.getValue(key);
+			
+			if (solid.valuesContainsKey(key)) {
+				@SuppressWarnings("unchecked")
+				ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+				for (int j = 0; j < values.size(); j++) {
+					aux = values.get(j);
 					if (vMin > aux) {
 						vMin = aux;
 					}
 				}
 			}
+			
 		}
 		return vMin;
 	}
