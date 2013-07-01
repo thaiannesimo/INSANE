@@ -168,6 +168,8 @@ public class ContoursElementResultsComposer implements Composable {
 					isLine = true;
 				}
 				
+				
+				
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);

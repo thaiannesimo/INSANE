@@ -189,9 +189,10 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 						contours.add(contoursList);
 					}
 				}
+				((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 			}
 		}
-		((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
+		
 	}
 
 	
