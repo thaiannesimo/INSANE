@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public class FillHEDSFromElementLayersData {
 
 	/**
+	 * @param heModel the half edge data structure of mesh
 	 * @param elementLayersListElement xmlElement
 	 * @param ns namespace
 	 * @param solidParent solidParent.
@@ -61,9 +62,10 @@ public class FillHEDSFromElementLayersData {
 	 * @throws Exception Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillElementsLayersListFromFile(Solid solidParent, HashMap<String, Vertex> verticesMap, OMElement elementLayersListElement, String ns) throws Exception {
-		HalfEdgeDataStructure heModel = new HalfEdgeDataStructure();
-		LinkedList<Solid> solids = heModel.getSolidsList();
+	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, Solid solidParent, HashMap<String, Vertex> verticesMap, OMElement elementLayersListElement, String ns) throws Exception {
+		HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
+		LinkedList<Solid> solids = hemLayers.getSolidsList();
+		LinkedList<Vertex> vertices = heModel.getVerticesList();
 		Solid solid;
 		String label = "";
 		ArrayList<String> incidence;
@@ -106,7 +108,7 @@ public class FillHEDSFromElementLayersData {
 								v.getFacesID().add(label);
 								vList.add(v);
 							}
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 						} else if (text.equals("L3")) {
 							solid.setValue("Shape", "L3");
 							
@@ -117,12 +119,12 @@ public class FillHEDSFromElementLayersData {
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 							
 						} else if (text.equals("L4")) {
 							solid.setValue("Shape", "L4");
@@ -134,17 +136,17 @@ public class FillHEDSFromElementLayersData {
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 						
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(heModel, vList, label, solid);
+							createFace(hemLayers, vList, label, solid);
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
@@ -385,10 +387,25 @@ public class FillHEDSFromElementLayersData {
 
 				} // end of while (ElementListIter.hasNext())
 
-				heModel.setSolidsList(solids);
+				hemLayers.setSolidsList(solids);
 
-				solidParent.setValue("LayersList", heModel);
+				solidParent.setValue("LayersList", hemLayers);
 
+				for (int i = 0; i < vertices.size(); i++) {
+					Vertex v = vertices.get(i);
+					double cont = v.getFacesID().size();
+					for (int j = 0; j < intVar.getSize(); j++) {
+						String key = intVar.getPointValue(j);
+						if (v.getValues().containsKey(key)) {
+							double value = ((Double) v.getValue(key)) / cont;
+							v.getValues().put(new String(key), new Double(value));
+							key = intDualVar.getPointValue(j);
+							value = ((Double) v.getValue(key)) / cont;
+							v.getValues().put(new String(key), new Double(value));
+						} 
+					}
+				}
+				
 			} // end of ElementListElement
 		} catch (Exception e) {
 			System.out.println("Error fill Elements list.");

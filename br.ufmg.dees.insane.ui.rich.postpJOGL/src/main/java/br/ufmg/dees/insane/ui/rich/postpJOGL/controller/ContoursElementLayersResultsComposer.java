@@ -62,7 +62,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
 	private String key = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 	private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
-	private PostpViewStateJOGL postpViewState;
+//	private PostpViewStateJOGL postpViewState;
 	private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
 	private ScaleColorsVisualizable scaleColorsVisualizable;
 
@@ -80,7 +80,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
 	 */
 	public ContoursElementLayersResultsComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
+//		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
 		this.scaleColorsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getScaleColorsViewState();
 		this.elementsPlotContoursVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getElementsPlotContoursViewState();
 		this.modelFemMesh = modelFemMesh;
@@ -103,8 +103,8 @@ public class ContoursElementLayersResultsComposer implements Composable {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
 
-		double min = this.findMinDiscontinuosValue();
-		double max = this.findMaxDiscontinuosValue();
+		double min = this.findMinValue();
+		double max = this.findMaxValue();
 
 		this.scaleColorsVisualizable.setScaleMax(max);
 		this.scaleColorsVisualizable.setScaleMin(min);
@@ -171,7 +171,8 @@ public class ContoursElementLayersResultsComposer implements Composable {
 						for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
 							HalfEdge he = loop.getHalfEdgeList().get(l);
 							if (he.getVertex().getValues().containsKey(key)) {
-								double value = (Double) he.getVertex().getValue(key);
+								@SuppressWarnings("unchecked")
+								double value = (Double) ((ArrayList<Double>) layer.getValue(key)).get(j);
 								Vertex v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
@@ -259,84 +260,96 @@ public class ContoursElementLayersResultsComposer implements Composable {
 	
 	/**
 	 * The method return the max node value.
+	 * 
 	 * @return The max node Value.
 	 */
-	private double findMaxDiscontinuosValue() {
-		double vMax = 0.0;
-		Vertex v = null;
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				break;
-			}
-		}
+	private double findMinValue() {
+		double vMin = 0.0;
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidsList();
 
-		if (v == null) {
-			v = this.modelFemMesh.getVerticesList().get(0);
-		}
+		for (int m = 0; m < solids.size(); m++) {
+			Solid solidAux = solids.get(m);
+			if (solidAux.getValues().containsKey("LayersList")) {
+				LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (v.valuesContainsKey(key)) {
-				vMax = (Double) v.getValue(key);
-				break;
-			} 
-		}
-		
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			double aux = 0.0;
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
-					aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
-					if (vMax < aux) {
-						vMax = aux;
+				// inicializando o vMin com o primeiro valor existente na lista.
+				for (int i = 0; i < solidsList.size(); i++) {
+					Solid solid = solidsList.get(i);
+					if (solid.valuesContainsKey(key)) {
+						@SuppressWarnings("unchecked")
+						ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+						vMin = values.get(0);
+						break;
+					}
+
+				}
+
+				// calculando o vMin
+				for (int i = 0; i < solidsList.size(); i++) {
+					Solid solid = solidsList.get(i);
+					double aux = 0.0;
+
+					if (solid.valuesContainsKey(key)) {
+						@SuppressWarnings("unchecked")
+						ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+						for (int j = 0; j < values.size(); j++) {
+							aux = values.get(j);
+							if (vMin > aux) {
+								vMin = aux;
+							}
+						}
 					}
 				}
 			}
 		}
-		return vMax;
+
+		return vMin;
 	}
 	
 	/**
-	 * The method return the min node value.
-	 * @return The min node Value.
+	 * The method return the max node value.
+	 * 
+	 * @return The max node Value.
 	 */
-	private double findMinDiscontinuosValue() {
-		double vMin = 0.0;
-		Vertex v = null;
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				break;
-			}
-		}
+	private double findMaxValue() {
+		double vMax = 0.0;
+		LinkedList<Solid> solids = this.modelFemMesh.getSolidsList();
 
-		if (v == null) {
-			v = this.modelFemMesh.getVerticesList().get(0);
-		}
-		
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (v.valuesContainsKey(key)) {
-				vMin = (Double) v.getValue(key);
-				break;
-			} 
-		}
+		for (int m = 0; m < solids.size(); m++) {
+			Solid solidAux = solids.get(m);
+			if (solidAux.getValues().containsKey("LayersList")) {
+				LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
-		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
-			double aux = 0.0;
-			v = this.modelFemMesh.getVerticesList().get(i);
-			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
-				if (v.valuesContainsKey(key)) {
-					aux = (Double) v.getValue(key);
-					if (vMin > aux) {
-						vMin = aux;
+				//inicializando o vMax com o primeiro valor existente na lista.
+				for (int i = 0; i < solidsList.size(); i++) {
+					Solid solid = solidsList.get(i);
+					if (solid.valuesContainsKey(key)) {
+						@SuppressWarnings("unchecked")
+						ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+						vMax = values.get(0);
+						break;
+					}
+				}
+				
+				//calculando o vMax		
+				for (int i = 0; i < solidsList.size(); i++) {
+					Solid solid = solidsList.get(i);
+					double aux = 0.0;
+					if (solid.valuesContainsKey(key)) {
+						@SuppressWarnings("unchecked")
+						ArrayList<Double> values = (ArrayList<Double>) solid.getValue(key);
+						for (int j = 0; j < values.size(); j++) {
+							aux = values.get(j);
+							if (vMax < aux) {
+								vMax = aux;
+							}
+						}
 					}
 				}
 			}
 		}
-		return vMin;
+
+		return vMax;
 	}
 
 	/** {@inheritDoc} */

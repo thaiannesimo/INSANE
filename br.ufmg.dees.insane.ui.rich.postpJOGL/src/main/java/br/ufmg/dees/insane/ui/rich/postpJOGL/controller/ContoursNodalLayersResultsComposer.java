@@ -110,8 +110,8 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
 
-		double min = this.findMinDiscontinuosValue();
-		double max = this.findMaxDiscontinuosValue();
+		double min = this.findMinValue();
+		double max = this.findMaxValue();
 
 		this.scaleColorsVisualizable.setScaleMax(max);
 		this.scaleColorsVisualizable.setScaleMin(min);
@@ -177,8 +177,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 							resLimits = calc.getRespLimits();
 							for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
 								HalfEdge he = loop.getHalfEdgeList().get(l);
-								@SuppressWarnings("unchecked")
-								double value = (Double) ((ArrayList<Double>) layer.getValue(key)).get(j);
+								double value = (Double) he.getVertex().getValue(key);
 								Vertex v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
@@ -322,7 +321,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 	 * The method return the max node value.
 	 * @return The max node Value.
 	 */
-	private double findMaxDiscontinuosValue() {
+	private double findMaxValue() {
 		double vMax = 0.0;
 		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
@@ -363,7 +362,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 	 * The method return the min node value.
 	 * @return The min node Value.
 	 */
-	private double findMinDiscontinuosValue() {
+	private double findMinValue() {
 		double vMin = 0.0;
 		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
