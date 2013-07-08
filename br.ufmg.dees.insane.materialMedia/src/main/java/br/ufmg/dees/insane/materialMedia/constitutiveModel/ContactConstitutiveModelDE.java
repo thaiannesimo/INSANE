@@ -48,6 +48,7 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 	private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
 	private static final String SECANT_MODULUS = "SECANT_MODULUS";
 	private static final String SLIP_CURRENT = "SLIP_CURRENT";
+	private static final String FIELD_STRESS = "SLIP_CURRENT";
 	
 
 	/** {@inheritDoc} */
@@ -59,7 +60,7 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 		cv.put(ContactConstitutiveModelDE.TANGENT_MODULUS, new IVector(nIV));
 		cv.put(ContactConstitutiveModelDE.SECANT_MODULUS , new IVector(nIV));
 		cv.put(ContactConstitutiveModelDE.HISTORY_SLIP, new IVector(nIV));
-
+		cv.put(ContactConstitutiveModelDE.FIELD_STRESS, new IVector(nIV));
 		previous.put(ContactConstitutiveModelDE.LOADING_FUNCTION, new IVector(nIV));
 		previous.put(ContactConstitutiveModelDE.HISTORY_SLIP, new IVector(nIV));
 
@@ -117,8 +118,8 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 				if ((auxStress == 0) || (auxStress < 0)) {
 					auxStress = 0.0001;
 				}
-				double auxSec = auxStress / Math.abs(slipCurrent.getElement(i));
-				secModulus.setElement(i, auxSec);
+				stress.setElement(i, auxStress);
+				secModulus.setElement(i, bondMat.getPt().getElement(i, i));
 				tangModulus.setElement(i, bondMat.getPt().getElement(i, i));
 				
 			}
@@ -134,8 +135,8 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 				if ((auxStress == 0) || (auxStress < 0)) {
 					auxStress = 0.0001;
 				}
-				double auxSec = auxStress / Math.abs(slipCurrent.getElement(i));
-				secModulus.setElement(i, auxSec);
+				stress.setElement(i, auxStress);
+				secModulus.setElement(i, bondMat.getPt().getElement(i, i));
 				tangModulus.setElement(i, bondMat.getPt().getElement(i, i));
 
 
@@ -146,6 +147,7 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 		cv.put(ContactConstitutiveModelDE.LOADING_FUNCTION, f);
 		cv.put(ContactConstitutiveModelDE.SECANT_MODULUS, secModulus);
 		cv.put(ContactConstitutiveModelDE.TANGENT_MODULUS, tangModulus);
+		cv.put(ContactConstitutiveModelDE.FIELD_STRESS, stress);
 
 	};
 			
@@ -154,10 +156,8 @@ public class ContactConstitutiveModelDE extends ConstitutiveModel {
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		cv.put(ContactConstitutiveModelDE.SLIP_CURRENT, e);
-		AnalysisModel contact = am;
 		this.unLoadLaw(cv, previous, mat);
-		IMatrix cs = this.mountCs(contact, mat, cv);
-		IVector stress = cs.mul(e);
+		IVector stress = (IVector) cv.get(ContactConstitutiveModelDE.FIELD_STRESS);
 		return stress;
 	}
 

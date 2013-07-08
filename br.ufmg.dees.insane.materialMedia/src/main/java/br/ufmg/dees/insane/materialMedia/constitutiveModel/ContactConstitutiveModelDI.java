@@ -54,10 +54,11 @@ public class ContactConstitutiveModelDI extends ConstitutiveModel {
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
 		int nIV = am.getNumberOfInternalVariables();
-				
+		BondMaterial bondMat = (BondMaterial) mat;
+		IVector slip = new IVector(nIV);
 		cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
-		cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, new IVector(nIV));
-		cv.put(ContactConstitutiveModelDI.SECANT_MODULUS , new IVector(nIV));
+		cv.put(ContactConstitutiveModelDI.TANGENT_MODULUS, new IVector(bondMat.getPt(slip)));
+		cv.put(ContactConstitutiveModelDI.SECANT_MODULUS , new IVector(bondMat.getPs(slip)));
 		cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, new IVector(nIV));
 
 		previous.put(ContactConstitutiveModelDI.LOADING_FUNCTION, new IVector(nIV));
@@ -96,33 +97,6 @@ public class ContactConstitutiveModelDI extends ConstitutiveModel {
 		// valores para o caso de carregamento
 		IVector secModulus = bondMat.getPs(k);
 		IVector tangModulus = bondMat.getPt(k);
-		IVector stress = bondMat.getStress(k);
-
-		// Verificação no regimente de carregamento
-		for (int i = 0; i < f.getSize(); i++) {
-
-			// Carregamento
-			if ((f.getElement(i) == 0) && (fPonto.getElement(i) == 0)) {
-
-			}
-
-			// Descarregamento
-			if ((f.getElement(i) < 0) && (fPonto.getElement(i) < 0)) {
-				
-				secModulus.setElement(i, stress.getElement(i) / Math.abs(slipCurrent.getElement(i)));
-				tangModulus.setElement(i, stress.getElement(i) / Math.abs(slipCurrent.getElement(i)));
-				
-				
-			}
-
-			// Recarregamento
-			if ((f.getElement(i) < 0) && (fPonto.getElement(i) > 0)) {
-
-				secModulus.setElement(i, stress.getElement(i) / Math.abs(slipCurrent.getElement(i)));
-				tangModulus.setElement(i, stress.getElement(i) / Math.abs(slipCurrent.getElement(i)));
-
-			}	
-		}
 
 		cv.put(ContactConstitutiveModelDI.HISTORY_SLIP, k);
 		cv.put(ContactConstitutiveModelDI.LOADING_FUNCTION, f);
@@ -200,12 +174,12 @@ public class ContactConstitutiveModelDI extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
 
-		return 1;
+		return 2;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 1;
+		return 4;
 	}
 
 	/** {@inheritDoc} */

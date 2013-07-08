@@ -520,14 +520,11 @@ public class EmbeddedReinforcement extends Parametric {
 			IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, i);
 			IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir).transpose3();
 			IVector steelStress = el.getDegenerationDualInternalVariablesofLayer(embeddedDegeneration, i);
-			
 			double weight = embeddedDegeneration.getRepresentation().getWeight();
 			double j = 1 / el.getLayerTransformation(embeddedNaturalCoords, i);
-			double aS = embeddedDegeneration.getGeometricProperties().getArea();
-			double intFactor = 1;
-
+			
 			IVector steelPart = bS.mul(steelStress);
-			steelPart.scale(j * weight * intFactor);
+			steelPart.scale(j * weight);
 			finalQs.add(steelPart);
 			steelPart.zero();
 			}
@@ -546,9 +543,9 @@ public class EmbeddedReinforcement extends Parametric {
 		String bonAm = ((ReinforcedLayer) el.getLayer(i)).getBondAnalysisModel().getLabel();
 		Shape embeddedShape = el.getLayer(i).getShape();
 		int bondNDF = el.getLayer(i).getShape().getNumberOfNodes();
-		IVector qs = new IVector(bondNDF);
-		IVector finalQs = new IVector(bondNDF);
-		finalQs.zero();
+		IVector qb = new IVector(bondNDF);
+		IVector finalQb = new IVector(bondNDF);
+		finalQb.zero();
 
 		while (gnsBond.hasNext()) {
 
@@ -568,20 +565,18 @@ public class EmbeddedReinforcement extends Parametric {
 			IVector bondStress = el.getDegenerationDualInternalVariablesofBond(bondDegeneration, i);
 
 			double oS = bondDegeneration.getGeometricProperties().getArea();
-			double aS = embeddedDegeneration.getGeometricProperties().getArea();
 			double j = 1 / el.getLayerTransformation(naturalCoords, i);
 			double weight = bondDegeneration.getRepresentation().getWeight();
-			double intFactor = 1;
-
-			IVector steelPart = bB.mul(steelStress).scale2(aS);
+			
+			IVector steelPart = bB.mul(steelStress);
 			IVector bondPart = shapeFunctionColuna.mul(bondStress).scale2(oS);
-			qs = steelPart.add2(bondPart);
-			qs.scale(j * weight * intFactor);
-			finalQs.add(qs);
-			qs.zero();
+			qb = steelPart.add2(bondPart);
+			qb.scale(j * weight);
+			finalQb.add(qb);
+			qb.zero();
 			}
 			
-		return finalQs;
+		return finalQb;
 	}
 	
 	/** {@inheritDoc} */
@@ -737,11 +732,11 @@ public class EmbeddedReinforcement extends Parametric {
 
 		int j = nDOFParent;
 		
-		for (int i = 0; i < el.getLayers().size(); i++) {
-			IVector aux = (this.getQb(el, i));
-			internalForce.add2(aux, j);
-			j = j + el.getLayerNDOF(i);
-		}
+//		for (int i = 0; i < el.getLayers().size(); i++) {
+//			IVector aux = (this.getQb(el, i));
+//			internalForce.add2(aux, j);
+//			j = j + el.getLayerNDOF(i);
+//		}
 
 		return internalForce;
 	}

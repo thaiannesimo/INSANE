@@ -153,7 +153,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			this.notifyObservers();
 			if (!convResult) {
 				currentIteration++;
-				System.out.print("Error = " + currentError + "\n");
+				//System.out.print("Error = " + currentError + "\n");
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;

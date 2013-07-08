@@ -201,7 +201,6 @@ public class EmbeddedBond extends AnalysisModel {
 
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		// TODO Auto-generated method stub
 		return s;
 	};
 	

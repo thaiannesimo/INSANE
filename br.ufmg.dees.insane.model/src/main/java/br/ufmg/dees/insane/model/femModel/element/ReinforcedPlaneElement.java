@@ -109,10 +109,6 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		}
 		return (cN);
 	}
-
-	
-	
-	
 	
 	/**
 	 * Return the IVector containing the cartesian coordinates of a point.
@@ -417,8 +413,8 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	 * @return natCoord The natural coordinates of the point.
 	 */
 	public IPoint3d getParentNaturalCoords(IPoint3d aPoint) {
-		DecimalFormat fmt = new DecimalFormat();
-		fmt.applyPattern("##0.0000000");
+//		DecimalFormat fmt = new DecimalFormat();
+//		fmt.applyPattern("##0.0000000");
 		
 		IMatrix cn = this.getParentCartesianNodalCoordsMatrix(); // Nodes Coordinates
 		IMatrix dl = this.getShape().getDerivedShapeFunction(new double[3], cn); // Local
@@ -505,7 +501,11 @@ public class ReinforcedPlaneElement extends CompositeElement {
 		IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
 
 		IMatrix b = analysisModel.getLayerInternalVariablesOperator(patentD, parentCn, embeddedD, embeddedCn, cosDir);
-				
+		IMatrix bs =  analysisModel.getBs(patentD, parentCn, cosDir);	
+		IMatrix bb = analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn);
+		IVector slip =  bb.mul(layerDispl);
+		IVector stelldefotmation =  bs.mul(parentDispl);
+		stelldefotmation.add(slip);
 		IVector layerPointInternalVariables = b.mul(displ);
 		
 		return layerPointInternalVariables;
@@ -556,8 +556,6 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			IPoint3d pPG = this.getParentNaturalCoords(ePG);
 			double[] parentNaturalCoords = pPG.getCoords();
 			
-//			System.out.println("Coordenadas do Ponto de Gaus : " + parentNaturalCoords[0] + ";" + parentNaturalCoords[1]);
-//			System.out.println("deformação do concreto: "+ this.getPointInternalVariablesOfParent(parentNaturalCoords).getElement(0));
 			IMatrix parentD = this.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
 			IVector cosDir = this.getLayerDirectorsCosines(embeddedNaturalCoords, i);
 						
@@ -565,17 +563,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 			IMatrix embeddedD = layer.getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
 
 			IMatrix b = analysisModel.getLayerInternalVariablesOperator(parentD, parentCn, embeddedD, embeddedCn, cosDir);
-//			System.out.println("Matrix B");
-//			for (int j = 0; j < b.getNumRow(); j++) {
-//				for (int j2 = 0; j2 < b.getNumCol(); j2++) {
-//					System.out.println(b.getElement(j, j2));
-//				}
-				
-//			}
-//			System.out.println("Matrix d");
-//			for (int j = 0; j < displ.getSize(); j++) {
-//				System.out.println(displ.getElement(j));
-//			}
+
 			IVector layerPointInternalVariables = b.mul(displ);
 			
 			return layerPointInternalVariables;
@@ -682,8 +670,7 @@ public class ReinforcedPlaneElement extends CompositeElement {
 	
 	/**
 	 * Return the Stresses in a provided point of layer index i.
-	 * 
-	 * @param a The array containing the tree natural coordinates of point.
+	 * @param dg degeneration
 	 * @param i Index of layer
 	 * @return sigma The IVector containing the dual internal variables in a provided point
 	 * @throws Exception An Exception can be thrown
@@ -820,8 +807,6 @@ public class ReinforcedPlaneElement extends CompositeElement {
 
 		ReinforcedLayer layer = (ReinforcedLayer) this.getLayer(id);
 		Shape shape = layer.getShape();
-		AnalysisModel analysisModel = layer.getAnalysisModel();
-
 		IMatrix natCoords = shape.getNaturalNodalCoords();
 		IMatrix nodalDualInternalVar = new IMatrix(1, natCoords.getNumCol());
 		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
