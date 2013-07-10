@@ -178,11 +178,15 @@ public class Strongly2DSemiAnalyticalTellesCE extends Strongly2DSemiAnalyticalTe
 
 				double phi = getPhi(phi1, phi2, gaussPoint[0]);
 			
-				double bt = 1.0 + Math.log((-2.0 * elemArea) / (b.getElement(singularPointPosition) * Math.cos(phi) + a.getElement(singularPointPosition) * Math.sin(phi)));
+				double bt = Math.log((-2.0 * elemArea) / (b.getElement(singularPointPosition) * Math.cos(phi) + a.getElement(singularPointPosition) * Math.sin(phi)));
 						
 				IVector vNormal = new IVector(2);
 			
 				IMatrix kernel = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+				
+//				double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()));
+//				
+//				kernel.scale(dist);
 
 				for (int k = 0; k < iNodesPerElem; k++) {
 							

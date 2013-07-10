@@ -135,6 +135,10 @@ public class Strongly2DSemiAnalyticalTelles extends BemIntegrator {
 
 			IMatrix kernel = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
 			
+//			double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()));
+//			
+//			kernel.scale(dist);
+			
 			for (int k = 0; k < iNodesPerElem; k++) {
 				
 				if (k == iSingularNode) {
