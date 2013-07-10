@@ -1069,17 +1069,6 @@ public class BemImplicit extends BemAssembler {
 		
 		//---------------------------------------------------------
 		
-		// (* Adding constant elements in the ccpDomainElements list. *)
-		
-		ArrayList<BemElement> ccpDomainConstantElements = ((BemModel) getModel()).getNodeInternalConstantElements(ccp);
-		ccpDomainElements.addAll(ccpDomainConstantElements);
-//		for (int cie = 0; cie < ccpDomainConstantElements.size(); cie++) {
-//			BemElement bce = ccpDomainConstantElements.get(cie);
-//			ccpDomainElements.add(bce);
-//		}
-		
-		//---------------------------------------------------------
-		
 		for (int eln = 0; eln < ccpDomainElements.size(); eln++) {
 			BemElement e = ccpDomainElements.get(eln);
 			if (e.isActive()) {
