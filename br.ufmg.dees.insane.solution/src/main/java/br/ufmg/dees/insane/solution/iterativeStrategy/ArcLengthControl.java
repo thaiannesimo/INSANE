@@ -89,9 +89,11 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 
 	public double getPredictor() throws Exception {
-		incXinicial = new IVector(this.step.getAssembler().getSizeOfXu());
-		incX = new IVector(this.step.getAssembler().getSizeOfXu());
 		IVector xp = this.step.getDxp();
+		int n = xp.getSize();
+		incXinicial = new IVector(n);
+		incX = new IVector(n);
+		
 		if (q == 1) {
 			this.arcLength = this.loadFactor * Math.sqrt(xp.dot(xp));
 		}
@@ -115,7 +117,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 		incX.add(incX, incXinicial);
 		q++;
 
-		stepIncX = new IVector(step.getAssembler().getSizeOfXu());
+		stepIncX = new IVector(n);
 		stepIncX.zero();
 
 		return lambda;

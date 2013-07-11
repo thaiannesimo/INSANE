@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class defining a Generalized Displacement Control.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since July 2005
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
+ * @since July 2005, last modified July 2013
  */
 public class GeneralizedDisplacementControl implements IterativeStrategy {
 	private static final long serialVersionUID = 1L;
@@ -85,29 +85,26 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 
 	public double getPredictor() {
+		IVector xp = this.step.getDxp();
+		int n = xp.getSize();
 		if (q == 1) {
-			IVector xp = this.step.getDxp();
-			sumdx = new IVector(xp.getSize());
-			dxi = new IVector(xp.getSize());
-			dxi1 = new IVector(xp.getSize());
-//			sumdx = new IVector(step.getAssembler().getSizeOfXu());
-//			dxi = new IVector(step.getAssembler().getSizeOfXu());
-//			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
+			sumdx = new IVector(n);
+			dxi = new IVector(n);
+			dxi1 = new IVector(n);
 			dxi = xp;
 			dxi1 = xp;
 			aux1 = xp.dot(xp);
 			lambda = this.loadFactor;
 		} else {
-			IVector xp = this.step.getDxp();
 			dxi1 = dxi;
-			dxi = this.step.getDxp();
+			dxi = xp;
 			double gsp = aux1 / dxi1.dot(xp);
 			lambda = this.loadFactor * Math.sqrt(Math.abs(gsp));
 			if ((sumdx.dot(xp)) < 0.0) {
 				lambda *= -1;
 			}
 		}
-		sumdx.scale(lambda, this.step.getDxp());
+		sumdx.scale(lambda, xp);
 		q++;
 		return lambda;
 	}
@@ -118,8 +115,6 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 		IVector unbalancedX = this.step.getDxq();
 		IVector xp = this.step.getDxp();
 		lambda = -dxi1.dot(unbalancedX) / dxi1.dot(xp);
-//		IVector aux2 = new IVector(this.step.getAssembler().getSizeOfXu());
-//		IVector aux3 = new IVector(this.step.getAssembler().getSizeOfXu());
 		IVector aux2 = new IVector(xp.getSize());
 		IVector aux3 = new IVector(unbalancedX.getSize());
 		aux2.scale(lambda, xp);

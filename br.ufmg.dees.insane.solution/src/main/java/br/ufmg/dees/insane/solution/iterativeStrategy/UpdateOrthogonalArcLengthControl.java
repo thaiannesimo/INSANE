@@ -53,12 +53,15 @@ public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
 	/** {@inheritDoc} */
 	
 	public double getCorrector() throws Exception {
-		this.setLambda(-this.getIncX().dot(this.getStep().getDxq()) / this.getIncX().dot(this.getStep().getDxp()));
-		IVector aux2 = new IVector(this.getStep().getAssembler().getSizeOfXu());
-		IVector aux3 = new IVector(this.getStep().getAssembler().getSizeOfXu());
-		aux2.scale(this.getLambda(), this.getStep().getDxp());
-		aux3.add(aux2, this.getStep().getDxq());
-		this.getIncX().add(this.getIncX(), aux3);    	
+		IVector xq = this.getStep().getDxq();
+		IVector xp = this.getStep().getDxp();
+		int n = xp.getSize();
+		this.setLambda(-this.getIncX().dot(xq) / this.getIncX().dot(xp));
+		IVector aux2 = new IVector(n);
+		IVector aux3 = new IVector(n);
+		aux2.scale(this.getLambda(), xp);
+		aux3.add(aux2, xq);
+		this.getIncX().add(this.getIncX(), aux3);
 		this.getStepIncX().add(this.getStep().getDx());
 		return this.getLambda();
 	}

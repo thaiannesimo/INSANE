@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /** 
  * A class defining a Standard Newton-Rapson.
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since March 2005, last modified November 2007
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
+ * @since March 2005, last modified July 2013
  */
 public class StandardNewtonRaphsonMls extends Observable implements Step, Cloneable, Serializable {
 
@@ -56,11 +56,6 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	private IVector initialX;
 	private IVector dxp;
 	private IVector dxq;
-//	private IVector dxMfree;
-//	private IVector xMfree;
-//	private IVector initialXMfree;
-//	private IVector dxpMfree;
-//	private IVector dxqMfree;
 	private IVector p;
 	private IVector r;
 	private IVector rPhysical;
@@ -129,16 +124,8 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
-		
-//		if (assembler instanceof MfreeAssembler) {
-//			dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-//			dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
-//			dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-//			dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
-//		} else {
-			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
-//		}
+		dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+		dxq = sel.croutSolver(this.cuu, q, lu, permutation);
 	}
 	
 	/** {@inheritDoc} */
@@ -152,17 +139,9 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-//		if (assembler instanceof MfreeAssembler) {
-//			IVector aux3 = new IVector(numEq);
-//			aux3.scale(lambda, dxpMfree);
-//			dxMfree.add(aux3, dxqMfree);
-//			xMfree.add(xMfree, dxMfree);
-//			assembler.setXu(xMfree);
-//		} else {
-			assembler.setXu(x);
-			((MfreeAssembler) assembler).setXu1(x);
-			((MfreeAssembler) assembler).setXu2(x);
-//		}
+		assembler.setXu(x);
+		((MfreeAssembler) assembler).setXu1(x);
+		((MfreeAssembler) assembler).setXu2(x);
 	}
 
 	/** {@inheritDoc} */
@@ -170,47 +149,17 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		return convResult;
 	}
 
-//	/** {@inheritDoc} */
-//	public void setConvergence() {
-//		Convergence conv = new Convergence(tolerance);
-//
-//		if (convType == FORCE) {
-//			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-//				convResult = conv.checkConvergence(qPhysical, rPhysical);
-//			} else {
-//				convResult = conv.checkConvergence(q, r);
-//			}
-//		} else if (convType == DISPLACEMENT) {
-//			convResult = conv.checkConvergence(dx, x);
-//		} else if (convType == BOTH) {
-//			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
-//		}
-//
-//		this.currentError = conv.getError();
-//	}
-
 	/** {@inheritDoc} */
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 
 		if (convType == FORCE) {
-			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-//				convResult = conv.checkConvergence(qPhysical, rPhysical);
-				convResult = conv.checkConvergence(q, r);
-			} else {
-				convResult = conv.checkConvergence(q, r);
-			}
+				convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r));
 		} else if (convType == DISPLACEMENT) {
-
-			IVector dx2 = this.dx;
-			IVector xu2 = assembler.getXu();
-			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dx2);
-			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(xu2);
-			convResult = conv.checkConvergence(dx2, xu2);
-
-			//convResult = conv.checkConvergence(dx, assembler.getXu());
+			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		} else if (convType == BOTH) {
-			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, assembler.getXu());
+			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r)) && 
+						 conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		}
 
 		this.currentError = conv.getError();
@@ -263,7 +212,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 * @return the dx
 	 */
 	public IVector getDx() {
-		return dx;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dx);
+		} else {
+			return dx;
+		}
 	}
 
 	/**
@@ -309,62 +262,48 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.dxq = dxq;
 	}
 
-//	/**
-//	 * @return the initialXMfree
-//	 */
-//	public IVector getInitialXMfree() {
-//		return initialXMfree;
-//	}
-//
-//	/**
-//	 * @param initialXMfree the initialXMfree to set
-//	 */
-//	public void setInitialXMfree(IVector initialXMfree) {
-//		this.initialXMfree = initialXMfree;
-//	}
-//	
-//	/**
-//	 * @return the xMfree
-//	 */
-//	public IVector getXMfree() {
-//		return xMfree;
-//	}
-//
-//	/**
-//	 * @param xMfree the xMfree to set
-//	 */
-//	public void setXMfree(IVector xMfree) {
-//		this.xMfree = xMfree;
-//	}
-//
-//	/**
-//	 * @return the dxpMfree
-//	 */
-//	public IVector getDxpMfree() {
-//		return dxpMfree;
-//	}
-//
-//	/**
-//	 * @param dxp the dxpMfree to set
-//	 */
-//	public void setDxpMfree(IVector dxp) {
-//		this.dxpMfree = dxp;
-//	}
-//	
-//	/**
-//	 * @return the dxqMfree
-//	 */
-//	public IVector getDxqMfree() {
-//		return dxqMfree;
-//	}
-//
-//	/**
-//	 * @param dxq the dxqMfree to set
-//	 */
-//	public void setDxqMfree(IVector dxq) {
-//		this.dxqMfree = dxq;
-//	}
+	/**
+	 * @return the fPhysical
+	 */
+	public IVector getFPhysical() {
+		return fPhysical;
+	}
 
+	/**
+	 * @param f the vector fPhysical to set
+	 */
+	public void setFPhysical(IVector f) {
+		this.fPhysical = f;
+	}
+
+	/**
+	 * @return the rPhysical
+	 */
+	public IVector getRPhysical() {
+		return rPhysical;
+	}
+
+	/**
+	 * @param f the vector rPhysical to set
+	 */
+	public void setRPhysical(IVector f) {
+		this.rPhysical = f;
+	}
+
+	/**
+	 * @return the qPhysical
+	 */
+	public IVector getQPhysical() {
+		return qPhysical;
+	}
+
+	/**
+	 * @param f the vector qPhysical to set
+	 */
+	public void setQPhysical(IVector f) {
+		this.qPhysical = f;
+	}
+	
 	/**
 	 * @return the p
 	 */
@@ -544,14 +483,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		this.qPhysical = new IVector(numEq);
-		this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(qPhysical);
 		if (assembler instanceof MfreeAssembler) {
-//			this.dxqMfree = new IVector(numEq);
-//			this.dxpMfree = new IVector(numEq);
-//			this.dxMfree = new IVector(numEq);
-//			this.xMfree = ((MfreeAssembler) this.assembler).getMfreeXu();
-//			this.initialXMfree = this.xMfree;
 			this.x = ((MfreeAssembler) this.assembler).getMfreeXu();
 		} else {
 			this.x = this.assembler.getXu();
@@ -575,16 +507,12 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
 
 		dxq.zero();
-//		dxqMfree.zero();
 		currentIteration = 1;
-//		double start = 0;
-//		double end = 0;
-//		double t1 = 0;
+
 		for (int j = 0; j < numMaxIterations; j++) {
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
-//			start = System.currentTimeMillis();
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
@@ -592,44 +520,23 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo cuu::assembler = " + (t1) + " ms.");
-			
-//			start = System.currentTimeMillis();
-//			this.getXP();
-//			this.getXQ();
+
 			this.setXPXQ();
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getXP e getXQ = " + (t1) + " ms.");
+
 			double lf;
-			
-//			start = System.currentTimeMillis();
 			if (currentIteration == 1) {
 				lf = is.getPredictor();
 			} else {
 				lf = is.getCorrector();
 			}
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getPredictor/Corrector = " + (t1) + " ms.");
 			
 			this.assignStepState(lf);
 			
-//			start = System.currentTimeMillis();
 			this.f = assembler.getFp();
 			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(f);
 			
-			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-				qPhysical.sub(rPhysical, this.fPhysical);
-			}
-			
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getFp() = " + (t1) + " ms.");
-			
 			q.sub(r, this.f);
+			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 			
 			setConvergence();
 			this.hasChanged();
@@ -640,9 +547,6 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
-				if (assembler instanceof MfreeAssembler) {
-//					this.initialXMfree = this.xMfree;
-				}
 				return;
 			}
 		}

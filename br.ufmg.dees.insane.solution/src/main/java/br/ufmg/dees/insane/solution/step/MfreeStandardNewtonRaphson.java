@@ -31,7 +31,6 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
-//import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -40,8 +39,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /** 
  * A class defining a Standard Newton-Rapson.
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since March 2005, last modified November 2007
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
+ * @since March 2005, last modified July 2013
  */
 public class MfreeStandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
@@ -71,9 +70,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	private IVector fPhysical;
 	private IVector q;
 	private IVector qPhysical;
-	//private IVector lambdaP;
-	//private IVector lambdaQ;
-	//private IMatrix g;
 	private double loadFactorTotal;
 	private double initialLoadFactor;
 	private int numEq;
@@ -133,14 +129,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
-
 		dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-		//this.lambdaP = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxpMfree);
-		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxpMfree);
 		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
 		dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-		//this.lambdaQ = ((MfreeAssembler) this.assembler).getNonPhysicalVector(this.dxqMfree);
-		//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxqMfree);
 		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
 	}
 
@@ -151,7 +142,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		aux1.scale(lambda, p);
 		r.add(r, aux1);
 		rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(r);
-
 		IVector aux2 = new IVector(numEq);
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
@@ -175,28 +165,12 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		Convergence conv = new Convergence(tolerance);
 
 		if (convType == FORCE) {
-			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-				convResult = conv.checkConvergence(qPhysical, rPhysical);
-//				convResult = conv.checkConvergence(q, r);
-//				IVector q2 = this.q;
-//				IVector r2 = this.r;
-//				((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(q2);
-//				((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(r2);
-//				convResult = conv.checkConvergence(q2, r2);
-			} else {
-				convResult = conv.checkConvergence(q, r);
-			}
+				convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r));
 		} else if (convType == DISPLACEMENT) {
-
-			IVector dx2 = this.dx;
-			IVector xu2 = assembler.getXu();
-			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dx2);
-			((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(xu2);
-			convResult = conv.checkConvergence(dx2, xu2);
-
-			//convResult = conv.checkConvergence(dx, assembler.getXu());
+			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		} else if (convType == BOTH) {
-			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, assembler.getXu());
+			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r)) && 
+						 conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		}
 
 		this.currentError = conv.getError();
@@ -249,7 +223,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 * @return the dx
 	 */
 	public IVector getDx() {
-		return dx;
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			return ((MfreeAssembler) this.assembler).getPhysicalVector(dx);
+		} else {
+			return dx;
+		}
 	}
 
 	/**
@@ -349,6 +327,48 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 */
 	public void setDxqMfree(IVector dxq) {
 		this.dxqMfree = dxq;
+	}
+
+	/**
+	 * @return the fPhysical
+	 */
+	public IVector getFPhysical() {
+		return fPhysical;
+	}
+
+	/**
+	 * @param f the vector fPhysical to set
+	 */
+	public void setFPhysical(IVector f) {
+		this.fPhysical = f;
+	}
+
+	/**
+	 * @return the rPhysical
+	 */
+	public IVector getRPhysical() {
+		return rPhysical;
+	}
+
+	/**
+	 * @param f the vector rPhysical to set
+	 */
+	public void setRPhysical(IVector f) {
+		this.rPhysical = f;
+	}
+
+	/**
+	 * @return the qPhysical
+	 */
+	public IVector getQPhysical() {
+		return qPhysical;
+	}
+
+	/**
+	 * @param f the vector qPhysical to set
+	 */
+	public void setQPhysical(IVector f) {
+		this.qPhysical = f;
 	}
 
 	/**
@@ -530,11 +550,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		this.qPhysical = new IVector(numEq);
-		this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(qPhysical);
-		//this.g = new IMatrix(((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda(), ((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
-		//this.lambdaP = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
-		//this.lambdaQ = new IVector(((MfreeAssembler) this.assembler).getSizeOfLambdaVector());
 		this.dxqMfree = new IVector(numEq);
 		this.dxpMfree = new IVector(numEq);
 		this.dxMfree = new IVector(numEq);
@@ -575,17 +590,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 				this.cuu = assembler.getIncrementalCuu();
 			}
 
-			//this.cuu.copySubMatrix(0, this.g.getNumRow(), this.g.getNumRow(), this.g.getNumCol(), 0, 0, this.g);
-
-			//			this.getXP();
-			//			this.getXQ();
 			this.setXPXQ();
-
-
-			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxpMfree);
-			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxqMfree);
-			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxp);
-			//((MfreeAssembler) this.assembler).clearNonPhysicalFromPhysicalVector(dxq);
 
 			double lf;
 			if (currentIteration == 1) {
@@ -594,19 +599,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 				lf = is.getCorrector();
 			}
 
-			//this.dxpMfree.add2(this.lambdaP, ((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda());
-			//this.dxqMfree.add2(this.lambdaQ, ((MfreeAssembler) this.assembler).getSizeOfXuMinusLambda());
-
-
-
 			this.assignStepState(lf);
 			this.f = assembler.getFp();
 			this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.f);
-
-//			if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-//				this.qPhysical.sub(this.rPhysical, this.fPhysical);
-//				//qPhysical.sub(this.g.mul(this.lambdaP.add2(this.lambdaQ)));
-//			}
 
 			this.q.sub(this.r, this.f);
 			this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);

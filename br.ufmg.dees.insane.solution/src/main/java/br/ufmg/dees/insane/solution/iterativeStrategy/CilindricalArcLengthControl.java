@@ -53,9 +53,12 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 	/** {@inheritDoc} */
 	
 	public double getCorrector() throws Exception {
-		IVector aux = new IVector(this.getStep().getAssembler().getSizeOfXu());
-		IVector incX1 = new IVector(this.getStep().getAssembler().getSizeOfXu());
-		IVector incX2 = new IVector(this.getStep().getAssembler().getSizeOfXu());
+		IVector xp = this.getStep().getDxp();
+		IVector unbalancedX = this.getStep().getDxq();
+		int n = xp.getSize();
+		IVector aux = new IVector(n);
+		IVector incX1 = new IVector(n);
+		IVector incX2 = new IVector(n);
 		double a, b, c;
 		double delta;
 		double r1;
@@ -63,8 +66,7 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 		double theta1, theta2;
 		double lr;
 		double d1, d2;
-		IVector xp = this.getStep().getDxp();
-		IVector unbalancedX = this.getStep().getDxq();
+
 		aux.add(this.getIncX(), this.getStep().getDxq());
 		a = xp.dot(xp);
 		b = 2 * aux.dot(xp);
@@ -96,8 +98,8 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
 				this.setLambda(r1);
 			}
 		}
-		IVector aux2 = new IVector(this.getStep().getAssembler().getSizeOfXu());
-		IVector aux3 = new IVector(this.getStep().getAssembler().getSizeOfXu());
+		IVector aux2 = new IVector(n);
+		IVector aux3 = new IVector(n);
 		aux2.scale(this.getLambda(), xp);
 		aux3.add(aux2, unbalancedX);
 		this.getIncX().add(this.getIncX(), aux3);
