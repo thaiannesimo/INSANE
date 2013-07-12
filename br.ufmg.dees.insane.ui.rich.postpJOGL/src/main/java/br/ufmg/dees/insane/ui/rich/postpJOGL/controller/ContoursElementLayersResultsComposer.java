@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class ContoursElementLayersResultsComposer implements Composable {
 
 	private IViewJOGL view;
-	public static final String CONTOURS_ELMENTS_RESULTS = "CONTOURS_ELMENTS_RESULTS";
+	public static final String CONTOURS_ELEMENTS_RESULTS = "CONTOURS_ELEMENTS_RESULTS";
 	private HalfEdgeDataStructure modelFemMesh;
 	private String key = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
@@ -172,7 +172,8 @@ public class ContoursElementLayersResultsComposer implements Composable {
 							HalfEdge he = loop.getHalfEdgeList().get(l);
 							if (he.getVertex().getValues().containsKey(key)) {
 								@SuppressWarnings("unchecked")
-								double value = (Double) ((ArrayList<Double>) layer.getValue(key)).get(j);
+								ArrayList<Double> auxList = (ArrayList<Double>) layer.getValue(key);
+								double value = (Double) auxList.get(l);
 								Vertex v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
@@ -364,7 +365,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return ContoursElementLayersResultsComposer.CONTOURS_ELMENTS_RESULTS;
+		return ContoursElementLayersResultsComposer.CONTOURS_ELEMENTS_RESULTS;
 	}
 
 	/** {@inheritDoc} */

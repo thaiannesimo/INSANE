@@ -1390,13 +1390,13 @@ public class FillHEDSFromElementsData {
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 
-					// ********************
-					// Read "<LayerList>"
-					// ********************
-					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
-					if (!(xmlElement == null)) {
-						FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, solid, verticesMap, xmlElement, ns);
-					}
+//					// ********************
+//					// Read "<LayerList>"
+//					// ********************
+//					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
+//					if (!(xmlElement == null)) {
+//						FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, solid, verticesMap, xmlElement, ns);
+//					}
 
 					//
 					//

@@ -55,18 +55,18 @@ public class FillHEDSFromElementLayersData {
 
 	/**
 	 * @param heModel the half edge data structure of mesh
-	 * @param elementLayersListElement xmlElement
-	 * @param ns namespace
-	 * @param solidParent solidParent.
 	 * @param verticesMap auxiliar map.
-	 * @throws Exception Exception The exception.
+	 * @param elementListElement element list
+	 * @param ns namespace
+	 * @throws Exception e
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, Solid solidParent, HashMap<String, Vertex> verticesMap, OMElement elementLayersListElement, String ns) throws Exception {
+	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns) throws Exception {
 		HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
-		LinkedList<Solid> solids = hemLayers.getSolidsList();
+	LinkedList<Solid> solids = hemLayers.getSolidsList();
 		LinkedList<Vertex> vertices = heModel.getVerticesList();
 		Solid solid;
+		Solid solidParent;
 		String label = "";
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
@@ -74,322 +74,329 @@ public class FillHEDSFromElementLayersData {
 		try {
 			String text;
 			OMElement xmlElement;
+			
+			// Read "<ElementList ...>"
+			if (!(elementListElement == null)) {
 
-			// Read "<LayerList ...>"
-			if (!(elementLayersListElement == null)) {
+				Iterator<OMElement> elementListIter = elementListElement.getChildElements();
+				while (elementListIter.hasNext()) {
+					OMElement elementNode = elementListIter.next();
+					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
+					solidParent = heModel.getSolid(label);
+					OMElement elementLayersListElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
+					if (!(elementLayersListElement == null)) {
 
-				Iterator<OMElement> layerListIter = elementLayersListElement.getChildElements();
-				while (layerListIter.hasNext()) {
-					OMElement elementLayerNode = layerListIter.next();
-					label = elementLayerNode.getAttributeValue(new QName(null, "label")).trim();
+						Iterator<OMElement> layerListIter = elementLayersListElement.getChildElements();
+						while (layerListIter.hasNext()) {
+							OMElement elementLayerNode = layerListIter.next();
+							label = elementLayerNode.getAttributeValue(new QName(null, "label")).trim();
 
-					// Read "<Incidence ...>"
-					incidence = new ArrayList<String>();
-					xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Incidence"));
-					if (!(xmlElement == null)) {
-						text = xmlElement.getText().trim();
-						StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-						while (stk.hasMoreTokens()) {
-							incidence.add(stk.nextToken().trim());
-						}
-					} // end of Read "<Incidence ...>"
+							// Read "<Incidence ...>"
+							incidence = new ArrayList<String>();
+							xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Incidence"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								while (stk.hasMoreTokens()) {
+									incidence.add(stk.nextToken().trim());
+								}
+							} // end of Read "<Incidence ...>"
 
-					// read each Element
-					solid = new Solid(label);
-					if (!(elementLayerNode == null) && (elementLayerNode.getLocalName().trim().equals("Layer"))) {
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Shape"));
-						text = xmlElement.getText().trim();
-												
-						if (text.equals("L2")) {
-							solid.setValue("Shape", "L2");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(hemLayers, vList, label, solid);
-						} else if (text.equals("L3")) {
-							solid.setValue("Shape", "L3");
-							
-							verticesMap.get(incidence.get(0)).getFacesID().add(label);
-							verticesMap.get(incidence.get(1)).getFacesID().add(label);
-							verticesMap.get(incidence.get(2)).getFacesID().add(label);
+							// read each Element
+							solid = new Solid(label);
+							if (!(elementLayerNode == null) && (elementLayerNode.getLocalName().trim().equals("Layer"))) {
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Shape"));
+								text = xmlElement.getText().trim();
 
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(hemLayers, vList, label, solid);
+								if (text.equals("L2")) {
+									solid.setValue("Shape", "L2");
+									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									for (int i = 0; i < incidence.size(); i++) {
+										Vertex v = verticesMap.get(incidence.get(i));
+										v.getFacesID().add(label);
+										vList.add(v);
+									}
+									createFace(hemLayers, vList, label, solid);
+								} else if (text.equals("L3")) {
+									solid.setValue("Shape", "L3");
 
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(hemLayers, vList, label, solid);
-							
-						} else if (text.equals("L4")) {
-							solid.setValue("Shape", "L4");
-							verticesMap.get(incidence.get(0)).getFacesID().add(label);
-							verticesMap.get(incidence.get(1)).getFacesID().add(label);
-							verticesMap.get(incidence.get(2)).getFacesID().add(label);
-							verticesMap.get(incidence.get(3)).getFacesID().add(label);
+									verticesMap.get(incidence.get(0)).getFacesID().add(label);
+									verticesMap.get(incidence.get(1)).getFacesID().add(label);
+									verticesMap.get(incidence.get(2)).getFacesID().add(label);
 
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(hemLayers, vList, label, solid);
+									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									vList.add(verticesMap.get(incidence.get(0)));
+									vList.add(verticesMap.get(incidence.get(1)));
+									createFace(hemLayers, vList, label, solid);
 
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							createFace(hemLayers, vList, label, solid);
-						
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(hemLayers, vList, label, solid);
-						} else {
-							throw new Exception("Invalid Element Class");
-						}
+									vList = new LinkedList<Vertex>();
+									vList.add(verticesMap.get(incidence.get(1)));
+									vList.add(verticesMap.get(incidence.get(2)));
+									createFace(hemLayers, vList, label, solid);
 
-						// Read "<IntegrationOrder>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							StringTokenizer stk = new StringTokenizer(text, " ");
-							int[] io = new int[stk.countTokens()];
-							int i = 0;
-							while (stk.hasMoreTokens()) {
-								io[i] = Integer.parseInt(stk.nextToken());
-								i++;
-							}
-							solid.setValue("IntegrationOrder" + "-" + label, io);
-						} // end of Read "<IntegrationOrder>"
+								} else if (text.equals("L4")) {
+									solid.setValue("Shape", "L4");
+									verticesMap.get(incidence.get(0)).getFacesID().add(label);
+									verticesMap.get(incidence.get(1)).getFacesID().add(label);
+									verticesMap.get(incidence.get(2)).getFacesID().add(label);
+									verticesMap.get(incidence.get(3)).getFacesID().add(label);
 
-						// Read "<ConstitutiveModel>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							solid.setValue("ConstitutiveModel", text);
-						} // end of Read "<ConstitutiveModel>"
-						
-						// Read "<AnalysisModel ...>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							solid.setValue("AnalysisModel", text);
-						} // end of Read "<AnalysisModel>"
-						
-						// Read "<BondConstitutiveModel>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							solid.setValue("BondConstitutiveModel", text);
-						} // end of Read "<BondConstitutiveModel>"
+									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									vList.add(verticesMap.get(incidence.get(0)));
+									vList.add(verticesMap.get(incidence.get(1)));
+									createFace(hemLayers, vList, label, solid);
 
-						// Read "<BondAnalysisModel ...>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							solid.setValue("BondAnalysisModel", text);
-						} // end of Read "<BondAnalysisModel>"
+									vList = new LinkedList<Vertex>();
+									vList.add(verticesMap.get(incidence.get(1)));
+									vList.add(verticesMap.get(incidence.get(2)));
+									createFace(hemLayers, vList, label, solid);
 
-						intVar = new StringPointValues();
-						intDualVar = new StringPointValues();
+									vList = new LinkedList<Vertex>();
+									vList.add(verticesMap.get(incidence.get(2)));
+									vList.add(verticesMap.get(incidence.get(3)));
+									createFace(hemLayers, vList, label, solid);
+								} else {
+									throw new Exception("Invalid Element Class");
+								}
 
-						// Read <LayerInternalValues>
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerInternalValues"));
-						if (!(xmlElement == null)) {
-							Iterator<OMElement> elmLayerIntValIter = xmlElement.getChildElements();
-							while (elmLayerIntValIter.hasNext()) {
-								OMElement elmIntVal = elmLayerIntValIter.next();
-
-								// Read <IntVarLabels>
-								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
-									text = elmIntVal.getText().trim();
+								// Read "<IntegrationOrder>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										intVar.addPointValue(stk.nextToken());
+									int[] io = new int[stk.countTokens()];
+									int i = 0;
+									while (stk.hasMoreTokens()) {
+										io[i] = Integer.parseInt(stk.nextToken());
+										i++;
 									}
-								} // End of <IntVarLabels>
+									solid.setValue("IntegrationOrder" + "-" + label, io);
+								} // end of Read "<IntegrationOrder>"
 
-								// Read <IntVarLabels>
-								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
-									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										intDualVar.addPointValue(stk.nextToken());
-									}
-								} // End of <IntVarLabels>
+								// Read "<ConstitutiveModel>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									solid.setValue("ConstitutiveModel", text);
+								} // end of Read "<ConstitutiveModel>"
 
-							}
-						}
+								// Read "<AnalysisModel ...>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									solid.setValue("AnalysisModel", text);
+								} // end of Read "<AnalysisModel>"
 
-						// Read <ElementNodeValues>
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElementLayerNodeValues"));
-						if (!(xmlElement == null)) {
-							Iterator<OMElement> elmNodeValIter = xmlElement.getChildElements();
-							while (elmNodeValIter.hasNext()) {
-								OMElement elmNodeVal = elmNodeValIter.next();
+								// Read "<BondConstitutiveModel>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									solid.setValue("BondConstitutiveModel", text);
+								} // end of Read "<BondConstitutiveModel>"
 
-								// Read <ElmNode>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmLayerNode"))) {
-									Iterator<OMElement> elmNodeIter = elmNodeVal.getChildElements();
-									String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
+								// Read "<BondAnalysisModel ...>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "BondAnalysisModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									solid.setValue("BondAnalysisModel", text);
+								} // end of Read "<BondAnalysisModel>"
 
-									Vertex v = verticesMap.get(nodeID);
+								intVar = new StringPointValues();
+								intDualVar = new StringPointValues();
 
-									if (v.getValues().containsKey("cont")) {
-										int value = (Integer) v.getValue("cont") + 1;
-										v.getValues().put("cont", value);
-									} else {
-										v.getValues().put("cont", 1);
-									}
+								// Read <LayerInternalValues>
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerInternalValues"));
+								if (!(xmlElement == null)) {
+									Iterator<OMElement> elmLayerIntValIter = xmlElement.getChildElements();
+									while (elmLayerIntValIter.hasNext()) {
+										OMElement elmIntVal = elmLayerIntValIter.next();
 
-									while (elmNodeIter.hasNext()) {
-										OMElement elmNode = elmNodeIter.next();
-										// Read <NodalStrains>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Strains"))) {
-											text = elmNode.getText().trim();
+										// Read <IntVarLabels>
+										if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
+											text = elmIntVal.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
-												String key = intVar.getPointValue(i);
-												double token = Double.parseDouble(stk.nextToken());
-												if (v.getValues().containsKey(key)) {
-													double value = (Double) v.getValue(key) + token;
-													v.setValue(key, value);
-												} else {
-													double value = token;
-													v.setValue(key, value);
-												}
-
-												if (solid.getValues().containsKey(key)) {
-													double value = token;
-													ArrayList<Double> elmIntVar = (ArrayList<Double>) solid.getValue(key);
-													elmIntVar.add(value);
-													solid.setValue(key, elmIntVar);
-												} else {
-													double value = token;
-													ArrayList<Double> elmIntVar = new ArrayList<Double>();
-													elmIntVar.add(value);
-													solid.setValue(key, elmIntVar);
-												}
-
+												intVar.addPointValue(stk.nextToken());
 											}
-										} // End of <NodalGeneralizedStrains>
+										} // End of <IntVarLabels>
 
-										// Read <NodalStresses>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Stress"))) {
-											text = elmNode.getText().trim();
+										// Read <IntVarLabels>
+										if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
+											text = elmIntVal.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
-												String key = intDualVar.getPointValue(i);
-												double token = Double.parseDouble(stk.nextToken());
-
-												if (v.getValues().containsKey(key)) {
-													double value = (Double) v.getValue(key) + token;
-													v.setValue(key, value);
-												} else {
-													double value = token;
-													v.setValue(key, value);
-												}
-
-												if (solid.getValues().containsKey(key)) {
-													double value = token;
-													ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
-													elmDualIntVar.add(value);
-													solid.setValue(key, elmDualIntVar);
-												} else {
-													double value = token;
-													ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
-													elmDualIntVar.add(value);
-													solid.setValue(key, elmDualIntVar);
-												}
-
+												intDualVar.addPointValue(stk.nextToken());
 											}
-										} // End of <NodalStresses>
+										} // End of <IntVarLabels>
 
 									}
-								} // End of <ElmNode>
+								}
 
+								// Read <ElementNodeValues>
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElementLayerNodeValues"));
+								if (!(xmlElement == null)) {
+									Iterator<OMElement> elmNodeValIter = xmlElement.getChildElements();
+									while (elmNodeValIter.hasNext()) {
+										OMElement elmNodeVal = elmNodeValIter.next();
 
-							}
-						} // end of Read "<ElementNodeValues>"
+										// Read <ElmNode>
+										if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmLayerNode"))) {
+											Iterator<OMElement> elmNodeIter = elmNodeVal.getChildElements();
+											String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
 
-						// Read "<LayerDegenerations>"
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerDegenerations"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							solid.setValue("LayerDegenerations", text);
-						} // end of Read "<LayerDegenerations>"
+											Vertex v = verticesMap.get(nodeID);
 
-						// Read <ElmLayersDegenerationList>
-						LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
-						xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElmLayersDegenerationList"));
-						if (!(xmlElement == null)) {
-							Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
-
-							while (elmDGIter.hasNext()) {
-								OMElement elmDGVal = elmDGIter.next();
-
-								Vertex gaussPoint = new Vertex();
-								// Read <layerDegeneration>
-								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("layerDegeneration"))) {
-									Iterator<OMElement> dgIter = elmDGVal.getChildElements();
-
-									String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
-									gaussPoint.setId(gpID);
-									while (dgIter.hasNext()) {
-										OMElement dgValue = dgIter.next();
-
-										// Read <IPCoord>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("IPCoord"))) {
-											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
-											double x = Double.parseDouble(stk.nextToken());
-											double y = Double.parseDouble(stk.nextToken());
-											double z = Double.parseDouble(stk.nextToken());
-											IPoint3d ipCoord = new IPoint3d(x, y, z);
-											gaussPoint.setCoords(ipCoord);
-										} // End of <IPCoord>
-
-										// Read <GeneralizedStrains>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStrain"))) {
-											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
-											int tokens = stk.countTokens();
-											for (int i = 0; i < tokens; i++) {
-												gaussPoint.setValue(intVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
+											if (v.getValues().containsKey("cont")) {
+												int value = (Integer) v.getValue("cont") + 1;
+												v.getValues().put("cont", value);
+											} else {
+												v.getValues().put("cont", 1);
 											}
-										} // End of <GeneralizedStrains>
 
-										// Read <GeneralizedStresses>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStress"))) {
-											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
-											int tokens = stk.countTokens();
-											for (int i = 0; i < tokens; i++) {
-												gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
+											while (elmNodeIter.hasNext()) {
+												OMElement elmNode = elmNodeIter.next();
+												// Read <NodalStrains>
+												if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Strains"))) {
+													text = elmNode.getText().trim();
+													StringTokenizer stk = new StringTokenizer(text, " ");
+													int cont = stk.countTokens();
+													for (int i = 0; i < cont; i++) {
+														String key = intVar.getPointValue(i);
+														double token = Double.parseDouble(stk.nextToken());
+														if (v.getValues().containsKey(key)) {
+															double value = (Double) v.getValue(key) + token;
+															v.setValue(key, value);
+														} else {
+															double value = token;
+															v.setValue(key, value);
+														}
+
+														if (solid.getValues().containsKey(key)) {
+															double value = token;
+															ArrayList<Double> elmIntVar = (ArrayList<Double>) solid.getValue(key);
+															elmIntVar.add(value);
+															solid.setValue(key, elmIntVar);
+														} else {
+															double value = token;
+															ArrayList<Double> elmIntVar = new ArrayList<Double>();
+															elmIntVar.add(value);
+															solid.setValue(key, elmIntVar);
+														}
+
+													}
+												} // End of
+													// <NodalGeneralizedStrains>
+
+												// Read <NodalStresses>
+												if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + "Stress"))) {
+													text = elmNode.getText().trim();
+													StringTokenizer stk = new StringTokenizer(text, " ");
+													int cont = stk.countTokens();
+													for (int i = 0; i < cont; i++) {
+														String key = intDualVar.getPointValue(i);
+														double token = Double.parseDouble(stk.nextToken());
+
+														if (v.getValues().containsKey(key)) {
+															double value = (Double) v.getValue(key) + token;
+															v.setValue(key, value);
+														} else {
+															double value = token;
+															v.setValue(key, value);
+														}
+
+														if (solid.getValues().containsKey(key)) {
+															double value = token;
+															ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
+															elmDualIntVar.add(value);
+															solid.setValue(key, elmDualIntVar);
+														} else {
+															double value = token;
+															ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+															elmDualIntVar.add(value);
+															solid.setValue(key, elmDualIntVar);
+														}
+
+													}
+												} // End of <NodalStresses>
+
 											}
-										} // End of <GeneralizedStresses>
+										} // End of <ElmNode>
+
 									}
-								} // End of <ElmDegeneration>
-								gaussPoints.add(gaussPoint);
-							}
+								} // end of Read "<ElementNodeValues>"
+
+								// Read "<LayerDegenerations>"
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "LayerDegenerations"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									solid.setValue("LayerDegenerations", text);
+								} // end of Read "<LayerDegenerations>"
+
+								// Read <ElmLayersDegenerationList>
+								LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
+								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElmLayersDegenerationList"));
+								if (!(xmlElement == null)) {
+									Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
+
+									while (elmDGIter.hasNext()) {
+										OMElement elmDGVal = elmDGIter.next();
+
+										Vertex gaussPoint = new Vertex();
+										// Read <layerDegeneration>
+										if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("layerDegeneration"))) {
+											Iterator<OMElement> dgIter = elmDGVal.getChildElements();
+
+											String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
+											gaussPoint.setId(gpID);
+											while (dgIter.hasNext()) {
+												OMElement dgValue = dgIter.next();
+
+												// Read <IPCoord>
+												if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("IPCoord"))) {
+													text = dgValue.getText().trim();
+													StringTokenizer stk = new StringTokenizer(text, " ");
+													double x = Double.parseDouble(stk.nextToken());
+													double y = Double.parseDouble(stk.nextToken());
+													double z = Double.parseDouble(stk.nextToken());
+													IPoint3d ipCoord = new IPoint3d(x, y, z);
+													gaussPoint.setCoords(ipCoord);
+												} // End of <IPCoord>
+
+												// Read <GeneralizedStrains>
+												if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStrain"))) {
+													text = dgValue.getText().trim();
+													StringTokenizer stk = new StringTokenizer(text, " ");
+													int tokens = stk.countTokens();
+													for (int i = 0; i < tokens; i++) {
+														gaussPoint.setValue(intVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
+													}
+												} // End of <GeneralizedStrains>
+
+												// Read <GeneralizedStresses>
+												if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("LayerStress"))) {
+													text = dgValue.getText().trim();
+													StringTokenizer stk = new StringTokenizer(text, " ");
+													int tokens = stk.countTokens();
+													for (int i = 0; i < tokens; i++) {
+														gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
+													}
+												} // End of
+													// <GeneralizedStresses>
+											}
+										} // End of <ElmDegeneration>
+										gaussPoints.add(gaussPoint);
+									}
+								}
+								solid.getValues().put("DegenerationsPoints", gaussPoints);
+							} // end of each Element
+							solids.add(solid);
 						}
-						solid.getValues().put("DegenerationsPoints", gaussPoints);
-					} // end of each Element
-
-					solids.add(solid);
-
-				} // end of while (ElementListIter.hasNext())
-
-				hemLayers.setSolidsList(solids);
-
-				solidParent.setValue("LayersList", hemLayers);
+						hemLayers.setSolidsList(solids);
+						solidParent.setValue("LayersList", hemLayers);
+					}
+				}
 
 				for (int i = 0; i < vertices.size(); i++) {
 					Vertex v = vertices.get(i);

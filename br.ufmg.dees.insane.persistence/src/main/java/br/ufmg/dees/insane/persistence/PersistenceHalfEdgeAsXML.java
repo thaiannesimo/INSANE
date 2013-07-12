@@ -142,6 +142,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		// Read "<ElementList ...>"
 		OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
 		FillHEDSFromElementsData.fillElementsListFromFile(heModel, verticesMap, elementListElement, ns);
+		
+		FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, verticesMap, elementListElement, ns);
 
 		FillHEDSFromLoadingsData.fillLoadingsFromFile(heModel, root, ns);
 	}
