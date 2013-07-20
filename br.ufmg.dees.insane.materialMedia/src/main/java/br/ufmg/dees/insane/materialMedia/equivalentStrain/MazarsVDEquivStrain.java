@@ -37,9 +37,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 10/01/2013, last modified January 2012
+ * @version 12/06/2013, last modified July 2013
  */
-public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable { // Mudar para MazarsCabotVDEquivStrain
 
 	private static final long serialVersionUID = 1L;
 
@@ -55,13 +55,23 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(IVector splitStrain, Material mat) {
 		double eV = splitStrain.getElement(0);
-		double aux0 = (27.0 * eV * eV);
+		double aux0 = 0.0;
+		double aux1 = 0.0;
+		if (eV > this.zero) {
+			aux0 = (27.0 * eV * eV);			
+		} else {
+			aux0 = 0.0;			
+		}
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
-		double aux1 = (6.0 * tEd);
+		if (tEd > this.zero) {
+			aux1 = (6.0 * tEd);
+		} else {
+			aux1 = 0.0;
+		}
 		double aux2 = Math.sqrt(aux0 + aux1);
 		return aux2;
 	}
@@ -70,12 +80,12 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
 		double eV = splitStrain.getElement(0);
 		double aux2 = 0.0;
-		if (Math.abs(eV) < this.zero) {
-			aux2 = 0.0;
-		} else {
+		if (eV > this.zero) {
 			double aux0 = (27.0 * eV);
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
 			aux2 = aux0 / aux1;
+		} else {
+			aux2 = 0.0;
 		}
 		return aux2;
 	}
@@ -88,12 +98,12 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		eD.setValue(3, splitStrain.getElement(3));
 		double tEd = (eD.pDOTp(eD)).getValue();
 		Tensor aux2 = new Tensor(1);
-		if (Math.abs(tEd) < this.zero) {
-			aux2.setZero();
-		} else {
+		if (tEd > this.zero) {
 			Tensor aux0 = eD.scale(6.0);
 			double aux1 = this.getEquivalentStrain(splitStrain, mat);
 			aux2 = aux0.scale(1.0 / aux1);
+		} else {
+			aux2.setZero();
 		}
 		return aux2;
 	}
