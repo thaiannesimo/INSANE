@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
-import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
+import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysisModel.EmbeddedBond;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
-import br.ufmg.dees.insane.model.femModel.element.ReinforcedPlaneElement;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
@@ -49,7 +49,7 @@ import junit.framework.TestCase;
  */
 public class EmbeddedReinforcementTest extends TestCase {
 		
-	    private ReinforcedPlaneElement element;
+	    private ReinforcedElement element;
 		private Shape concreteShape;
 		private Shape stellShape;
 		private Node n1;
@@ -64,7 +64,7 @@ public class EmbeddedReinforcementTest extends TestCase {
 		private Node n10;
 		private Node n11;
 		private EmbeddedBond bondAnalModel;
-		private CompositeQuadrilateral globalAnalysisModel;
+		private CompositeReinforcedConcrete globalAnalysisModel;
 		private Line_2D stellAnalModel;
 		private PlaneStress concreteAnalModel;
 		private LinearElasticIsotropic bondMaterial;
@@ -83,7 +83,7 @@ public class EmbeddedReinforcementTest extends TestCase {
 		protected void setUp() {
 
 			problemDrive = new EmbeddedReinforcement();
-			element = new ReinforcedPlaneElement();
+			element = new ReinforcedElement();
 			layer = new ReinforcedLayer();
 
 			bondConstModel = new LinearElasticConstModel();
@@ -105,7 +105,7 @@ public class EmbeddedReinforcementTest extends TestCase {
 			element.setConstitutiveModel(concreteConstModel);
 			concreteShape = new Q8();
 			element.setShape(concreteShape);
-			globalAnalysisModel = new CompositeQuadrilateral();
+			globalAnalysisModel = new CompositeReinforcedConcrete();
 			concreteAnalModel = new PlaneStress();
 			globalAnalysisModel.setParentAnalysisModel(concreteAnalModel);
 			element.setAnalysisModel(globalAnalysisModel);

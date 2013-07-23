@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class CompositeQuadrilateralTest extends TestCase {
 
-	private CompositeQuadrilateral analysisModel;
+	private CompositeReinforcedConcrete analysisModel;
 	private IVector nL;
 	private IMatrix cNparent;
 	private IMatrix cNlayer;
@@ -48,7 +48,7 @@ public class CompositeQuadrilateralTest extends TestCase {
 	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
-		analysisModel = new CompositeQuadrilateral();
+		analysisModel = new CompositeReinforcedConcrete();
 
 		cNparent = new IMatrix(8, 2);
 		cNparent.setZero();

@@ -59,7 +59,8 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.CompositeQuadrilateral;
+import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -177,7 +178,7 @@ import br.ufmg.dees.insane.model.femModel.element.Layer;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
-import br.ufmg.dees.insane.model.femModel.element.ReinforcedPlaneElement;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
@@ -3973,8 +3974,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							String anlModel;
-							if (model.getGlobalAnalysisModel() instanceof CompositeQuadrilateral) {
-								anlModel = ((CompositeQuadrilateral) model.getGlobalAnalysisModel()).getParentAnalysisModel().getLabel();
+							if (model.getGlobalAnalysisModel() instanceof CompositeReinforcedConcrete) {
+								anlModel = ((CompositeReinforcedConcrete) model.getGlobalAnalysisModel()).getParentAnalysisModel().getLabel();
 							} else {
 								anlModel = model.getGlobalAnalysisModel().getLabel();
 							}
@@ -4120,7 +4121,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									((ReinforcedLayer) layer).setBondAnalysisModel(model.getAnalysisModel(text));
 								} // end of read "<LayerAnalysisModel...>"
 
-								((ReinforcedPlaneElement) elm).addLayer(layer);
+								((ReinforcedElement) elm).addLayer(layer);
 																				
 							}
 						}
@@ -8671,8 +8672,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				String[] labels;
 				
 				if (elm instanceof CompositeElement) {
-					labels = ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getInternalVariablesLabels();
-					for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+					labels = ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getInternalVariablesLabels();
+					for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 						elmIntVarLabels.addChild(fac.createOMText(labels[i]));
 						if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
 							elmIntVarLabels.addChild(fac.createOMText(" "));
@@ -8694,10 +8695,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", "http://www.dees.ufmg.br", null);
 				if (elm instanceof CompositeElement) {
 					
-					String[] labels2 = ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getDualInternalVariablesLabels();
-					for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+					String[] labels2 = ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getDualInternalVariablesLabels();
+					for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 						dualIntVarLabels.addChild(fac.createOMText(labels2[i]));
-						if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+						if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
 							dualIntVarLabels.addChild(fac.createOMText(" "));
 						}
 					}					
@@ -8763,7 +8764,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					} else {
 						int nRows;
 						if (elm instanceof CompositeElement) {
-							nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
+							nRows = ((CompositAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel().getNumberOfInternalVariables();
 						} else {
 							nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
 						}
@@ -8817,9 +8818,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							IVector var = intVar.getColumn(cont);
 							if (elm instanceof CompositeElement) {
 
-								for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+								for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 									elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(var.getElement(i)))));
-									if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 										elmNodalStrain.addChild(fac.createOMText(" "));
 									}
 								}
@@ -8841,9 +8842,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							fmt.applyPattern("0.000000000E00"); // rps
 							IVector dvar = intDualVar.getColumn(cont);
 							if (elm instanceof CompositeElement) {
-								for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+								for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 									elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(dvar.getElement(i)))));
-									if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 										elmNodalStress.addChild(fac.createOMText(" "));
 									}
 								}
@@ -8884,7 +8885,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							for (int i = 0; i < cVar.getSize(); i++) {
 								elmNodalConstVar.addChild(fac.createOMText(String.valueOf(fmt.format(cVar.getElement(i)))));
 								if (elm instanceof CompositeElement) {
-									if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								} else {
@@ -9006,9 +9007,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									fmt.applyPattern("0.000000000E00");
 									IVector intvar = elm.getPointInternalVariables(dg);
 									if (elm instanceof CompositeElement) {
-										for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+										for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 											elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
-											if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+											if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 												elmSectionStrain.addChild(fac.createOMText(" "));
 											}
 										}
@@ -9027,9 +9028,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									fmt.applyPattern("0.000000000E00");
 									IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 									if (elm instanceof CompositeElement) {
-										for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+										for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 											elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
-											if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+											if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
 												elmSectionStress.addChild(fac.createOMText(" "));
 											}
 										}
@@ -9121,9 +9122,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										IVector intvar = elm.getPointInternalVariables(dg);
 										
 										if (elm instanceof CompositeElement) {
-											for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+											for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 												elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
-												if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+												if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 													elmSectionStrain.addChild(fac.createOMText(" "));
 												}
 											}
@@ -9145,9 +9146,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
 										if (elm instanceof CompositeElement) {
 
-											for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+											for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 												elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualIntVar.getElement(i)))));
-												if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+												if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
 													elmSectionStress.addChild(fac.createOMText(" "));
 												}
 											}
@@ -9188,9 +9189,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										fmt.applyPattern("0.000000000E00"); // rps
 										IVector intvar = elm.getPointInternalVariables(dg);
 										if (elm instanceof CompositeElement) {
-											for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
+											for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables(); i++) {
 												elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(intvar.getElement(i)))));
-												if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+												if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 													elmSectionStrain.addChild(fac.createOMText(" "));
 												}
 											}
@@ -9212,9 +9213,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										fmt.applyPattern("0.000000000E00"); // rps
 										IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 										if (elm instanceof CompositeElement) {
-											for (int i = 0; i < ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+											for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 												elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(dualintvar.getElement(i)))));
-												if (i != ((CompositeQuadrilateral) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+												if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfDualInternalVariables() - 1) {
 													elmSectionStress.addChild(fac.createOMText(" "));
 												}
 											}
@@ -9246,7 +9247,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					OMElement elmElementLayerList = fac.createOMElement("LayerList", "http://www.dees.ufmg.br", null);
 					ListIterator<Layer> layers = ((CompositeElement) elm).getLayers().listIterator();
 					while (layers.hasNext()) {
-						Layer layer = (Layer) layers.next();
+						ReinforcedLayer layer = (ReinforcedLayer) layers.next();
 						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
 						elmElementLayer.addAttribute("class", "" + layer.getClass().getSimpleName(), null);
 						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
@@ -9332,10 +9333,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						
 						enIter = layer.getIncidence().iterator();
 						cont = 0;
-						intDualVarL = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfLayer(id);
-						intDualVarB = ((ReinforcedPlaneElement) elm).getNodalPointDualInternalVariablesOfBond(id);
-						intVarL = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfLayer(id);
-						intVarB = ((ReinforcedPlaneElement) elm).getNodalPointInternalVariablesOfBond(id);
+						intDualVarL = ((ReinforcedElement) elm).getNodalPointDualInternalVariablesOfLayer(id);
+						intDualVarB = ((ReinforcedElement) elm).getNodalPointDualInternalVariablesOfBond(id);
+						intVarL = ((ReinforcedElement) elm).getNodalPointInternalVariablesOfLayer(id);
+						intVarB = ((ReinforcedElement) elm).getNodalPointInternalVariablesOfBond(id);
 						
 						while (enIter.hasNext()) {
 							
@@ -9353,7 +9354,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elmNode.addChild(elmNodalStrains);
 							
 
-							// Creating elements "NodalGeneralizedStrains"
+							// Creating elements "NodalGeneralizedStress"
 							OMElement elmNodalStress = fac.createOMElement("Nodal" + "Stress", "http://www.dees.ufmg.br", null);
 							fmt.applyPattern("0.000000000E00"); // rps
 							elmNodalStress.addChild(fac.createOMText(String.valueOf(fmt.format(intDualVarL.getElement(0, cont)))));
@@ -9370,9 +9371,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						// Creating element "ElmLayersDegenerationList"
 						OMElement elmElmDegenerationList = fac.createOMElement("ElmLayerDegenerationList", "http://www.dees.ufmg.br", null);
 						Iterator<Degeneration> layerDeg = layer.getDegenerations().listIterator();
-
-						while (layerDeg.hasNext()) {
+						
+						Iterator<Degeneration> bondDeg = layer.getBondDegenerations().listIterator();
+							while (layerDeg.hasNext()) {
 							Degeneration lDg = (Degeneration) layerDeg.next();
+							Degeneration bDg = (Degeneration) bondDeg.next();
 							
 							OMElement elmElmDegeneration = fac.createOMElement("layerDegeneration", "http://www.dees.ufmg.br", null);
 							elmElmDegeneration.addAttribute("label", "" + lDg.getLabel(), null);
@@ -9381,7 +9384,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							// Creating elements "IPCoord"
 							OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
 							fmt.applyPattern("0.000E00");
-							IVector ipCoords = elm.getCartesianPointCoords(lDg.getRepresentation().getNaturalcoords().toDouble());
+							IVector ipCoords = layer.getCartesianPointCoords(lDg.getRepresentation().getNaturalcoords().toDouble()); 
 							for (int i = 0; i < ipCoords.getSize(); i++) {
 								elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
 								if (i != ipCoords.getSize() - 1) {
@@ -9393,16 +9396,16 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							// Creating elements "GeneralizedStrains"
 							OMElement elmSectionStrain = fac.createOMElement("LayerStrains", "http://www.dees.ufmg.br", null);
 							fmt.applyPattern("0.000000000E00");
-							IVector layerIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
-							IVector bondIntvar = ((ReinforcedPlaneElement) elm).getPointInternalVariablesOfLayer(lDg, id);
+							IVector layerIntvar = ((ReinforcedElement) elm).getPointInternalVariablesOfLayer(lDg, id);
+							IVector bondIntvar = ((ReinforcedElement) elm).getPointInternalVariablesOfBond(bDg, id);
 							elmSectionStrain.addChild(fac.createOMText(String.valueOf(fmt.format(layerIntvar.getElement(0)))));
 							elmSectionStrain.addChild(fac.createOMText(" "));
 							elmSectionStrain.addChild(fac.createOMText(String.valueOf(bondIntvar.getElement(0))));							
 							elmElmDegeneration.addChild(elmSectionStrain);
 							
 							OMElement elmSectionStress = fac.createOMElement("LayerStresses", "http://www.dees.ufmg.br", null);
-							IVector layerDualIntvar = ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
-							IVector bondDualIntvar =  ((ReinforcedPlaneElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
+							IVector layerDualIntvar = ((ReinforcedElement) elm).getPointDualInternalVariablesOfLayer(lDg, id);
+							IVector bondDualIntvar =  ((ReinforcedElement) elm).getPointDualInternalVariablesOfBond(bDg, id);
 							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(layerDualIntvar.getElement(0)))));
 							elmSectionStress.addChild(fac.createOMText(" "));
 							elmSectionStress.addChild(fac.createOMText(String.valueOf(fmt.format(bondDualIntvar.getElement(0)))));
@@ -9420,37 +9423,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					}
 					elmElement.addChild(elmElementLayerList);
 				}
-				
-//				if (!(elm instanceof ReinforcedPlaneElement)) {
-//
-//					double[] coord = new double[3];
-//
-//					coord[0] = -0.774596669241483;
-//					coord[1] = 0;
-//
-//					System.out.println(elm.getLabel());
-//					System.out.println("Deforma��o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-//					System.out.println("Tens�o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-//					System.out.println("");
-//
-//					coord[0] = 0;
-//					coord[1] = 0;
-//
-//					System.out.println("Deforma��o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-//					System.out.println("Tens�o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-//					System.out.println("");
-//
-//					coord[0] = 0.774596669241483;
-//					coord[1] = 0;
-//
-//					System.out.println("Deforma��o do Ponto " + coord[0] + ": " + (elm).getPointInternalVariables(coord).getElement(0));
-//					System.out.println("Tens�o do Ponto " + coord[0] + ": " + (elm).getPointDualInternalVariables(coord).getElement(0));
-//					System.out.println("");
-//				}
-				
-				
-				
-
+			
 			} // End of creating elements "Element"
 
 			docOutput = root;
@@ -9503,7 +9476,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 				// Creating DOM element "NodeLoad"
 				nodes = model.getNodesList().listIterator();
-				int ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
+				int ndf;
+				if (model.getGlobalAnalysisModel() instanceof CompositAnalysisModel) {
+					ndf = ((CompositAnalysisModel) model.getGlobalAnalysisModel()).getParentAnalysisModel().getDOFLabels(1).get(0).getSize();
+				} else {
+					ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
+				}
+				
 				while (nodes.hasNext()) {
 
 					node = nodes.next();

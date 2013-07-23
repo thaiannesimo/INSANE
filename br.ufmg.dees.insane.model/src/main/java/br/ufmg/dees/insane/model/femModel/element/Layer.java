@@ -63,10 +63,27 @@ public abstract class Layer implements java.io.Serializable {
 	/** The AnalysisModel of this Layer. */
 	private AnalysisModel analysisModel;
 	
+	/** Dominion of this layer.*/
+	private int dominion = 2;
+	
 	/** The Degeneration list of this layer. */
 	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
 	
+	/**
+	 * @return the dominion
+	 */
+	public int getDominion() {
+		return dominion;
+	}
+
+	/**
+	 * @param dominion the dominion to set
+	 */
+	public void setDominion(int dominion) {
+		this.dominion = dominion;
+	}
+
 	/**
 	 * @return the label
 	 */
@@ -171,12 +188,12 @@ public abstract class Layer implements java.io.Serializable {
 	public IMatrix getCartesianNodalCoordsMatrix() {
 
 		int position = 0;
-		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getDominion());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		
 		while (nds.hasNext()) {
 			Node node = nds.next();
-			for (int j = 0; j < this.getAnalysisModel().getDominion(); j++) {
+			for (int j = 0; j < this.getDominion(); j++) {
 				cN.setElement((position), j, node.getCoords()[j]);
 			}
 			position++;
@@ -192,7 +209,7 @@ public abstract class Layer implements java.io.Serializable {
 	public IVector getCartesianNodalCoordsVector() {
 		
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-		IVector layerCoor = new IVector(this.getIncidence().size() * this.getAnalysisModel().getDominion());
+		IVector layerCoor = new IVector(this.getIncidence().size() * this.getDominion());
 		int k = 0;
 
 		while (nds.hasNext()) {
@@ -200,8 +217,13 @@ public abstract class Layer implements java.io.Serializable {
 			Node node = nds.next();
 			double x = node.getCoords()[0];
 			double y = node.getCoords()[1];
+			double z = node.getCoords()[2];
+			
 			layerCoor.setElement(k, x);
 			layerCoor.setElement(k + this.getIncidence().size(), y);
+			if (this.getDominion() > 2) {
+				layerCoor.setElement(k + this.getIncidence().size() * 2, z);
+			}
 			k++;
 		}
 

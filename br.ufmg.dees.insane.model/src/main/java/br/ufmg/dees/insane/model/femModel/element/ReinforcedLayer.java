@@ -64,7 +64,7 @@ public class ReinforcedLayer extends Layer {
 	
 	/** The Integration Order of this Element. */
 	private int[] integrationOrder;
-	
+
 	/** The ConstitutiveModel of bond model. */
 	private ConstitutiveModel bondConstitutiveModel;
 	
@@ -345,17 +345,17 @@ public class ReinforcedLayer extends Layer {
 	 */
 	public IVector getDirectorsCosines(double[] g) {
 
-		IVector cosines = new IVector(2);
+		IVector cosines = new IVector(this.getDominion());
 		IVector layerCoor = this.getCartesianNodalCoordsVector();
 		IMatrix aux = this.getShape().getDerivedShapeFunction(g, null);
-		IMatrix derivedShape = new IMatrix(2, layerCoor.getSize());
+		IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
 		derivedShape.add(aux, 0, 0);
 		derivedShape.add(aux, 1, this.getShape().getNumberOfNodes());
+		if (this.getDominion() > 2) {
+			derivedShape.add(aux, 2, this.getShape().getNumberOfNodes() * 2);
+		}
 		cosines = derivedShape.mul(layerCoor);
-		double a = Math.pow(cosines.getElement(0), 2);
-		double b = Math.pow(cosines.getElement(1), 2);
-		double j = 1 / (Math.sqrt(a + b));
-		cosines.scale(j);
+		cosines.scale(this.getCoordTransformation(g));
 		return cosines;
 	}
 	
@@ -366,16 +366,21 @@ public class ReinforcedLayer extends Layer {
 	 */
 	public double getCoordTransformation(double[] g) {
 
-		IVector derivadas = new IVector(2);
+		IVector cosines = new IVector(this.getDominion());
 		IVector layerCoor = this.getCartesianNodalCoordsVector();
 		IMatrix aux = this.getShape().getDerivedShapeFunction(g, null);
-		IMatrix derivedShape = new IMatrix(2, layerCoor.getSize());
+		IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
 		derivedShape.add(aux, 0, 0);
 		derivedShape.add(aux, 1, this.getShape().getNumberOfNodes());
-		derivadas = derivedShape.mul(layerCoor);
-		double a = Math.pow(derivadas.getElement(0), 2);
-		double b = Math.pow(derivadas.getElement(1), 2);
-		double j = 1 / (Math.sqrt(a + b));
+		if (this.getDominion() > 2) {
+			derivedShape.add(aux, 2, this.getShape().getNumberOfNodes() * 2);
+		}
+		cosines = derivedShape.mul(layerCoor);
+		double soma = 0;
+		for (int i = 0; i < cosines.getSize(); i++) {
+			soma = soma + Math.pow(cosines.getElement(i), 2);
+		}
+		double j = 1 / (Math.sqrt(soma));
 		return j;
 
 	}
