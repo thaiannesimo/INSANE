@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.LayerVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.MaterialsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
@@ -70,6 +71,7 @@ public class ViewStateJOGL implements Serializable {
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
 	private EdgeStateVisualizable edgeStateVisualizable = new EdgeStateVisualizable();
 	private FaceVisualizable faceVisualizable = new FaceVisualizable();
+	private LayerVisualizable layerVisualizable = new LayerVisualizable();
 	private FaceStateVisualizable faceStateVisualizable = new FaceStateVisualizable();
 	private DegenerationVisualizable degenerationVisualizable = new DegenerationVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
@@ -1379,6 +1381,20 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setMaterialsVisualizable(MaterialsVisualizable materialsVisualizable) {
 		this.materialsVisualizable = materialsVisualizable;
+	}
+
+	/**
+	 * @return layer visualizable.
+	 */
+	public LayerVisualizable getLayerVisualizable() {
+		return layerVisualizable;
+	}
+
+	/**
+	 * @param layerVisualizable the layer visualizable.
+	 */
+	public void setLayerVisualizable(LayerVisualizable layerVisualizable) {
+		this.layerVisualizable = layerVisualizable;
 	}
 
 }

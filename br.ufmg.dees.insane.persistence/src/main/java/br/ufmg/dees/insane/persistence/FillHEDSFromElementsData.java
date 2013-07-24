@@ -184,7 +184,7 @@ public class FillHEDSFromElementsData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedPlaneElement.Q9")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedPlaneElement.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedElement.Q9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size() - 1; i++) {
@@ -486,7 +486,7 @@ public class FillHEDSFromElementsData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedElement.H8")) {
 							solid.setValue("Shape", "H8");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -693,7 +693,7 @@ public class FillHEDSFromElementsData {
 							createFace(heModel, vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
 							solid.setValue("Shape", "L3");
-							
+
 							verticesMap.get(incidence.get(0)).getFacesID().add(label);
 							verticesMap.get(incidence.get(1)).getFacesID().add(label);
 							verticesMap.get(incidence.get(2)).getFacesID().add(label);
@@ -709,7 +709,7 @@ public class FillHEDSFromElementsData {
 							createFace(heModel, vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
 							solid.setValue("Shape", "L4");
-							
+
 							verticesMap.get(incidence.get(0)).getFacesID().add(label);
 							verticesMap.get(incidence.get(1)).getFacesID().add(label);
 							verticesMap.get(incidence.get(2)).getFacesID().add(label);
@@ -724,7 +724,7 @@ public class FillHEDSFromElementsData {
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							createFace(heModel, vList, label, solid);
-						
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
@@ -769,7 +769,7 @@ public class FillHEDSFromElementsData {
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							createFace(heModel, vList, label, solid);
-						
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
@@ -872,7 +872,7 @@ public class FillHEDSFromElementsData {
 								vList.add(v);
 							}
 							createFace(heModel, vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BT3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BT3")) {
 							solid.setValue("Shape", "BT3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -1390,13 +1390,15 @@ public class FillHEDSFromElementsData {
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 
-//					// ********************
-//					// Read "<LayerList>"
-//					// ********************
-//					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
-//					if (!(xmlElement == null)) {
-//						FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel, solid, verticesMap, xmlElement, ns);
-//					}
+					// // ********************
+					// // Read "<LayerList>"
+					// // ********************
+					// xmlElement = elementNode.getFirstChildWithName(new
+					// QName(ns, "LayerList"));
+					// if (!(xmlElement == null)) {
+					// FillHEDSFromElementLayersData.fillElementsLayersListFromFile(heModel,
+					// solid, verticesMap, xmlElement, ns);
+					// }
 
 					//
 					//

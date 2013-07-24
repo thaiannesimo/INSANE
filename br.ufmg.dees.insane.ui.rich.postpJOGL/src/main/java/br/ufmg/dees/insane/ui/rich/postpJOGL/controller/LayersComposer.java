@@ -37,7 +37,7 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.LayerVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
@@ -55,8 +55,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * The class compose the faces.
  * 
@@ -71,7 +69,7 @@ public class LayersComposer implements Composable {
 	/* Halfedge model data */
 	private HalfEdgeDataStructure layersMesh;
 	private LinkedList<Face> faces;
-	private FaceVisualizable faceVisualizable;
+	private LayerVisualizable layerVisualizable;
 	private MeshVisualizable meshVisualizable;
 
 	/* Internal variables */
@@ -82,7 +80,7 @@ public class LayersComposer implements Composable {
 
 	/* Jogl Variables */
 	private int startList;
-	private GLUT glut = new GLUT();
+//	private GLUT glut = new GLUT();
 	private GLU glu;
 
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
@@ -104,7 +102,7 @@ public class LayersComposer implements Composable {
 		this.view = view;
 		this.layersMesh = model;
 		this.faces = model.getFacesList();
-		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
+		this.layerVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getLayerVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 	}
 
@@ -165,7 +163,7 @@ public class LayersComposer implements Composable {
 					}
 
 					LinkedList<Vertex> verticesList = this.layersMesh.getVertices(layer);
-					if (!faceVisualizable.getInvisibleList().contains(layer)) {
+					if (!layerVisualizable.getInvisibleList().contains(layer)) {
 						if (!isLine) {
 							if (verticesList.size() > 1) {
 								Vertex v1 = verticesList.get(0);
@@ -223,7 +221,7 @@ public class LayersComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (layerVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			facesDraw(dr);
 		}
 	}
@@ -254,7 +252,7 @@ public class LayersComposer implements Composable {
 				fD.setSelected(true);
 				fD.setColor(selectionVisualizable.getFaceSelectedColor());
 			} else {
-				fD.setColor(faceVisualizable.getColor());
+				fD.setColor(layerVisualizable.getColor());
 			}
 
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
@@ -305,7 +303,7 @@ public class LayersComposer implements Composable {
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
-			if (!faceVisualizable.isOpaqueColors()) {
+			if (!layerVisualizable.isOpaqueColors()) {
 				gl.glNormal3d(0, 0, 1);
 				fD.getColor().getRGBColorComponents(colorsB);
 
@@ -347,7 +345,7 @@ public class LayersComposer implements Composable {
 			if (selectedFaces.contains(face.getRepresents())) {
 				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
-				face.setColor(faceVisualizable.getColor());
+				face.setColor(layerVisualizable.getColor());
 			}
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
@@ -355,8 +353,8 @@ public class LayersComposer implements Composable {
 			gl.glPolygonOffset(0.6f, 0.6f);
 			// double[] factor = new double[10];
 			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
-			face.setIntensity(faceVisualizable.getIntensity());
-			face.setBlend(faceVisualizable.isBlend());
+			face.setIntensity(layerVisualizable.getIntensity());
+			face.setBlend(layerVisualizable.isBlend());
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
@@ -385,23 +383,23 @@ public class LayersComposer implements Composable {
 		double delta = aux2.distance(aux);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
 
-		// drawing the faces labels
-		if (this.faceVisualizable.isLabelOn()) {
-			for (int k = 0; k < faces.size(); k++) {
-				if (faceVisualizable.isLabelOn()) {
-					Face face = faces.get(k);
-					double[] center = center(face);
-					// center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView)
-					// this.view).getViewStateJOGL()).getDelta();
-
-					gl.glColor3i(255, 255, 255);
-					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					gl.glEnable(GL.GL_DEPTH_TEST);
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
-					gl.glDisable(GL.GL_DEPTH_TEST);
-				}
-			}
-		}
+//		// drawing the faces labels
+//		if (this.layerVisualizable.isLabelOn()) {
+//			for (int k = 0; k < faces.size(); k++) {
+//				if (layerVisualizable.isLabelOn()) {
+//					Face face = faces.get(k);
+//					double[] center = center(face);
+//					// center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView)
+//					// this.view).getViewStateJOGL()).getDelta();
+//
+//					gl.glColor3i(255, 255, 255);
+//					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+//					gl.glEnable(GL.GL_DEPTH_TEST);
+//					glut.glutBitmapString(layerVisualizable.getFontOpenGL(), face.getId());
+//					gl.glDisable(GL.GL_DEPTH_TEST);
+//				}
+//			}
+//		}
 
 	}
 
@@ -490,7 +488,7 @@ public class LayersComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return faceVisualizable;
+		return layerVisualizable;
 	}
 
 	/** {@inheritDoc} */
@@ -500,7 +498,7 @@ public class LayersComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.faceVisualizable = (FaceVisualizable) visualizable;
+		this.layerVisualizable = (LayerVisualizable) visualizable;
 	}
 
 	/**
@@ -523,12 +521,12 @@ public class LayersComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.faceVisualizable.isOn();
+		return this.layerVisualizable.isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.faceVisualizable.setIsOn(isOn);
+		this.layerVisualizable.setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */
