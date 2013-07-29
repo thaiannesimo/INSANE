@@ -48,7 +48,7 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "GFemTimoshenkoSpaceFrame";
+		return "GFemTimoSpaceFrame";
 	}
 	
 	/** {@inheritDoc} */
