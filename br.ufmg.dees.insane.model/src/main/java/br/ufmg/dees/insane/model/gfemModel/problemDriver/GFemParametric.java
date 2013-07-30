@@ -817,8 +817,9 @@ public class GFemParametric extends SolidMech {
 				IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);									
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);				
 				
-				IMatrix massMatrix = new IMatrix(shapeFunction.getNumCol(), shapeFunction.getNumCol());
-				massMatrix.mulTransposeLeft(shapeFunction, shapeFunction);
+				IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+				IMatrix massMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
+				massMatrix.mulTransposeLeft(matrixN, matrixN);
 				
 				double rho = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DENSITY);
 				double weight = degeneration.getRepresentation().getWeight();
@@ -898,8 +899,9 @@ public class GFemParametric extends SolidMech {
 				IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);									
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);				
 				
-				IMatrix dampingMatrix = new IMatrix(shapeFunction.getNumCol(), shapeFunction.getNumCol());
-				dampingMatrix.mulTransposeLeft(shapeFunction, shapeFunction);
+				IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+				IMatrix dampingMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
+				dampingMatrix.mulTransposeLeft(matrixN, matrixN);
 				
 				double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
 				double weight = degeneration.getRepresentation().getWeight();

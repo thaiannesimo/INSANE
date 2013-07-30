@@ -80,7 +80,7 @@ public class CentralDifference extends DirectIntegration {
 		if (this.getAssembler().getSizeOfXu() != 0) {
 
 			this.setCuu(this.getAssembler().getCuu());
-			this.setAuu(this.getAssembler().getAuu());
+			this.setAuu(this.getAssembler().getAuu());			
 			this.setCpu(this.getAssembler().getCpu());
 
 			this.previousX = new IVector(this.getAssembler().getSizeOfXu());
@@ -295,6 +295,7 @@ public class CentralDifference extends DirectIntegration {
 	 * Calculates the first acceleration of this solution.
 	 */
 	private void initialAcceleration() {
+		IMatrix mm = new IMatrix(this.getAuu());
 		IVector f = new IVector(getForces().getColumn(0));
 		IVector aux = new IVector(f.getSize());
 		aux.mul(this.getBuu(), this.getDerivedX());
@@ -303,19 +304,20 @@ public class CentralDifference extends DirectIntegration {
 		f.sub(aux);
 		
 		if (solverType == 1) { // Cholesky method
-			sel.choleskySolver(this.getAuu(), f);
+			sel.choleskySolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
 		} else if (solverType == 2) { // Crout method
-			sel.croutSolver(this.getAuu(), f);
+			sel.croutSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
 		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
-			sel.preconditionedConjugateGradientsSolver(this.getAuu(), f);
+			sel.preconditionedConjugateGradientsSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
 		} else if (solverType == 4) { // Babuska Method
-			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
+//			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
+			sel.babuskaSolverWithPCCGDiag(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
 		} else {
