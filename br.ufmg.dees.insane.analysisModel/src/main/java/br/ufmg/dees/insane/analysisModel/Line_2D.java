@@ -109,30 +109,44 @@ public class Line_2D extends Line {
 		return 2;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
 		IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
-		
-		IPoint3d point1 = new IPoint3d(cn.getElement(0, 0), cn.getElement(0, 1));
-		IPoint3d point2 = new IPoint3d(cn.getElement(1, 0), cn.getElement(1, 1));
-		double l = point1.distance(point2);
-		double sin = (cn.getElement(1, 1) - cn.getElement(0, 1)) / l;
-		double cos = (cn.getElement(1, 0) - cn.getElement(0, 0)) / l;
-		
-		//One node transformation matrix
+
+		IVector cosines = new IVector(this.getDominion());
+		IVector layerCoor = cn.toVectorByColumn();
+		IMatrix aux = dl;
+
+		IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
+		derivedShape.add(aux, 0, 0);
+		derivedShape.add(aux, 1, cn.getNumRow());
+		if (this.getDominion() > 2) {
+			derivedShape.add(aux, 2, cn.getNumRow() * 2);
+		}
+		cosines = derivedShape.mul(layerCoor);
+
+		double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
+
+		cosines.scale(scale);
+
+		double sin = cosines.getElement(1);
+		double cos = cosines.getElement(0);
+
+		// One node transformation matrix
 		IMatrix r = new IMatrix(2, 2);
 		r.setElement(0, 0, cos);
 		r.setElement(0, 1, sin);
 		r.setElement(1, 0, -sin);
 		r.setElement(1, 1, cos);
-		
+
 		for (int i = 0; i < cn.getNumRow(); i++) {
 			r.copySubMatrix(0, 0, 2, 2, 2 * i, 2 * i, t);
 		}
-		
+
 		return t;
 	}
+	
 	
 	/** {@inheritDoc}*/
 	@Override
