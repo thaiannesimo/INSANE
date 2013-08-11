@@ -128,7 +128,7 @@ public class Line_2D extends Line {
 
 		double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
 
-		cosines.scale(scale);
+		cosines.scale(1 / scale);
 
 		double sin = cosines.getElement(1);
 		double cos = cosines.getElement(0);
