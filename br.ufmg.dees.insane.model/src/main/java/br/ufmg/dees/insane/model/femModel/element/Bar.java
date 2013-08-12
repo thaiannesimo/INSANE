@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
 import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
 import br.ufmg.dees.insane.analysisModel.Line;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -56,6 +58,22 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 public class Bar extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;
+	
+	private double orientation = 0;
+
+	/**
+	 * @return the orientation
+	 */
+	public double getOrietation() {
+		return orientation;
+	}
+
+	/**
+	 * @param orientation the orientation to set
+	 */
+	public void setOrietation(double orientation) {
+		this.orientation = orientation;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -181,6 +199,30 @@ public class Bar extends ParametricElement {
 		}
 		return false;
 	}
+
+	public IVector getPointInternalVariables(Degeneration dg) {
+		
+		AnalysisModel analysisModel = this.getAnalysisModel();
+		Shape shape = this.getShape();
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IMatrix b = this.getCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getStateVariables());
+		IMatrix t;
+		if (analysisModel instanceof ContactPointPlane) {
+			double angle = this.getOrietation();
+			t = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, b);
+		} else {
+			t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
+		}
+
+		IMatrix matrixB;
+
+		matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		IVector res = (matrixB.mul(t.mul(displ)));
+		return res;
+	}
+
 
 	@Override
 	public void setListOfSegments(List<Segment> listOfSegments) {

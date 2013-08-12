@@ -1112,6 +1112,7 @@
        			   	<xs:element minOccurs="0" ref="BoundaryInformation"/>
 				<xs:element minOccurs="0" ref="ProblemDriver"/>
 				<xs:element minOccurs="0" ref="LayerList"/>
+				<xs:element minOccurs="0" ref="Angle"/>
         		    	<!-- BEM begin -->
             			<xs:element minOccurs="0" ref="TractionPrescribed"/>
 				<!-- BEM end -->

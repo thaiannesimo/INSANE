@@ -340,7 +340,7 @@ public class ReinforcedLayer extends Layer {
 	
 	/**
 	 * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
-	 * @param g g
+	 * @param g coordenadas naturais do ponto onde se quer calcular os cossenos diretores
 	 * @return cosines
 	 */
 	public IVector getDirectorsCosines(double[] g) {

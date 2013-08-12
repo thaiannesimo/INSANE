@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 
+
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -41,10 +42,24 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public class ContactPointPlane extends ContactAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
-
+	private double orientation2 = 0;
 	/** {@inheritDoc} */
 	public int getNdf() {
 		return 2;
+	}
+
+	/**
+	 * @return the orientation
+	 */
+	public double getOrientation() {
+		return orientation2;
+	}
+
+	/**
+	 * @param orientation the orientation to set
+	 */
+	public void setOrientation(double orientation) {
+		this.orientation2 = orientation;
 	}
 
 	/** {@inheritDoc} */
@@ -102,33 +117,29 @@ public class ContactPointPlane extends ContactAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getTransformationMatrix(IMatrix angles) {
-		IMatrix t = new IMatrix(4, 4);
-		t.setZero();
-
-		double cosx = Math.cos(angles.getElement(0, 0));
-		double senx = Math.sin(angles.getElement(0, 0));
-		double cosy = Math.cos(angles.getElement(0, 1));
-		double seny = Math.sin(angles.getElement(0, 1));
-
-		t.setElement(0, 0, cosx);
-		t.setElement(0, 1, senx);
-		t.setElement(1, 0, -seny);
-		t.setElement(1, 1, cosy);
-
-		t.setElement(2, 2, cosx);
-		t.setElement(2, 3, senx);
-		t.setElement(3, 2, -seny);
-		t.setElement(3, 3, cosy);
-
-		return t;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix t = new IMatrix(4, 4);
-		t.setIdentity();
-		return t;
+	public IMatrix getTransformationMatrix(double orientation, IMatrix cn) {
+		
+            IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
+			double sin = Math.sin(Math.toRadians(orientation));
+			double cos = Math.cos(Math.toRadians(orientation));
+			
+			
+			//One node transformation matrix
+			IMatrix r = new IMatrix(2, 2);
+			r.setElement(0, 0, cos);
+			r.setElement(0, 1, sin);
+			r.setElement(1, 0, -sin);
+			r.setElement(1, 1, cos);
+			
+			for (int i = 0; i < cn.getNumRow(); i++) {
+				r.copySubMatrix(0, 0, 2, 2, 2 * i, 2 * i, t);
+			}
+			
+			return t;
+		}
+	/** {@inheritDoc}*/
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
 	}
 
 	/** {@inheritDoc} */
@@ -168,11 +179,16 @@ public class ContactPointPlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		return 1.0;
+		return 0.5;
 	}
 	/** {@inheritDoc}*/
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-			return s;
+			return s.scale2(gps.getArea());
+	}
+	/** {@inheritDoc}*/
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		IMatrix b = e.scale2(gps.getArea());
+		return b;
 	}
 	
 	/** {@inheritDoc}*/
@@ -181,5 +197,12 @@ public class ContactPointPlane extends ContactAnalysisModel {
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(1, 1));
 		return d;
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix t = new IMatrix(2 * cN.getNumRow(), 2 * cN.getNumRow());
+		t.setIdentity();
+		return t;
 	}
 }

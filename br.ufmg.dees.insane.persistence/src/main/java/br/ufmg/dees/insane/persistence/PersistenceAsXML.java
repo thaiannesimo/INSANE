@@ -59,6 +59,7 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
@@ -172,6 +173,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.Layer;
@@ -3960,7 +3962,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 							((ParametricElement) elm).setIntegrationOrder(io);
 						} // end a Read "<IntegrationOrder>"
-
+						
 						// Read "<ProblemDriver>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 						if (!(xmlElement == null)) {
@@ -4007,6 +4009,21 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<AnalysisModel...>"
 
+						//Leitura da orientação dos elementos de mola
+						// end a Read "<angle>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Angle"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							double io = Double.parseDouble(stk.nextToken());
+								
+							if (((ContactPointPlane) elm.getAnalysisModel()) instanceof ContactPointPlane) {
+								
+								((Bar) elm).setOrietation(io);
+								elm.getIncidence().get(1).setAngle(io);
+							}
+
+						} // end a Read "<angle>"
 						// end of Read "<LayerList...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
 						if (!(xmlElement == null)) {
@@ -8640,6 +8657,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 				
 				elmElement.addChild(elmElementAnalysisModel);
+				
+				// Creating DOM element "Angle"
+				if (elm.getAnalysisModel() instanceof ContactPointPlane) {
+					double io = ((Bar) elm).getOrietation();
+					OMElement angle = fac.createOMElement("Angle", "http://www.dees.ufmg.br", null);
+					angle.addChild(fac.createOMText(String.valueOf(io)));
+					elmElement.addChild(angle);
+				}
 
 				// Creating DOM element "IntegrationOrder"
 				if (elm instanceof ParametricElement) {
@@ -8655,14 +8680,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmElement.addChild(elmIntegOrder);
 					}
 				}
-
+				
 				if (!(elm.getConstitutiveModel() == null)) {
 					// Creating element "ConstitutiveModel"
 					OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
 					elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
 					elmElement.addChild(elmElementConstitutiveModel);
-					
-				}
+						}
 
 				OMElement elmInternalValues = fac.createOMElement("ElementInternalValues", "http://www.dees.ufmg.br", null);
 
@@ -8688,6 +8712,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					}
 				}
 
+				
 				elmInternalValues.addChild(elmIntVarLabels);
 
 				// Creating elements "DualIntVarLabels" associated with AnalysisModel
