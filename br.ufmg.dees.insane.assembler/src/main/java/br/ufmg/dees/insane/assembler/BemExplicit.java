@@ -167,7 +167,7 @@ public class BemExplicit extends BemAssembler {
 
 				threads[n] = new Thread() {
 
-					
+
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
@@ -249,7 +249,7 @@ public class BemExplicit extends BemAssembler {
 
 				threads[n] = new Thread() {
 
-					
+
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
@@ -537,9 +537,24 @@ public class BemExplicit extends BemAssembler {
 
 				if (load != null) {
 					IMatrix qContribution = ((BemPlateReissnerMindlin) am).getQContributionForBoundaryRecovery(ccp.getDgn().getMaterial().getMaterialValues());
+					IMatrix qRotation = ((BemPlateReissnerMindlin) am).getQRotationForBoundaryRecovery(boundaryNormal.get("AVERAGE"));
 					recoveredBoundaryValues.add(qContribution.mul(load));
+					recoveredBoundaryValues.mul(qRotation, recoveredBoundaryValues);
 				}
+
+				IVector traction = new IVector(3);
+
+				for (int i = 0; i < nbnElements.size(); i++) {
+					traction.add(nbnElements.get(i).getNodeTraction(ccp));
+				}
+
+				traction.scale(1.0 / nbnElements.size());
+
+				IMatrix tRotation = ((BemPlateReissnerMindlin) am).getTRotationForBoundaryRecovery(boundaryNormal.get("AVERAGE"));
+				recoveredBoundaryValues.add(tRotation.mul(traction));
+
 			}
+
 		}
 
 		//---------------------------------------------------------

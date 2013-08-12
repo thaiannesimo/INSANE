@@ -141,9 +141,6 @@ public class BemPlateReissnerMindlin extends BemPlane {
 	@Override
 	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
 
-	//	double n1 = n.getElement(0);
-	//	double n2 = n.getElement(1);
-
 		IMatrix coefficients = new IMatrix(3, 3);
 		coefficients.setElement(0, 0, 1.0);
 		coefficients.setElement(1, 1, 1.0);
@@ -164,8 +161,8 @@ public class BemPlateReissnerMindlin extends BemPlane {
 		
 		IMatrix coefficients = new IMatrix(5, 9);
 
-		coefficients.setElement(2, 0, dM);
-		coefficients.setElement(2, 4, dM * dNu);
+		coefficients.setElement(2, 0, dM * dNu);
+		coefficients.setElement(2, 4, dM);
 
 		return coefficients;
 
@@ -188,6 +185,50 @@ public class BemPlateReissnerMindlin extends BemPlane {
 		coefficients.setElement(2, 2, dNu / Math.pow(alamb, 2));
 
 		return coefficients;
+	}
+	
+	/**
+	 * Free term to be added in the vector recoveredBoundaryValues.
+	 * @param vNormal Normal vector
+	 * @return coefficients
+	 */
+	public IMatrix getQRotationForBoundaryRecovery(IVector vNormal) {
+			
+		double n1 = vNormal.getElement(0);
+		double n2 = vNormal.getElement(1);
+
+		n1 = Math.abs(n1);
+		n2 = Math.abs(n2);
+		
+		IMatrix mT = new IMatrix(5, 5);
+
+		mT.setElement(0, 2, n2);
+		mT.setElement(2, 2, n1);
+
+		return mT;
+	}
+	
+	/**
+	 * This matrix is responsible to transform the local node value into the global node value.
+	 * @param vNormal Normal vector
+	 * @return the local transformation matrix.
+	 */
+	public IMatrix getTRotationForBoundaryRecovery(IVector vNormal) {
+		
+		double n1 = vNormal.getElement(0);
+		double n2 = vNormal.getElement(1);
+		
+		IMatrix mT = new IMatrix(5, 3);
+		
+		if (n1 != 0.0 || n2 != 0.0) {
+			mT.setElement(0, 0, Math.abs(n1));
+			mT.setElement(1, 1, 1);
+			mT.setElement(2, 0, Math.abs(n2));
+			mT.setElement(3, 2, n1);
+			mT.setElement(4, 2, n2);
+		}
+			
+		return mT;
 	}
 }
 

@@ -149,7 +149,7 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** {@inheritDoc} */	
+	/** {@inheritDoc} */
 	public IMatrix getCup() {
 
 		//TODO
@@ -1066,9 +1066,9 @@ public class BemImplicit extends BemAssembler {
 		ArrayList<Integer> ccpDIVEquations = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 
 		ArrayList<BemElement> ccpDomainElements = ((BemModel) getModel()).getNodeInternalElements(ccp);
-		
+
 		//---------------------------------------------------------
-		
+
 		for (int eln = 0; eln < ccpDomainElements.size(); eln++) {
 			BemElement e = ccpDomainElements.get(eln);
 			if (e.isActive()) {

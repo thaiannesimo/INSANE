@@ -1,0 +1,198 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.bemModel.integration;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+
+/** A class which is responsible for 2D regular integrations of triangular constant elements.
+ * @author Rodrigo Peixoto
+ * @since July 2013 */
+public class NearStrongly2DSemiAnalyticalTellesCE extends Strongly2DSemiAnalyticalTelles {
+
+	@Override
+	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+		
+		// (* Adapted from: J. C. F. Telles. The Boundary Element Method Applied to Inelastic Problems -
+		// Lecture Notes in Engineering.  Edited by C. A. Brebbia and S. A. Orszag. Springer-Verlag, 1983.
+		// See Chapter 4, Section 4.7, pages 130-139. *)
+
+		Shape shape = e.getShape();
+		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+		int iNodesPerElem = shape.getNumberOfNodes();
+
+		IMatrix coefficients = fs.getKernelSize(key);
+		int numRow = coefficients.getNumRow();
+		int numCol = coefficients.getNumCol();
+		coefficients.setSize(numRow, numCol * iNodesPerElem);
+		
+		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
+		ArrayList<Double> gaussWeights = new ArrayList<Double>();
+
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 25, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		
+		HashMap<String, IPoint3d> limitPoints = ((BemConstantElement) e).getLimitPoints();
+		
+		IPoint3d gamma = cp.getPoint();
+		
+		// (* Eqs. 4.7.4 and 4.7.6. *)
+		
+		IVector a = new IVector(3);
+		IVector b = new IVector(3);
+		
+		IVector a1 = new IVector(3);
+		IVector a2 = new IVector(3);
+		IVector b1 = new IVector(3);
+		IVector b2 = new IVector(3);
+		
+		IVector areas = new IVector(3);
+		
+		// Triangle Gamma-3-2. See figure 4.7.3.
+		
+		a.setElement(0, limitPoints.get("p1").getX() - limitPoints.get("p2").getX());
+		b.setElement(0, limitPoints.get("p2").getY() - limitPoints.get("p1").getY());
+		
+		b1.setElement(0, limitPoints.get("p1").getY() - gamma.getY());
+		b2.setElement(0, gamma.getY() - limitPoints.get("p2").getY());
+		a1.setElement(0, gamma.getX() - limitPoints.get("p1").getX());
+		a2.setElement(0, limitPoints.get("p2").getX() - gamma.getX());
+		
+		areas.setElement(0, 0.5 * (b1.getElement(0) * a2.getElement(0) - b2.getElement(0) * a1.getElement(0)));
+		
+		// Triangle Gamma-1-3. See figure 4.7.3.
+		
+		a.setElement(1, limitPoints.get("p2").getX() - limitPoints.get("p0").getX());
+		b.setElement(1, limitPoints.get("p0").getY() - limitPoints.get("p2").getY());
+				
+		b1.setElement(1, limitPoints.get("p2").getY() - gamma.getY());
+		b2.setElement(1, gamma.getY() - limitPoints.get("p0").getY());
+		a1.setElement(1, gamma.getX() - limitPoints.get("p2").getX());
+		a2.setElement(1, limitPoints.get("p0").getX() - gamma.getX());
+				
+		areas.setElement(1, 0.5 * (b1.getElement(1) * a2.getElement(1) - b2.getElement(1) * a1.getElement(1)));
+		
+		// Triangle Gamma-1-2. See figure 4.7.3.
+		
+		a.setElement(2, limitPoints.get("p1").getX() - limitPoints.get("p0").getX());
+		b.setElement(2, limitPoints.get("p0").getY() - limitPoints.get("p1").getY());
+						
+		b1.setElement(2, limitPoints.get("p1").getY() - gamma.getY());
+		b2.setElement(2, gamma.getY() - limitPoints.get("p0").getY());
+		a1.setElement(2, gamma.getX() - limitPoints.get("p1").getX());
+		a2.setElement(2, limitPoints.get("p0").getX() - gamma.getX());
+						
+		areas.setElement(2, 0.5 * (b1.getElement(2) * a2.getElement(2) - b2.getElement(2) * a1.getElement(2)));
+		
+		// (* Phi1, Phi2 and Phi3: limits for integration in Figure 4.7.3 *)
+		
+		IVector phi1DirectionCos = new IVector(2);
+		IVector phi2DirectionCos = new IVector(2);
+		IVector phi3DirectionCos = new IVector(2);
+		
+		gamma.computeRadiusAndDirectionData(limitPoints.get("p0"), phi1DirectionCos);
+		gamma.computeRadiusAndDirectionData(limitPoints.get("p1"), phi2DirectionCos);
+		gamma.computeRadiusAndDirectionData(limitPoints.get("p2"), phi3DirectionCos);
+						
+		double phi1 = Math.atan2(phi1DirectionCos.getElement(1), phi1DirectionCos.getElement(0));
+		double phi2 = Math.atan2(phi2DirectionCos.getElement(1), phi2DirectionCos.getElement(0));
+		double phi3 = Math.atan2(phi3DirectionCos.getElement(1), phi3DirectionCos.getElement(0));
+			
+		if (Math.abs(phi3 - phi1) > Math.PI) {
+			if (phi1 < 0.0) { phi1 = (2.0 * Math.PI) + phi1; }
+			if (phi3 < 0.0) { phi3 = (2.0 * Math.PI) + phi3; }
+		}
+		
+		if (Math.abs(phi2 - phi3) > Math.PI) {
+			if (phi3 < 0.0) { phi3 = (2.0 * Math.PI) + phi3; }
+			if (phi2 < 0.0) { phi2 = (2.0 * Math.PI) + phi2; }
+		}
+		
+		double jac13 = Math.abs(phi3 - phi1) / 2.0;
+		double jac32 = Math.abs(phi2 - phi3) / 2.0;
+
+		// (* Evaluation of Eq. 4.7.27 for construction of coefficients IMatrix. *)
+
+		for (int i = 0; i < gaussPoints.size(); i++) {
+
+			double[] gaussPoint = gaussPoints.get(i);
+			double gaussWeight = gaussWeights.get(i);
+			
+			// First integral: phi1 to phi3.
+
+			double phi13 = getPhi(phi1, phi3, gaussPoint[0]);
+			
+			double r2 = (-2.0 * areas.getElement(1)) / (b.getElement(1) * Math.cos(phi13) + a.getElement(1) * Math.sin(phi13));
+			double r3 = (-2.0 * areas.getElement(2)) / (b.getElement(2) * Math.cos(phi13) + a.getElement(2) * Math.sin(phi13));
+			
+			double radlim13 = Math.log(r3 / r2);
+						
+			IVector vNormal = new IVector(2);
+			
+			IMatrix kernel13 = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFSEvaluation(phi1, phi3, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+				
+//			double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi3, gaussPoint[0], cp.getPoint()));		
+//			kernel13.scale(dist);
+			
+			// Second integral: phi3 to phi2.
+
+			double phi32 = getPhi(phi3, phi2, gaussPoint[0]);
+						
+			double r1 = (-2.0 * areas.getElement(0)) / (b.getElement(0) * Math.cos(phi32) + a.getElement(0) * Math.sin(phi32));
+			double cr3 = (-2.0 * areas.getElement(2)) / (b.getElement(2) * Math.cos(phi32) + a.getElement(2) * Math.sin(phi32));
+						
+			double radlim32 = Math.log(cr3 / r1);;
+						
+			IMatrix kernel32 = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFSEvaluation(phi3, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+							
+//			double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi3, phi2, gaussPoint[0], cp.getPoint()));		
+//			kernel132.scale(dist);
+
+			for (int k = 0; k < iNodesPerElem; k++) {
+							
+				IMatrix scaledKernel13 = kernel13.scale2(radlim13 * jac13 * gaussWeight);
+				IMatrix scaledKernel32 = kernel32.scale2(radlim32 * jac32 * gaussWeight);
+				coefficients.add(scaledKernel13, 0, numCol * k);
+				coefficients.add(scaledKernel32, 0, numCol * k);
+
+			}
+		}
+		
+		return coefficients;
+
+	}
+	
+}

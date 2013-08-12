@@ -40,9 +40,9 @@ public abstract class FundamentalSolution {
 	// (* State Variable BIE coefficients. *)
 	public static final int U = 0;
 	public static final int T = 1;
-	public static final int E = 2;
-	public static final int R = 3;
-	public static final int P = 4;
+	public static final int E = 2; // * Initial stress.
+	public static final int R = 3; // * Initial strain.
+	public static final int P = 4; // * Constant body force.
 
 	// (* Internal Variable BIE coefficients. *)
 	public static final int SE = 5;
@@ -92,7 +92,7 @@ public abstract class FundamentalSolution {
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
-	
+
 
 	/** Returns the requested material constant.
 	 * @param matValues A map containing the material properties values.

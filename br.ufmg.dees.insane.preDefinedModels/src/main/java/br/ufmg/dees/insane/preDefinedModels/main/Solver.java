@@ -79,7 +79,7 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.LOAD_CONTROL;
+	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	public static final double CONVERGENCE_TOLERANCE = 1E-4;
 	public static final int CONVERGENCE_TYPE = 1;
 
@@ -89,8 +89,8 @@ public class Solver {
 	public static final Integer FINAL_DISCRETIZATION_FACTOR = 3;
 	public static final Integer DISCRETIZATION_FACTOR_STEP = 1;
 
-	public static final Integer INITIAL_NUMBER_OF_STEPS = 50;
-	public static final Integer FINAL_NUMBER_OF_STEPS = 50;
+	public static final Integer INITIAL_NUMBER_OF_STEPS = 70;
+	public static final Integer FINAL_NUMBER_OF_STEPS = 70;
 	public static final Integer NUMBER_OF_STEPS_STEP = 20;
 
 	public static final Integer INITIAL_SIZE_FACTOR = 1;
@@ -124,9 +124,9 @@ public class Solver {
 	public static final String FIRST_BIE_BOUNDARY_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
 	public static final String FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
 
-	public static final String SECOND_BIE = SecondBIESelector.INTERNAL_VARIABLE;
+	public static final String SECOND_BIE = SecondBIESelector.DUAL_INTERNAL_VARIABLE;
 	public static final String SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulationSelector.BOUNDARY_RECOVERY;
-	public static final String SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulationSelector.CLASSICAL;
+	public static final String SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulationSelector.SELFREGULAR;
 
 	public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.IVAR;
 

@@ -437,12 +437,12 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 		case FundamentalSolution.T:	kernel = 2; break;
 		case ReissnerMindlinPlate.T_D: kernel = 2; break;
 		case ReissnerMindlinPlate.U3: kernel = 1; break;
-		case FundamentalSolution.S: kernel = 999; break; // A verificar singularidade.
+		case FundamentalSolution.S: kernel = 3; break; // A verificar singularidade.
 		case FundamentalSolution.D: kernel = 2; break;
 		case ReissnerMindlinPlate.D3: kernel = 0; break;
 		case FundamentalSolution.F: kernel = 0; break;
 		case FundamentalSolution.P: kernel = 1; break;
-		case FundamentalSolution.Q:kernel = 999; break; // A verificar singularidade.
+		case FundamentalSolution.Q:kernel = 0; break; // A verificar singularidade.
 		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 		return kernel;
@@ -562,6 +562,7 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 		double a1 = +kernel.getMatrix()[0][0] * n1 + kernel.getMatrix()[0][1] * n2;
 		double a2 = -kernel.getMatrix()[0][0] * n2 + kernel.getMatrix()[0][1] * n1;
+		
 
 		double a3 = +kernel.getMatrix()[1][0] * n1 + kernel.getMatrix()[1][1] * n2;
 		double a4 = -kernel.getMatrix()[1][0] * n2 + kernel.getMatrix()[1][1] * n1;
@@ -574,6 +575,7 @@ public class ReissnerMindlinPlate extends FundamentalSolution {
 
 		double a9 = +kernel.getMatrix()[4][0] * n1 + kernel.getMatrix()[4][1] * n2;
 		double a0 = -kernel.getMatrix()[4][0] * n2 + kernel.getMatrix()[4][1] * n1;
+		
 
 		kernel.getMatrix()[0][0] = a1;
 		kernel.getMatrix()[0][1] = a2;

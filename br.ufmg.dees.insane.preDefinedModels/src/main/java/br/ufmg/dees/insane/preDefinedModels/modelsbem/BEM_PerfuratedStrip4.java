@@ -57,193 +57,210 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
-    private static double a = 1000.0;
+	private static double a = 1.0;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static double dE = 70000.0;
-    private static double dNu = 0.2;
+	private static double dE = 70000.0;
+	private static double dNu = 0.2;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static Double halfbase = 10.0 * a;
-    private static Double halfheight = 18.0 * a;
-    private static Double radius = 5.0 * a;
+	private static Double halfbase = 10.0 * a;
+	private static Double halfheight = 18.0 * a;
+	private static Double radius = 5.0 * a;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static int numberElementsSemiCircle = 2;
-    private static int numberElementsBase = 1;
-    private static int numberElementsHalfHeightRight = 1;
-    private static int numberElementsHalfHeightLeft = 1;
+	private static int numberElementsSemiCircle = 2;
+	private static int numberElementsBase = 1;
+	private static int numberElementsHalfHeightRight = 1;
+	private static int numberElementsHalfHeightLeft = 1;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    @Override
-    public void setModelIdentification(BemModel model) {
+	@Override
+	public void setModelIdentification(BemModel model) {
 
-        model.setLabel(model.getLabel() + "_"
-                + "b" + halfbase.intValue()
-                + "h" + halfheight.intValue()
-                + "r" + radius.intValue());
+		model.setLabel(model.getLabel() + "_"
+				+ "b" + halfbase.intValue()
+				+ "h" + halfheight.intValue()
+				+ "r" + radius.intValue());
 
-        setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase
-                + numberElementsHalfHeightRight + numberElementsHalfHeightLeft);
+		setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase
+				+ numberElementsHalfHeightRight + numberElementsHalfHeightLeft);
 
-    }
+	}
 
-    @Override
-    public void setUpModelParameters(BemModel model) {
+	@Override
+	public void setUpModelParameters(BemModel model) {
 
-        BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-        pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-        model.setGlobalAnalysisModel(new BemPlaneStress());
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		pd.setFundamentalSolution(new Kelvin2DPlaneStress());
+		model.setGlobalAnalysisModel(new BemPlaneStress());
 
-        model.setLabel(this.getClass().getSimpleName());
+		model.setLabel(this.getClass().getSimpleName());
 
-    }
+	}
 
-    @Override
-    public boolean setUpMaterialParameters(BemModel model) {
+	@Override
+	public boolean setUpMaterialParameters(BemModel model) {
 
-        if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-            return true;
-        }
+		if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+			return true;
+		}
 
-        if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
-            model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.032 * dE);
+		if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.032 * dE);
 
-            HardeningLawLinear vlinear = new HardeningLawLinear();
-            vlinear.setInelaticModulus(0.032 * dE);
-            ((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
+			HardeningLawLinear vlinear = new HardeningLawLinear();
+			vlinear.setInelaticModulus(0.032 * dE);
+			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
 
-            return true;
-        }
+			return true;
+		}
 
-        return false;
+		return false;
 
-    }
+	}
 
-    @Override
-    public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+	@Override
+	public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
-        // ------------------------------------
+		// ------------------------------------
 
-        if (halfheight > halfbase && numberElementsSemiCircle >= 2 && numberElementsSemiCircle % 2 == 0) {
+		if (halfheight > halfbase && numberElementsSemiCircle >= 2 && numberElementsSemiCircle % 2 == 0) {
 
-            IPoint3d center = new IPoint3d(0.0, 0.0);
+			IPoint3d center = new IPoint3d(0.0, 0.0);
 
-            ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+			ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-            GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(radius, 0.0));
-            GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(halfbase, 0.0));
-            GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(halfbase, halfbase));
-            GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(halfbase, halfheight));
-            GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TF, new IPoint3d(0.0,  halfheight));
-            GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(0.0,  halfbase));
-            GeometryCorner g = new GeometryCorner("g", Mesh.BPV_TF, new IPoint3d(0.0,  radius));
-            GeometryCorner h = new GeometryCorner("h", Mesh.BPV_FF, new IPoint3d(radius * Math.cos(Math.PI / 4.0),  radius * Math.sin(Math.PI / 4.0)));
+			GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(radius, 0.0));
+			GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(halfbase, 0.0));
+			GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(halfbase, halfbase));
+			GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(halfbase, halfheight));
+			GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TF, new IPoint3d(0.0,  halfheight));
+			GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(0.0,  halfbase));
+			GeometryCorner g = new GeometryCorner("g", Mesh.BPV_TF, new IPoint3d(0.0,  radius));
+			GeometryCorner h = new GeometryCorner("h", Mesh.BPV_FF, new IPoint3d(radius * Math.cos(Math.PI / 4.0),  radius * Math.sin(Math.PI / 4.0)));
 
-            cornersGeometryI.add(a);
-            cornersGeometryI.add(b);
-            cornersGeometryI.add(c);
-            cornersGeometryI.add(d);
-            cornersGeometryI.add(e);
-            cornersGeometryI.add(f);
-            cornersGeometryI.add(g);
-            cornersGeometryI.add(h);
+			cornersGeometryI.add(a);
+			cornersGeometryI.add(b);
+			cornersGeometryI.add(c);
+			cornersGeometryI.add(d);
+			cornersGeometryI.add(e);
+			cornersGeometryI.add(f);
+			cornersGeometryI.add(g);
+			cornersGeometryI.add(h);
 
-            ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+			ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-            GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
-            GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsSemiCircle / 2, Shapes.LINEAR);
-            GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHalfHeightRight, Shapes.LINEAR);
-            GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsSemiCircle / 2, Shapes.LINEAR);
-            GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHalfHeightLeft, Shapes.LINEAR);
-            GeometryEdge edgeFG = new GeometryLine("edgeFG", Mesh.BPV_TF, f, g, numberElementsBase, Shapes.LINEAR);
-            GeometryEdge edgeGH = new GeometryCircle("edgeGH", Mesh.BPV_FF, g, h, radius, center, Math.PI / 2.0, Math.PI / 4.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
-            GeometryEdge edgeHA = new GeometryCircle("edgeHA", Mesh.BPV_FF, h, a, radius, center, Math.PI / 4.0, 0.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
+			GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
+			GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, numberElementsSemiCircle / 2, Shapes.LINEAR);
+			GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHalfHeightRight, Shapes.LINEAR);
+			GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsSemiCircle / 2, Shapes.LINEAR);
+			GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHalfHeightLeft, Shapes.LINEAR);
+			GeometryEdge edgeFG = new GeometryLine("edgeFG", Mesh.BPV_TF, f, g, numberElementsBase, Shapes.LINEAR);
+			GeometryEdge edgeGH = new GeometryCircle("edgeGH", Mesh.BPV_FF, g, h, radius, center, Math.PI / 2.0, Math.PI / 4.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
+			GeometryEdge edgeHA = new GeometryCircle("edgeHA", Mesh.BPV_FF, h, a, radius, center, Math.PI / 4.0, 0.0, numberElementsSemiCircle / 2, Shapes.LINEAR);
 
-            //GeometryEdge internalEdgeCF = new GeometryLine("edgeCF", c, f, numberElementsSemiCircle / 2, BemMesh.LINEAR);
-            GeometryEdge internalEdgeCH = new GeometryLine("edgeCH", c, h, numberElementsBase, Shapes.LINEAR);
+			//GeometryEdge internalEdgeCF = new GeometryLine("edgeCF", c, f, numberElementsSemiCircle / 2, BemMesh.LINEAR);
+			GeometryEdge internalEdgeCH = new GeometryLine("edgeCH", c, h, numberElementsBase, Shapes.LINEAR);
 
-            edgesGeometryI.add(edgeAB);
-            edgesGeometryI.add(edgeBC);
-            edgesGeometryI.add(edgeCD);
-            edgesGeometryI.add(edgeDE);
-            edgesGeometryI.add(edgeEF);
-            edgesGeometryI.add(edgeFG);
-            edgesGeometryI.add(edgeGH);
-            edgesGeometryI.add(edgeHA);
+			edgesGeometryI.add(edgeAB);
+			edgesGeometryI.add(edgeBC);
+			edgesGeometryI.add(edgeCD);
+			edgesGeometryI.add(edgeDE);
+			edgesGeometryI.add(edgeEF);
+			edgesGeometryI.add(edgeFG);
+			edgesGeometryI.add(edgeGH);
+			edgesGeometryI.add(edgeHA);
 
-            //edgesGeometryI.add(internalEdgeCF);
-            edgesGeometryI.add(internalEdgeCH);
+			//edgesGeometryI.add(internalEdgeCF);
+			edgesGeometryI.add(internalEdgeCH);
 
-            ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
+			ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-            GeometrySurface internalFaceHABC = new GeometrySurface("faceHABC", edgeHA, edgeAB, edgeBC, internalEdgeCH, +1, +1, +1, +1);
-            //GeometrySurface internalFaceCDEF = new GeometrySurface("faceCDEF", edgeCD, edgeDE, edgeEF, internalEdgeCF, +1, +1, +1, -1);
-            //GeometrySurface internalFaceCFGH = new GeometrySurface("faceCFGH", internalEdgeCF, edgeFG, edgeGH, internalEdgeCH, +1, +1, +1, -1);
+			GeometrySurface internalFaceHABC = new GeometrySurface("faceHABC", edgeHA, edgeAB, edgeBC, internalEdgeCH, +1, +1, +1, +1);
+			//GeometrySurface internalFaceCDEF = new GeometrySurface("faceCDEF", edgeCD, edgeDE, edgeEF, internalEdgeCF, +1, +1, +1, -1);
+			//GeometrySurface internalFaceCFGH = new GeometrySurface("faceCFGH", internalEdgeCF, edgeFG, edgeGH, internalEdgeCH, +1, +1, +1, -1);
 
-            surfacesGeometryI.add(internalFaceHABC);
-            //surfacesGeometryI.add(internalFaceCDEF);
-            //surfacesGeometryI.add(internalFaceCFGH);
+			surfacesGeometryI.add(internalFaceHABC);
+			//surfacesGeometryI.add(internalFaceCDEF);
+			//surfacesGeometryI.add(internalFaceCFGH);
 
-            BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+			BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 
-            // ------------------------------------
+			// ------------------------------------
 
-            bemMesh.add(boundaryI);
+			bemMesh.add(boundaryI);
 
-        }
+		}
 
-    }
+	}
 
-    @Override
-    public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+	@Override
+	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
-        BemModel model = bemMesh.get(0).getModel();
-        ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
+		BemModel model = bemMesh.get(0).getModel();
+		ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
 
-        // ------------------------------------
+		// ------------------------------------
 
-        double[] dLoad1 = new double[] {0.0, 0.47 * 243.0};
-        BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("edgeDE", boundaryGeometry), model);
+		double[] dLoad1 = new double[] {0.0, 0.47 * 243.0};
+		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("edgeDE", boundaryGeometry), model);
 
-        // ------------------------------------
+		// ------------------------------------
 
-    }
+	}
 
-    @Override
-    public void setUpInternalControlNodesForTests(BemModel model) {
+	@Override
+	public void setUpInternalControlNodesForTests(BemModel model) {
 
-        ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
+		ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
 
-        double alpha = Math.PI / 4.0;
-        IPoint3d r = new IPoint3d(radius * Math.cos(alpha), radius * Math.sin(alpha));
-        IPoint3d s = new IPoint3d(2.5 * radius * Math.cos(alpha), 2.5 * radius * Math.sin(alpha));
+		double alpha = Math.PI / 4.0;
+		IPoint3d r = new IPoint3d(radius * Math.cos(alpha), radius * Math.sin(alpha));
+		IPoint3d s = new IPoint3d(2.5 * radius * Math.cos(alpha), 2.5 * radius * Math.sin(alpha));
 
-        internalNodesGeometricElements.add(new GeometryLine("P", r, s));
+		internalNodesGeometricElements.add(new GeometryLine("P", r, s));
 
-        StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
+		StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
 
-    }
+	}
 
-    @Override
-    public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+	@Override
+	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-        if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
-            double elasticLoadFactor = 0.45;
-            IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
-            return true;
-        }
+		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+			double dispTotalFactor = 0.051 * a;
+			String nodeControl = "5";
+			int directionControl = 2;
+			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+			return true;
+		}
 
-        return false;
-    }
+		return false;
+
+	}
+
+	@Override
+	public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+
+		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
+			double elasticLoadFactor = 0.45;
+			IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
+			return true;
+		}
+
+
+
+		return false;
+	}
 
 }

@@ -34,10 +34,10 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class defining a Displacement Control.
+ * A class defining an iterative strategy which control strain components.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since July 2005
+ * @author Rodrigo Peixoto, Filipe Emanuel, Jamile Fuina, Roque Pitangueira, Samuel Penna
+ * @since June 2013
  */
 public class StrainControl implements IterativeStrategy, Serializable {
 
