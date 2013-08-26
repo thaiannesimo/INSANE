@@ -64,7 +64,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
 
-		IMatrix statRijk = new IMatrix(2, 3);
+		IMatrix statRijk = new IMatrix(2, 4);
 
 		statRijk.getMatrix()[0][0]	= c6 * (-r1 + 2 * c3 * r1 + 2 * r1 * r1 * r1);
 		statRijk.getMatrix()[1][0]	= c6 * (-r2 + 2 * r1 * r1 * r2);
@@ -95,7 +95,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		double r1r1 = r1 * r1;
 		double r2r2 = r2 * r2;
 
-		IMatrix statVeijkl = new IMatrix(3, 3);
+		IMatrix statVeijkl = new IMatrix(4, 4);
 
 		statVeijkl.getMatrix()[0][0] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r1r1 * (1.0 + 2.0 * dNu - 2.0 * r1r1));
 		statVeijkl.getMatrix()[1][0] = c13 * (-1.0 - 8.0 * r1r1 * r2r2 + 2.0 * (r1r1 + r2r2));
@@ -131,7 +131,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		double r1r1 = r1 * r1;
 		double r2r2 = r2 * r2;
 
-		IMatrix statVijkl = new IMatrix(3, 3);
+		IMatrix statVijkl = new IMatrix(4, 4);
 
 		statVijkl.getMatrix()[0][0] = c1 * (c2 + 8 * dNu * r1r1 - 8 * r1r1 * r1r1 + 2 * (r1r1 + c2 * r1r1));
 		statVijkl.getMatrix()[1][0] = c1 * (-8 * r1r1 * r2r2 + 2 * (c2 * r1r1 + r2r2) - c2);
@@ -200,6 +200,39 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statHijkl.getMatrix()[2][2]  = 2 * (c1);
 
 		return statHijkl;
+
+	}
+
+	@Override
+	public IMatrix getKernelSize(int key) {
+
+		IMatrix kernel = new IMatrix(0, 0);
+		switch (key) {
+		case FundamentalSolution.U:	kernel.setSize(2, 2); break;
+		case FundamentalSolution.T:	kernel.setSize(2, 2); break;
+		case FundamentalSolution.E:	kernel.setSize(2, 4); break;
+		case FundamentalSolution.R:	kernel.setSize(2, 4); break;
+		case FundamentalSolution.P:	kernel.setSize(2, 2); break;
+		case FundamentalSolution.DE: kernel.setSize(4, 2); break;
+		case FundamentalSolution.SE: kernel.setSize(4, 2); break;
+		case FundamentalSolution.WE: kernel.setSize(4, 4); break;
+		case FundamentalSolution.VE: kernel.setSize(4, 4); break;
+
+		case FundamentalSolution.FE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.HE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.QE: kernel.setSize(3, 2); break;
+
+		case FundamentalSolution.D: kernel.setSize(4, 2); break;
+		case FundamentalSolution.S:	kernel.setSize(4, 2); break;
+		case FundamentalSolution.W:	kernel.setSize(4, 4); break;
+		case FundamentalSolution.V: kernel.setSize(4, 4); break;
+
+		case FundamentalSolution.F: kernel.setSize(3, 3); break;
+		case FundamentalSolution.H: kernel.setSize(3, 3); break;
+		case FundamentalSolution.Q: kernel.setSize(3, 2); break;
+		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+		}
+		return kernel;
 
 	}
 

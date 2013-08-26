@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BT1;
 import br.ufmg.dees.insane.model.femModel.shape.BT3;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -69,8 +70,8 @@ public class BemConstantElement extends BemElement {
 
 			String pointKey = points.next();
 			IPoint3d p = limitPoints.get(pointKey);
-			//				double l = e.getElementLength().getElement(0);
-			//				if (Math.abs(p.distance(cp.getPoint()) / l) < 1.0e-6) { aux = 1; }
+			//							double l = this.getElementLength().getElement(0);
+			//							if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
 			if (p.distance(n.getPoint()) == 0.0) { return true; }
 
 		}
@@ -116,6 +117,26 @@ public class BemConstantElement extends BemElement {
 			IMatrix cN = getCartesianNodalCoordsMatrix();
 			IVector pointCoords = new IVector(cN.getNumCol());
 			pointCoords.mult(vectorN, cN);
+			return pointCoords;
+
+		} else {
+
+			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined not defined.\n\n");
+
+		}
+
+	}
+
+	@Override
+	public IVector getCartesianPointCoords(IMatrix mNaturalCoordsTransf, double[] point, double [] lb) {
+
+		if (getShape() instanceof BT1) {
+
+			IVector localNaturalCoords = (new BT3()).getShapeFunction(point, getCartesianNodalCoordsMatrix());
+			IVector naturalCoords = mNaturalCoordsTransf.mul(localNaturalCoords);
+			IMatrix cN = getCartesianNodalCoordsMatrix();
+			IVector pointCoords = new IVector(cN.getNumCol());
+			pointCoords.mult(naturalCoords, cN);
 			return pointCoords;
 
 		} else {
@@ -245,5 +266,24 @@ public class BemConstantElement extends BemElement {
 
 	}
 
+	@Override
+	public double getElementMeanLengthOfSides() {
+
+		if (getShape() instanceof T3) {
+
+			HashMap<String, IPoint3d> limitPoints = getLimitPoints();
+
+			IPoint3d p0 = limitPoints.get("p0");
+			IPoint3d p1 = limitPoints.get("p1");
+			IPoint3d p2 = limitPoints.get("p2");
+
+			double l1 = p0.distance(p1);
+			double l2 = p1.distance(p2);
+			double l3 = p0.distance(p2);
+			return (l1 + l2 + l3) / 3.0;
+
+		} else { return 0.0; }
+
+	}
 
 }

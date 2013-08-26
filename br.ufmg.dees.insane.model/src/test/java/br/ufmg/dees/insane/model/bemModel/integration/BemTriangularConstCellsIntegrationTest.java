@@ -717,6 +717,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 		compareTwoVectors(uTReg, uTNear, 1e-8, print2);
 	}
 
+	/** */
 	public void testRegularIntegrations4() {
 
 		BemNode n0 = new BemNode(new IPoint3d(60.0, 40.0)); n0.setLabel("CP"); n0.setInternal(true); model.add(n0);

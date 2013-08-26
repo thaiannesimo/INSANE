@@ -299,7 +299,7 @@ public class BemElement extends ParametricElement {
 					bieKernels.put(bieKey, new int[] {FundamentalSolution.QE, BemRegularIntegrator.SHAPE_KERNEL});
 					bieKernelsSingularIntegrators.put(bieKey, BemIntegrator.createInstance(FundamentalSolution.QE, this));
 				}
-				
+
 			}
 		}
 
@@ -498,12 +498,12 @@ public class BemElement extends ParametricElement {
 
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
 	}
-	
+
 	/** Check if the element contains the given node.
 	 * @param n A node.
 	 * @return A boolean. */
 	public boolean checkIfSingular(BemNode n) {
-		return this.containNode(n);		
+		return this.containNode(n);
 	}
 
 	/** Gets the number of equations per node for the current field.
@@ -632,6 +632,20 @@ public class BemElement extends ParametricElement {
 	 * @param lb The shift parameter. */
 	public IVector getCartesianPointCoords(double[] point, double [] lb) {
 		IMatrix matrixN = getAnalysisModel().getGeometricOperator(getShape().getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, getCartesianNodalCoordsVector());
+		return pointCoords;
+	}
+
+	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
+	 * @param mNaturalCoordsTransf A IMatrix containing a transformation matrix for the natural coordinates.
+	 * @param point the given natural coords.
+	 * @param lb The shift parameter.
+	 * @return A IVector containing the respective Cartesian coordinates. */
+	public IVector getCartesianPointCoords(IMatrix mNaturalCoordsTransf, double[] point, double [] lb) {
+		IVector localNaturalCoords = getShape().getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb);
+		IVector naturalCoords = mNaturalCoordsTransf.mul(localNaturalCoords);
+		IMatrix matrixN = getAnalysisModel().getGeometricOperator(naturalCoords);
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, getCartesianNodalCoordsVector());
 		return pointCoords;
@@ -867,6 +881,40 @@ public class BemElement extends ParametricElement {
 
 	}
 
+	/** Evaluate the mean value of element's sides length.
+	 * @return The mean value of element's sides length.
+	 */
+	public double getElementMeanLengthOfSides() {
+
+		if (getShape() instanceof T3) {
+
+			double l1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
+			double l2 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			double l3 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			return (l1 + l2 + l3) / 3.0;
+
+		} else { return 0.0; }
+
+	}
+
+	/** Evaluate the element's centroid.
+	 * @return The centroid point.
+	 */
+	public IPoint3d getElementCentroid() {
+
+		IVector centroidCoords = new IVector(3);
+
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			centroidCoords.addElement(0, this.getIncidence().get(i).getNode().getPoint().getX() / this.getIncidence().size());
+			centroidCoords.addElement(1, this.getIncidence().get(i).getNode().getPoint().getY() / this.getIncidence().size());
+			centroidCoords.addElement(2, this.getIncidence().get(i).getNode().getPoint().getZ() / this.getIncidence().size());
+		}
+
+		IPoint3d centroidPoint = new IPoint3d(centroidCoords.getElement(0), centroidCoords.getElement(1), centroidCoords.getElement(2));
+		return centroidPoint;
+
+	}
+
 	/** Evaluate the length of this element.
 	 * @return The length of this element. */
 	public IVector getElementLength() {
@@ -1042,10 +1090,10 @@ public class BemElement extends ParametricElement {
 		return damageVariables;
 
 	}
-	
+
 	@Override
 	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
-		
+
 		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
 		IMatrix values = new IMatrix(numRows, getIncidence().size());
 		for (int i = 0; i < getIncidence().size(); i++) {
@@ -1057,7 +1105,7 @@ public class BemElement extends ParametricElement {
 			}
 		}
 		return values;
-		
+
 	}
 
 
@@ -1180,8 +1228,8 @@ public class BemElement extends ParametricElement {
 		s += "\n";
 		return s;
 	}
-	
-	
+
+
 
 
 	@Override

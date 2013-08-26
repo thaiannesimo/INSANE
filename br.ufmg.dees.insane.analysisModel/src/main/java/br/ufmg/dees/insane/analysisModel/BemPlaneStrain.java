@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -40,6 +42,117 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 	@Override
 	public String getLabel() {
 		return this.getClass().getSimpleName();
+	}
+
+	@Override
+	public int getNumberOfInternalVariables() {
+		return 4;
+	}
+
+	@Override
+	public int getNumberOfDualInternalVariables() {
+		return 4;
+	}
+
+	@Override
+	public String[] getInternalVariablesLabels() {
+		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_exy", "Strain_ezz" };
+		return dLabels;
+	}
+
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Sxy", "Stress_Szz"};
+		return dLabels;
+	}
+
+	// ----
+
+	@Override
+	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambdal	= getLambda(dE, dNu);
+
+		IMatrix coefficients = new IMatrix(4, 4);
+
+		coefficients.setElement(0, 0, dLambdal + 2.0 * dMi);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, dLambdal);
+
+		coefficients.setElement(1, 0, dLambdal);
+		coefficients.setElement(1, 1, 0.0);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, dLambdal + 2.0 * dMi);
+
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, dMi);
+		coefficients.setElement(2, 2, dMi);
+		coefficients.setElement(2, 3, 0.0);
+
+		coefficients.setElement(3, 0, 2 * dNu * (dLambdal + dMi));
+		coefficients.setElement(3, 1, 0.0);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, 2 * dNu * (dLambdal + dMi));
+
+		return coefficients;
+
+	}
+
+	@Override
+	public IMatrix getDisplacementGradientTStrainMatrix() {
+
+		IMatrix coefficients = new IMatrix(4, 4);
+
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, 0.0);
+
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, 1.0);
+
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.5);
+		coefficients.setElement(2, 2, 0.5);
+		coefficients.setElement(2, 3, 0.0);
+
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, 0.0);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, 0.0);
+
+		return coefficients;
+
+	}
+
+
+
+	@Override
+	public IMatrix getDisplacementGradientNMatrix(IVector n) {
+
+		double dn1 = n.getElement(0);
+		double dn2 = n.getElement(1);
+
+		IMatrix coefficients = new IMatrix(2, 4);
+
+		coefficients.setElement(0, 0, dn1);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, dn2);
+		coefficients.setElement(0, 3, 0.0);
+
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, dn2);
+		coefficients.setElement(1, 2, dn1);
+		coefficients.setElement(1, 3, 0.0);
+
+		return coefficients;
+
 	}
 
 	@Override
@@ -60,7 +173,7 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
-		IMatrix d = new IMatrix(3, 3);
+		IMatrix d = new IMatrix(4, 4);
 
 		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -72,29 +185,43 @@ public class BemPlaneStrain extends BemPlaneElasticity {
 
 		double vzx = e.getElement(2, 0);
 		double vzy = e.getElement(2, 1);
+		double ez = e.getElement(2, 2);
 
 		double gxy = e.getElement(3, 3);
 
 		double ax = 1.0 - vyz * vzy;
 		double ay = vxy + vxz * vzy;
+		double az = vxz + vyz * vxy;
 
 		double bx = vyx + vyz * vzx;
 		double by = 1.0 - vxz * vzx;
+		double bz = vyz + vxz * vyx;
 
+		double cx = vzx + vyx * vzy;
+		double cy = vzy + vxy * vzx;
+		double cz = 1.0 - vxy * vyx;
 
 		double k = 1.0 / (ax * by - ay * bx);
 
 		d.setElement(0, 0, ax * ex);
 		d.setElement(0, 1, ay * ex);
 		d.setElement(0, 2, 0.0);
+		d.setElement(0, 3, az * ex);
 
 		d.setElement(1, 0, bx * ey);
 		d.setElement(1, 1, by * ey);
 		d.setElement(1, 2, 0.0);
+		d.setElement(1, 3, bz * ey);
 
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
 		d.setElement(2, 2, 2 * gxy / k);
+		d.setElement(2, 3, 0.0);
+
+		d.setElement(3, 0, cx * ez);
+		d.setElement(3, 1, cy * ez);
+		d.setElement(3, 2, 0.0);
+		d.setElement(3, 3, cz * ez);
 
 		d.setScale(k);
 

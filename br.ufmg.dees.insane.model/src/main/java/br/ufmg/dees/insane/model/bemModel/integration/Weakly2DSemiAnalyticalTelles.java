@@ -119,7 +119,7 @@ public class Weakly2DSemiAnalyticalTelles extends BemIntegrator {
 
 		// (* Evaluation of Eqs. 4.7.14 and 4.7.15 for construction of coefficients IMatrix. *)
 
-		IntegrationPoint.fillArrayWithIntegrationPoints(1, 5, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 25, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		for (int i = 0; i < gaussPoints.size(); i++) {
 

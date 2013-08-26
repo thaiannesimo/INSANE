@@ -100,6 +100,7 @@ public abstract class BemIntegrator {
 				if (be.getShape() instanceof BT3) {
 					return new Weakly2DSemiAnalyticalTelles();
 				} else if (be.getShape() instanceof BT1) {
+//					return new Weakly2DSemiAnalyticalTellesCE();
 					return new Weakly2DSemiAnalyticalConstElem();
 				} else {
 					return new Weakly2D3DLachatWatson();
@@ -128,6 +129,7 @@ public abstract class BemIntegrator {
 				if (be.getShape() instanceof BT3) {
 					return new Strongly2DSemiAnalyticalTelles();
 				} else if (be.getShape() instanceof BT1) {
+//					return new Strongly2DSemiAnalyticalTellesCE();
 					return new Strongly2DSemiAnalyticalConstElem();
 				} else {
 					return new Strongly2D3DGaoDavies();
@@ -201,5 +203,6 @@ public abstract class BemIntegrator {
 		return sing;
 
 	}
+
 
 }

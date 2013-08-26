@@ -93,6 +93,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2	= 1.0 - 2.0 * dNu;
 
 			IMatrix statEijk = new IMatrix(2, 3);
+			if (this instanceof Kelvin2DPlaneStrain) { statEijk = new IMatrix(2, 4); }
 
 			statEijk.getMatrix()[0][0]	= c1 * (c2 * 2 * r1 - r1 + 2 * r1 * r1 * r1);
 			statEijk.getMatrix()[1][0]	= c1 * (-r2 + 2 * r1 * r1 * r2);
@@ -129,6 +130,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statDeijk = new IMatrix(3, 2);
+			if (this instanceof Kelvin2DPlaneStrain) { statDeijk = new IMatrix(4, 2); }
 
 			statDeijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1 * r1 + 2 * c2 - 1);
 			statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - 1);
@@ -145,6 +147,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statSekij = new IMatrix(3, 2);
+			if (this instanceof Kelvin2DPlaneStrain) { statSekij = new IMatrix(4, 2); }
 
 			statSekij.getMatrix()[0][0]	= c1 * (4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 * r1 * r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1 * r1));
 			statSekij.getMatrix()[1][0]	= c1 * (4 * dNu * n2 * r1 * r2 + c2 * n1 * (2 * r2 * r2 - 1) + 2 * co * r1 * (1 - 4 * r2 * r2));
@@ -161,6 +164,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statWeijkl = new IMatrix(3, 3);
+			if (this instanceof Kelvin2DPlaneStrain) { statWeijkl = new IMatrix(4, 4); }
 
 			statWeijkl.getMatrix()[0][0] = c1 * (-1 + 2 * c2 + r1 * r1 * (4 + 8 * dNu - 8 * r1 * r1));
 			statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1 * r1 * r2 * r2 + 2 * (r1 * r1 + r2 * r2));
@@ -191,6 +195,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statDijk = new IMatrix(3, 2);
+			if (this instanceof Kelvin2DPlaneStrain) { statDijk = new IMatrix(4, 2); }
 
 			statDijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1 * r1 + c2);
 			statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - c2);
@@ -208,6 +213,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c3 = 1.0 - 4.0 * dNu;
 
 			IMatrix statSkij = new IMatrix(3, 2);
+			if (this instanceof Kelvin2DPlaneStrain) { statSkij = new IMatrix(4, 2); }
 
 			statSkij.getMatrix()[0][0]	= c1 * (-c3 * n1 + 4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 + 2 * r1 * r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1 * r1));
 			statSkij.getMatrix()[1][0]	= c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2 * r2 + 2 * co * r1 * (c2 - 4 * r2 * r2));
@@ -224,6 +230,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statWijkl = new IMatrix(3, 3);
+			if (this instanceof Kelvin2DPlaneStrain) { statWijkl = new IMatrix(4, 4); }
 
 			statWijkl.getMatrix()[0][0] = c1 * (r1 * r1 * (2 + 8 * dNu - 8 * r1 * r1) + c2 * (1 + 2 * r1 * r1));
 			statWijkl.getMatrix()[1][0] = c1 * (r2 * r2 * (2 - 8 * r1 * r1) + c2 * (-1 + 2 * r1 * r1));
@@ -256,36 +263,6 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	}
 
 	@Override
-	public IMatrix getKernelSize(int key) {
-
-		IMatrix kernel = new IMatrix(0, 0);
-		switch (key) {
-		case FundamentalSolution.U:	kernel.setSize(2, 2); break;
-		case FundamentalSolution.T:	kernel.setSize(2, 2); break;
-		case FundamentalSolution.E:	kernel.setSize(2, 3); break;
-		case FundamentalSolution.R:	kernel.setSize(2, 3); break;
-		case FundamentalSolution.P:	kernel.setSize(2, 2); break;
-		case FundamentalSolution.DE: kernel.setSize(3, 2); break;
-		case FundamentalSolution.SE: kernel.setSize(3, 2); break;
-		case FundamentalSolution.WE: kernel.setSize(3, 3); break;
-		case FundamentalSolution.VE: kernel.setSize(3, 3); break;
-		case FundamentalSolution.FE: kernel.setSize(3, 3); break;
-		case FundamentalSolution.HE: kernel.setSize(3, 3); break;
-		case FundamentalSolution.QE: kernel.setSize(3, 2); break;
-		case FundamentalSolution.D:	kernel.setSize(3, 2); break;
-		case FundamentalSolution.S:	kernel.setSize(3, 2); break;
-		case FundamentalSolution.W:	kernel.setSize(3, 3); break;
-		case FundamentalSolution.V: kernel.setSize(3, 3); break;
-		case FundamentalSolution.F: kernel.setSize(3, 3); break;
-		case FundamentalSolution.H: kernel.setSize(3, 3); break;
-		case FundamentalSolution.Q: kernel.setSize(3, 2); break;
-		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-		return kernel;
-
-	}
-
-	@Override
 	public int getKernelSingularityOrder(int key) {
 
 		int kernel = 0;
@@ -314,19 +291,19 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		return kernel;
 
 	}
-	
+
 	@Override
 	public double getAnalyticalIntegrationMaterialConstant(HashMap<String, Double> matValues) {
-		
+
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
-		
+
 		double dG	= dE / (2.0 * (1.0 + dNu));
-		
+
 		double c1 = ((3.0 - 4.0 * dNu)) / (8.0 * Math.PI * dG * (1.0 - dNu));
-		
+
 		return c1;
-		
+
 	}
 
 	@Override

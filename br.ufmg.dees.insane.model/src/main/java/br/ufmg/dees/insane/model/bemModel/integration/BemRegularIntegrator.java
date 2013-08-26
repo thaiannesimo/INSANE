@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -57,12 +56,9 @@ public class BemRegularIntegrator extends BemIntegrator {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 
-		if (e.getShape() instanceof T3) {
-			integrate(coefficientsMap, integrations, e, cp, 13, fs);
-		} else {
-			integrate(coefficientsMap, integrations, e, cp, 12, fs);
-		}
-		
+		integrate(coefficientsMap, integrations, e, cp, 20, fs);
+
+
 	}
 
 	/** Evaluates BEM regular integrations.
@@ -76,16 +72,8 @@ public class BemRegularIntegrator extends BemIntegrator {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-		
-		// *** ATENTION: Temporary specification for triangular elements.
-		
-		if (e.getShape() instanceof T3) {
-			IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.TRIANG_AREA_GAUSS, gaussPoints, gaussWeights);
-		} else {
-			IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-		}
-		
-		// ***
+
+		IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		initMatrices(coefficientsMap, integrations, e, fs);
 
@@ -115,8 +103,6 @@ public class BemRegularIntegrator extends BemIntegrator {
 
 				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 				kernel.scale(jac * gaussWeight);
-				
-				if (shape instanceof T3) { kernel.scale(0.5); } // *** ATENTION: Temporary specification for triangular elements.
 
 				integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
 

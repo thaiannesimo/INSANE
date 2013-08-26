@@ -37,9 +37,11 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularTriangularElementsIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -169,9 +171,19 @@ public class BemProblemDriver extends ProblemDriver {
 			}
 
 		} else {
-
+			
 			int io = getIntegrationCriteria().getNumberOfGaussPoints(e, cp, fundamentalSolution);
-			BemRegularIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
+			
+			if (e.getShape() instanceof T3) {
+				
+				int nse = getIntegrationCriteria().getNumberOfSubElements(e, cp);
+				BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, nse, fundamentalSolution);
+				
+			} else {
+
+				BemRegularIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
+			
+			}
 
 		}
 
