@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -65,7 +65,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
 	 * The Constructor method for this class.
 	 * @param verticesList the list of vertices.
 	 */
-	public GenericPolygonCrossSectionGeometricModel(LinkedList<Vertex> verticesList) {
+	public GenericPolygonCrossSectionGeometricModel(LinkedList<Vertice> verticesList) {
 		this.getDataStructure().setVerticesList(verticesList);
 	}
 	

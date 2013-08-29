@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -82,7 +82,7 @@ public class TriangulateCommand implements Command {
 			check = true;
 			face = (Face) it.next();
 			while (check) {
-				LinkedList<Vertex> vrts = computeVertices(face, heModel);
+				LinkedList<Vertice> vrts = computeVertices(face, heModel);
 				heModel = triangulator(vrts);
 				check(heModel);
 			}
@@ -101,7 +101,7 @@ public class TriangulateCommand implements Command {
 	 * @param vrts the linkedlist of vertices.
 	 * @return he model.
 	 */
-	private HalfEdgeDataStructure triangulator(LinkedList<Vertex> vrts) {
+	private HalfEdgeDataStructure triangulator(LinkedList<Vertice> vrts) {
 		Delaunay del = new Delaunay(vrts);
 		del.compute();
 		HalfEdgeDataStructure he = del.fillHalfEdge();
@@ -113,7 +113,7 @@ public class TriangulateCommand implements Command {
 	 * @param vertex all vertices of a triangle.
 	 * @return the area.
 	 */
-	public double computeArea(Vertex[] vertex) {
+	public double computeArea(Vertice[] vertex) {
 		double area;
 		if (vertex.length == 3) {
 			double[] res = ComputationalGeometry.crossProductSpace(vertex[0], vertex[1], vertex[2]);
@@ -132,8 +132,8 @@ public class TriangulateCommand implements Command {
 	 * @return a list of vertices.
 	 * @param heModel the he model.
 	 */
-	private LinkedList<Vertex> computeVertices(Face face, HalfEdgeDataStructure heModel) {
-		LinkedList<Vertex> res = new LinkedList<Vertex>();
+	private LinkedList<Vertice> computeVertices(Face face, HalfEdgeDataStructure heModel) {
+		LinkedList<Vertice> res = new LinkedList<Vertice>();
 		if (heModel != null) {
 			res = computeVertices(heModel.getFacesList(), heModel.getEdgesList());
 		} else {
@@ -148,27 +148,27 @@ public class TriangulateCommand implements Command {
 	 * @param face a face.
 	 * @return a list of vertices.
 	 */
-	private LinkedList<Vertex> computeVertices(Face face) {
-		LinkedList<Vertex> res = new LinkedList<Vertex>();
+	private LinkedList<Vertice> computeVertices(Face face) {
+		LinkedList<Vertice> res = new LinkedList<Vertice>();
 		HalfEdgeDataStructure he = new HalfEdgeDataStructure();
 		he.addFace(face);
-		LinkedList<Vertex> aux = he.getVertices(face);
-		LinkedList<Vertex> vrts = new LinkedList<Vertex>();
+		LinkedList<Vertice> aux = he.getVertices(face);
+		LinkedList<Vertice> vrts = new LinkedList<Vertice>();
 		for (int i = 0; i < aux.size(); i++) {
-			Vertex vAux = aux.get(i);
+			Vertice vAux = aux.get(i);
 			double ax = vAux.getCoords().getX();
 			double ay = vAux.getCoords().getY();
 			double az = vAux.getCoords().getZ();
-			vrts.add(new Vertex(vAux.getId(), new IPoint3d(ax, ay, az)));
-			res.add(new Vertex(vAux.getId(), new IPoint3d(ax, ay, az)));
+			vrts.add(new Vertice(vAux.getId(), new IPoint3d(ax, ay, az)));
+			res.add(new Vertice(vAux.getId(), new IPoint3d(ax, ay, az)));
 		}
-		Vertex center = computeCenter(vrts);
+		Vertice center = computeCenter(vrts);
 		res.add(center);
 
 		for (int i = 0; i < vrts.size(); i++) {
 			// System.out.println("i: " + i);
-			Vertex v1 = vrts.get(i);
-			Vertex v2;
+			Vertice v1 = vrts.get(i);
+			Vertice v2;
 			if ((i + 1) < vrts.size()) {
 				v2 = vrts.get(i + 1);
 			} else {
@@ -178,7 +178,7 @@ public class TriangulateCommand implements Command {
 			double x = v1.getCoords().getX() + 0.5 * (v2.getCoords().getX() - v1.getCoords().getX());
 			double y = v1.getCoords().getY() + 0.5 * (v2.getCoords().getY() - v1.getCoords().getY());
 			double z = v1.getCoords().getZ() + 0.5 * (v2.getCoords().getZ() - v1.getCoords().getZ());
-			Vertex v = new Vertex(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
+			Vertice v = new Vertice(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
 			res.add(v);
 			// System.out.println("Adicionou: " + v.getId());
 		}
@@ -193,25 +193,25 @@ public class TriangulateCommand implements Command {
 	 * @param edges edges list.
 	 * @return a list of vertices.
 	 */
-	private LinkedList<Vertex> computeVertices(LinkedList<Face> faces, LinkedList<Edge> edges) {
-		LinkedList<Vertex> res = new LinkedList<Vertex>();
+	private LinkedList<Vertice> computeVertices(LinkedList<Face> faces, LinkedList<Edge> edges) {
+		LinkedList<Vertice> res = new LinkedList<Vertice>();
 		for (int i = 0; i < edges.size(); i++) {
 			Edge edge = edges.get(i);
-			Vertex v1 = edge.getVStart();
-			Vertex v2 = edge.getVEnd();
+			Vertice v1 = edge.getVStart();
+			Vertice v2 = edge.getVEnd();
 
 			double x = v1.getCoords().getX() + 0.5 * (v2.getCoords().getX() - v1.getCoords().getX());
 			double y = v1.getCoords().getY() + 0.5 * (v2.getCoords().getY() - v1.getCoords().getY());
 			double z = v1.getCoords().getZ() + 0.5 * (v2.getCoords().getZ() - v1.getCoords().getZ());
-			Vertex v = new Vertex(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
+			Vertice v = new Vertice(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
 
 			res.add(v);
 		}
 
 		for (int i = 0; i < edges.size(); i++) {
 			Edge edge = edges.get(i);
-			Vertex v1 = edge.getVStart();
-			Vertex v2 = edge.getVEnd();
+			Vertice v1 = edge.getVStart();
+			Vertice v2 = edge.getVEnd();
 
 			if (!res.contains(v1)) {
 				res.add(v1);
@@ -233,11 +233,11 @@ public class TriangulateCommand implements Command {
 	 * @param verticesList The linkedList
 	 * @return compare true or false.
 	 */
-	public boolean containsVertex(LinkedList<Vertex> verticesList, Vertex vertex) {
+	public boolean containsVertex(LinkedList<Vertice> verticesList, Vertice vertex) {
 		boolean compare = false;
-		ListIterator<Vertex> itr = verticesList.listIterator();
+		ListIterator<Vertice> itr = verticesList.listIterator();
 		while (itr.hasNext()) {
-			Vertex v = itr.next();
+			Vertice v = itr.next();
 			// if (v.getId().equals(vertex.getId())) {
 			// return true;
 			// } else {
@@ -264,8 +264,8 @@ public class TriangulateCommand implements Command {
 		Iterator<Face> it = heFaces.iterator();
 		while (it.hasNext()) {
 			Face faceTemp = it.next();
-			LinkedList<Vertex> aux = he.getVertices(faceTemp);
-			Vertex[] verticesList = new Vertex[aux.size()];
+			LinkedList<Vertice> aux = he.getVertices(faceTemp);
+			Vertice[] verticesList = new Vertice[aux.size()];
 			for (int i = 0; i < aux.size(); i++) {
 				verticesList[i] = aux.get(i);
 			}
@@ -285,7 +285,7 @@ public class TriangulateCommand implements Command {
 	 * @param vrts a face.
 	 * @return a vertex.
 	 */
-	private Vertex computeCenter(LinkedList<Vertex> vrts) {
+	private Vertice computeCenter(LinkedList<Vertice> vrts) {
 		return ComputationalGeometry.barycentre(vrts);
 	}
 

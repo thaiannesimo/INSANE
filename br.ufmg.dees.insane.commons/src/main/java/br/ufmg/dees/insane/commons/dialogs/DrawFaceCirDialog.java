@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -628,7 +628,7 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		opMV.addVertex(p);
 
 		Circle curve = new Circle(center, p);
-		Vertex vertex = dataStructure.getVerticesList().getLast();
+		Vertice vertex = dataStructure.getVerticesList().getLast();
 		
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, curve);
@@ -650,15 +650,15 @@ public class DrawFaceCirDialog extends JDialog implements ActionListener {
 		for (int a = 0; a < (np - 1); a++) {
 			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-			Vertex v1 = new Vertex("", coord1);
-			Vertex v2 = new Vertex("", coord2);
+			Vertice v1 = new Vertice("", coord1);
+			Vertice v2 = new Vertice("", coord2);
 			Edge aux = new Edge(v1, v2);
 			circleEdgesList.add(aux);
 		}
 		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-		Vertex v1 = new Vertex("", coord1);
-		Vertex v2 = new Vertex("", coord2);
+		Vertice v1 = new Vertice("", coord1);
+		Vertice v2 = new Vertice("", coord2);
 		Edge aux = new Edge(v1, v2);
 		circleEdgesList.add(aux);
 		

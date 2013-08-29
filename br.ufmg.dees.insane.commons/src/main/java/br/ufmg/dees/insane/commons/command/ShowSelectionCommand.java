@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 
 /**
  * Command that shows only the selected objects.
@@ -63,7 +63,7 @@ public class ShowSelectionCommand implements Command {
 	public void execute() {		
 		HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();		
 		
-		ArrayList<Vertex> selectedVList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList();
+		ArrayList<Vertice> selectedVList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList();
 		ArrayList<Edge> selectedEList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList();
 		ArrayList<Face> selectedFList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList();
 		

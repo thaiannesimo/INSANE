@@ -40,7 +40,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.drawJOGL.MarkDraw;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
@@ -700,7 +700,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	}
 
 	@Override
-	public Vertex computeBarycenter() {
+	public Vertice computeBarycenter() {
 		// TODO Auto-generated method stub
 		return null;
 	}

@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -105,7 +105,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private IPoint3d vCoords;
-	private Vertex v;
+	private Vertice v;
 	private LinkedList<String> idList = new LinkedList<String>();
 	private double x;
 	private double y;
@@ -530,7 +530,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 			} else {
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				ConstructEdge opME = new ConstructEdge(dataStructure);
-				Vertex v1 = dataStructure.getVertex(idList.getLast());
+				Vertice v1 = dataStructure.getVertex(idList.getLast());
 				IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
 				opMV.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
@@ -570,7 +570,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			IPoint3d p1, p2;
-			Vertex a1, a2;
+			Vertice a1, a2;
 
 			p1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY(), v.getCoords().getZ());
 			p2 = new IPoint3d(p1.getX() + dx, y, z);

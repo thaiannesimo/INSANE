@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -106,11 +106,11 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	// array lists
-	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> verticesList = new ArrayList<Vertice>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
-	private HashMap<String, ArrayList<Vertex>> moveds = new HashMap<String, ArrayList<Vertex>>();
+	private HashMap<String, ArrayList<Vertice>> moveds = new HashMap<String, ArrayList<Vertice>>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private int numberOfCopies;
@@ -318,8 +318,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				da.recompose();
 				da.display();
 
-				moveds = new HashMap<String, ArrayList<Vertex>>();
-				verticesList = new ArrayList<Vertex>();
+				moveds = new HashMap<String, ArrayList<Vertice>>();
+				verticesList = new ArrayList<Vertice>();
 				edgesList = new ArrayList<Edge>();
 				facesList = new ArrayList<Face>();
 
@@ -368,8 +368,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	 * @param v the vertex to offset
 	 * @return the new vertex
 	 */
-	private ArrayList<Vertex> offsetVertex(Vertex v) {
-		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> offsetVertex(Vertice v) {
+		ArrayList<Vertice> vertexList = new ArrayList<Vertice>();
 
 		if (!moveds.containsKey(v.getId())) {
 
@@ -411,7 +411,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			}
 			moveds.put(v.getId(), vertexList);
 		} else {
-			vertexList = (ArrayList<Vertex>) moveds.get(v.getId());
+			vertexList = (ArrayList<Vertice>) moveds.get(v.getId());
 		}
 
 		return vertexList;
@@ -427,10 +427,10 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		if (curve == null) {
 			// copy the start point
-			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			ArrayList<Vertice> vertexStart = this.offsetVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// copy the end point
-			ArrayList<Vertex> vertexEnd = this.offsetVertex(e.getVEnd());
+			ArrayList<Vertice> vertexEnd = this.offsetVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new straight edge
 			for (int k = 0; k < numberOfCopies; k++) {
@@ -441,10 +441,10 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		} else if (curve instanceof Circle) {
 			// copy the center point
-			ArrayList<Vertex> vertexCenter = this.offsetVertex(e.getCenter());
+			ArrayList<Vertice> vertexCenter = this.offsetVertex(e.getCenter());
 			this.verticesList.remove(e.getCenter());
 			// copy the start point
-			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			ArrayList<Vertice> vertexStart = this.offsetVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// make a new circle
 			for (int k = 0; k < numberOfCopies; k++) {
@@ -455,13 +455,13 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		} else if (curve instanceof Arc) {
 			// copy the center point
-			ArrayList<Vertex> vertexCenter = this.offsetVertex(e.getCenter());
+			ArrayList<Vertice> vertexCenter = this.offsetVertex(e.getCenter());
 			this.verticesList.remove(e.getCenter());
 			// copy the start point
-			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			ArrayList<Vertice> vertexStart = this.offsetVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// copy the end point
-			ArrayList<Vertex> vertexEnd = this.offsetVertex(e.getVEnd());
+			ArrayList<Vertice> vertexEnd = this.offsetVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new arc
 			for (int k = 0; k < numberOfCopies; k++) {
@@ -473,13 +473,13 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		} else if (curve instanceof QuadraticCurve) {
 			// copy the control point
-			ArrayList<Vertex> vertexControl = this.offsetVertex(e.getControl1());
+			ArrayList<Vertice> vertexControl = this.offsetVertex(e.getControl1());
 			this.verticesList.remove(e.getControl1());
 			// copy the start point
-			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			ArrayList<Vertice> vertexStart = this.offsetVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// copy the end point
-			ArrayList<Vertex> vertexEnd = this.offsetVertex(e.getVEnd());
+			ArrayList<Vertice> vertexEnd = this.offsetVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new quadratic curve
 			for (int k = 0; k < numberOfCopies; k++) {
@@ -490,16 +490,16 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		} else if (curve instanceof CubicCurve) {
 			// copy the control point 1
-			ArrayList<Vertex> vertexControl1 = this.offsetVertex(e.getControl1());
+			ArrayList<Vertice> vertexControl1 = this.offsetVertex(e.getControl1());
 			this.verticesList.remove(e.getControl1());
 			// copy the control point 2
-			ArrayList<Vertex> vertexControl2 = this.offsetVertex(e.getControl2());
+			ArrayList<Vertice> vertexControl2 = this.offsetVertex(e.getControl2());
 			this.verticesList.remove(e.getControl2());
 			// copy the start point
-			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			ArrayList<Vertice> vertexStart = this.offsetVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// copy the end point
-			ArrayList<Vertex> vertexEnd = this.offsetVertex(e.getVEnd());
+			ArrayList<Vertice> vertexEnd = this.offsetVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new quadratic curve
 
@@ -519,8 +519,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	 * @param v the vertex to offset
 	 * @return the new vertex
 	 */
-	private Vertex offsetVertex2(Vertex v) {
-		Vertex vertex = null;
+	private Vertice offsetVertex2(Vertice v) {
+		Vertice vertex = null;
 		IPoint3d coords = v.getCoords();
 		int j = 0;
 
@@ -576,24 +576,24 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 		if (curve == null) {
 			// copy the start point
-			Vertex start = this.offsetVertex2(e.getVStart());
-			this.verticesList.remove((Vertex) e.getVStart());
+			Vertice start = this.offsetVertex2(e.getVStart());
+			this.verticesList.remove((Vertice) e.getVStart());
 			// copy the end point
-			Vertex end = this.offsetVertex2(e.getVEnd());
-			this.verticesList.remove((Vertex) e.getVEnd());
+			Vertice end = this.offsetVertex2(e.getVEnd());
+			this.verticesList.remove((Vertice) e.getVEnd());
 			// make a new straight edge
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end);
 			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
 			// copy the center point
-			Vertex center = this.offsetVertex2(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			Vertice center = this.offsetVertex2(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
 			if (dataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
 			// copy the start point
-			Vertex start = this.offsetVertex2(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			Vertice start = this.offsetVertex2(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
 			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
@@ -602,16 +602,16 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
 			// copy the center point
-			Vertex center = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			Vertice center = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			if (dataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			// copy the start point
-			Vertex start = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			Vertice start = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
 			// copy the end point
-			Vertex end = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			Vertice end = this.offsetVertex2(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
@@ -621,16 +621,16 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
 			// copy the control point
-			Vertex control = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			Vertice control = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
 			if (dataStructure.getEdges(control).isEmpty()) {
 				control.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
 			// copy the start point
-			Vertex start = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			Vertice start = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
 			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
 			// copy the end point
-			Vertex end = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			Vertice end = this.offsetVertex2(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
@@ -639,22 +639,22 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
 			// copy the control point 1
-			Vertex control1 = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			Vertice control1 = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
 			if (dataStructure.getEdges(control1).isEmpty()) {
 				control1.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
 			// copy the control point 2
-			Vertex control2 = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			Vertice control2 = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
 			if (dataStructure.getEdges(control2).isEmpty()) {
 				control2.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
 			// copy the start point
-			Vertex start = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			Vertice start = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
 			// copy the end point
-			Vertex end = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			Vertice end = this.offsetVertex2(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
 			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
@@ -693,15 +693,15 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				for (int a = 0; a < (np - 1); a++) {
 					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					Vertex v1 = new Vertex("", coord1);
-					Vertex v2 = new Vertex("", coord2);
+					Vertice v1 = new Vertice("", coord1);
+					Vertice v2 = new Vertice("", coord2);
 					Edge aux = new Edge(v1, v2);
 					copiedEdgesForFaceList.add(aux);
 				}
 				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				Vertex v1 = new Vertex("", coord1);
-				Vertex v2 = new Vertex("", coord2);
+				Vertice v1 = new Vertice("", coord1);
+				Vertice v2 = new Vertice("", coord2);
 				Edge aux = new Edge(v1, v2);
 				copiedEdgesForFaceList.add(aux);
 			} else { // if it isn't a circle

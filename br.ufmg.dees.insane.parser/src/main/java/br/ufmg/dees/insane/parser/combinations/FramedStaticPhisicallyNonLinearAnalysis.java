@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -118,12 +118,12 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
 		this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
 		HalfEdgeDataStructure data = new HalfEdgeDataStructure();
-		Vertex v1 = new Vertex("v1", new IPoint3d(-1.0, -1.0, 0.0));
-		Vertex v2 = new Vertex("v2", new IPoint3d(1.0, -1.0, 0.0));
-		Vertex v3 = new Vertex("v3", new IPoint3d(-1.0, 1.0, 0.0));
-		Vertex v4 = new Vertex("v4", new IPoint3d(1.0, 1.0, 0.0));
+		Vertice v1 = new Vertice("v1", new IPoint3d(-1.0, -1.0, 0.0));
+		Vertice v2 = new Vertice("v2", new IPoint3d(1.0, -1.0, 0.0));
+		Vertice v3 = new Vertice("v3", new IPoint3d(-1.0, 1.0, 0.0));
+		Vertice v4 = new Vertice("v4", new IPoint3d(1.0, 1.0, 0.0));
 
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 		verticesList.add(v1);
 		verticesList.add(v2);
 		verticesList.add(v3);
@@ -559,7 +559,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
 		// creating the nodes
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			Vertex vertex = dataStructure.getVerticesList().get(i);
+			Vertice vertex = dataStructure.getVerticesList().get(i);
 			Node node = new Node();
 
 			node.setLabel(vertex.getId());

@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -111,10 +111,10 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 	private String v1ID;
 	private IPoint3d v1Coords;
-	private Vertex v1;
+	private Vertice v1;
 	private String v2ID;
 	private IPoint3d v2Coords;
-	private Vertex v2;
+	private Vertice v2;
 	private double x1, y1, z1, x2, y2, z2;
 
 	/**

@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -103,7 +103,7 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	// array lists
-	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> verticesList = new ArrayList<Vertice>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
@@ -301,7 +301,7 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 					da.recompose();
 					da.display();
 
-					verticesList = new ArrayList<Vertex>();
+					verticesList = new ArrayList<Vertice>();
 					edgesList = new ArrayList<Edge>();
 					facesList = new ArrayList<Face>();
 
@@ -356,8 +356,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 	 * @param v the vertex to mirror
 	 * @return the mirrored vertex
 	 */
-	private Vertex mirrorVertex(Vertex v) {
-		Vertex newV = new Vertex();
+	private Vertice mirrorVertex(Vertice v) {
+		Vertice newV = new Vertice();
 		if (!verticesMoveds.containsKey(v.getId())) {
 			IPoint3d p = v.getCoords();
 
@@ -437,10 +437,10 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 
 		if (curve == null) {
 			// mirror the start point
-			Vertex start = this.mirrorVertex(e.getVStart());
+			Vertice start = this.mirrorVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// mirror the end point
-			Vertex end = this.mirrorVertex(e.getVEnd());
+			Vertice end = this.mirrorVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new straight edge
 			ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -448,13 +448,13 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof Circle) {
 			// mirror the center point
-			Vertex center = this.mirrorVertex(e.getCenter());
+			Vertice center = this.mirrorVertex(e.getCenter());
 			if (dataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			this.verticesList.remove(e.getCenter());
 			// mirror the start point
-			Vertex start = this.mirrorVertex(e.getVStart());
+			Vertice start = this.mirrorVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// make a new circle
 			Circle circle = new Circle(center.getCoords(), start.getCoords());
@@ -463,16 +463,16 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof QuadraticCurve) {
 			// mirror the control point
-			Vertex control = this.mirrorVertex(e.getControl1());
+			Vertice control = this.mirrorVertex(e.getControl1());
 			if (dataStructure.getEdges(control).isEmpty()) {
 				control.setCtrlVertex(true);
 			}
 			this.verticesList.remove(e.getControl1());
 			// mirror the start point
-			Vertex start = this.mirrorVertex(e.getVStart());
+			Vertice start = this.mirrorVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// mirror the end point
-			Vertex end = this.mirrorVertex(e.getVEnd());
+			Vertice end = this.mirrorVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new quadratic curve
 			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
@@ -481,16 +481,16 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			edge = opME.getEdge();
 		} else if (curve instanceof CubicCurve) {
 			// mirror the control point 1
-			Vertex control1 = this.mirrorVertex(e.getControl1());
+			Vertice control1 = this.mirrorVertex(e.getControl1());
 			this.verticesList.remove(e.getControl1());
 			// mirror the control point 2
-			Vertex control2 = this.mirrorVertex(e.getControl2());
+			Vertice control2 = this.mirrorVertex(e.getControl2());
 			this.verticesList.remove(e.getControl2());
 			// mirror the start point
-			Vertex start = this.mirrorVertex(e.getVStart());
+			Vertice start = this.mirrorVertex(e.getVStart());
 			this.verticesList.remove(e.getVStart());
 			// mirror the end point
-			Vertex end = this.mirrorVertex(e.getVEnd());
+			Vertice end = this.mirrorVertex(e.getVEnd());
 			this.verticesList.remove(e.getVEnd());
 			// make a new quadratic curve
 			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
@@ -523,15 +523,15 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 				for (int a = 0; a < (np - 1); a++) {
 					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					Vertex v1 = new Vertex("", coord1);
-					Vertex v2 = new Vertex("", coord2);
+					Vertice v1 = new Vertice("", coord1);
+					Vertice v2 = new Vertice("", coord2);
 					Edge aux = new Edge(v1, v2);
 					copiedEdgesForFaceList.add(aux);
 				}
 				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				Vertex v1 = new Vertex("", coord1);
-				Vertex v2 = new Vertex("", coord2);
+				Vertice v1 = new Vertice("", coord1);
+				Vertice v2 = new Vertice("", coord2);
 				Edge aux = new Edge(v1, v2);
 				copiedEdgesForFaceList.add(aux);
 			} else { // if it isn't a circle

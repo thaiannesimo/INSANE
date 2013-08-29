@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 
 /**
  * This class remove a hole and create a face.
@@ -60,8 +60,8 @@ public class RemoveHoleCreateFace {
 		RemoveVertex opKV = new RemoveVertex(dataStructure);
 		RemoveEdge opKE = new RemoveEdge(dataStructure);
 		
-		LinkedList<Vertex> contourVList = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
-		LinkedList<Vertex> holeVList = dataStructure.getVertexFromLoop(loop);
+		LinkedList<Vertice> contourVList = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
+		LinkedList<Vertice> holeVList = dataStructure.getVertexFromLoop(loop);
 		
 		for (int i = 0; i < contourVList.size(); i++) {
 			System.out.println("Contour Vertex (" + (i + 1) + "):" + contourVList.get(i).getId());
@@ -75,7 +75,7 @@ public class RemoveHoleCreateFace {
 				for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
 					Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
 					opKE.removeEdgeOnly(e.getId());
-					Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
+					Vertice v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
 					opKV.removeVertexOnly(v.getId());
 				}
 				face.getLoopList().remove(i);

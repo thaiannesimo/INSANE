@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.NodeAttributesDialog;
@@ -62,7 +62,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 	/** Execute method. */
 	public void execute() {
 		AttributesController controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
-		LinkedList<Vertex> selected = new LinkedList<Vertex>();
+		LinkedList<Vertice> selected = new LinkedList<Vertice>();
 		
 		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
 			selected.add(controller.getSelectedVerticesList().get(i));

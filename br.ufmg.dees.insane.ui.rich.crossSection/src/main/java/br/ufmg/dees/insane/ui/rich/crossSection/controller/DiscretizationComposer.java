@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscretizationVisualizable;
@@ -83,12 +83,12 @@ public class DiscretizationComposer implements Composable {
 		faceList = new ArrayList<FaceDraw>();
 		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-			LinkedList<Vertex> verticesList = dataStructure.getVertices(dataStructure.getFacesList().get(i));
+			LinkedList<Vertice> verticesList = dataStructure.getVertices(dataStructure.getFacesList().get(i));
 			FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFacesList().get(i));
 			faceList.add(fD);
-			Vertex v1 = verticesList.get(0);
-			Vertex v2 = verticesList.get(1);
-			Vertex v3 = verticesList.get(verticesList.size() - 1);
+			Vertice v1 = verticesList.get(0);
+			Vertice v2 = verticesList.get(1);
+			Vertice v3 = verticesList.get(verticesList.size() - 1);
 			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 			fD.setNormal(normal);
 		}

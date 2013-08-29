@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -72,7 +72,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	private GLAutoDrawable drawable;
 	private NumberFormat numberFormat;
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-    private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+    private ArrayList<Vertice> selectedVerticesList = new ArrayList<Vertice>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
 	
@@ -173,9 +173,9 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		int cont;
 
 		// Renumerate Vertex
-		Vertex v;
+		Vertice v;
 		cont = 1;
-		ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
+		ListIterator<Vertice> itrV = mdlDataStructure.getVerticesList().listIterator();
 		while (itrV.hasNext()) {
 			v = itrV.next();
 			v.setId("" + cont);
@@ -218,10 +218,10 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		int cont;
 
 		// Renumerate Vertex
-		if (obj instanceof Vertex) {
-			Vertex v;
+		if (obj instanceof Vertice) {
+			Vertice v;
 			cont = 1;
-			ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
+			ListIterator<Vertice> itrV = mdlDataStructure.getVerticesList().listIterator();
 			while (itrV.hasNext()) {
 				v = itrV.next();
 				v.setId("" + cont);
@@ -298,7 +298,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public boolean contains(IPoint3d p3d) {
 		IPoint3d pt;
-		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+		ListIterator<Vertice> itr = dataStructure.getVerticesList().listIterator();
 		while (itr.hasNext()) {
 			pt = (itr.next()).getCoords();
 			if ((pt.getX() == p3d.getX()) & (pt.getY() == p3d.getY()) & (pt.getZ() == p3d.getZ())) {
@@ -336,7 +336,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public synchronized Rectangle2D.Double findMinMax() {
 		IMatrix pt = new IMatrix(1, 4);
 		
-		LinkedList<Vertex> vertices = dataStructure.getVerticesList();
+		LinkedList<Vertice> vertices = dataStructure.getVerticesList();
 		
 		double xMin = ((vertices.get(0)).getCoords()).getX();
 		double yMin = ((vertices.get(0)).getCoords()).getY();
@@ -401,7 +401,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 					
 					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
 						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
-						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+						Vertice v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
 						pList.add(v.getCoords());
 												
 						IPoint3d[] auxPoints;
@@ -583,7 +583,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	@Override
-	public Vertex computeBarycenter() {
+	public Vertice computeBarycenter() {
 //		ArrayList<Vertex> vList = new ArrayList<Vertex>();
 //		for (int i = 0; i < this.getAllPointsList().size(); i++) {
 //			vList.add(new Vertex("", this.getAllPointsList().get(i)));
@@ -597,14 +597,14 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/**
 	 * @return the list of selected vertices
 	 */
-	public ArrayList<Vertex> getSelectedVerticesList() {
+	public ArrayList<Vertice> getSelectedVerticesList() {
 		return selectedVerticesList;
 	}
 
 	/**
 	 * @param selectedVerticesList the list of selected vertices to set
 	 */
-	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+	public void setSelectedVerticesList(ArrayList<Vertice> selectedVerticesList) {
 		this.selectedVerticesList = selectedVerticesList;
 	}
 	

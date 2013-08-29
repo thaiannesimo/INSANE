@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -100,9 +100,9 @@ public class ConeDraw extends Draw {
 		for (int i = 0; i < (list.size() - 1); i++) {
 			gl.glBegin(GL.GL_POLYGON);
 
-			Vertex v3 = new Vertex("", vo);
-			Vertex v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-			Vertex v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
+			Vertice v3 = new Vertice("", vo);
+			Vertice v2 = new Vertice("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
+			Vertice v1 = new Vertice("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
 
 			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);

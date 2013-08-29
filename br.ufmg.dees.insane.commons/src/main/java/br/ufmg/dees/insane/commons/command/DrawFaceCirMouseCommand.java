@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -58,8 +58,8 @@ public class DrawFaceCirMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertex vertex;
-	private Vertex center;
+	private Vertice vertex;
+	private Vertice center;
 	private double ray;
 	private int clicks = 0;
 	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
@@ -116,7 +116,7 @@ public class DrawFaceCirMouseCommand implements Command {
 			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
+				Vertice v = dataStructure.getVertex(point);
 
 				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
@@ -135,7 +135,7 @@ public class DrawFaceCirMouseCommand implements Command {
 
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
+				Vertice v = dataStructure.getVertex(point);
 
 				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
@@ -204,7 +204,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		}
 
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
-		Vertex v = dataStructure.getVertex(vertex.getCoords());
+		Vertice v = dataStructure.getVertex(vertex.getCoords());
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v, v, curve);
 

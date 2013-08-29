@@ -37,7 +37,7 @@ import org.apache.axiom.om.OMElement;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,7 +58,7 @@ public class FillHEDSFromNodesData {
 	 * @param heModel data structure.
 	 * @param verticesMap auxiliar map.
 	 */
-	public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement modelElement, String ns) throws Exception {
+	public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertice> verticesMap, OMElement modelElement, String ns) throws Exception {
 		if (!heModel.getId().equals("BemModel")) {
 			// Read "<NodesList ...>"
 			OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
@@ -80,10 +80,10 @@ public class FillHEDSFromNodesData {
 	 * @param verticesMap auxiliar map.
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillFEMNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement nodeListElement, String ns) throws Exception {
+	public static void fillFEMNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertice> verticesMap, OMElement nodeListElement, String ns) throws Exception {
 		StringPointValues dofLabels;
-		LinkedList<Vertex> vertices = heModel.getVerticesList();
-		Vertex vertex;
+		LinkedList<Vertice> vertices = heModel.getVerticesList();
+		Vertice vertex;
 		IPoint3d coord;
 
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
@@ -99,7 +99,7 @@ public class FillHEDSFromNodesData {
 					OMElement isNode = (OMElement) nodeListIter.next();
 					// read each node
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("Node"))) {
-						vertex = new Vertex();
+						vertex = new Vertice();
 						vertex.setId((isNode.getAttributeValue(new QName(null, "label"))).trim());
 						// Each node has "Coord" and "NodeValues" elements
 						// Read "<Coord ...>"
@@ -290,10 +290,10 @@ public class FillHEDSFromNodesData {
 	 * @param verticesMap auxiliar map.
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillBemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement nodeListElement, String ns) throws Exception {
+	public static void fillBemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertice> verticesMap, OMElement nodeListElement, String ns) throws Exception {
 		StringPointValues dofLabels;
-		LinkedList<Vertex> vertices = heModel.getVerticesList();
-		Vertex vertex;
+		LinkedList<Vertice> vertices = heModel.getVerticesList();
+		Vertice vertex;
 		IPoint3d coord;
 
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) heModel.getValue("ProblemDriver"));
@@ -309,7 +309,7 @@ public class FillHEDSFromNodesData {
 					OMElement isNode = (OMElement) nodeListIter.next();
 					// read each node
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("BemNode"))) {
-						vertex = new Vertex();
+						vertex = new Vertice();
 						vertex.setId((isNode.getAttributeValue(new QName(null, "label"))).trim());
 						// Each node has "Coord" and "NodeValues" elements
 						// Read "<Coord ...>"

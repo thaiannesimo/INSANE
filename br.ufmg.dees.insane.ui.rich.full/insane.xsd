@@ -7,6 +7,7 @@
             	<xs:element minOccurs="1" ref="Solution"/>
             	<xs:element minOccurs="1" ref="Model"/>
             	<xs:element minOccurs="0" ref="LoadingList"/>
+            	<xs:element minOccurs="0" ref="DomainLimitsList"/>
             	<xs:element minOccurs="0" ref="RestraintsList"/>
             	<xs:element minOccurs="0" ref="ScalarFunctions"/>
             	<xs:element minOccurs="0" ref="LoadCombinations"/>
@@ -1606,6 +1607,17 @@
         		<xs:attribute name="elm" type="xs:double" use="required"/>
     		</xs:complexType>
 	</xs:element>
+
+<!-- XML Schema for DOMAIN_LIMITS_LIST -->
+	
+	<xs:element name="DomainLimitsList">
+    	<xs:complexType>
+        	<xs:sequence>
+            	<xs:element maxOccurs="unbounded" minOccurs="0" ref="Nodes"/>
+        	</xs:sequence>
+    	</xs:complexType>
+	</xs:element>
+	<xs:element name="Nodes" type="xs:string"/>
     
 <!-- XML Schema for RESTRAINTS_LIST -->
 	

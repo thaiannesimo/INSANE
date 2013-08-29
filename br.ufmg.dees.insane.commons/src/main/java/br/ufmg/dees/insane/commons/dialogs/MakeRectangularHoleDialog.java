@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -113,10 +113,10 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 
 	private String v1ID;
 	private IPoint3d v1Coords;
-	private Vertex v1;
+	private Vertice v1;
 	private String v2ID;
 	private IPoint3d v2Coords;
-	private Vertex v2;
+	private Vertice v2;
 	private Face faceOriginal;
 	private String faceID;
 	private Face faceHole;
@@ -566,7 +566,7 @@ public class MakeRectangularHoleDialog extends JDialog implements ActionListener
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			// creates the vertices of the rectangle
-			LinkedList<Vertex> vList = new LinkedList<Vertex>();
+			LinkedList<Vertice> vList = new LinkedList<Vertice>();
 			ConstructVertex opMV = new ConstructVertex(dataStructure);
 			
 			vList.add(dataStructure.getVertex(v1.getCoords()));

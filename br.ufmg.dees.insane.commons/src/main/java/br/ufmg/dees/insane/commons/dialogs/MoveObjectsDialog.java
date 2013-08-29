@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -144,7 +144,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	private String[] selectedFacesLabelList;
 
 	// array lists
-	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> verticesList = new ArrayList<Vertice>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
@@ -162,10 +162,10 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	private String v1ID;
 	private IPoint3d v1Coords;
-	private Vertex v1;
+	private Vertice v1;
 	private String v2ID;
 	private IPoint3d v2Coords;
-	private Vertex v2;
+	private Vertice v2;
 	private int sizeV;
 	private int sizeE;
 	private int sizeF;
@@ -1527,7 +1527,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	 * @param v the vertex to move
 	 * @return the vertex moved
 	 */
-	private Vertex moveVertex(Vertex v) {
+	private Vertice moveVertex(Vertice v) {
 		IPoint3d coord = v.getCoords();
 
 		double x = coord.getX() + deltaX;
@@ -1549,8 +1549,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	 * @param id the ID of the vertex to move
 	 * @return the vertex moved
 	 */
-	private Vertex moveVertexId(String id) {
-		Vertex v = dataStructure.getVertex(id);
+	private Vertice moveVertexId(String id) {
+		Vertice v = dataStructure.getVertex(id);
 		if (!alreadyMovedsVerticesIdList.contains(id)) {
 			alreadyMovedsVerticesIdList.add(id);
 
@@ -1621,61 +1621,61 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 		if (curve instanceof Circle) {
 			// move the center point
-			Vertex center = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-			verticesList.remove((Vertex) center);
+			Vertice center = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertice) center);
 			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
 			// move the start point
-			Vertex start = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-			verticesList.remove((Vertex) start);
+			Vertice start = this.moveVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			verticesList.remove((Vertice) start);
 			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
 			// redo the circle
 			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 		} else if (curve instanceof Arc) {
 			// move the center point
-			Vertex center = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			verticesList.remove((Vertex) center);
+			Vertice center = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertice) center);
 			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
 			// move the start point
-			Vertex start = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-			verticesList.remove((Vertex) start);
+			Vertice start = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			verticesList.remove((Vertice) start);
 			((Arc) e.getShapeCurve()).setStart(start.getCoords());
 			// move the end point
-			Vertex end = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-			verticesList.remove((Vertex) end);
+			Vertice end = this.moveVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			verticesList.remove((Vertice) end);
 			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
 			// redo the arc
 			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 		} else if (curve instanceof QuadraticCurve) {
 			// move the control point
-			Vertex control = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-			verticesList.remove((Vertex) control);
+			Vertice control = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			verticesList.remove((Vertice) control);
 			((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
 			// move the start point
-			Vertex start = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-			verticesList.remove((Vertex) start);
+			Vertice start = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertice) start);
 			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
 			// move the end point
-			Vertex end = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-			verticesList.remove((Vertex) end);
+			Vertice end = this.moveVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertice) end);
 			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the quadratic curve
 			((QuadraticCurve) e.getShapeCurve()).discrete();
 		} else if (curve instanceof CubicCurve) {
 			// move the control point 1
-			Vertex control = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-			verticesList.remove((Vertex) control);
+			Vertice control = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			verticesList.remove((Vertice) control);
 			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
 			// move the control point 2
-			Vertex control2 = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-			verticesList.remove((Vertex) control2);
+			Vertice control2 = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			verticesList.remove((Vertice) control2);
 			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
 			// move the start point
-			Vertex start = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-			verticesList.remove((Vertex) start);
+			Vertice start = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			verticesList.remove((Vertice) start);
 			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
 			// move the end point
-			Vertex end = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-			verticesList.remove((Vertex) end);
+			Vertice end = this.moveVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			verticesList.remove((Vertice) end);
 			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
@@ -1683,14 +1683,14 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 			// move the start point
 			if (verticesList.contains(e.getVStart())) {
-				Vertex start = this.moveVertex(e.getVStart());
-				verticesList.remove((Vertex) start);
+				Vertice start = this.moveVertex(e.getVStart());
+				verticesList.remove((Vertice) start);
 				e.setVStart(start);
 			}
 			// move the end point
 			if (verticesList.contains(e.getVEnd())) {
-				Vertex end = this.moveVertex(e.getVEnd());
-				verticesList.remove((Vertex) end);
+				Vertice end = this.moveVertex(e.getVEnd());
+				verticesList.remove((Vertice) end);
 				e.setVEnd(end);
 			}
 		}
@@ -1712,22 +1712,22 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 			if (curve instanceof Circle) {
 				// move the center point
-				Vertex center = this.moveVertexId(e.getCenter().getId());
+				Vertice center = this.moveVertexId(e.getCenter().getId());
 				((Circle) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
-				Vertex start = this.moveVertexId(e.getVStart().getId());
+				Vertice start = this.moveVertexId(e.getVStart().getId());
 				((Circle) e.getShapeCurve()).setPStart(start.getCoords());
 				// redo the circle
 				((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof Arc) {
 				// move the center point
-				Vertex center = this.moveVertexId(e.getCenter().getId());
+				Vertice center = this.moveVertexId(e.getCenter().getId());
 				((Arc) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
-				Vertex start = this.moveVertexId(e.getVStart().getId());
+				Vertice start = this.moveVertexId(e.getVStart().getId());
 				((Arc) e.getShapeCurve()).setStart(start.getCoords());
 				// move the end point
-				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				Vertice end = this.moveVertexId(e.getVEnd().getId());
 				((Arc) e.getShapeCurve()).setEnd(end.getCoords());
 				// redo the arc
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
@@ -1735,37 +1735,37 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof QuadraticCurve) {
 				// move the control point
-				Vertex control = this.moveVertexId(e.getControl1().getId());
+				Vertice control = this.moveVertexId(e.getControl1().getId());
 				((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
 				// move the start point
-				Vertex start = this.moveVertexId(e.getVStart().getId());
+				Vertice start = this.moveVertexId(e.getVStart().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				Vertice end = this.moveVertexId(e.getVEnd().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the quadratic curve
 				((QuadraticCurve) e.getShapeCurve()).discrete();
 			} else if (curve instanceof CubicCurve) {
 				// move the control point 1
-				Vertex control = this.moveVertexId(e.getControl1().getId());
+				Vertice control = this.moveVertexId(e.getControl1().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
 				// move the control point 2
-				Vertex control2 = this.moveVertexId(e.getControl2().getId());
+				Vertice control2 = this.moveVertexId(e.getControl2().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
 				// move the start point
-				Vertex start = this.moveVertexId(e.getVStart().getId());
+				Vertice start = this.moveVertexId(e.getVStart().getId());
 				((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				Vertice end = this.moveVertexId(e.getVEnd().getId());
 				((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the cubic curve
 				((CubicCurve) e.getShapeCurve()).discrete();
 			} else if (curve == null) {
 				// move the start point
-				Vertex start = this.moveVertexId(e.getVStart().getId());
+				Vertice start = this.moveVertexId(e.getVStart().getId());
 				e.setVStart(start);
 				// move the end point
-				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				Vertice end = this.moveVertexId(e.getVEnd().getId());
 				e.setVEnd(end);
 			}
 		}
@@ -1802,7 +1802,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		v2Coords = null;
 		v1 = null;
 		v2 = null;
-		verticesList = new ArrayList<Vertex>();
+		verticesList = new ArrayList<Vertice>();
 		edgesList = new ArrayList<Edge>();
 		facesList = new ArrayList<Face>();
 

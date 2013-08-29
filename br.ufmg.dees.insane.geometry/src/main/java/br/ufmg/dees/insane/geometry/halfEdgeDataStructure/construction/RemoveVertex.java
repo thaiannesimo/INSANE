@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 
 
 /**
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 public class RemoveVertex {
 
 	private HalfEdgeDataStructure dataStructure;
-	private Vertex vertex;
+	private Vertice vertex;
 	
 	/**
 	 * This class constructor.

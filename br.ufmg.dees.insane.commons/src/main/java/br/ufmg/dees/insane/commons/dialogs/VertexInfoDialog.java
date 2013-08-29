@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -84,7 +84,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	private JPanel panelVertexID;
 
 	private IPoint3d zero = new IPoint3d();
-	private Vertex vertex = new Vertex(null, zero);
+	private Vertice vertex = new Vertice(null, zero);
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;

@@ -51,7 +51,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
@@ -446,9 +446,9 @@ public class TensorResultsNodalsDialog extends JDialog {
 		PostpModel postp = (this.intFrame).getPostpModel();
 		for (int i = 0; i < postp.getModelList().size(); i++) {
 			StepPostp step = postp.getModelList().get(i);
-			LinkedList<Vertex> points = step.getModel().getVerticesList();
+			LinkedList<Vertice> points = step.getModel().getVerticesList();
 			for (int j = 0; j < points.size(); j++) {
-				Vertex point = points.get(j);
+				Vertice point = points.get(j);
 				double s1 = (Double) point.getValue(tensorXXTextField.getText());
 				double s2 = (Double) point.getValue(tensorYYTextField.getText());
 				double s3 = (Double) point.getValue(tensorXYTextField.getText());

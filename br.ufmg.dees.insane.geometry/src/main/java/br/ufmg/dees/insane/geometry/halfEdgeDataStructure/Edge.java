@@ -43,11 +43,11 @@ public class Edge implements Serializable {
 	private String id;
 	private HalfEdge rightHalfEdge;
 	private HalfEdge leftHalfEdge;
-	private Vertex vStart;
-	private Vertex vEnd;
-	private Vertex control1;
-	private Vertex control2;
-	private Vertex center;
+	private Vertice vStart;
+	private Vertice vEnd;
+	private Vertice control1;
+	private Vertice control2;
+	private Vertice center;
 	private Curve shapeCurve = null;
 	private HashMap<String, Object> values;
 
@@ -77,7 +77,7 @@ public class Edge implements Serializable {
 	 * @param v1 The first vertex.
 	 * @param v2 The second vertex.
 	 */
-	public Edge(Vertex v1, Vertex v2) {
+	public Edge(Vertice v1, Vertice v2) {
 		this.values = new HashMap<String, Object>();
 		this.vStart = v1;
 		this.vEnd = v2;
@@ -92,7 +92,7 @@ public class Edge implements Serializable {
 	 * @param v2 The second vertex.
 	 * @param iD The vertex id.
 	 */
-	public Edge(String iD, Vertex v1, Vertex v2) {
+	public Edge(String iD, Vertice v1, Vertice v2) {
 		this.vStart = v1;
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);
@@ -132,70 +132,70 @@ public class Edge implements Serializable {
 	/**
 	 * @return Returns the vEnd.
 	 */
-	public Vertex getVEnd() {
+	public Vertice getVEnd() {
 		return vEnd;
 	}
 
 	/**
 	 * @param end The vEnd to set.
 	 */
-	public void setVEnd(Vertex end) {
+	public void setVEnd(Vertice end) {
 		vEnd = end;
 	}
 
 	/**
 	 * @return Returns the vStart.
 	 */
-	public Vertex getVStart() {
+	public Vertice getVStart() {
 		return vStart;
 	}
 
 	/**
 	 * @param start The vStart to set.
 	 */
-	public void setVStart(Vertex start) {
+	public void setVStart(Vertice start) {
 		vStart = start;
 	}
 	
 	/**
 	 * @return Returns the center of control.
 	 */
-	public Vertex getCenter() {
+	public Vertice getCenter() {
 		return center;
 	}
 
 	/**
 	 * @param v The center to set.
 	 */
-	public void setCenter(Vertex v) {
+	public void setCenter(Vertice v) {
 		center = v;
 	}
 	
 	/**
 	 * @return Returns the vertex of control.
 	 */
-	public Vertex getControl1() {
+	public Vertice getControl1() {
 		return control1;
 	}
 
 	/**
 	 * @param control The control to set.
 	 */
-	public void setControl1(Vertex control) {
+	public void setControl1(Vertice control) {
 		control1 = control;
 	}
 	
 	/**
 	 * @return Returns the vertex of control 2.
 	 */
-	public Vertex getControl2() {
+	public Vertice getControl2() {
 		return control2;
 	}
 
 	/**
 	 * @param control The vertex of control 2 to set.
 	 */
-	public void setControl2(Vertex control) {
+	public void setControl2(Vertice control) {
 		control2 = control;
 	}
 

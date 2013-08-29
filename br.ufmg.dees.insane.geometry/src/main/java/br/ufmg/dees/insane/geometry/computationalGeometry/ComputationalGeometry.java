@@ -32,7 +32,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -49,16 +49,16 @@ public final class ComputationalGeometry {
 	 * @param vertices The vertices
 	 * @return sort The vertices list sorted
 	 */
-	public static ArrayList<Vertex> sortBySelectionX(ArrayList<Vertex> vertices) {
-		ArrayList<Vertex> sort = new ArrayList<Vertex>();
-		ArrayList<Vertex> auxList = vertices;
-		Vertex v = vertices.get(0);
-		Iterator<Vertex> it = vertices.iterator();
+	public static ArrayList<Vertice> sortBySelectionX(ArrayList<Vertice> vertices) {
+		ArrayList<Vertice> sort = new ArrayList<Vertice>();
+		ArrayList<Vertice> auxList = vertices;
+		Vertice v = vertices.get(0);
+		Iterator<Vertice> it = vertices.iterator();
 		while (it.hasNext()) {
 			v = it.next();
-			Iterator<Vertex> itInt = auxList.iterator();
+			Iterator<Vertice> itInt = auxList.iterator();
 			while (itInt.hasNext()) {
-				Vertex cur = itInt.next();
+				Vertice cur = itInt.next();
 				if (v.getCoords().getX() > cur.getCoords().getX()) {
 					v = cur;
 				} else if (v.getCoords().getX() == cur.getCoords().getX()) {
@@ -80,16 +80,16 @@ public final class ComputationalGeometry {
 	 * @param vertices The vertices
 	 * @return sort The vertices list sorted
 	 */
-	public static ArrayList<Vertex> sortBySelectionY(ArrayList<Vertex> vertices) {
-		ArrayList<Vertex> sort = new ArrayList<Vertex>();
-		ArrayList<Vertex> auxList = vertices;
-		Vertex v = vertices.get(0);
-		Iterator<Vertex> it = vertices.iterator();
+	public static ArrayList<Vertice> sortBySelectionY(ArrayList<Vertice> vertices) {
+		ArrayList<Vertice> sort = new ArrayList<Vertice>();
+		ArrayList<Vertice> auxList = vertices;
+		Vertice v = vertices.get(0);
+		Iterator<Vertice> it = vertices.iterator();
 		while (it.hasNext()) {
 			v = it.next();
-			Iterator<Vertex> itInt = auxList.iterator();
+			Iterator<Vertice> itInt = auxList.iterator();
 			while (itInt.hasNext()) {
-				Vertex cur = itInt.next();
+				Vertice cur = itInt.next();
 				if (v.getCoords().getY() > cur.getCoords().getY()) {
 					v = cur;
 				} else if (v.getCoords().getY() == cur.getCoords().getY()) {
@@ -112,13 +112,13 @@ public final class ComputationalGeometry {
 	 * @param vertices The vertices
 	 * @return sort The vertices list sorted.
 	 */
-	public static ArrayList<Vertex> polarSort(Vertex ov, ArrayList<Vertex> vertices) {
-		ArrayList<Vertex> sort = new ArrayList<Vertex>();
+	public static ArrayList<Vertice> polarSort(Vertice ov, ArrayList<Vertice> vertices) {
+		ArrayList<Vertice> sort = new ArrayList<Vertice>();
 		// ArrayList<Vertex> auxList = vertices;
-		Iterator<Vertex> it = vertices.iterator();
+		Iterator<Vertice> it = vertices.iterator();
 		while (it.hasNext()) {
 			if (vertices.size() != 1) {
-				Vertex v = ComputationalGeometry.getMinAngle(ov, ComputationalGeometry.relativeAngles(ov, vertices));
+				Vertice v = ComputationalGeometry.getMinAngle(ov, ComputationalGeometry.relativeAngles(ov, vertices));
 				sort.add(v);
 				vertices.remove(v);
 				it = vertices.iterator();
@@ -135,12 +135,12 @@ public final class ComputationalGeometry {
 	 * @param vertices The vertices list.
 	 * @return A hash map that contains the vertices and the relative angle
 	 */
-	public static HashMap<Vertex, Double> relativeAngles(Vertex ov, ArrayList<Vertex> vertices) {
-		HashMap<Vertex, Double> relativeAngles = new HashMap<Vertex, Double>();
-		Vertex h = new Vertex("H", new IPoint3d(ov.getCoords().getX() + 1, ov.getCoords().getY()));
+	public static HashMap<Vertice, Double> relativeAngles(Vertice ov, ArrayList<Vertice> vertices) {
+		HashMap<Vertice, Double> relativeAngles = new HashMap<Vertice, Double>();
+		Vertice h = new Vertice("H", new IPoint3d(ov.getCoords().getX() + 1, ov.getCoords().getY()));
 		for (int i = 0; i < vertices.size(); i++) {
 			if (!ov.equals(vertices.get(i))) {
-				Vertex v = vertices.get(i);
+				Vertice v = vertices.get(i);
 				relativeAngles.put(vertices.get(i), angle(h, ov, v));
 			}
 		}
@@ -153,22 +153,22 @@ public final class ComputationalGeometry {
 	 * @param map The map that contains a vertex as key and an angle as value.
 	 * @return The vertex associated with the min angle.
 	 */
-	public static Vertex getMinAngle(Vertex ov, HashMap<Vertex, Double> map) {
-		Vertex v = new Vertex();
+	public static Vertice getMinAngle(Vertice ov, HashMap<Vertice, Double> map) {
+		Vertice v = new Vertice();
 
 		double angleCur = map.get(map.keySet().toArray()[0]);
-		Vertex vCur = (Vertex) map.keySet().toArray()[0];
+		Vertice vCur = (Vertice) map.keySet().toArray()[0];
 		for (int i = 0; i < map.size(); i++) {
-			if (vCur != (Vertex) map.keySet().toArray()[i]) {
+			if (vCur != (Vertice) map.keySet().toArray()[i]) {
 				if (angleCur > map.get(map.keySet().toArray()[i])) {
 					angleCur = map.get(map.keySet().toArray()[i]);
-					vCur = (Vertex) map.keySet().toArray()[i];
+					vCur = (Vertice) map.keySet().toArray()[i];
 				} else if (angleCur == map.get(map.keySet().toArray()[i])) {
-					if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords().distanceSquared(((Vertex) map.keySet().toArray()[i]).getCoords())) {
+					if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords().distanceSquared(((Vertice) map.keySet().toArray()[i]).getCoords())) {
 						continue;
 					} else {
 						angleCur = map.get(map.keySet().toArray()[i]);
-						vCur = (Vertex) map.keySet().toArray()[i];
+						vCur = (Vertice) map.keySet().toArray()[i];
 					}
 				}
 			}
@@ -229,7 +229,7 @@ public final class ComputationalGeometry {
 	 * @param vrt3 The third vertex.
 	 * @return The angle in degrees.
 	 */
-	public static double angle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
+	public static double angle(Vertice vrt1, Vertice vrt2, Vertice vrt3) {
 		double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v1 = new IVector(vector1);
 		double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
@@ -278,7 +278,7 @@ public final class ComputationalGeometry {
 	 * @param vrt3 The third vertex.
 	 * @return the pseudo angle in rad.
 	 */
-	public static double pseudoAngle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
+	public static double pseudoAngle(Vertice vrt1, Vertice vrt2, Vertice vrt3) {
 		double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v1 = new IVector(vector1);
 		double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
@@ -303,7 +303,7 @@ public final class ComputationalGeometry {
 	 * @param vertices The set of vertices
 	 * @return vertex The vertex of Barycentre .
 	 */
-	public static Vertex barycentre(ArrayList<Vertex> vertices) {
+	public static Vertice barycentre(ArrayList<Vertice> vertices) {
 		double x = 0.0;
 		double y = 0.0;
 		double z = 0.0;
@@ -317,7 +317,7 @@ public final class ComputationalGeometry {
 			dem = vertices.size();
 		}
 
-		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
+		Vertice o = new Vertice("o", new IPoint3d(x / dem, y / dem, z / dem));
 		return o;
 	}
 
@@ -326,7 +326,7 @@ public final class ComputationalGeometry {
 	 * @param points The set of vertices
 	 * @return vertex The vertex of Barycentre .
 	 */
-	public static Vertex barycentre2(ArrayList<IPoint3d> points) {
+	public static Vertice barycentre2(ArrayList<IPoint3d> points) {
 		double x = 0.0;
 		double y = 0.0;
 		double z = 0.0;
@@ -340,7 +340,7 @@ public final class ComputationalGeometry {
 			dem = points.size();
 		}
 
-		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
+		Vertice o = new Vertice("o", new IPoint3d(x / dem, y / dem, z / dem));
 		return o;
 	}
 	
@@ -349,7 +349,7 @@ public final class ComputationalGeometry {
 	 * @param vertices The set of vertices
 	 * @return vertex The vertex of barycenter .
 	 */
-	public static Vertex barycentre(LinkedList<Vertex> vertices) {
+	public static Vertice barycentre(LinkedList<Vertice> vertices) {
 		double x = 0.0;
 		double y = 0.0;
 		double z = 0.0;
@@ -362,7 +362,7 @@ public final class ComputationalGeometry {
 		for (int i = 0; i < vertices.size(); i++) {
 			z += (vertices.get(i)).getCoords().getZ();
 		}
-		Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
+		Vertice o = new Vertice("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
 		return o;
 	}
 
@@ -371,24 +371,24 @@ public final class ComputationalGeometry {
 	 * @param vertices the vertices
 	 * @return the vertex of a convex hull
 	 */
-	public static ArrayList<Vertex> convexHullJarvis(ArrayList<Vertex> vertices) {
-		ArrayList<Vertex> convex = new ArrayList<Vertex>();
+	public static ArrayList<Vertice> convexHullJarvis(ArrayList<Vertice> vertices) {
+		ArrayList<Vertice> convex = new ArrayList<Vertice>();
 		// ArrayList verticesList = vertices;
-		ArrayList<Vertex> sortY = sortBySelectionY(vertices);
-		Vertex o = sortY.get(0);
+		ArrayList<Vertice> sortY = sortBySelectionY(vertices);
+		Vertice o = sortY.get(0);
 		convex.add(o);
 
 		// ArrayList angles = new ArrayList();
-		Vertex vHull = new Vertex();
+		Vertice vHull = new Vertice();
 		for (int i = 1; i < sortY.size() - 1; i++) {
-			Vertex next = sortY.get(i);
+			Vertice next = sortY.get(i);
 			vHull = next;
-			double angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, next);
+			double angle = angle(new Vertice("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, next);
 
 			for (int j = 0; j < sortY.size(); j++) {
 				if (!convex.contains(next) && sortY.get(j) != next) {
-					if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j))) {
-						angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j));
+					if (angle >= angle(new Vertice("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j))) {
+						angle = angle(new Vertice("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j));
 						vHull = sortY.get(j);
 					}
 				}
@@ -406,12 +406,12 @@ public final class ComputationalGeometry {
 	 * @param points the points
 	 * @return the vertex of a convex hull
 	 */
-	public static ArrayList<Vertex> convexHullGraham(ArrayList<Vertex> points) {
+	public static ArrayList<Vertice> convexHullGraham(ArrayList<Vertice> points) {
 		points = sortBySelectionY(points);
-		Vertex first = points.get(0);
+		Vertice first = points.get(0);
 		points = polarSort(first, points);
 		if (points.size() >= 3) {
-			ArrayList<Vertex> c = new ArrayList<Vertex>();
+			ArrayList<Vertice> c = new ArrayList<Vertice>();
 			c.add(points.get(0));
 			c.add(points.get(1));
 
@@ -450,7 +450,7 @@ public final class ComputationalGeometry {
 			c.add(0, first);
 			return c;
 		} else {
-			return new ArrayList<Vertex>();
+			return new ArrayList<Vertice>();
 		}
 	}
 
@@ -461,7 +461,7 @@ public final class ComputationalGeometry {
 	 * @param p3 The vertex p3.
 	 * @return cross product The result of the cross product.
 	 */
-	public static double crossProduct(Vertex p1, Vertex p2, Vertex p3) {
+	public static double crossProduct(Vertice p1, Vertice p2, Vertice p3) {
 		IMatrix m = new IMatrix(3, 3);
 		m.setElement(0, 0, p1.getCoords().getX());
 		m.setElement(0, 1, p1.getCoords().getY());
@@ -482,7 +482,7 @@ public final class ComputationalGeometry {
 	 * @param p3 The vertex p3.
 	 * @return cross product The result of the cross product.
 	 */
-	public static double[] crossProductSpace(Vertex p1, Vertex p2, Vertex p3) {
+	public static double[] crossProductSpace(Vertice p1, Vertice p2, Vertice p3) {
 
 		double[] u = new double[3];
 		u[0] = p2.getCoords().getX() - p1.getCoords().getX();
@@ -513,7 +513,7 @@ public final class ComputationalGeometry {
 	 * @param v3 the third vertex
 	 * @return An array with the components of the normal. 
 	 */
-	public static double[] crossProductSpaceNormalized(Vertex v1, Vertex v2, Vertex v3) {
+	public static double[] crossProductSpaceNormalized(Vertice v1, Vertice v2, Vertice v3) {
 		double[] vec1 = new double[3];
 		vec1[0] = v2.getCoords().getX() - v1.getCoords().getX();
 		vec1[1] = v2.getCoords().getY() - v1.getCoords().getY();
@@ -573,7 +573,7 @@ public final class ComputationalGeometry {
 	 * @param v3 The vertex v3.
 	 * @return cross product The result of the cross product.
 	 */
-	public static double crossProductAtVectorPlane(Vertex v1, Vertex v2, Vertex v3) {
+	public static double crossProductAtVectorPlane(Vertice v1, Vertice v2, Vertice v3) {
 
 		IPoint3d p1 = v1.getCoords();
 		IPoint3d p2 = v2.getCoords();

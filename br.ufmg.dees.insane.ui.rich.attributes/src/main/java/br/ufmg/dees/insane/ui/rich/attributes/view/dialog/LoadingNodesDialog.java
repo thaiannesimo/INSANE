@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -83,7 +83,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 	private JComboBox<String> loadings;
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
-	private ArrayList<Vertex> vertexList;
+	private ArrayList<Vertice> vertexList;
 	private Combinable combinable;
 	private ArrayList<String> leftList;
 	private ArrayList<String> loadingsID;
@@ -97,7 +97,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public LoadingNodesDialog(InternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
+	public LoadingNodesDialog(InternalInterfaceAttributes parent, ArrayList<Vertice> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();

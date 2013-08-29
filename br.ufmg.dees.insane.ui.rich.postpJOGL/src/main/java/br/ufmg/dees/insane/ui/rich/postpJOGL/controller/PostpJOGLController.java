@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
@@ -63,7 +63,7 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
-	private LinkedList<Vertex> vertices;
+	private LinkedList<Vertice> vertices;
 	// private LinkedList<Vertex> gaussVertex;
 
 	private RestraintsComposer restraintsComposer;
@@ -89,7 +89,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	// private MeshTriangleComposer meshTriangleComposer;
 	private ScaleColorsComposer scaleColorsComposer;
 
-	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> visibleVerticesList = new ArrayList<Vertice>();
 	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
 	private ArrayList<Edge> visibleEdgesList = new ArrayList<Edge>();
 
@@ -519,14 +519,14 @@ public class PostpJOGLController extends ControllerJOGL {
 	/**
 	 * @return the visibleVerticesList
 	 */
-	public ArrayList<Vertex> getVisibleVerticesList() {
+	public ArrayList<Vertice> getVisibleVerticesList() {
 		return visibleVerticesList;
 	}
 
 	/**
 	 * @param visibleVerticesList the visibleVerticesList to set
 	 */
-	public void setVisibleVerticesList(ArrayList<Vertex> visibleVerticesList) {
+	public void setVisibleVerticesList(ArrayList<Vertice> visibleVerticesList) {
 		this.visibleVerticesList = visibleVerticesList;
 	}
 
@@ -576,7 +576,7 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public Vertex computeBarycenter() {
+	public Vertice computeBarycenter() {
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		return this.getBarycenter();
 	}

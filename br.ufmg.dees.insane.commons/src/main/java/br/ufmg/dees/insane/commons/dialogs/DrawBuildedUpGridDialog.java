@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -120,11 +120,11 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 
 	private String basePointID;
 	private IPoint3d basePointCoords;
-	private Vertex v1;
+	private Vertice v1;
 	private IPoint3d finalPointCoords;
 	// private Vertex v2;
-	private ArrayList<Vertex> vLxList = new ArrayList<Vertex>();
-	private ArrayList<Vertex> vLzList = new ArrayList<Vertex>();
+	private ArrayList<Vertice> vLxList = new ArrayList<Vertice>();
+	private ArrayList<Vertice> vLzList = new ArrayList<Vertice>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 
 	/**
@@ -342,18 +342,18 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 
 					if (openGridRadioButton.isSelected()) {
 
-						ArrayList<Vertex> vDeleteList = new ArrayList<Vertex>();
+						ArrayList<Vertice> vDeleteList = new ArrayList<Vertice>();
 
 						for (int i = 0; i <= gridPartsX; i++) {
 
 							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(finalPointCoords);
+							Vertice vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
 							for (int j = 1; j <= gridPartsZ; j++) {
 								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
-								Vertex vColumn = makeVertex(pointColumn);
+								Vertice vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
 								if (i > 0) {
@@ -396,13 +396,13 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 						for (int i = 0; i <= gridPartsX; i++) {
 
 							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(finalPointCoords);
+							Vertice vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
 							for (int j = 1; j <= gridPartsZ; j++) {
 								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
-								Vertex vColumn = makeVertex(pointColumn);
+								Vertice vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
 								if (j == 1) {
@@ -439,13 +439,13 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 						for (int i = 0; i <= gridPartsX; i++) {
 
 							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(finalPointCoords);
+							Vertice vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
 							for (int j = 1; j <= gridPartsZ; j++) {
 								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY()), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
-								Vertex vColumn = makeVertex(pointColumn);
+								Vertice vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
 								if (i > 0) {
@@ -486,13 +486,13 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 						for (int i = 0; i <= gridPartsX; i++) {
 
 							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(finalPointCoords);
+							Vertice vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
 							for (int j = 1; j <= gridPartsZ; j++) {
 								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
-								Vertex vColumn = makeVertex(pointColumn);
+								Vertice vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
 								if (j == 1) {
@@ -726,7 +726,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 	 * @param v1 Vertex
 	 * @param v2 Vertex
 	 */
-	private void makeEdges(Vertex v1, Vertex v2) {
+	private void makeEdges(Vertice v1, Vertice v2) {
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
@@ -749,10 +749,10 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 	 * @param p IPoint3d
 	 * @return Vertex
 	 */
-	private Vertex makeVertex(IPoint3d p) {
+	private Vertice makeVertex(IPoint3d p) {
 
 		IPoint3d point = p;
-		Vertex v;
+		Vertice v;
 
 		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
@@ -813,8 +813,8 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 		basePointCoords = null;
 		finalPointCoords = null;
 		v1 = null;
-		vLxList = new ArrayList<Vertex>();
-		vLzList = new ArrayList<Vertex>();
+		vLxList = new ArrayList<Vertice>();
+		vLzList = new ArrayList<Vertice>();
 
 		eList = new ArrayList<Edge>();
 	}

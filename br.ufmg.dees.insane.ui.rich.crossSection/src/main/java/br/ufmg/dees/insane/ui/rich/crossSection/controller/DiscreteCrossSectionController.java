@@ -38,7 +38,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -292,10 +292,10 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	@Override
-	public Vertex computeBarycenter() {
-			ArrayList<Vertex> vList = new ArrayList<Vertex>();
+	public Vertice computeBarycenter() {
+			ArrayList<Vertice> vList = new ArrayList<Vertice>();
 				for (int i = 0; i < this.model.getDiscreteDataStructure().getFacesList().size(); i++) {
-					vList.add(new Vertex("", this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
+					vList.add(new Vertice("", this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
 				}
 		
 			this.setBarycenter(ComputationalGeometry.barycentre(vList));

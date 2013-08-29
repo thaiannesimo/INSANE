@@ -32,7 +32,7 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -66,7 +66,7 @@ public class ZoomAllCommand implements Command {
 		
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[3], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[4], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[5]);
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[0], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[1], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[2])));
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(new Vertice("", new IPoint3d(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[0], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[1], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[2])));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}

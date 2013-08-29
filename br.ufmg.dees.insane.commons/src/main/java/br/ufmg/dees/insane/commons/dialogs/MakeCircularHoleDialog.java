@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -674,7 +674,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		}
 		
 		Circle curve = new Circle(center, p);
-		Vertex vertex = dataStructure.getVerticesList().getLast();
+		Vertice vertex = dataStructure.getVerticesList().getLast();
 		
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, curve);

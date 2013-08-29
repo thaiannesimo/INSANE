@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -111,7 +111,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<String> edgesIdList = new ArrayList<String>();
 	private ArrayList<String> alreadyMovedsEdgesIdList = new ArrayList<String>();
 
-	private HashMap<String, Vertex> moveds = new HashMap<String, Vertex>();
+	private HashMap<String, Vertice> moveds = new HashMap<String, Vertice>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
@@ -383,7 +383,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 						}
 					}
 
-					moveds = new HashMap<String, Vertex>();
+					moveds = new HashMap<String, Vertice>();
 					verticesIdList = new ArrayList<String>();
 					edgesIdList = new ArrayList<String>();
 
@@ -438,8 +438,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	 * @param id the id of the vertex
 	 * @return the rotated vertex
 	 */
-	private Vertex rotateVertexId(String id) {
-		Vertex v = dataStructure.getVertex(id);
+	private Vertice rotateVertexId(String id) {
+		Vertice v = dataStructure.getVertex(id);
 		if (!moveds.containsKey(id)) {
 			if (!checkBoxCopy.isSelected()) {
 				double deltaX, deltaY, deltaZ;
@@ -566,7 +566,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			}
 			moveds.put(id, v);
 		} else {
-			v = (Vertex) moveds.get(id);
+			v = (Vertice) moveds.get(id);
 		}
 
 		return v;
@@ -584,25 +584,25 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			alreadyMovedsEdgesIdList.add(id);
 			if (curve instanceof Circle) {
 				// move the center point
-				Vertex center = this.rotateVertexId(e.getCenter().getId());
+				Vertice center = this.rotateVertexId(e.getCenter().getId());
 				((Circle) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
-				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				Vertice start = this.rotateVertexId(e.getVStart().getId());
 				((Circle) e.getShapeCurve()).setPStart(start.getCoords());
 				// redo the circle
 				((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof Arc) {
 				// move the center point
-				Vertex center = this.rotateVertexId(e.getCenter().getId());
+				Vertice center = this.rotateVertexId(e.getCenter().getId());
 				((Arc) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the control point (for the mapping of the arc)
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 				((Arc) e.getShapeCurve()).setAuxiliarPoint(aux);
 				// move the end point
-				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				Vertice end = this.rotateVertexId(e.getVEnd().getId());
 				((Arc) e.getShapeCurve()).setEnd(end.getCoords());
 				// move the start point
-				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				Vertice start = this.rotateVertexId(e.getVStart().getId());
 				((Arc) e.getShapeCurve()).setStart(start.getCoords());
 				// redo the arc
 				((Arc) e.getShapeCurve()).setEnd(e.getVEnd().getCoords());
@@ -610,37 +610,37 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof QuadraticCurve) {
 				// move the control point
-				Vertex control = this.rotateVertexId(e.getControl1().getId());
+				Vertice control = this.rotateVertexId(e.getControl1().getId());
 				((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
 				// move the start point
-				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				Vertice start = this.rotateVertexId(e.getVStart().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				Vertice end = this.rotateVertexId(e.getVEnd().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the quadratic curve
 				((QuadraticCurve) e.getShapeCurve()).discrete();
 			} else if (curve instanceof CubicCurve) {
 				// move the control point 1
-				Vertex control = this.rotateVertexId(e.getControl1().getId());
+				Vertice control = this.rotateVertexId(e.getControl1().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
 				// move the control point 2
-				Vertex control2 = this.rotateVertexId(e.getControl2().getId());
+				Vertice control2 = this.rotateVertexId(e.getControl2().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
 				// move the start point
-				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				Vertice start = this.rotateVertexId(e.getVStart().getId());
 				((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				Vertice end = this.rotateVertexId(e.getVEnd().getId());
 				((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the cubic curve
 				((CubicCurve) e.getShapeCurve()).discrete();
 			} else if (curve == null) {
 				// move the start point
-				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				Vertice start = this.rotateVertexId(e.getVStart().getId());
 				e.setVStart(start);
 				// move the end point
-				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				Vertice end = this.rotateVertexId(e.getVEnd().getId());
 				e.setVEnd(end);
 			}
 		}
@@ -661,19 +661,19 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			alreadyMovedsEdgesIdList.add(id);
 			if (curve == null) {
 				// copy the start point
-				Vertex start = rotateVertexId(e.getVStart().getId());
+				Vertice start = rotateVertexId(e.getVStart().getId());
 				// copy the end point
-				Vertex end = rotateVertexId(e.getVEnd().getId());
+				Vertice end = rotateVertexId(e.getVEnd().getId());
 				// make a new straight edge
 				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(start, end);
 				edge = opME.getEdge();
 			} else if (curve instanceof Circle) {
 				// copy the center point
-				Vertex center = rotateVertexId(e.getCenter().getId());
+				Vertice center = rotateVertexId(e.getCenter().getId());
 				center.setCtrlVertex(true);
 				// copy the start point
-				Vertex start = rotateVertexId(e.getVStart().getId());
+				Vertice start = rotateVertexId(e.getVStart().getId());
 				// make a new circle
 				Circle circle = new Circle(center.getCoords(), start.getCoords());
 				ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -681,12 +681,12 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				edge = opME.getEdge();
 			} else if (curve instanceof Arc) {
 				// copy the center point
-				Vertex center = rotateVertexId(e.getCenter().getId());
+				Vertice center = rotateVertexId(e.getCenter().getId());
 				center.setCtrlVertex(true);
 				// copy the start point
-				Vertex start = rotateVertexId(e.getVStart().getId());
+				Vertice start = rotateVertexId(e.getVStart().getId());
 				// copy the end point
-				Vertex end = rotateVertexId(e.getVEnd().getId());
+				Vertice end = rotateVertexId(e.getVEnd().getId());
 				// make a new arc
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 				Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
@@ -695,12 +695,12 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				edge = opME.getEdge();
 			} else if (curve instanceof QuadraticCurve) {
 				// copy the control point
-				Vertex control = rotateVertexId(e.getControl1().getId());
+				Vertice control = rotateVertexId(e.getControl1().getId());
 				control.setCtrlVertex(true);
 				// copy the start point
-				Vertex start = rotateVertexId(e.getVStart().getId());
+				Vertice start = rotateVertexId(e.getVStart().getId());
 				// copy the end point
-				Vertex end = rotateVertexId(e.getVEnd().getId());
+				Vertice end = rotateVertexId(e.getVEnd().getId());
 				// make a new quadratic curve
 				QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
 				ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -708,15 +708,15 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				edge = opME.getEdge();
 			} else if (curve instanceof CubicCurve) {
 				// copy the control point 1
-				Vertex control1 = rotateVertexId(e.getControl1().getId());
+				Vertice control1 = rotateVertexId(e.getControl1().getId());
 				control1.setCtrlVertex(true);
 				// copy the control point 2
-				Vertex control2 = rotateVertexId(e.getControl2().getId());
+				Vertice control2 = rotateVertexId(e.getControl2().getId());
 				control2.setCtrlVertex(true);
 				// copy the start point
-				Vertex start = rotateVertexId(e.getVStart().getId());
+				Vertice start = rotateVertexId(e.getVStart().getId());
 				// copy the end point
-				Vertex end = rotateVertexId(e.getVEnd().getId());
+				Vertice end = rotateVertexId(e.getVEnd().getId());
 				// make a new quadratic curve
 				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
 				ConstructEdge opME = new ConstructEdge(dataStructure);

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -94,7 +94,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 				IPoint3d p = getIntersection(edge1, edge2);
 				ConstructVertex opMV = new ConstructVertex(controller.getDataStructure());
 				opMV.addVertex(p);
-				Vertex vertex = controller.getDataStructure().getVerticesList().getLast();
+				Vertice vertex = controller.getDataStructure().getVerticesList().getLast();
 
 				// removing the original edges
 				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -115,8 +115,8 @@ public class DiagramsComposer implements Composable {
 			if (!key.equals("DeformedShape")) {
 				while (it.hasNext()) {
 					Solid solid = it.next();
-					Vertex vi = solid.getVerticesList().getFirst();
-					Vertex vf = solid.getVerticesList().getLast();
+					Vertice vi = solid.getVerticesList().getFirst();
+					Vertice vf = solid.getVerticesList().getLast();
 					ISequence diagram = ((ISequence) solid.getValue(key));
 					DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
 					
@@ -138,8 +138,8 @@ public class DiagramsComposer implements Composable {
 			} else {
 				while (it.hasNext()) {
 					Solid solid = it.next();
-					Vertex vi = solid.getVerticesList().getFirst();
-					Vertex vf = solid.getVerticesList().getLast();
+					Vertice vi = solid.getVerticesList().getFirst();
+					Vertice vf = solid.getVerticesList().getLast();
 					Increment deformedShape = ((Increment) solid.getValue(key));
 					DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());

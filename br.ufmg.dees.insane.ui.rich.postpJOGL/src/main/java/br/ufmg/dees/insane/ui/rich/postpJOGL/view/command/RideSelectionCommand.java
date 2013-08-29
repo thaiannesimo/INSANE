@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -70,7 +70,7 @@ public class RideSelectionCommand implements Command {
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();
-			if (obj instanceof Vertex) {
+			if (obj instanceof Vertice) {
 				if (!state.getVertexVisualizable().getInvisibleList().contains(obj)) {
 					state.getVertexVisualizable().getInvisibleList().add(obj);
 				}
@@ -88,9 +88,9 @@ public class RideSelectionCommand implements Command {
 					}
 				}
 
-				LinkedList<Vertex> vertices = dtSt.getVertices((Face) obj);
-				for (Iterator<Vertex> iterator = vertices.iterator(); iterator.hasNext();) {
-					Vertex v = iterator.next();
+				LinkedList<Vertice> vertices = dtSt.getVertices((Face) obj);
+				for (Iterator<Vertice> iterator = vertices.iterator(); iterator.hasNext();) {
+					Vertice v = iterator.next();
 					if (!state.getVertexVisualizable().getInvisibleList().contains(v)) {
 						state.getVertexVisualizable().getInvisibleList().add(v);
 					}

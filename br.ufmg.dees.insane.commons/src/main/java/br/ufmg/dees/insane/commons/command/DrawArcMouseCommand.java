@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -54,9 +54,9 @@ public class DrawArcMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertex start;
-	private Vertex center;
-	private Vertex end;
+	private Vertice start;
+	private Vertice center;
+	private Vertice end;
 	private PreviewArcCommand par;
 	private int clicks = 0;
 

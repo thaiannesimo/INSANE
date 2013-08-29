@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -126,9 +126,9 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	
 	private String[] selectedVerticesLabelList;
 	private String vertexID;
-	private Vertex vertex;
+	private Vertice vertex;
 	private LinkedList<String> verticesIDsList = new LinkedList<String>();
-	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+	private LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 	
 	private boolean closedPolygon = false;
 	

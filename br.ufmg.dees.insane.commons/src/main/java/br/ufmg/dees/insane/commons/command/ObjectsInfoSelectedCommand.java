@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 
 /**
  * A command to show the info of the selected vertices and/or edges and/or faces.
@@ -54,7 +54,7 @@ public class ObjectsInfoSelectedCommand implements Command {
 	private ControllerJOGL				controller;
 	private HalfEdgeDataStructure		dataStructure;
 	private ResourceBundle				bundle;
-	private ArrayList<Vertex>			vList;
+	private ArrayList<Vertice>			vList;
 	private ArrayList<Edge>				eList;
 	private ArrayList<Face>				fList;
 	private String						info;

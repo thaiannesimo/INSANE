@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Sca
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -184,7 +184,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 				if (aux) {
 					if (s > 0) {
-						ArrayList<Vertex> vList = new ArrayList<Vertex>();
+						ArrayList<Vertice> vList = new ArrayList<Vertice>();
 						for (int i = 0; i < edgesList.size(); i++) {
 							Edge e = edgesList.get(i);
 							Curve curve = e.getShapeCurve();
@@ -259,7 +259,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 								}
 							}
 						}
-						Vertex barycentre = ComputationalGeometry.barycentre(vList);
+						Vertice barycentre = ComputationalGeometry.barycentre(vList);
 						b = barycentre.getCoords();
 
 						// scaling
@@ -316,8 +316,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	 * @param id the id of the vertex to move
 	 * @return the vertex moved
 	 */
-	private Vertex scaleVertexId(String id) {
-		Vertex v = dataStructure.getVertex(id);
+	private Vertice scaleVertexId(String id) {
+		Vertice v = dataStructure.getVertex(id);
 		if (!alreadyMovedsVertices.contains(id)) {
 			alreadyMovedsVertices.add(v.getId());
 
@@ -386,22 +386,22 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			alreadyMovedsEdges.add(e.getId());
 			if (curve instanceof Circle) {
 				// move the center point
-				Vertex center = scaleVertexId(e.getCenter().getId());
+				Vertice center = scaleVertexId(e.getCenter().getId());
 				((Circle) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
-				Vertex start = scaleVertexId(e.getVStart().getId());
+				Vertice start = scaleVertexId(e.getVStart().getId());
 				((Circle) e.getShapeCurve()).setPStart(start.getCoords());
 				// redo the circle
 				((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof Arc) {
 				// move the center point
-				Vertex center = scaleVertexId(e.getCenter().getId());
+				Vertice center = scaleVertexId(e.getCenter().getId());
 				((Arc) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
-				Vertex start = scaleVertexId(e.getVStart().getId());
+				Vertice start = scaleVertexId(e.getVStart().getId());
 				((Arc) e.getShapeCurve()).setStart(start.getCoords());
 				// move the end point
-				Vertex end = scaleVertexId(e.getVEnd().getId());
+				Vertice end = scaleVertexId(e.getVEnd().getId());
 				((Arc) e.getShapeCurve()).setEnd(end.getCoords());
 				// redo the arc
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
@@ -409,37 +409,37 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof QuadraticCurve) {
 				// move the control point
-				Vertex control = scaleVertexId(e.getControl1().getId());
+				Vertice control = scaleVertexId(e.getControl1().getId());
 				((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
 				// move the start point
-				Vertex start = scaleVertexId(e.getVStart().getId());
+				Vertice start = scaleVertexId(e.getVStart().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = scaleVertexId(e.getVEnd().getId());
+				Vertice end = scaleVertexId(e.getVEnd().getId());
 				((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the quadratic curve
 				((QuadraticCurve) e.getShapeCurve()).discrete();
 			} else if (curve instanceof CubicCurve) {
 				// move the control point 1
-				Vertex control = scaleVertexId(e.getControl1().getId());
+				Vertice control = scaleVertexId(e.getControl1().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
 				// move the control point 2
-				Vertex control2 = scaleVertexId(e.getControl2().getId());
+				Vertice control2 = scaleVertexId(e.getControl2().getId());
 				((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
 				// move the start point
-				Vertex start = scaleVertexId(e.getVStart().getId());
+				Vertice start = scaleVertexId(e.getVStart().getId());
 				((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
 				// move the end point
-				Vertex end = scaleVertexId(e.getVEnd().getId());
+				Vertice end = scaleVertexId(e.getVEnd().getId());
 				((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 				// redo the cubic curve
 				((CubicCurve) e.getShapeCurve()).discrete();
 			} else if (curve == null) {
 				// move the start point
-				Vertex start = scaleVertexId(e.getVStart().getId());
+				Vertice start = scaleVertexId(e.getVStart().getId());
 				e.setVStart(start);
 				// move the end point
-				Vertex end = scaleVertexId(e.getVEnd().getId());
+				Vertice end = scaleVertexId(e.getVEnd().getId());
 				e.setVEnd(end);
 			}
 		}

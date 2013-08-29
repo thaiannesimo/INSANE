@@ -34,7 +34,7 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -49,14 +49,14 @@ public class CrossSectionDraw extends Draw {
 	private Color colorB = new Color(255, 0, 0);
 	private Color colorSelected = new Color(255, 255, 255);
 	private ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+	private LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 	
 	/**
 	 * This method obtains a list of points from a vertices list.
 	 * @param verticesList the vertices list.
 	 * @return pointsList the points list.
 	 */
-	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertex> verticesList) {
+	public ArrayList<IPoint3d> composePointsList(LinkedList<Vertice> verticesList) {
 		this.verticesList = verticesList;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p = verticesList.get(i).getCoords();	
@@ -149,14 +149,14 @@ public class CrossSectionDraw extends Draw {
 	/**
 	 * @return the verticesList
 	 */
-	public LinkedList<Vertex> getVerticesList() {
+	public LinkedList<Vertice> getVerticesList() {
 		return verticesList;
 	}
 
 	/**
 	 * @param verticesList the verticesList to set
 	 */
-	public void setVerticesList(LinkedList<Vertex> verticesList) {
+	public void setVerticesList(LinkedList<Vertice> verticesList) {
 		this.verticesList = verticesList;
 	}
 

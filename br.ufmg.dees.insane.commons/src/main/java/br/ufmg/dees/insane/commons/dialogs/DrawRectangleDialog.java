@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -114,10 +114,10 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 	private String v1ID;
 	private IPoint3d v1Coords;
-	private Vertex v1;
+	private Vertice v1;
 	private String v2ID;
 	private IPoint3d v2Coords;
-	private Vertex v2;
+	private Vertice v2;
 	private double x1, x2, y1, y2, z1, z2;
 
 	/**
@@ -699,7 +699,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 		// creates the vertices of the rectangle
-		LinkedList<Vertex> vList = new LinkedList<Vertex>();
+		LinkedList<Vertice> vList = new LinkedList<Vertice>();
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
 		IPoint3d p2, p4;
 
@@ -712,7 +712,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p2);
+				Vertice v = getVertex(p2);
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -728,7 +728,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p4);
+				Vertice v = getVertex(p4);
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -748,7 +748,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p2);
+				Vertice v = getVertex(p2);
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -764,7 +764,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p4);
+				Vertice v = getVertex(p4);
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -784,7 +784,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p2);
+				Vertice v = getVertex(p2);
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -800,7 +800,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
 			} else {
-				Vertex v = getVertex(p4);
+				Vertice v = getVertex(p4);
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
@@ -826,11 +826,11 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	 * @param p3dn the vertex coordinates
 	 * @return vertex
 	 */
-	public Vertex getVertex(IPoint3d p3dn) {
+	public Vertice getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;
-		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+		ListIterator<Vertice> itr = dataStructure.getVerticesList().listIterator();
 		while (itr.hasNext()) {
-			Vertex v = itr.next();
+			Vertice v = itr.next();
 			IPoint3d p3de = v.getCoords();
 			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
 				if (!v.isCtrlVertex()) {

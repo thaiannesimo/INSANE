@@ -29,7 +29,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingNodesDialog;
@@ -61,10 +61,10 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		
 		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		
-		ArrayList<Vertex> selected = new ArrayList<Vertex>();
+		ArrayList<Vertice> selected = new ArrayList<Vertice>();
 		selected.addAll(controller.getSelectedVerticesList());
 	
-		ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
+		ArrayList<Vertice> verticesList = new ArrayList<Vertice>();
 		verticesList.addAll(controller.getDataStructure().getVerticesList());
 	
 		if (!selected.isEmpty()) {

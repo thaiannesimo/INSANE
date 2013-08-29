@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -155,13 +155,13 @@ public class FacesComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
+			LinkedList<Vertice> verticesList = this.modelFemMesh.getVertices(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
 					if (verticesList.size() > 1) {
-						Vertex v1 = verticesList.get(0);
-						Vertex v2 = verticesList.get(1);
-						Vertex v3 = verticesList.get(verticesList.size() - 1);
+						Vertice v1 = verticesList.get(0);
+						Vertice v2 = verticesList.get(1);
+						Vertice v3 = verticesList.get(verticesList.size() - 1);
 						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 						draw.setNormal(normal);
@@ -187,7 +187,7 @@ public class FacesComposer implements Composable {
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
-				LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
+				LinkedList<Vertice> verticesList = this.modelFemMesh.getVertices(face);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
 			}
@@ -229,7 +229,7 @@ public class FacesComposer implements Composable {
 				fD.setColor(faceVisualizable.getColor());
 			}
 
-			LinkedList<Vertex> faceVList = fD.getVerticesList();
+			LinkedList<Vertice> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
 
@@ -392,7 +392,7 @@ public class FacesComposer implements Composable {
 	 * @return the coordinates.
 	 */
 	public double[] center(Face f) {
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;

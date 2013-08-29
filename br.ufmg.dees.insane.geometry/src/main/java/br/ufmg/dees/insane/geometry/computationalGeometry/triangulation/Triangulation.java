@@ -31,7 +31,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -49,7 +49,7 @@ public class Triangulation {
 	 * The constructor constructs a Delaunay triangulation from a vertices list.
 	 * @param vertices The vertices list
 	 */
-	public Triangulation(LinkedList<Vertex> vertices) {
+	public Triangulation(LinkedList<Vertice> vertices) {
 		this.halfEdge = new HalfEdgeDataStructure();
 		pointArray = new NodeD[vertices.size()];
 		for (int i = 0; i < vertices.size(); i++) {
@@ -84,12 +84,12 @@ public class Triangulation {
 		//int cont = 0;
 		for (int i = 0; i < this.delaunay.getTris().size(); i++) {
 			TriangleD t = this.delaunay.getTris().elementAt(i);
-			LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-			Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
+			LinkedList<Vertice> vertices = new LinkedList<Vertice>();
+			Vertice v1 = new Vertice(t.getEdge().getP1().getLabel(), new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
 			v1.setValues(t.getEdge().getP1().getValues());
-			Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
+			Vertice v2 = new Vertice(t.getEdge().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
 			v2.setValues(t.getEdge().getNextE().getP1().getValues());
-			Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+			Vertice v3 = new Vertice(t.getEdge().getNextE().getNextE().getP1().getLabel(), new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
 			v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
 			vertices.add(v1);
 			vertices.add(v2);

@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -61,10 +61,10 @@ public class FillHEDSFromElementLayersData {
 	 * @throws Exception e
 	 */
 	@SuppressWarnings("unchecked")
-	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns) throws Exception {
+	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertice> verticesMap, OMElement elementListElement, String ns) throws Exception {
 		HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
 	LinkedList<Solid> solids = hemLayers.getSolidsList();
-		LinkedList<Vertex> vertices = heModel.getVerticesList();
+		LinkedList<Vertice> vertices = heModel.getVerticesList();
 		Solid solid;
 		Solid solidParent;
 		String label = "";
@@ -110,9 +110,9 @@ public class FillHEDSFromElementLayersData {
 
 								if (text.equals("L2")) {
 									solid.setValue("Shape", "L2");
-									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									LinkedList<Vertice> vList = new LinkedList<Vertice>();
 									for (int i = 0; i < incidence.size(); i++) {
-										Vertex v = verticesMap.get(incidence.get(i));
+										Vertice v = verticesMap.get(incidence.get(i));
 										v.getFacesID().add(label);
 										vList.add(v);
 									}
@@ -124,12 +124,12 @@ public class FillHEDSFromElementLayersData {
 									verticesMap.get(incidence.get(1)).getFacesID().add(label);
 									verticesMap.get(incidence.get(2)).getFacesID().add(label);
 
-									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									LinkedList<Vertice> vList = new LinkedList<Vertice>();
 									vList.add(verticesMap.get(incidence.get(0)));
 									vList.add(verticesMap.get(incidence.get(1)));
 									createFace(hemLayers, vList, label, solid);
 
-									vList = new LinkedList<Vertex>();
+									vList = new LinkedList<Vertice>();
 									vList.add(verticesMap.get(incidence.get(1)));
 									vList.add(verticesMap.get(incidence.get(2)));
 									createFace(hemLayers, vList, label, solid);
@@ -141,17 +141,17 @@ public class FillHEDSFromElementLayersData {
 									verticesMap.get(incidence.get(2)).getFacesID().add(label);
 									verticesMap.get(incidence.get(3)).getFacesID().add(label);
 
-									LinkedList<Vertex> vList = new LinkedList<Vertex>();
+									LinkedList<Vertice> vList = new LinkedList<Vertice>();
 									vList.add(verticesMap.get(incidence.get(0)));
 									vList.add(verticesMap.get(incidence.get(1)));
 									createFace(hemLayers, vList, label, solid);
 
-									vList = new LinkedList<Vertex>();
+									vList = new LinkedList<Vertice>();
 									vList.add(verticesMap.get(incidence.get(1)));
 									vList.add(verticesMap.get(incidence.get(2)));
 									createFace(hemLayers, vList, label, solid);
 
-									vList = new LinkedList<Vertex>();
+									vList = new LinkedList<Vertice>();
 									vList.add(verticesMap.get(incidence.get(2)));
 									vList.add(verticesMap.get(incidence.get(3)));
 									createFace(hemLayers, vList, label, solid);
@@ -246,7 +246,7 @@ public class FillHEDSFromElementLayersData {
 											Iterator<OMElement> elmNodeIter = elmNodeVal.getChildElements();
 											String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
 
-											Vertex v = verticesMap.get(nodeID);
+											Vertice v = verticesMap.get(nodeID);
 
 											if (v.getValues().containsKey("cont")) {
 												int value = (Integer) v.getValue("cont") + 1;
@@ -335,7 +335,7 @@ public class FillHEDSFromElementLayersData {
 								} // end of Read "<LayerDegenerations>"
 
 								// Read <ElmLayersDegenerationList>
-								LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
+								LinkedList<Vertice> gaussPoints = new LinkedList<Vertice>();
 								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "ElmLayersDegenerationList"));
 								if (!(xmlElement == null)) {
 									Iterator<OMElement> elmDGIter = xmlElement.getChildElements();
@@ -343,7 +343,7 @@ public class FillHEDSFromElementLayersData {
 									while (elmDGIter.hasNext()) {
 										OMElement elmDGVal = elmDGIter.next();
 
-										Vertex gaussPoint = new Vertex();
+										Vertice gaussPoint = new Vertice();
 										// Read <layerDegeneration>
 										if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("layerDegeneration"))) {
 											Iterator<OMElement> dgIter = elmDGVal.getChildElements();
@@ -399,7 +399,7 @@ public class FillHEDSFromElementLayersData {
 				}
 
 				for (int i = 0; i < vertices.size(); i++) {
-					Vertex v = vertices.get(i);
+					Vertice v = vertices.get(i);
 					double cont = v.getFacesID().size();
 					for (int j = 0; j < intVar.getSize(); j++) {
 						String key = intVar.getPointValue(j);
@@ -431,7 +431,7 @@ public class FillHEDSFromElementLayersData {
 	 * @param faceId The identification of this face.
 	 * @param planarSubdivision heds.
 	 */
-	public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
+	public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertice> vertices, String faceId, Solid planarSubdivision) {
 		LinkedList<Edge> edges = heModel.getEdgesList();
 		LinkedList<Face> faces = heModel.getFacesList();
 
@@ -447,7 +447,7 @@ public class FillHEDSFromElementLayersData {
 			// on the list.
 			// If it doesn't just put it on the list.
 			if (checkVertex(vertices.get(i), planarSubdivision.getVerticesList())) {
-				Vertex v = (searchVertex(vertices.get(i), planarSubdivision.getVerticesList()));
+				Vertice v = (searchVertex(vertices.get(i), planarSubdivision.getVerticesList()));
 				// this.addVertex(v);
 				// Vertex v = this.verticesMap.get(vertices.get(i).getId());
 				int cont = vertices.indexOf(vertices.get(i));
@@ -505,8 +505,8 @@ public class FillHEDSFromElementLayersData {
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
-	public static Vertex getVertex(String id, Solid solid) {
-		Vertex v = new Vertex();
+	public static Vertice getVertex(String id, Solid solid) {
+		Vertice v = new Vertice();
 		for (int i = 0; i < solid.getVerticesList().size(); i++) {
 			if (id.equals((solid.getVerticesList().get(i)).getId())) {
 				v = (solid.getVerticesList().get(i));
@@ -522,8 +522,8 @@ public class FillHEDSFromElementLayersData {
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
-	public static Vertex getVertex(LinkedList<Vertex> vertices, String id) {
-		Vertex v = null;
+	public static Vertice getVertex(LinkedList<Vertice> vertices, String id) {
+		Vertice v = null;
 		for (int i = 0; i < vertices.size(); i++) {
 			if (id.equals(vertices.get(i).getId())) {
 				v = vertices.get(i);
@@ -540,11 +540,11 @@ public class FillHEDSFromElementLayersData {
 	 * @param verticesList The linkedList
 	 * @return compare true or false.
 	 */
-	public static boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
+	public static boolean checkVertex(Vertice vertex, LinkedList<Vertice> verticesList) {
 		boolean compare = false;
-		ListIterator<Vertex> itr = verticesList.listIterator();
+		ListIterator<Vertice> itr = verticesList.listIterator();
 		while (itr.hasNext()) {
-			Vertex v = itr.next();
+			Vertice v = itr.next();
 			if (v.getId().equals(vertex.getId())) {
 				return true;
 			} else {
@@ -562,9 +562,9 @@ public class FillHEDSFromElementLayersData {
 	 * @param verticesList The linkedList
 	 * @return The vertex founded
 	 */
-	public static Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-		Vertex v = new Vertex();
-		ListIterator<Vertex> itr = verticesList.listIterator();
+	public static Vertice searchVertex(Vertice vertex, LinkedList<Vertice> verticesList) {
+		Vertice v = new Vertice();
+		ListIterator<Vertice> itr = verticesList.listIterator();
 		while (itr.hasNext()) {
 			v = itr.next();
 			if (v.getId().equals(vertex.getId())) {

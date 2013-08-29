@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -102,9 +102,9 @@ public class CylinderDraw extends Draw {
 		for (int i = 0; i < (list1.size() - 1); i++) {
 			gl.glBegin(GL.GL_POLYGON);
 
-			Vertex v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-			Vertex v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-			Vertex v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
+			Vertice v1 = new Vertice("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
+			Vertice v2 = new Vertice("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
+			Vertice v3 = new Vertice("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
 			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());

@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -463,7 +463,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 					p4 = p1;
 				}
 				// Create the vertices
-				LinkedList<Vertex> vList = new LinkedList<Vertex>();
+				LinkedList<Vertice> vList = new LinkedList<Vertice>();
 
 				if (angleHor == 360) {
 					if (j == subMeridian) {

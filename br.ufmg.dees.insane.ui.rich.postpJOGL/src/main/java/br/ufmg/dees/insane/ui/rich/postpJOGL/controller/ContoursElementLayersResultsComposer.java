@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ContoursElementsResultsVisualizable;
@@ -174,7 +174,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
 								@SuppressWarnings("unchecked")
 								ArrayList<Double> auxList = (ArrayList<Double>) layer.getValue(key);
 								double value = (Double) auxList.get(l);
-								Vertex v = he.getVertex();
+								Vertice v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
 						}

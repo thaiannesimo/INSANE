@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -113,9 +113,9 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 
 	private String basePointID;
 	private IPoint3d basePointCoords;
-	private Vertex v1;
+	private Vertice v1;
 	private IPoint3d finalPointCoords;
-	private Vertex v2;
+	private Vertice v2;
 
 	private int modCounter;
 
@@ -611,10 +611,10 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 	 * @param p IPoint3d
 	 * @return Vertex
 	 */
-	private Vertex makeVertex(IPoint3d p) {
+	private Vertice makeVertex(IPoint3d p) {
 
 		IPoint3d point = p;
-		Vertex v;
+		Vertice v;
 
 		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);

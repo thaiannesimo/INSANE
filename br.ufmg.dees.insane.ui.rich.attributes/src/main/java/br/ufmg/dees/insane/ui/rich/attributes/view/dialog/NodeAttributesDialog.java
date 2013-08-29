@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -88,7 +88,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
 	private HalfEdgeDataStructure dataStructure;
-	private LinkedList<Vertex> vertexList;
+	private LinkedList<Vertice> vertexList;
 	private Combinable combinable;
 	private ArrayList<String> leftList;
 
@@ -102,7 +102,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NodeAttributesDialog(/* General */InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
+	public NodeAttributesDialog(/* General */InternalInterfaceAttributes parent, LinkedList<Vertice> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();

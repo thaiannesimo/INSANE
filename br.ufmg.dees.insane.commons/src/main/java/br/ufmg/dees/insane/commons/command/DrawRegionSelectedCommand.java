@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -55,8 +55,8 @@ public class DrawRegionSelectedCommand implements Command {
 	private DrawingAreaJOGL				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private ResourceBundle				bundle;
-	private LinkedList<Vertex>			verticesList;
-	private ArrayList<Vertex>			vList;
+	private LinkedList<Vertice>			verticesList;
+	private ArrayList<Vertice>			vList;
 	private ArrayList<Edge>				edgesList;
 	private boolean 					closedPolygon = false;
 	
@@ -78,7 +78,7 @@ public class DrawRegionSelectedCommand implements Command {
 	 */
 	public void execute() {
 		vList = controller.getSelectedVerticesList();
-		verticesList = new LinkedList<Vertex>();
+		verticesList = new LinkedList<Vertice>();
 		verticesList.addAll(vList);
 		edgesList = controller.getSelectedEdgesList();
 		if ((verticesList.size() != 0) && (edgesList.size() == 0)) {

@@ -36,7 +36,7 @@ import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -62,7 +62,7 @@ public class IDraw extends CrossSectionDraw {
 	 * @param verticesList the vertices list.
 	 * @param rep the representation.
 	 */
-	public IDraw(LinkedList<Vertex> verticesList, Object rep) {
+	public IDraw(LinkedList<Vertice> verticesList, Object rep) {
 		this.setRepresents(rep);
 		shape = new Polygon[3];
 		this.setPointsList(composePointsList(verticesList));

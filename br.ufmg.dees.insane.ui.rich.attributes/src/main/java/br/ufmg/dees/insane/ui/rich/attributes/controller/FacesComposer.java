@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -146,12 +146,12 @@ public class FacesComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
+			LinkedList<Vertice> verticesList = this.modelFemMesh.getVertices(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
-					Vertex v1 = verticesList.get(0);
-					Vertex v2 = verticesList.get(1);
-					Vertex v3 = verticesList.get(verticesList.size() - 1);
+					Vertice v1 = verticesList.get(0);
+					Vertice v2 = verticesList.get(1);
+					Vertice v3 = verticesList.get(verticesList.size() - 1);
 					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 					draw.setNormal(normal);
@@ -238,7 +238,7 @@ public class FacesComposer implements Composable {
 	 * @return the coordinates.
 	 */
 	public double[] center(Face f) {
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -54,8 +54,8 @@ public class DrawFaceRecMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertex v1;
-	private Vertex v2;
+	private Vertice v1;
+	private Vertice v2;
 	private int clicks = 0;
 
 	/**
@@ -110,7 +110,7 @@ public class DrawFaceRecMouseCommand implements Command {
 			if (dataStructure.getVerticesList().size() == 0) {
 				InitHEDS opMVFS = new InitHEDS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
+				Vertice v = dataStructure.getVertex(point);
 
 				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
@@ -129,7 +129,7 @@ public class DrawFaceRecMouseCommand implements Command {
 
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
+				Vertice v = dataStructure.getVertex(point);
 
 				// if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
@@ -182,7 +182,7 @@ public class DrawFaceRecMouseCommand implements Command {
 	 */
 	private void makeRecFace() {
 		// creates the vertices of the rectangle
-		LinkedList<Vertex> vList = new LinkedList<Vertex>();
+		LinkedList<Vertice> vList = new LinkedList<Vertice>();
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 		vList.add(dataStructure.getVertex(v1.getCoords()));

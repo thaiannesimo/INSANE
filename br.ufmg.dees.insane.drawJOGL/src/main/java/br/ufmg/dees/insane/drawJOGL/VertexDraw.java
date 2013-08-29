@@ -34,7 +34,7 @@ import java.awt.geom.GeneralPath;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -69,7 +69,7 @@ public class VertexDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
-		this.setLabel(((Vertex) represents).getId());
+		this.setLabel(((Vertice) represents).getId());
 	}
 	
 	/** {@inheritDoc} */

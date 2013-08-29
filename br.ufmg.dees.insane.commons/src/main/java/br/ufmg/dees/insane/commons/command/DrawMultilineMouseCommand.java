@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -55,9 +55,9 @@ public class DrawMultilineMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertex first;
-	private Vertex newP;
-	private Vertex oldP;
+	private Vertice first;
+	private Vertice newP;
+	private Vertice oldP;
 	private int clicks = 0;
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 
@@ -212,7 +212,7 @@ public class DrawMultilineMouseCommand implements Command {
 	 * @param v1 the vertex 1
 	 * @param v2 the vertex 2
 	 */
-	private void makeEdges(Vertex v1, Vertex v2) {
+	private void makeEdges(Vertice v1, Vertice v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
 				ConstructEdge opME = new ConstructEdge(dataStructure);

@@ -31,7 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
@@ -148,7 +148,7 @@ public class DiscreteCrossSectionModel implements Serializable {
 		HalfEdgeDataStructure data = discreteDataStructure;
 		
 		for (int i = 0; i < data.getVerticesList().size(); i++) {
-			Vertex v =  data.getVerticesList().get(i);
+			Vertice v =  data.getVerticesList().get(i);
 			IPoint3d p = v.getCoords();
 			
 //			System.out.println("p: " + v.getId() +  " x:" + p.getX() +  " y:"+ p.getY() + " z:" + p.getZ());

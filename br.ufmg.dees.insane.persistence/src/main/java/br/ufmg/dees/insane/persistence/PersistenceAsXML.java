@@ -35,6 +35,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Observable;
@@ -59,9 +60,9 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -82,8 +83,10 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
@@ -171,16 +174,16 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.Layer;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
-import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedElement;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
@@ -457,6 +460,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
+			//fillVoronoiFromFile(fileName);
 			fillPenaltyParameterFromFile(fileName);
 		}
 		fillMaterialsListFromFile(fileName);
@@ -484,6 +488,55 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		}
 	}
 
+	/**
+	 * This method fills an array of bar elements which defines the Voronoi diagram for the list of 
+	 * nodes and domain edges provided.  
+	 * This method is originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
+	 * Nodal Integration) by Breno Faria, 2013.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillVoronoiFromFile(String fileName) throws Exception {
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String c;
+			List<IPoint3d> domainEdges = new ArrayList<IPoint3d>();
+			Vertice vertex;
+			List<MfreeNode> mfNodes;
+			mfNodes = ((MfreeModel) this.getModel()).getMfreeNodesList();
+			
+			LinkedList<Vertice> vertices = new LinkedList<Vertice>();
+			
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "DomainLimitsList"));
+
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "Nodes"));
+			
+			if (!(xmlElement == null)) {
+				c = xmlElement.getText().trim();
+				StringTokenizer stk = new StringTokenizer(c, " \t\n\r");
+					while (stk.hasMoreTokens()) {
+						domainEdges.add(((MfreeModel) this.getModel()).getMfreeNode(stk.nextToken()).getPoint());
+					}
+					
+					for (int i = 0; i < mfNodes.size(); i++) {
+						vertex = new Vertice("Vert" + i, mfNodes.get(i));
+						vertices.add(i, vertex);
+					}
+					
+					Voronoi voronoi = new Voronoi(vertices);
+					voronoi.compute();
+					
+				}
+
+		} catch (Exception e) {
+			System.out.println("Error fill Voronoi!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+	
 	/**
 	 * This method fills a String that identifies the constraint imposition method of the model,
 	 * like Lagrange Multipliers or Penalty Method, if any is used.

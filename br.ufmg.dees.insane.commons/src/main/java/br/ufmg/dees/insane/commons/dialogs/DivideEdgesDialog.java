@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -191,7 +191,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 							edge = eList.get(i);
 
 							// creating a list of vertices
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							LinkedList<Vertice> vList = new LinkedList<Vertice>();
 
 							// adding the original vStart to the vList
 							vList.add(edge.getVStart());

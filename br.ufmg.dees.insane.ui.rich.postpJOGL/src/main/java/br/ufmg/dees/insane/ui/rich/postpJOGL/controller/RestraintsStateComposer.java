@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.RestraintsDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -56,7 +56,7 @@ public class RestraintsStateComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<Draw> restraintsOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_STATE_COMPOSER = "RESTRAINTS_STATE_COMPOSER";
-	private LinkedList<Vertex> vertices;
+	private LinkedList<Vertice> vertices;
 	private PostpViewStateJOGL postpViewState;
 	private RestraintsStateVisualizable restraintsStateVisualizable;
 	private MeshVisualizable meshVisualizable;
@@ -97,9 +97,9 @@ public class RestraintsStateComposer implements Composable {
 	 */
 	private void restraintsOnMeshStateCompose() {
 		restraintsOnMeshStateDraw = new ArrayList<Draw>();
-		Vertex vertex = new Vertex();
+		Vertice vertex = new Vertice();
 
-		Iterator<Vertex> itr = this.vertices.iterator();
+		Iterator<Vertice> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
@@ -198,9 +198,9 @@ public class RestraintsStateComposer implements Composable {
 	 */
 	private void restraintsOnMeshStateComposeSelection() {
 		restraintsOnMeshStateDraw = new ArrayList<Draw>();
-		Vertex vertex = new Vertex();
+		Vertice vertex = new Vertice();
 		if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
-			Iterator<Vertex> itr = this.vertices.iterator();
+			Iterator<Vertice> itr = this.vertices.iterator();
 			while (itr.hasNext()) {
 				vertex = itr.next();
 				boolean rdx = false;

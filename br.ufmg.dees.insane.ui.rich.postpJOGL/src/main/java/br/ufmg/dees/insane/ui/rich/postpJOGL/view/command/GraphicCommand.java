@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.AddGraphicDialog;
@@ -70,7 +70,7 @@ public class GraphicCommand implements Command {
 			this.model = this.intFrame.getModel();
 
 			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
-				Vertex v = this.model.getVerticesList().get(i);
+				Vertice v = this.model.getVerticesList().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
 					String key = v.getKeys().get(j);
 					if (v.getValue(key) instanceof Double) {
@@ -101,9 +101,9 @@ public class GraphicCommand implements Command {
 			LinkedList<Solid> fList = this.model.getSolidsList();
 			for (int k = 0; k < fList.size(); k++) {
 				Solid solid = fList.get(k);
-				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
+				LinkedList<Vertice> gaussPoints = (LinkedList<Vertice>) solid.getValue("DegenerationsPoints");
 				for (int m = 0; m < gaussPoints.size(); m++) {
-					Vertex v = gaussPoints.get(m);
+					Vertice v = gaussPoints.get(m);
 					for (int j = 0; j < v.getKeys().size(); j++) {
 						String key = v.getKeys().get(j);
 						if (v.getValue(key) instanceof Double) {
@@ -126,10 +126,10 @@ public class GraphicCommand implements Command {
 			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 
 			ArrayList<Object> aux = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame).getView()).getControllerJOGL().getSelection();
-			ArrayList<Vertex> selection = new ArrayList<Vertex>();
+			ArrayList<Vertice> selection = new ArrayList<Vertice>();
 			for (int i = 0; i < aux.size(); i++) {
-				if (aux.get(i) instanceof Vertex) {
-					selection.add((Vertex) aux.get(i));
+				if (aux.get(i) instanceof Vertice) {
+					selection.add((Vertice) aux.get(i));
 				}
 			}
 			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);

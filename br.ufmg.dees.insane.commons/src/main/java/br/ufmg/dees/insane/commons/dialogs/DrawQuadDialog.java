@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -133,13 +133,13 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 	private String vStartID;
 	private IPoint3d vStartCoords;
-	private Vertex vStart;
+	private Vertice vStart;
 	private String vEndID;
 	private IPoint3d vEndCoords;
-	private Vertex vEnd;
+	private Vertice vEnd;
 	private String vControlID;
 	private IPoint3d vControlCoords;
-	private Vertex vControl;
+	private Vertice vControl;
 	private boolean hasFaces;
 
 	/**

@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -102,7 +102,7 @@ public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private IPoint3d vCoords;
-	private Vertex v;
+	private Vertice v;
 	private double x;
 	private double y;
 	private double z;
@@ -405,11 +405,11 @@ public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
 				for (int j = 1; j <= subHorizontal; j++) {
 
 					// Creates the vertices of the rectangles
-					LinkedList<Vertex> vList = new LinkedList<Vertex>();
+					LinkedList<Vertice> vList = new LinkedList<Vertice>();
 					ConstructVertex opMV = new ConstructVertex(dataStructure);
 					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
-					Vertex a1, a2, a3, a4;
+					Vertice a1, a2, a3, a4;
 
 					p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
 					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);

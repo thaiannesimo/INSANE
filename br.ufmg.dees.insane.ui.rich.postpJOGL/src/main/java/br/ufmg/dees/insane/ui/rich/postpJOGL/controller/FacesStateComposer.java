@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -151,10 +151,10 @@ public class FacesStateComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
-			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
+			LinkedList<Vertice> verticesList = this.modelFemMesh.getVertices(face);
+			LinkedList<Vertice> deformedFacePoints = new LinkedList<Vertice>();
 			for (int j = 0; j < verticesList.size(); j++) {
-				Vertex v = verticesList.get(j);
+				Vertice v = verticesList.get(j);
 
 				double valueX = 0.0;
 				double valueY = 0.0;
@@ -174,15 +174,15 @@ public class FacesStateComposer implements Composable {
 				double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
 				double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
 
-				deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
+				deformedFacePoints.add(new Vertice(v.getId(), new IPoint3d(x, y, z)));
 			}
 			
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
 					if (verticesList.size() > 1) {
-						Vertex v1 = deformedFacePoints.get(0);
-						Vertex v2 = deformedFacePoints.get(1);
-						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
+						Vertice v1 = deformedFacePoints.get(0);
+						Vertice v2 = deformedFacePoints.get(1);
+						Vertice v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
 						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 						FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
 						draw.setNormal(normal);
@@ -243,10 +243,10 @@ public class FacesStateComposer implements Composable {
 				isLine = true;
 			}
 
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
-			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
+			LinkedList<Vertice> verticesList = this.modelFemMesh.getVertices(face);
+			LinkedList<Vertice> deformedFacePoints = new LinkedList<Vertice>();
 			for (int j = 0; j < verticesList.size(); j++) {
-				Vertex v = verticesList.get(j);
+				Vertice v = verticesList.get(j);
 
 				double valueX = 0.0;
 				double valueY = 0.0;
@@ -266,15 +266,15 @@ public class FacesStateComposer implements Composable {
 				double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
 				double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
 
-				deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
+				deformedFacePoints.add(new Vertice(v.getId(), new IPoint3d(x, y, z)));
 			}
 			
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
 					if (verticesList.size() > 1) {
-						Vertex v1 = deformedFacePoints.get(0);
-						Vertex v2 = deformedFacePoints.get(1);
-						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
+						Vertice v1 = deformedFacePoints.get(0);
+						Vertice v2 = deformedFacePoints.get(1);
+						Vertice v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
 						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 						
 						FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
@@ -355,7 +355,7 @@ public class FacesStateComposer implements Composable {
 			// Face f = (Face) fD.getRepresents();
 			fD.setColor(faceStateVisualizable.getColor());
 
-			LinkedList<Vertex> faceVList = fD.getVerticesList();
+			LinkedList<Vertice> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
 
@@ -408,7 +408,7 @@ public class FacesStateComposer implements Composable {
 	 * @return the coordinates.
 	 */
 	public double[] center(Face f) {
-		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
 		verticesList = this.modelFemMesh.getVertices(f);
 		double x = 0;
 		double y = 0;

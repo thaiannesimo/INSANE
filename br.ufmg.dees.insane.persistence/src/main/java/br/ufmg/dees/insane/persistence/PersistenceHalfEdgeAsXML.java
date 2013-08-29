@@ -49,7 +49,7 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 
 /**
  * @author Samuel Silva Penna
@@ -63,7 +63,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/** The Model of this persistence. */
 	private HalfEdgeDataStructure heModel;
 
-	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
+	private HashMap<String, Vertice> verticesMap = new HashMap<String, Vertice>();
 	
 	private static int printSteps = 1;
 	private static String path = "";

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.VertexDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -106,9 +106,9 @@ public class DegenerationComposer implements Composable {
 		degenerationDraw = new ArrayList<Draw>();
 		for (int i = 0; i < solidsList.size(); i++) {
 			Solid solid = solidsList.get(i);
-			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
+			LinkedList<Vertice> vList = (LinkedList<Vertice>) solid.getValue("DegenerationsPoints");
 			for (int j = 0; j < vList.size(); j++) {
-				Vertex v = vList.get(j);
+				Vertice v = vList.get(j);
 				VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
 				degenerationDraw.add(point);
 			}
@@ -123,9 +123,9 @@ public class DegenerationComposer implements Composable {
 		degenerationDraw = new ArrayList<Draw>();
 		for (int i = 0; i < solidsList.size(); i++) {
 			Solid solid = solidsList.get(i);
-			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
+			LinkedList<Vertice> vList = (LinkedList<Vertice>) solid.getValue("DegenerationsPoints");
 			for (int j = 0; j < vList.size(); j++) {
-				Vertex v = vList.get(j);
+				Vertice v = vList.get(j);
 				if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(v)) {
 					VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
 					degenerationDraw.add(point);
@@ -150,7 +150,7 @@ public class DegenerationComposer implements Composable {
 		GL gl = drawable.getGL();
 		for (int i = 0; i < degenerationDraw.size(); i++) {
 			VertexDraw pD = (VertexDraw) degenerationDraw.get(i);
-			Vertex v = (Vertex) pD.getRepresents();
+			Vertice v = (Vertice) pD.getRepresents();
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
 				pD.setSize(5);
@@ -164,7 +164,7 @@ public class DegenerationComposer implements Composable {
 
 			if (this.getVisualizable().isLabelOn()) {
 				gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
-				glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(), ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
+				glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(), ((Vertice) degenerationDraw.get(i).getRepresents()).getId());
 			}
 
 			if (((DegenerationVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -186,12 +186,12 @@ public class DegenerationComposer implements Composable {
 		if (degenerationVisualizable.isSelectable()) {
 			for (int i = 0; i < degenerationDraw.size(); i++) {
 				VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-				if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-					controller.getSelection().add((Vertex) draw.getRepresents());
-				} else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-					controller.getSelection().remove((Vertex) draw.getRepresents());
+				if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
+					controller.getSelection().add((Vertice) draw.getRepresents());
+				} else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
+					controller.getSelectedVerticesList().remove((Vertice) draw.getRepresents());
+					controller.getSelection().remove((Vertice) draw.getRepresents());
 				}
 			} // end of "for"
 			da.recompose();
@@ -203,8 +203,8 @@ public class DegenerationComposer implements Composable {
 		if (degenerationVisualizable.isSelectable()) {
 			for (int i = 0; i < degenerationDraw.size(); i++) {
 				VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
 			da.recompose();
@@ -216,8 +216,8 @@ public class DegenerationComposer implements Composable {
 		if (degenerationVisualizable.isSelectable()) {
 			for (int i = 0; i < degenerationDraw.size(); i++) {
 				VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-				if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				if (!controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
 				}
 			}
 			da.recompose();

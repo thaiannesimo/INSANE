@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class ConstructVertex {
 
 	private HalfEdgeDataStructure dataStructure;
-	private Vertex vertex;
+	private Vertice vertex;
 	
 	/**
 	 * This class constructor.
@@ -52,21 +52,21 @@ public class ConstructVertex {
 	 * @param p the vertex coords
 	 */
 	public void addVertex(IPoint3d p) {
-		this.vertex = new Vertex((dataStructure.getVerticesList().size() + 1) + "", p);
+		this.vertex = new Vertice((dataStructure.getVerticesList().size() + 1) + "", p);
 		this.dataStructure.getVerticesList().add(vertex);
 	}
 
 	/**
 	 * @return the vertex
 	 */
-	public Vertex getVertex() {
+	public Vertice getVertex() {
 		return vertex;
 	}
 
 	/**
 	 * @param vertex the vertex
 	 */
-	public void setVertex(Vertex vertex) {
+	public void setVertex(Vertice vertex) {
 		this.vertex = vertex;
 	}
 

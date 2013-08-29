@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -140,13 +140,13 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 	private String vStartID;
 	private IPoint3d vStartCoords;
-	private Vertex vStart;
+	private Vertice vStart;
 	private String vEndID;
 	private IPoint3d vEndCoords;
-	private Vertex vEnd;
+	private Vertice vEnd;
 	private String vCenterID;
 	private IPoint3d vCenterCoords;
-	private Vertex vCenter;
+	private Vertice vCenter;
 	private boolean hasFaces;
 
 	private boolean verify;
@@ -1738,10 +1738,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 * @param p point
 	 * @return a vertex
 	 */
-	private Vertex makeVertex(IPoint3d p) {
+	private Vertice makeVertex(IPoint3d p) {
 
 		IPoint3d point = p;
-		Vertex v;
+		Vertice v;
 
 		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);

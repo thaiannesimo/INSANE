@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -205,8 +205,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		if (totalObj != 0) {
 			labelListObjects = new String[totalObj];
 			for (int i = 0; i < totalObj; i++) {
-				if (objects.get(i) instanceof Vertex) {
-					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
+				if (objects.get(i) instanceof Vertice) {
+					labelListObjects[i] = "Vertex " + ((Vertice) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Edge) {
 					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Face) {
@@ -263,8 +263,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		if (totalSel != 0) {
 			labelListSelected = new String[totalSel];
 			for (int i = 0; i < totalSel; i++) {
-				if (selected.get(i) instanceof Vertex) {
-					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
+				if (selected.get(i) instanceof Vertice) {
+					labelListSelected[i] = "Vertex " + ((Vertice) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Face) {
@@ -695,8 +695,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		if (totalObj != 0) {
 			labelListObjects = new String[totalObj];
 			for (int i = 0; i < totalObj; i++) {
-				if (objects.get(i) instanceof Vertex) {
-					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
+				if (objects.get(i) instanceof Vertice) {
+					labelListObjects[i] = "Vertex " + ((Vertice) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Edge) {
 					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Face) {
@@ -753,8 +753,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		if (totalSel != 0) {
 			labelListSelected = new String[totalSel];
 			for (int i = 0; i < totalSel; i++) {
-				if (selected.get(i) instanceof Vertex) {
-					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
+				if (selected.get(i) instanceof Vertice) {
+					labelListSelected[i] = "Vertex " + ((Vertice) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Face) {
@@ -1054,7 +1054,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < size; i++) {
 				choices[i] = (String) selectedObjects[i];
 				if (((String) selectedObjects[i]).startsWith("Vertex")) {
-					Vertex v = dataStructure.getVertex((((String) selectedObjects[i]).split(" "))[1]);
+					Vertice v = dataStructure.getVertex((((String) selectedObjects[i]).split(" "))[1]);
 					controller.getSelectedVerticesList().add(v);
 				} else if (((String) selectedObjects[i]).startsWith("Edge")) {
 					Edge e = dataStructure.getEdge((((String) selectedObjects[i]).split(" "))[1]);
@@ -1084,7 +1084,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < size; i++) {
 				choices[i] = (String) selectedObjects[i];
 				if (((String) selectedObjects[i]).startsWith("Vertex")) {
-					Vertex v = dataStructure.getVertex((((String) selectedObjects[i]).split(" "))[1]);
+					Vertice v = dataStructure.getVertex((((String) selectedObjects[i]).split(" "))[1]);
 					controller.getSelectedVerticesList().remove(v);
 				} else if (((String) selectedObjects[i]).startsWith("Edge")) {
 					Edge e = dataStructure.getEdge((((String) selectedObjects[i]).split(" "))[1]);
@@ -1111,8 +1111,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 
 			labelListObjects = new String[totalObj];
 			for (int i = 0; i < totalObj; i++) {
-				if (objects.get(i) instanceof Vertex) {
-					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
+				if (objects.get(i) instanceof Vertice) {
+					labelListObjects[i] = "Vertex " + ((Vertice) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Edge) {
 					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
 				} else if (objects.get(i) instanceof Face) {
@@ -1136,8 +1136,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		if (totalSel != 0) {
 			labelListSelected = new String[totalSel];
 			for (int i = 0; i < totalSel; i++) {
-				if (selected.get(i) instanceof Vertex) {
-					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
+				if (selected.get(i) instanceof Vertice) {
+					labelListSelected[i] = "Vertex " + ((Vertice) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
 				}
@@ -1214,15 +1214,15 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		switch (obj) {
 		case 1:
 			for (int i = 0; i < list.size(); i++) {
-				if (list.get(i) instanceof Vertex) {
+				if (list.get(i) instanceof Vertice) {
 					contains = true;
 				}
 			}
 			break;
 		case 2:
 			for (int i = 0; i < list.size(); i++) {
-				if (list.get(i) instanceof Vertex) {
-					if (((Vertex) list.get(i)).isCtrlVertex()) {
+				if (list.get(i) instanceof Vertice) {
+					if (((Vertice) list.get(i)).isCtrlVertex()) {
 						contains = true;
 					}
 				}
@@ -1317,7 +1317,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 */
 	private void hideVertices() {
 		for (int i = 0; i < objects.size(); i++) {
-			if (objects.get(i) instanceof Vertex) {
+			if (objects.get(i) instanceof Vertice) {
 				if (!removed.contains(objects.get(i))) {
 					removed.add(objects.get(i));
 				}
@@ -1325,7 +1325,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 		for (int i = 0; i < selected.size(); i++) {
-			if (selected.get(i) instanceof Vertex) {
+			if (selected.get(i) instanceof Vertice) {
 				if (!removed.contains(selected.get(i))) {
 					removed.add(selected.get(i));
 				}
@@ -1339,8 +1339,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 */
 	private void showVertices() {
 		for (int i = 0; i < removed.size(); i++) {
-			if (removed.get(i) instanceof Vertex) {
-				if (controller.getSelectedVerticesList().contains(((Vertex) removed.get(i)))) {
+			if (removed.get(i) instanceof Vertice) {
+				if (controller.getSelectedVerticesList().contains(((Vertice) removed.get(i)))) {
 					if (!selected.contains(removed.get(i))) {
 						selected.add(removed.get(i));
 					}
@@ -1443,8 +1443,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 */
 	private void hideCtrlPts() {
 		for (int i = 0; i < objects.size(); i++) {
-			if (objects.get(i) instanceof Vertex) {
-				if (((Vertex) objects.get(i)).isCtrlVertex()) {
+			if (objects.get(i) instanceof Vertice) {
+				if (((Vertice) objects.get(i)).isCtrlVertex()) {
 					if (!removed.contains(objects.get(i))) {
 						removed.add(objects.get(i));
 					}
@@ -1453,8 +1453,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 		for (int i = 0; i < selected.size(); i++) {
-			if (objects.get(i) instanceof Vertex) {
-				if (((Vertex) selected.get(i)).isCtrlVertex()) {
+			if (objects.get(i) instanceof Vertice) {
+				if (((Vertice) selected.get(i)).isCtrlVertex()) {
 					if (!removed.contains(selected.get(i))) {
 						removed.add(selected.get(i));
 					}
@@ -1469,9 +1469,9 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 */
 	private void showCtrlPts() {
 		for (int i = 0; i < removed.size(); i++) {
-			if (removed.get(i) instanceof Vertex) {
-				if (((Vertex) removed.get(i)).isCtrlVertex()) {
-					if (controller.getSelectedVerticesList().contains(((Vertex) removed.get(i)))) {
+			if (removed.get(i) instanceof Vertice) {
+				if (((Vertice) removed.get(i)).isCtrlVertex()) {
+					if (controller.getSelectedVerticesList().contains(((Vertice) removed.get(i)))) {
 						if (!selected.contains(removed.get(i))) {
 							selected.add(removed.get(i));
 						}

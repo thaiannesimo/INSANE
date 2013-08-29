@@ -47,7 +47,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
@@ -300,9 +300,9 @@ public class DrawBuildUpHoweTrussDialog extends JDialog implements ActionListene
 		double dx = length / sub;
 
 		for (int j = 1; j <= sub; j++) {
-			LinkedList<Vertex> vList = new LinkedList<Vertex>();
+			LinkedList<Vertice> vList = new LinkedList<Vertice>();
 			IPoint3d p1, p2, p3, p4;
-			Vertex a1, a2, a3, a4;
+			Vertice a1, a2, a3, a4;
 
 			if (j <= (sub / 2)) {
 				p1 = new IPoint3d(x + dx * (j - 1), y, z);

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
@@ -336,10 +336,10 @@ public class CrossSectionController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	@Override
-	public Vertex computeBarycenter() {
-			ArrayList<Vertex> vList = new ArrayList<Vertex>();
+	public Vertice computeBarycenter() {
+			ArrayList<Vertice> vList = new ArrayList<Vertice>();
 				for (int i = 0; i < this.model.getAllPointsList().size(); i++) {
-					vList.add(new Vertex("", this.model.getAllPointsList().get(i)));
+					vList.add(new Vertice("", this.model.getAllPointsList().get(i)));
 				}
 		
 			this.setBarycenter(ComputationalGeometry.barycentre(vList));

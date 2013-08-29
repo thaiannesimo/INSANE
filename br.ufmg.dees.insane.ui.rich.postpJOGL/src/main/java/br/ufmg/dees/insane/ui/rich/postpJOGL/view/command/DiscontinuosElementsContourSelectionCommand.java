@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursDiscontinuousElementResultsDialog;
@@ -62,7 +62,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 			this.model = this.parent.getModel();
 			
 			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
-				Vertex v = this.model.getVerticesList().get(i);
+				Vertice v = this.model.getVerticesList().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
 					String key = v.getKeys().get(j);
 					if (v.getValue(key) instanceof Double) {

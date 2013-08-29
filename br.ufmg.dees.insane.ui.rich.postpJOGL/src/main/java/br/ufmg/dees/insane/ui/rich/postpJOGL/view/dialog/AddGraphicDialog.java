@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -103,7 +103,7 @@ public class AddGraphicDialog extends JDialog {
 	private JPanel contentPane;
 	private String[] keysValues;
 	private String[] keysValuesDG;
-	private ArrayList<Vertex> selection = new ArrayList<Vertex>();
+	private ArrayList<Vertice> selection = new ArrayList<Vertice>();
 	private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
@@ -431,7 +431,7 @@ public class AddGraphicDialog extends JDialog {
 		fin = this.intFrame.getPostpModel().getModelList().indexOf(this.intFrame.getPostpModel().getModelList().get(finalStepField.getSelectedIndex()));
 
 		HalfEdgeDataStructure step = new HalfEdgeDataStructure();
-		Vertex pointModel;
+		Vertice pointModel;
 		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 		ISequence sequence = new ISequence();
 
@@ -443,7 +443,7 @@ public class AddGraphicDialog extends JDialog {
 			step = this.postpModel.getModelList().get(i).getModel();
 			// on nodes list
 			if (onNodes.isSelected()) {
-				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVerticesList());
+				Vertice v = step.getVertex(nodeLabelField.getText(), step.getVerticesList());
 				if (v != null) {
 					pointModel = v;
 					IPoint3d seqPoint = new IPoint3d();
@@ -489,9 +489,9 @@ public class AddGraphicDialog extends JDialog {
 				LinkedList<Solid> fList = step.getSolidsList();
 				for (int k = 0; k < fList.size(); k++) {
 					Solid solid = fList.get(k);
-					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
+					LinkedList<Vertice> gaussPoints = (LinkedList<Vertice>) solid.getValue("DegenerationsPoints");
 					for (int m = 0; m < gaussPoints.size(); m++) {
-						Vertex v = gaussPoints.get(m);
+						Vertice v = gaussPoints.get(m);
 						if (v.getId().equals(nid)) {
 							pointModel = v;
 							IPoint3d seqPoint = new IPoint3d();
@@ -983,7 +983,7 @@ public class AddGraphicDialog extends JDialog {
 	 * 
 	 * @return the selection
 	 */
-	public ArrayList<Vertex> getSelection() {
+	public ArrayList<Vertice> getSelection() {
 		return selection;
 	}
 
@@ -992,7 +992,7 @@ public class AddGraphicDialog extends JDialog {
 	 * 
 	 * @param selection the selection to set
 	 */
-	public void setSelection(ArrayList<Vertex> selection) {
+	public void setSelection(ArrayList<Vertice> selection) {
 		this.selection = selection;
 	}
 

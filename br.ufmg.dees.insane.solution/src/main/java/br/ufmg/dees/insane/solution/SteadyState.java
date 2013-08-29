@@ -282,7 +282,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		}
 		return false;
 	}
-	
+
 	/**
 	 * @return the sel
 	 */
