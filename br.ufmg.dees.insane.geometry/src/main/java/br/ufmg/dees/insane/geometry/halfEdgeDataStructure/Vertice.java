@@ -1,0 +1,224 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * This class represents a vertex of a half-edge data structure.
+ * 
+ * @author Samuel Penna, Roque Pitangueira, Carlos Belem.
+ * @since august 2005
+ * @version 30/12/2008
+ */
+public class Vertice implements Serializable {
+
+	/**   */
+	private static final long serialVersionUID = 1L;
+
+	private String id;
+	private IPoint3d coords;
+	private HashMap<String, Object> values;
+	private ArrayList<String> keys;
+	private boolean isCtrlVertex = false;
+	private boolean isNotMovable = false;
+	private ArrayList<String> facesID;
+	
+	/**
+	 * Default Constructor.
+	 */
+	public Vertice() {
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
+		this.facesID = new ArrayList<String>();
+	}
+
+	/**
+	 * The constructor of this class.
+	 * @param id The vertex identification.
+	 * @param coords The coordinates of this vertex.
+	 */
+	public Vertice(String id, Object coords) {
+		this.id = id;
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
+		this.coords = (IPoint3d) coords;
+	}
+	
+	/** 
+	 * Returns a value of this vertex.
+	 * @param key The key of the value.
+	 * @return The vertex value.
+	 */
+	public Object getValue(String key) {
+		return this.values.get(key);
+	}
+
+	/**
+	 * The method set a value at a key of the vertex values.
+	 * @param key The key of the value.
+	 * @param value The value.
+	 */
+	public void setValue(String key, Object value) {
+		if (!this.keys.contains(key)) {
+			this.keys.add(key);
+		}
+		this.values.put(key, value);
+	}
+
+	/**
+	 * @return Returns the id.
+	 */
+	public String getId() {
+		return id;
+	}
+
+	/**
+	 * @param id The id to set.
+	 */
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	/**
+	 * Returns true if the node has the point values for the key.
+	 * 
+	 * @param key The key of the point values.
+	 * @return True if the node has the point values for the key.
+	 */
+	public boolean valuesContainsKey(String key) {
+		return this.values.containsKey(key);
+	}
+
+	/**
+	 * The method return the values.
+	 * 
+	 * @return Returns The values.
+	 */
+	public HashMap<String, Object> getValues() {
+		return this.values;
+	}
+
+	/**
+	 * The method return the coords.
+	 * 
+	 * @return Returns The coords.
+	 */
+	public IPoint3d getCoords() {
+		return coords;
+	}
+
+	/**
+	 * The method set the field coords from the parameter coords.
+	 * 
+	 * @param coords The coords to set.
+	 */
+	public void setCoords(IPoint3d coords) {
+		this.coords = coords;
+	}
+
+	/**
+	 * The method set the field coords from the parameter coords.
+	 * 
+	 * @param coords The coords to set.
+	 */
+	public void setCoords(double[] coords) {
+		this.coords = new IPoint3d(coords);
+	}
+
+	/**
+	 * Returns the keys of this vertex.
+	 * @return The keys of this vertex.
+	 */
+	public ArrayList<String> getKeys() {
+		return keys;
+	}
+
+	/**
+	 * @param keys The keys to set.
+	 */
+	public void setKeys(ArrayList<String> keys) {
+		this.keys = keys;
+	}
+
+	/**
+	 * @param values The values of this vertex.
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
+	}
+
+	/**
+	 * Return the isCtrlVertex.
+	 * @return the isCtrlVertex
+	 */
+	public boolean isCtrlVertex() {
+		return isCtrlVertex;
+	}
+
+	/**
+	 * @param isCtrlVertex the isCtrlVertex to set
+	 */
+	public void setCtrlVertex(boolean isCtrlVertex) {
+		this.isCtrlVertex = isCtrlVertex;
+	}
+
+	/**
+	 * Return the isNotMovable.
+	 * @return the isNotMovable
+	 */
+	public boolean isNotMovable() {
+		return isNotMovable;
+	}
+
+	/**
+	 * @param isNotMovable the isNotMovable to set
+	 */
+	public void setNotMovable(boolean isNotMovable) {
+		this.isNotMovable = isNotMovable;
+	}
+
+	/**
+	 * Return the ArrayList<String>.
+	 * @return the facesID the ArrayList<String>.
+	 */
+	public ArrayList<String> getFacesID() {
+		return facesID;
+	}
+
+	/**
+	 * Set the ArrayList<String> to facesID.
+	 * @param facesID the facesID to set
+	 */
+	public void setFacesID(ArrayList<String> facesID) {
+		this.facesID = facesID;
+	}
+
+}
