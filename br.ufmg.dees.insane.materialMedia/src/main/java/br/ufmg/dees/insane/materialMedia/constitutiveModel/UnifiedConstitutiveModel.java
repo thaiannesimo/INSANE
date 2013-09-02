@@ -295,7 +295,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	 * @param constModel the label of the constitutive model.
 	 * @return the filter.
 	 */
-	public UnifiedConstitutiveModelFilter createFilter(String constModel) {
+	public UnifiedConstitutiveModelFilter createFilter(String constModel, String anlModel) {
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		// SLFMM: Single Loading Function Microplane Model
@@ -396,7 +396,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
 			filter = new MLFOCMReissnerMindlinPlateFilter();
 			return filter;
-		} else if (constModel.equals("MLFICM_Volumetric_Damage_KirchhoffPlateelse")) {
+		} else if (constModel.equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
 			filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
 			return filter;
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {

@@ -71,6 +71,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 
 	/** The material of this Degeneration. */
 	private Material material;
+	
+	public static final String ANALYSIS_MODEL = "ANALYSIS_MODEL";
 
 	/** {@inheritDoc} */
 	public Material getMaterial() {
@@ -254,6 +256,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		Representation repr = this.getRepresentation();
 		repr.setConstitutiveVariables(new HashMap<Object, Object>(3));
 		repr.setPreviousVariables(new HashMap<Object, Object>(3));
+		repr.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
 		repr.getConstitutiveVariables().put(Degeneration.DAMAGE_VALUES, new IVector(1));

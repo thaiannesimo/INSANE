@@ -400,6 +400,31 @@ public abstract class AnalysisModel implements Serializable {
 	public abstract boolean containsDOFlabel(String d);
 
 	// Methods for invariants
+	
+	/**
+	 * Returns the bulk modulus.
+	 * 
+	 * @param e elastic modulus
+	 * @param v Poisson
+	 * @return bulk modulus
+	 */
+	public double getBulkModulus(double e, double v) {
+		double k = e / (3.0 * (1.0 - 2.0 * v));
+		return k;
+	}
+	
+	/**
+	 * Returns the IVector containing dual internal variables of the point.
+	 * 
+	 * @param s The IVector containing dual internal variables of the point.
+	 * @return The IVector containing deviatoric dual internal variables of the
+	 *         point.
+	 */
+	public double getShearModulus(double e, double v) {
+		double g = e / (2.0 * (1.0 + v));
+		return g;
+	}
+	
 	/**
 	 * Returns the second invariant of deviatoric stress of a given stress tensor.
 	 * 

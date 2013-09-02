@@ -29,8 +29,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
+import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.VDSplitEqvStrain;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -243,11 +245,22 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		// Parcel Volumetric
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
+		AnalysisModel anl = (AnalysisModel)cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		
+		double kMIC = 0.0;
+		double gMIC = anl.getShearModulus(e, v);
+		
+		if(anl instanceof PlaneStress){
+			kMIC = anl.getBulkModulus(e, v);
+		} else {
+			kMIC = anl.getBulkModulus(e, v);
+		}
+		
 		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolFourthOrderInternalVariableOperator();
 		Tensor aux0 = productVol.ijklSCALE(kMIC);
 		// Parcel Deviatoric
-		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
 		Tensor aux1 = (dev.pijDOTpkl(dev)).ijklSCALE(2.0 * gMIC);
 		// Product between Parcels Volumetric and Deviatoric

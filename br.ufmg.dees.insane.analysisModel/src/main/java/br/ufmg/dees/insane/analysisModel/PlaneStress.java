@@ -392,6 +392,18 @@ public class PlaneStress extends Plane implements Serializable {
 		return deviatoric;
 	}
 
+	
+	/**
+	 * Returns the bulk modulus.
+	 * @param e elastic modulus
+	 * @param v Poisson
+	 * @return bulk modulus
+	 */
+	public double getBulkModulus(double e, double v) {
+		double k = e / (3.0 * (1.0 - v));
+		return k;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getJ2(IVector s) {
