@@ -30,9 +30,6 @@ import java.text.DecimalFormat;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -55,7 +52,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A test of the equivalence of integrations.
  * @author Rodrigo Peixoto
  * @since May 2013 */
-@Ignore
 public class BemTriangularCellsIntegrationTest extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -544,12 +540,13 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 		kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
 		BemIntegrator rTQ = new BemRegularIntegrator();
+		BemIntegrator rTT = new BemRegularTriangularElementsIntegrator();
 
-		rTQ.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0, problemDriver.getFundamentalSolution());
-		rTQ.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0, problemDriver.getFundamentalSolution());
+		rTT.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0, problemDriver.getFundamentalSolution());
+		rTT.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0, problemDriver.getFundamentalSolution());
 		rTQ.integrate(coefficientsMap, "sijkCoeffElemQ", kernelToIntegrateSijk, eQ1, n0, problemDriver.getFundamentalSolution());
-		rTQ.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0, problemDriver.getFundamentalSolution());
-		rTQ.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0, problemDriver.getFundamentalSolution());
+		rTT.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0, problemDriver.getFundamentalSolution());
+		rTT.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0, problemDriver.getFundamentalSolution());
 		rTQ.integrate(coefficientsMap, "sijklCoeffElemQ", kernelToIntegrateSijkl, eQ1, n0, problemDriver.getFundamentalSolution());
 
 		IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
@@ -656,7 +653,8 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 		// -------------------------------------------
 
 		compareTwoVectors(uQ, uT, 1e-4, print2);
-		compareTwoVectors(eQ, eT, 1e-4, print2);
+		compareTwoVectors(eQ, eT, 1e-3, print2);
+
 	}
 
 	/** Verify two matrices with an error margin.

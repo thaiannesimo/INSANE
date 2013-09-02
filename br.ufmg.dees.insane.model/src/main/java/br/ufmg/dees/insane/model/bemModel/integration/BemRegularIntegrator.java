@@ -56,7 +56,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 
-		integrate(coefficientsMap, integrations, e, cp, 20, fs);
+		integrate(coefficientsMap, integrations, e, cp, 12, fs);
 
 
 	}

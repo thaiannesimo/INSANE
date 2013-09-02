@@ -29,9 +29,6 @@ package br.ufmg.dees.insane.assembler;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemSolidElasticity;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -64,7 +61,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test of the class BemAssembler.
  * @author Filipe Emanuel
  * @since April 2012 */
-@Ignore
 public class BEM3DElasticLinearElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
