@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -162,13 +162,13 @@ public class LayersComposer implements Composable {
 						isLine = true;
 					}
 
-					LinkedList<Vertice> verticesList = this.layersMesh.getVertices(layer);
+					LinkedList<Vertex> verticesList = this.layersMesh.getVertices(layer);
 					if (!layerVisualizable.getInvisibleList().contains(layer)) {
 						if (!isLine) {
 							if (verticesList.size() > 1) {
-								Vertice v1 = verticesList.get(0);
-								Vertice v2 = verticesList.get(1);
-								Vertice v3 = verticesList.get(verticesList.size() - 1);
+								Vertex v1 = verticesList.get(0);
+								Vertex v2 = verticesList.get(1);
+								Vertex v3 = verticesList.get(verticesList.size() - 1);
 								double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 								FaceDraw draw = new FaceDraw(verticesList, this.view, layer);
 								draw.setNormal(normal);
@@ -190,7 +190,7 @@ public class LayersComposer implements Composable {
 								this.facesDraw2.add(line);
 							}
 							for (int j = 0; j < verticesList.size(); j++) {
-								Vertice v = verticesList.get(j);
+								Vertex v = verticesList.get(j);
 								MarkDraw draw = new MarkDraw(v.getCoords(), 0.15, 0.15, MarkDraw.TIMES, view, v);
 								draw.setSize(5.0);
 								draw.setColor(new Color(255, 0, 0));
@@ -212,7 +212,7 @@ public class LayersComposer implements Composable {
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
-				LinkedList<Vertice> verticesList = this.layersMesh.getVertices(face);
+				LinkedList<Vertex> verticesList = this.layersMesh.getVertices(face);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
 			}
@@ -255,7 +255,7 @@ public class LayersComposer implements Composable {
 				fD.setColor(layerVisualizable.getColor());
 			}
 
-			LinkedList<Vertice> faceVList = fD.getVerticesList();
+			LinkedList<Vertex> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
 
@@ -411,7 +411,7 @@ public class LayersComposer implements Composable {
 	 * @return the coordinates.
 	 */
 	public double[] center(Face f) {
-		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		verticesList = this.layersMesh.getVertices(f);
 		double x = 0;
 		double y = 0;

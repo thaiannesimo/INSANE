@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.SpringDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -54,7 +54,7 @@ public class SpringsComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<SpringDraw> springsDraw = new ArrayList<SpringDraw>();
 	public static final String SPRINGS_COMPOSER = "SPRINGS_COMPOSER";
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private AttributesViewState meshViewState;
 	private SpringsVisualizable springsVisualizable;
@@ -111,9 +111,9 @@ public class SpringsComposer implements Composable {
 //		}
 		
 		springsDraw = new ArrayList<SpringDraw>();
-		Vertice vertex = new Vertice();
+		Vertex vertex = new Vertex();
 
-		Iterator<Vertice> itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			//if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {

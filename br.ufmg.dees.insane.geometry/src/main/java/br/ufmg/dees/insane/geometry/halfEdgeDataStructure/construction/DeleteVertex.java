@@ -33,7 +33,7 @@ import java.util.List;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class delete a vertex, face and solid.
@@ -65,7 +65,7 @@ public class DeleteVertex {
 	 * Removes the vertex from the Planar Subdivision.
 	 * @param v The Vertex
 	 */
-	public void removeVertex(Vertice v) {
+	public void removeVertex(Vertex v) {
 		this.verifyEdgesToRemove(v);
 		this.verifyFacesToRemove(v);
 		objectsRemoved.add(v);
@@ -76,7 +76,7 @@ public class DeleteVertex {
 	 * Verify if any edge contains the vertex and remove it.
 	 * @param v The Vertex
 	 */
-	private void verifyEdgesToRemove(Vertice v) {
+	private void verifyEdgesToRemove(Vertex v) {
 		LinkedList<Edge> edgesList = dataStructure.getEdges(v);
 		for (int i = 0; i < edgesList.size(); i++) {
 			Edge edge = edgesList.get(i);
@@ -94,12 +94,12 @@ public class DeleteVertex {
 	 * Verify if some face contains the vertex and remove it.
 	 * @param v The Vertex
 	 */
-	private void verifyFacesToRemove(Vertice v) {
+	private void verifyFacesToRemove(Vertex v) {
 		Face face;
 		List<Face> listFace = dataStructure.getFacesList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
-			LinkedList<Vertice> vertexFace = dataStructure.getVertices(face);
+			LinkedList<Vertex> vertexFace = dataStructure.getVertices(face);
 			if (vertexFace.contains(v)) {
 				objectsRemoved.add(face);
 				facesToRemove.add(face);

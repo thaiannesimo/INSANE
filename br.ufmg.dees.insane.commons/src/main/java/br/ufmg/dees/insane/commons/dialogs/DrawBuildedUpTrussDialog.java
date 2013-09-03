@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -124,12 +124,12 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 
 	private String basePointID;
 	private IPoint3d basePointCoords;
-	private Vertice v1;
+	private Vertex v1;
 	private IPoint3d finalPointCoords;
-	private ArrayList<Vertice> vWidthList = new ArrayList<Vertice>();
-	private ArrayList<Vertice> vHeightList = new ArrayList<Vertice>();
+	private ArrayList<Vertex> vWidthList = new ArrayList<Vertex>();
+	private ArrayList<Vertex> vHeightList = new ArrayList<Vertex>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
-	private ArrayList<Vertice> eVertex = new ArrayList<Vertice>();
+	private ArrayList<Vertex> eVertex = new ArrayList<Vertex>();
 
 	/**
 	 * The Constructor method for this class.
@@ -337,14 +337,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -375,14 +375,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -411,14 +411,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -449,14 +449,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -495,14 +495,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -537,13 +537,13 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -596,14 +596,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -634,14 +634,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -669,14 +669,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
-										Vertice vHeight = makeVertex(pointHeight);
+										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
 										makeEdges(vWidth, vHeight);
 										if (vHeightList.size() > 1) {
@@ -707,14 +707,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -753,14 +753,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
 
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -795,13 +795,13 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 							for (int i = 0; i <= (panelNumber); i++) {
 
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vWidth = makeVertex(finalPointCoords);
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
 								if (i > 0) {
 									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
 									if (i < panelNumber) {
-										Vertice vHeight;
+										Vertex vHeight;
 										if (i <= panelNumber / 2) {
 											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
@@ -1111,7 +1111,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 	 * @param v1 Vertex
 	 * @param v2 Vertex
 	 */
-	private void makeEdges(Vertice v1, Vertice v2) {
+	private void makeEdges(Vertex v1, Vertex v2) {
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
@@ -1134,10 +1134,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 	 * @param p IPoint3d
 	 * @return vertex
 	 */
-	private Vertice makeVertex(IPoint3d p) {
+	private Vertex makeVertex(IPoint3d p) {
 
 		IPoint3d point = p;
-		Vertice v;
+		Vertex v;
 
 		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
@@ -1196,8 +1196,8 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 		basePointCoords = null;
 		finalPointCoords = null;
 		v1 = null;
-		vWidthList = new ArrayList<Vertice>();
-		vHeightList = new ArrayList<Vertice>();
+		vWidthList = new ArrayList<Vertex>();
+		vHeightList = new ArrayList<Vertex>();
 
 		eList = new ArrayList<Edge>();
 	}
@@ -1212,14 +1212,14 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 	/**
 	 * @return array.
 	 */
-	public ArrayList<Vertice> getvWidthList() {
+	public ArrayList<Vertex> getvWidthList() {
 		return vWidthList;
 	}
 
 	/**
 	 * @param vWidthList array.
 	 */
-	public void setvWidthList(ArrayList<Vertice> vWidthList) {
+	public void setvWidthList(ArrayList<Vertex> vWidthList) {
 		this.vWidthList = vWidthList;
 	}
 

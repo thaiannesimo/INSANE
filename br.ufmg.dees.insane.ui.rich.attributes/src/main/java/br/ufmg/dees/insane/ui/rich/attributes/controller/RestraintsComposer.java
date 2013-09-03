@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.RestraintsDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -55,7 +55,7 @@ public class RestraintsComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<Draw> restraintsDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private RestraintsVisualizable restraintsVisualizable;
 
@@ -98,9 +98,9 @@ public class RestraintsComposer implements Composable {
 	 */
 	private void restraintsCompose() {
 		restraintsDraw = new ArrayList<Draw>();
-		Vertice vertex = new Vertice();
+		Vertex vertex = new Vertex();
 
-		Iterator<Vertice> itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			if (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {

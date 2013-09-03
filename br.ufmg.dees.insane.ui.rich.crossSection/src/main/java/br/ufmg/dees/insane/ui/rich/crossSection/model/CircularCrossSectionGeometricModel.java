@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.model;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -74,7 +74,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
 		opMV.addVertex(start);
 		
 		Circle curve = new Circle(p, start);
-		Vertice vertex = this.getDataStructure().getVerticesList().getLast();
+		Vertex vertex = this.getDataStructure().getVerticesList().getLast();
 		
 		ConstructEdge opME = new ConstructEdge(this.getDataStructure());
 		opME.addEdge(vertex, vertex, curve);

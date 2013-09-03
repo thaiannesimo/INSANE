@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -72,10 +72,10 @@ public class ShowSelectionCommand implements Command {
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();
-			if (obj instanceof Vertice) {
+			if (obj instanceof Vertex) {
 				state.getVertexVisualizable().getInvisibleList().add(obj);
 				if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().contains(obj)) {
-					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertice) obj);
+					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertex) obj);
 				}
 			}
 			if (obj instanceof Face) {

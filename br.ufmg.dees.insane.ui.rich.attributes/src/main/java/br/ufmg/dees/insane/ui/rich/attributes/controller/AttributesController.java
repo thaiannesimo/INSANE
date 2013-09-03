@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertexFace;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -65,7 +65,7 @@ public class AttributesController extends ControllerJOGL {
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
 	private InternalInterfaceAttributes intFrame;
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	
 //	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
 //	private String						visibleLoadCombination = "";
@@ -191,7 +191,7 @@ public class AttributesController extends ControllerJOGL {
 			while (itrPt.hasNext()) {
 				PointDraw pd = (PointDraw) itrPt.next();
 				if (pd.isSelected()) {
-					Vertice vert = (Vertice) pd.getRepresents();
+					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
 					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
 					opKVF.removeVertex(vert);
@@ -306,7 +306,7 @@ public class AttributesController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public Vertice computeBarycenter() {
+	public Vertex computeBarycenter() {
 		this.setBarycenter(ComputationalGeometry.barycentre(this.getDataStructure().getVerticesList()));
 		return this.getBarycenter();
 	}

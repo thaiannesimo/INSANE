@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.TensorResultsNodalsDialog;
@@ -62,7 +62,7 @@ public class EigenvaluesNodalsCommand implements Command {
 			this.model = parent.getModel();
 			this.postpModel = parent.getPostpModel();
 			for (int i = 0; i < this.model.getVerticesList().size(); i++) {
-				Vertice p = this.model.getVerticesList().get(i);
+				Vertex p = this.model.getVerticesList().get(i);
 				for (int j = 0; j < p.getKeys().size(); j++) {
 					String key = (p).getKeys().get(j);
 					if (p.getValue(key) instanceof Double) {

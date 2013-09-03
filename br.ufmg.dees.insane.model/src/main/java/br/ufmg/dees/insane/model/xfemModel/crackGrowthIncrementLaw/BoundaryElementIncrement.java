@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrinc
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertice;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
@@ -219,8 +219,8 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 						double y = newCrackTip.getY() + y1;
 						IPoint3d auxCrackTip = new IPoint3d(x,y);
 	
-						Vertex updatedTip = (Vertex) cTip.getMyGeometry();
-						Vertex updTip = new Vertex();
+						Vertice updatedTip = (Vertice) cTip.getMyGeometry();
+						Vertice updTip = new Vertice();
 						updTip.setCoordinates(auxCrackTip.getX(),auxCrackTip.getY());
 						updTip.setLabel(updatedTip.getLabel());
 						updTip.setMyGeoDescription(updatedTip.getMyGeoDescription());
@@ -235,7 +235,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		}
 		else{
 			//Tests if crack tip intersects element edge or is on node
-			Vertex auxTip1 = cTip.getTip();
+			Vertice auxTip1 = cTip.getTip();
 			List<IPoint3d> pts = new ArrayList<IPoint3d>();
 			List<ElementNode> nodesList = tipElement.getIncidence();
 			ListIterator<ElementNode> nodes = nodesList.listIterator();
@@ -287,7 +287,7 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 				boolean found = false;
 				while(intersects2.hasNext() && !found){
 					IPoint3d intersecPoint2 = (IPoint3d) intersects2.next();
-					Vertex v = new Vertex();
+					Vertice v = new Vertice();
 					v.setCoordinates(intersecPoint2.getX(), intersecPoint2.getY());
 					nodes = nodesList.listIterator();
 					while(nodes.hasNext()){
@@ -307,8 +307,8 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 							cTip.setOnNode(true);
 							found = true;
 							
-							Vertex updatedTip = (Vertex) cTip.getMyGeometry();
-							Vertex updTip = new Vertex();
+							Vertice updatedTip = (Vertice) cTip.getMyGeometry();
+							Vertice updTip = new Vertice();
 							updTip.setCoordinates(newCrackTip.getX(),newCrackTip.getY());
 							updTip.setLabel(updatedTip.getLabel());
 							updTip.setMyGeoDescription(updatedTip.getMyGeoDescription());
@@ -327,8 +327,8 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 					cTip.setOnNode(false);
 					cTip.setOnElementEdge(true);
 					
-					Vertex updatedTip = (Vertex) cTip.getMyGeometry();
-					Vertex updTip = new Vertex();
+					Vertice updatedTip = (Vertice) cTip.getMyGeometry();
+					Vertice updTip = new Vertice();
 					updTip.setCoordinates(newCrackTip.getX(),newCrackTip.getY());
 					updTip.setLabel(updatedTip.getLabel());
 					updTip.setMyGeoDescription(updatedTip.getMyGeoDescription());
@@ -419,8 +419,8 @@ public class BoundaryElementIncrement extends CrackGrowthIncrementLaw {
 		double y = newCrackTip.getY() + y1;
 		IPoint3d auxCrackTip = new IPoint3d(x,y);
 
-		Vertex updatedTip = (Vertex) cTip.getMyGeometry();
-		Vertex updTip = new Vertex();
+		Vertice updatedTip = (Vertice) cTip.getMyGeometry();
+		Vertice updTip = new Vertice();
 		updTip.setCoordinates(auxCrackTip.getX(),auxCrackTip.getY());
 		updTip.setLabel(updatedTip.getLabel());
 		updTip.setMyGeoDescription(updatedTip.getMyGeoDescription());

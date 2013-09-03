@@ -31,7 +31,7 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -67,7 +67,7 @@ public class HideSelectionCommand implements Command {
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();
-			if (obj instanceof Vertice) {
+			if (obj instanceof Vertex) {
 				if (!state.getVertexVisualizable().getInvisibleList().contains(obj)) {
 					state.getVertexVisualizable().getInvisibleList().add(obj);
 				}

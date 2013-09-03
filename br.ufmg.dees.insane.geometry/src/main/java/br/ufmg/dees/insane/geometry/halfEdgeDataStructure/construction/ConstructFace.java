@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -74,11 +74,11 @@ public class ConstructFace {
 	 * Creates a list of half-edges using vertices.
 	 * @param vList the list of vertices
 	 */
-	public void addFaceByVertices(LinkedList<Vertice> vList) {
+	public void addFaceByVertices(LinkedList<Vertex> vList) {
 		if (vList.size() > 2) {
 			ArrayList<Edge> edgesList = new ArrayList<Edge>();
-			Vertice v1;
-			Vertice v2;
+			Vertex v1;
+			Vertex v2;
 
 			for (int i = 0; i < (vList.size() - 1); i++) {
 				v1 = vList.get(i);
@@ -100,8 +100,8 @@ public class ConstructFace {
 				
 			}
 			
-			Vertice vF = vList.getFirst();
-			Vertice vL = vList.getLast();
+			Vertex vF = vList.getFirst();
+			Vertex vL = vList.getLast();
 			
 			if ((vF != vL) && (vF != null) && (vL != null)) {
 				ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -136,15 +136,15 @@ public class ConstructFace {
 		for (int a = 0; a < (np - 1); a++) {
 			IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
 			IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-			Vertice v1 = new Vertice("", coord1);
-			Vertice v2 = new Vertice("", coord2);
+			Vertex v1 = new Vertex("", coord1);
+			Vertex v2 = new Vertex("", coord2);
 			Edge aux = new Edge(v1, v2);
 			circleEdgesList.add(aux);
 		}
 		IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
 		IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-		Vertice v1 = new Vertice("", coord1);
-		Vertice v2 = new Vertice("", coord2);
+		Vertex v1 = new Vertex("", coord1);
+		Vertex v2 = new Vertex("", coord2);
 		Edge aux = new Edge(v1, v2);
 		circleEdgesList.add(aux);
 		

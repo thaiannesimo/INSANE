@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -92,8 +92,8 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 
-	private ArrayList<Vertice> vList;
-	private ArrayList<Vertice> vCtrlList = new ArrayList<Vertice>();
+	private ArrayList<Vertex> vList;
+	private ArrayList<Vertex> vCtrlList = new ArrayList<Vertex>();
 
 	/**
 	 * The Constructor method for this class.
@@ -214,7 +214,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 						for (int i = 0; i < vList.size(); i++) {
 
-							Vertice prov = vList.get(i);
+							Vertex prov = vList.get(i);
 
 							double x = vList.get(i).getCoords().getX() + deltaX;
 							double y = vList.get(i).getCoords().getY() + deltaY;
@@ -558,8 +558,8 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 									// int a =
 									// dataStructure.getEdgesArray(vList.get(i)).size();
 
-									Vertice test1 = dataStructure.getEdges(vList.get(i)).get(j).getVStart();
-									Vertice test2 = dataStructure.getEdges(vList.get(i)).get(j).getVEnd();
+									Vertex test1 = dataStructure.getEdges(vList.get(i)).get(j).getVStart();
+									Vertex test2 = dataStructure.getEdges(vList.get(i)).get(j).getVEnd();
 
 									if (test1 == vList.get(i)) {
 										vStartEdges.add(dataStructure.getEdges(vList.get(i)).get(j));

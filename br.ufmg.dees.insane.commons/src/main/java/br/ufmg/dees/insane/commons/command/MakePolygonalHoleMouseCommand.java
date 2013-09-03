@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -61,8 +61,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	private IPoint3d point;
 	private Face faceOriginal;
 	private int clicks = 0;
-	private LinkedList<Vertice> vList;
-	private Vertice newP;
+	private LinkedList<Vertex> vList;
+	private Vertex newP;
 
 	/**
 	 * Default constructor.
@@ -76,7 +76,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1"));
-		vList = new LinkedList<Vertice>();
+		vList = new LinkedList<Vertex>();
 	}
 
 	/**
@@ -242,7 +242,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
 	 * 
 	 * @return the vList
 	 */
-	public LinkedList<Vertice> getVList() {
+	public LinkedList<Vertex> getVList() {
 		return vList;
 	}
 

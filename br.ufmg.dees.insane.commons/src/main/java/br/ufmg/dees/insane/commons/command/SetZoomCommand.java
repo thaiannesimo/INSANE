@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -74,12 +74,12 @@ public class SetZoomCommand implements Command {
 			double heigth = Math.abs(point.getY() - po.getY());
 			
 			IPoint3d fin = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getZoomCoord();
-			ArrayList<Vertice> vList = new ArrayList<Vertice>();
+			ArrayList<Vertex> vList = new ArrayList<Vertex>();
 			
-			Vertice p1 = new Vertice("", po);
-			Vertice p2 = new Vertice("", new IPoint3d(fin.getX(), po.getY(), 0.0));
-			Vertice p3 = new Vertice("", new IPoint3d(fin));
-			Vertice p4 = new Vertice("", new IPoint3d(po.getX(), fin.getY(), 0.0));
+			Vertex p1 = new Vertex("", po);
+			Vertex p2 = new Vertex("", new IPoint3d(fin.getX(), po.getY(), 0.0));
+			Vertex p3 = new Vertex("", new IPoint3d(fin));
+			Vertex p4 = new Vertex("", new IPoint3d(po.getX(), fin.getY(), 0.0));
 			
 			vList.add(p1);
 			vList.add(p2);

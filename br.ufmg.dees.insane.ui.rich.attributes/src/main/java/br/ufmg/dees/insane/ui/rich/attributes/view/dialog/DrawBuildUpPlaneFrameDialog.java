@@ -47,7 +47,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
@@ -95,7 +95,7 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 	private ResourceBundle bundle;
 
 	private IPoint3d vCoords;
-	private Vertice v;
+	private Vertex v;
 	private double x;
 	private double y;
 	private double z;
@@ -348,10 +348,10 @@ public class DrawBuildUpPlaneFrameDialog extends JDialog implements ActionListen
 				for (int j = 1; j <= subHorizontal; j++) {
 
 					// Creates the vertices of the rectangles
-					LinkedList<Vertice> vList = new LinkedList<Vertice>();
+					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
-					Vertice a1, a2, a3, a4;
+					Vertex a1, a2, a3, a4;
 
 					p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
 					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);

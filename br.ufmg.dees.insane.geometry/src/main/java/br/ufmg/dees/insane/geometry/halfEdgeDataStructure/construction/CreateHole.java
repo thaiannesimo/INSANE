@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 
 /**
@@ -96,7 +96,7 @@ public class CreateHole {
 	 * @param faceOriginal the original face
 	 * @param vList the list of vertices
 	 */
-	public void makeHoleByVertices(Face faceOriginal, LinkedList<Vertice> vList) {
+	public void makeHoleByVertices(Face faceOriginal, LinkedList<Vertex> vList) {
 		if (vList.size() > 2) {
 			
 			ConstructFace opMF = new ConstructFace(dataStructure);

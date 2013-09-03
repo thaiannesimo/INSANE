@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -537,7 +537,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 
 		// creating the nodes
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			Vertice vertex = dataStructure.getVerticesList().get(i);
+			Vertex vertex = dataStructure.getVerticesList().get(i);
 			Node node = new Node();
 
 			node.setLabel(vertex.getId());

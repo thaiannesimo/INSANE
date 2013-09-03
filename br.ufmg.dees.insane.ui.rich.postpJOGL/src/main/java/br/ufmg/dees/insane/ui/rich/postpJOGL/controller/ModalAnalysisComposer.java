@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -56,7 +56,7 @@ public class ModalAnalysisComposer implements Composable {
 	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 	private LinkedList<Edge> edges;
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	// private PostpViewState postpViewState;
 
 	private MeshVisualizable meshVisualizable;
@@ -102,7 +102,7 @@ public class ModalAnalysisComposer implements Composable {
 		verticesStateDraw = new ArrayList<Draw>();
 		IMatrix m = view.getViewStateJOGL().getGeoTransform().getMatrix();
 		for (int i = 0; i < this.vertices.size(); i++) {
-			Vertice vertex = this.vertices.get(i);
+			Vertex vertex = this.vertices.get(i);
 
 			if ((Double) vertex.getValue(keyX) == null) {
 				vertex.setValue(keyX, new Double(0));
@@ -143,8 +143,8 @@ public class ModalAnalysisComposer implements Composable {
 		edgesOnMeshStateDraw = new ArrayList<Draw>();
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
-			Vertice v1 = edge.getVStart();
-			Vertice v2 = edge.getVEnd();
+			Vertex v1 = edge.getVStart();
+			Vertex v2 = edge.getVEnd();
 
 			if (v1.getValue(keyX) == null) {
 				v1.setValue(keyX, new Double(0));

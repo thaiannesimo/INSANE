@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PreDisplacementDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -54,7 +54,7 @@ public class PreDiscplacementsComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<PreDisplacementDraw> preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
 	public static final String PREDISPLACEMENTS_COMPOSER = "PREDISPLACEMENTS_COMPOSER";
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private AttributesViewState meshViewState;
 	private PreDisplacementsVisualizable preDisplacementsVisualizable;
@@ -110,9 +110,9 @@ public class PreDiscplacementsComposer implements Composable {
 //			viewState = attributesViewState;
 //		}		
 		preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
-		Vertice vertex = new Vertice();
+		Vertex vertex = new Vertex();
 
-		Iterator<Vertice> itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
 			//if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {

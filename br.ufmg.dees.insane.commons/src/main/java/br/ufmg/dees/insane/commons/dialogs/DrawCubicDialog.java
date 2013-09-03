@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
@@ -144,16 +144,16 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 	private String vStartID;
 	private IPoint3d vStartCoords;
-	private Vertice vStart;
+	private Vertex vStart;
 	private String vEndID;
 	private IPoint3d vEndCoords;
-	private Vertice vEnd;
+	private Vertex vEnd;
 	private String vControl1ID;
 	private IPoint3d vControl1Coords;
-	private Vertice vControl1;
+	private Vertex vControl1;
 	private String vControl2ID;
 	private IPoint3d vControl2Coords;
-	private Vertice vControl2;
+	private Vertex vControl2;
 	private boolean hasFaces;
 
 	/**

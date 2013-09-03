@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -54,10 +54,10 @@ public class DrawCubicMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertice start;
-	private Vertice control1;
-	private Vertice control2;
-	private Vertice end;
+	private Vertex start;
+	private Vertex control1;
+	private Vertex control2;
+	private Vertex end;
 	private int clicks = 0;
 
 	/**

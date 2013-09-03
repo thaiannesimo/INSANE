@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -70,7 +70,7 @@ public class ShowRestoreSelectionCommand implements Command {
 		state.getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
 		state.getDegenerationVisualizable().setInvisibleList(new ArrayList<Object>());
 		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setSelections(new ArrayList<Object>());
-		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleVerticesList(new ArrayList<Vertice>());
+		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleVerticesList(new ArrayList<Vertex>());
 		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleFacesList(new ArrayList<Face>());
 		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleEdgesList(new ArrayList<Edge>());
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();

@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -372,7 +372,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);
-			((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertice("", new IPoint3d(limits[0], limits[1], limits[2])));
+			((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();

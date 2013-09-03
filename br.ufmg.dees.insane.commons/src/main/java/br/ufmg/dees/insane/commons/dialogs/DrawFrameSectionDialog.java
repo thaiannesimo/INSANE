@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -582,14 +582,14 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 			for (int j = 1; j <= subHor2; j++) {
 
 				// Creates the vertices.
-				LinkedList<Vertice> vList = new LinkedList<Vertice>();
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				ConstructEdge opME = new ConstructEdge(dataStructure);
 				IPoint3d p1 = new IPoint3d();
 				IPoint3d p2 = new IPoint3d();
 				IPoint3d p3 = new IPoint3d();
 				IPoint3d p4 = new IPoint3d();
-				Vertice a1, a2, a3, a4;
+				Vertex a1, a2, a3, a4;
 
 				if (xyPlane) {
 					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), z1);

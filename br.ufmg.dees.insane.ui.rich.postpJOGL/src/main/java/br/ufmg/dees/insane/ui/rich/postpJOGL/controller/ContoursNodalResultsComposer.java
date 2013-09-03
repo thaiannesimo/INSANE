@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
@@ -223,7 +223,7 @@ public class ContoursNodalResultsComposer implements Composable {
 								value = this.scaleColorsState.getSpecifiedMin();
 							}
 						}
-						Vertice v = he.getVertex();
+						Vertex v = he.getVertex();
 						IPoint3d p = v.getCoords();
 						calc.addVertex(p, value);
 					} 
@@ -440,7 +440,7 @@ public class ContoursNodalResultsComposer implements Composable {
 							value = this.scaleColorsState.getSpecifiedMin();
 						}
 					}
-					Vertice v = he.getVertex();
+					Vertex v = he.getVertex();
 					
 					if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
 						v.setValue(meshvisualizable.getXKey(), new Double(0));
@@ -564,7 +564,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = loop.getHalfEdgeList().get(j);
-				Vertice v = he.getVertex();
+				Vertex v = he.getVertex();
 				if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
 					v.setValue(meshvisualizable.getXKey(), new Double(0));
 				}
@@ -733,7 +733,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	 */
 	private double findMaxNodeValue() {
 		double vMax = 0.0;
-		Vertice v = null;
+		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
 			v = this.modelFemMesh.getVerticesList().get(i);
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
@@ -775,7 +775,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	 */
 	private double findMinNodeValue() {
 		double vMin = 0.0;
-		Vertice v = null;
+		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
 			v = this.modelFemMesh.getVerticesList().get(i);
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
@@ -935,7 +935,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		for (int j = 0; j < postp.getModelList().size(); j++) {
 			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVerticesList().size(); i++) {
-				Vertice v = (he.getVerticesList().get(i));
+				Vertex v = (he.getVerticesList().get(i));
 				if (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v)) {
 					double aux = 0.0;
 					if (v.valuesContainsKey(key)) {
@@ -968,7 +968,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		for (int j = 0; j < postp.getModelList().size(); j++) {
 			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVerticesList().size(); i++) {
-				Vertice v = (he.getVerticesList().get(i));
+				Vertex v = (he.getVerticesList().get(i));
 				if (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v)) {
 					double aux = 0.0;
 					if (v.valuesContainsKey(key)) {

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertex;
@@ -80,7 +80,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		this.view = vs;
 		super.setView(vs);
 		this.setSelections(new ArrayList<Object>());
-		this.setBarycenter(new Vertice("", new IPoint3d(0, 0, 0)));
+		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
 
 // ****************************************************************************
@@ -131,7 +131,7 @@ public class MeshJOGLController extends ControllerJOGL {
 			}
 		}
 
-		this.setBarycenter(new Vertice());
+		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
 		//IPoint3d p3d = this.getBarycenter().getCoords();
 		//this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
@@ -146,7 +146,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
 		this.setDataStructure((HalfEdgeDataStructure) dataStructure);
-		this.setBarycenter(new Vertice());
+		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
 	}
 
@@ -162,9 +162,9 @@ public class MeshJOGLController extends ControllerJOGL {
 		int cont;
 
 		// Renumerate Vertex
-		Vertice v;
+		Vertex v;
 		cont = 1;
-		ListIterator<Vertice> itrV = mdlDataStructure.getVerticesList().listIterator();
+		ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 		while (itrV.hasNext()) {
 			v = itrV.next();
 			v.setId("" + cont);
@@ -209,10 +209,10 @@ public class MeshJOGLController extends ControllerJOGL {
 		int cont;
 
 		// Renumber Vertex
-		if (obj instanceof Vertice) {
-			Vertice v;
+		if (obj instanceof Vertex) {
+			Vertex v;
 			cont = 1;
-			ListIterator<Vertice> itrV = mdlDataStructure.getVerticesList().listIterator();
+			ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
 			while (itrV.hasNext()) {
 				v = itrV.next();
 				v.setId("" + cont);
@@ -258,9 +258,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	public void remove(Object obj) {
 		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
 
-		if (obj instanceof Vertice) {
+		if (obj instanceof Vertex) {
 			DeleteVertex op1 = new DeleteVertex(mdlDataStructure);
-			op1.removeVertex((Vertice) obj);
+			op1.removeVertex((Vertex) obj);
 
 		}
 
@@ -297,7 +297,7 @@ public class MeshJOGLController extends ControllerJOGL {
 			while (itrPt.hasNext()) {
 				PointDraw pd = (PointDraw) itrPt.next();
 				if (pd.isSelected()) {
-					Vertice vert = (Vertice) pd.getRepresents();
+					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
 					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
 					opKVF.removeVertex(vert);
@@ -437,7 +437,7 @@ public class MeshJOGLController extends ControllerJOGL {
 					
 					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
 						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
-						Vertice v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
 						pList.add(v.getCoords());
 												
 						IPoint3d[] auxPoints;
@@ -532,10 +532,10 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public Vertice computeBarycenter() {
-		ArrayList<Vertice> vList = new ArrayList<Vertice>();
+	public Vertex computeBarycenter() {
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
 		for (int i = 0; i < this.getAllPointsList().size(); i++) {
-			vList.add(new Vertice("", this.getAllPointsList().get(i)));
+			vList.add(new Vertex("", this.getAllPointsList().get(i)));
 		}
 
 		this.setBarycenter(ComputationalGeometry.barycentre(vList));

@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.InfluenceLineVisualizable;
@@ -210,8 +210,8 @@ public class InfluenceLineComposer implements Composable {
 			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
 				Solid solid = stepAux.getModel().getSolid(solidLabel);
-				Vertice vi = solid.getVerticesList().getFirst();
-				Vertice vf = solid.getVerticesList().getLast();
+				Vertex vi = solid.getVerticesList().getFirst();
+				Vertex vf = solid.getVerticesList().getLast();
 
 				LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view, solid);
 				lineDraw.add(line);

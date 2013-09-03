@@ -42,7 +42,7 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.BufferUtil;
@@ -920,11 +920,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		ligthting(gl);
 
-		Vertice barycenter = new Vertice("", new IPoint3d(0, 0, 0));
+		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
 		barycenter = this.view.getControllerJOGL().getBarycenter();
-		Vertice auxBary = this.view.getViewStateJOGL().getBasePoint();
+		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
 		if (view.getViewStateJOGL().getBasePoint() == null) {
-			this.view.getViewStateJOGL().setBasePoint(new Vertice("", new IPoint3d(0, 0, 0)));
+			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
 			auxBary = this.view.getViewStateJOGL().getBasePoint();
 		}
 

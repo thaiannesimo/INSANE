@@ -43,7 +43,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.texture.TextureData;
@@ -57,7 +57,7 @@ import com.sun.opengl.util.texture.TextureData;
 public class ExtrudedFaceDraw extends Draw {
 
 	private Polygon shape;
-	private LinkedList<Vertice> verticesList;
+	private LinkedList<Vertex> verticesList;
 	private Face face;
 	private double[] normal = new double[3];
 	
@@ -76,7 +76,7 @@ public class ExtrudedFaceDraw extends Draw {
 	 * @param view the view.
 	 * @param represents the represents.
 	 */
-	public ExtrudedFaceDraw(LinkedList<Vertice> verticesList, IViewJOGL view, Object represents) {
+	public ExtrudedFaceDraw(LinkedList<Vertex> verticesList, IViewJOGL view, Object represents) {
 		this.face = (Face) represents;
 		this.verticesList = verticesList;
 		this.setView(view);
@@ -503,7 +503,7 @@ public class ExtrudedFaceDraw extends Draw {
 	 * Return the LinkedList.
 	 * @return the verticesList the LinkedList.
 	 */
-	public LinkedList<Vertice> getVerticesList() {
+	public LinkedList<Vertex> getVerticesList() {
 		return verticesList;
 	}
 
@@ -511,7 +511,7 @@ public class ExtrudedFaceDraw extends Draw {
 	 * Set the LinkedList to verticesList.
 	 * @param verticesList the verticesList to set
 	 */
-	public void setVerticesList(LinkedList<Vertice> verticesList) {
+	public void setVerticesList(LinkedList<Vertex> verticesList) {
 		this.verticesList = verticesList;
 	}
 

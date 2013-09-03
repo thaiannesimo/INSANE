@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
@@ -62,8 +62,8 @@ public class MakeCircularHoleMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertice vertex;
-	private Vertice center;
+	private Vertex vertex;
+	private Vertex center;
 	private double ray;
 	private Face faceOriginal;
 	private PreviewCircleCommand pc;
@@ -204,7 +204,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 			vertex.setCtrlVertex(false);
 
 			for (int i = 0; i < pc.getAuxiliarPoints().length; i++) {
-				Vertice v = new Vertice("", pc.getAuxiliarPoints()[i]);
+				Vertex v = new Vertex("", pc.getAuxiliarPoints()[i]);
 				if (dataStructure.isVertexOnFace(v, faceOriginal)) {
 					control++;
 				}
@@ -254,7 +254,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 		}
 
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
-		Vertice v = dataStructure.getVertex(vertex.getCoords());
+		Vertex v = dataStructure.getVertex(vertex.getCoords());
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v, v, curve);
 		Edge edge = dataStructure.getEdgesList().getLast();

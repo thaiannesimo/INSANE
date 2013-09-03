@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -74,7 +74,7 @@ public class ClearSelectionCommand implements Command {
 	public void execute() {
 		
 		if (controll == 1) {
-			ArrayList<Vertice> newEmptylistV = new ArrayList <Vertice>();
+			ArrayList<Vertex> newEmptylistV = new ArrayList <Vertex>();
 			ArrayList<Edge> newEmptylistE = new ArrayList <Edge>();
 			ArrayList<Face> newEmptylistF = new ArrayList <Face>();
 			

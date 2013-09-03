@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
@@ -86,7 +86,7 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	private JPanel panelEdge;
 	private JPanel panelFace;
 
-	private Vertice vertex;
+	private Vertex vertex;
 	private Edge edge;
 	private Face face;
 

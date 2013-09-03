@@ -55,7 +55,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private LinkedList<Solid> solidsList;
-	private LinkedList<Vertice> verticesList;
+	private LinkedList<Vertex> verticesList;
 	private LinkedList<Edge> edgesList;
 	private LinkedList<Face> facesList;
 
@@ -70,7 +70,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 */
 	public HalfEdgeDataStructure() {
 		solidsList = new LinkedList<Solid>();
-		verticesList = new LinkedList<Vertice>();
+		verticesList = new LinkedList<Vertex>();
 		edgesList = new LinkedList<Edge>();
 		facesList = new LinkedList<Face>();
 		this.values = new HashMap<String, Object>();
@@ -86,7 +86,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
 	 */
-	public void fillModelFromAFace(LinkedList<Vertice> vertices, String faceId) {
+	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId) {
 		int i;
 		Edge edge;
 		HalfEdge he;
@@ -99,7 +99,7 @@ public class HalfEdgeDataStructure implements Serializable {
 			// on the list.
 			// If it doesn't just put it on the list.
 			if (this.checkVertex(vertices.get(i), this.getVerticesList())) {
-				Vertice v = (this.searchVertex(vertices.get(i), this.getVerticesList()));
+				Vertex v = (this.searchVertex(vertices.get(i), this.getVerticesList()));
 				int cont = vertices.indexOf(vertices.get(i));
 				vertices.remove(vertices.get(i));
 				vertices.add(cont, v);
@@ -199,11 +199,11 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param verticesList The linkedList
 	 * @return compare true or false.
 	 */
-	public boolean checkVertex(Vertice vertex, LinkedList<Vertice> verticesList) {
+	public boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
 		boolean compare = false;
-		ListIterator<Vertice> itr = verticesList.listIterator();
+		ListIterator<Vertex> itr = verticesList.listIterator();
 		while (itr.hasNext()) {
-			Vertice v = itr.next();
+			Vertex v = itr.next();
 			if (v.getId().equals(vertex.getId())) {
 				return true;
 			} else {
@@ -221,9 +221,9 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param verticesList The linkedList
 	 * @return The vertex founded
 	 */
-	public Vertice searchVertex(Vertice vertex, LinkedList<Vertice> verticesList) {
-		Vertice v = new Vertice();
-		ListIterator<Vertice> itr = verticesList.listIterator();
+	public Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
+		Vertex v = new Vertex();
+		ListIterator<Vertex> itr = verticesList.listIterator();
 		while (itr.hasNext()) {
 			v = itr.next();
 			if (v.getId().equals(vertex.getId())) {
@@ -349,7 +349,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param v The vertex
 	 * @return The LinkedList of edges
 	 */
-	public LinkedList<Edge> getEdges(Vertice v) {
+	public LinkedList<Edge> getEdges(Vertex v) {
 		LinkedList<Edge> edgesWithVertex = new LinkedList<Edge>();
 		Iterator<Edge> it1 = this.getEdgesList().iterator();
 		while (it1.hasNext()) {
@@ -367,15 +367,15 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param f the face.
 	 * @return The LinkedList of vertices.
 	 */
-	public LinkedList<Vertice> getVertices(Face f) {
-		LinkedList<Vertice> verticesFace = new LinkedList<Vertice>();
+	public LinkedList<Vertex> getVertices(Face f) {
+		LinkedList<Vertex> verticesFace = new LinkedList<Vertex>();
 		Loop loop = new Loop();
 		Iterator<Loop> it1 = f.getLoopList().iterator();
 		while (it1.hasNext()) {
 			loop = it1.next();
 			Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator();
 			while (it2.hasNext()) {
-				Vertice v = it2.next().getVertex();
+				Vertex v = it2.next().getVertex();
 				if (!verticesFace.contains(v)) {
 					verticesFace.add(v);
 				}
@@ -391,9 +391,9 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param solid The planarSubdivison.
 	 * @return The LinkedList of faces.
 	 */
-	public LinkedList<Face> getFaces(Vertice vertex, Solid solid) {
+	public LinkedList<Face> getFaces(Vertex vertex, Solid solid) {
 		LinkedList<Face> faces = new LinkedList<Face>();
-		LinkedList<Vertice> aux = new LinkedList<Vertice>();
+		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 		for (int i = 0; i < solid.getFacesList().size(); i++) {
 			aux = this.getVertices(this.getFacesList().get(i));
 			for (int j = 0; j < aux.size(); j++) {
@@ -411,9 +411,9 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param vertex The vertex.
 	 * @return The LinkedList of faces.
 	 */
-	public LinkedList<Face> getFaces(Vertice vertex) {
+	public LinkedList<Face> getFaces(Vertex vertex) {
 		LinkedList<Face> faces = new LinkedList<Face>();
-		LinkedList<Vertice> aux = new LinkedList<Vertice>();
+		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 
 		for (int k = 0; k < this.getSolidsList().size(); k++) {
 			Solid ps = this.getSolidsList().get(k);
@@ -494,7 +494,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param v The vertex.
 	 * @return The edges list.
 	 */
-	public ArrayList<Edge> getCurveListAtVertex(Vertice v) {
+	public ArrayList<Edge> getCurveListAtVertex(Vertex v) {
 		ArrayList<Edge> curveList = new ArrayList<Edge>();
 		ListIterator<Edge> itr = this.getEdgesList().listIterator();
 		while (itr.hasNext()) {
@@ -590,8 +590,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
-	public Vertice getVertex(String id) {
-		Vertice v = new Vertice();
+	public Vertex getVertex(String id) {
+		Vertex v = new Vertex();
 		for (int i = 0; i < this.getVerticesList().size(); i++) {
 			if (id.equals((this.getVerticesList().get(i)).getId())) {
 				v = (this.getVerticesList().get(i));
@@ -607,8 +607,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param solid The heds.
 	 * @return the specified vertex
 	 */
-	public Vertice getVertex(String id, Solid solid) {
-		Vertice v = new Vertice();
+	public Vertex getVertex(String id, Solid solid) {
+		Vertex v = new Vertex();
 		for (int i = 0; i < solid.getVerticesList().size(); i++) {
 			if (id.equals((solid.getVerticesList().get(i)).getId())) {
 				v = (solid.getVerticesList().get(i));
@@ -624,8 +624,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param vertices The vertices list.
 	 * @return the specified vertex
 	 */
-	public Vertice getVertex(String id, LinkedList<Vertice> vertices) {
-		Vertice v = null;
+	public Vertex getVertex(String id, LinkedList<Vertex> vertices) {
+		Vertex v = null;
 		for (int i = 0; i < vertices.size(); i++) {
 			if (id.equals((vertices.get(i)).getId())) {
 				v = (vertices.get(i));
@@ -638,10 +638,10 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param p3dn A point to be search.
 	 * @return Returns the vertex.
 	 */
-	public Vertice getVertex(IPoint3d p3dn) {
-		ListIterator<Vertice> itr = this.getVerticesList().listIterator();
+	public Vertex getVertex(IPoint3d p3dn) {
+		ListIterator<Vertex> itr = this.getVerticesList().listIterator();
 		while (itr.hasNext()) {
-			Vertice v = itr.next();
+			Vertex v = itr.next();
 			IPoint3d p3de = v.getCoords();
 			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
 				return v;
@@ -659,9 +659,9 @@ public class HalfEdgeDataStructure implements Serializable {
 	 */
 	public ArrayList<String> getVertices(IPoint3d p3dn) {
 		ArrayList<String> vList = new ArrayList<String>();
-		ListIterator<Vertice> itr = this.getVerticesList().listIterator();
+		ListIterator<Vertex> itr = this.getVerticesList().listIterator();
 		while (itr.hasNext()) {
-			Vertice v = itr.next();
+			Vertex v = itr.next();
 			IPoint3d p3de = v.getCoords();
 			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
 				vList.add(v.getId());
@@ -678,7 +678,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param id The identification.
 	 * @param vertex The vertex.
 	 */
-	public void setVertex(String id, Vertice vertex) {
+	public void setVertex(String id, Vertex vertex) {
 		for (int i = 0; i < this.getVerticesList().size(); i++) {
 			if (id.equals((this.getVerticesList().get(i)).getId())) {
 				int cont = this.getVerticesList().indexOf(this.getVerticesList().get(i));
@@ -694,8 +694,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param loop The loop
 	 * @return the linkedList of vertices.
 	 */
-	public LinkedList<Vertice> getVertexFromLoop(Loop loop) {
-		LinkedList<Vertice> verticesLoop = new LinkedList<Vertice>();
+	public LinkedList<Vertex> getVertexFromLoop(Loop loop) {
+		LinkedList<Vertex> verticesLoop = new LinkedList<Vertex>();
 		Iterator<HalfEdge> itr = loop.getHalfEdgeList().iterator();
 		while (itr.hasNext()) {
 			verticesLoop.add(itr.next().getVertex());
@@ -708,7 +708,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * 
 	 * @param v The vertex.
 	 */
-	public void addVertex(Vertice v) {
+	public void addVertex(Vertex v) {
 		this.getVerticesList().add(v);
 	}
 
@@ -717,7 +717,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * 
 	 * @param v The vertex.
 	 */
-	public void removeVertexList(Vertice v) {
+	public void removeVertexList(Vertex v) {
 		this.getVerticesList().remove(v);
 	}
 
@@ -756,7 +756,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		// ----------------------------------------------------------------------
 		// Summarize Vertices
-		Vertice v;
+		Vertex v;
 		for (int i = 0; i < this.getVerticesList().size(); i++) {
 			v = (this.getVerticesList().get(i));
 			summary += "\n Vertex" + v.getId() + " ( " + numberFormat.format(v.getCoords().getX()) + " , " + numberFormat.format(v.getCoords().getY()) + " , " + numberFormat.format(v.getCoords().getZ()) + " )";
@@ -768,7 +768,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		summary += "\n The edges: ";
 
 		Edge ed;
-		Vertice vI, vF;
+		Vertex vI, vF;
 		for (int j = 0; j < this.getEdgesList().size(); j++) {
 			ed = (this.getEdgesList().get(j));
 			vI = ed.getVStart();
@@ -817,9 +817,9 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		// Step 1: put in order the edgeList.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
-		ArrayList<Vertice> vertexList = new ArrayList<Vertice>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 
-		Vertice vLast = edgeList.get(0).getVStart();
+		Vertex vLast = edgeList.get(0).getVStart();
 		vertexList.add(vLast);
 
 		int maxLoop = edgeList.size();
@@ -855,9 +855,9 @@ public class HalfEdgeDataStructure implements Serializable {
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
-		Vertice vI, vF;
+		Vertex vI, vF;
 		Edge edge;
-		Vertice v1, v2, v3;
+		Vertex v1, v2, v3;
 		double deter;
 
 		v1 = vertexList.get(0);
@@ -921,9 +921,9 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		// Step 1: put in order the edgeList.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
-		ArrayList<Vertice> vertexList = new ArrayList<Vertice>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 
-		Vertice vLast = edgeList.get(0).getVStart();
+		Vertex vLast = edgeList.get(0).getVStart();
 		vertexList.add(vLast);
 
 		int maxLoop = edgeList.size();
@@ -959,9 +959,9 @@ public class HalfEdgeDataStructure implements Serializable {
 		HalfEdge heL, heR;
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		LinkedList<HalfEdge> heListTemp = new LinkedList<HalfEdge>();
-		Vertice vI, vF;
+		Vertex vI, vF;
 		Edge edge;
-		Vertice v1, v2, v3;
+		Vertex v1, v2, v3;
 		double deter;
 
 		v1 = vertexList.get(0);
@@ -1042,7 +1042,7 @@ public class HalfEdgeDataStructure implements Serializable {
 			}
 		}
 
-		double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertice("control", edgeList.get(0).getShapeCurve().getControl()));
+		double deter = ComputationalGeometry.crossProductAtVectorPlane(edgeList.get(0).getVStart(), edgeList.get(0).getVEnd(), new Vertex("control", edgeList.get(0).getShapeCurve().getControl()));
 
 		if (edgeList.size() == 2) {
 
@@ -1073,7 +1073,7 @@ public class HalfEdgeDataStructure implements Serializable {
 
 		} else {
 
-			LinkedList<Vertice> vList = getVerticesList(edgeList);
+			LinkedList<Vertex> vList = getVerticesList(edgeList);
 
 			if (deter < 0.0) {
 				heList.add(edgeList.get(0).getRightHalfEdge());
@@ -1112,11 +1112,11 @@ public class HalfEdgeDataStructure implements Serializable {
 		// ----------------------------------------------------------------------
 		// Puts in order the edgeList.
 
-		ArrayList<Vertice> vertexList = new ArrayList<Vertice>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
 		boolean closedPolygon = false;
 
-		Vertice vLast = edgeList.get(0).getVStart();
+		Vertex vLast = edgeList.get(0).getVStart();
 		vertexList.add(vLast);
 
 		int maxLoop = edgeList.size();
@@ -1152,10 +1152,10 @@ public class HalfEdgeDataStructure implements Serializable {
 			Edge edFirst = edgeSortedList.get(0);
 			Edge edLast = edgeSortedList.get(1);
 
-			Vertice edFirstVi = edFirst.getVStart();
-			Vertice edFirstVf = edFirst.getVEnd();
-			Vertice edLastVi = edLast.getVStart();
-			Vertice edLastVf = edLast.getVEnd();
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
 
 			if (((edLastVi.equals(edFirstVf)) && (edLastVf.equals(edFirstVi))) || ((edLastVf.equals(edFirstVf)) && (edLastVi.equals(edFirstVi)))) {
 				closedPolygon = true;
@@ -1175,12 +1175,12 @@ public class HalfEdgeDataStructure implements Serializable {
 			Edge edLast = edgeSortedList.get(edgeSortedList.size() - 1);
 			Edge edLast2 = edgeSortedList.get(edgeSortedList.size() - 2);
 
-			Vertice edFirstVi = edFirst.getVStart();
-			Vertice edFirstVf = edFirst.getVEnd();
-			Vertice edLastVi = edLast.getVStart();
-			Vertice edLastVf = edLast.getVEnd();
-			Vertice edLast2Vi = edLast2.getVStart();
-			Vertice edLast2Vf = edLast2.getVEnd();
+			Vertex edFirstVi = edFirst.getVStart();
+			Vertex edFirstVf = edFirst.getVEnd();
+			Vertex edLastVi = edLast.getVStart();
+			Vertex edLastVf = edLast.getVEnd();
+			Vertex edLast2Vi = edLast2.getVStart();
+			Vertex edLast2Vf = edLast2.getVEnd();
 
 			if ((edLastVi.equals(edFirstVi)) || (edLastVf.equals(edFirstVi)) || (edLastVi.equals(edFirstVf)) || (edLastVf.equals(edFirstVf))) {
 				if ((edLastVi.equals(edLast2Vi)) || (edLastVf.equals(edLast2Vi)) || (edLastVi.equals(edLast2Vf)) || (edLastVf.equals(edLast2Vf))) {
@@ -1209,8 +1209,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param f the face
 	 * @return if the vertex is on the face
 	 */
-	public boolean isVertexOnFace(Vertice v, Face f) {
-		ArrayList<Vertice> vList = new ArrayList<Vertice>();
+	public boolean isVertexOnFace(Vertex v, Face f) {
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
 		for (int i = 0; i < f.getLoopList().size(); i++) {
 			for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
 				vList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getVertex());
@@ -1256,7 +1256,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		if (eList.size() == 2) {
 			aligned = true;
 		} else {
-			LinkedList<Vertice> vList = getVerticesList(eList);
+			LinkedList<Vertex> vList = getVerticesList(eList);
 
 			for (int i = 2; i < vList.size(); i++) {
 				double deter = ComputationalGeometry.crossProduct(vList.get(i - 2), vList.get(i - 1), vList.get(i));
@@ -1277,8 +1277,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param eList the edges list
 	 * @return vList
 	 */
-	public LinkedList<Vertice> getVerticesList(ArrayList<Edge> eList) {
-		LinkedList<Vertice> vList = new LinkedList<Vertice>();
+	public LinkedList<Vertex> getVerticesList(ArrayList<Edge> eList) {
+		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		for (int i = 0; i < eList.size(); i++) {
 			if (!vList.contains(eList.get(i).getVStart())) {
 				vList.add(eList.get(i).getVStart());
@@ -1305,7 +1305,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		boolean control = true;
 		for (int i = 0; i < this.getSolidsList().size(); i++) {
 			Solid solid = this.getSolidsList().get(i);
-			LinkedList<Vertice> vertices = solid.getVerticesList();
+			LinkedList<Vertex> vertices = solid.getVerticesList();
 			for (int j = 0; j < vertices.size(); j++) {
 				IPoint3d vertex = vertices.get(j).getCoords();
 				if (Math.abs((vertex.getX() - p.getX())) <= tolX && Math.abs((vertex.getY() - p.getY())) <= tolY && Math.abs((vertex.getZ() - p.getZ())) <= tolZ) {
@@ -1336,7 +1336,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param v2 the second vertex of the edge
 	 * @return true if the edge doesn't exist on the current data structure
 	 */
-	public boolean verifyEdge(Vertice v1, Vertice v2) {
+	public boolean verifyEdge(Vertex v1, Vertex v2) {
 		boolean control = true;
 
 		for (int i = 0; i < this.getEdgesList().size(); i++) {
@@ -1360,7 +1360,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param curve the edge's curve
 	 * @return true if the edge doesn't exist on the current data structure
 	 */
-	public boolean verifyEdge(Vertice v1, Vertice v2, Curve curve) {
+	public boolean verifyEdge(Vertex v1, Vertex v2, Curve curve) {
 		boolean control = true;
 
 		for (int i = 0; i < this.getEdgesList().size(); i++) {
@@ -1603,7 +1603,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * @param vList the list of vertices of the face
 	 * @return true (should be implemented)
 	 */
-	public boolean verifyFaceV(LinkedList<Vertice> vList) {
+	public boolean verifyFaceV(LinkedList<Vertex> vList) {
 		boolean control = true;
 		return control;
 	}
@@ -1729,7 +1729,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * 
 	 * @return the vertices the LinkedList<Vertex>.
 	 */
-	public LinkedList<Vertice> getVerticesList() {
+	public LinkedList<Vertex> getVerticesList() {
 		return verticesList;
 	}
 
@@ -1738,7 +1738,7 @@ public class HalfEdgeDataStructure implements Serializable {
 	 * 
 	 * @param vertices the vertices to set
 	 */
-	public void setVerticesList(LinkedList<Vertice> vertices) {
+	public void setVerticesList(LinkedList<Vertex> vertices) {
 		this.verticesList = vertices;
 	}
 

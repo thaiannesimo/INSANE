@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -91,7 +91,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private ArrayList<Edge> eList;
-	private LinkedList<Vertice> vList;
+	private LinkedList<Vertex> vList;
 
 	/**
 	 * The Constructor method for this class.

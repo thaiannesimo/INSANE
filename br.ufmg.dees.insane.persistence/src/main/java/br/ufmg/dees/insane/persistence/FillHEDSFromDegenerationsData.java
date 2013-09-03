@@ -36,7 +36,7 @@ import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMElement;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 
@@ -285,9 +285,9 @@ public class FillHEDSFromDegenerationsData {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillDegenerationGeometryFromFile(OMElement root, String ns) throws Exception {
-		HashMap<String, HashMap<String, Vertice>> dgGeoMap = new HashMap<String, HashMap<String, Vertice>>();
-		HashMap<String, Vertice> dgVerticesMap = new HashMap<String, Vertice>();
-		Vertice vertex;
+		HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
+		HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
+		Vertex vertex;
 		IPoint3d coord;
 
 		try {
@@ -306,7 +306,7 @@ public class FillHEDSFromDegenerationsData {
 						OMElement isVertex = (OMElement) dgvListIter.next();
 						// read each dgv
 						if (!(isVertex == null) && (isVertex.getLocalName().trim().equals("DGVertex"))) {
-							vertex = new Vertice();
+							vertex = new Vertex();
 							vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
 							// Each node has "Coord" and "NodeValues" elements
 							// Read "<Coord ...>"

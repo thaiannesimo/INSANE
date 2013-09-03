@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -140,9 +140,9 @@ public class ListElementsCommand implements Command {
 	 *        "verify(Edge, Edge)")
 	 */
 	public void join(Edge e1, Edge e2, int type) {
-		Vertice v1 = null;
-		Vertice v2 = null;
-		Vertice vDelete = null;
+		Vertex v1 = null;
+		Vertex v2 = null;
+		Vertex vDelete = null;
 
 		switch (type) {
 		case 1:

@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -340,9 +340,9 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 		double dx = length / sub;
 
 		for (int j = 1; j <= sub; j++) {
-			LinkedList<Vertice> vList = new LinkedList<Vertice>();
+			LinkedList<Vertex> vList = new LinkedList<Vertex>();
 			IPoint3d p1, p2, p3, p4;
-			Vertice a1, a2, a3, a4;
+			Vertex a1, a2, a3, a4;
 
 			p1 = new IPoint3d(x + dx * (j - 1), y, z);
 			p2 = new IPoint3d(x + dx * (j), y, z);

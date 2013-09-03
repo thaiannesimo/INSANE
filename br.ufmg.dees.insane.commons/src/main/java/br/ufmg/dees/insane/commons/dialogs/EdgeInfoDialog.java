@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -85,7 +85,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	private JPanel panelEdgeID;
 
 	private IPoint3d zero = new IPoint3d();
-	private Vertice vertex = new Vertice(null, zero);
+	private Vertex vertex = new Vertex(null, zero);
 	private Edge edge = new Edge(vertex, vertex);
 
 	private InternalInterface intFrame;
@@ -223,8 +223,8 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 					if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
 						edge = dataStructure.getEdgesList().get(i);
-						Vertice auxVS = edge.getVEnd();
-						Vertice auxVE = edge.getVStart();
+						Vertex auxVS = edge.getVEnd();
+						Vertex auxVE = edge.getVStart();
 						HalfEdge auxHeR = edge.getLeftHalfEdge();
 						HalfEdge auxHeL = edge.getRightHalfEdge();
 						dataStructure.getEdgesList().get(i).setVEnd(auxVE);

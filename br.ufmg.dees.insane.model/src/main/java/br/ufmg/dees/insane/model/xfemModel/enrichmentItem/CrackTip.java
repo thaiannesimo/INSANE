@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.BoundaryEleme
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.ElementAroundPointDetect;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
-import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertice;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
@@ -114,7 +114,7 @@ public class CrackTip extends EnrichmentItem {
 	public CrackTip() {
 		super();
 		// TODO Auto-generated constructor stub
-		this.myGeometry = new Vertex();
+		this.myGeometry = new Vertice();
 		this.tipSegment = null;
 		this.isActive = true;
 		this.stillInTipElement = true;
@@ -225,7 +225,7 @@ public class CrackTip extends EnrichmentItem {
 	 */
 	public Segment getTipSegment() {
 		if(this.tipSegment == null){
-			Vertex tip = this.getTip();
+			Vertice tip = this.getTip();
 			PiecewiseLinear myDead = tip.getMyParent();
 			this.tipSegment = myDead.getSegmentContain(tip);
 		}
@@ -379,7 +379,7 @@ public class CrackTip extends EnrichmentItem {
 			
 			double crackSegmentLength = updatedCrackTipPoint.distance(currentCrackTipPoint);
 			if(crackSegmentLength > 0){
-				if(!((Vertex)this.getMyGeometry()).interactsWith(currentTipElement))
+				if(!((Vertice)this.getMyGeometry()).interactsWith(currentTipElement))
 					this.setStillInTipElement(false);
 				this.updateEnrichment(model);
 			}
@@ -433,7 +433,7 @@ public class CrackTip extends EnrichmentItem {
 					// Tests if new crack tip will be parallel to new element's edge
 					boolean foundParallelToEdge = false;
 					List<XFEMElement> newTipElements = new ArrayList<XFEMElement>();
-					Vertex auxCTip = this.getTip();
+					Vertice auxCTip = this.getTip();
 					
 					IPoint3d auxCrackTip = new IPoint3d(auxCTip.getCoordinates(0),auxCTip.getCoordinates(1));
 					
@@ -639,7 +639,7 @@ public class CrackTip extends EnrichmentItem {
 		boolean foundInside = false;
 		while(oldNeighbors.hasNext() && !foundInside){
 			XFEMElement actualNeighbor = (XFEMElement) oldNeighbors.next();
-			Vertex tip = this.getTip();
+			Vertice tip = this.getTip();
 			if(tip.isInside(actualNeighbor)){
 				foundInside = true;
 				newTipElements.add(actualNeighbor);
@@ -697,8 +697,8 @@ public class CrackTip extends EnrichmentItem {
 	 * Gets the tip of this CrackTip.
 	 * @return The vertex associated with the tip of this CrackTip.
 	 */
-	public Vertex getTip(){
-		return (Vertex)this.getMyGeometry();
+	public Vertice getTip(){
+		return (Vertice)this.getMyGeometry();
 	}
 
 	/**
@@ -962,8 +962,8 @@ public class CrackTip extends EnrichmentItem {
 		this.setParallelToElementEdge(false);
 		this.setOnNode(true);
 
-		Vertex updatedTip = (Vertex) this.getMyGeometry();
-		Vertex updTip = new Vertex();
+		Vertice updatedTip = (Vertice) this.getMyGeometry();
+		Vertice updTip = new Vertice();
 		updTip.setCoordinates(newCrackTip.getX(),newCrackTip.getY());
 		updTip.setLabel(updatedTip.getLabel());
 		updTip.setMyGeoDescription(updatedTip.getMyGeoDescription());
@@ -1134,7 +1134,7 @@ public class CrackTip extends EnrichmentItem {
 						inCircleElmsNotEnriched.add(elm);
 				}
 				setOfElms = new ArrayList<XFEMElement>();
-				Vertex vertex = new Vertex();
+				Vertice vertex = new Vertice();
 				vertex.setCoordinates(center1.getX(), center1.getY());
 				ListIterator<XFEMElement> inCircleElmsNotEnrichedIterator = inCircleElmsNotEnriched.listIterator();
 				while(inCircleElmsNotEnrichedIterator.hasNext()){

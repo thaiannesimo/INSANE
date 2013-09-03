@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -218,11 +218,11 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				double z = crossSection.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ();
 				
 				//Vertices
-				LinkedList<Vertice> vList = new LinkedList<Vertice>();
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				int auxIDVertex = 1;
 				for (int i = 0; i <= divX; i++) {
 					for (int j = 0; j <= divY; j++) {
-						vList.add(new Vertice("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+						vList.add(new Vertex("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
 						auxIDVertex++;
 					}
 				}
@@ -256,7 +256,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				
 				
 				LinkedList<Face> fList = new LinkedList<Face>();
-				LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
+				LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 				
 				int aux2 = 0;
 				for (int i = 0; i < divX; i++) {

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -61,8 +61,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertice v1;
-	private Vertice v2;
+	private Vertex v1;
+	private Vertex v2;
 	private Face faceOriginal;
 	private Face faceHole;
 	private int clicks = 0;
@@ -232,7 +232,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	 */
 	private void makeRectangularHole() {
 		// creates the vertices of the rectangle
-		LinkedList<Vertice> vList = new LinkedList<Vertice>();
+		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 		vList.add(dataStructure.getVertex(v1.getCoords()));

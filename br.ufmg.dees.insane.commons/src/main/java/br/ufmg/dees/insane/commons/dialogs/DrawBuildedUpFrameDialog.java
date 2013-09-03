@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -122,11 +122,11 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 
 	private String basePointID;
 	private IPoint3d basePointCoords;
-	private Vertice v1;
+	private Vertex v1;
 	private IPoint3d finalPointCoords;
-	private ArrayList<Vertice> vLevelList = new ArrayList<Vertice>();
-	private ArrayList<Vertice> vColumnList = new ArrayList<Vertice>();
-	private ArrayList<Vertice> vDeepList = new ArrayList<Vertice>();
+	private ArrayList<Vertex> vLevelList = new ArrayList<Vertex>();
+	private ArrayList<Vertex> vColumnList = new ArrayList<Vertex>();
+	private ArrayList<Vertex> vDeepList = new ArrayList<Vertex>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 
 	/**
@@ -576,13 +576,13 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 					for (int i = 0; i <= frameColumns; i++) {
 
 						finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-						Vertice vLevel = makeVertex(finalPointCoords);
+						Vertex vLevel = makeVertex(finalPointCoords);
 
 						vLevelList.add(vLevel);
 						for (int j = 1; j <= frameLevels; j++) {
 							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY() + frameHeight * j), vLevel.getCoords().getZ());
 
-							Vertice vColumn = makeVertex(pointColumn);
+							Vertex vColumn = makeVertex(pointColumn);
 							vColumnList.add(vColumn);
 
 							if (j == 1) {
@@ -608,17 +608,17 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 
 							if (j == 0) {
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vLevel = makeVertex(finalPointCoords);
+								Vertex vLevel = makeVertex(finalPointCoords);
 
 								vLevelList.add(vLevel);
 
 							} else {
 
-								Vertice vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 
 								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY() + frameHeight * j), vLevelIndex.getCoords().getZ());
 
-								Vertice vColumn = makeVertex(pointColumn);
+								Vertex vColumn = makeVertex(pointColumn);
 								vColumnList.add(vColumn);
 
 								if (j == 1) {
@@ -633,16 +633,16 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 							}
 							for (int k = 1; k <= frameZPlanes; k++) {
 								if (j == 0) {
-									Vertice vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY()), (vLevelIndex.getCoords().getZ() + frameDeep * k));
 
-									Vertice vZPlane = makeVertex(pointZPlane);
+									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 								} else if (j > 0) {
-									Vertice vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
 									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()), (vColumnIndex.getCoords().getY()), (vColumnIndex.getCoords().getZ() + frameDeep * k));
 
-									Vertice vZPlane = makeVertex(pointZPlane);
+									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 
 									if (k == 1) {
@@ -685,13 +685,13 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 					for (int i = 0; i <= frameColumns; i++) {
 
 						finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-						Vertice vLevel = makeVertex(finalPointCoords);
+						Vertex vLevel = makeVertex(finalPointCoords);
 
 						vLevelList.add(vLevel);
 						for (int j = 1; j <= frameLevels; j++) {
 							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY() + frameHeight * j), vLevel.getCoords().getZ());
 
-							Vertice vColumn = makeVertex(pointColumn);
+							Vertex vColumn = makeVertex(pointColumn);
 							vColumnList.add(vColumn);
 
 							if (j == 1) {
@@ -719,17 +719,17 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 
 							if (j == 0) {
 								finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
-								Vertice vLevel = makeVertex(finalPointCoords);
+								Vertex vLevel = makeVertex(finalPointCoords);
 
 								vLevelList.add(vLevel);
 
 							} else {
 
-								Vertice vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 
 								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY() + frameHeight * j), vLevelIndex.getCoords().getZ());
 
-								Vertice vColumn = makeVertex(pointColumn);
+								Vertex vColumn = makeVertex(pointColumn);
 								vColumnList.add(vColumn);
 
 								if (j == 1) {
@@ -744,16 +744,16 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 							}
 							for (int k = 1; k <= frameZPlanes; k++) {
 								if (j == 0) {
-									Vertice vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY()), (vLevelIndex.getCoords().getZ() + frameDeep * k));
 
-									Vertice vZPlane = makeVertex(pointZPlane);
+									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 								} else if (j > 0) {
-									Vertice vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
 									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()), (vColumnIndex.getCoords().getY()), (vColumnIndex.getCoords().getZ() + frameDeep * k));
 
-									Vertice vZPlane = makeVertex(pointZPlane);
+									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 
 									if (k == 1) {
@@ -796,7 +796,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 	 * @param v1 Vertex
 	 * @param v2 Vertex
 	 */
-	private void makeEdges(Vertice v1, Vertice v2) {
+	private void makeEdges(Vertex v1, Vertex v2) {
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
@@ -820,10 +820,10 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 	 * @param p IPoint3d
 	 * @return Vertex
 	 */
-	private Vertice makeVertex(IPoint3d p) {
+	private Vertex makeVertex(IPoint3d p) {
 
 		IPoint3d point = p;
-		Vertice v;
+		Vertex v;
 
 		if (dataStructure.getVerticesList().size() == 0) {
 			InitHEDS opMVFS = new InitHEDS(dataStructure);
@@ -887,9 +887,9 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener 
 		basePointCoords = null;
 		finalPointCoords = null;
 		v1 = null;
-		vLevelList = new ArrayList<Vertice>();
-		vColumnList = new ArrayList<Vertice>();
-		vDeepList = new ArrayList<Vertice>();
+		vLevelList = new ArrayList<Vertex>();
+		vColumnList = new ArrayList<Vertex>();
+		vDeepList = new ArrayList<Vertex>();
 		eList = new ArrayList<Edge>();
 	}
 

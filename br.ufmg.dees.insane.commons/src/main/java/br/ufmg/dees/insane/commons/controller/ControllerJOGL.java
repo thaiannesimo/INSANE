@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -60,11 +60,11 @@ public abstract class ControllerJOGL {
 	private IViewJOGL view;
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
 	private ArrayList<Object> selections = new ArrayList<Object>();
-	private Vertice barycenter = new Vertice("", new IPoint3d(0.0, 0.0, 0.0));
+	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
-	private LinkedList<Vertice> vertices = new LinkedList<Vertice>();
+	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 
-	private ArrayList<Vertice> selectedVerticesList = new ArrayList<Vertice>();
+	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
 	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
 
@@ -274,13 +274,13 @@ public abstract class ControllerJOGL {
 	 * Returns the location of the barycenter of the model.
 	 * @return The location of the barycenter of the model.
 	 */
-	public abstract Vertice computeBarycenter();
+	public abstract Vertex computeBarycenter();
 
 	/**
 	 * Gets the location of the barycenter of the model.
 	 * @return The location of the barycenter of the model.
 	 */
-	public Vertice getBarycenter() {
+	public Vertex getBarycenter() {
 		return this.barycenter;
 	}
 
@@ -288,7 +288,7 @@ public abstract class ControllerJOGL {
 	 * Sets the location of the barycenter of the model.
 	 * @param barycenter The location of the barycenter of the model.
 	 */
-	public void setBarycenter(Vertice barycenter) {
+	public void setBarycenter(Vertex barycenter) {
 		this.barycenter = barycenter;
 	}
 
@@ -410,14 +410,14 @@ public abstract class ControllerJOGL {
 	/**
 	 * @return the list of selected vertices
 	 */
-	public ArrayList<Vertice> getSelectedVerticesList() {
+	public ArrayList<Vertex> getSelectedVerticesList() {
 		return selectedVerticesList;
 	}
 
 	/**
 	 * @param selectedVerticesList the list of selected vertices to set
 	 */
-	public void setSelectedVerticesList(ArrayList<Vertice> selectedVerticesList) {
+	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
 		this.selectedVerticesList = selectedVerticesList;
 	}
 
@@ -625,14 +625,14 @@ public abstract class ControllerJOGL {
 	/**
 	 * @return the data structure vertices list.
 	 */
-	public LinkedList<Vertice> getVertices() {
+	public LinkedList<Vertex> getVertices() {
 		return vertices;
 	}
 
 	/** Set the data structure vertices list.
 	 * @param vertices vertices list.
 	 */
-	public void setVertices(LinkedList<Vertice> vertices) {
+	public void setVertices(LinkedList<Vertex> vertices) {
 		this.vertices = vertices;
 	}
 

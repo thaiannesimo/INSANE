@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class delete a vertex and a face.
@@ -63,7 +63,7 @@ public class DeleteVertexFace {
 	 * Removes the vertex from the Planar Subdivision.
 	 * @param v The vertex that will be removed.
 	 */
-	public void removeVertex(Vertice v) {
+	public void removeVertex(Vertex v) {
 		// Verifying if any edge contains this vertex.
 		Edge edge;
 		ListIterator<Edge> itr1 = dataStructure.getEdgesList().listIterator();
@@ -82,7 +82,7 @@ public class DeleteVertexFace {
 		for (int i = 0; i < allFaces.size(); i++) {
 			face = allFaces.get(i);
 
-			ArrayList<Vertice> internalVertex = this.getFaceInternalVertex(face);
+			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
 
 			if (internalVertex.contains(v)) {
 				faceIntVer = face;
@@ -94,11 +94,11 @@ public class DeleteVertexFace {
 
 		// Removing the faces and verifying the boundary's vertex.
 		if (faceIntVer != null) {
-			LinkedList<Vertice> vertexBoundary = new LinkedList<Vertice>();
+			LinkedList<Vertex> vertexBoundary = new LinkedList<Vertex>();
 			vertexBoundary = dataStructure.getVertexFromLoop(faceIntVer.getLoopList().get(0));
 
 			for (int i = 0; i < vertexBoundary.size(); i++) {
-				Vertice vb = vertexBoundary.get(i);
+				Vertex vb = vertexBoundary.get(i);
 				LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
 				facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
 
@@ -165,9 +165,9 @@ public class DeleteVertexFace {
 		// Verifying if the removed faces had internal vertex.
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
-			ArrayList<Vertice> internalVertex = this.getFaceInternalVertex(face);
+			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
 			for (int k = 0; k < internalVertex.size(); k++) {
-				Vertice vIn = internalVertex.get(k);
+				Vertex vIn = internalVertex.get(k);
 				objectsRemoved.add(vIn);
 				dataStructure.removeVertexList(vIn);
 			}
@@ -182,11 +182,11 @@ public class DeleteVertexFace {
 		// vertex.
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
-			LinkedList<Vertice> vertexBoundary = new LinkedList<Vertice>();
+			LinkedList<Vertex> vertexBoundary = new LinkedList<Vertex>();
 			vertexBoundary = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
 
 			for (int j = 0; j < vertexBoundary.size(); j++) {
-				Vertice vb = vertexBoundary.get(j);
+				Vertex vb = vertexBoundary.get(j);
 				LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
 				facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
 
@@ -207,14 +207,14 @@ public class DeleteVertexFace {
 	 * @return internalVertex The list of face's internal vertex.
 	 */
 	@SuppressWarnings("unchecked")
-	private ArrayList<Vertice> getFaceInternalVertex(Face face) {
+	private ArrayList<Vertex> getFaceInternalVertex(Face face) {
 
-		ArrayList<Vertice> internalVertex = new ArrayList<Vertice>();
+		ArrayList<Vertex> internalVertex = new ArrayList<Vertex>();
 
 		ArrayList<String> intVertexIdList = (ArrayList<String>) face.getValue("INTVERTEX");
 		if (intVertexIdList != null) {
 			for (int i = 0; i < intVertexIdList.size(); i++) {
-				Vertice v = dataStructure.getVertex(intVertexIdList.get(i));
+				Vertex v = dataStructure.getVertex(intVertexIdList.get(i));
 				internalVertex.add(v);
 			}
 		}

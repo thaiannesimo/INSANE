@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
@@ -107,11 +107,11 @@ public class FacesComposerCS implements Composable {
 			holesList = new ArrayList<FaceDraw>();
 			fList = this.crossSection.getDataStructure().getFacesList();
 			loopList = new LinkedList<Loop>();
-			LinkedList<Vertice> vList;
+			LinkedList<Vertex> vList;
 
 			for (int i = 0; i < fList.size(); i++) {
 				if (!faceVisualizable.getInvisibleList().contains(fList.get(i))) {
-					vList = new LinkedList<Vertice>();
+					vList = new LinkedList<Vertex>();
 					LinkedList<HalfEdge> heList;
 					loopList = (LinkedList<Loop>) fList.get(i).getLoopList();
 
@@ -123,9 +123,9 @@ public class FacesComposerCS implements Composable {
 					FaceDraw fD = new FaceDraw(vList, this.view, fList.get(i));
 					facesList.add(fD);
 
-					Vertice v1 = vList.get(0);
-					Vertice v2 = vList.get(1);
-					Vertice v3 = vList.get(vList.size() - 1);
+					Vertex v1 = vList.get(0);
+					Vertex v2 = vList.get(1);
+					Vertex v3 = vList.get(vList.size() - 1);
 					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 					fD.setNormal(normal);
 
@@ -143,7 +143,7 @@ public class FacesComposerCS implements Composable {
 					boolean[] a = new boolean[loopList.size()];
 					for (int ii = 1; ii < loopList.size(); ii++) {
 
-						vList = new LinkedList<Vertice>();
+						vList = new LinkedList<Vertex>();
 						heList = (LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList();
 						if (((LinkedList<HalfEdge>) loopList.get(ii).getHalfEdgeList()).get(0).getEdge().getShapeCurve() instanceof Circle) {
 							a[ii - 1] = true;
@@ -302,7 +302,7 @@ public class FacesComposerCS implements Composable {
 				}
 			}
 
-			LinkedList<Vertice> faceVList = fD.getVerticesList();
+			LinkedList<Vertex> faceVList = fD.getVerticesList();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
 			for (int j = 0; j < faceVList.size(); j++) {
 				coordsList.add(faceVList.get(j).getCoords().getCoords());
@@ -345,7 +345,7 @@ public class FacesComposerCS implements Composable {
 					FaceDraw hD = holesList.get(z);
 					// LinkedList<Vertex> holeVList =
 					// dataStructure.getVerticesFace(f);
-					LinkedList<Vertice> holeVList = hD.getVerticesList();
+					LinkedList<Vertex> holeVList = hD.getVerticesList();
 					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
 
 					if (isHoleCirc.get(f.getId())[counter]) {
@@ -435,7 +435,7 @@ public class FacesComposerCS implements Composable {
 	 * @param vList the list of vertices of the loop
 	 * @param heList the list of half-edges of the loop
 	 */
-	private void makeVerticesList(LinkedList<Vertice> vList, LinkedList<HalfEdge> heList) {
+	private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
 		int size = heList.size();
 		// System.out.println("Size: " + size);
 
@@ -447,49 +447,49 @@ public class FacesComposerCS implements Composable {
 
 			// composes a regular face
 			if (shapeCurve == null) {
-				Vertice vertex = heList.get(iii).getVertex();
+				Vertex vertex = heList.get(iii).getVertex();
 				vList.add(vertex);
 
 				// composes a circular face
 			} else if (shapeCurve instanceof Circle) {
 				Circle auxCurve = (Circle) shapeCurve;
-				Vertice vertex1 = new Vertice("", auxCurve.getPStart());
+				Vertex vertex1 = new Vertex("", auxCurve.getPStart());
 				vList.add(vertex1);
 				int np = auxCurve.getAuxiliarPoints().length;
 				for (int b = 0; b < (np - 1); b++) {
-					Vertice vertex = new Vertice("", auxCurve.getAuxiliarPoints()[b]);
+					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 					vList.add(vertex);
 				}
-				Vertice vertex2 = new Vertice("", auxCurve.getPStart());
+				Vertex vertex2 = new Vertex("", auxCurve.getPStart());
 				vList.add(vertex2);
 
 				// composes a face with an arc
 			} else if (shapeCurve instanceof Arc) {
 				Arc auxCurve = (Arc) shapeCurve;
-				Vertice vertex1 = new Vertice("", auxCurve.getStart());
+				Vertex vertex1 = new Vertex("", auxCurve.getStart());
 
 				vList.add(vertex1);
 				int np = auxCurve.getAuxiliarPoints().length;
 				for (int b = 0; b < (np - 1); b++) {
-					Vertice vertex = new Vertice("", auxCurve.getAuxiliarPoints()[b]);
+					Vertex vertex = new Vertex("", auxCurve.getAuxiliarPoints()[b]);
 					vList.add(vertex);
 				}
-				Vertice vertex2 = new Vertice("", auxCurve.getEnd());
+				Vertex vertex2 = new Vertex("", auxCurve.getEnd());
 				vList.add(vertex2);
 
 				// composes a face with a quadratic curve
 			} else if (shapeCurve instanceof QuadraticCurve) {
 				QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
-				Vertice vertex1 = new Vertice("", auxCurve.getPIni());
+				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
 
 				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
-					Vertice vertex2 = new Vertice("", auxCurve.getPEnd());
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 					for (int b = (np - 1); b > 0; b--) {
-						Vertice vertex = new Vertice("", auxCurve.getDiscrete()[b]);
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
 						vList.add(vertex);
 					}
 					vList.add(vertex1);
@@ -500,10 +500,10 @@ public class FacesComposerCS implements Composable {
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 					for (int b = 0; b < (np - 1); b++) {
-						Vertice vertex = new Vertice("", auxCurve.getDiscrete()[b]);
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
 						vList.add(vertex);
 					}
-					Vertice vertex2 = new Vertice("", auxCurve.getPEnd());
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 
 				}
@@ -511,15 +511,15 @@ public class FacesComposerCS implements Composable {
 				// composes a face with a cubic curve
 			} else if (shapeCurve instanceof CubicCurve) {
 				CubicCurve auxCurve = (CubicCurve) shapeCurve;
-				Vertice vertex1 = new Vertice("", auxCurve.getPIni());
+				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
 				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
-					Vertice vertex2 = new Vertice("", auxCurve.getPEnd());
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 					for (int b = (np - 1); b > 0; b--) {
-						Vertice vertex = new Vertice("", auxCurve.getDiscrete()[b]);
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
 						vList.add(vertex);
 					}
 					vList.add(vertex1);
@@ -530,10 +530,10 @@ public class FacesComposerCS implements Composable {
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 					for (int b = 0; b < (np - 1); b++) {
-						Vertice vertex = new Vertice("", auxCurve.getDiscrete()[b]);
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
 						vList.add(vertex);
 					}
-					Vertice vertex2 = new Vertice("", auxCurve.getPEnd());
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 
 				}

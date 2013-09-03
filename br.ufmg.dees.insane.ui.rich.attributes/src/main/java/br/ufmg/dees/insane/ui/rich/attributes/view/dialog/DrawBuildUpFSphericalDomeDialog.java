@@ -49,7 +49,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
@@ -439,7 +439,7 @@ public class DrawBuildUpFSphericalDomeDialog extends JDialog implements ActionLi
 					p4 = p1;
 				}
 				// Create the vertices
-				LinkedList<Vertice> vList = new LinkedList<Vertice>();
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 
 				if (angleHor == 360) {
 					if (j == subMeridian) {

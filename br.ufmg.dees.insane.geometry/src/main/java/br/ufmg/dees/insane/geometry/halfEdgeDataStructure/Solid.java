@@ -41,8 +41,8 @@ public class Solid implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private LinkedList<Face> facesList = new LinkedList<Face>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
-	private LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
-	private LinkedList<Vertice> ctrlPtsList = new LinkedList<Vertice>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+	private LinkedList<Vertex> ctrlPtsList = new LinkedList<Vertex>();
 	
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
@@ -160,14 +160,14 @@ public class Solid implements Serializable {
 	/**
 	 * @return Returns the vertexList.
 	 */
-	public LinkedList<Vertice> getVerticesList() {
+	public LinkedList<Vertex> getVerticesList() {
 		return verticesList;
 	}
 
 	/**
 	 * @param vertexList The vertexList to set.
 	 */
-	public void setVertexList(LinkedList<Vertice> vertexList) {
+	public void setVertexList(LinkedList<Vertex> vertexList) {
 		this.verticesList = vertexList;
 	}
 	
@@ -175,14 +175,14 @@ public class Solid implements Serializable {
 	 * Return the ctrlPtsList.
 	 * @return the ctrlPtsList
 	 */
-	public LinkedList<Vertice> getCtrlPtsList() {
+	public LinkedList<Vertex> getCtrlPtsList() {
 		return ctrlPtsList;
 	}
 
 	/**
 	 * @param ctrlPtsList the ctrlPtsList to set
 	 */
-	public void setCtrlPtsList(LinkedList<Vertice> ctrlPtsList) {
+	public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {
 		this.ctrlPtsList = ctrlPtsList;
 	}
 

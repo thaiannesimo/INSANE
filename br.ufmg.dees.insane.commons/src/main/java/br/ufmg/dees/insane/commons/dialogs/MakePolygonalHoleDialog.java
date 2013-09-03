@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -282,8 +282,8 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		closePolyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				Vertice v1 = dataStructure.getVertex(coordsFirst);
-				Vertice v2 = dataStructure.getVerticesList().getLast();
+				Vertex v1 = dataStructure.getVertex(coordsFirst);
+				Vertex v2 = dataStructure.getVerticesList().getLast();
 				closePoly(v1, v2);
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
@@ -353,8 +353,8 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 	 */
 	private void makeEdges() {
 		int size = dataStructure.getVerticesList().size();
-		Vertice v1 = dataStructure.getVerticesList().get(size - 1);
-		Vertice v2 = dataStructure.getVerticesList().get(size - 2);
+		Vertex v1 = dataStructure.getVerticesList().get(size - 1);
+		Vertex v2 = dataStructure.getVerticesList().get(size - 2);
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			
@@ -377,7 +377,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 	 * @param v1 the vertex 1
 	 * @param v2 the vertex 2 
 	 */
-	private void closePoly(Vertice v1, Vertice v2) {
+	private void closePoly(Vertex v1, Vertex v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
 				ConstructEdge opME = new ConstructEdge(dataStructure);

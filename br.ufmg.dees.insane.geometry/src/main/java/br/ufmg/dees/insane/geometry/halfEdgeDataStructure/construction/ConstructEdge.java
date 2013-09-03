@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
@@ -53,7 +53,7 @@ public class ConstructEdge {
 	 * @param v1 the first vertex
 	 * @param v2 the second vertex
 	 */
-	public void addEdge(Vertice v1, Vertice v2) {
+	public void addEdge(Vertex v1, Vertex v2) {
 		this.edge = new Edge(v1, v2);
 		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
@@ -67,7 +67,7 @@ public class ConstructEdge {
 	 * @param v2 the second vertex
 	 * @param curve the shape curve
 	 */
-	public void addEdge(Vertice v1, Vertice v2, Curve curve) {
+	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
 		this.edge = new Edge(v1, v2);
 		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		edge.setShapeCurve(curve);
@@ -81,7 +81,7 @@ public class ConstructEdge {
 	 * @param center the central vertex
 	 * @param curve the shape curve
 	 */
-	public void addEdge(Vertice v1, Vertice v2, Vertice center, Curve curve) {
+	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
 		this.edge = new Edge(v1, v2);
 		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.setCenter(center);
@@ -97,7 +97,7 @@ public class ConstructEdge {
 	 * @param control2 the second control vertex
 	 * @param curve the shape curve
 	 */
-	public void addEdge(Vertice v1, Vertice v2, Vertice control1, Vertice control2, Curve curve) {
+	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
 		this.edge = new Edge(v1, v2);
 		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
 		this.edge.setControl1(control1);

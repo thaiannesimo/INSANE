@@ -47,7 +47,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
@@ -350,7 +350,7 @@ public class DrawBuildUpFCylindricalShellDialog extends JDialog implements Actio
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		for (int i = 1; i <= subHor; i++) {
 			for (int j = 1; j <= subVer; j++) {
-				LinkedList<Vertice> vList = new LinkedList<Vertice>();
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				IPoint3d p1 = new IPoint3d();
 				IPoint3d p2 = new IPoint3d();
 				IPoint3d p3 = new IPoint3d();

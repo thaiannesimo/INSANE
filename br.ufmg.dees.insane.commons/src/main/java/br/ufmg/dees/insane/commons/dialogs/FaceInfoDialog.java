@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A dialog to list information about the faces. <br>
@@ -91,7 +91,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private Face face = new Face();
 	private String[] verticesLabelList;
 	private String[] edgesLabelList;
-	private LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
 
 	private InternalInterface intFrame;

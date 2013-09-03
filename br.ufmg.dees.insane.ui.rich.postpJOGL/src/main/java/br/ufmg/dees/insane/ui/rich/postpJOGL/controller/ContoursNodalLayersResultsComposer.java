@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.Contour;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.ContoursNodalResultsVisualizable;
@@ -178,7 +178,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 							for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
 								HalfEdge he = loop.getHalfEdgeList().get(l);
 								double value = (Double) he.getVertex().getValue(key);
-								Vertice v = he.getVertex();
+								Vertex v = he.getVertex();
 								calc.addVertex(v.getCoords(), value);
 							}
 							calc.end();
@@ -323,7 +323,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 	 */
 	private double findMaxValue() {
 		double vMax = 0.0;
-		Vertice v = null;
+		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
 			v = this.modelFemMesh.getVerticesList().get(i);
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
@@ -364,7 +364,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 	 */
 	private double findMinValue() {
 		double vMin = 0.0;
-		Vertice v = null;
+		Vertex v = null;
 		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
 			v = this.modelFemMesh.getVerticesList().get(i);
 			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {

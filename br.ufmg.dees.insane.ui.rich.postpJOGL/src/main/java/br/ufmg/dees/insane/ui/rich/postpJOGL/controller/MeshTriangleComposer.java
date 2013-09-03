@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshTriangleVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -88,7 +88,7 @@ public class MeshTriangleComposer implements Composable {
 	 */
 	private synchronized void drawTriangulation(GLAutoDrawable drawable) {
 		LinkedList<Face> tfaces = new LinkedList<Face>();
-		LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 		// Drawing the faces
 		ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
 		int cont = 0;
@@ -96,7 +96,7 @@ public class MeshTriangleComposer implements Composable {
 			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
 			tfaces = triangulation.getFacesList();
 			for (int k = 0; k < tfaces.size(); k++) {
-				verticesList = new LinkedList<Vertice>();
+				verticesList = new LinkedList<Vertex>();
 				verticesList = triangulation.getVertices(tfaces.get(k));
 				facePoints = new ArrayList<IPoint3d>();
 				for (int j = 0; j < verticesList.size(); j++) {

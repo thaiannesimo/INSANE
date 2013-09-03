@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -62,7 +62,7 @@ public class VertexComposerCS implements Composable {
 	private CrossSectionController	controller;
 	private VertexVisualizable 		vertexVisualizable;
 	private ArrayList<PointDraw> 	vertexList;
-	private LinkedList<Vertice> 		vList;
+	private LinkedList<Vertex> 		vList;
 	private GLUT 					glut = new GLUT();
 	public static final String		VERTEX_COMPOSER	= "VERTEX_COMPOSER";
 	
@@ -125,8 +125,8 @@ public class VertexComposerCS implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
-					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
+					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 					} // end of "if"
 				} // end of "for"
 			da.recompose();
@@ -139,8 +139,8 @@ public class VertexComposerCS implements Composable {
 			
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
-					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
+					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 					} // end of "if"
 				} // end of "for"
 			da.recompose();
@@ -153,8 +153,8 @@ public class VertexComposerCS implements Composable {
 				
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
-					if (!controller.getSelectedVerticesList().contains((Vertice) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertice) draw.getRepresents());
+					if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 					}
 				}	
 			da.recompose();
@@ -176,7 +176,7 @@ public class VertexComposerCS implements Composable {
 		
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
-			Vertice v = (Vertice) pD.getRepresents();
+			Vertex v = (Vertex) pD.getRepresents();
 			
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
@@ -203,7 +203,7 @@ public class VertexComposerCS implements Composable {
 				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
 						(float) (vertexList.get(i).getPoint().getY() - delta),
 						(float) (vertexList.get(i).getPoint().getZ()));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertice) vertexList.get(i).getRepresents()).getId());	
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());	
 			}
 			
 			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {

@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
@@ -150,8 +150,8 @@ public class InformationDialog extends JDialog {
 	 */
 	private void initializeComponent(Object obj) {
 
-		if (obj instanceof Vertice) {
-			Vertice vertex = (Vertice) obj;
+		if (obj instanceof Vertex) {
+			Vertex vertex = (Vertex) obj;
 			textArea = new JTextArea();
 			textArea.setBackground(Color.black);
 			textArea.setForeground(Color.GREEN);
@@ -208,7 +208,7 @@ public class InformationDialog extends JDialog {
 				loop = face.getLoopList().get(i);
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
-					Vertice v = he.getVertex();
+					Vertex v = he.getVertex();
 					text += v.getId() + " ";
 				}
 			}
@@ -217,7 +217,7 @@ public class InformationDialog extends JDialog {
 				loop = face.getLoopList().get(i);
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
-					Vertice v = he.getVertex();
+					Vertex v = he.getVertex();
 					text += "  " + "************************************\n";
 					text += "  " + "Node " + v.getId() + "\n";
 					text += "  " + "Coords: ";

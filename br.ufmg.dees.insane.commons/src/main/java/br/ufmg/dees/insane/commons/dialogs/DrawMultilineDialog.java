@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -100,11 +100,11 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	private IPoint3d coords;
 	private IPoint3d coordsFirst;
 	private int counter;
-	private LinkedList<Vertice> vList = new LinkedList<Vertice>();
+	private LinkedList<Vertex> vList = new LinkedList<Vertex>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 	private boolean aux = false;
 	private int size;
-	private Vertice v3;
+	private Vertex v3;
 
 	/**
 	 * The Constructor method for this class.
@@ -328,8 +328,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		closePolyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				Vertice v1 = dataStructure.getVertex(coordsFirst);
-				Vertice v2;
+				Vertex v1 = dataStructure.getVertex(coordsFirst);
+				Vertex v2;
 				if (aux) {
 					v2 = v3;
 				} else {
@@ -540,7 +540,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 							vList.add(dataStructure.getVerticesList().getLast());
 							controller.setDataStructure(dataStructure);
 						} else {
-							Vertice v = getVertex(coords);
+							Vertex v = getVertex(coords);
 							if (v == null) {
 								ConstructVertex opMV = new ConstructVertex(dataStructure);
 								opMV.addVertex(coords);
@@ -595,8 +595,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		closePolyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				Vertice v1 = vList.getFirst();
-				Vertice v2 = vList.getLast();
+				Vertex v1 = vList.getFirst();
+				Vertex v2 = vList.getLast();
 				closePoly(v1, v2);
 				addVertexButton.setEnabled(false);
 				closePolyButton.setEnabled(false);
@@ -635,7 +635,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	 * Draws the edges between the created vertices. 
 	 */
 	private void makeEdges() {
-		Vertice v1, v2;
+		Vertex v1, v2;
 		v2 = vList.getLast();
 		v1 = vList.get(size - 2);
 
@@ -657,7 +657,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	 * @param v1 the vertex 1
 	 * @param v2 the vertex 2 
 	 */
-	private void closePoly(Vertice v1, Vertice v2) {
+	private void closePoly(Vertex v1, Vertex v2) {
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
 				ConstructEdge opME = new ConstructEdge(dataStructure);
@@ -676,11 +676,11 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	 * @param p3dn the vertex coordinates
 	 * @return v2 the vertex 2 
 	 */
-	public Vertice getVertex(IPoint3d p3dn) {
+	public Vertex getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;
-		ListIterator<Vertice> itr = dataStructure.getVerticesList().listIterator();
+		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
 		while (itr.hasNext()) {
-			Vertice v = itr.next();
+			Vertex v = itr.next();
 			IPoint3d p3de = v.getCoords();
 			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
 				if (!v.isCtrlVertex()) {

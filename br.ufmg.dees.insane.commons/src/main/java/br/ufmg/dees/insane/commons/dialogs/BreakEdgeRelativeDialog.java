@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -110,8 +110,8 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 
 	private Edge edge;
-	private Vertice vS;
-	private Vertice vE;
+	private Vertex vS;
+	private Vertex vE;
 
 	private double distX;
 	private double distY;
@@ -380,7 +380,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 						IPoint3d p = new IPoint3d(x, y, z);
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(p);
-						Vertice v = dataStructure.getVerticesList().getLast();
+						Vertex v = dataStructure.getVerticesList().getLast();
 
 						// removing the original edge
 						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);

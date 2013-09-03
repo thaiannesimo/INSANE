@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveHoleCreateFace;
 
 /**
@@ -94,7 +94,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	private String[] verticesLabelList;
 	private LinkedList<Face> facesList = new LinkedList<Face>();
 	private LinkedList<Loop> holesList = new LinkedList<Loop>();
-	private LinkedList<Vertice> verticesList = new LinkedList<Vertice>();
+	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private boolean vertexID = false;
 	private boolean faceID = false;
 
@@ -203,7 +203,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				controller.deSelectAll();
 
 				face = dataStructure.getFace(((String) fList.getSelectedValue()).split(" ")[1]);
-				verticesList = new LinkedList<Vertice>();
+				verticesList = new LinkedList<Vertex>();
 
 				if (face != null) {
 					holesList = face.getLoopList();
@@ -230,7 +230,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 				String selectedValue = hList.getSelectedValue() + "";
 				int index = (int) Double.parseDouble(((String) hList.getSelectedValue()).split(" ")[1]);
 				loop = holesList.get(index);
-				verticesList = new LinkedList<Vertice>();
+				verticesList = new LinkedList<Vertex>();
 
 				if (loop != null) {
 					for (int i = 0; i < loop.getHalfEdgeList().size(); i++) {

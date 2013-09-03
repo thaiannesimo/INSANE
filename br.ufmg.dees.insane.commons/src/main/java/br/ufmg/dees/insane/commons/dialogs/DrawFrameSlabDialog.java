@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -99,9 +99,9 @@ public class DrawFrameSlabDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private IPoint3d v1Coords;
-	private Vertice v1;
+	private Vertex v1;
 	private IPoint3d v2Coords;
-	private Vertice v2;
+	private Vertex v2;
 	private int subAxisX;
 	private int subAxisY;
 	private double coordZ;
@@ -381,11 +381,11 @@ public class DrawFrameSlabDialog extends JDialog implements ActionListener {
 				for (int j = 1; j <= subAxisX; j++) {
 
 					// Creates the vertices of the rectangles of the slab.
-					LinkedList<Vertice> vList = new LinkedList<Vertice>();
+					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					ConstructVertex opMV = new ConstructVertex(dataStructure);
 					ConstructEdge opME = new ConstructEdge(dataStructure);
 					IPoint3d p1, p2, p3, p4;
-					Vertice a1, a2, a3, a4;
+					Vertex a1, a2, a3, a4;
 
 					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), coordZ);
 					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, coordZ);

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.NonLocalPrinc
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthIncrementLaw.CrackGrowthIncrementLaw;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentDetector.SplitElementDetect;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
-import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertice;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
@@ -159,7 +159,7 @@ public class CrackInterior extends EnrichmentItem {
 	 * 	- Crack with one tip  : [right tip]
 	 */
 	public void updateMyGeometry(){
-		Vertex t, tip;
+		Vertice t, tip;
 		Segment s, seg;
 		PiecewiseLinear geo = (PiecewiseLinear) this.getMyGeometry();
 		
@@ -169,7 +169,7 @@ public class CrackInterior extends EnrichmentItem {
 			seg = new Segment(s.getFirstPoint(),s.getSecondPoint());
 			
 			t = this.getMyTips().get(0).getTip();
-			tip = new Vertex();
+			tip = new Vertice();
 			tip.setCoordinates(s.getSecondPoint().getX(), s.getSecondPoint().getY());
 			tip.setLabel(t.getLabel());
 			tip.setMyGeoDescription(t.getMyGeoDescription());
@@ -185,7 +185,7 @@ public class CrackInterior extends EnrichmentItem {
 				s = this.getMyTips().get(i).getTipSegment();
 				// first tip, i.e., left tip !!!
 				if(i == 0){
-					tip = new Vertex();
+					tip = new Vertice();
 					tip.setCoordinates(s.getSecondPoint().getX(), s.getSecondPoint().getY());
 					tip.setLabel(t.getLabel());
 					tip.setMyGeoDescription(t.getMyGeoDescription());
@@ -196,7 +196,7 @@ public class CrackInterior extends EnrichmentItem {
 				}
 				// second tip, i.e., right tip !!!
 				else if(i == 1){
-					tip = new Vertex();
+					tip = new Vertice();
 					tip.setCoordinates(s.getSecondPoint().getX(), s.getSecondPoint().getY());
 					tip.setLabel(t.getLabel());
 					tip.setMyGeoDescription(t.getMyGeoDescription());
@@ -346,7 +346,7 @@ public class CrackInterior extends EnrichmentItem {
 		ListIterator<CrackTip> cTips = this.getMyTips().listIterator();
 		while(cTips.hasNext()){
 			CrackTip cTip = (CrackTip) cTips.next();
-			Vertex tip = cTip.getTip();
+			Vertice tip = cTip.getTip();
 			if(this.interactsWith(e) && tip.isInside(e)){
 				e.isEnrichedWith(this);
 				this.setInteractedElements(e);
@@ -430,7 +430,7 @@ public class CrackInterior extends EnrichmentItem {
 				
 				double auxCrackTipNormalX = cTip.getTipSegment().getSecondPoint().getX() + x1;
 				double auxCrackTipNormalY = cTip.getTipSegment().getSecondPoint().getY() + y1;
-				Vertex auxCrackTipPositiveOmega = new Vertex();
+				Vertice auxCrackTipPositiveOmega = new Vertice();
 				auxCrackTipPositiveOmega.setCoordinates(auxCrackTipNormalX, auxCrackTipNormalY);
 				IPoint3d auxCrackTipPositOmega = new IPoint3d(auxCrackTipNormalX, auxCrackTipNormalY);
 				

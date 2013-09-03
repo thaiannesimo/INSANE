@@ -39,7 +39,7 @@ public class HalfEdge implements Serializable {
 
 	private String id;
 	private Edge edge;
-	private Vertice vertex;
+	private Vertex vertex;
 	private Loop loop;
 
 	/**
@@ -54,7 +54,7 @@ public class HalfEdge implements Serializable {
 	 * @param loop The loop of this halfedge.
 	 * @param edge The edge.
 	 */
-	public HalfEdge(Vertice vertex, Loop loop, Edge edge) {
+	public HalfEdge(Vertex vertex, Loop loop, Edge edge) {
 		this.vertex = vertex;
 		this.loop = loop;
 		this.edge = edge;
@@ -65,7 +65,7 @@ public class HalfEdge implements Serializable {
 	 * @param vertex The vertex of this halfedge.
 	 * @param edge The edge.
 	 */
-	public HalfEdge(Vertice vertex, Edge edge) {
+	public HalfEdge(Vertex vertex, Edge edge) {
 		this.vertex = vertex;
 		this.edge = edge;
 	}
@@ -87,14 +87,14 @@ public class HalfEdge implements Serializable {
 	/**
 	 * @return Returns the vertex.
 	 */
-	public Vertice getVertex() {
+	public Vertex getVertex() {
 		return vertex;
 	}
 
 	/**
 	 * @param vertex The vertex to set.
 	 */
-	public void setVertex(Vertice vertex) {
+	public void setVertex(Vertex vertex) {
 		this.vertex = vertex;
 	}
 

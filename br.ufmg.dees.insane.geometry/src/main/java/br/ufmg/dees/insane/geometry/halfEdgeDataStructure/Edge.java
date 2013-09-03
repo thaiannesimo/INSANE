@@ -43,13 +43,43 @@ public class Edge implements Serializable {
 	private String id;
 	private HalfEdge rightHalfEdge;
 	private HalfEdge leftHalfEdge;
-	private Vertice vStart;
-	private Vertice vEnd;
-	private Vertice control1;
-	private Vertice control2;
-	private Vertice center;
+	private Vertex vStart;
+	private Vertex vEnd;
+	private Vertex control1;
+	private Vertex control2;
+	private Vertex center;
 	private Curve shapeCurve = null;
 	private HashMap<String, Object> values;
+	private boolean isOuterEdge = false;
+	private boolean isPartOfNonConvex = false;
+
+	/**
+	 * @return the isOuterEdge
+	 */
+	public boolean isOuterEdge() {
+		return isOuterEdge;
+	}
+
+	/**
+	 * @param isOuterEdge the isOuterEdge to set
+	 */
+	public void setOuterEdge(boolean isOuterEdge) {
+		this.isOuterEdge = isOuterEdge;
+	}
+
+	/**
+	 * @return the partOfNonConvex
+	 */
+	public boolean isPartOfNonConvex() {
+		return isPartOfNonConvex;
+	}
+
+	/**
+	 * @param partOfNonConvex the partOfNonConvex to set
+	 */
+	public void setPartOfNonConvex(boolean partOfNonConvex) {
+		this.isPartOfNonConvex = partOfNonConvex;
+	}
 
 	/**
 	 * The constructor default.
@@ -77,7 +107,7 @@ public class Edge implements Serializable {
 	 * @param v1 The first vertex.
 	 * @param v2 The second vertex.
 	 */
-	public Edge(Vertice v1, Vertice v2) {
+	public Edge(Vertex v1, Vertex v2) {
 		this.values = new HashMap<String, Object>();
 		this.vStart = v1;
 		this.vEnd = v2;
@@ -92,7 +122,7 @@ public class Edge implements Serializable {
 	 * @param v2 The second vertex.
 	 * @param iD The vertex id.
 	 */
-	public Edge(String iD, Vertice v1, Vertice v2) {
+	public Edge(String iD, Vertex v1, Vertex v2) {
 		this.vStart = v1;
 		this.vEnd = v2;
 		this.rightHalfEdge = new HalfEdge(v1, this);
@@ -132,70 +162,70 @@ public class Edge implements Serializable {
 	/**
 	 * @return Returns the vEnd.
 	 */
-	public Vertice getVEnd() {
+	public Vertex getVEnd() {
 		return vEnd;
 	}
 
 	/**
 	 * @param end The vEnd to set.
 	 */
-	public void setVEnd(Vertice end) {
+	public void setVEnd(Vertex end) {
 		vEnd = end;
 	}
 
 	/**
 	 * @return Returns the vStart.
 	 */
-	public Vertice getVStart() {
+	public Vertex getVStart() {
 		return vStart;
 	}
 
 	/**
 	 * @param start The vStart to set.
 	 */
-	public void setVStart(Vertice start) {
+	public void setVStart(Vertex start) {
 		vStart = start;
 	}
 	
 	/**
 	 * @return Returns the center of control.
 	 */
-	public Vertice getCenter() {
+	public Vertex getCenter() {
 		return center;
 	}
 
 	/**
 	 * @param v The center to set.
 	 */
-	public void setCenter(Vertice v) {
+	public void setCenter(Vertex v) {
 		center = v;
 	}
 	
 	/**
 	 * @return Returns the vertex of control.
 	 */
-	public Vertice getControl1() {
+	public Vertex getControl1() {
 		return control1;
 	}
 
 	/**
 	 * @param control The control to set.
 	 */
-	public void setControl1(Vertice control) {
+	public void setControl1(Vertex control) {
 		control1 = control;
 	}
 	
 	/**
 	 * @return Returns the vertex of control 2.
 	 */
-	public Vertice getControl2() {
+	public Vertex getControl2() {
 		return control2;
 	}
 
 	/**
 	 * @param control The vertex of control 2 to set.
 	 */
-	public void setControl2(Vertice control) {
+	public void setControl2(Vertex control) {
 		control2 = control;
 	}
 

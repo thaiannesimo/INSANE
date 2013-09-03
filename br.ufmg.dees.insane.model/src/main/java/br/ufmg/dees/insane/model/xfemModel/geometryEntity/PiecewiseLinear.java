@@ -49,7 +49,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	/**
 	 * The List holding each Vertex that belongs to this PiecewiseLinear GeometryEntity.
 	 */
-	private List<Vertex> vertexList;
+	private List<Vertice> vertexList;
 	
 	/**
 	 * The List holding each Segment that belongs to this PiecewiseLinear GeometryEntity.
@@ -63,7 +63,7 @@ public class PiecewiseLinear extends GeometryEntity {
 		super();
 		// TODO Auto-generated constructor stub
 		this.myGeoDescription = new StandardDescription();
-		this.vertexList = new ArrayList<Vertex>();
+		this.vertexList = new ArrayList<Vertice>();
 		this.segmentList = new ArrayList<Segment>();
 	}
 
@@ -101,7 +101,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	 * 
 	 * @param vertex
 	 */
-	public void setVertex(Vertex vertex){
+	public void setVertex(Vertice vertex){
 		vertex.setMyParent(this);
 		this.vertexList.add(vertex);
 	}
@@ -109,14 +109,14 @@ public class PiecewiseLinear extends GeometryEntity {
 	/**
 	 * @return Returns the vertexList.
 	 */
-	public List<Vertex> getVertexList() {
+	public List<Vertice> getVertexList() {
 		return vertexList;
 	}
 
 	/**
 	 * @param vertexList The vertexList to set.
 	 */
-	public void setVertexList(List<Vertex> vertexList) {
+	public void setVertexList(List<Vertice> vertexList) {
 		this.vertexList = vertexList;
 	}
 
@@ -157,7 +157,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	 * @return The segment which is closest to provided point.
 	 */
 	public Segment getSegmentClosestTo(IPoint3d point){
-		List<Vertex> vertexList = this.getVertexList();
+		List<Vertice> vertexList = this.getVertexList();
 		if(vertexList.size() == 2)
 			return new Segment(new IPoint3d(vertexList.get(0).getCoordinates(0),vertexList.get(0).getCoordinates(1)),
 					          new IPoint3d(vertexList.get(1).getCoordinates(0),vertexList.get(1).getCoordinates(1)));
@@ -223,7 +223,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	 * @param tip The crack tip.
 	 * @return The segment that contains the crack tip.
 	 */
-	public Segment getSegmentContain(Vertex tip){
+	public Segment getSegmentContain(Vertice tip){
 		Segment segmentContainTip = new Segment();
 		
 		double x = tip.getCoordinates(0);
@@ -258,7 +258,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	 * belonging to this PiecewiseLinear GeometryEntity.
 	 * @param v The vertex to insert.
 	 */
-	public void insertNewVertexInFront(Vertex v){
+	public void insertNewVertexInFront(Vertice v){
 		this.vertexList.add(0,v);
 	}
 	
@@ -267,7 +267,7 @@ public class PiecewiseLinear extends GeometryEntity {
 	 * belonging to this PiecewiseLinear GeometryEntity.
 	 * @param v The vertex to insert.
 	 */
-	public void insertNewVertexAtBack(Vertex v){
+	public void insertNewVertexAtBack(Vertice v){
 		this.vertexList.add(v);
 	}
 	

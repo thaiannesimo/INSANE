@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
-import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
+import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertice;
 import br.ufmg.dees.insane.model.xfemModel.integrationRule.IntegrationRule;
 import br.ufmg.dees.insane.model.xfemModel.integrationRule.SplitGaussLegendreQuadrature;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
@@ -1105,7 +1105,7 @@ public abstract class XFEMElement extends ParametricElement {
 		}
 		if(cTip.isOnNode() || isCloseToNode){
 			cTipPoint = new IPoint3d(cTip.getTipSegment().getSecondPoint().getX(), cTip.getTipSegment().getSecondPoint().getY());
-			Vertex crTip = new Vertex();
+			Vertice crTip = new Vertice();
 			crTip.setCoordinates(cTipPoint.getX(), cTipPoint.getY());
 			
 			XFEMElementNode pickedNode = null;
@@ -1696,7 +1696,7 @@ public abstract class XFEMElement extends ParametricElement {
 	public List<XFEMElement> getCrackTipElementNeighborsCrossedBy(CrackTip tip){
 		List<XFEMElement> listOfElms = new ArrayList<XFEMElement>();
 		
-		IPoint3d p1 = new IPoint3d(((Vertex)tip.getMyGeometry()).getCoordinates(0), ((Vertex)tip.getMyGeometry()).getCoordinates(1));
+		IPoint3d p1 = new IPoint3d(((Vertice)tip.getMyGeometry()).getCoordinates(0), ((Vertice)tip.getMyGeometry()).getCoordinates(1));
 		
 		IVector normalDirection = tip.getNormalCrackVector();
 		if(normalDirection == null){

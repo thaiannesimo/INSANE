@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -82,7 +82,7 @@ public final class DegenerationPostP {
 	/**
 	 * @param v vertex.
 	 */
-	public void stressAtPoint(Vertice v) {
+	public void stressAtPoint(Vertex v) {
 
 		double y = v.getCoords().getY();
 		double z = v.getCoords().getZ();

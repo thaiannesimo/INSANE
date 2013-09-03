@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
@@ -55,8 +55,8 @@ public class DrawRectangleMouseCommand implements Command {
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
-	private Vertice v1;
-	private Vertice v2;
+	private Vertex v1;
+	private Vertex v2;
 	private int clicks = 0;
 
 	/**
@@ -198,7 +198,7 @@ public class DrawRectangleMouseCommand implements Command {
 	 */
 	private void makeRectangle() {
 		// creates the vertices of the rectangle
-		LinkedList<Vertice> vList = new LinkedList<Vertice>();
+		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		ConstructVertex opMV = new ConstructVertex(dataStructure);
 
 		vList.add(v1);
@@ -208,7 +208,7 @@ public class DrawRectangleMouseCommand implements Command {
 			opMV.addVertex(p1);
 			vList.add(dataStructure.getVerticesList().getLast());
 		} else {
-			Vertice vP1 = getVertex(p1);
+			Vertex vP1 = getVertex(p1);
 			if (vP1 == null) {
 				opMV.addVertex(p1);
 				vList.add(dataStructure.getVerticesList().getLast());
@@ -224,7 +224,7 @@ public class DrawRectangleMouseCommand implements Command {
 			opMV.addVertex(p2);
 			vList.add(dataStructure.getVerticesList().getLast());
 		} else {
-			Vertice vP2 = getVertex(p2);
+			Vertex vP2 = getVertex(p2);
 			if (vP2 == null) {
 				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
@@ -238,8 +238,8 @@ public class DrawRectangleMouseCommand implements Command {
 		opME.addEdge(vList.get(1), vList.get(2));
 		opME.addEdge(vList.get(2), vList.get(3));
 		opME.addEdge(vList.get(3), vList.get(0));
-		v1 = new Vertice();
-		v1 = new Vertice();
+		v1 = new Vertex();
+		v1 = new Vertex();
 		clicks = 0;
 		point = new IPoint3d();
 	}
@@ -250,11 +250,11 @@ public class DrawRectangleMouseCommand implements Command {
 	 * @param p3dn the vertex coordinates
 	 * @return vertex.
 	 */
-	public Vertice getVertex(IPoint3d p3dn) {
+	public Vertex getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;
-		ListIterator<Vertice> itr = dataStructure.getVerticesList().listIterator();
+		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
 		while (itr.hasNext()) {
-			Vertice v = itr.next();
+			Vertex v = itr.next();
 			IPoint3d p3de = v.getCoords();
 			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
 				if (!v.isCtrlVertex()) {

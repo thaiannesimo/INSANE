@@ -30,7 +30,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Vector;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * 
@@ -58,7 +58,7 @@ public class Delaunay extends Triangulation {
 	 * The constructor of this class.
 	 * @param vertices The vertices to triagulate
 	 */
-	public Delaunay(LinkedList<Vertice> vertices) {
+	public Delaunay(LinkedList<Vertex> vertices) {
 		super(vertices);
 		super.setDelaunay(this);
 		tris = new Vector<TriangleD>();

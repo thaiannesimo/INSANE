@@ -42,7 +42,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import com.sun.opengl.util.texture.TextureData;
@@ -56,7 +56,7 @@ import com.sun.opengl.util.texture.TextureData;
 public class FaceDraw extends Draw {
 
 	private Polygon shape;
-	private LinkedList<Vertice> verticesList;
+	private LinkedList<Vertex> verticesList;
 	private double[] normal = new double[3];
 	private float intensity = 1.0f;
 	private boolean isBlend = false;
@@ -76,7 +76,7 @@ public class FaceDraw extends Draw {
 	 * @param view the view.
 	 * @param represents the represents.
 	 */
-	public FaceDraw(LinkedList<Vertice> verticesList, IViewJOGL view, Object represents) {
+	public FaceDraw(LinkedList<Vertex> verticesList, IViewJOGL view, Object represents) {
 		this.verticesList = verticesList;
 		this.setView(view);
 		this.setRepresents(represents);
@@ -116,7 +116,7 @@ public class FaceDraw extends Draw {
 			}
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			for (int i = 0; i < verticesList.size(); i++) {
-				IPoint3d p = ((Vertice) verticesList.get(i)).getCoords();
+				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 				double x = p.getX();
 				double y = p.getY();
 				double z = p.getZ();
@@ -174,7 +174,7 @@ public class FaceDraw extends Draw {
 		gl.glNormal3d(normal[0], normal[1], normal[2]);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
 		for (int i = 0; i < verticesList.size(); i++) {
-			IPoint3d p = ((Vertice) verticesList.get(i)).getCoords();
+			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 			double x = p.getX();
 			double y = p.getY();
 			double z = p.getZ();
@@ -298,7 +298,7 @@ public class FaceDraw extends Draw {
 	 * Return the LinkedList.
 	 * @return the verticesList the LinkedList.
 	 */
-	public LinkedList<Vertice> getVerticesList() {
+	public LinkedList<Vertex> getVerticesList() {
 		return verticesList;
 	}
 
@@ -306,7 +306,7 @@ public class FaceDraw extends Draw {
 	 * Set the LinkedList to verticesList.
 	 * @param verticesList the verticesList to set
 	 */
-	public void setVerticesList(LinkedList<Vertice> verticesList) {
+	public void setVerticesList(LinkedList<Vertex> verticesList) {
 		this.verticesList = verticesList;
 	}
 

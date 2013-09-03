@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A class representing the state of the view.
@@ -95,7 +95,7 @@ public class ViewStateJOGL implements Serializable {
 	private double translationX = 0.0;
 	private double translationY = 0.0;
 	private double translationZ = 0.0;
-	private Vertice basePoint;
+	private Vertex basePoint;
 
 	// // the model file path
 	// private String path = new String("");
@@ -1043,14 +1043,14 @@ public class ViewStateJOGL implements Serializable {
 	/**
 	 * @return the auxBary
 	 */
-	public Vertice getBasePoint() {
+	public Vertex getBasePoint() {
 		return basePoint;
 	}
 
 	/**
 	 * @param basePoint the central point to set
 	 */
-	public void setBasePoint(Vertice basePoint) {
+	public void setBasePoint(Vertex basePoint) {
 		this.basePoint = basePoint;
 	}
 

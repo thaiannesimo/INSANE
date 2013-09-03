@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.NodalLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -55,7 +55,7 @@ public class NodalLoadsComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
-	private LinkedList<Vertice> vertices;
+	private LinkedList<Vertex> vertices;
 	private AttributesViewState attributesViewState;
 	private NodalLoadVisualizable nodalLoadsVisualizable;
 
@@ -96,9 +96,9 @@ public class NodalLoadsComposer implements Composable {
 	private void nodalLoadsCompose() {
 		nodalLoadsDraw = new ArrayList<Draw>();
 
-		Iterator<Vertice> itr = this.vertices.iterator();
+		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
-			Vertice vertices = itr.next();
+			Vertex vertices = itr.next();
 			if (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertices)) {
 				boolean nLFx = false;
 				boolean nLFy = false;

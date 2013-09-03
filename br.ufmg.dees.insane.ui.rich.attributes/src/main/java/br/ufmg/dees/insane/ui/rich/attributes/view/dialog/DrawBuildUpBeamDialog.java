@@ -53,7 +53,7 @@ import javax.swing.table.DefaultTableModel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
@@ -103,7 +103,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	private IPoint3d vCoords;
-	private Vertice v;
+	private Vertex v;
 	private LinkedList<String> idList = new LinkedList<String>();
 	private double x;
 	private double y;
@@ -469,12 +469,12 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 
 				ConstructEdge opME = new ConstructEdge(dataStructure);
 
-				Vertice a1 = dataStructure.getVerticesList().getLast();
+				Vertex a1 = dataStructure.getVerticesList().getLast();
 				IPoint3d p1 = new IPoint3d(a1.getCoords().getX(), a1.getCoords().getY(), a1.getCoords().getZ());
 
 				IPoint3d p2 = new IPoint3d(p1.getX() + span, y, z);
 				opMVFS.addVertex(p2);
-				Vertice a2 = dataStructure.getVertex(p2);
+				Vertex a2 = dataStructure.getVertex(p2);
 
 				opME.addEdge(a1, a2);
 
@@ -482,7 +482,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 
 			} else {
 				ConstructEdge opME = new ConstructEdge(dataStructure);
-				Vertice v1 = dataStructure.getVertex(idList.getLast());
+				Vertex v1 = dataStructure.getVertex(idList.getLast());
 				IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
 				opMVFS.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
@@ -518,7 +518,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 			// Creates the vertices of the rectangles
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			IPoint3d p1, p2;
-			Vertice a1, a2;
+			Vertex a1, a2;
 
 			p1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY(), v.getCoords().getZ());
 			p2 = new IPoint3d(p1.getX() + dx, y, z);

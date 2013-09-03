@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 
 /**
@@ -54,7 +54,7 @@ public class FillHEDSFromModelData {
 	public static void fillModelFromFile(HalfEdgeDataStructure heModel, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		LinkedList<Solid> solids = new LinkedList<Solid>();
-		LinkedList<Vertice> vertices = new LinkedList<Vertice>();
+		LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 		LinkedList<Edge> edges = new LinkedList<Edge>();
 		LinkedList<Face> faces = new LinkedList<Face>();
 		try {

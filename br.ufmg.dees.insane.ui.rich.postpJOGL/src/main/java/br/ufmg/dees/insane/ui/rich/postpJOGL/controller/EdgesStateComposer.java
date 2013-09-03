@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertice;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -105,8 +105,8 @@ public class EdgesStateComposer implements Composable {
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-				Vertice v1 = edge.getVStart();
-				Vertice v2 = edge.getVEnd();
+				Vertex v1 = edge.getVStart();
+				Vertex v2 = edge.getVEnd();
 
 				double value1X = 0.0;
 				double value1Y = 0.0;
@@ -161,8 +161,8 @@ public class EdgesStateComposer implements Composable {
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().contains(edge)) {
-				Vertice v1 = edge.getVStart();
-				Vertice v2 = edge.getVEnd();
+				Vertex v1 = edge.getVStart();
+				Vertex v2 = edge.getVEnd();
 
 				double value1X = 0.0;
 				double value1Y = 0.0;
