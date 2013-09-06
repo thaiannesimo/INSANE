@@ -54,6 +54,7 @@ public class OpenBuildUpCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		OpenBuildUpDialog dlg = new OpenBuildUpDialog(parent);
+		dlg.setVisible(true);
 	}
 
 	/** {@inheritDoc} */
@@ -66,5 +67,19 @@ public class OpenBuildUpCommand implements Command {
 	public void redo() {
 		// TODO Auto-generated method stub
 		
+	}
+
+	/**
+	 * @return return parent frame
+	 */
+	public JFrame getFrame() {
+		return frame;
+	}
+
+	/**
+	 * @param frame sets the parent frame
+	 */
+	public void setFrame(JFrame frame) {
+		this.frame = frame;
 	}
 }

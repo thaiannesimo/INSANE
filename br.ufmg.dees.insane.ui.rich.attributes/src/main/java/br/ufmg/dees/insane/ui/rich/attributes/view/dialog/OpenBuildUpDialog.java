@@ -96,8 +96,7 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
 		frame.setSize(400, 450);
 		frame.add(panel);
 		frame.setLocationRelativeTo(null);
-		frame.setVisible(true);
-		frame.setTitle("Modelos Pré-definidos");
+		frame.setTitle("Modelos Prï¿½-definidos");
 		frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
 		//Creates the buttons

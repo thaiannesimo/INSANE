@@ -169,8 +169,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		} else if (convType == DISPLACEMENT) {
 			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		} else if (convType == BOTH) {
-			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r)) && 
-						 conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
+			convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r)) 
+					&& conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
 		}
 
 		this.currentError = conv.getError();
