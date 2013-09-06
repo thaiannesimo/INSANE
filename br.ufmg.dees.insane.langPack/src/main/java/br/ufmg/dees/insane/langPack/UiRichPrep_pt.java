@@ -67,6 +67,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"gIntFrameGeo", "Geometria:  "},
 		{"gIntFrameMesh", "Malha:  "},
 		{"gWaitMessage", "Aguarde..."},
+		{ "uiShowAxisCoords", "Mostrar Eixos" },
 
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},

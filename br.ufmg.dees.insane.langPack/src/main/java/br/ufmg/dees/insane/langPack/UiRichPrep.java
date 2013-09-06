@@ -67,6 +67,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "gIntFrameGeo", "Geometry:  " },
 			{ "gIntFrameMesh", "Mesh:  " },
 			{ "gWaitMessage", "Wait..." },
+			{ "uiShowAxisCoords", "Show Axis" },
 
 			// Save properties file
 			{ "cmSavingFile", "Error saving file" },
@@ -286,6 +287,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiShowNodeLabels", "Show the nodes id." },
 			{ "uiShowNodeCoords", "Show the nodes coordinates." },
 			{ "uiShowElementCoords", "Show the elements coordinates." },
+			{"uiShowAxisCoords", "Show element Local Axis"},
 			{ "uiShowSectionId", "Show the cross sections id." },
 
 			// Builded-Up Show
@@ -1141,6 +1143,7 @@ public class UiRichPrep extends ListResourceBundle {
 			// Command Distance
 			{ "cmdDistance_msg1", "Distance >> Especify the first point:  " },
 			{ "cmdDistance_msg2", "Distance >> Especify the second point:  " },
+
 			{ "cmdDistance_msg3", "The point must be diferent..." },
 			{ "cmdDistance_msg4", "Distance = " },
 			{ "cmdDistance_msg5", "Point:  " },
