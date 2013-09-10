@@ -41,6 +41,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since March 2005, last modified August 2012
  */
+/**
+ * @author FELICIO
+ *
+ */
 public class StandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -204,7 +208,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return dxq;
 	}
 
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.solution.step.Step#assignStepState(double)
+	 */
 	public void assignStepState(double lambda) {
 
 		solverAdapter.assignAndUpdateSolverVariables(lambda);

@@ -307,7 +307,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 			{ "dlgDFSDError4", "\n3- As dimens\u00f5es angulares (horizontal e vertical) " + "devem ser n\u00fameros reais (0 < horizontal <= 360 \n    e 0 < vertical <= 90);" },
 			{ "dlgDFSDError5", "\n4- As subdivis\u00f5es (tr\u00f3picos e meridianos) " + "devem ser n\u00fameros inteiros (tr\u00f3picos >= 1 e meridianos >= 3)." },
 			{ "dlgDSDWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual" },
-			{ "dlgDSDWMsg1", "ATEN\u00c7\u00c3O: pressione ENTER apos digitar o tamanho do vão" },
 
 			// Draw Plane Shell (DrawPlaneShellDialog)
 			{ "dlgDPSTitle", "Desenhar Casca Plana" },
@@ -445,7 +444,6 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 			{ "dlgDBSameSpans", "V\u00e3os iguais" },
 			{ "dlgDBDifferentSpans", "V\u00e3os diferentes" },
 			{ "dlgDBAdd", "Adicionar" },
-			{ "dlgDBCreate", "Criar" },
 			{ "dlgDBError", "Erro na entrada de dados" },
 			{ "dlgDBError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" + " reais;" },
 			{ "dlgDBError2", "\n2- O comprimento deve ser um n\u00famero real positivo;" },

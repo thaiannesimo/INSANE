@@ -112,7 +112,6 @@ public class ControlSequencesDialog extends JFrame {
 		table.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0), "removeSelectedRows");
 		table.getActionMap().put("removeSelectedRows", new AbstractAction() {
 			private static final long serialVersionUID = 1L;
-			@Override
 			public void actionPerformed(ActionEvent e) {
 				if (table.getSelectedRows().length != 0) {
 					DefaultTableModel tm = (DefaultTableModel) table.getModel();
@@ -137,7 +136,7 @@ public class ControlSequencesDialog extends JFrame {
 		ListSelectionModel lineSelectionModel = table.getSelectionModel();
 		lineSelectionModel.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		lineSelectionModel.addListSelectionListener(new ListSelectionListener() {
-			@Override
+
 			public void valueChanged(ListSelectionEvent e) {
 				if (!e.getValueIsAdjusting()) {
 

@@ -157,8 +157,7 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 	 * @param o o
 	 * @param arg arg
 	 */
-	@Override
-	public void update(Observable o, Object arg) {
+    public void update(Observable o, Object arg) {
 		hasChanged();
 		setChanged();
 		this.notifyObservers(this);

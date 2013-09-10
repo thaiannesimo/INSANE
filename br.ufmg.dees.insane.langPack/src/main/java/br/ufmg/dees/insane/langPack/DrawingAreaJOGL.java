@@ -460,14 +460,12 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			{ "dlgDBSameSpans", "Same Spans" },
 			{ "dlgDBDifferentSpans", "Different Spans" },
 			{ "dlgDBAdd", "Add Span" },
-			{ "dlgDBCreate", "Create Span" },
 			{ "dlgDBError", "Error in data input" },
 			{ "dlgDBError1", "1- The coordinates of the vertex must be real numbers;" },
 			{ "dlgDBError2", "\n2- The length must be a real positive number;" },
 			{ "dlgDBError3", "\n3- The number of subdivisions must be a positive integer." },
 			{ "dlgDBError4", "\n2- The span must be a positive real number." },
 			{ "dlgDBWMsg", "ATTENTION: this shortcut will erase all the current geometry" },
-			{ "dlgDBWMsg1", "ATTENTION: press ENTER after writing the span" },
 
 			// Draw Truss
 			{ "dlgDPTTitle", "Draw Pratt Truss" },
