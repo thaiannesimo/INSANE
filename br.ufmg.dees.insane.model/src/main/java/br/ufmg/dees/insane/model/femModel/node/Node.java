@@ -425,7 +425,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	}
 
 	/** 
-	 * The method initilizes the unknown variables of the node.
+	 * The method initializes the unknown variables of the node.
 	 * @param dofLabels The labels of the degrees of freedom of this Node.
 	 */
 	public void init(PointValues dofLabels) {

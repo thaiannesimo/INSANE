@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -84,6 +85,9 @@ public class MfreeModel extends FemModel {
 
 	/** This MfreeModel's shape. */
 	private MfreeShape mfShape;
+	
+	/** This MfreeModel's crack treatment. */
+	private int mfCrack;
 
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
@@ -505,7 +509,7 @@ public class MfreeModel extends FemModel {
 	//	}
 
 	//	/**
-	//	 * Inits the static varibles of the node, according the Model Problem Driver. 
+	//	 * Inits the static variables of the node, according the Model Problem Driver. 
 	//	 */
 	/** {@inheritDoc} */
 	@Override
@@ -543,10 +547,14 @@ public class MfreeModel extends FemModel {
 			node.clearDOFLables();
 		}
 
+		// Add Protected Segment - for visibility in meshless
 		// Begin Test
 		//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
 		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
-		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0,   0.0), new IPoint3d(250.0, 250.0))); // this one should do the trick
+				//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
+		this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.25), new IPoint3d(0.499, -5.0))); // this one should do the trick
+
+				
 		// End
 
 		// List of mesh free nodes.
@@ -760,6 +768,14 @@ public class MfreeModel extends FemModel {
 				}
 			}
 		}
+	}
+
+	public int getMfCrack() {
+		return this.mfCrack;
+	}
+
+	public void setMfCrack(int crack) {
+		this.mfCrack = crack;
 	}
 
 }

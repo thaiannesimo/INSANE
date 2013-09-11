@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+
 /**
  * @author Kelson Wolff
  * 
@@ -488,6 +489,23 @@ public class Segment implements java.io.Serializable {
 		det += b.getX() * c.getY() - c.getX() * b.getY();
 		return det;
 	}
+	
+	/**
+	 * Returns the segment length
+	 * 
+	 */
+	
+	public double getLength() {
+		double length = 0.0;
+		double x1 = this.getFirstPoint().getX();
+		double x2 = this.getSecondPoint().getX();
+		double y1 = this.getFirstPoint().getY();
+		double y2 = this.getSecondPoint().getY();
+		
+		length = Math.sqrt(Math.pow((x1-x2),2)+Math.pow((y1-y2),2));
+		
+		return length;
+	}	
 
 	/**
 	 * Returns twice the signed area of the triangle (ab,c).

@@ -92,7 +92,7 @@ public class Ozbolt extends MicroplaneMaterial {
 
 	/** 
 	 * Returns the volumetric damage.
-	 * @param ev The volumtric strain.
+	 * @param ev The volumetric strain.
 	 * @return The law volumetric damage.
 	 */
 	public double volDamage(double ev) {

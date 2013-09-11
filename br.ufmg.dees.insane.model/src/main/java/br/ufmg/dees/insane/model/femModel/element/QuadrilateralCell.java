@@ -66,6 +66,10 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 	/** A list of protected inner boundaries. */
 	private List<Segment> listOfSegments = new ArrayList<Segment>();
 	
+	/** Crack treatment strategy in meshfree.  */
+	
+	private int crackTreatment;
+	
 	/**
 	 * 
 	 * @return A list of inner boundaries.
@@ -84,15 +88,12 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
 		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
 															// incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's
 															// support domain
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-																	// iterator
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
 		// Asks each domain node whether it is inside the influence domain of
 		// cell's incidence nodes
@@ -140,7 +141,6 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
 		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
 															// incidence
@@ -164,26 +164,36 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
 					ListIterator<Segment> segments = listOfSegments.listIterator();
 					boolean intersects = false;
+					boolean diffractionC = false; // diffraction method point C
+					boolean diffractionD = false; // diffraction method point D
 					while (segments.hasNext() && !intersects) {
 						Segment seg = segments.next();
 						if (sAB.properIntersection(seg)) {
-							intersects = true; // intersects || true;
-							// // System.out.println("Segment (" +
-							// node.getLabel() + "," +
-							// incidence.get(i).getLabel() +
-							// ") intercepts segment ([" +
-							// System.out.println("   Node " + node.getLabel() +
-							// " is inside the domain of influence of node " +
-							// incidence.get(i).getLabel() +
-							// " their segment intercepts segment ([" +
-							// seg.getFirstPoint().getX() + "," +
-							// seg.getFirstPoint().getY() + "],["+
-							// seg.getSecondPoint().getX() + "," +
-							// seg.getSecondPoint().getY() + "]) ==> node " +
-							// node.getLabel() + " not added (Q)");
-						}
+							intersects = true;
+						}	
+						
+						if (this.getCrackTreatment() == 2) {
+						
+						Segment sAC = new Segment(mfNode.getPoint(), seg.getFirstPoint());
+						Segment sAD = new Segment(mfNode.getPoint(), seg.getSecondPoint());
+								
+						Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
+						Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
+								
+						if ((sAC.getLength() + sCB.getLength()) <= mfNode.getRho()) {
+							diffractionC = true;						
+							}
+						if ((sAD.getLength() + sDB.getLength()) <= mfNode.getRho()) {
+							diffractionD = true;						
+						}	
+							
+						}	
+					
 					}
 					if (!intersects) {
+						sn.add(node);
+					}
+					if (intersects && (diffractionC  || diffractionD)) {
 						sn.add(node);
 					}
 				}
@@ -272,15 +282,22 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 
 		// Asks whether point x is inside the influence domain of each node
 		// given in domainNodes
+		String str = "";
+		
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(x)) {
 				// if (node.isInside(x) &&
 				// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
 				// {
+				
 				sn.add(node);
+				
+				str = str + node.getLabel() + " ";
 			}
 		}
+		
+		System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
@@ -309,7 +326,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a
 																			// node
 																			// iterator
-
+		String str = "";
 		// Asks whether point x is inside the influence domain of each node
 		// given in domainNodes
 		while (nodes.hasNext()) {
@@ -321,31 +338,41 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 				Segment sAB = new Segment(node.getPoint(), x);
 				ListIterator<Segment> segments = listOfSegments.listIterator();
 				boolean intersects = false;
+				boolean diffractionC = false; // diffraction method point C
+				boolean diffractionD = false; // diffraction method point D
 				while (segments.hasNext() && !intersects) {
 					Segment seg = segments.next();
 					if (sAB.properIntersection(seg)) {
-						intersects = true; // intersects || true;
-						// // System.out.println("Segment (" + node.getLabel() +
-						// "," + incidence.get(i).getLabel() +
-						// ") intercepts segment ([" +
-						// System.out.println("   Point ([" + x.getX() + "," +
-						// x.getY() + ")]"
-						// + " is inside the domain of influence of node " +
-						// node.getLabel() +
-						// " their segment intercepts segment ([" +
-						// seg.getFirstPoint().getX() + "," +
-						// seg.getFirstPoint().getY() + "],["+
-						// seg.getSecondPoint().getX() + "," +
-						// seg.getSecondPoint().getY() + "]) ==> node " +
-						// node.getLabel() + " not added (P)");
+						intersects = true;
 					}
+					
+					if (this.getCrackTreatment() == 2) {
+					
+					Segment sAC = new Segment(x, seg.getFirstPoint());
+					Segment sAD = new Segment(x, seg.getSecondPoint());
+							
+					Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
+					Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
+							
+					if ((sAC.getLength() + sCB.getLength()) <= node.getRho()) {
+						diffractionC = true;						
+						}
+					if ((sAD.getLength() + sDB.getLength()) <= node.getRho()) {
+						diffractionD = true;						
+					}	
+					}
+					
 				}
 				if (!intersects) {
+					sn.add(node);
+					str = str + node.getLabel() + " ";
+				}
+				if (intersects && (diffractionC  || diffractionD)) {
 					sn.add(node);
 				}
 			}
 		}
-
+		System.out.println("Point 3D: " + x.getX() + " " + x.getY() + " Domain: " + str);
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
 		// expect such an object
@@ -962,7 +989,8 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 		// a[1] + "]) called for cell # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IPoint3d xq = new IPoint3d(a[0], a[1]);
-		ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());
+		//ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());
+		ArrayList<MfreeNode> sd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
 		IVector displ = new IVector(this.getStateVariables(sd));
 		// IVector displ = new IVector(this.getStateVariables());
 		AnalysisModel am = getAnalysisModel();
@@ -1327,5 +1355,13 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 			}
 		}
 		return elem;
+	}
+
+	public int getCrackTreatment() {
+		return crackTreatment;
+	}
+
+	public void setCrackTreatment(int crackTreatment) {
+		this.crackTreatment = crackTreatment;
 	}
 }

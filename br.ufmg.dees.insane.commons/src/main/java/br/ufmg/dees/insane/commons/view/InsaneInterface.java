@@ -106,6 +106,7 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final JMenu menuImport = new JMenu("Import");
 	private static CmdMenu itemAnsysToInsaneFiles = new CmdMenu("Ansys Files To Attributes", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
 	private final CmdMenu itemClose = new CmdMenu("Close");
 	private final CmdMenu itemExit = new CmdMenu("Exit");
@@ -967,6 +968,7 @@ public class InsaneInterface extends Interface {
 		itemSave.setText(bundle.getString("itmSave"));
 		itemSaveAs.setText(bundle.getString("itmSaveAs"));
 		itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
+		itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
 		itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));
 		itemOpenNonLinearAnalysisResults.setText(bundle.getString("itmOpenNonLinearAnalysisResults"));
@@ -1050,6 +1052,10 @@ public class InsaneInterface extends Interface {
 		itemAnsysToInsaneFiles.addActionListener(this);
 		itemAnsysToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 
+		menuImport.add(itemMeshlessnodes);
+		itemMeshlessnodes.removeListeners();
+		itemMeshlessnodes.addActionListener(this);
+				
 		menuResults.add(itemLoadPostpXMLFile);
 		itemLoadPostpXMLFile.removeListeners();
 		itemLoadPostpXMLFile.addActionListener(this);
@@ -1557,7 +1563,19 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemAnsysToInsaneFiles() {
 		return itemAnsysToInsaneFiles;
 	}
+	
+	public CmdMenu getItemMeshlessnodes() {
+		return itemMeshlessnodes;
+	}
 
+	/**
+	 * @param itemMeshlessnodes CmdMenu
+	 */
+	public void setItemMeshlessnodes(CmdMenu itemMeshlessnodes) {
+		InsaneInterface.itemMeshlessnodes = itemMeshlessnodes;
+	}
+	
+	
 	/**
 	 * @param itemAnsysToInsaneFiles CmdMenu
 	 */

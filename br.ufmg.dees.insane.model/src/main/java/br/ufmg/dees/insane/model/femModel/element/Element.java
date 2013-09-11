@@ -1516,66 +1516,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
 	 * 
 	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
-	 * @return An ArrayList containing this cell's support domain.
-	 */
-	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
-															// incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-																	// iterator
-
-		// Asks each domain node whether it is inside the influence domain of
-		// cell's incidence nodes
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-			for (int i = 0; i < incidence.size(); i++) {
-				if (node.isInside(incidence.get(i).getPoint())) {
-					// if (node.isInside(incidence.get(i).getPoint()) &&
-					// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
-					// {
-					sn.add(node);
-				}
-			}
-		}
-		// // Asks each incidence node whether it is inside the influence domain
-		// of cell's incidence nodes
-		// for (int i = 0; i < incidence.size(); i++) {
-		// Iterator<MfreeNode> in = (((MfreeNode)
-		// incidence.get(i)).getSupportDomain()).iterator();
-		// while (nodes.hasNext()) {
-		// sn.add(nodes.next());
-		// }
-		// }
-
-		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
-		// TODO Think about changing this decision by replacing these methods'
-		// signatures
-		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		Iterator<MfreeNode> nodeIterator = sn.iterator();
-		// int eqn = 0;
-		while (nodeIterator.hasNext()) {
-			MfreeNode node = nodeIterator.next();
-			// Number the equations of this node
-			// int nDOF = node.getNumberOfDegreesOfFreedom();
-			// for (int j = 0; j < nDOF; j++) {
-			// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j,
-			// eqn);
-			// eqn++;
-			// }
-			dn.add(node);
-		}
-		return dn;
-	}
-
-	/**
-	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
-	 * 
-	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
 	 * @param listOfSegments A list of segments defining an inner boundary.
 	 * @return An ArrayList containing this cell's support domain.
 	 */
@@ -1614,7 +1554,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 							// seg.getFirstPoint().getY() + "],["+
 							// seg.getSecondPoint().getX() + "," +
 							// seg.getSecondPoint().getY() + "])");
-						}
+						}						
+												
 					}
 					if (!intersects) {
 						sn.add(node);

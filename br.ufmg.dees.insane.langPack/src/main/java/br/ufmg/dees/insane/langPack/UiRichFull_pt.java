@@ -72,6 +72,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"itemAnsysToInsaneFiles", "Import ANSYS files"},
 		{"itmGfemXMLFiles", "Importar atributos"},
 		{"itemAnsysToInsaneFiles", "Importar arquivo do ANSYS"},
+                {"itemMeshlessnodes", "Importar arquivo NASTRAN para Meshless"},
 		{"itmImportSettings", "Atribui\u00e7\u00e3o de importa\u00e7\u00e3o"},
 		{"itmPostpModelList", "Modelos Postp"},
 		{"itmClose", "Fechar"},

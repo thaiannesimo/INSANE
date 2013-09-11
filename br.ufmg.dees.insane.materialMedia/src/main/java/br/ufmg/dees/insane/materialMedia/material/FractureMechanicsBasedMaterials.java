@@ -124,7 +124,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 	/** The zero value of this Material.*/
 	private static final double ZERO = 0.000000001;
 	
-	/** The parameter of shear streght of material. */
+	/** The parameter of shear strength of material. */
 	private FMBMShearMaterial shearProperties;
 
 	/** {@inheritDoc} */

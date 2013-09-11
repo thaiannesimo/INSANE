@@ -84,7 +84,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
 		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
 															// incidence

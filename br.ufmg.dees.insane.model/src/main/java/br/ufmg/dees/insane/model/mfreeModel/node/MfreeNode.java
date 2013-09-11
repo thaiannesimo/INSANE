@@ -34,6 +34,7 @@ import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -68,6 +69,9 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	
 	/** Whether this mesh free node is active or not.  */
 	public static final String ACTIVE = "ACTIVE";
+	
+	/** Crack treatment strategy in meshfree.  */
+	private int crackTreatment;
 	
 	/** Nodes MLS solution parameters.  */
 	public static final String MLS_PARAMETERS = "MLS_PARAMETERS";
@@ -278,20 +282,42 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 			if (node.isInside(this)) {
 //			if (this.isInside(node)) {
 				Segment sAB = new Segment(node.getPoint(), this.getPoint());
-				ListIterator<Segment> segments = listOfSegments.listIterator();
+				ListIterator<Segment> segments = listOfSegments.listIterator(); // protected segment list
 				boolean intersects = false;
+				boolean diffractionC = false; // diffraction method point C
+				boolean diffractionD = false; // diffraction method point D
 				while (segments.hasNext() && !intersects) {
 					Segment seg = segments.next();
 					if (sAB.properIntersection(seg)) {
-						intersects = true; // intersects || true;
-////						System.out.println("Segment (" + node.getLabel() + "," + this.getLabel() + ") intercepts segment ([" +
+						intersects = true; 
+					}
+					
+					if(this.getCrackTreatment() == 2){
+					Segment sAC = new Segment(this.getPoint(), seg.getFirstPoint());
+					Segment sAD = new Segment(this.getPoint(), seg.getSecondPoint());
+					
+					Segment sCB = new Segment(seg.getFirstPoint(), node.getPoint());
+					Segment sDB = new Segment(seg.getSecondPoint(), node.getPoint());
+					
+					if ((sAC.getLength() + sCB.getLength()) <= this.getRho()) {
+						diffractionC = true;						
+					}
+					if ((sAD.getLength() + sDB.getLength()) <= this.getRho()) {
+						diffractionD = true;						
+					}
+					}
+// intersects || true;
+///						System.out.println("Segment (" + node.getLabel() + "," + this.getLabel() + ") intercepts segment ([" +
 //						System.out.println("   Node " + node.getLabel() + " is inside the domain of influence of node " + this.getLabel() +
 //								" their segment intercepts segment ([" +
 //								seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
 //								seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "]) ==> node " + node.getLabel() + " not added");
-					}
+					
 				}
 				if (!intersects) {
+					sn.add(node);
+				}
+				if (intersects && (diffractionC  || diffractionD)) {
 					sn.add(node);
 				}
 			}
@@ -313,6 +339,12 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		return dn;
 	}
 	
+	public int getMfCrack() {
+		// TODO Auto-generated method stub
+		MfreeModel model = new MfreeModel();
+		return model.getMfCrack();
+	}
+
 	/** Elements connected to this node. */
 //	private ArrayList<Element> elemList;
 	private TreeSet<Element> elemList;
@@ -507,6 +539,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 			equations.addPointValue(0);
 			statePar.addPointValue(0.0);
 		}
+		
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
 		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
@@ -547,5 +580,13 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		}
 		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
 //		this.setNodeValues(MfreeNode.ACTIVE, false);
+	}
+
+	public int getCrackTreatment() {
+		return crackTreatment;
+	}
+
+	public void setCrackTreatment(int crackTreatment) {
+		this.crackTreatment = crackTreatment;
 	}
 }

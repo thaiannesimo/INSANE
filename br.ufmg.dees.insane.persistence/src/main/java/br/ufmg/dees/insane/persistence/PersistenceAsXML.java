@@ -1105,6 +1105,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							if (text.equals("EFG")) {
 								int domain = 2;
 								int degree = 1;
+								int crack = 1; // meshfree crack treatment code 
+								               // 1 - visibility (default)
+											   // 2 - visibility plus diffraction 
 								boolean lagrange = false; // default type is
 								// Pascal
 								boolean shifted = false; // default no shift
@@ -1114,6 +1117,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									domain = Integer.parseInt(text);
+								}
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Crack"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									crack = Integer.parseInt(text);
 								}
 								// Read Polynomial Degree
 								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Degree"));
@@ -1159,6 +1167,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									mfs = new MlsShape3DShifted(degree, lagrange);
 								}
 								((MfreeModel) model).setMfreeShape(mfs);
+								((MfreeModel) model).setMfCrack(crack);
 							}
 						}
 					}
@@ -1754,6 +1763,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					// read each node
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("MfreeNode"))) {
 						mfnode = new MfreeNode(model.getNode((isNode.getAttributeValue(new QName(null, "label"))).trim()));
+						
+						mfnode.setCrackTreatment(((MfreeModel)this.model).getMfCrack());
+												
 						// Read all the Node children
 						Iterator<OMElement> nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
@@ -4300,6 +4312,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell || elm instanceof TriangularCell)) {
 							((MfreeModel) model).addMfreeElement(elm);
+							((QuadrilateralCell)elm).setCrackTreatment (((MfreeModel)this.model).getMfCrack());
 						} else {
 							model.add(elm);
 						}

@@ -97,8 +97,8 @@ public class ElementTranscription {
 		for (int i = 0; i < this.getInc().length - 1; i++) {
 			s += this.getInc()[i].getId() + " ";
 		}
-		for (int i = this.getInc().length - 1; i < this.getInc().length; i++) {
-			s += this.getInc()[i].getId() + "";
+		for (int ii = this.getInc().length - 1; ii < this.getInc().length; ii++) {
+			s += this.getInc()[ii].getId() + "";
 		}
 
 		return s;

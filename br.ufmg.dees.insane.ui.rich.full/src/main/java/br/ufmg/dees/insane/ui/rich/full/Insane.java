@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessnodesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
@@ -100,6 +101,7 @@ public class Insane {
 		frame.getItemSaveAs().setVisible(false);
 		frame.getItemOpenAttributes().setCommand(new ImportGfemXMLCommand(frame));
 		frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
+		frame.getItemMeshlessnodes().setCommand(new ImportMeshlessnodesCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXMLCommand(frame));

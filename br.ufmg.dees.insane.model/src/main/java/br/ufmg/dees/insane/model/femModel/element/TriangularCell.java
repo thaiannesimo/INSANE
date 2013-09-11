@@ -84,7 +84,6 @@ public class TriangularCell extends Triangular {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
 		ArrayList<ElementNode> incidence = getIncidence();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
