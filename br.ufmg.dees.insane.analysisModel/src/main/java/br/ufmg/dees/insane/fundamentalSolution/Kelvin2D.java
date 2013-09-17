@@ -205,6 +205,11 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + c2);
 			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2 * r2 + c2);
 
+			if (this instanceof Kelvin2DPlaneStrain) {
+				statDijk.getMatrix()[3][0] = dNu * (statDijk.getElement(0, 0) + statDijk.getElement(1, 0));
+				statDijk.getMatrix()[3][1] = dNu * (statDijk.getElement(0, 1) + statDijk.getElement(1, 1));
+			}
+
 			return statDijk;
 
 		case FundamentalSolution.S:
@@ -222,6 +227,11 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statSkij.getMatrix()[0][1]	= c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1 * r1 + 2 * co * r2 * (c2 - 4 * r1 * r1));
 			statSkij.getMatrix()[1][1]	= c1 * (-c3 * n2 + 4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 + 2 * r2 * r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2 * r2));
 			statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2) + 2 * co * r1 * (dNu - 4 * r2 * r2));
+
+			if (this instanceof Kelvin2DPlaneStrain) {
+				statSkij.getMatrix()[3][0] = dNu * (statSkij.getElement(0, 0) + statSkij.getElement(1, 0));
+				statSkij.getMatrix()[3][1] = dNu * (statSkij.getElement(0, 1) + statSkij.getElement(1, 1));
+			}
 
 			return statSkij;
 
@@ -243,6 +253,12 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statWijkl.getMatrix()[0][2] = 2 * (c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r1 * r1));
 			statWijkl.getMatrix()[1][2] = 2 * (c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r2 * r2));
 			statWijkl.getMatrix()[2][2] = 2 * (c1 * (c2 - 8 * r1 * r1 * r2 * r2 + 2 * dNu * (r1 * r1 + r2 * r2)));
+
+			if (this instanceof Kelvin2DPlaneStrain) {
+				statWijkl.getMatrix()[3][0] = dNu * (statWijkl.getElement(0, 0) + statWijkl.getElement(1, 0));
+				statWijkl.getMatrix()[3][1] = dNu * (statWijkl.getElement(0, 1) + statWijkl.getElement(1, 1));
+				statWijkl.getMatrix()[3][2] = dNu * (statWijkl.getElement(0, 2) + statWijkl.getElement(1, 2));
+			}
 
 			return statWijkl;
 
@@ -323,6 +339,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 3.0 - 4.0 * dNu;
 
 			IMatrix statFeijkl = new IMatrix(3, 3);
+			if (this instanceof Kelvin2DPlaneStrain) { statFeijkl = new IMatrix(4, 4); }
 
 			statFeijkl.getMatrix()[0][0]  = c1 * (1 - 2 * c2);
 			statFeijkl.getMatrix()[0][1]  = c1;
@@ -343,6 +360,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			c2 = 1.0 - 4.0 * dNu;
 
 			IMatrix statFijkl = new IMatrix(3, 3);
+			if (this instanceof Kelvin2DPlaneStrain) { statFijkl = new IMatrix(4, 4); }
 
 			statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
 			statFijkl.getMatrix()[0][1]  = c1 * c2;
@@ -355,6 +373,12 @@ public abstract class Kelvin2D extends FundamentalSolution {
 			statFijkl.getMatrix()[2][0]  = 0;
 			statFijkl.getMatrix()[2][1]  = 0;
 			statFijkl.getMatrix()[2][2]  = 2 * (c1);
+
+			if (this instanceof Kelvin2DPlaneStrain) {
+				statFijkl.getMatrix()[3][0] = dNu * (statFijkl.getElement(0, 0) + statFijkl.getElement(1, 0));
+				statFijkl.getMatrix()[3][1] = dNu * (statFijkl.getElement(0, 1) + statFijkl.getElement(1, 1));
+				statFijkl.getMatrix()[3][2] = dNu * (statFijkl.getElement(0, 2) + statFijkl.getElement(1, 2));
+			}
 
 			// ----------------------------
 

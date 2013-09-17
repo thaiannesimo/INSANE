@@ -145,6 +145,10 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statVijkl.getMatrix()[1][2] = 2 * (c1 * (2 * c2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2));
 		statVijkl.getMatrix()[2][2] = 2 * (c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2)));
 
+		statVijkl.getMatrix()[3][0] = dNu * (statVijkl.getElement(0, 0) + statVijkl.getElement(1, 0));
+		statVijkl.getMatrix()[3][1] = dNu * (statVijkl.getElement(0, 1) + statVijkl.getElement(1, 1));
+		statVijkl.getMatrix()[3][2] = dNu * (statVijkl.getElement(0, 2) + statVijkl.getElement(1, 2));
+
 		return statVijkl;
 	}
 
@@ -157,7 +161,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		double c17 = 1.0 / (8.0 * (1.0 - dNu));
 		double c18 = 3.0 - 4.0 * dNu;
 
-		IMatrix statHeijkl = new IMatrix(3, 3);
+		IMatrix statHeijkl = new IMatrix(4, 4);
 
 		statHeijkl.getMatrix()[0][0]  = c17 * (-1.0 + 2.0 * c18);
 		statHeijkl.getMatrix()[1][0]  = -c17;
@@ -185,7 +189,7 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		double c1 = -dG / (4.0 * (1.0 - dNu));
 		double c2 = 1.0 - 4.0 * dNu;
 
-		IMatrix statHijkl = new IMatrix(3, 3);
+		IMatrix statHijkl = new IMatrix(4, 4);
 
 		statHijkl.getMatrix()[0][0]  = c1 * (2 + c2);
 		statHijkl.getMatrix()[1][0]  = c1 * c2;
@@ -198,6 +202,10 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 		statHijkl.getMatrix()[0][2]  = 0;
 		statHijkl.getMatrix()[1][2]  = 0;
 		statHijkl.getMatrix()[2][2]  = 2 * (c1);
+
+		statHijkl.getMatrix()[3][0] = dNu * (statHijkl.getElement(0, 0) + statHijkl.getElement(1, 0));
+		statHijkl.getMatrix()[3][1] = dNu * (statHijkl.getElement(0, 1) + statHijkl.getElement(1, 1));
+		statHijkl.getMatrix()[3][2] = dNu * (statHijkl.getElement(0, 2) + statHijkl.getElement(1, 2));
 
 		return statHijkl;
 
