@@ -295,7 +295,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	 * @param constModel the label of the constitutive model.
 	 * @return the filter.
 	 */
-	public UnifiedConstitutiveModelFilter createFilter(String constModel, String anlModel) {
+	public UnifiedConstitutiveModelFilter createFilter(String constModel) {
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		// SLFMM: Single Loading Function Microplane Model

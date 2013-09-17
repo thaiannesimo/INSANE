@@ -109,6 +109,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialMedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
@@ -141,6 +142,10 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureBransonLaw;
+import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureGhaliFavreLaw;
+import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw;
+import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
@@ -1764,7 +1769,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (!(isNode == null) && (isNode.getLocalName().trim().equals("MfreeNode"))) {
 						mfnode = new MfreeNode(model.getNode((isNode.getAttributeValue(new QName(null, "label"))).trim()));
 						
-						mfnode.setCrackTreatment(((MfreeModel)this.model).getMfCrack());
+						mfnode.setCrackTreatment(((MfreeModel) this.model).getMfCrack());
 												
 						// Read all the Node children
 						Iterator<OMElement> nodeValuesIter = isNode.getChildElements();
@@ -2812,6 +2817,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							fillBondLaw(ns, xmlElement, mat, bl);
 							((BondMaterial) mat).setLawZ(bl);
 						}
+						
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
 						if (!(xmlElement == null)) {
@@ -2848,6 +2854,49 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.EMISSIVITY, Double.parseDouble(text));
 						}
+						
+						
+						
+						// Read "<MomentCurvatureList ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MomentCurvatureList"));
+						if (!(xmlElement == null)) {
+							Iterator<Node> mcListIter = xmlElement.getChildElements();
+							while (mcListIter.hasNext()) {
+								OMElement isNode = (OMElement) mcListIter.next();
+								if (!(isNode == null) && (isNode.getLocalName().trim().equals("MomentCurvatureLaw"))) {
+									MomentCurvatureLaw mc = this.getMomentCurvatureLaw(ns, isNode);
+									
+									fillMomentCurvatureLaw(ns, isNode, mat, mc);
+									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+										((MomentCurvatureMaterial) mat).setLawEA(mc);
+									} 
+									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
+										((MomentCurvatureMaterial) mat).setLawEIz(mc);
+										
+									} 
+									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
+										((MomentCurvatureMaterial) mat).setLawEIy(mc);
+									} 
+									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
+										((MomentCurvatureMaterial) mat).setLawGJ(mc);
+									} 
+									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
+										((MomentCurvatureMaterial) mat).setLawGAy(mc);
+									} 
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
+										((MomentCurvatureMaterial) mat).setLawGAz(mc);
+									} 
+									
+								}
+							}
+						}
+						
+						
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -2857,6 +2906,90 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		}
 	}
 
+			/**
+			 * This method fill the damage law of the material.
+			 * 
+			 * @param xmlElement omeElement.
+			 * @param ns The name of the Damage Law for one material.
+			 * @return The damage law.
+			 */
+			private MomentCurvatureLaw getMomentCurvatureLaw(String ns, OMElement xmlElement) {
+				MomentCurvatureLaw momentCurvatureLaw = null;
+				
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					}  
+				} 
+
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
+						momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
+					} 
+				} 
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
+						momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
+					} 
+				} 
+				
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTorcionalLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					} 
+				} 
+				
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					} 
+				} 
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					} 
+				}
+				
+				return momentCurvatureLaw;
+			}
+			
+			/**
+			 * @param ns name space.
+			 * @param xmlElement omeElemet
+			 * @param mat material.
+			 * @param mc MomentCurvature law.
+			 */
+			private void fillMomentCurvatureLaw(String ns, OMElement xmlElement, Material mat, MomentCurvatureLaw mc) {
+				// Exponential variables to fill
+				OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "MomentCurvaureVariables"));
+
+				OMElement internalXMLElement;
+				String text;
+				if (mc instanceof MomentCurvatureBransonLaw) {
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setEi(Double.parseDouble(text));
+					}
+					
+				}
+				if (mc instanceof MomentCurvatureGhaliFavreLaw) {
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setEi(Double.parseDouble(text));
+					}
+				}
+			
+			}
+
+			
 	/**
 	 * This method fill the damage law of the material.
 	 * 
@@ -2890,7 +3023,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			inelasticLaw = new HardeningLawSouza();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponentialGeneral")) {
 			inelasticLaw = new HardeningLawExponentialGeneral();
-		}
+		} 		
 		return inelasticLaw;
 	}
 
@@ -3480,6 +3613,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
 							PrescribedDegeneration pdg = new PrescribedDegeneration();
 							dg = pdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
+							NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
+							dg = pdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
 							UnifiedMicroplaneDegeneration unifMicDg = new UnifiedMicroplaneDegeneration();
 							dg = unifMicDg;
@@ -3746,6 +3882,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+							} else if (dg instanceof NonLinearPrescribedDegeneration) {
+								((NonLinearPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
 							} else if (dg instanceof XFEMPrescribedDegeneration) {
 								((XFEMPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
 							}
@@ -4312,7 +4450,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell || elm instanceof TriangularCell)) {
 							((MfreeModel) model).addMfreeElement(elm);
-							((QuadrilateralCell)elm).setCrackTreatment (((MfreeModel)this.model).getMfCrack());
+							((QuadrilateralCell) elm).setCrackTreatment(((MfreeModel) this.model).getMfCrack());
 						} else {
 							model.add(elm);
 						}
@@ -7002,6 +7140,25 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 				}
 
+				
+//				if (material instanceof MomentCurvatureMaterial) {
+//					OMElement elmTagBondLawX = fac.createOMElement("BondLawX", "http://www.dees.ufmg.br", null);
+//					elmTagBondLawX.addAttribute("class", "" + ((BondMaterial) material).getLawX().getClass().getSimpleName(), null);
+//					elmMaterial.addChild(elmTagBondLawX);
+//					BondLaw bondLawX = ((BondMaterial) material).getLawX();
+//					fillFileFromBondLaw(elmTagBondLawX, bondLawX);
+//					
+//					OMElement elmMCLaw = fac.createOMElement("MomentCurvatureLaw", "http://www.dees.ufmg.br", null);
+//					elmMCLaw.addAttribute("class", "" + ((MomentCurvatureMaterial) material).getLawEA().getClass().getSimpleName(), null);
+//					elmMaterial.addChild(elmMCLaw);
+//					
+//					BondLaw bondLawX = ((BondMaterial) material).getLawX();
+//					fillFileFromBondLaw(elmTagBondLawX, bondLawX);
+//
+//					InelasticLaw inelasticLaw = ((LemaitreMaterial) material).getInelasticLaw();
+//					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+//				}
+				
 			}
 
 			docOutput = root;

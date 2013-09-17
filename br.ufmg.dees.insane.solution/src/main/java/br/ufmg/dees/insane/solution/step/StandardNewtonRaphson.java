@@ -208,9 +208,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return dxq;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.solution.step.Step#assignStepState(double)
-	 */
+	/** {@inheritDoc} */
 	public void assignStepState(double lambda) {
 
 		solverAdapter.assignAndUpdateSolverVariables(lambda);

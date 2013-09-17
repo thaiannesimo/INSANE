@@ -413,6 +413,7 @@
 				<xs:element minOccurs="0" ref="BondLawX"/>
 				<xs:element minOccurs="0" ref="BondLawY"/>
 				<xs:element minOccurs="0" ref="BondLawZ"/>
+				<xs:element minOccurs="0" ref="MomentCurvatureList"/>
         		</xs:choice>
         		<xs:attribute name="class" type="xs:NCName" use="required"/>
         		<xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -531,6 +532,7 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
+
 
 	<xs:element name="ShearProperties">
 		<xs:complexType>
@@ -835,6 +837,36 @@
 	<xs:element name="ft" type="xs:double"/>
 	<xs:element name="fck" type="xs:double"/>
 	
+	<xs:element name="MomentCurvatureList">
+		<xs:complexType>
+			<xs:sequence>
+	            		<xs:element maxOccurs="unbounded" ref="MomentCurvatureLaw"/>
+	        	</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="MomentCurvatureLaw">
+		<xs:complexType>
+			<xs:all>
+	            		<xs:element minOccurs="0" ref="MomentCurvaureVariables"/>
+	        	</xs:all>
+	    	<xs:attribute name="class" type="xs:NCName" use="required"/>
+		<xs:attribute name="direction" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="MomentCurvaureVariables">
+	    <xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="eiz"/>
+				<xs:element minOccurs="0" ref="fck"/>
+	        	</xs:all>
+	    </xs:complexType>
+	</xs:element>
+
+	<xs:element name="eiz" type="xs:double"/>
+	
+
 <!-- XML Schema for DEGENERATION_LIST -->
 	
 	<xs:element name="DegenerationList">

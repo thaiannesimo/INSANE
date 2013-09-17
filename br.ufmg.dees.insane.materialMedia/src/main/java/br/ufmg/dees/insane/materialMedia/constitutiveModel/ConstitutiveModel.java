@@ -402,6 +402,10 @@ public abstract class ConstitutiveModel {
 		if (SIDamage.class.getSimpleName().equals(constModel)) {
 			cm = new SIDamage();
 		}
+		if (MomentCurvatureConstitutiveModel.class.getSimpleName().equals(constModel)) {
+			cm = new MomentCurvatureConstitutiveModel();
+		}
+		
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		// SLFMM: Single Loading Function Microplane Model

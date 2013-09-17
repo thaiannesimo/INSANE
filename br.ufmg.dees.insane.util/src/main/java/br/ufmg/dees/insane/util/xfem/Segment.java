@@ -491,10 +491,9 @@ public class Segment implements java.io.Serializable {
 	}
 	
 	/**
-	 * Returns the segment length
-	 * 
+	 * Returns the segment length.
+	 * @return length
 	 */
-	
 	public double getLength() {
 		double length = 0.0;
 		double x1 = this.getFirstPoint().getX();
@@ -502,7 +501,7 @@ public class Segment implements java.io.Serializable {
 		double y1 = this.getFirstPoint().getY();
 		double y2 = this.getSecondPoint().getY();
 		
-		length = Math.sqrt(Math.pow((x1-x2),2)+Math.pow((y1-y2),2));
+		length = Math.sqrt(Math.pow((x1 - x2), 2) + Math.pow((y1 - y2), 2));
 		
 		return length;
 	}	

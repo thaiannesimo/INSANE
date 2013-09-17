@@ -474,6 +474,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (BondMaterial.class.getSimpleName().equals(mat)) {
 			material = new BondMaterial();
 		}
+		if (MomentCurvatureMaterial.class.getSimpleName().equals(mat)) {
+			material = new MomentCurvatureMaterial();
+		}
 		return material;
 	}
 }
