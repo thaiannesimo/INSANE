@@ -92,4 +92,15 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
 		t.setIdentity();
 		return t;
 	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+		IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
+		for (int i = 0; i < (n.getNumCol()); i++) {
+			matrixN.setElement(0, 2 * i, n.getElement(0, i));
+			matrixN.setElement(1, 2 * i + 1, n.getElement(1, i));
+		}
+		return matrixN;
+	}
 }

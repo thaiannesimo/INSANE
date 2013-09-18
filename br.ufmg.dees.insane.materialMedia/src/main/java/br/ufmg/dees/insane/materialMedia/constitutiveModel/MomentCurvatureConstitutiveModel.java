@@ -45,42 +45,42 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 	private static final String TANGENT_MODULUS = "TANGENT_MODULUS";
 	private static final String SECANT_MODULUS = "SECANT_MODULUS";
 
-	public MomentCurvatureConstitutiveModel(){
-		
+	/**
+	 * The constructor of this class..
+	 */
+	public MomentCurvatureConstitutiveModel() {
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public String getLabel() {
 		return MomentCurvatureConstitutiveModel.class.getSimpleName();
-	}		
-	
+	}
+
 	/** {@inheritDoc} */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		cv.put(MomentCurvatureConstitutiveModel.CURVATURES, e);
-	
+
 		IVector expanded = am.expandVector(e);
-		
-		IMatrix xi = new IMatrix(6,6);
+
+		IMatrix xi = new IMatrix(6, 6);
 		xi.setElement(0, 0, expanded.getElement(0));
 		xi.setElement(1, 1, expanded.getElement(1));
 		xi.setElement(2, 2, expanded.getElement(2));
 		xi.setElement(3, 3, expanded.getElement(3));
 		xi.setElement(4, 4, expanded.getElement(4));
 		xi.setElement(5, 5, expanded.getElement(5));
-		
+
 		IMatrix matSecant = mat.getPs(xi);
 		IMatrix matTangent = mat.getPt(xi);
-		
-		
-		
+
 		cv.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, matSecant);
 		cv.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, matTangent);
-		
+
 		IVector moment = am.getDualInternalVariablesOperator(matSecant).mul(e);
 
 		return moment;
 	}
-
 
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -89,13 +89,13 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return am.getDualInternalVariablesOperator((IMatrix)cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS));
+		return am.getDualInternalVariablesOperator((IMatrix) cv.get(MomentCurvatureConstitutiveModel.SECANT_MODULUS));
 
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return am.getDualInternalVariablesOperator((IMatrix)cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS));
+		return am.getDualInternalVariablesOperator((IMatrix) cv.get(MomentCurvatureConstitutiveModel.TANGENT_MODULUS));
 	}
 
 	/**
@@ -105,9 +105,9 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 	 * @param previous constitutive variables.
 	 */
 	protected void loadingLaw(HashMap<Object, Object> cv, HashMap<Object, Object> previous, Material mat) {
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
 		return 3;
@@ -123,14 +123,14 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 		int nIV = am.getNumberOfInternalVariables();
 
 		cv.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIV));
-		cv.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV,nIV));
-		cv.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV,nIV));
-		
+		cv.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV, nIV));
+		cv.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV, nIV));
+
 		previous.put(MomentCurvatureConstitutiveModel.CURVATURES, new IVector(nIV));
-		previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV,nIV));
-		previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV,nIV));
+		previous.put(MomentCurvatureConstitutiveModel.TANGENT_MODULUS, new IMatrix(nIV, nIV));
+		previous.put(MomentCurvatureConstitutiveModel.SECANT_MODULUS, new IMatrix(nIV, nIV));
 	}
-	
+
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(MomentCurvatureConstitutiveModel.CURVATURES, cv.get(MomentCurvatureConstitutiveModel.CURVATURES));
@@ -167,14 +167,11 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 			this.check(mat);
 		} catch (AnalysisModelNotValid e) {
 			e.printStackTrace();
-			// System.exit(0);
 			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
-			// System.exit(0);
 			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
 		}
 	}
-	
-	
+
 }

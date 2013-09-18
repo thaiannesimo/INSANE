@@ -30,12 +30,10 @@ package br.ufmg.dees.insane.materialMedia.material;
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
-public class MomentCurvatureBransonLaw implements MomentCurvatureLaw{
+public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
-	
 	private String label;
 	private double ei;
-	
 
 	/**
 	 * Returns the value of tangent modulus for a given slip.
@@ -43,11 +41,8 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw{
 	 * @param c curvature
 	 * @return Tangent modulus
 	 */
-	public double getTangentModulus(double c){
-		
-		
-		
-		
+	public double getTangentModulus(double c) {
+
 		return ei;
 	}
 
@@ -57,27 +52,37 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw{
 	 * @param c curvature
 	 * @return Secant modulus
 	 */
-	public double getSecantModulus(double c){
-	  
-		
-		
-		
-		
+	public double getSecantModulus(double c) {
+
 		return ei;
 	};
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#getLabel()
+	 * @return label
+	 */
 	public String getLabel() {
 		return label;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#setLabel(java.lang.String)
+	 * @param label label
+	 */
 	public void setLabel(String label) {
 		this.label = label;
 	}
 
+	/**
+	 * @return ei parameter
+	 */
 	public double getEi() {
 		return ei;
 	}
 
+	/**
+	 * @param ei parameter.
+	 */
 	public void setEi(double ei) {
 		this.ei = ei;
 	}

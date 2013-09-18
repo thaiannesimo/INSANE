@@ -38,66 +38,72 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
+/**
+ * @author Samuel Silva Penna
+ *
+ */
 public class MomentCurvatureMaterial extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * law of slip in the y direction.
+	 * law of EA coefficient in axial direction.
 	 */
 	private MomentCurvatureLaw lawEA;
-	
+
 	/**
-	 * law of slip in the z direction.
+	 * law of GAy coefficient in y direction.
 	 */
 	private MomentCurvatureLaw lawGAy;
-	
+
 	/**
-	 * law of slip in the z direction.
+	 * law of GAy coefficient in z direction.
 	 */
 	private MomentCurvatureLaw lawGAz;
 
 	/**
-	 * law of slip in the z direction.
+	 * law of GJ coefficient.
 	 */
 	private MomentCurvatureLaw lawGJ;
-	
+
 	/**
-	 * law of slip in the x direction.
+	 * law of EI coefficient in y direction.
 	 */
 	private MomentCurvatureLaw lawEIy;
-	
+
+	/**
+	 * law of EI coefficient in z direction.
+	 */
 	private MomentCurvatureLaw lawEIz;
-		
 
 	/**
 	 * Construtor da classe.
 	 */
 	public MomentCurvatureMaterial() {
 		this.setLabel("MomentCurvatureMaterial");
-				this.setMaterialValues(new HashMap<String, Double>());
+		this.setMaterialValues(new HashMap<String, Double>());
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(6, 6);
-		if(this.getLawEA() != null){
+		if (this.getLawEA() != null) {
 			pt.setElement(0, 0, this.getLawEA().getTangentModulus(0.0));
 		}
-		if(this.getLawEIy() != null){
+		if (this.getLawEIy() != null) {
 			pt.setElement(1, 1, this.getLawEIy().getTangentModulus(0.0));
 		}
-		if(this.getLawEIz() != null){
+		if (this.getLawEIz() != null) {
 			pt.setElement(2, 2, this.getLawEIz().getTangentModulus(0.0));
 		}
-		if(this.getLawGAy() != null){
+		if (this.getLawGAy() != null) {
 			pt.setElement(3, 3, this.getLawGAy().getTangentModulus(0.0));
 		}
-		if(this.getLawGAz() != null){
+		if (this.getLawGAz() != null) {
 			pt.setElement(4, 4, this.getLawGAz().getTangentModulus(0.0));
 		}
-		if(this.getLawGJ() != null){
+		if (this.getLawGJ() != null) {
 			pt.setElement(5, 5, this.getLawGJ().getTangentModulus(0.0));
 		}
 		return pt;
@@ -107,22 +113,22 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		IMatrix pt = new IMatrix(6, 6);
-		if(this.getLawEA() != null){
+		if (this.getLawEA() != null) {
 			pt.setElement(0, 0, this.getLawEA().getTangentModulus(e.getElement(0, 0)));
 		}
-		if(this.getLawEIy() != null){
+		if (this.getLawEIy() != null) {
 			pt.setElement(1, 1, this.getLawEIy().getTangentModulus(e.getElement(4, 4)));
 		}
-		if(this.getLawEIz() != null){
+		if (this.getLawEIz() != null) {
 			pt.setElement(2, 2, this.getLawEIz().getTangentModulus(e.getElement(5, 5)));
 		}
-		if(this.getLawGAy() != null){
+		if (this.getLawGAy() != null) {
 			pt.setElement(3, 3, this.getLawGAy().getTangentModulus(e.getElement(1, 1)));
 		}
-		if(this.getLawGAz() != null){
+		if (this.getLawGAz() != null) {
 			pt.setElement(4, 4, this.getLawGAz().getTangentModulus(e.getElement(2, 2)));
 		}
-		if(this.getLawGJ() != null){
+		if (this.getLawGJ() != null) {
 			pt.setElement(5, 5, this.getLawGJ().getTangentModulus(e.getElement(3, 3)));
 		}
 		return pt;
@@ -132,25 +138,25 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPs() {
 		IMatrix ps = new IMatrix(6, 6);
-		if(this.getLawEA() != null){
+		if (this.getLawEA() != null) {
 			ps.setElement(0, 0, this.getLawEA().getSecantModulus(0.0));
 		}
-		if(this.getLawEIy() != null){
+		if (this.getLawEIy() != null) {
 			ps.setElement(1, 1, this.getLawEIy().getSecantModulus(0.0));
 		}
-		if(this.getLawEIz() != null){
+		if (this.getLawEIz() != null) {
 			ps.setElement(2, 2, this.getLawEIz().getSecantModulus(0.0));
 		}
-		if(this.getLawGAy() != null){
+		if (this.getLawGAy() != null) {
 			ps.setElement(3, 3, this.getLawGAy().getSecantModulus(0.0));
 		}
-		if(this.getLawGAz() != null){
+		if (this.getLawGAz() != null) {
 			ps.setElement(4, 4, this.getLawGAz().getSecantModulus(0.0));
 		}
-		if(this.getLawGJ() != null){
+		if (this.getLawGJ() != null) {
 			ps.setElement(5, 5, this.getLawGJ().getSecantModulus(0.0));
 		}
-		
+
 		return ps;
 	}
 
@@ -158,41 +164,109 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		IMatrix ps = new IMatrix(6, 6);
-		if(this.getLawEA() != null){
+		if (this.getLawEA() != null) {
 			ps.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
 		}
-		if(this.getLawEIy() != null){
+		if (this.getLawEIy() != null) {
 			ps.setElement(1, 1, this.getLawEIy().getSecantModulus(e.getElement(4, 4)));
 		}
-		if(this.getLawEIz() != null){
+		if (this.getLawEIz() != null) {
 			ps.setElement(2, 2, this.getLawEIz().getSecantModulus(e.getElement(5, 5)));
 		}
-		if(this.getLawGAy() != null){
+		if (this.getLawGAy() != null) {
 			ps.setElement(3, 3, this.getLawGAy().getSecantModulus(e.getElement(1, 1)));
 		}
-		if(this.getLawGAz() != null){
+		if (this.getLawGAz() != null) {
 			ps.setElement(4, 4, this.getLawGAz().getSecantModulus(e.getElement(2, 2)));
 		}
-		if(this.getLawGJ() != null){
+		if (this.getLawGJ() != null) {
 			ps.setElement(5, 5, this.getLawGJ().getSecantModulus(e.getElement(3, 3)));
 		}
 		return ps;
 	}
-	
+
+	/**
+	 * @return EA coefficient.
+	 */
 	public MomentCurvatureLaw getLawEA() {
 		return lawEA;
 	}
 
+	/**
+	 * @param lawEA law.
+	 */
 	public void setLawEA(MomentCurvatureLaw lawEA) {
 		this.lawEA = lawEA;
 	}
 
+	/**
+	 * @return GJ coefficient.
+	 */
 	public MomentCurvatureLaw getLawGJ() {
 		return lawGJ;
 	}
 
+	/**
+	 * @param lawGJ law.
+	 */
 	public void setLawGJ(MomentCurvatureLaw lawGJ) {
 		this.lawGJ = lawGJ;
+	}
+
+	/**
+	 * @return GAy coefficient.
+	 */
+	public MomentCurvatureLaw getLawGAy() {
+		return lawGAy;
+	}
+
+	/**
+	 * @param lawGAy law.
+	 */
+	public void setLawGAy(MomentCurvatureLaw lawGAy) {
+		this.lawGAy = lawGAy;
+	}
+
+	/**
+	 * @return GAz coefficient.
+	 */
+	public MomentCurvatureLaw getLawGAz() {
+		return lawGAz;
+	}
+
+	/**
+	 * @param lawGAz law.
+	 */
+	public void setLawGAz(MomentCurvatureLaw lawGAz) {
+		this.lawGAz = lawGAz;
+	}
+
+	/**
+	 * @return EIy coefficient.
+	 */
+	public MomentCurvatureLaw getLawEIy() {
+		return lawEIy;
+	}
+
+	/**
+	 * @param lawEIy law.
+	 */
+	public void setLawEIy(MomentCurvatureLaw lawEIy) {
+		this.lawEIy = lawEIy;
+	}
+
+	/**
+	 * @return EIz coefficient.
+	 */
+	public MomentCurvatureLaw getLawEIz() {
+		return lawEIz;
+	}
+
+	/**
+	 * @param lawEIz law.
+	 */
+	public void setLawEIz(MomentCurvatureLaw lawEIz) {
+		this.lawEIz = lawEIz;
 	}
 
 	@Override
@@ -206,37 +280,5 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
-	public MomentCurvatureLaw getLawGAy() {
-		return lawGAy;
-	}
-
-	public void setLawGAy(MomentCurvatureLaw lawGAy) {
-		this.lawGAy = lawGAy;
-	}
-
-	public MomentCurvatureLaw getLawGAz() {
-		return lawGAz;
-	}
-
-	public void setLawGAz(MomentCurvatureLaw lawGAz) {
-		this.lawGAz = lawGAz;
-	}
-
-	public MomentCurvatureLaw getLawEIy() {
-		return lawEIy;
-	}
-
-	public void setLawEIy(MomentCurvatureLaw lawEIy) {
-		this.lawEIy = lawEIy;
-	}
-
-	public MomentCurvatureLaw getLawEIz() {
-		return lawEIz;
-	}
-
-	public void setLawEIz(MomentCurvatureLaw lawEIz) {
-		this.lawEIz = lawEIz;
-	}
-
+	
 }

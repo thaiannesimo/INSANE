@@ -56,7 +56,6 @@ import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.problemDriver.SolidMech;
-import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;

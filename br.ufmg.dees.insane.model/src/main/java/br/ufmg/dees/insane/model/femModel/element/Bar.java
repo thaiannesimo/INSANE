@@ -200,8 +200,12 @@ public class Bar extends ParametricElement {
 		return false;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.model.femModel.element.Element#getPointInternalVariables(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
+	 * @param dg degeneration
+	 * @return internal variable vector.
+	 */
 	public IVector getPointInternalVariables(Degeneration dg) {
-		
 		AnalysisModel analysisModel = this.getAnalysisModel();
 		Shape shape = this.getShape();
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -214,9 +218,7 @@ public class Bar extends ParametricElement {
 		} else {
 			t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
 		}
-
 		IMatrix matrixB;
-
 		matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		IVector res = (matrixB.mul(t.mul(displ)));

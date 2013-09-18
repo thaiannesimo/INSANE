@@ -142,8 +142,11 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 							Face t = polygons.get(k);
 
 							boolean isLine = false;
-							String aux = (String) layer.getValue("AnalysisModel");
+							String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
+							String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
 							if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+								isLine = true;
+							} else if (aux.trim().equals("GFemTimoSpaceFrame")) {
 								isLine = true;
 							} else if (aux.trim().equals("EulerSpaceFrame")) {
 								isLine = true;
@@ -163,13 +166,27 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 								isLine = true;
 							} else if (aux.trim().equals("Line_1D")) {
 								isLine = true;
+							} else if (aux.trim().equals("GFemLine_1D")) {
+								isLine = true;
 							} else if (aux.trim().equals("Line_2D")) {
 								isLine = true;
 							} else if (aux.trim().equals("Line_3D")) {
 								isLine = true;
 							} else if (aux.trim().equals("HeatTransfer_1D")) {
 								isLine = true;
-							}
+							} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
+								isLine = true;
+							} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
+								isLine = true;
+							} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
+								isLine = true;
+							} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
+								isLine = true;
+							} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemHeatTransfer2D")) {
+								isLine = true;
+							} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
+								isLine = true;
+							} 
 
 							Loop loop = t.getLoopList().get(0);
 							ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());

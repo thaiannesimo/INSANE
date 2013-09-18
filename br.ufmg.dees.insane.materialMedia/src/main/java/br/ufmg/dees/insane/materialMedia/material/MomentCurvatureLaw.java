@@ -47,7 +47,7 @@ public interface MomentCurvatureLaw {
 	public abstract void setLabel(String label);
 
 	/**
-	 * Returns the value of tangent modulus for a given slip.
+	 * Returns the value of tangent modulus for a given curvature.
 	 * 
 	 * @param c curvature
 	 * @return Tangent modulus
@@ -55,7 +55,7 @@ public interface MomentCurvatureLaw {
 	public abstract double getTangentModulus(double c);
 
 	/**
-	 * Returns the value of secant modulus for a given slip.
+	 * Returns the value of secant modulus for a given curvature.
 	 * 
 	 * @param c curvature
 	 * @return Secant modulus
