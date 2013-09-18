@@ -33,6 +33,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 
 	private String label;
+	private double kappa0;
 	private double ei;
 
 	/**
@@ -87,4 +88,14 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 		this.ei = ei;
 	}
 
+	/** {@inheritDoc} */
+	public double getKappa0() {
+		return this.kappa0;
+	}
+
+	/** {@inheritDoc} */
+	public void setKappa0(double kappa0) {
+		this.kappa0 = kappa0;	
+	}
+	
 }

@@ -61,5 +61,20 @@ public interface MomentCurvatureLaw {
 	 * @return Secant modulus
 	 */
 	public abstract double getSecantModulus(double c);
+	
+
+	/**
+	 * Return the double.
+	 * 
+	 * @return the kappa0 the double.
+	 */
+	public abstract double getKappa0();
+
+	/**
+	 * Set the double to kappa0.
+	 * 
+	 * @param kappa0 the kappa0 to set
+	 */
+	public abstract void setKappa0(double kappa0);
 
 }

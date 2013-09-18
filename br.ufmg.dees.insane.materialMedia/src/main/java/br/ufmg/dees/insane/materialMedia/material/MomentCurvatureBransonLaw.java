@@ -33,7 +33,10 @@ package br.ufmg.dees.insane.materialMedia.material;
 public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
 	private String label;
+	private double kappa0;
 	private double ei;
+	private double fck;
+	private double d;
 
 	/**
 	 * Returns the value of tangent modulus for a given slip.
@@ -42,8 +45,15 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 * @return Tangent modulus
 	 */
 	public double getTangentModulus(double c) {
+		
+		double tangentModulus = 0.0;
 
-		return ei;
+		if(c>=0){
+			tangentModulus = c*c +1.0;
+		} else if(c<0){
+			tangentModulus = c*c +1.0;
+		}
+		return tangentModulus;
 	}
 
 	/**
@@ -53,8 +63,15 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 * @return Secant modulus
 	 */
 	public double getSecantModulus(double c) {
-
-		return ei;
+		double secantModulus = 0.0;
+//		if(c>0){
+			secantModulus = (c*c*c+c+fck*d);
+//		} else if(c<0){
+//			secantModulus = c*ei*d/fck;
+//		} else if(c==0.0){
+//			secantModulus = ei*d/fck;
+//		}
+		return secantModulus;
 	};
 
 	/**(non-Javadoc).
@@ -85,6 +102,32 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 */
 	public void setEi(double ei) {
 		this.ei = ei;
+	}
+
+	/** {@inheritDoc} */
+	public double getKappa0() {
+		return this.kappa0;
+	}
+
+	/** {@inheritDoc} */
+	public void setKappa0(double kappa0) {
+		this.kappa0 = kappa0;	
+	}
+
+	public double getD() {
+		return d;
+	}
+
+	public void setD(double d) {
+		this.d = d;
+	}
+
+	public double getFck() {
+		return fck;
+	}
+
+	public void setFck(double fck) {
+		this.fck = fck;
 	}
 
 }

@@ -848,18 +848,19 @@
 	<xs:element name="MomentCurvatureLaw">
 		<xs:complexType>
 			<xs:all>
-	            		<xs:element minOccurs="0" ref="MomentCurvaureVariables"/>
+	            		<xs:element minOccurs="0" ref="MomentCurvatureVariables"/>
 	        	</xs:all>
 	    	<xs:attribute name="class" type="xs:NCName" use="required"/>
 		<xs:attribute name="direction" type="xs:NCName" use="required"/>
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="MomentCurvaureVariables">
+	<xs:element name="MomentCurvatureVariables">
 	    <xs:complexType>
 			<xs:all>
 				<xs:element minOccurs="0" ref="eiz"/>
 				<xs:element minOccurs="0" ref="fck"/>
+				<xs:element minOccurs="0" ref="d"/>
 	        	</xs:all>
 	    </xs:complexType>
 	</xs:element>

@@ -142,6 +142,7 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureAxialLaw;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureBransonLaw;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureGhaliFavreLaw;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw;
@@ -2918,7 +2919,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
-						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+						momentCurvatureLaw = new MomentCurvatureAxialLaw();
 					}  
 				} 
 
@@ -2967,7 +2968,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			 */
 			private void fillMomentCurvatureLaw(String ns, OMElement xmlElement, Material mat, MomentCurvatureLaw mc) {
 				// Exponential variables to fill
-				OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "MomentCurvaureVariables"));
+				OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "MomentCurvatureVariables"));
 
 				OMElement internalXMLElement;
 				String text;
@@ -2977,6 +2978,16 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						text = internalXMLElement.getText().trim();
 						((MomentCurvatureBransonLaw) mc).setEi(Double.parseDouble(text));
 					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "fck"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setFck(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "d"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setD(Double.parseDouble(text));
+					}
 					
 				}
 				if (mc instanceof MomentCurvatureGhaliFavreLaw) {
@@ -2984,6 +2995,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (!(internalXMLElement == null)) {
 						text = internalXMLElement.getText().trim();
 						((MomentCurvatureGhaliFavreLaw) mc).setEi(Double.parseDouble(text));
+					}
+		
+				}
+				
+				if (mc instanceof MomentCurvatureAxialLaw) {
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureAxialLaw) mc).setEi(Double.parseDouble(text));
 					}
 				}
 			
