@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 23/12/2012, last modified December 2012
+ * @version 15/09/2013, last modified September 2013.
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -80,7 +81,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	}
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat) {
+	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double k0k1 = this.getk0k1(mat);
 		double k2 = this.getk2(mat);
 
@@ -98,7 +99,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	}
 
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
+	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double k0k1 = this.getk0k1(mat);
 		
 		double eV = splitStrain.getElement(0);
@@ -108,14 +109,14 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		} else {
 			double aux0 = 3.0 * k0k1;
 			double aux1 = aux0 * aux0 * eV;
-			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (aux0 * eV);
+			double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (aux0 * eV);
 			aux3 = aux0 + (aux1 / aux2);
 		}
 		return aux3;
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
+	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double k0k1 = this.getk0k1(mat);
 		double k2 = this.getk2(mat);
 		
@@ -130,7 +131,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 			aux3.setZero();
 		} else {
 			Tensor aux1 = eD.scale(3.0 * k2);
-			double aux2 = this.getEquivalentStrain(splitStrain, mat) - (3.0 * k0k1 * eV);
+			double aux2 = this.getEquivalentStrain(splitStrain, mat, cv) - (3.0 * k0k1 * eV);
 			aux3 = aux1.scale(1.0 / (2.0 * aux2));
 		}
 		return aux3;

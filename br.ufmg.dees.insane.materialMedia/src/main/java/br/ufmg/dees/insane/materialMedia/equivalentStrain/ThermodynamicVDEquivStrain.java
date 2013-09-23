@@ -27,9 +27,11 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -38,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 10/01/2013, last modified January 2012
+ * @version 15/09/2013, last modified September 2013.
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -51,9 +53,13 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	}
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat) {
-		double kMIC = ((MicroplaneMaterial) mat).getEvo();
-		double gMIC = ((MicroplaneMaterial) mat).getEdo();
+	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+		double kMIC = analysisModel.getLamesFirstParameter(e, v);
+		double gMIC = analysisModel.getLamesSecondParameter(e, v);
+
 		double eV = splitStrain.getElement(0);
 		double aux0 = (1.5 * kMIC * eV * eV);
 		Tensor eD = new Tensor(1);
@@ -67,16 +73,24 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	}
 
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
-		double kMIC = ((MicroplaneMaterial) mat).getEvo();
+	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+		double kMIC = analysisModel.getLamesFirstParameter(e, v);
+
 		double eV = splitStrain.getElement(0);
 		double aux0 = (3.0 * kMIC * eV);
 		return aux0;
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
-		double gMIC = ((MicroplaneMaterial) mat).getEdo();
+	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+		double gMIC = analysisModel.getLamesSecondParameter(e, v);
+
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));

@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 30/11/2012, last modified June 2013
+ * @version 15/09/2013, last modified September 2013
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damageable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Parameter that represents the Evolution Damage Function. */
-	private InelasticLaw damageLaw;
+	private InelasticLaw inelasticLaw;
 
 	/**
 	 * Return the DamageLaw.
@@ -56,7 +56,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return damageLaw The Evolution Damage Function.
 	 */
 	public InelasticLaw getDamageLaw() {
-		return damageLaw;
+		return inelasticLaw;
 	}
 
 	/**
@@ -65,7 +65,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @param damageLaw The Evolution Damage Function.
 	 */
 	public void setDamageLaw(InelasticLaw damageLaw) {
-		this.damageLaw = damageLaw;
+		this.inelasticLaw = damageLaw;
 	}
 
 	/**
@@ -75,7 +75,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return damage
 	 */
 	public double getDamage(double eps) {
-		return damageLaw.getDamage(eps);
+		return inelasticLaw.getDamage(eps);
 	}
 
 	/**
@@ -85,7 +85,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return damage
 	 */
 	public double getInelasticModulus(double eps) {
-		return damageLaw.getInelasticModulus(eps);
+		return inelasticLaw.getInelasticModulus(eps);
 	}
 
 	/**
@@ -123,10 +123,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		double ni = this.getMaterialValues(Material.POISSON);
-//		double kMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * ni); // Para EPD!
-		double kMIC = (this.getMaterialValues(Material.ELASTICITY) * (1 + 2.0 * ni)) / (1.0 - ni * ni); // Para EPT!
-		return kMIC;
+		return (Double) null;
 	}
 
 	/**
@@ -135,28 +132,13 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial deviatoric elasticity module.
 	 */
 	public double getEdo() {
-		double gMIC = this.getMaterialValues(Material.ELASTICITY) / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON)));
-		return gMIC;
+		return (Double) null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(3, 3, (this.getShearModulus()));
-		pt.setElement(4, 4, (this.getShearModulus()));
-		pt.setElement(5, 5, (this.getShearModulus()));
-		return pt;
+		return null;
 	}
 
 	/** {@inheritDoc} */

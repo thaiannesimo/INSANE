@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 14/02/2013, last modified February 2012
+ * @version 15/09/2013, last modified September 2013.
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -70,12 +70,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 	/** The Derived of Equivalent Strain in relation the Deviatoric Deformation. */
 	public static final String DER_EQUIV_STRAIN_ED = "DER_EQUIV_STRAIN_ED";
-
-	/** The secant material properties. */
-	public static final String SDAMAGE = "SDAMAGE";
-
-	/** The tangent material properties. */
-	public static final String TDAMAGE = "TDAMAGE";
 
 	/** Parameter that represents the historical variable damage. */
 	public static final String KMIC = "KMIC";
@@ -97,13 +91,13 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	public void updateConstitutivesVariables(IVector splitStrain, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		// Computing the Equivalent Strain.
 		VDSplitEqvStrain eqvStrain = (VDSplitEqvStrain) this.getEquivalentStrain();
-		double equivalentStrain = eqvStrain.getEquivalentStrain(splitStrain, mat);
+		double equivalentStrain = eqvStrain.getEquivalentStrain(splitStrain, mat, cv);
 		cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, equivalentStrain);
 
 		// Computing the derivatives of Equivalent Strain.
-		double derEqvStrainEv = eqvStrain.getDerEqvStrainEv(splitStrain, mat);
+		double derEqvStrainEv = eqvStrain.getDerEqvStrainEv(splitStrain, mat, cv);
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, derEqvStrainEv);
-		Tensor derEqvStrainEd = eqvStrain.getDerEqvStrainEd(splitStrain, mat);
+		Tensor derEqvStrainEd = eqvStrain.getDerEqvStrainEd(splitStrain, mat, cv);
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, derEqvStrainEd);
 
 		// Computing the Evolution Damage Function.
@@ -118,8 +112,18 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		eD.setValue(splitStrain.getElement(3));
 		// V-D Split of the Stress Tensor
 		double integrity = 1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE));
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
-		double gMIC = ((LeukartRammMaterial) mat).getEdo();
+		
+		AnalysisModel anl = (AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		double kMIC = 0.0;
+		double kMAC = anl.getLamesFirstParameter(e, v);
+		double gMIC = anl.getLamesSecondParameter(e, v);
+		if (anl instanceof PlaneStress) {
+			kMIC = (kMAC * (1 + 2 * v)) / v;
+		} else {
+			kMIC = (kMAC * (1 + v)) / v;
+		}
 		Tensor sigmaV = new Tensor(0);
 		sigmaV = eV.scale(integrity * kMIC);
 		Tensor sigmaD = new Tensor(1);
@@ -190,13 +194,22 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		AnalysisModel anl = (AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		double kMIC = 0.0;
+		double kMAC = anl.getLamesFirstParameter(e, v);
+		double gMIC = anl.getLamesSecondParameter(e, v);
+		if (anl instanceof PlaneStress) {
+			kMIC = (kMAC * (1 + 2 * v)) / v;
+		} else {
+			kMIC = (kMAC * (1 + v)) / v;
+		}
 		// Parcel Volumetric
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		double eVol = ((IVector) cv.get(SLFMMLeukartRamm.STRAINS)).getElement(0);
 		Tensor aux0 = vol.ijSCALE(eVol * kMIC);
 		// Parcel Deviatoric
-		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor devT = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
 		Tensor eDev = new Tensor(1);
 		eDev.setValue(1, ((IVector) cv.get(SLFMMLeukartRamm.STRAINS)).getElement(1));
@@ -244,20 +257,18 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		// Parcel Volumetric
-		AnalysisModel anl = (AnalysisModel)cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
+		AnalysisModel anl = (AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL);
 		double e = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(Material.POISSON);
-		
 		double kMIC = 0.0;
-		double gMIC = anl.getShearModulus(e, v);
-		
-		if(anl instanceof PlaneStress){
-			kMIC = anl.getBulkModulus(e, v);
+		double kMAC = anl.getLamesFirstParameter(e, v);
+		double gMIC = anl.getLamesSecondParameter(e, v);
+		if (anl instanceof PlaneStress) {
+			kMIC = (kMAC * (1 + 2 * v)) / v;
 		} else {
-			kMIC = anl.getBulkModulus(e, v);
+			kMIC = (kMAC * (1 + v)) / v;
 		}
-		
+		// Parcel Volumetric
 		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolFourthOrderInternalVariableOperator();
 		Tensor aux0 = productVol.ijklSCALE(kMIC);
 		// Parcel Deviatoric
@@ -273,12 +284,20 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		double e = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+		double kMIC = 0.0;
+		double kMAC = am.getLamesFirstParameter(e, v);
+		double gMIC = am.getLamesSecondParameter(e, v);
+		if (am instanceof PlaneStress) {
+			kMIC = (kMAC * (1 + 2 * v)) / v;
+		} else {
+			kMIC = (kMAC * (1 + v)) / v;
+		}
 		// Parcel Volumetric
-		double kMIC = ((LeukartRammMaterial) mat).getEvo();
 		Tensor iVol = new Tensor(4);
 		Tensor aux0 = iVol.volumetricIdentity().ijklSCALE(kMIC);
 		// Parcel Deviatoric
-		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor iDev = new Tensor(4);
 		Tensor aux1 = iDev.deviatoricFourOrderTensor().ijklSCALE(2.0 * gMIC);
 		// Sum between Parcels Volumetric and Deviatoric

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 import java.io.Serializable;
 
 /**
- * A class representing Damage Material.
+ * A class representing the Inelastic Law of the Material.
  * 
  * @author Samuel Silva Penna
  * @since March 2011
@@ -49,7 +49,7 @@ public abstract class InelasticLaw implements Serializable {
 	protected static final double ZERO = 0.000000001;
 
 	/**
-	 * Constructs a DamageLaw.
+	 * Constructs a InelasticLaw.
 	 */
 	public InelasticLaw() {
 	}

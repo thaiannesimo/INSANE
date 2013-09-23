@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 05/05/2005
- * @version 21/11/2012, last modified November 2012
+ * @version 15/09/2013, last modified September 2013
  */
 public class PlaneStress extends Plane implements Serializable {
 
@@ -394,15 +394,17 @@ public class PlaneStress extends Plane implements Serializable {
 
 	
 	/**
-	 * Returns the bulk modulus.
+	 * Returns the Lame's First Parameter for EPT.
+	 * 
 	 * @param e elastic modulus
 	 * @param v Poisson
-	 * @return bulk modulus
+	 * @return Lame's First Parameter
 	 */
-	public double getBulkModulus(double e, double v) {
-		double k = e / (3.0 * (1.0 - v));
+	public double getLamesFirstParameter(double e, double v) {
+		double k = (e * v) / (1.0 - v * v);
 		return k;
 	}
+
 	
 	/** {@inheritDoc} */
 	@Override

@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -51,7 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 14/02/2013, last modified February 2012
+ * @version 16/09/2013, last modified September 2013
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -72,6 +71,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	/** The material of this Degeneration. */
 	private Material material;
 	
+	/** The Analysis Model of this Degeneration. */
 	public static final String ANALYSIS_MODEL = "ANALYSIS_MODEL";
 
 	/** {@inheritDoc} */
@@ -189,6 +189,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
+			mp.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
 			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
 			aux.ijklADDijkl(aux, aux2);
@@ -209,6 +210,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
+			mp.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 			Tensor aux1 = mp.getCm().mountCtTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
 			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
 			aux.ijklADDijkl(aux, aux2);
@@ -230,9 +232,10 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
+			mp.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 			IVector splitStrain = ((MicroplaneConstitutiveModelFilter) ((UnifiedConstitutiveModel) mp.getCm()).getFilter()).getSplitStrain(strainTensor, mp.getContinuousPointModel(), mp.getConstitutiveVariables());
 			((UnifiedConstitutiveModel) mp.getCm()).getFilter().updateConstitutivesVariables(splitStrain, mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables(), mp.getPreviousVariables());
-			double dMIC = (Double) mp.getConstitutiveVariables(SLFMMLeukartRamm.SDAMAGE); // Generalized for SuperClass "MicroplaneConstitutiveModelFilter"
+			double dMIC = (Double) mp.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.SDAMAGE);
 			double weight = (Double) mp.getWgt();
 			weightedAverage += weight;
 			sumDamageWeight += (dMIC * weight);
@@ -254,8 +257,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	@Override
 	public void init() {
 		Representation repr = this.getRepresentation();
-		repr.setConstitutiveVariables(new HashMap<Object, Object>(3));
-		repr.setPreviousVariables(new HashMap<Object, Object>(3));
+		repr.setConstitutiveVariables(new HashMap<Object, Object>(4));
+		repr.setPreviousVariables(new HashMap<Object, Object>(4));
 		repr.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));

@@ -38,12 +38,18 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 29/11/2012, last modified November 2012
+ * @version 15/09/2013, last modified September 2013.
  */
 public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/** The secant material properties. */
+	public static final String SDAMAGE = "SDAMAGE";
+
+	/** The tangent material properties. */
+	public static final String TDAMAGE = "TDAMAGE";
+	
 	/** The Stress Vector of a microplane. */
 	public static final String STRESS = "STRESS";
 

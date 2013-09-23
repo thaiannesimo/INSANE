@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -37,9 +38,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 12/06/2013, last modified July 2013
+ * @version 15/09/2013, last modified September 2013.
  */
-public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable { // Mudar para MazarsCabotVDEquivStrain
+public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -53,7 +54,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	}
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat) {
+	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double eV = splitStrain.getElement(0);
 		double aux0 = 0.0;
 		double aux1 = 0.0;
@@ -77,12 +78,12 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	}
 	
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
+	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double eV = splitStrain.getElement(0);
 		double aux2 = 0.0;
 		if (eV > this.zero) {
 			double aux0 = (27.0 * eV);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
 			aux2 = aux0 / aux1;
 		} else {
 			aux2 = 0.0;
@@ -91,7 +92,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
+	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
@@ -100,7 +101,7 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 		Tensor aux2 = new Tensor(1);
 		if (tEd > this.zero) {
 			Tensor aux0 = eD.scale(6.0);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
 			aux2 = aux0.scale(1.0 / aux1);
 		} else {
 			aux2.setZero();

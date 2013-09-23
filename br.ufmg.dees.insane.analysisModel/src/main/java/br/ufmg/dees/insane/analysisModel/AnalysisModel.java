@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * A class representing an analysis model.
  * 
  * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
- * @since September 2003, last modified august 2012
+ * @since September 2003, last modified September 2013
  */
 
 public abstract class AnalysisModel implements Serializable {
@@ -402,26 +402,25 @@ public abstract class AnalysisModel implements Serializable {
 	// Methods for invariants
 	
 	/**
-	 * Returns the bulk modulus.
+	 * Returns the Lame's First Parameter.
 	 * 
 	 * @param e elastic modulus
 	 * @param v Poisson
-	 * @return bulk modulus
+	 * @return Lame's First Parameter
 	 */
-	public double getBulkModulus(double e, double v) {
-		double k = e / (3.0 * (1.0 - 2.0 * v));
-		return k;
+	public double getLamesFirstParameter(double e, double v) {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/**
-	 * Returns the IVector containing dual internal variables of the point.
+	 * Returns the shear modulus (Lame's Second Parameter).
 	 * 
-	 * @param s The IVector containing dual internal variables of the point.
-	 * @return The IVector containing deviatoric dual internal variables of the
-	 *         point.
+	 * @param e elastic modulus
+	 * @param v Poisson
+	 * @return Lame's Second Parameter
 	 */
-	public double getShearModulus(double e, double v) {
-		double g = e / (2.0 * (1.0 + v));
+	public double getLamesSecondParameter(double e, double v) {
+		double g = e / (2 * (1.0 + v));
 		return g;
 	}
 	

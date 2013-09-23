@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 10/01/2013, last modified January 2012
+ * @version 15/09/2013, last modified September 2013.
  */
 public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -53,7 +54,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 	}
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(IVector splitStrain, Material mat) {
+	public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double eV = splitStrain.getElement(0);
 		double aux0 = (27.0 * eV * eV);
 		Tensor eD = new Tensor(1);
@@ -67,21 +68,21 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 	}
 	
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(IVector splitStrain, Material mat) {
+	public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		double eV = splitStrain.getElement(0);
 		double aux2 = 0.0;
 		if (Math.abs(eV) < this.zero) {
 			aux2 = 0.0;
 		} else {
 			double aux0 = (27.0 * eV);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
 			aux2 = aux0 / aux1;
 		}
 		return aux2;
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat) {
+	public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
@@ -92,7 +93,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 			aux2.setZero();
 		} else {
 			Tensor aux0 = eD.scale(6.0);
-			double aux1 = this.getEquivalentStrain(splitStrain, mat);
+			double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
 			aux2 = aux0.scale(1.0 / aux1);
 		}
 		return aux2;

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 06/05/2005
- * @version 23/11/2012, last modified November 2012
+ * @version 15/09/2013, last modified September 2013
  */
 public class PlaneStrain extends Plane implements Serializable {
 
@@ -557,6 +557,18 @@ public class PlaneStrain extends Plane implements Serializable {
 		deviatoric.setElement(2, e.getElement(2));
 		deviatoric.setElement(3, -p);
 		return deviatoric;
+	}
+	
+	/**
+	 * Returns the Lame's First Parameter for EPD.
+	 * 
+	 * @param e elastic modulus
+	 * @param v Poisson
+	 * @return Lame's First Parameter
+	 */
+	public double getLamesFirstParameter(double e, double v) {
+		double k = (v * e) / ((1.0 + v) * (1.0 - 2.0 * v));
+		return k;
 	}
 
 	/** {@inheritDoc} */

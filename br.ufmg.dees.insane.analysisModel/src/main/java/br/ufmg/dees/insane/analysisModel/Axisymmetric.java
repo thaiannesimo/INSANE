@@ -543,6 +543,18 @@ public class Axisymmetric extends Plane implements Serializable {
 		return deviatoric;
 	}
 
+	/**
+	 * Returns the Lame's First Parameter for Axisymmetric.
+	 * 
+	 * @param e elastic modulus
+	 * @param v Poisson
+	 * @return Lame's First Parameter
+	 */
+	public double getLamesFirstParameter(double e, double v) {
+		double k = (v * e) / ((1.0 + v) * (1.0 - 2.0 * v));
+		return k;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getJ2(IVector s) {
