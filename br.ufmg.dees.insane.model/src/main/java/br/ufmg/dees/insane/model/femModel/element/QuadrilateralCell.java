@@ -640,8 +640,8 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 				meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
 				IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
 				// System.out.print("*");
-				// TODO Pesquisa segmento (ponto gauss + nó) interceptando lista
-				// de segmentos determinante próximo de zero. verificar
+				// TODO Pesquisa segmento (ponto gauss + n��) interceptando lista
+				// de segmentos determinante pr��ximo de zero. verificar
 				ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
 				// System.out.print("%");
 				// ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq,
@@ -1357,10 +1357,16 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 		return elem;
 	}
 
+	/**
+	 * @return int
+	 */
 	public int getCrackTreatment() {
 		return crackTreatment;
 	}
 
+	/**
+	 * @param crackTreatment int
+	 */
 	public void setCrackTreatment(int crackTreatment) {
 		this.crackTreatment = crackTreatment;
 	}

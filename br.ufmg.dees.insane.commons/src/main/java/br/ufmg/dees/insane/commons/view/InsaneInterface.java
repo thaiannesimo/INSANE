@@ -1564,6 +1564,9 @@ public class InsaneInterface extends Interface {
 		return itemAnsysToInsaneFiles;
 	}
 	
+	/**
+	 * @return cmdMenu
+	 */
 	public CmdMenu getItemMeshlessnodes() {
 		return itemMeshlessnodes;
 	}

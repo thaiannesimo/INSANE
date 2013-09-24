@@ -67,6 +67,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "gIntFrameGeo", "Geometry:  " },
 			{ "gIntFrameMesh", "Mesh:  " },
 			{ "gWaitMessage", "Wait..." },
+			{ "uiShowAxisCoords", "Show Axis" },
 
 			// Save properties file
 			{ "cmSavingFile", "Error saving file" },

@@ -200,7 +200,7 @@ public class Bar extends ParametricElement {
 		return false;
 	}
 
-	/**(non-Javadoc).
+	/**
 	 * @see br.ufmg.dees.insane.model.femModel.element.Element#getPointInternalVariables(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
 	 * @param dg degeneration
 	 * @return internal variable vector.
