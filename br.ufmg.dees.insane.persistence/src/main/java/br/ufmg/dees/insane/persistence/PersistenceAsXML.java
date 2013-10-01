@@ -63,14 +63,12 @@ import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.CompositAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlaneShellPoint;
@@ -96,7 +94,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -143,10 +140,6 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
-import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureAxialLaw;
-import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureBransonLaw;
-import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureGhaliFavreLaw;
-import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
@@ -173,6 +166,11 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExpon
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureAxialLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureBransonLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureGhaliFavreLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
@@ -2920,8 +2918,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
-						momentCurvatureLaw = new MomentCurvatureAxialLaw();
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
 					}  
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
+					} 
 				} 
 
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
@@ -2931,6 +2932,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
 						momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
 					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
+					} 
 				} 
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
@@ -2939,22 +2943,34 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
 						momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
 					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
+					} 
 				} 
 				
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTorcionalLaw")) {
 						momentCurvatureLaw = new MomentCurvatureBransonLaw();
 					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
+					} 
 				} 
 				
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
 						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					}
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
 					} 
 				} 
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
-						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+						
+					} 
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
 					} 
 				}
 				
@@ -2974,40 +2990,68 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				OMElement internalXMLElement;
 				String text;
 				if (mc instanceof MomentCurvatureBransonLaw) {
-					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mr"));
 					if (!(internalXMLElement == null)) {
 						text = internalXMLElement.getText().trim();
-						((MomentCurvatureBransonLaw) mc).setEi(Double.parseDouble(text));
+						((MomentCurvatureBransonLaw) mc).setMr(Double.parseDouble(text));
 					}
-					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "fck"));
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "my"));
 					if (!(internalXMLElement == null)) {
 						text = internalXMLElement.getText().trim();
-						((MomentCurvatureBransonLaw) mc).setFck(Double.parseDouble(text));
+						((MomentCurvatureBransonLaw) mc).setMy(Double.parseDouble(text));
 					}
-					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "d"));
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mu"));
 					if (!(internalXMLElement == null)) {
 						text = internalXMLElement.getText().trim();
-						((MomentCurvatureBransonLaw) mc).setD(Double.parseDouble(text));
+						((MomentCurvatureBransonLaw) mc).setMu(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cy"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCy(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cu"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCu(Double.parseDouble(text));
 					}
 					
 				}
 				if (mc instanceof MomentCurvatureGhaliFavreLaw) {
-					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
-					if (!(internalXMLElement == null)) {
-						text = internalXMLElement.getText().trim();
-						((MomentCurvatureGhaliFavreLaw) mc).setEi(Double.parseDouble(text));
-					}
+					
 		
 				}
 				
 				if (mc instanceof MomentCurvatureAxialLaw) {
-					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "eiz"));
-					if (!(internalXMLElement == null)) {
-						text = internalXMLElement.getText().trim();
-						((MomentCurvatureAxialLaw) mc).setEi(Double.parseDouble(text));
-					}
+					
 				}
 			
+				if (mc instanceof MomentCurvatureTable) {
+					OMElement mcPointsListXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "MCPointsList"));
+					if (!(mcPointsListXMLElement == null)) {
+						@SuppressWarnings("unchecked")
+						Iterator<Node> pointsListIter = mcPointsListXMLElement.getChildElements();
+						while (pointsListIter.hasNext()) {
+							OMElement mcPointXMLElement = (OMElement) pointsListIter.next();
+							if (!(mcPointXMLElement == null) && (mcPointXMLElement.getLocalName().trim().equals("MCPoint"))) {
+									text = mcPointXMLElement.getText().trim();
+									IPoint3d mcPoint = new IPoint3d();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									mcPoint.setX(Double.parseDouble(stk.nextToken()));
+									mcPoint.setY(Double.parseDouble(stk.nextToken()));
+									if (stk.hasMoreTokens()) {
+										mcPoint.setZ(Double.parseDouble(stk.nextToken()));
+									}
+									((MomentCurvatureTable) mc).getMcPointsList().add(mcPoint);
+							}
+						}
+					}
+				}
 			}
 
 			
@@ -9032,7 +9076,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				IMatrix intDamageVar = null;
 				IMatrix constVar = null;
 
-				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoshenkoSpaceFrame)) {
+				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
 					//if (model instanceof GFemModel || model instanceof MfreeModel || model instanceof BemModel) {
 					if (model instanceof MfreeModel || model instanceof BemModel) {
 						intVar = elm.getNodalPointInternalVariables();
@@ -9350,8 +9394,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										// Creating elements "Strains"
 										OMElement elmPointStrain = fac.createOMElement("Strains", "http://www.dees.ufmg.br", null);
 										fmt.applyPattern("0.000E00");
-										IVector strain = (IVector) elemDegenerationPoint.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRESS);
-										//IVector strain = elm.getMPInternalVariables(dg, elemDegenerationPoint.getLabel());
+										//IVector strain = (IVector) elemDegenerationPoint.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRESS);
+										IVector strain = elm.getMPInternalVariables(dg, elemDegenerationPoint.getLabel());
 										for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables(); i++) {
 											elmPointStrain.addChild(fac.createOMText(String.valueOf(fmt.format(strain.getElement(i)))));
 											if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables() - 1) {
@@ -9363,8 +9407,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										// Creating elements "Stresses"
 										OMElement elmPointStress = fac.createOMElement("Stresses", "http://www.dees.ufmg.br", null);
 										fmt.applyPattern("0.000E00");
-										IVector stress = (IVector) elemDegenerationPoint.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRESS);
-										//IVector stress = dg.getMPDualInternalVariables(elemDegenerationPoint.getLabel(), strain);
+										//IVector stress = (IVector) elemDegenerationPoint.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRESS);
+										IVector stress = dg.getMPDualInternalVariables(elemDegenerationPoint.getLabel(), strain);
 										for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfDualInternalVariables(); i++) {
 											elmPointStress.addChild(fac.createOMText(String.valueOf(fmt.format(stress.getElement(i)))));
 											if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfDualInternalVariables() - 1) {

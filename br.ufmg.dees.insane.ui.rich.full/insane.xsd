@@ -858,14 +858,31 @@
 	<xs:element name="MomentCurvatureVariables">
 	    <xs:complexType>
 			<xs:all>
-				<xs:element minOccurs="0" ref="eiz"/>
-				<xs:element minOccurs="0" ref="fck"/>
-				<xs:element minOccurs="0" ref="d"/>
-	        	</xs:all>
+				<xs:element minOccurs="0" ref="mr"/>
+				<xs:element minOccurs="0" ref="my"/>
+				<xs:element minOccurs="0" ref="mu"/>
+				<xs:element minOccurs="0" ref="cr"/>
+				<xs:element minOccurs="0" ref="cy"/>
+				<xs:element minOccurs="0" ref="cu"/>
+				<xs:element minOccurs="0" ref="MCPointsList"/>
+	        </xs:all>
 	    </xs:complexType>
 	</xs:element>
 
-	<xs:element name="eiz" type="xs:double"/>
+	<xs:element name="mr" type="xs:double"/>
+	<xs:element name="my" type="xs:double"/>
+	<xs:element name="mu" type="xs:double"/>
+	<xs:element name="cr" type="xs:double"/>
+	<xs:element name="cy" type="xs:double"/>
+	<xs:element name="cu" type="xs:double"/>
+	<xs:element name="MCPointsList">
+		<xs:complexType>
+			<xs:sequence>
+	            		<xs:element maxOccurs="unbounded" ref="MCPoint"/>
+	        	</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="MCPoint" type="xs:string"/>
 	
 
 <!-- XML Schema for DEGENERATION_LIST -->

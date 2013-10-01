@@ -31,10 +31,11 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
- * A class representing moment cuvature material.
+ * A class representing moment curvature material.
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */

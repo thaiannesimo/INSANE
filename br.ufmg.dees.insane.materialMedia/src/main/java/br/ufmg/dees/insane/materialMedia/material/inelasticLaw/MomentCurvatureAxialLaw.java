@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 /**
  * A class representing constitutiveModel for moment cuvature models.
@@ -63,7 +63,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
 	};
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#getLabel()
+	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#getLabel()
 	 * @return label
 	 */
 	public String getLabel() {
@@ -71,7 +71,7 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#setLabel(java.lang.String)
+	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#setLabel(java.lang.String)
 	 * @param label label
 	 */
 	public void setLabel(String label) {

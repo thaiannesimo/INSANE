@@ -23,21 +23,30 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
+
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing constitutiveModel for moment cuvature models.
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
-public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
+public class MomentCurvatureTable implements MomentCurvatureLaw {
 
 	private String label;
-	private double kappa0;
-	private double ei;
-	private double fck;
-	private double d;
+	private ArrayList<IPoint3d> mcPointsList;
 
+	
+	/**
+	 * The default constructor.
+	 */
+	public MomentCurvatureTable() {
+		this.mcPointsList = new ArrayList<IPoint3d>();
+	}
+	
 	/**
 	 * Returns the value of tangent modulus for a given slip.
 	 * 
@@ -45,14 +54,30 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 * @return Tangent modulus
 	 */
 	public double getTangentModulus(double c) {
-		
-		double tangentModulus = 0.0;
-
-		if(c>=0){
-			tangentModulus = c*c +1.0;
-		} else if(c<0){
-			tangentModulus = c*c +1.0;
+		IPoint3d p1 = new IPoint3d();
+		IPoint3d p2 = new IPoint3d();
+		for (int i = 0; i < mcPointsList.size(); i++) {
+			IPoint3d aux = mcPointsList.get(i);
+			if (c !=0.0) {
+				if (aux.getX() >= c) {
+					p1 = mcPointsList.get(i-1);
+					p2 = mcPointsList.get(i);
+					break;
+				}
+			} else {
+				p1 = mcPointsList.get(0);
+				p2 = mcPointsList.get(1);
+				break;
+			}
 		}
+
+		double m1 = p1.getY();
+		double m2 = p2.getY();
+		double c1 = p1.getX();
+		double c2 = p2.getX();
+
+		double tangentModulus = ((m2 - m1) / (c2 - c1));
+		
 		return tangentModulus;
 	}
 
@@ -63,19 +88,42 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 * @return Secant modulus
 	 */
 	public double getSecantModulus(double c) {
+		IPoint3d p1 = new IPoint3d();
+		IPoint3d p2 = new IPoint3d();
+		
+		for (int i = 0; i < mcPointsList.size(); i++) {
+			IPoint3d aux = mcPointsList.get(i);
+			if (c != 0.0) {
+				if (c < aux.getX()) {
+					p1 = mcPointsList.get(i-1);
+					p2 = mcPointsList.get(i);
+					break;
+				}
+			} else {
+				p1 = mcPointsList.get(0);
+				p2 = mcPointsList.get(1);
+				break;
+			}
+
+		}
+
+		double m1 = p1.getY();
+		double m2 = p2.getY();
+		double c1 = p1.getX();
+		double c2 = p2.getX();
 		double secantModulus = 0.0;
-//		if(c>0){
-			secantModulus = (c*c*c+c+fck*d);
-//		} else if(c<0){
-//			secantModulus = c*ei*d/fck;
-//		} else if(c==0.0){
-//			secantModulus = ei*d/fck;
-//		}
+		if (c != 0.0) {
+			secantModulus = (((m2 - m1) * c + m1 * c2 - m2 * c1) / (c2 - c1)) / c;
+		} else {
+			secantModulus = (m2 / c2);
+		}
+		
 		return secantModulus;
 	};
 
+	
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#getLabel()
+	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#getLabel()
 	 * @return label
 	 */
 	public String getLabel() {
@@ -83,51 +131,29 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#setLabel(java.lang.String)
+	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#setLabel(java.lang.String)
 	 * @param label label
 	 */
 	public void setLabel(String label) {
 		this.label = label;
 	}
 
-	/**
-	 * @return ei parameter
-	 */
-	public double getEi() {
-		return ei;
-	}
-
-	/**
-	 * @param ei parameter.
-	 */
-	public void setEi(double ei) {
-		this.ei = ei;
-	}
-
 	/** {@inheritDoc} */
 	public double getKappa0() {
-		return this.kappa0;
+		return 0.0;
 	}
 
 	/** {@inheritDoc} */
 	public void setKappa0(double kappa0) {
-		this.kappa0 = kappa0;	
+		
 	}
 
-	public double getD() {
-		return d;
+	public ArrayList<IPoint3d> getMcPointsList() {
+		return mcPointsList;
 	}
 
-	public void setD(double d) {
-		this.d = d;
-	}
-
-	public double getFck() {
-		return fck;
-	}
-
-	public void setFck(double fck) {
-		this.fck = fck;
+	public void setMcPointsList(ArrayList<IPoint3d> mcPointsList) {
+		this.mcPointsList = mcPointsList;
 	}
 
 }

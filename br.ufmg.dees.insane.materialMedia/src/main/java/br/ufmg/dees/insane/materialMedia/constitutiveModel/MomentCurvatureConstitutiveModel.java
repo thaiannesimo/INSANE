@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureAxialLaw;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureAxialLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 

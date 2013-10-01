@@ -23,79 +23,58 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.materialMedia.material;
+package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 /**
- * A class representing constitutiveModel for moment cuvature models.
+ * A class representing moment curvature law.
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
-public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
-
-	private String label;
-	private double kappa0;
-	private double ei;
+public interface MomentCurvatureLaw {
 
 	/**
-	 * Returns the value of tangent modulus for a given slip.
+	 * Returns the label of the law.
+	 * 
+	 * @return label
+	 */
+	public abstract String getLabel();
+
+	/**
+	 * Set the String to label.
+	 * 
+	 * @param label the label to set
+	 */
+	public abstract void setLabel(String label);
+
+	/**
+	 * Returns the value of tangent modulus for a given curvature.
 	 * 
 	 * @param c curvature
 	 * @return Tangent modulus
 	 */
-	public double getTangentModulus(double c) {
-
-		return ei;
-	}
+	public abstract double getTangentModulus(double c);
 
 	/**
-	 * Returns the value of secant modulus for a given slip.
+	 * Returns the value of secant modulus for a given curvature.
 	 * 
 	 * @param c curvature
 	 * @return Secant modulus
 	 */
-	public double getSecantModulus(double c) {
-
-		return ei;
-	};
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#getLabel()
-	 * @return label
-	 */
-	public String getLabel() {
-		return label;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.MomentCurvatureLaw#setLabel(java.lang.String)
-	 * @param label label
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
-
-	/**
-	 * @return ei parameter
-	 */
-	public double getEi() {
-		return ei;
-	}
-
-	/**
-	 * @param ei parameter.
-	 */
-	public void setEi(double ei) {
-		this.ei = ei;
-	}
-
-	/** {@inheritDoc} */
-	public double getKappa0() {
-		return this.kappa0;
-	}
-
-	/** {@inheritDoc} */
-	public void setKappa0(double kappa0) {
-		this.kappa0 = kappa0;	
-	}
+	public abstract double getSecantModulus(double c);
 	
+
+	/**
+	 * Return the double.
+	 * 
+	 * @return the kappa0 the double.
+	 */
+	public abstract double getKappa0();
+
+	/**
+	 * Set the double to kappa0.
+	 * 
+	 * @param kappa0 the kappa0 to set
+	 */
+	public abstract void setKappa0(double kappa0);
+
 }
