@@ -230,7 +230,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 		fieldSubdivisions.setBounds(235, 35, 50, 25);
 
 		// field span
-		String [] columnNames = {"Viga", "Vão"};
+		String [] columnNames = {"Viga", "Vï¿½o"};
 		Object [] [] data = { {1, }};
 		fieldSpan = new JTable(data, columnNames)
 		{
@@ -334,7 +334,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 
 		// create button
 		createButton = new JButton();
-		createButton.setText(bundle.getString("dlgDBCreate"));
+		createButton.setText(bundle.getString("dlgDBeamTitle"));
 		createButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(createButton);
 		createButton.setBounds(170, 145, 110, 25);
@@ -416,7 +416,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 
 		// warnings
 		warning = new JLabel();
-		warning.setText(bundle.getString("dlgDSDWMsg1"));
+		warning.setText(bundle.getString("dlgDBeamTitle"));
 		warning.setFont(new Font("Arial", Font.ITALIC, 9));
 		panelDetails.add(warning);
 		warning.setBounds(25, 190, 300, 25);
