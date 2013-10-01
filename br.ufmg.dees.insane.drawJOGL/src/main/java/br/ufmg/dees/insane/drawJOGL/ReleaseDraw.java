@@ -1040,32 +1040,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-
-			IPoint3d aux = new IPoint3d(this.getE().getVStart().getCoords().getX(), this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ());
-			IPoint3d aux2 = this.toGlobalI(new IPoint3d(this.getE().getVStart().getCoords().getX(), this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ()), true);
-			gl.glTranslated(aux.getX(), aux.getY(), aux.getZ());
-
-			if ((vo.getX() >= this.getE().getVEnd().getCoords().getX())) {
-				gl.glTranslated(aux2.getX() - aux.getX(), aux2.getY() - aux.getY(), aux2.getZ() - aux.getZ());
-			} else {
-				gl.glTranslated(aux.getX() - aux2.getX(), aux.getY() - aux2.getY(), aux.getZ() - aux2.getZ());
-			}
-
-			if ((this.getAngles()[2] == 0.0) && ((vo.getX() > this.getE().getVEnd().getCoords().getX()))) {
-				gl.glRotated(90.0, 0.0, 1.0, 0.0);
-			} else {
-				gl.glRotated(270.0, 0.0, 1.0, 0.0);
-			}
-
-			gl.glRotated(this.getAngles()[2] * 180 / Math.PI, 1.0, 0.0, 0.0);
-
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
 			
-			gl.glEnd();
-			gl.glFlush();
 
 		}
 
@@ -1141,28 +1116,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-			IPoint3d aux = new IPoint3d(this.getE().getVEnd().getCoords().getX(), this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ());
-			gl.glTranslated(aux.getX(), aux.getY(), aux.getZ());
-
-			if (this.getAngles()[2] == 0.0) {
-				if (d > 0.0) {
-					gl.glRotated(90.0, 0.0, 1.0, 0.0);
-				} else {
-					gl.glRotated(270.0, 0.0, 1.0, 0.0);
-				}
-
-			} else {
-				gl.glRotated(270.0, 0.0, 1.0, 0.0);
-			}
-
-			gl.glRotated(this.getAngles()[2] * 180 / Math.PI, 1.0, 0.0, 0.0);
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
 			
-			gl.glEnd();
-			gl.glFlush();
 
 		}
 
@@ -1207,9 +1161,9 @@ public abstract class ReleaseDraw extends Draw {
 				double x = delta / 3.0 * Math.cos(i) + vo.getX();
 				double z = delta / 3.0 * Math.sin(i) + vo.getZ();
 				IPoint3d p;
-				p = new IPoint3d(x + d, vo.getY() + delta / 3.0, -z);
+				p = new IPoint3d(x + d, vo.getY() + delta / 3.0, z);
 				plist.add(this.toGlobalI(p, true));
-				plist2.add(this.toGlobalI(new IPoint3d(x + d, vo.getY(), -z), true));
+				plist2.add(this.toGlobalI(new IPoint3d(x + d, vo.getY(), z), true));
 			}
 
 			Color color = new Color(180, 15, 15);
@@ -1237,22 +1191,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-			IPoint3d aux;
-
-			if ((this.getAngles()[2] == 0.0) && (d < 0.0)) {
-				aux = new IPoint3d(this.getE().getVStart().getCoords().getX() + d, this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ());
-			} else {
-				aux = new IPoint3d(this.getE().getVStart().getCoords().getX() + d, this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ());
-			}
-			gl.glTranslated(this.toGlobalI(aux, true).getX(), this.toGlobalI(aux, true).getY(), this.toGlobalI(aux, true).getZ());
-			gl.glRotated(270.0, 1.0, 0.0, 0.0);
-			gl.glRotated(-this.getAngles()[2] * 180 / Math.PI, 0.0, 1.0, 0.0);
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
-			gl.glEnd();
-			gl.glFlush();
+			
 
 		}
 	}
@@ -1288,15 +1227,15 @@ public abstract class ReleaseDraw extends Draw {
 				d = -delta / 3.0;
 			}
 
+			
+							
 			// computing the points of this draw
 
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
-			ArrayList<IPoint3d> plist2 = new ArrayList<IPoint3d>();
 			for (double i = 0; i < 2 * Math.PI; i += delta) {
 				double x = delta / 3.0 * Math.cos(i) + vo.getX();
 				double z = delta / 3.0 * Math.sin(i) + vo.getZ();
-				plist.add(this.toGlobalF(new IPoint3d(x + d, vo.getY(), -z), true));
-				plist2.add(this.toGlobalF(new IPoint3d(x + d, vo.getY(), -z), true));
+				plist.add(this.toGlobalF(new IPoint3d(x + d, vo.getY(), z), true));
 
 			}
 
@@ -1325,22 +1264,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-			IPoint3d aux;
-			if ((this.getAngles()[2] == 0.0) && (d > 0.0)) {
-				aux = new IPoint3d(this.getE().getVEnd().getCoords().getX() + d, this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ());
-			} else {
-				aux = new IPoint3d(this.getE().getVEnd().getCoords().getX() + d, this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ());
-			}
-
-			gl.glTranslated(this.toGlobalF(aux, true).getX(), this.toGlobalF(aux, true).getY(), this.toGlobalF(aux, true).getZ());
-			gl.glRotated(270.0, 1.0, 0.0, 0.0);
-			gl.glRotated(-this.getAngles()[2] * 180 / Math.PI, 0.0, 1.0, 0.0);
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
-			gl.glEnd();
-			gl.glFlush();
+			
 
 		}
 
@@ -1415,14 +1339,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-			IPoint3d aux = new IPoint3d(this.getE().getVStart().getCoords().getX() + d, this.getE().getVStart().getCoords().getY(), this.getE().getVStart().getCoords().getZ());
-			gl.glTranslated(this.toGlobalI(aux, true).getX(), this.toGlobalI(aux, true).getY(), this.toGlobalI(aux, true).getZ());
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
-			gl.glEnd();
-			gl.glFlush();
+		
 		}
 
 	}
@@ -1495,14 +1412,7 @@ public abstract class ReleaseDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 
-			// Cylinder
-			gl.glPushMatrix();
-			IPoint3d aux = new IPoint3d(this.getE().getVEnd().getCoords().getX() + d, this.getE().getVEnd().getCoords().getY(), this.getE().getVEnd().getCoords().getZ());
-			gl.glTranslated(this.toGlobalF(aux, true).getX(), this.toGlobalF(aux, true).getY(), this.toGlobalF(aux, true).getZ());
-			glu.gluCylinder(quadric, delta / 3.0, delta / 3.0, 2.0 * delta / 50, 12, 3);
-			gl.glPopMatrix();
-			gl.glEnd();
-			gl.glFlush();
+			
 		}
 
 	}

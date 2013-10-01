@@ -133,7 +133,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Locale currentLocale;
 	private IViewJOGL view = new AttributesView(this);
 	private static DecimalField dcfAngIncr = new DecimalField();
-
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private GeneralInternalInterfaceAttributes intFrame = this;
 

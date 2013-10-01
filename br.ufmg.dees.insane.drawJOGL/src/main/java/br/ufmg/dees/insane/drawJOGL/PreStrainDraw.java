@@ -702,7 +702,7 @@ public abstract class PreStrainDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double z = -1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
+				IPoint3d p = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z), false);
 				plist.add(p);
 			}
 
@@ -773,7 +773,7 @@ public abstract class PreStrainDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double z = 1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
+				IPoint3d p = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z), false);
 				plist.add(p);
 			}
 
@@ -843,7 +843,7 @@ public abstract class PreStrainDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double z = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(vo.getX() - x, vo.getY(), vo.getZ() - z);
+				IPoint3d p = this.toGlobalI(new IPoint3d(vo.getX() - x, vo.getY(), vo.getZ() - z), false);
 				plist.add(p);
 			}
 
@@ -913,7 +913,7 @@ public abstract class PreStrainDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double z = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(vo.getX() + x, vo.getY(), vo.getZ() - z);
+				IPoint3d p = this.toGlobalI(new IPoint3d(vo.getX() + x, vo.getY(), vo.getZ() - z), false);
 				plist.add(p);
 			}
 						
@@ -1055,7 +1055,7 @@ public abstract class PreStrainDraw extends Draw {
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 				double x = 1.0 * delta / 2 * Math.cos(i);
 				double y = 1.0 * delta / 2 * Math.sin(i);
-				IPoint3d p = new IPoint3d(vo.getX() - x, vo.getY() + y, vo.getZ());
+				IPoint3d p = this.toGlobalI(new IPoint3d(vo.getX() - x, vo.getY() + y, vo.getZ()), false);
 				plist.add(p);
 			}
 						
@@ -1748,7 +1748,7 @@ public abstract class PreStrainDraw extends Draw {
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 					double z = -1.0 * delta / 2 * Math.cos(i);
 					double y = 1.0 * delta / 2 * Math.sin(i);
-					IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
+					IPoint3d p = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z), false);
 					plist.add(p);
 				}
 
@@ -1819,7 +1819,7 @@ public abstract class PreStrainDraw extends Draw {
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 					double z = 1.0 * delta / 2 * Math.cos(i);
 					double y = 1.0 * delta / 2 * Math.sin(i);
-					IPoint3d p = new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z);
+					IPoint3d p = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY() + y, vo.getZ() + z), false);
 					plist.add(p);
 				}
 
@@ -1889,7 +1889,7 @@ public abstract class PreStrainDraw extends Draw {
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 					double x = 1.0 * delta / 2 * Math.cos(i);
 					double z = 1.0 * delta / 2 * Math.sin(i);
-					IPoint3d p = new IPoint3d(vo.getX() - x, vo.getY(), vo.getZ() - z);
+					IPoint3d p = this.toGlobalF(new IPoint3d(vo.getX() - x, vo.getY(), vo.getZ() - z), false);
 					plist.add(p);
 				}
 
@@ -1959,7 +1959,7 @@ public abstract class PreStrainDraw extends Draw {
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
 					double x = 1.0 * delta / 2 * Math.cos(i);
 					double z = 1.0 * delta / 2 * Math.sin(i);
-					IPoint3d p = new IPoint3d(vo.getX() + x, vo.getY(), vo.getZ() - z);
+					IPoint3d p = this.toGlobalF(new IPoint3d(vo.getX() + x, vo.getY(), vo.getZ() - z), false);
 					plist.add(p);
 				}
 							

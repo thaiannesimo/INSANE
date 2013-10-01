@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
@@ -227,24 +226,7 @@ public class TemperatureComposer implements Composable {
 		}
 	}
 
-	/**
-	 * Transforms a point from local to global coordinate system.
-	 * 
-	 * @param p A point in local coordinate system
-	 * @param rot local rotation matrix
-	 * @param edge edge
-	 * @return The point in global coordinate system.
-	 */
-	public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
-		IVector pVector = p.toVector();
-		IPoint3d initialNode = edge.getVStart().getCoords();
-		IMatrix rotation = new IMatrix(rot.getMatrix());
-		rotation.transpose();
-		IVector temp = new IVector(pVector.getSize());
-		temp.mul(rotation, pVector);
-		temp.add(initialNode.toVector());
-		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
-	}
+
 
 	/** {@inheritDoc} */
 	public void select(Point arg0) {
