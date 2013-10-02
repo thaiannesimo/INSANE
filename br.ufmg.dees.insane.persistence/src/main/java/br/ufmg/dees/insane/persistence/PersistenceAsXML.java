@@ -9205,12 +9205,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							for (int i = 0; i < cVar.getSize(); i++) {
 								elmNodalConstVar.addChild(fac.createOMText(String.valueOf(fmt.format(cVar.getElement(i)))));
 								if (elm instanceof CompositeElement) {
-									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != cVar.getSize() - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								} else {
 
-									if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != cVar.getSize() - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								}
