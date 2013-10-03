@@ -99,8 +99,8 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 		double v = mat.getMaterialValues(Material.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
 		secantTensor.setElement(0, 0, (1.0 - w) * e0);
-		secantTensor.setElement(0, 4, g0);
-		secantTensor.setElement(0, 8, g0);
+		secantTensor.setElement(0, 4,  (1.0 - w) * g0);
+		secantTensor.setElement(0, 8,  (1.0 - w) * g0);
 		return secantTensor;
 	}
 
@@ -119,10 +119,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor(2);
 		double curEQVStrain = (Double) cv.get(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN);
-		double x = 1.0;
-		if (curEQVStrain < 0) {
-			x = -1.0;
-		}
+		double x = 1.0 * Math.signum(curEQVStrain);
 		n.setElement(0, 0, x);
 		return n;
 	}

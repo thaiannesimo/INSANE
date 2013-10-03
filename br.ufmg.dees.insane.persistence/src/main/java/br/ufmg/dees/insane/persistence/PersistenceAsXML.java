@@ -9069,6 +9069,20 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				// Creating element "ElementNodeValues"
 				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
 
+				
+				
+				//**********************************************************************************************
+				//
+				//
+				//
+				//
+				//	Calculo das grandezas nodais internas : tensoes, deformacoes, dano, variaveis internas
+				//
+				//
+				//
+				//
+				//**********************************************************************************************
+				
 				// Computing elements internal variables, dual internal variables 
 				// and the nodes naturals coords.
 				IMatrix intVar = null;
