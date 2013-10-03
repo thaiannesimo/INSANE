@@ -2868,10 +2868,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									
 									fillMomentCurvatureLaw(ns, isNode, mat, mc);
 									
-									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
-										((MomentCurvatureMaterial) mat).setLawEA(mc);
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("pEA")) {
+										((MomentCurvatureMaterial) mat).setLawEAPositive(mc);
 									} 
-									
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("nEA")) {
+										((MomentCurvatureMaterial) mat).setLawEANegative(mc);
+									} 
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
 										((MomentCurvatureMaterial) mat).setLawEIz(mc);
 										
@@ -2916,7 +2918,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			private MomentCurvatureLaw getMomentCurvatureLaw(String ns, OMElement xmlElement) {
 				MomentCurvatureLaw momentCurvatureLaw = null;
 				
-				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("pEA")) {
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
+						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+					}  
+					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+						momentCurvatureLaw = new MomentCurvatureTable();
+					} 
+				} 
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("nEA")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
 						momentCurvatureLaw = new MomentCurvatureBransonLaw();
 					}  
@@ -9069,20 +9079,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				// Creating element "ElementNodeValues"
 				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
 
-				
-				
-				//**********************************************************************************************
-				//
-				//
-				//
-				//
-				//	Calculo das grandezas nodais internas : tensoes, deformacoes, dano, variaveis internas
-				//
-				//
-				//
-				//
-				//**********************************************************************************************
-				
 				// Computing elements internal variables, dual internal variables 
 				// and the nodes naturals coords.
 				IMatrix intVar = null;
@@ -9219,12 +9215,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							for (int i = 0; i < cVar.getSize(); i++) {
 								elmNodalConstVar.addChild(fac.createOMText(String.valueOf(fmt.format(cVar.getElement(i)))));
 								if (elm instanceof CompositeElement) {
-									if (i != cVar.getSize() - 1) {
+									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								} else {
 
-									if (i != cVar.getSize() - 1) {
+									if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								}
