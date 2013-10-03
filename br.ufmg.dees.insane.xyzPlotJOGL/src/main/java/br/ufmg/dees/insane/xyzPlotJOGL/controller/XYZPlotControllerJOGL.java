@@ -98,6 +98,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	 * @param dr The JOGL Graphics.
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		
+		gl.glNewList(1, GL.GL_COMPILE); 
 		drawBackground(dr);
 		drawSecondaryGrid(dr);
 		drawPrimaryGrid(dr);
@@ -106,6 +109,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		drawMainMarks(dr);
 		drawSeondaryMarks(dr);
 		drawData(dr);
+		gl.glEndList();
+		
+		gl.glCallList(1);
 	}
 
 	@Override

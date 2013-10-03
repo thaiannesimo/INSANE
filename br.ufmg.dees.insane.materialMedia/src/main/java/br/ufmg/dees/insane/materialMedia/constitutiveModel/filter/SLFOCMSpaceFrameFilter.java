@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
@@ -39,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a isotropic Mazars/Lemaitre constitutive model. '
+ * This class represents a cross section decomposed framed constitutive model. '
  * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
@@ -53,8 +52,12 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
 	public static final String COORDS = "COORDS";
-
-	// private boolean isFirst1 = true;
+	
+	/** The strain of this owner used in physically nonlinear analysis.*/
+	public static final String STRAINS = "STRAINS";
+	
+	/** The stress of this owner used in physically nonlinear analysis.*/
+	public static final String STRESS = "STRESS";
 
 	/** Constructs this Constitutive Model. */
 	public SLFOCMSpaceFrameFilter() {
@@ -86,9 +89,6 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor secantTensor = new Tensor(4);
-		// double w =
-		// ((Damagable)mat).getDamageS((cpm.toTensor((IVector)cv.get(OnePointConstModel.STRAINS))).getElement(0,
-		// 0));
 		double w = (Double) cv.get(SLFOCMSpaceFrameFilter.SDAMAGE);
 		double e0 = 0.0;
 		if (mat instanceof Steel) {
@@ -127,9 +127,6 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
-		// double dwdk =
-		// ((Damagable)mat).getDamageT((this.getActiveInternalVariablesTensor((IVector)
-		// cv.get(OnePointConstModel.STRAINS))).getElement(0, 0));
 		double dwdk = (Double) cv.get(SLFOCMSpaceFrameFilter.TDAMAGE);
 		h.setElement(0, 0, dwdk);
 		return h;
@@ -141,7 +138,8 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		IVector strains = (IVector) cv.get(OnePointConstModel.STRAINS);
+		cv.put(SLFOCMSpaceFrameFilter.STRAINS, e);
+		IVector strains = e;
 		Tensor strainTensor = getActiveInternalVariablesTensor(strains);
 		double eqvs = strainTensor.getElement(0, 0);
 		cv.put(SLFOCMSpaceFrameFilter.STRAIN_TENSOR, strainTensor);
@@ -212,7 +210,6 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
 
 		cv.put(SLFOCMSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFOCMSpaceFrameFilter.KAPPA, 0.0);
-
 	}
 
 	/** {@inheritDoc} */

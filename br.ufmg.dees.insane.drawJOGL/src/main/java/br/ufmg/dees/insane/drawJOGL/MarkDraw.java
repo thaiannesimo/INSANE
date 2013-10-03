@@ -60,15 +60,16 @@ public class MarkDraw extends Draw {
 	private Color markColor = Color.RED;
 	private byte type;
 
-	public static final byte VLINE = 0;
-	public static final byte HLINE = 1;
-	public static final byte PLUS = 2;
-	public static final byte TIMES = 3;
-	public static final byte STAR = 4;
-	public static final byte CIRC = 5;
-	public static final byte SQUARE = 6;
-	public static final byte TRIANGLE = 7;
-	public static final byte DIAMOND = 8;
+	
+	public static final byte PLUS = 0;
+	public static final byte TIMES = 1;
+	public static final byte STAR = 2;
+	public static final byte CIRC = 3;
+	public static final byte SQUARE = 4;
+	public static final byte TRIANGLE = 5;
+	public static final byte DIAMOND = 6;
+	public static final byte VLINE = 7;
+	public static final byte HLINE = 8;
 	public static final byte POINT = 9;
 	public static final byte NONE = 10;
 

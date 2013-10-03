@@ -228,6 +228,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
 			stress = secantTensor.mul(e);
+			cv.put(SLFOCMSpaceFrameFilter.STRESS, stress);
 		}
 		return stress;
 	}
