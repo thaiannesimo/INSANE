@@ -9088,7 +9088,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
 					//if (model instanceof GFemModel || model instanceof MfreeModel || model instanceof BemModel) {
-					if (model instanceof MfreeModel || model instanceof BemModel) {
+						if (model instanceof MfreeModel || model instanceof BemModel) {
 						intVar = elm.getNodalPointInternalVariables();
 						intDualVar = elm.getNodalPointDualInternalVariables();
 					} else {
@@ -9099,29 +9099,42 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
 						}
 						int nCols = elm.getDegenerations().size();
-						intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-						intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+						intVar = elm.getIVExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+						intDualVar = elm.getDIVExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
 					}
 					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
 						int nRows = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
 						int nCols = elm.getDegenerations().size();
-						intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+						intDamageVar = elm.getIVExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
 					}
-
+					
 					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
 						int nRows = elm.getConstitutiveModel().getConstitutiveVariablesLabels().length;
 						int nCols = elm.getDegenerations().size();
-						constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
+						constVar = elm.getIVExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
 					}
 				} else if (this.getSolution() instanceof GlobalLocal) {
-					intVar = elm.getNodalPointInternalVariables();
-					intDualVar = elm.getNodalPointDualInternalVariables();
+					 intVar = elm.getNodalPointInternalVariables();
+					 intDualVar = elm.getNodalPointDualInternalVariables();
 				} else {
-					intVar = elm.getNodalPointInternalVariables();
-					intDualVar = elm.getNodalPointDualInternalVariables();
+					if(this.getModel() instanceof GFemModel){
+//						intVar = elm.getNodalPointInternalVariables();
+//						intDualVar = elm.getNodalPointDualInternalVariables();
+						int nRows;
+						if (elm instanceof CompositeElement) {
+							nRows = ((CompositAnalysisModel) elm.getAnalysisModel()).getParentAnalysisModel().getNumberOfInternalVariables();
+						} else {
+							nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
+						}
+						int nCols = elm.getDegenerations().size();
+						intVar = elm.getIVExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+						intDualVar = elm.getDIVExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+					} else{
+						intVar = elm.getNodalPointInternalVariables();
+						intDualVar = elm.getNodalPointDualInternalVariables();
+					}
 				}
 				Shape shape = elm.getShape();
-
 				boolean existsElementNodeValues = false;
 				int cont = 0;
 
