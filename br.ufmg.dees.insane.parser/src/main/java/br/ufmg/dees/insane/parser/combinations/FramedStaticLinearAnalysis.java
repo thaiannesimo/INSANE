@@ -835,15 +835,22 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 						}
 					}
 					
-				} else if (this.getAnalysisModel() instanceof Grid) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
-							c++;
-						}
+//				} else if (this.getAnalysisModel() instanceof Grid) {
+//					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+//						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+//								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
+//							c++;
+//						}
+//					}
+//				}		
+			} else if (this.getAnalysisModel() instanceof Grid) {
+				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+							|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+						c++;
 					}
-				}		
-				
+				}
+			}
 				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
 						&& (edgesWithTemp.contains(edge.getId()))) {
 					d++;

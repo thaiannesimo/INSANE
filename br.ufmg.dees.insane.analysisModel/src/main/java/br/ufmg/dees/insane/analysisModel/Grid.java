@@ -193,7 +193,7 @@ public class Grid extends FrameElmAnalysis {
 		double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
 
 		//"Default" transformation matrix
-		IMatrix t = new IMatrix(6, 6);
+		IMatrix t = new IMatrix(3, 3);
 		t.setElement(0, 0, 1.0);
 		t.setElement(1, 1, cos);
 		t.setElement(1, 2, sin);
