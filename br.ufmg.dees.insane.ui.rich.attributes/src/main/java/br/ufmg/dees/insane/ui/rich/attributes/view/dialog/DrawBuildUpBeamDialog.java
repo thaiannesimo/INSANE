@@ -230,7 +230,7 @@ public class DrawBuildUpBeamDialog extends JDialog implements ActionListener {
 		fieldSubdivisions.setBounds(235, 35, 50, 25);
 
 		// field span
-		String [] columnNames = {"Viga", "V�o"};
+		String [] columnNames = {"Viga", "V\u00e3o"};
 		Object [] [] data = { {1, }};
 		fieldSpan = new JTable(data, columnNames)
 		{

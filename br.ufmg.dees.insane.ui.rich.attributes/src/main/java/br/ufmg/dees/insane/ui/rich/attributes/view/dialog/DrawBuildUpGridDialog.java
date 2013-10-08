@@ -467,7 +467,7 @@ public class DrawBuildUpGridDialog extends JDialog implements ActionListener {
 		GeneralInternalInterfaceAttributes intAtrFrame = new GeneralInternalInterfaceAttributes();
 
 		FramedStaticLinearAnalysis combinable = new FramedStaticLinearAnalysis();
-		combinable.setAnalysisModel("Grid");
+		combinable.setAnalysisModel("SpaceFrame");
 		intAtrFrame.setCombinable(combinable);
 
 		intAtrFrame.validate();
