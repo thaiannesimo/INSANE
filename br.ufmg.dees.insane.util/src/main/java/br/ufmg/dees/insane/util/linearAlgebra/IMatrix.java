@@ -40,6 +40,7 @@ import java.util.Map;
 public class IMatrix implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
+	private static final Exception Exception = null;
 	private int numRow;
 	private int numCol;
 	private double[][] matrix;
@@ -169,16 +170,29 @@ public class IMatrix implements Serializable, Cloneable {
 
 	/**
 	 * This method defines the square root for DIAGONAL matrixes. ATENTION: if the diagonal of the
-	 * matrix contains any negative value, this method will transform this value into zero.
+	 * matrix contains any negative value, this method terminates the execution of the program.
 	 */
 	public void sqrt() {
-		for (int i = 0; i < this.getNumRow(); i++) {
-			if (this.getElement(i, i) >= 0) {
+		int i = 0;
+		try {
+			for (i = 0; i < this.getNumRow(); i++) {
+				if (this.getElement(i, i) < 0) {
+					throw new Exception();
+				}
 				this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
-			} else {
-				this.getMatrix()[i][i] = 0;
-			}
+			} 
+		} catch (Exception e) {
+			System.out.println("IMatrix.sqrt(): element " + i + "," + i + " is negative");
+			System.exit(0);
 		}
+		
+//		for (int i = 0; i < this.getNumRow(); i++) {
+//			if (this.getElement(i, i) >= 0) {
+//				this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
+//			} else {
+//				this.getMatrix()[i][i] = 0;
+//			}
+//		}
 	}
 
 	/**
