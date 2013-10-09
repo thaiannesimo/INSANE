@@ -292,7 +292,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 						intersects = true; 
 					}
 					
-					if(this.getCrackTreatment() == 2){
+					if (this.getCrackTreatment() == 2) {
 					Segment sAC = new Segment(this.getPoint(), seg.getFirstPoint());
 					Segment sAD = new Segment(this.getPoint(), seg.getSecondPoint());
 					
@@ -339,6 +339,9 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		return dn;
 	}
 	
+	/**
+	 * @return MfCrack
+	 */
 	public int getMfCrack() {
 		// TODO Auto-generated method stub
 		MfreeModel model = new MfreeModel();
@@ -582,10 +585,16 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 //		this.setNodeValues(MfreeNode.ACTIVE, false);
 	}
 
+	/**
+	 * @return crackTreatment
+	 */
 	public int getCrackTreatment() {
 		return crackTreatment;
 	}
 
+	/**
+	 * @param crackTreatment crackTreatment
+	 */
 	public void setCrackTreatment(int crackTreatment) {
 		this.crackTreatment = crackTreatment;
 	}

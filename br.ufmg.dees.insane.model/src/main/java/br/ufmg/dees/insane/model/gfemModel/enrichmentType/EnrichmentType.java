@@ -33,42 +33,104 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a general enriched.
- *
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
 public abstract class EnrichmentType {
 
+	/**
+	 * @param parX parX
+	 * @param parY parY
+	 * @param parZ parZ
+	 */
 	public abstract void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ);
-	
+
+	/**
+	 * @param parX parX
+	 */
 	public abstract void setEnrichmentParameterX(ArrayList<Integer> parX);
-	
+
+	/**
+	 * @param parY parY
+	 */
 	public abstract void setEnrichmentParameterY(ArrayList<Integer> parY);
-	
+
+	/**
+	 * @param parZ parZ
+	 */
 	public abstract void setEnrichmentParameterZ(ArrayList<Integer> parZ);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @return EnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @param element element
+	 * @return EnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @return XDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @return YDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @return ZDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param element element
+	 * @return XDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param element element
+	 * @return YDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
-	
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param element element
+	 * @return ZDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
-	
+
+	/**
+	 * @param label label
+	 */
 	public abstract void setLabel(String label);
-	
+
+	/**
+	 * @return Label
+	 */
 	public abstract String getLabel();
-	
+
 	/**
 	 * Creates a instance of EnrichmentType according with its label.
+	 * 
 	 * @param s The string label of the EnrichmentType to be created
 	 * @return A instance of PEnrichmentType according with its label
 	 */
@@ -79,17 +141,33 @@ public abstract class EnrichmentType {
 		return null;
 	}
 
+	/**
+	 * @return NumberOfParameters
+	 */
 	public abstract int getNumberOfParameters();
 
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return XDerivedEnrichmentMultipliers
+	 */
 	public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
 
-	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode,Element localElement);
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return YDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
 
-	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode,Element localElement);
-	
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return ZDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
+
 }
-
-
-
-	
-	

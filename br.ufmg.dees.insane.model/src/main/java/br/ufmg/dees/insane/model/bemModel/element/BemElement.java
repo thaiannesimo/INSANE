@@ -1074,22 +1074,22 @@ public class BemElement extends ParametricElement {
 
 	}
 
-	@Override
-	public IMatrix getExtrapolatedNodalPointDamageVariables() {
-
-		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
-		IMatrix damageVariables = new IMatrix(numRows, getIncidence().size());
-		for (int i = 0; i < getIncidence().size(); i++) {
-			BemNode node = (BemNode) getIncidence().get(i).getNode();
-			Degeneration dg = node.getDgn();
-			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
-			for (int j = 0; j < iv.getSize(); j++) {
-				damageVariables.setElement(j, i, iv.getElement(j));
-			}
-		}
-		return damageVariables;
-
-	}
+//	@Override
+//	public IMatrix getExtrapolatedNodalPointDamageVariables() {
+//
+//		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+//		IMatrix damageVariables = new IMatrix(numRows, getIncidence().size());
+//		for (int i = 0; i < getIncidence().size(); i++) {
+//			BemNode node = (BemNode) getIncidence().get(i).getNode();
+//			Degeneration dg = node.getDgn();
+//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+//			for (int j = 0; j < iv.getSize(); j++) {
+//				damageVariables.setElement(j, i, iv.getElement(j));
+//			}
+//		}
+//		return damageVariables;
+//
+//	}
 
 	@Override
 	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
