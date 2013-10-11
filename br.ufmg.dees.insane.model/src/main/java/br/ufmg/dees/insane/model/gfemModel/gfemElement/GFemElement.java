@@ -144,6 +144,7 @@ public class GFemElement extends ParametricElement {
 			Degeneration dg = (this.elm.getDegenerations().get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+//			IVector iv = getPointInternalVariables(dg);
 			for (int j = 0; j < iv.getSize(); j++) {
 				allValues.setElement(j, i, iv.getElement(j));
 			}

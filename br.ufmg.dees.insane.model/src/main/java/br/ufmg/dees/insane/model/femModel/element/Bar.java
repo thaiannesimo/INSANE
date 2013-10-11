@@ -130,7 +130,7 @@ public class Bar extends ParametricElement {
 		LagrangeanExtrapolation1D extra = new LagrangeanExtrapolation1D(natCoords, value);
 		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
-		for (int i = 0; i < value.size(); i++) {
+		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
 			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), 0.0);
 			values.setElement(i, extra.extrapolateTo(p));
 		}

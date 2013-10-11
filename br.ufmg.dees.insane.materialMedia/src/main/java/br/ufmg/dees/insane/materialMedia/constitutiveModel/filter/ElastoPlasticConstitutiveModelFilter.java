@@ -101,7 +101,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param mat mat
 	 * @param cv cv
 	 * @param previous pr
-	 * @throws ReturnNotAchieved eception
+	 * @throws ReturnNotAchieved exception
 	 */
 	public void closestPointProjection(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		// Simo and Hughes "Closest Point" Algorithm
