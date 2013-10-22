@@ -194,11 +194,11 @@ public class Grid extends FrameElmAnalysis {
 
 		//"Default" transformation matrix
 		IMatrix t = new IMatrix(3, 3);
-		t.setElement(0, 0, 1.0);
+		t.setElement(0, 0, cos);
+		t.setElement(0, 1, sin);
+		t.setElement(1, 0, -sin);
 		t.setElement(1, 1, cos);
-		t.setElement(1, 2, sin);
-		t.setElement(2, 1, -sin);
-		t.setElement(2, 2, cos);
+		t.setElement(2, 2, 1.0);
 
 		return t;
 	}
