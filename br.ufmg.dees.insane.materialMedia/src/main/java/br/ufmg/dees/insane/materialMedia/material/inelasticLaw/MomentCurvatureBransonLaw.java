@@ -40,6 +40,12 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	private double cr;
 	private double cy;
 	private double cu;
+	private double mrn;
+	private double myn;
+	private double mun;
+	private double crn;
+	private double cyn;
+	private double cun;
 
 	/**
 	 * Returns the value of tangent modulus for a given slip.
@@ -51,7 +57,13 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 		
 		double tangentModulus = 0.0;
 
-		if (c <= cr) {
+		if (c >= crn) {
+			tangentModulus = (mrn / crn);
+		} else if (c >= cyn) {
+			tangentModulus = ((myn - mrn) / (cyn - crn));
+		} else if (c >= cun) {
+			tangentModulus = ((mun - myn) / (cun - cyn));
+		} else if (c <= cr) {
 			tangentModulus = (mr / cr);
 		} else if (c <= cy) {
 			tangentModulus = ((my - mr) / (cy - cr));
@@ -70,7 +82,13 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	public double getSecantModulus(double c) {
 		double secantModulus = 0.0;
 		
-		if (c <= cr) {
+		if (c <= crn) {
+			secantModulus = (mrn / crn);
+		} else if (c <= cyn) {
+			secantModulus = (((myn - mrn) * c + mrn * cyn - myn * crn) / (cyn - crn)) / c;
+		} else if (c <= cun) {
+			secantModulus = (((mun - myn) * c + myn * cun - mun * cyn) / (cun - cyn)) / c;
+		}else if (c <= cr) {
 			secantModulus = (mr / cr);
 		} else if (c <= cy) {
 			secantModulus = (((my - mr) * c + mr * cy - my * cr) / (cy - cr)) / c;
@@ -155,6 +173,54 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 
 	public void setCu(double cu) {
 		this.cu = cu;
+	}
+
+	public double getMrn() {
+		return mrn;
+	}
+
+	public void setMrn(double mrn) {
+		this.mrn = mrn;
+	}
+
+	public double getMyn() {
+		return myn;
+	}
+
+	public void setMyn(double myn) {
+		this.myn = myn;
+	}
+
+	public double getMun() {
+		return mun;
+	}
+
+	public void setMun(double mun) {
+		this.mun = mun;
+	}
+
+	public double getCrn() {
+		return crn;
+	}
+
+	public void setCrn(double crn) {
+		this.crn = crn;
+	}
+
+	public double getCyn() {
+		return cyn;
+	}
+
+	public void setCyn(double cyn) {
+		this.cyn = cyn;
+	}
+
+	public double getCun() {
+		return cun;
+	}
+
+	public void setCun(double cun) {
+		this.cun = cun;
 	}
 
 }

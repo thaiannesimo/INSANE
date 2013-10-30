@@ -167,6 +167,7 @@ import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinea
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureAxialLaw;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureBransonLaw;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureGhaliFavreLaw;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw;
@@ -2960,7 +2961,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTorcionalLaw")) {
-						momentCurvatureLaw = new MomentCurvatureBransonLaw();
+						momentCurvatureLaw = new MomentCurvatureTorcionalLaw();
 					} 
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
 						momentCurvatureLaw = new MomentCurvatureTable();
@@ -3030,9 +3031,105 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						text = internalXMLElement.getText().trim();
 						((MomentCurvatureBransonLaw) mc).setCu(Double.parseDouble(text));
 					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mrn"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setMrn(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "myn"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setMyn(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mun"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setMun(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "crn"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCrn(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cyn"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCyn(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cun"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureBransonLaw) mc).setCun(Double.parseDouble(text));
+					}
+					
 					
 				}
+				
+				if (mc instanceof MomentCurvatureTorcionalLaw) {
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mtr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureTorcionalLaw) mc).setMtr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mtcr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureTorcionalLaw) mc).setMtcr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "rtr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureTorcionalLaw) mc).setRtr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "rtcr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureTorcionalLaw) mc).setRtcr(Double.parseDouble(text));
+					}	
+				}
+				
 				if (mc instanceof MomentCurvatureGhaliFavreLaw) {
+					
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setMr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "my"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setMy(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "mu"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setMu(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cr"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setCr(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cy"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setCy(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "cu"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setCu(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "i2r"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setI2r(Double.parseDouble(text));
+					}
+					internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "bb"));
+					if (!(internalXMLElement == null)) {
+						text = internalXMLElement.getText().trim();
+						((MomentCurvatureGhaliFavreLaw) mc).setBb(Double.parseDouble(text));
+					}
 					
 		
 				}

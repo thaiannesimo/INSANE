@@ -864,6 +864,18 @@
 				<xs:element minOccurs="0" ref="cr"/>
 				<xs:element minOccurs="0" ref="cy"/>
 				<xs:element minOccurs="0" ref="cu"/>
+				<xs:element minOccurs="0" ref="mrn"/>
+				<xs:element minOccurs="0" ref="myn"/>
+				<xs:element minOccurs="0" ref="mun"/>
+				<xs:element minOccurs="0" ref="crn"/>
+				<xs:element minOccurs="0" ref="cyn"/>
+				<xs:element minOccurs="0" ref="cun"/>
+				<xs:element minOccurs="0" ref="i2r"/>
+				<xs:element minOccurs="0" ref="bb"/>
+				<xs:element minOccurs="0" ref="mtr"/>
+				<xs:element minOccurs="0" ref="mtcr"/>
+				<xs:element minOccurs="0" ref="rtr"/>
+				<xs:element minOccurs="0" ref="rtcr"/>
 				<xs:element minOccurs="0" ref="MCPointsList"/>
 	        </xs:all>
 	    </xs:complexType>
@@ -875,6 +887,18 @@
 	<xs:element name="cr" type="xs:double"/>
 	<xs:element name="cy" type="xs:double"/>
 	<xs:element name="cu" type="xs:double"/>
+	<xs:element name="mrn" type="xs:double"/>
+	<xs:element name="myn" type="xs:double"/>
+	<xs:element name="mun" type="xs:double"/>
+	<xs:element name="crn" type="xs:double"/>
+	<xs:element name="cyn" type="xs:double"/>
+	<xs:element name="cun" type="xs:double"/>
+	<xs:element name="i2r" type="xs:double"/>
+	<xs:element name="bb" type="xs:double"/>
+	<xs:element name="mtr" type="xs:double"/>
+	<xs:element name="mtcr" type="xs:double"/>
+	<xs:element name="rtr" type="xs:double"/>
+	<xs:element name="rtcr" type="xs:double"/>
 	<xs:element name="MCPointsList">
 		<xs:complexType>
 			<xs:sequence>
