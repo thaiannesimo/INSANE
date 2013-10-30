@@ -39,10 +39,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
-/**
- * @author Samuel Silva Penna
- *
- */
 public class MomentCurvatureMaterial extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -50,12 +46,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	/**
 	 * law of EA coefficient in axial direction.
 	 */
-	private MomentCurvatureLaw lawEAPositive;
-	
-	/**
-	 * law of EA coefficient in axial direction.
-	 */
-	private MomentCurvatureLaw lawEANegative;
+	private MomentCurvatureLaw lawEA;
 
 	/**
 	 * law of GAy coefficient in y direction.
@@ -94,11 +85,8 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(6, 6);
-		if (this.getLawEAPositive() != null) {
-			pt.setElement(0, 0, this.getLawEAPositive().getTangentModulus(0.0));
-		}
-		if (this.getLawEANegative() != null) {
-			pt.setElement(0, 0, this.getLawEANegative().getTangentModulus(0.0));
+		if (this.getLawEA() != null) {
+			pt.setElement(0, 0, this.getLawEA().getTangentModulus(0.0));
 		}
 		if (this.getLawEIy() != null) {
 			pt.setElement(1, 1, this.getLawEIy().getTangentModulus(0.0));
@@ -122,15 +110,8 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		IMatrix pt = new IMatrix(6, 6);
-		if (this.getLawEAPositive() != null) {
-			if (e.getElement(0, 0) >= 0.0) {
-				pt.setElement(0, 0, this.getLawEAPositive().getSecantModulus(e.getElement(0, 0)));
-			}
-		}
-		if (this.getLawEANegative() != null) {
-			if (e.getElement(0, 0) < 0.0) {
-				pt.setElement(0, 0, this.getLawEANegative().getSecantModulus(e.getElement(0, 0)));
-			}
+		if (this.getLawEA() != null) {
+			pt.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
 		}
 		if (this.getLawEIy() != null) {
 			pt.setElement(1, 1, this.getLawEIy().getTangentModulus(e.getElement(4, 4)));
@@ -154,11 +135,8 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPs() {
 		IMatrix ps = new IMatrix(6, 6);
-		if (this.getLawEAPositive() != null) {
-			ps.setElement(0, 0, this.getLawEAPositive().getSecantModulus(0.0));
-		}
-		if (this.getLawEANegative() != null) {
-			ps.setElement(0, 0, this.getLawEANegative().getSecantModulus(0.0));
+		if (this.getLawEA() != null) {
+			ps.setElement(0, 0, this.getLawEA().getSecantModulus(0.0));
 		}
 		if (this.getLawEIy() != null) {
 			ps.setElement(1, 1, this.getLawEIy().getSecantModulus(0.0));
@@ -183,15 +161,8 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		IMatrix ps = new IMatrix(6, 6);
-		if (this.getLawEAPositive() != null) {
-			if (e.getElement(0, 0) >= 0.0) {
-				ps.setElement(0, 0, this.getLawEAPositive().getSecantModulus(e.getElement(0, 0)));
-			}
-		}
-		if (this.getLawEANegative() != null) {
-			if (e.getElement(0, 0) < 0.0) {
-				ps.setElement(0, 0, this.getLawEANegative().getSecantModulus(e.getElement(0, 0)));
-			}
+		if (this.getLawEA() != null) {
+			ps.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
 		}
 		if (this.getLawEIy() != null) {
 			ps.setElement(1, 1, this.getLawEIy().getSecantModulus(e.getElement(4, 4)));
@@ -293,20 +264,18 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 		return false;
 	}
 
-	public MomentCurvatureLaw getLawEAPositive() {
-		return lawEAPositive;
+	/**
+	 * @return lawEAPositive
+	 */
+	public MomentCurvatureLaw getLawEA() {
+		return lawEA;
 	}
 
-	public void setLawEAPositive(MomentCurvatureLaw lawEAPositive) {
-		this.lawEAPositive = lawEAPositive;
-	}
-
-	public MomentCurvatureLaw getLawEANegative() {
-		return lawEANegative;
-	}
-
-	public void setLawEANegative(MomentCurvatureLaw lawEANegative) {
-		this.lawEANegative = lawEANegative;
+	/**
+	 * @param lawEAPositive lawEAPositive
+	 */
+	public void setLawEA(MomentCurvatureLaw lawEA) {
+		this.lawEA = lawEA;
 	}
 	
 }

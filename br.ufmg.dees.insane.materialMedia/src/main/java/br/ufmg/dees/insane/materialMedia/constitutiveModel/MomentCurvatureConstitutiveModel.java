@@ -215,10 +215,8 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
 		double k0 = 0.0;
 		if (e > 0.0) {
-			k0 = Math.abs(((MomentCurvatureAxialLaw) ((MomentCurvatureMaterial) mat).getLawEAPositive()).getKappa0t());
-		} else {
-			k0 = Math.abs(((MomentCurvatureAxialLaw) ((MomentCurvatureMaterial) mat).getLawEANegative()).getKappa0c());
-		}
+			k0 = Math.abs(((MomentCurvatureAxialLaw) ((MomentCurvatureMaterial) mat).getLawEA()).getKappa0t());
+		} 
 
 		double kcur = Math.abs(mkc.getElement(0, 0));
 		double kprev = Math.abs(mkp.getElement(0, 0));
@@ -229,12 +227,12 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 
 		if (fcurvature <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getSecantModulus(e);
-			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getTangentModulus(e);
+			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
+			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
 		} else if (fcurvature == 0.0 && kp >= 0.0 && fp == 0.0 || fcurvature == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getSecantModulus(e);
-			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getTangentModulus(e);
+			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
+			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
 		} else if (fcurvature <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSecantModulus = prevSecantModulus;
@@ -244,8 +242,8 @@ public class MomentCurvatureConstitutiveModel extends ConstitutiveModel {
 			curSecantModulus = prevSecantModulus;
 			curTangentModulus = prevSecantModulus;
 		} else {
-			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getSecantModulus(e);
-			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEAPositive().getTangentModulus(e);
+			curSecantModulus = ((MomentCurvatureMaterial) mat).getLawEA().getSecantModulus(e);
+			curTangentModulus = ((MomentCurvatureMaterial) mat).getLawEA().getTangentModulus(e);
 		}
 
 		f.setElement(0, 0, fcurvature);

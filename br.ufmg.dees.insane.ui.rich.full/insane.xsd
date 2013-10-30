@@ -876,7 +876,8 @@
 				<xs:element minOccurs="0" ref="mtcr"/>
 				<xs:element minOccurs="0" ref="rtr"/>
 				<xs:element minOccurs="0" ref="rtcr"/>
-				<xs:element minOccurs="0" ref="MCPointsList"/>
+				<xs:element minOccurs="0" ref="PositiveMCPointsList"/>
+				<xs:element minOccurs="0" ref="NegativeMCPointsList"/>
 	        </xs:all>
 	    </xs:complexType>
 	</xs:element>
@@ -899,7 +900,14 @@
 	<xs:element name="mtcr" type="xs:double"/>
 	<xs:element name="rtr" type="xs:double"/>
 	<xs:element name="rtcr" type="xs:double"/>
-	<xs:element name="MCPointsList">
+	<xs:element name="PositiveMCPointsList">
+		<xs:complexType>
+			<xs:sequence>
+	            		<xs:element maxOccurs="unbounded" ref="MCPoint"/>
+	        	</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NegativeMCPointsList">
 		<xs:complexType>
 			<xs:sequence>
 	            		<xs:element maxOccurs="unbounded" ref="MCPoint"/>

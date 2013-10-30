@@ -103,28 +103,28 @@ public class MomentCurvatureAxialLaw implements MomentCurvatureLaw {
 	}
 
 	/**
-	 * @return
+	 * @return kappa0t
 	 */
 	public double getKappa0t() {
 		return kappa0t;
 	}
 
 	/**
-	 * @param kappa0t
+	 * @param kappa0t kappa0t
 	 */
 	public void setKappa0t(double kappa0t) {
 		this.kappa0t = kappa0t;
 	}
 
 	/**
-	 * @return
+	 * @return kappa0c
 	 */
 	public double getKappa0c() {
 		return kappa0c;
 	}
 
 	/**
-	 * @param kappa0c
+	 * @param kappa0c kappa0c
 	 */
 	public void setKappa0c(double kappa0c) {
 		this.kappa0c = kappa0c;

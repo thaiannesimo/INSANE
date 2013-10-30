@@ -2869,32 +2869,24 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									
 									fillMomentCurvatureLaw(ns, isNode, mat, mc);
 									
-									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("pEA")) {
-										((MomentCurvatureMaterial) mat).setLawEAPositive(mc);
-									} 
-									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("nEA")) {
-										((MomentCurvatureMaterial) mat).setLawEANegative(mc);
+									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+										((MomentCurvatureMaterial) mat).setLawEA(mc);
 									} 
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
 										((MomentCurvatureMaterial) mat).setLawEIz(mc);
-										
 									} 
-									
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
 										((MomentCurvatureMaterial) mat).setLawEIy(mc);
 									} 
-									
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
 										((MomentCurvatureMaterial) mat).setLawGJ(mc);
 									} 
-									
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
 										((MomentCurvatureMaterial) mat).setLawGAy(mc);
 									} 
 									if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
 										((MomentCurvatureMaterial) mat).setLawGAz(mc);
 									} 
-									
 								}
 							}
 						}
@@ -2919,7 +2911,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			private MomentCurvatureLaw getMomentCurvatureLaw(String ns, OMElement xmlElement) {
 				MomentCurvatureLaw momentCurvatureLaw = null;
 				
-				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("pEA")) {
+				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
 						momentCurvatureLaw = new MomentCurvatureBransonLaw();
 					}  
@@ -2927,15 +2919,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						momentCurvatureLaw = new MomentCurvatureTable();
 					} 
 				} 
-				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("nEA")) {
-					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
-						momentCurvatureLaw = new MomentCurvatureBransonLaw();
-					}  
-					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
-						momentCurvatureLaw = new MomentCurvatureTable();
-					} 
-				} 
-
 				if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
 					if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
 						momentCurvatureLaw = new MomentCurvatureBransonLaw();
@@ -3139,10 +3122,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 			
 				if (mc instanceof MomentCurvatureTable) {
-					OMElement mcPointsListXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "MCPointsList"));
-					if (!(mcPointsListXMLElement == null)) {
+					OMElement pMCPointsListXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "PositiveMCPointsList"));
+					if (!(pMCPointsListXMLElement == null)) {
 						@SuppressWarnings("unchecked")
-						Iterator<Node> pointsListIter = mcPointsListXMLElement.getChildElements();
+						Iterator<Node> pointsListIter = pMCPointsListXMLElement.getChildElements();
 						while (pointsListIter.hasNext()) {
 							OMElement mcPointXMLElement = (OMElement) pointsListIter.next();
 							if (!(mcPointXMLElement == null) && (mcPointXMLElement.getLocalName().trim().equals("MCPoint"))) {
@@ -3154,7 +3137,27 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									if (stk.hasMoreTokens()) {
 										mcPoint.setZ(Double.parseDouble(stk.nextToken()));
 									}
-									((MomentCurvatureTable) mc).getMcPointsList().add(mcPoint);
+									((MomentCurvatureTable) mc).getMcPositivePointsList().add(mcPoint);
+							}
+						}
+					}
+					
+					OMElement nMCPointsListXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "NegativeMCPointsList"));
+					if (!(nMCPointsListXMLElement == null)) {
+						@SuppressWarnings("unchecked")
+						Iterator<Node> pointsListIter = nMCPointsListXMLElement.getChildElements();
+						while (pointsListIter.hasNext()) {
+							OMElement mcPointXMLElement = (OMElement) pointsListIter.next();
+							if (!(mcPointXMLElement == null) && (mcPointXMLElement.getLocalName().trim().equals("MCPoint"))) {
+									text = mcPointXMLElement.getText().trim();
+									IPoint3d mcPoint = new IPoint3d();
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+									mcPoint.setX(Double.parseDouble(stk.nextToken()));
+									mcPoint.setY(Double.parseDouble(stk.nextToken()));
+									if (stk.hasMoreTokens()) {
+										mcPoint.setZ(Double.parseDouble(stk.nextToken()));
+									}
+									((MomentCurvatureTable) mc).getMcNegativePointsList().add(mcPoint);
 							}
 						}
 					}
