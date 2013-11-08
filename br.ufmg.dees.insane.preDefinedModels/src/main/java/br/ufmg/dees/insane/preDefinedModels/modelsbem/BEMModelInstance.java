@@ -51,324 +51,329 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 /**  */
 public abstract class BEMModelInstance {
 
-    private static Integer sizeFactor = 1;
-    private static String factorLessCode = "";
-    private static ArrayList<BemMesh> bemMesh;
+	private static Integer sizeFactor = 1;
+	private static String factorLessCode = "";
+	private static ArrayList<BemMesh> bemMesh;
 
-    /**@param model A BemModel.
-     * @param solution A Solution.
-     * @param discretizationFactor An integer defining the overall discretization factor.
-     * @param sFactor An integer defining an overall size factor. */
-    public void create(BemModel model, Solution solution, int discretizationFactor, Integer sFactor) {
+	/**@param model A BemModel.
+	 * @param solution A Solution.
+	 * @param discretizationFactor An integer defining the overall discretization factor.
+	 * @param sFactor An integer defining an overall size factor. */
+	public void create(BemModel model, Solution solution, int discretizationFactor, Integer sFactor) {
 
-        sizeFactor = sFactor;
+		sizeFactor = sFactor;
 
-        bemMesh = new ArrayList<BemMesh>();
-        model.setProblemDriver(new BemProblemDriver());
+		bemMesh = new ArrayList<BemMesh>();
+		model.setProblemDriver(new BemProblemDriver());
 
-        // ---------------------------------------------------------------
+		// ---------------------------------------------------------------
 
-        setUpModelParameters(model);
-        MaterialSelector.set(model, solution);
-        ConstitutiveModelSelector.set(model, solution);
+		setUpModelParameters(model);
+		MaterialSelector.set(model, solution);
+		ConstitutiveModelSelector.set(model, solution);
 
-        if (Solver.FOLDER_WITH_MODEL_PARAMTERS) { setModelIdentification(model); }
+		if (Solver.FOLDER_WITH_MODEL_PARAMTERS) { setModelIdentification(model); }
 
-        if (!setUpMaterialParameters(model)) { throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n"); }
+		if (!setUpMaterialParameters(model)) { throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n"); }
 
-        // ---------------------------------------------------------------
+		// ---------------------------------------------------------------
 
-        setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
-        for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createBoundaryNodesAndElements(); }
+		setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
+		for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createBoundaryNodesAndElements(); }
 
-        setParticularBoundaryConditions(bemMesh);
+		setParticularBoundaryConditions(bemMesh);
 
-        // ---------------------------------------------------------------
+		// ---------------------------------------------------------------
 
-        if (Solver.DOMAIN_DISCRETIZATION) {
-            setUpDomainGeometryAndDiscretizationParameters(bemMesh);
-            for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createDomainNodesAndElements(); }
-        }
+		if (Solver.DOMAIN_DISCRETIZATION) {
+			setUpDomainGeometryAndDiscretizationParameters(bemMesh);
+			for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createDomainNodesAndElements(); }
+		}
 
-        SolutionSelector.changeModelDueToChosenSolution(model);
+		SolutionSelector.changeModelDueToChosenSolution(model);
 
-        // ---------------------------------------------------------------
+		// ---------------------------------------------------------------
 
-        BEMLoadings.setUpLoadingObjects(model);
-        setUpLoadings(bemMesh);
+		BEMLoadings.setUpLoadingObjects(model);
+		setUpLoadings(bemMesh);
 
-        // ---------------------------------------------------------------
+		// ---------------------------------------------------------------
 
-        if (Solver.ALLOW_STRAY_NODES) { setUpInternalControlNodesForTests(model); }
+		if (Solver.ALLOW_STRAY_NODES) { setUpInternalControlNodesForTests(model); }
 
-        // ---------------------------------------------------------------
+		setDifferentMaterialOnNodesDgn(model);
 
-        if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.AS_DEFINED_BY_MODEL)) {
-            setModelParticularDiscontinuity(bemMesh);
-        } else { for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).setImposedElementDiscontinuities(); }
-        }
+		// ---------------------------------------------------------------
 
-        if (!Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.NONE)) { setIterativeStrategy(solution); }
+		if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.AS_DEFINED_BY_MODEL)) {
+			setModelParticularDiscontinuity(bemMesh);
+		} else { for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).setImposedElementDiscontinuities(); }
+		}
 
-        if (Solver.JUMP_START_LOAD) { setIterativeStrategyElasticJumpStart(solution); }
+		if (!Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.NONE)) { setIterativeStrategy(solution); }
 
-        // ---------------------------------------------------------------
+		if (Solver.JUMP_START_LOAD) { setIterativeStrategyElasticJumpStart(solution); }
 
-        model.setLabel(model.getLabel() + "_" + Solver.ANALYSIS);
+		// ---------------------------------------------------------------
 
-    }
+		model.setLabel(model.getLabel() + "_" + Solver.ANALYSIS);
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+	}
 
-    /**@param model A BemModel. */
-    public abstract void setModelIdentification(BemModel model);
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-    /**@param model A BemModel. */
-    public abstract void setUpModelParameters(BemModel model);
+	/**@param model A BemModel. */
+	public abstract void setModelIdentification(BemModel model);
 
-    /**@param model A BemModel.
-     * @return A boolean. */
-    public abstract boolean setUpMaterialParameters(BemModel model);
+	/**@param model A BemModel. */
+	public abstract void setUpModelParameters(BemModel model);
 
-    /**@param model A BemModel.
-     * @param bemMesh An ArrayList<BemMeshing>.
-     * @param discretizationFactor An integer defining an overall discretization factor. */
-    public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
+	/**@param model A BemModel.
+	 * @return A boolean. */
+	public abstract boolean setUpMaterialParameters(BemModel model);
 
-    /**@param bemMesh An ArrayList<BemMeshing>.*/
-    public abstract void setUpLoadings(ArrayList<BemMesh> bemMesh);
+	/**@param model A BemModel.
+	 * @param bemMesh An ArrayList<BemMeshing>.
+	 * @param discretizationFactor An integer defining an overall discretization factor. */
+	public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+	/**@param bemMesh An ArrayList<BemMeshing>.*/
+	public abstract void setUpLoadings(ArrayList<BemMesh> bemMesh);
 
-    /** @param bemMesh An ArrayList<BemMesh>. */
-    public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
-    }
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-    /**@param bemMesh An ArrayList<BemMesh>. */
-    public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
+	/** @param bemMesh An ArrayList<BemMesh>. */
+	public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
+	}
 
-    }
+	/**@param bemMesh An ArrayList<BemMesh>. */
+	public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
+	}
 
-    /**@param model A BemModel.*/
-    public void setUpInternalControlNodesForTests(BemModel model) {
-    }
+	/**@param model A BemModel.*/
+	public void setUpInternalControlNodesForTests(BemModel model) {
+	}
 
-    /**@param bemMesh An ArrayList<BemMesh>. */
-    public void setModelParticularDiscontinuity(ArrayList<BemMesh> bemMesh) {
-    }
-
-    /**@param solution A Solution.
-     * @return A boolean. */
-    public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
-        return false;
-    }
-
-    /**@param solution A Solution.
-     * @return A boolean. */
-    public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
-        return false;
-    }
-
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-
-    /**@return The sizeFactor model code. */
-    public Integer getSizeFactor() { return sizeFactor; }
+	/**@param model A BemModel.*/
+	public void setDifferentMaterialOnNodesDgn(BemModel model) {
+	}
 
-    /**@param s A string */
-    public void setFactorLessCode(String s) { factorLessCode = s; }
-
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-
-    /**@param solution A Solution. */
-    public void setIterativeStrategy(Solution solution) {
+	/**@param bemMesh An ArrayList<BemMesh>. */
+	public void setModelParticularDiscontinuity(ArrayList<BemMesh> bemMesh) {
+	}
 
-        if (solution instanceof StaticEquilibriumPath) {
+	/**@param solution A Solution.
+	 * @return A boolean. */
+	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+		return false;
+	}
 
-            if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
-                IterativeStrategySelector.setUplIterativeStrategy(1.0, (StaticEquilibriumPath) solution);
-                return;
+	/**@param solution A Solution.
+	 * @return A boolean. */
+	public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+		return false;
+	}
 
-            } else if (setIterativeStrategyParameters((StaticEquilibriumPath) solution)) {
-                return;
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+	/**@return The sizeFactor model code. */
+	public Integer getSizeFactor() { return sizeFactor; }
 
-            } else {
-                System.out.print("\nUnable to set iterative strategy. \n"
-                        + "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
-                throw new UnsupportedOperationException();
+	/**@param s A string */
+	public void setFactorLessCode(String s) { factorLessCode = s; }
 
-            }
-        }
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-    }
+	/**@param solution A Solution. */
+	public void setIterativeStrategy(Solution solution) {
 
-    /**@param solution A Solution. */
-    public void setIterativeStrategyElasticJumpStart(Solution solution) {
+		if (solution instanceof StaticEquilibriumPath) {
 
-        if (solution instanceof StaticEquilibriumPath) {
+			if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
+				IterativeStrategySelector.setUplIterativeStrategy(1.0, (StaticEquilibriumPath) solution);
+				return;
 
-            if (setIterativeStrategyElasticJumpStartParameters((StaticEquilibriumPath) solution)) {
-                return;
+			} else if (setIterativeStrategyParameters((StaticEquilibriumPath) solution)) {
+				return;
 
-            } else {
-                System.out.print("\nUnable to set elastic jump start. \n"
-                        + "Chosen model does not define elastic jump start for chosen iterative strategy. \n"
-                        + "Set JUMP_START_LOAD option to false or choose another type of iterative strategy. \n\n");
-                throw new UnsupportedOperationException();
+			} else {
+				System.out.print("\nUnable to set iterative strategy. \n"
+						+ "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
+				throw new UnsupportedOperationException();
 
-            }
-        }
+			}
+		}
 
-        System.out.print("\nUnable to set elastic jump start. \n"
-                + "Chosen solution is incompatible with an elastic jump start. \n"
-                + "Set JUMP_START_LOAD to false, or choose another type of solution. \n\n");
-        throw new UnsupportedOperationException();
+	}
 
-    }
+	/**@param solution A Solution. */
+	public void setIterativeStrategyElasticJumpStart(Solution solution) {
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+		if (solution instanceof StaticEquilibriumPath) {
 
-    /**@param model A BemModel.
-     * @return A String. */
-    public static String getModelLabel(BemModel model) {
+			if (setIterativeStrategyElasticJumpStartParameters((StaticEquilibriumPath) solution)) {
+				return;
 
-        String s = "";
+			} else {
+				System.out.print("\nUnable to set elastic jump start. \n"
+						+ "Chosen model does not define elastic jump start for chosen iterative strategy. \n"
+						+ "Set JUMP_START_LOAD option to false or choose another type of iterative strategy. \n\n");
+				throw new UnsupportedOperationException();
 
-        if (Solver.FOLDER_WITH_MODEL_PARAMTERS) {
-            s += factorLessCode + "_";
-        }
+			}
+		}
 
-        if (Solver.DOMAIN_DISCRETIZATION) {
-            s += "D_";
-            if (model.getGlobalAnalysisModel().getDominion() == 2) {
-            	s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY + "Cells_";
-            }
-            if (model.getGlobalAnalysisModel().getDominion() == 3) {
-            	s += Solver.SHAPE_TYPE_3D + "_" + Solver.ELEMENTS_3D_GEOMETRY + "Cells_";
-            }
-        }
-        
-         if (Solver.ALLOW_STRAY_NODES) {
-            s += "SN_";
-        }
+		System.out.print("\nUnable to set elastic jump start. \n"
+				+ "Chosen solution is incompatible with an elastic jump start. \n"
+				+ "Set JUMP_START_LOAD to false, or choose another type of solution. \n\n");
+		throw new UnsupportedOperationException();
 
-        if (model.getGlobalAnalysisModel().getDominion() == 2) {
-        	s += Solver.SHAPE_TYPE_1D + "_";
-        }
-        if (model.getGlobalAnalysisModel().getDominion() == 3) {
-        	s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY;
-        }
+	}
 
-        s += "_" + Solver.ELEMENTS_CONTINUITY;
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-        if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY)) {
-            s += "s" + Solver.LAMBDA;
-        } else if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
-            DecimalFormat exp = new DecimalFormat("0.00");
-            s += "s" + Solver.LAMBDA + "w" + exp.format(Solver.DELTA_THETA);
-        }
+	/**@param model A BemModel.
+	 * @return A String. */
+	public static String getModelLabel(BemModel model) {
 
-        s += "_" + Solver.ASSEMBLER;
+		String s = "";
 
-        if (!Solver.FIRST_BIE.equals(BemProblemDriver.NONE)) {
-            s += "_[" + Solver.FIRST_BIE + "-" + Solver.FIRST_BIE_BOUNDARY_FORMULATION + "-" + Solver.FIRST_BIE_DOMAIN_FORMULATION + "]";
-        }
+		if (Solver.FOLDER_WITH_MODEL_PARAMTERS) {
+			s += factorLessCode + "_";
+		}
 
-        if (!Solver.SECOND_BIE.equals(BemProblemDriver.NONE)) {
-            s += "_[" + Solver.SECOND_BIE + "-" + Solver.SECOND_BIE_BOUNDARY_FORMULATION + "-" + Solver.SECOND_BIE_DOMAIN_FORMULATION + "]";
-        }
+		if (Solver.DOMAIN_DISCRETIZATION) {
+			s += "D_";
+			if (model.getGlobalAnalysisModel().getDominion() == 2) {
+				s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY + "Cells_";
+			}
+			if (model.getGlobalAnalysisModel().getDominion() == 3) {
+				s += Solver.SHAPE_TYPE_3D + "_" + Solver.ELEMENTS_3D_GEOMETRY + "Cells_";
+			}
+		}
 
-        if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.ALLOW_STRAY_NODES) {
+			s += "SN_";
+		}
 
-            s += "_" + Solver.NON_LINEAR_INITIAL_FIELD;
+		if (model.getGlobalAnalysisModel().getDominion() == 2) {
+			s += Solver.SHAPE_TYPE_1D + "_";
+		}
+		if (model.getGlobalAnalysisModel().getDominion() == 3) {
+			s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY;
+		}
 
-            s += "_" + Solver.ITERATIVE_STRATEGY;
+		s += "_" + Solver.ELEMENTS_CONTINUITY;
 
-            if (Solver.JUMP_START_LOAD) {
-                s += "J";
-            }
+		if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY)) {
+			s += "s" + Solver.LAMBDA;
+		} else if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+			DecimalFormat exp = new DecimalFormat("0.00");
+			s += "s" + Solver.LAMBDA + "w" + exp.format(Solver.DELTA_THETA);
+		}
 
-        }
+		s += "_" + Solver.ASSEMBLER;
 
-        s += "_" + Solver.MATERIAL;
+		if (!Solver.FIRST_BIE.equals(BemProblemDriver.NONE)) {
+			s += "_[" + Solver.FIRST_BIE + "-" + Solver.FIRST_BIE_BOUNDARY_FORMULATION + "-" + Solver.FIRST_BIE_DOMAIN_FORMULATION + "]";
+		}
 
-        return s;
+		if (!Solver.SECOND_BIE.equals(BemProblemDriver.NONE)) {
+			s += "_[" + Solver.SECOND_BIE + "-" + Solver.SECOND_BIE_BOUNDARY_FORMULATION + "-" + Solver.SECOND_BIE_DOMAIN_FORMULATION + "]";
+		}
 
-    }
+		if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-    /** */
-    public static void locateAllNodesOnPerimeter() {
+			s += "_" + Solver.NON_LINEAR_INITIAL_FIELD;
 
-        double accumlatedPerimeter = 0.0;
+			s += "_" + Solver.ITERATIVE_STRATEGY;
 
-        for (int j = 0; j < bemMesh.size(); j++) {
-            accumlatedPerimeter = bemMesh.get(j).locateAllNodesOnPerimeter(accumlatedPerimeter);
-        }
-        for (int j = 0; j < bemMesh.size(); j++) {
-            if (bemMesh.get(j) instanceof BemMesh2D) {
-                boundaryNodesReorganization(bemMesh.get(j).getModel());
-            }
-        }
+			if (Solver.JUMP_START_LOAD) {
+				s += "J";
+			}
 
-    }
+		}
 
-    /**@param model A BemModel. */
-    private static void boundaryNodesReorganization(BemModel model) {
+		s += "_" + Solver.MATERIAL;
 
-        ArrayList<Node> tempNodesList = new ArrayList<Node>();
+		return s;
 
-        while (model.getNumberOfActiveBoundaryNodes() != 0) {
+	}
 
-            BemNode n = getFisrtActiveNode(model);
-            double p = n.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
+	/** */
+	public static void locateAllNodesOnPerimeter() {
 
-            for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-                BemNode c = (BemNode) nl.next();
-                if (!c.isInternal()) {
-                    if (c.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0) <= p) {
-                        p = c.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
-                        n = c;
-                    }
-                }
-            }
+		double accumlatedPerimeter = 0.0;
 
-            if (!tempNodesList.contains(n)) {
-                tempNodesList.add(n);
-                model.getNodesList().remove(n);
-            }
-        }
+		for (int j = 0; j < bemMesh.size(); j++) {
+			accumlatedPerimeter = bemMesh.get(j).locateAllNodesOnPerimeter(accumlatedPerimeter);
+		}
+		for (int j = 0; j < bemMesh.size(); j++) {
+			if (bemMesh.get(j) instanceof BemMesh2D) {
+				boundaryNodesReorganization(bemMesh.get(j).getModel());
+			}
+		}
 
-        for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-            tempNodesList.add(nl.next());
-        }
+	}
 
-        model.getNodesList().clear();
+	/**@param model A BemModel. */
+	private static void boundaryNodesReorganization(BemModel model) {
 
-        for (Iterator<Node> nl = tempNodesList.iterator(); nl.hasNext();) {
-            model.getNodesList().add(nl.next());
-        }
+		ArrayList<Node> tempNodesList = new ArrayList<Node>();
 
-    }
+		while (model.getNumberOfActiveBoundaryNodes() != 0) {
 
+			BemNode n = getFisrtActiveNode(model);
+			double p = n.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
 
-    /**@param model A BemModel.
-     * @return A BemNode. */
-    private static BemNode getFisrtActiveNode(BemModel model) {
-        for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-            BemNode c = (BemNode) nl.next();
-            if (c.isActive() && !c.isInternal()) { return c; }
-        }
-        throw new UnsupportedOperationException();
-    }
+			for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+				BemNode c = (BemNode) nl.next();
+				if (!c.isInternal()) {
+					if (c.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0) <= p) {
+						p = c.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
+						n = c;
+					}
+				}
+			}
+
+			if (!tempNodesList.contains(n)) {
+				tempNodesList.add(n);
+				model.getNodesList().remove(n);
+			}
+		}
+
+		for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+			tempNodesList.add(nl.next());
+		}
+
+		model.getNodesList().clear();
+
+		for (Iterator<Node> nl = tempNodesList.iterator(); nl.hasNext();) {
+			model.getNodesList().add(nl.next());
+		}
+
+	}
+
+
+	/**@param model A BemModel.
+	 * @return A BemNode. */
+	private static BemNode getFisrtActiveNode(BemModel model) {
+		for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+			BemNode c = (BemNode) nl.next();
+			if (c.isActive() && !c.isInternal()) { return c; }
+		}
+		throw new UnsupportedOperationException();
+	}
 
 
 

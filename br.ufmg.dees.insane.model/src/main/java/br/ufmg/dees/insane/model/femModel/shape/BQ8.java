@@ -46,52 +46,85 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return "BQ8";
 	}
 
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN)	{
 
-		IVector temp = q8.getShapeFunction(g, cN);
-
-		IVector s = new IVector(8);
-
-		s.setElement(0, temp.getElement(0));
-		s.setElement(1, temp.getElement(2));
-		s.setElement(2, temp.getElement(4));
-		s.setElement(3, temp.getElement(6));
-		s.setElement(4, temp.getElement(1));
-		s.setElement(5, temp.getElement(3));
-		s.setElement(6, temp.getElement(5));
-		s.setElement(7, temp.getElement(7));
-
-		return (s);
+		return getShapeFunction(g, cN, new double[] {1.0, 1.0, 1.0, 1.0});
 
 	}
 
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
 
-		IMatrix temp = q8.getDerivedShapeFunction(g, cN);
+		return getDerivedShapeFunction(g, cN, new double[] {1.0, 1.0, 1.0, 1.0});
+
+	}
+
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
+
+		double xi1 = g[0];
+		double xi2 = g[1];
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		double c = (d1 + d2) * (d3 + d4);
+
+		IVector n = new IVector(8);
+
+		n.setElement(0, (d2 - xi1) * (d4 - xi2) * (-1 - (xi1 / d1) - (xi2 / d3)) / c);
+		n.setElement(1, (d1 + xi1) * (d4 - xi2) * (-1 + (xi1 / d2) - (xi2 / d3)) / c);
+		n.setElement(2, (d1 + xi1) * (d3 + xi2) * (-1 + (xi1 / d2) + (xi2 / d4)) / c);
+		n.setElement(3, (d2 - xi1) * (d3 + xi2) * (-1 - (xi1 / d1) + (xi2 / d4)) / c);
+		n.setElement(4, (d1 + xi1) * (d4 - xi2) * (d2 - xi1) / (d1 * d2 * (d3 + d4)));
+		n.setElement(5, (d1 + xi1) * (d4 - xi2) * (d3 + xi2) / (d3 * d4 * (d1 + d2)));
+		n.setElement(6, (d2 - xi1) * (d3 + xi2) * (d1 + xi1) / (d1 * d2 * (d3 + d4)));
+		n.setElement(7, (d2 - xi1) * (d3 + xi2) * (d4 - xi2) / (d3 * d4 * (d1 + d2)));
+
+		return (n);
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+		double xi1 = g[0];
+		double xi2 = g[1];
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		double c = (d1 + d2) * (d3 + d4);
 
 		IMatrix dl = new IMatrix(2, 8);
 
-		dl.setElement(0, 0, temp.getElement(0, 0));
-		dl.setElement(0, 1, temp.getElement(0, 2));
-		dl.setElement(0, 2, temp.getElement(0, 4));
-		dl.setElement(0, 3, temp.getElement(0, 6));
-		dl.setElement(0, 4, temp.getElement(0, 1));
-		dl.setElement(0, 5, temp.getElement(0, 3));
-		dl.setElement(0, 6, temp.getElement(0, 5));
-		dl.setElement(0, 7, temp.getElement(0, 7));
+		// dN/dxi1
+		dl.setElement(0, 0, ((d4 - xi2) * (d1 * d3 - d2 * d3 + d1 * xi2 + 2 * d3 * xi1)) / (c * d1 * d3));
+		dl.setElement(0, 1, ((d4 - xi2) * (d1 * d3 - d2 * d3 - d2 * xi2 + 2 * d3 * xi1)) / (c * d2 * d3));
+		dl.setElement(0, 2, ((d3 + xi2) * (d1 * d4 - d2 * d4 + d2 * xi2 + 2 * d4 * xi1)) / (c * d2 * d4));
+		dl.setElement(0, 3, ((d3 + xi2) * (d1 * d4 - d2 * d4 - d1 * xi2 + 2 * d4 * xi1)) / (c * d1 * d4));
+		dl.setElement(0, 4, -((d4 - xi2) * (d1 - d2 + 2 * xi1)) / (d1 * d2 * (d3 + d4)));
+		dl.setElement(0, 6, -((d3 + xi2) * (d1 - d2 + 2 * xi1)) / (d1 * d2 * (d3 + d4)));
+		dl.setElement(0, 5, +((d4 - xi2) * (d3 + xi2)) / ((d1 + d2) * d3 * d4));
+		dl.setElement(0, 7, -((d4 - xi2) * (d3 + xi2)) / ((d1 + d2) * d3 * d4));
 
-		dl.setElement(1, 0, temp.getElement(1, 0));
-		dl.setElement(1, 1, temp.getElement(1, 2));
-		dl.setElement(1, 2, temp.getElement(1, 4));
-		dl.setElement(1, 3, temp.getElement(1, 6));
-		dl.setElement(1, 4, temp.getElement(1, 1));
-		dl.setElement(1, 5, temp.getElement(1, 3));
-		dl.setElement(1, 6, temp.getElement(1, 5));
-		dl.setElement(1, 7, temp.getElement(1, 7));
+		// dN/dxi2
+		dl.setElement(1, 0, ((d2 - xi1) * (d1 * d3 - d1 * d4 + 2 * d1 * xi2 + d3 * xi1)) / (c * d1 * d3));
+		dl.setElement(1, 1, ((d1 + xi1) * (d2 * d3 - d2 * d4 + 2 * d2 * xi2 - d3 * xi1)) / (c * d2 * d3));
+		dl.setElement(1, 2, ((d1 + xi1) * (d2 * d3 - d2 * d4 + 2 * d2 * xi2 + d4 * xi1)) / (c * d2 * d4));
+		dl.setElement(1, 3, ((d2 - xi1) * (d1 * d3 - d1 * d4 + 2 * d1 * xi2 - d4 * xi1)) / (c * d1 * d4));
+		dl.setElement(1, 4, -((d2 - xi1) * (d1 + xi1)) / (d1 * d2 * (d3 + d4)));
+		dl.setElement(1, 6, +((d2 - xi1) * (d1 + xi1)) / (d1 * d2 * (d3 + d4)));
+		dl.setElement(1, 5, -((d3 - d4 + 2 * xi2) * (d1 + xi1)) / ((d1 + d2) * d3 * d4));
+		dl.setElement(1, 7, -((d3 - d4 + 2 * xi2) * (d2 - xi1)) / ((d1 + d2) * d3 * d4));
 
 		return (dl);
+
 	}
 
 	@Override

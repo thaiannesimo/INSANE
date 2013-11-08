@@ -112,15 +112,25 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 		}
 
 		if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 2.0 * a);
 
-			HardeningLawLinear vlinear = new HardeningLawLinear();
-			vlinear.setInelaticModulus(-0.1 * dE);
-			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
+			HardeningLawLinear vlinear1 = new HardeningLawLinear();
+			vlinear1.setInelaticModulus(-0.1 * dE);
+			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear1);
+
+			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
+			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.YIELDING, 1.9 * a);
+
+			HardeningLawLinear vlinear2 = new HardeningLawLinear();
+			vlinear2.setInelaticModulus(-0.09 * dE);
+			((ElastoPlasticMaterial) model.getMaterialsList().get(1)).setInelasticLaw(vlinear2);
 
 			return true;
+
 		}
 
 		if (Solver.MATERIAL.equals(MaterialSelector.M_MAZARS)) {
@@ -328,6 +338,50 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.LAMBDA);
 
 	}
+
+	//	@Override
+	//	public void setDifferentMaterialOnNodesDgn(BemModel model) {
+	//
+	//
+	//		IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
+	//		double radius = 0.5 * height;
+	//
+	//
+	//
+	//		ListIterator<Node> nodesList = model.getNodesList().listIterator();
+	//		while (nodesList.hasNext()) {
+	//
+	//			BemNode node = (BemNode) nodesList.next();
+	//
+	//
+	//			if (node.getPoint().distance(c) < radius) {
+	//
+	//				if(model.getMaterialsList().get(1) != null) {
+	//
+	//					AnalysisModel am = model.getGlobalAnalysisModel();
+	//					Material mat = model.getMaterialsList().get(1);
+	//
+	//					PrescribedDegeneration dgn = new PrescribedDegeneration();
+	//					dgn.setOriginalLabel("PrescribedDegeneration");
+	//					dgn.setMaterial(mat);
+	//					Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+	//					rep.init();
+	//					rep.setCartesianCoords(node.getPoint());
+	//					rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+	//					dgn.setRepresentation(rep);
+	//
+	//					node.setDgn(dgn);
+	//
+	//				}
+	//
+	//
+	//			}
+	//
+	//
+	//		}
+	//
+	//	}
+
 
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {

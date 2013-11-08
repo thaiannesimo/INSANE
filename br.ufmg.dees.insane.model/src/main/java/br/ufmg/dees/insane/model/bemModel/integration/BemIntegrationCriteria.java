@@ -50,7 +50,7 @@ public abstract class BemIntegrationCriteria {
 	 * @return The Gauss quadrature order.
 	 */
 	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs);
-	
+
 	/**
 	 * Get the number of subelements for regular integration.
 	 * @param be The boundary element to be integrated.
@@ -58,14 +58,16 @@ public abstract class BemIntegrationCriteria {
 	 * @return The number of subelements.
 	 */
 	public int getNumberOfSubElements(BemElement be, BemNode cp) {
-		
+
 		double dL = be.getElementMeanLengthOfSides();
 		IPoint3d elementCentroid = be.getElementCentroid();
 		double dR = cp.getPoint().distance(elementCentroid);
-		
+
+
+
 		if (dR <= 5.0 * dL) {
 			// 49 Subelements
-			return 7; 
+			return 7;
 		} else if (dR <= 10.0 * dL) {
 			// 36 Subelements
 			return 6;

@@ -30,14 +30,14 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing a shape function for L3 discontinuous elements. When lambda = 1.0 behave as continuous. 
+/** A class representing a shape function for L3 discontinuous elements. When lambda = 1.0 behave as continuous.
  * OBS. Nodes numbered differently from L3.
- * @author Rodrigo Peixoto, Filipe Emanuel 
+ * @author Rodrigo Peixoto, Filipe Emanuel
  * @since June 2011 */
 public class BL3 extends L3 implements Serializable  {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BL3";
@@ -45,34 +45,26 @@ public class BL3 extends L3 implements Serializable  {
 
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
 
-		return getShapeFunction(g, cN, lb);
-		
+		return getShapeFunction(g, cN, new double[] {1.0, 1.0});
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
 
-		return getDerivedShapeFunction(g, cN, lb);
-		
+		return getDerivedShapeFunction(g, cN, new double[] {1.0, 1.0});
+
 	}
 
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
-		
+
 		double xi = g[0];
-		
+
 		double d1 = lb[0];
 		double d2 = lb[1];
-		
+
 		IVector n = new IVector(3);
 
 		n.setElement(0, (xi * (xi - d2)) / (d1 * (d1 + d2)));
@@ -80,17 +72,17 @@ public class BL3 extends L3 implements Serializable  {
 		n.setElement(2, ((xi + d1) * (d2 - xi)) / (d1 * d2));
 
 		return (n);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
-		
+
 		double xi = g[0];
-		
+
 		double d1 = lb[0];
 		double d2 = lb[1];
-		
+
 		IMatrix dl = new IMatrix(1, 3);
 
 		dl.setElement(0, 0, (2.0 * xi - d2) / (d1 * (d1 + d2)));
@@ -98,22 +90,22 @@ public class BL3 extends L3 implements Serializable  {
 		dl.setElement(0, 2, (d2 - d1 - 2.0 * xi) / (d1 * d2));
 
 		return (dl);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords() {
-		
+
 		IMatrix natCoords = new IMatrix(1, 3);
-		
+
 		natCoords.setElement(0, 0, -1);
 		natCoords.setElement(0, 1, 1);
 		natCoords.setElement(0, 2, 0);
 
 		return natCoords;
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
 		return new BL3();
@@ -128,5 +120,5 @@ public class BL3 extends L3 implements Serializable  {
 	public NaturalCoordsShape getVolumeShape() {
 		return new BL3();
 	}
-	
+
 }

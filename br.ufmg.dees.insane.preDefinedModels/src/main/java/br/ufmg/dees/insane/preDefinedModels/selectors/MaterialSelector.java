@@ -38,48 +38,49 @@ import br.ufmg.dees.insane.solution.Solution;
 /** */
 public class MaterialSelector {
 
-    public static final String M_LINEAR_ELASTIC_ISOTROPIC = "LINEAR_ELASTIC";
-    public static final String M_ELASTOPLASTIC_VON_MISES = "VON_MISES";
-    public static final String M_MAZARS = "MAZARS";
-    public static final String M_CARREIRA_CHU_BOONE_INGRAFFEA = "CARREIRA_CHU_BOONE_INGRAFFEA";
+	public static final String M_LINEAR_ELASTIC_ISOTROPIC = "LINEAR_ELASTIC";
+	public static final String M_ELASTOPLASTIC_VON_MISES = "VON_MISES";
+	public static final String M_MAZARS = "MAZARS";
+	public static final String M_CARREIRA_CHU_BOONE_INGRAFFEA = "CARREIRA_CHU_BOONE_INGRAFFEA";
 
-    /**@param model A BemModel.
-     * @param solution A Solution. */
-    public static void set(Model model, Solution solution) {
+	/**@param model A BemModel.
+	 * @param solution A Solution. */
+	public static void set(Model model, Solution solution) {
 
-        if (Solver.ANALYSIS.equals(SolutionSelector.STEADY_STATE)) {
+		if (Solver.ANALYSIS.equals(SolutionSelector.STEADY_STATE)) {
 
-            if (Solver.MATERIAL.equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
-                model.add(new LinearElasticIsotropic());
-                return;
-            }
+			if (Solver.MATERIAL.equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
+				model.add(new LinearElasticIsotropic());
+				return;
+			}
 
-        }
+		}
 
-        if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-            if (Solver.MATERIAL.equals(M_ELASTOPLASTIC_VON_MISES)) {
-                model.add(new VonMises());
-                return;
-            }
+			if (Solver.MATERIAL.equals(M_ELASTOPLASTIC_VON_MISES)) {
+				model.add(new VonMises());
+				model.add(new VonMises());
+				return;
+			}
 
-            if (Solver.MATERIAL.equals(M_MAZARS)) {
-                model.add(new MazarsDamage());
-                return;
-            }
+			if (Solver.MATERIAL.equals(M_MAZARS)) {
+				model.add(new MazarsDamage());
+				return;
+			}
 
-            if (Solver.MATERIAL.equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
-                model.add(new FMBMCarreiraIngraffea());
-                return;
-            }
+			if (Solver.MATERIAL.equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+				model.add(new FMBMCarreiraIngraffea());
+				return;
+			}
 
-        }
+		}
 
-        System.out.print("\nUnable to set material. \n"
-                + "Chosen material and solution are incompatible, or undefined material. \n\n");
-        throw new UnsupportedOperationException();
+		System.out.print("\nUnable to set material. \n"
+				+ "Chosen material and solution are incompatible, or undefined material. \n\n");
+		throw new UnsupportedOperationException();
 
-    }
+	}
 
 
 }

@@ -31,81 +31,73 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for L2 discontinuous elements. When lambda = 1.0 behave as continuous.
- * @author Rodrigo Peixoto, Filipe Emanuel 
+ * @author Rodrigo Peixoto, Filipe Emanuel
  * @since June 2011 */
 public class BL2 extends L2 implements Serializable  {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BL2";
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
 
-		return getShapeFunction(g, cN, lb);
-		
+		return getShapeFunction(g, cN, new double[] {1.0, 1.0});
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
 
-		return getDerivedShapeFunction(g, cN, lb);
-		
+		return getDerivedShapeFunction(g, cN, new double[] {1.0, 1.0});
+
 	}
 
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
-		
+
 		double xi = g[0];
-		
+
 		double d1 = lb[0];
 		double d2 = lb[1];
-		
+
 		IVector n = new IVector(2);
 
 		n.setElement(0, (d2 - xi) / (d1 + d2));
 		n.setElement(1, (d1 + xi) / (d1 + d2));
 
 		return (n);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
-		
+
 		double d1 = lb[0];
 		double d2 = lb[1];
-		
+
 		IMatrix dl = new IMatrix(1, 2);
 
 		dl.setElement(0, 0, -1.0 / (d1 + d2));
 		dl.setElement(0, 1, 1.0 / (d1 + d2));
 
 		return (dl);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords() {
-		
+
 		IMatrix natCoords = new IMatrix(1, 2);
-		
+
 		natCoords.setElement(0, 0, -1);
 		natCoords.setElement(0, 1, 1);
 
 		return natCoords;
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -122,5 +114,5 @@ public class BL2 extends L2 implements Serializable  {
 	public NaturalCoordsShape getVolumeShape() {
 		return new BL2();
 	}
-	
+
 }

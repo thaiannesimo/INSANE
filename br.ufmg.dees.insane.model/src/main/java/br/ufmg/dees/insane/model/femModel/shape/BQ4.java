@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
 /** A class representing a shape function for the SEQ4 element.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
@@ -38,6 +41,75 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	@Override
 	public String getType() {
 		return "BQ4";
+	}
+
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN)	{
+
+		return getShapeFunction(g, cN, new double[] {1.0, 1.0, 1.0, 1.0});
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
+
+		return getDerivedShapeFunction(g, cN, new double[] {1.0, 1.0, 1.0, 1.0});
+
+	}
+
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
+
+		double xi1 = g[0];
+		double xi2 = g[1];
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		double c = (d1 + d2) * (d3 + d4);
+
+		IVector n = new IVector(4);
+
+		n.setElement(0, (d2 - xi1) * (d4 - xi2) / c);
+		n.setElement(1, (d1 + xi1) * (d4 - xi2) / c);
+		n.setElement(2, (d1 + xi1) * (d3 + xi2) / c);
+		n.setElement(3, (d2 - xi1) * (d3 + xi2) / c);
+
+		return (n);
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+		double xi1 = g[0];
+		double xi2 = g[1];
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		double c = (d1 + d2) * (d3 + d4);
+
+		IMatrix dl = new IMatrix(2, 4);
+
+		// dN/dxi1
+		dl.setElement(0, 0, -(d4 - xi2) / c);
+		dl.setElement(0, 1, +(d4 - xi2) / c);
+		dl.setElement(0, 2, +(d3 + xi2) / c);
+		dl.setElement(0, 3, -(d3 + xi2) / c);
+
+		// dN/dxi2
+		dl.setElement(1, 0, -(d2 - xi1) / c);
+		dl.setElement(1, 1, -(d1 + xi1) / c);
+		dl.setElement(1, 2, +(d1 + xi1) / c);
+		dl.setElement(1, 3, +(d2 - xi1) / c);
+
+		return (dl);
+
 	}
 
 	/** {@inheritDoc} */
