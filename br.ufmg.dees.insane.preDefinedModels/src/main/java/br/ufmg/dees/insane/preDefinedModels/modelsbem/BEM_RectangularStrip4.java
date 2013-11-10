@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
@@ -199,12 +200,12 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		//ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// -----------------------------------------------------------------------------------
 
-		double[] dLoad1 = new double[] {q, 0.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		//double[] dLoad1 = new double[] {q, 0.0};
+		//BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 
@@ -218,13 +219,18 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-		//        double [] qLoad = new double[] { q, 0.0, 0.0};
-		//        BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+		double [] qLoad = new double[] { q, 2*q, 0.0};
+		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
 		// -----------------------------------------------------------------------------------
 
 		//double [] qLoad = new double[] { 1.0, -0.2, 0.0};
-		//Loadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+
+		// -----------------------------------------------------------------------------------
+
+		//double [] qLoad = new double[] { 1E1 * q, 0.0};
+		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
 		// -----------------------------------------------------------------------------------
 
@@ -263,8 +269,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-		//double [] qLoad = new double[] { 1E1 * q, 0.0};
-		//Loadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+
 
 		// -----------------------------------------------------------------------------------
 
@@ -328,14 +333,14 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	}
 
 	@Override
-	public void setModelParticularDiscontinuity(ArrayList<BemMesh> bemMesh) {
+	public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
 		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), Solver.LAMBDA, Solver.LAMBDA, 1.0);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.LAMBDA, Solver.LAMBDA);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.LAMBDA);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.LAMBDA);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA, 1.0);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
 
 	}
 

@@ -98,9 +98,9 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		BemNode n7 = new BemNode(new IPoint3d(5, 100, 10)); n7.setLabel("N7"); model.add(n7); n7.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
 		BemNode n8 = new BemNode(new IPoint3d(-5, 100, 10)); n8.setLabel("N8"); model.add(n8); n8.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
 
-		BemNode ni1 = new BemNode(new IPoint3d(4.0, 99.0, 0)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
-		BemNode ni2 = new BemNode(new IPoint3d(4.95, 99.95, 0)); ni2.setLabel("Ni2"); ni2.setInternal(true); model.add(ni2);
-		BemNode ni3 = new BemNode(new IPoint3d(4.9995, 99.9995, 0)); ni3.setLabel("Ni3"); ni3.setInternal(true); model.add(ni3);
+		BemNode ni1 = new BemNode(new IPoint3d(4.0000, 99.0000, 0)); ni1.setLabel("Ni1"); ni1.setInternal(true); ni1.setDetached(true); model.add(ni1);
+		BemNode ni2 = new BemNode(new IPoint3d(4.9500, 99.9500, 0)); ni2.setLabel("Ni2"); ni2.setInternal(true); ni2.setDetached(true); model.add(ni2);
+		BemNode ni3 = new BemNode(new IPoint3d(4.9995, 99.9995, 0)); ni3.setLabel("Ni3"); ni3.setInternal(true); ni3.setDetached(true); model.add(ni3);
 
 		// ------------------------------------
 

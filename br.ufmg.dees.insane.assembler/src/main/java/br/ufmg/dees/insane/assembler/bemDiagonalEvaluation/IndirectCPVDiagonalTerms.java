@@ -44,19 +44,19 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
 		String coefficientsId = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
-		
+
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		IMatrix mTijen = coefficients.get(coefficientsId);
 		IMatrix mTij = new IMatrix(ccpDoF, ccpDoF);
-		
+
 		for (int en = 0; en < bemElement.getIncidence().size(); en++) {
 			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
-				mTij.add(mTijen.getMatrix(0,  ccpDoF * en, ccpDoF,  ccpDoF * en + ccpDoF));				
+				mTij.add(mTijen.getMatrix(0,  ccpDoF * en, ccpDoF,  ccpDoF * en + ccpDoF));
 			}
-		}				
-				
+		}
+
 		contributionForBoundaryDiagonal(mTij.scale2(-1.0), mAdisp, mBdisp, ccp, nbnElements);
-		
+
 	}
 
 	@Override
@@ -72,7 +72,7 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 		if (model.hasInfiniteDomain()) {
 
-			int ccpDoF = ccp.getNumberOfDegreesOfFreedom();		
+			int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 			IMatrix mIij = new IMatrix(ccpDoF, ccpDoF);
 			mIij.setIdentity();
 
@@ -90,16 +90,16 @@ public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	 * @return The matrix to be added to the diagonal. */
 	public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements);
 
-	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
+	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation).
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
 	 * @param key A string to identified which matrix in the map.*/
 	protected void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
-		int iNodeLocId = be.whichNode(cp);
+		int iNodeLocId = be.coincidesWithWhichIncidence(cp);
 		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
-			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						
-				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
+			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {
+				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);
 			}
 		}
 

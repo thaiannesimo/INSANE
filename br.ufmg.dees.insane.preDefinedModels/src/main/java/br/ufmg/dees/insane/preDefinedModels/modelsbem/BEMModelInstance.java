@@ -38,7 +38,8 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.preDefinedModels.loadings.BEMLoadings;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
-import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.BoundaryContinuity;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.DomainContinuity;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
@@ -105,10 +106,13 @@ public abstract class BEMModelInstance {
 
 		// ---------------------------------------------------------------
 
-		if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.AS_DEFINED_BY_MODEL)) {
-			setModelParticularDiscontinuity(bemMesh);
-		} else { for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).setImposedElementDiscontinuities(); }
-		}
+		if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.AS_DEFINED_BY_MODEL)) {
+			setModelParticularBoundaryDiscontinuity(bemMesh);
+		} else { for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).setImposedElementDiscontinuities(); } }
+
+		if (Solver.DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.AS_DEFINED_BY_MODEL)) {
+			setModelParticularDomainDiscontinuity(bemMesh);
+		} else { for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).setImposedElementDiscontinuities(); } }
 
 		if (!Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.NONE)) { setIterativeStrategy(solution); }
 
@@ -163,7 +167,11 @@ public abstract class BEMModelInstance {
 	}
 
 	/**@param bemMesh An ArrayList<BemMesh>. */
-	public void setModelParticularDiscontinuity(ArrayList<BemMesh> bemMesh) {
+	public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
+	}
+
+	/**@param bemMesh An ArrayList<BemMesh>. */
+	public void setModelParticularDomainDiscontinuity(ArrayList<BemMesh> bemMesh) {
 	}
 
 	/**@param solution A Solution.
@@ -273,13 +281,23 @@ public abstract class BEMModelInstance {
 			s += Solver.SHAPE_TYPE_2D + "_" + Solver.ELEMENTS_2D_GEOMETRY;
 		}
 
-		s += "_" + Solver.ELEMENTS_CONTINUITY;
-
-		if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY)) {
-			s += "s" + Solver.LAMBDA;
-		} else if (Solver.ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+		if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+			s += "_BImCon";
+		} else if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+			s += "_BImDis" + Solver.BOUNDARY_LAMBDA;
+		} else if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
 			DecimalFormat exp = new DecimalFormat("0.00");
-			s += "s" + Solver.LAMBDA + "w" + exp.format(Solver.DELTA_THETA);
+			s += "_BImDisOaC" + Solver.BOUNDARY_LAMBDA + "w" + exp.format(Solver.BOUNDARY_DELTA_THETA);
+		}
+
+		if (Solver.DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_CONTINUITY)) {
+			s += "_DImCon";
+		} else if (Solver.DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
+			s += "_DImDis" + Solver.DOMAIN_LAMBDA;
+		} else if (Solver.DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
+			s += "_DImDisOaB" + Solver.DOMAIN_LAMBDA;
+		} else if (Solver.DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
+			s += "_DImDisOaD" + Solver.DOMAIN_LAMBDA;
 		}
 
 		s += "_" + Solver.ASSEMBLER;

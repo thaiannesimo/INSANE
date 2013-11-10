@@ -35,14 +35,9 @@ import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 import br.ufmg.dees.insane.preDefinedModels.selectors.AssemblerSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.ContinuitySelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.FirstBIEFormulationSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.MethodSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIEFormulationSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SecondBIESelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ThreeDimensionalElementsGeometrySelector;
@@ -57,7 +52,7 @@ public class Solver {
 
 	public static final boolean SOLVE = true;
 
-	public static final String METHOD = MethodSelector.BEM;
+	public static final MethodSelector METHOD = MethodSelector.BEM;
 	public static final String PROBLEM = ModelSelector.BEM_RECTANGULAR_STRIP_4;
 
 	//-------------------------------------------------------------------------------
@@ -66,6 +61,11 @@ public class Solver {
 	public static final String SHAPE_TYPE_2D = ShapeTypeSelector.QUADRATIC;
 	public static final String SHAPE_TYPE_3D = ShapeTypeSelector.NONE;
 
+	// OBS: Internal 2D elements generation code in need of revision
+	// since the disassociation of 1D and 2D approximation order.
+	// For it to work properly, in some cases it is needed to set the
+	// same approximation.
+
 	//-------------------------------------------------------------------------------
 
 	public static final String ELEMENTS_2D_GEOMETRY = TwoDimensionalElementsGeometrySelector.QUADRILATERAL;
@@ -73,13 +73,13 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final String MATERIAL = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
-	public static final String CONSTITUTIVE_MODEL = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
-	public static final String ANALYSIS = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
+	public static final String MATERIAL = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+	public static final String CONSTITUTIVE_MODEL = ConstitutiveModelSelector.CM_LINEAR_ELASTIC;
+	public static final String ANALYSIS = SolutionSelector.STEADY_STATE;
 
 	//-------------------------------------------------------------------------------
 
-	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL;
+	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.LOAD_CONTROL;
 	public static final double CONVERGENCE_TOLERANCE = 1E-4;
 	public static final int CONVERGENCE_TYPE = 1;
 
@@ -105,7 +105,7 @@ public class Solver {
 
 	public static final int THREADS_ASSEMBLY = 4;
 
-	public static final String ASSEMBLER = AssemblerSelector.IMPLICIT;
+	public static final String ASSEMBLER = AssemblerSelector.EXPLICIT;
 
 	public static final boolean DOMAIN_DISCRETIZATION = true;
 
@@ -116,19 +116,22 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final String ELEMENTS_CONTINUITY = ContinuitySelector.IMPOSE_CONTINUITY;
-	public static final Double LAMBDA = 0.7;
-	public static final Double DELTA_THETA = Math.PI / 8.0;
+	public static final BoundaryContinuity BOUNDARY_ELEMENTS_CONTINUITY = BoundaryContinuity.IMPOSE_CONTINUITY;
+	public static final Double BOUNDARY_LAMBDA = 0.7;
+	public static final Double BOUNDARY_DELTA_THETA = Math.PI / 8.0;
+
+	public static final DomainContinuity DOMAIN_ELEMENTS_CONTINUITY = DomainContinuity.IMPOSE_CONTINUITY;
+	public static final Double DOMAIN_LAMBDA = 0.6;
 
 	//-------------------------------------------------------------------------------
 
-	public static final String FIRST_BIE = BemProblemDriver.STATE_VARIABLE_BIE;
-	public static final String FIRST_BIE_BOUNDARY_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
-	public static final String FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulationSelector.CLASSICAL;
+	public static final FirstBIESelector FIRST_BIE = FirstBIESelector.SBIE;
+	public static final FirstBIEFormulation FIRST_BIE_BOUNDARY_FORMULATION = FirstBIEFormulation.SR;
+	public static final FirstBIEFormulation FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulation.SR;
 
-	public static final String SECOND_BIE = SecondBIESelector.DUAL_INTERNAL_VARIABLE;
-	public static final String SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulationSelector.BOUNDARY_RECOVERY;
-	public static final String SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulationSelector.CLASSICAL;
+	public static final SecondBIESelector SECOND_BIE = SecondBIESelector.DIVBIE;
+	public static final SecondBIEFormulation SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulation.BR;
+	public static final SecondBIEFormulation SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulation.SR;
 
 	public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.DIVAR;
 
@@ -170,14 +173,14 @@ public class Solver {
 	/**@return A boolean. */
 	private static boolean startUpConsistencyChecks() {
 
-		if (!FIRST_BIE_DOMAIN_FORMULATION.equals(FirstBIEFormulationSelector.CLASSICAL) && !FIRST_BIE_DOMAIN_FORMULATION.equals(FirstBIEFormulationSelector.SELFREGULAR)) {
+		if (!FIRST_BIE_DOMAIN_FORMULATION.equals(FirstBIEFormulation.C) && !FIRST_BIE_DOMAIN_FORMULATION.equals(FirstBIEFormulation.SR)) {
 			System.out.print("\nSelect an adequate first BIE formulation for domain evaluation (CLASSICAL or SELFREGULAR). \n\n");
 			//throw new UnsupportedOperationException();
 		}
 
-		if (!SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulationSelector.BOUNDARY_RECOVERY)
-				&& !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulationSelector.SELFREGULAR)
-				&& !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulationSelector.NONE)) {
+		if (!SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.BR)
+				&& !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.SR)
+				&& !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.NONE)) {
 			System.out.print("\nSelect an adequate second BIE formulation for boundary evaluation (SELFREGULAR, BOUNDARY_RECOVERY or NONE). \n\n");
 			throw new UnsupportedOperationException();
 		}
@@ -244,9 +247,11 @@ public class Solver {
 				throw new UnsupportedOperationException();
 			}
 
-			if (!ELEMENTS_CONTINUITY.equals(Mesh.IMPOSE_CONTINUITY)) {
-				System.out.print("\nYou better not allow domain discretization and element discotinuity at the same time for now. \n\n");
-				throw new UnsupportedOperationException();
+			if (!BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+				if (DOMAIN_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+					System.out.print("\nYou better not allow domain continuity and element discontinuity. \n\n");
+					throw new UnsupportedOperationException();
+				}
 			}
 		}
 
@@ -299,17 +304,17 @@ public class Solver {
 
 		if (model.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
 
-			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE.equals(SecondBIESelector.DUAL_INTERNAL_VARIABLE)) {
+			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE.equals(SecondBIESelector.DIVBIE)) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should have NONE or DUAL_INTERNAL_VARIABLE as second BIE. \n\n");
 				throw new UnsupportedOperationException();
 			}
 
-			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulationSelector.NONE)) {
+			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.NONE)) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should have NONE as second BIE boundary formulation. \n\n");
 				throw new UnsupportedOperationException();
 			}
 
-			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE_DOMAIN_FORMULATION.equals(SecondBIEFormulationSelector.CLASSICAL)) {
+			if (!SECOND_BIE.equals(SecondBIESelector.NONE) && !SECOND_BIE_DOMAIN_FORMULATION.equals(SecondBIEFormulation.C)) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should have CLASSICAL as second BIE domain formulation. \n\n");
 				throw new UnsupportedOperationException();
 			}
@@ -328,6 +333,23 @@ public class Solver {
 		return true;
 
 	}
+
+	public enum MethodSelector { BEM, FEM; }
+
+	public enum FirstBIEFormulation { C, ICPV, SR, NONE; }
+
+	public enum FirstBIESelector { SBIE; }
+
+	public enum SecondBIEFormulation { C, BR, SR, NONE; }
+
+	public enum SecondBIESelector { IVBIE, DIVBIE, NONE; }
+
+	public enum BoundaryContinuity { IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS, AS_DEFINED_BY_MODEL; }
+
+	public enum DomainContinuity { IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL; }
+
+
+
 
 
 }

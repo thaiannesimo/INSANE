@@ -79,7 +79,7 @@ public class Strongly1DGuiggianiCasalini extends BemIntegrator {
 
 		// (* Evaluation of the number of sub-regions due to the location of the singular node. *)
 
-		int iSingularNode = e.whichNode(cp);
+		int iSingularNode = e.coincidesWithWhichIncidence(cp);
 		int	iNumSubReg = 0;
 
 		if (iSingularNode == 2) {

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -118,65 +119,154 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
 
-		ArrayList<ArrayList<Integer>> subElements = new ArrayList<ArrayList<Integer>>();
+		ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
 
-		ArrayList<Integer> e1 = new ArrayList<Integer>();
-		ArrayList<Integer> e2 = new ArrayList<Integer>();
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
 
-		for (int i = 0; i < 2; i++) { e1.add(n); e2.add(n); }
+		IMatrix natCoords = getNaturalNodalCoords();
+
+		double[] n1 = natCoords.getColumn(0).toDoubleArray();
+		double[] n2 = natCoords.getColumn(1).toDoubleArray();
+		double[] n3 = natCoords.getColumn(2).toDoubleArray();
+		double[] n4 = natCoords.getColumn(3).toDoubleArray();
+
+		double[] cp;
 
 		switch (n) {
 		case 1:
 
-			e1.add(2);
-			e1.add(3);
-			subElements.add(e1);
+			cp = new double[]{-d1, -d3};
 
-			e2.add(3);
-			e2.add(4);
-			subElements.add(e2);
+			if (d1 == 1.0 && d3 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+
+			} else if (d1 != 1.0 && d3 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			} else if (d1 == 1.0 && d3 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+
+			} else if (d1 != 1.0 && d3 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			}
 
 			break;
 		case 2:
 
-			e1.add(3);
-			e1.add(4);
-			subElements.add(e1);
+			cp = new double[]{+d2, -d3};
 
-			e2.add(4);
-			e2.add(1);
-			subElements.add(e2);
+			if (d2 == 1.0 && d3 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			} else if (d2 != 1.0 && d3 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			} else if (d2 == 1.0 && d3 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+
+			} else if (d2 != 1.0 && d3 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			}
 
 			break;
 		case 3:
 
-			e1.add(4);
-			e1.add(1);
-			subElements.add(e1);
+			cp = new double[]{+d2, +d4};
 
-			e2.add(1);
-			e2.add(2);
-			subElements.add(e2);
+			if (d2 == 1.0 && d4 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+
+			} else if (d2 != 1.0 && d4 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+
+			} else if (d2 == 1.0 && d4 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+
+			} else if (d2 != 1.0 && d4 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			}
 
 			break;
 		case 4:
 
-			e1.add(1);
-			e1.add(2);
-			subElements.add(e1);
+			cp = new double[]{-d1, +d4};
 
-			e2.add(2);
-			e2.add(3);
-			subElements.add(e2);
+			if (d1 == 1.0 && d4 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+
+			} else if (d1 != 1.0 && d4 == 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+
+			} else if (d1 == 1.0 && d4 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+
+			} else if (d1 != 1.0 && d4 != 1.0) {
+
+				elmsNaturalCoords.add(new double[][]{cp, cp, n1, n2});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n2, n3});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n3, n4});
+				elmsNaturalCoords.add(new double[][]{cp, cp, n4, n1});
+
+			}
 
 			break;
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
 		}
 
-		return subElements;
+		return elmsNaturalCoords;
 
 	}
 
@@ -186,31 +276,17 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
 
-		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
+		ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();
 
-		ArrayList<Integer> boundary1 = new ArrayList<Integer>();
-		boundary1.add(1);
-		boundary1.add(2);
-		eBoundary.add(boundary1);
+		ListIterator<double[][]> elIterator = getSubElementsNodesNaturalCoordinates(n, lb).listIterator();
+		while (elIterator.hasNext()) {
+			double[][] elmNaturalCoords = elIterator.next();
+			oBoundary.add(new double[][]{elmNaturalCoords[2], elmNaturalCoords[3]});
+		}
 
-		ArrayList<Integer> boundary2 = new ArrayList<Integer>();
-		boundary2.add(2);
-		boundary2.add(3);
-		eBoundary.add(boundary2);
-
-		ArrayList<Integer> boundary3 = new ArrayList<Integer>();
-		boundary3.add(3);
-		boundary3.add(4);
-		eBoundary.add(boundary3);
-
-		ArrayList<Integer> boundary4 = new ArrayList<Integer>();
-		boundary4.add(4);
-		boundary4.add(1);
-		eBoundary.add(boundary4);
-
-		return eBoundary;
+		return oBoundary;
 
 	}
 

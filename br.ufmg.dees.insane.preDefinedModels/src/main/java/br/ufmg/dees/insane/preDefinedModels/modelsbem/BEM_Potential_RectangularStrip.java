@@ -135,12 +135,12 @@ public class BEM_Potential_RectangularStrip  extends BEMModelInstance {
     }
 
     @Override
-    public void setModelParticularDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
+    public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
 
         ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
 
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.LAMBDA, 1.0);
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), 1.0, Solver.LAMBDA, 1.0);
+        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, 1.0);
+        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, 1.0);
 
     }
 

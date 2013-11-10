@@ -44,18 +44,18 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 
 	@Override
-	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
+	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		boolean singular = bemElement.containNode(ccp);
+		boolean singular = bemElement.containNodeAsIncidence(ccp);
 
 		if (singular) {
 
 			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 			FundamentalSolution fs = pd.getFundamentalSolution();
 
-			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);			
+			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			
+
 			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});
 			integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] {pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 
@@ -66,26 +66,26 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 
 			IMatrix mTDij = coefficients.get("TD");
 
-			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);			
+			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
 
 		} else {
 
 			BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 			FundamentalSolution fs = pd.getFundamentalSolution();
 
-			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);			
+			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, fs);
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			
+
 			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});
-			
+
 			BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
 
 			IMatrix mTDij = coefficients.get("TD");
 
 			diagPlateTransformation(mTDij, ccp, bemElement, nbnElements);
-			
+
 		}
-		
+
 		return "TD";
 
 	}
@@ -96,21 +96,21 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 	 * @param bemElement A BemElement.
 	 * @param nbnElements A ArrayList with BemElement. */
 	private void diagPlateTransformation(IMatrix mTij, BemNode ccp, BemElement bemElement, ArrayList<BemElement> nbnElements) {
-		
-		int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();		
+
+		int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();
 		BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 		FundamentalSolution fs = pd.getFundamentalSolution();
 
-        IVector vNormal = new IVector(2);        
-        for (int i = 0; i < nbnElements.size(); i++) {
-            vNormal.add(nbnElements.get(i).getNodeNormal(ccp));   
-        }
-        vNormal.scale(1.0 / vNormal.norm());
-        
+		IVector vNormal = new IVector(2);
+		for (int i = 0; i < nbnElements.size(); i++) {
+			vNormal.add(nbnElements.get(i).getNodeNormal(ccp));
+		}
+		vNormal.scale(1.0 / vNormal.norm());
+
 		for (int i = 0; i < bemElement.getIncidence().size(); i++) {
 
-			IMatrix target = new IMatrix(iDoF, iDoF);			
-			mTij.copySubMatrix(0, iDoF * i, iDoF, iDoF, 0, 0, target);			
+			IMatrix target = new IMatrix(iDoF, iDoF);
+			mTij.copySubMatrix(0, iDoF * i, iDoF, iDoF, 0, 0, target);
 			target = ((ReissnerMindlinPlate) fs).transformLocalSystem(target, vNormal);
 
 			setMatrix(mTij, target, 0, iDoF * i);

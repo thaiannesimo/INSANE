@@ -55,7 +55,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 	private BemModel model = new BemModel();
+	private BemProblemDriver problemDriver = new BemProblemDriver();
 	private FundamentalSolution fs = new ReissnerMindlinPlate();
+
+	private AnalysisModel am = new BemPlateReissnerMindlin();
+	private ConstitutiveModel cm = new LinearElasticConstModel();
+	private Material mat = new LinearElasticIsotropic();
+
+	private BemNode cp1 = new BemNode(new IPoint3d(0.5, 1.0));
 
 	/**  */
 	@Override
@@ -69,17 +76,11 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 		BemNode n6 = new BemNode(new IPoint3d(2.5, 5.2)); n6.setLabel("N6"); model.add(n6);
 		BemNode n7 = new BemNode(new IPoint3d(4.5, 5.2)); n7.setLabel("N7"); model.add(n7);
 
-		BemNode cp1 = new BemNode(new IPoint3d(0.5, 1.0)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+		cp1.init(am, mat, cm);
 
-		AnalysisModel am = new BemPlateReissnerMindlin();
-
-		ConstitutiveModel cm = new LinearElasticConstModel();
-
-		Material m = new LinearElasticIsotropic();
-
-		m.setMaterialValues(Material.ELASTICITY, 25000.0);
-		m.setMaterialValues(Material.POISSON, 0.25);
-		m.setMaterialValues("THICKNESS", 0.10);
+		mat.setMaterialValues(Material.ELASTICITY, 25000.0);
+		mat.setMaterialValues(Material.POISSON, 0.25);
+		mat.setMaterialValues("THICKNESS", 0.10);
 
 		BemElement cell1 = new BemElement(); cell1.setLabel("E1"); cell1.addNode(n3); cell1.setInternal(true); model.add(cell1);
 		BemElement cell2 = new BemElement(); cell2.setLabel("E2"); cell2.addNode(n2); cell2.addNode(n3); cell2.setInternal(true); model.add(cell2);
@@ -103,7 +104,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 		e3.setShape(new BL2());
 		e4.setShape(new BL2());
 
-		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -117,7 +117,7 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 		model.setProblemDriver(problemDriver);
 		model.setGlobalAnalysisModel(am);
 		model.add(cm);
-		model.add(m);
+		model.add(mat);
 		model.init();
 
 	}
@@ -127,7 +127,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 	public void testGetUMatrix() throws Exception {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-		BemNode cp;
 		BemElement e;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
@@ -139,10 +138,8 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IMatrix m = coefficients.get("D");
 
@@ -200,7 +197,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 	public void testGetTMatrix() throws Exception {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-		BemNode cp;
 		BemElement e;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
@@ -212,10 +208,8 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IMatrix m = coefficients.get("S");
 
@@ -274,7 +268,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
-		BemNode cp;
 		BemElement e;
 
 		IVector p1Load = new IVector(3);
@@ -289,10 +282,8 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		m = coefficients.get("D3");
 
@@ -312,7 +303,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
-		BemNode cp;
 		BemElement e;
 
 		IVector p2Load = new IVector(6);
@@ -330,10 +320,8 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		m = coefficients.get("D3");
 
@@ -353,7 +341,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
-		BemNode cp;
 		BemElement e;
 
 		IVector p3Load = new IVector(12);
@@ -371,10 +358,8 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		m = coefficients.get("D3");
 
@@ -393,7 +378,6 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 	public void testGetCCountourLoad1() throws Exception {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-		BemNode cp;
 		BemElement e;
 
 		IVector p4Load = new IVector(6);
@@ -407,13 +391,9 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
-		// --------------------------------------------------------
-
 		e = (BemElement) model.getElement("E5");
 
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IVector displacement1 = coefficients.get("Q").mul(p4Load);
 
@@ -421,7 +401,7 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		e = (BemElement) model.getElement("E6");
 
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IVector displacement2 = coefficients.get("Q").mul(p4Load);
 
@@ -429,7 +409,7 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		e = (BemElement) model.getElement("E7");
 
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IVector displacement3 = coefficients.get("Q").mul(p4Load);
 
@@ -437,7 +417,7 @@ public class BemReissnerMindlinIPForcesTest extends TestCase {
 
 		e = (BemElement) model.getElement("E8");
 
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		IVector displacement4 = coefficients.get("Q").mul(p4Load);
 

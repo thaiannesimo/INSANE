@@ -209,7 +209,7 @@ public class BemElement extends ParametricElement {
 	public ArrayList<Double> getElementNodeInternalElementField(ElementNode elmnode) {
 
 		// (* Attention! If the field value is not in the ElementNode map, the same field is searched in the BemNode map.
-		// So mind to erased unwanted fields in the BemNode map. *)
+		// So mind to erase unwanted fields in the BemNode map. *)
 
 		ArrayList<Double> dpv = null;
 		if (elmnode.getElementNodeValues().containsKey(fieldLabel)) {
@@ -503,7 +503,7 @@ public class BemElement extends ParametricElement {
 	 * @param n A node.
 	 * @return A boolean. */
 	public boolean checkIfSingular(BemNode n) {
-		return this.containNode(n);
+		return this.coincidesWithAnIncidence(n);
 	}
 
 	/** Gets the number of equations per node for the current field.
@@ -656,7 +656,7 @@ public class BemElement extends ParametricElement {
 	 * @return A IVector containing the values of the outward normal. */
 	public IVector getNodeNormal(BemNode n) {
 
-		int loc = whichNode(n);
+		int loc = coincidesWithWhichIncidence(n);
 
 		IMatrix nodalnaturalCoords = getShape().getNaturalNodalCoords();
 		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];
@@ -772,7 +772,7 @@ public class BemElement extends ParametricElement {
 	public IVector getDisplacementGradient(BemNode nbn) {
 
 		int iDoF = nbn.getNumberOfDegreesOfFreedom();
-		ElementNode nbnElementNode = getIncidence().get(whichNode(nbn));
+		ElementNode nbnElementNode = getIncidence().get(coincidesWithWhichIncidence(nbn));
 
 		HashMap<String, IMatrix> displacementGradientMatrices = getDisplacementGradientMatrices(nbn);
 		IMatrix mAij = displacementGradientMatrices.get(BemElement.GRADIENT_A);
@@ -807,7 +807,7 @@ public class BemElement extends ParametricElement {
 	public HashMap<String, IMatrix> getDisplacementGradientMatrices(BemNode nbn) {
 
 		int iDoF = nbn.getNumberOfDegreesOfFreedom();
-		int loc = whichNode(nbn);
+		int loc = coincidesWithWhichIncidence(nbn);
 		int iNodesPerElem = getShape().getNumberOfNodes();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) getAnalysisModel();
@@ -871,7 +871,7 @@ public class BemElement extends ParametricElement {
 	 * @return A IVector containing the values of the tractions. */
 	public IVector getNodeTraction(BemNode n) {
 		int iDoF = n.getNumberOfDegreesOfFreedom();
-		int loc = whichNode(n);
+		int loc = coincidesWithWhichIncidence(n);
 		IVector vTractions = new IVector(iDoF);
 		for (int i = 0; i < iDoF; i++) {
 			vTractions.setElement(i, getIncidence().get(loc).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(i));
@@ -1074,64 +1074,64 @@ public class BemElement extends ParametricElement {
 
 	}
 
-//	@Override
-//	public IMatrix getExtrapolatedNodalPointDamageVariables() {
-//
-//		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
-//		IMatrix damageVariables = new IMatrix(numRows, getIncidence().size());
-//		for (int i = 0; i < getIncidence().size(); i++) {
-//			BemNode node = (BemNode) getIncidence().get(i).getNode();
-//			Degeneration dg = node.getDgn();
-//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
-//			for (int j = 0; j < iv.getSize(); j++) {
-//				damageVariables.setElement(j, i, iv.getElement(j));
-//			}
-//		}
-//		return damageVariables;
-//
-//	}
+	//	@Override
+	//	public IMatrix getExtrapolatedNodalPointDamageVariables() {
+	//
+	//		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+	//		IMatrix damageVariables = new IMatrix(numRows, getIncidence().size());
+	//		for (int i = 0; i < getIncidence().size(); i++) {
+	//			BemNode node = (BemNode) getIncidence().get(i).getNode();
+	//			Degeneration dg = node.getDgn();
+	//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+	//			for (int j = 0; j < iv.getSize(); j++) {
+	//				damageVariables.setElement(j, i, iv.getElement(j));
+	//			}
+	//		}
+	//		return damageVariables;
+	//
+	//	}
 
-	@Override
-	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+	//	@Override
+	//	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+	//
+	//		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
+	//		IMatrix values = new IMatrix(numRows, getIncidence().size());
+	//		for (int i = 0; i < getIncidence().size(); i++) {
+	//			BemNode node = (BemNode) getIncidence().get(i).getNode();
+	//			Degeneration dg = node.getDgn();
+	//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+	//			for (int j = 0; j < iv.getSize(); j++) {
+	//				values.setElement(j, i, iv.getElement(j));
+	//			}
+	//		}
+	//		return values;
+	//
+	//	}
 
-		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
-		IMatrix values = new IMatrix(numRows, getIncidence().size());
-		for (int i = 0; i < getIncidence().size(); i++) {
-			BemNode node = (BemNode) getIncidence().get(i).getNode();
-			Degeneration dg = node.getDgn();
-			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
-			for (int j = 0; j < iv.getSize(); j++) {
-				values.setElement(j, i, iv.getElement(j));
-			}
-		}
-		return values;
-
-	}
 
 
-
-	/** Instantiate an array of elements corresponding to the boundaries of this element.
+	/** Instantiate an array of elements corresponding to the outer boundaries of this element.
+	 * @param n The reference incidence.
 	 * @return An array list of elements. */
-	public ArrayList<BemElement> instanciateElementBoundaries() {
+	public ArrayList<BemElement> instanciateOuterElementBoundaries(int n) {
+
+		assert (getShape() instanceof SubElementable);
 
 		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();
 
-		assert (getShape() instanceof SubElementable);
-		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) getShape()).getBoundariesNodesNumbers();
+		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getOuterBoundaryNodesNaturalCoordinates(n + 1, this.getShiftLambda());
+		ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
+		while (elIterator.hasNext()) {
 
-		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
-		while (nodesIterator.hasNext()) {
-
-			ArrayList<Integer> nodes = nodesIterator.next();
+			double[][] elmNaturalCoords = elIterator.next();
 			BemElement be = new BemElement();
 			be.setShape(((SubElementable) getShape()).getBoundaryShape());
 
-			for (int i = 0; i < nodes.size(); i++) {
-				be.addNode(getIncidence().get(nodes.get(i) - 1).getNode());
+			for (int i = 0; i < elmNaturalCoords.length; i++) {
+				be.addNode(new Node(new IPoint3d(getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray())));
 			}
 
 			be.setAnalysisModel(getAnalysisModel());
-			be.init();
 
 			eBoundaries.add(be);
 
@@ -1141,29 +1141,28 @@ public class BemElement extends ParametricElement {
 
 	}
 
-	/** Instantiate an array of sub-elements corresponding to the incidence given.
+	/** Instantiate an array of sub-elements in natural coords corresponding to the incidence given.
 	 * @param n The reference incidence.
-	 * @param coords A IMatrix with the original coordinates (Cartesian or Natural).
 	 * @return An array list of sub-elements. */
-	public ArrayList<BemElement> instanciateSubElements(int n, IMatrix coords) {
+	public ArrayList<BemElement> instanciateSubElements(int n) {
+
+		assert (getShape() instanceof SubElementable);
 
 		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
 
-		assert (getShape() instanceof SubElementable);
-		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) getShape()).getSubElementsNodesNumbers(n + 1);
+		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinates(n + 1, this.getShiftLambda());
+		ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
+		while (elIterator.hasNext()) {
 
-		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
-		while (nodesIterator.hasNext()) {
-
-			ArrayList<Integer> nodes = nodesIterator.next();
+			double[][] elmNaturalCoords = elIterator.next();
 			BemElement be = new BemElement();
 			be.setShape(((SubElementable) getShape()).getSubElementShape());
 
-			for (int i = 0; i < nodes.size(); i++) {
-				be.addNode(new Node(new IPoint3d(coords.getColumn(nodes.get(i) - 1).toDoubleArray())));
+			for (int i = 0; i < elmNaturalCoords.length; i++) {
+				be.addNode(new Node(new IPoint3d(elmNaturalCoords[i])));
 			}
 
-			be.setInternal(isInternal());
+			//be.setInternal(isInternal());
 			be.setAnalysisModel(getAnalysisModel());
 
 			eSubElements.add(be);
@@ -1191,7 +1190,7 @@ public class BemElement extends ParametricElement {
 		if (getFieldLabel() != null) { s += " >> Field label: " + getFieldLabel(); }
 		if (!isInternal()) {
 			for (int i = 0; i < getIncidence().size(); i++) {
-				s += "\n" + getIncidence().get(i).getNode().getLabel();
+				s += "\n     " + getIncidence().get(i).getNode().getLabel();
 				if (getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
 					ArrayList<Boolean> bpv = getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
 					for (int j = 0; j < bpv.size(); j++) {
@@ -1226,11 +1225,51 @@ public class BemElement extends ParametricElement {
 			}
 		}
 		s += "\n";
+		for (int i = 0; i < getIncidence().size(); i++) {
+			s += getIncidence().get(i).getNode().toString();
+		}
 		return s;
 	}
 
 
+	/** Check if the given node coordinates coincides exactly with one of this element incidences'.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean containNodeAsIncidence(BemNode n) {
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.equals(this.getIncidence().get(i).getNode())) {
+				return true;
+			}
+		}
+		return false;
+	}
 
+	/** Check if the given node coordinates coincides with one of this element incidences'.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincidesWithAnIncidence(BemNode n) {
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Get the incidence position of the given node.
+	 * @param n A node.
+	 * @return An int. */
+	public int coincidesWithWhichIncidence(BemNode n) {
+
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
+				return i;
+			}
+		}
+
+		throw new UnsupportedOperationException();
+
+	}
 
 	@Override
 	public void addDegeneration(Degeneration dg) {

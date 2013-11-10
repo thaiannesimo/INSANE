@@ -219,10 +219,10 @@ public class BEM_Reissner_PseudoMushroom_PlateII  extends BEMModelInstance {
     }
 
     @Override
-    public void setModelParticularDiscontinuity(ArrayList<BemMesh> bemMesh) {
+    public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
         ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-        LineMeshing.setEdgeElementsLambdas(edgesGeometryI, Solver.LAMBDA);
+        LineMeshing.setEdgeElementsLambdas(edgesGeometryI, Solver.BOUNDARY_LAMBDA);
 
     }
 

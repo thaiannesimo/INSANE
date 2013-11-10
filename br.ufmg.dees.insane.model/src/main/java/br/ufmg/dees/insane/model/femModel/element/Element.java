@@ -294,37 +294,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Check if the given node is in one of this element ElementNodes.
-	 * 
-	 * @param n A node.
-	 * @return If this element has it in one ElementNode or no.
-	 */
-	public boolean containNode(Node n) {
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			if (n.equals(this.getIncidence().get(i).getNode())) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
-	 * Check in which location the given node is on this element ElementNodes.
-	 * 
-	 * @param n A node.
-	 * @return The location in which the give node is.
-	 */
-	public int whichNode(Node n) {
-		int iNodeLocId = 0;
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			if (n.getPoint().equals(this.getNode(i).getPoint())) {
-				iNodeLocId = i;
-			}
-		}
-		return iNodeLocId;
-	}
-
-	/**
 	 * Adds the specified Node to the incidence.
 	 * 
 	 * @param a The Node to be added to the incidence.
@@ -558,7 +527,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int ndf = 0;
 		while (nds.hasNext()) {
-			Node node = (Node) nds.next();
+			Node node = nds.next();
 			ndf += node.getNumberOfDegreesOfFreedom();
 		}
 		return ndf - this.getNumberOfDegreesOfFreedom();
@@ -945,52 +914,52 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return nodalDualInternalVar;
 	}
 
-//	/**
-//	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
-//	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
-//	 * @param nRow number of values
-//	 * @param nCols number of integration points
-//	 * @param isNormalized indicates if the extrapolated values are normalized
-//	 * @param supValue superior value of normalization
-//	 * @param infValue inferior value of normalization
-//	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
-//	 */
-//	public IMatrix getDIVExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
-//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-//		IMatrix allValues = new IMatrix(nRow, nCols);
-//		for (int i = 0; i < nCols; i++) {
-//			Degeneration dg = (this.getDegenerations().get(i));
-//			coords.add(dg.getRepresentation().getNaturalcoords());
-//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
-//			for (int j = 0; j < iv.getSize(); j++) {
-//				allValues.setElement(j, i, iv.getElement(j));
-//			}
-//		}
-//		
-//		IMatrix values = new IMatrix(nRow, this.incidence.size());
-//		for (int i = 0; i < allValues.getNumRow(); i++) {
-//			ArrayList<Double> a = allValues.getRow(i);
-//			IVector extrapolated = extrapolatesToNodes(coords, a);
-//			if (isNormalized) {
-//				double[] normalizing = new double[extrapolated.getSize()];
-//				for (int cont = 0; cont < extrapolated.getSize(); cont++) {
-//					double value = extrapolated.getElement(cont);
-//					if (value > supValue) {
-//						value = supValue;
-//					}
-//					if (value < infValue) {
-//						value = infValue;
-//					}
-//					normalizing[cont] = value;
-//				}
-//				extrapolated = new IVector(normalizing);
-//			} 
-//			values.setRow(i, extrapolated);
-//		}
-//		
-//		return values;
-//	}
-	
+	//	/**
+	//	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
+	//	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
+	//	 * @param nRow number of values
+	//	 * @param nCols number of integration points
+	//	 * @param isNormalized indicates if the extrapolated values are normalized
+	//	 * @param supValue superior value of normalization
+	//	 * @param infValue inferior value of normalization
+	//	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	//	 */
+	//	public IMatrix getDIVExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+	//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+	//		IMatrix allValues = new IMatrix(nRow, nCols);
+	//		for (int i = 0; i < nCols; i++) {
+	//			Degeneration dg = (this.getDegenerations().get(i));
+	//			coords.add(dg.getRepresentation().getNaturalcoords());
+	//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+	//			for (int j = 0; j < iv.getSize(); j++) {
+	//				allValues.setElement(j, i, iv.getElement(j));
+	//			}
+	//		}
+	//
+	//		IMatrix values = new IMatrix(nRow, this.incidence.size());
+	//		for (int i = 0; i < allValues.getNumRow(); i++) {
+	//			ArrayList<Double> a = allValues.getRow(i);
+	//			IVector extrapolated = extrapolatesToNodes(coords, a);
+	//			if (isNormalized) {
+	//				double[] normalizing = new double[extrapolated.getSize()];
+	//				for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+	//					double value = extrapolated.getElement(cont);
+	//					if (value > supValue) {
+	//						value = supValue;
+	//					}
+	//					if (value < infValue) {
+	//						value = infValue;
+	//					}
+	//					normalizing[cont] = value;
+	//				}
+	//				extrapolated = new IVector(normalizing);
+	//			}
+	//			values.setRow(i, extrapolated);
+	//		}
+	//
+	//		return values;
+	//	}
+
 	/**
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all Extrapolated Internal Variables at each node in one column of output matrix.
 	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
@@ -1012,7 +981,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		
+
 		IMatrix values = new IMatrix(nRow, this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
@@ -1030,50 +999,50 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 					normalizing[cont] = value;
 				}
 				extrapolated = new IVector(normalizing);
-			} 
+			}
 			values.setRow(i, extrapolated);
 		}
-		
+
 		return values;
 	}
 
-//	/**
-//	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This method places all Extrapolated damage Variables at each node in one column of output matrix.
-//	 * 
-//	 * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
-//	 * @throws Exception An Exception can be thrown
-//	 */
-//	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
-//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-//		IMatrix allValues = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.degenerations.size());
-//		for (int i = 0; i < this.degenerations.size(); i++) {
-//			Degeneration dg = this.degenerations.get(i);
-//			coords.add(dg.getRepresentation().getNaturalcoords());
-//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
-//			for (int j = 0; j < iv.getSize(); j++) {
-//				allValues.setElement(j, i, iv.getElement(j));
-//			}
-//		}
-//		IMatrix values = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.incidence.size());
-//		for (int i = 0; i < allValues.getNumRow(); i++) {
-//			ArrayList<Double> a = allValues.getRow(i);
-//			IVector extrapolated = extrapolatesToNodes(coords, a);
-//			double[] normalizing = new double[extrapolated.getSize()];
-//			for (int cont = 0; cont < extrapolated.getSize(); cont++) {
-//				double value = extrapolated.getElement(cont);
-//				if (value > 1.0) {
-//					value = 1.0;
-//				}
-//				if (value < 0.0) {
-//					value = 0.0;
-//				}
-//				normalizing[cont] = value;
-//			}
-//			extrapolated = new IVector(normalizing);
-//			values.setRow(i, extrapolated);
-//		}
-//		return values;
-//	}
+	//	/**
+	//	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This method places all Extrapolated damage Variables at each node in one column of output matrix.
+	//	 *
+	//	 * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
+	//	 * @throws Exception An Exception can be thrown
+	//	 */
+	//	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
+	//		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+	//		IMatrix allValues = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.degenerations.size());
+	//		for (int i = 0; i < this.degenerations.size(); i++) {
+	//			Degeneration dg = this.degenerations.get(i);
+	//			coords.add(dg.getRepresentation().getNaturalcoords());
+	//			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+	//			for (int j = 0; j < iv.getSize(); j++) {
+	//				allValues.setElement(j, i, iv.getElement(j));
+	//			}
+	//		}
+	//		IMatrix values = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.incidence.size());
+	//		for (int i = 0; i < allValues.getNumRow(); i++) {
+	//			ArrayList<Double> a = allValues.getRow(i);
+	//			IVector extrapolated = extrapolatesToNodes(coords, a);
+	//			double[] normalizing = new double[extrapolated.getSize()];
+	//			for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+	//				double value = extrapolated.getElement(cont);
+	//				if (value > 1.0) {
+	//					value = 1.0;
+	//				}
+	//				if (value < 0.0) {
+	//					value = 0.0;
+	//				}
+	//				normalizing[cont] = value;
+	//			}
+	//			extrapolated = new IVector(normalizing);
+	//			values.setRow(i, extrapolated);
+	//		}
+	//		return values;
+	//	}
 
 	/**
 	 * Return the Internal Variables in a provided degeneration.
@@ -1306,15 +1275,15 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * 
 	 */
 	public void setProblemDriver() {
-		if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { 
+		if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
 			// changing	simple shape to enriched shape
 			Shape oldShape = this.getShape(); // store the old shape
 			Shape newShape = new EnrichedShape(); // make the new shape (now the
-													// shape is enriched)
+			// shape is enriched)
 			newShape.setOriginalShape(oldShape); // store the old shape into the
-													// enrichedShape (will be
-													// important to construct
-													// the shapeFuction)
+			// enrichedShape (will be
+			// important to construct
+			// the shapeFuction)
 			this.shape = newShape; // now the shape is enriched too
 		}
 	}
@@ -1400,7 +1369,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.Quadrilateral")) {
 			return new Quadrilateral();
 		}
-		
+
 		if (s.equals("CompositeElement.ReinforcedElement")) {
 			return new ReinforcedElement();
 		}
@@ -1411,9 +1380,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.BarCell")) {
 			return new BarCell();
 		}
-		if (s.equals("ParametricElement.TriangularCell")) {	
+		if (s.equals("ParametricElement.TriangularCell")) {
 			return new TriangularCell();
-		}	
+		}
 		if (s.equals("ParametricElement.Triangular")) {
 			return new Triangular();
 		}
@@ -1508,12 +1477,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
 		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
-															// incidence
+		// incidence
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
+		// making the cell's
+		// support domain
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-																	// iterator
+		// iterator
 
 		// Asks each domain node whether it is inside the influence domain of
 		// cell's incidence nodes
@@ -1541,8 +1510,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 							// seg.getFirstPoint().getY() + "],["+
 							// seg.getSecondPoint().getX() + "," +
 							// seg.getSecondPoint().getY() + "])");
-						}						
-												
+						}
+
 					}
 					if (!intersects) {
 						sn.add(node);

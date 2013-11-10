@@ -65,7 +65,7 @@ public class Weakly1DHuang extends BemIntegrator {
 		int numCol = coefficients.getNumCol();
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
-		int iSingularNode = e.whichNode(cp);
+		int iSingularNode = e.coincidesWithWhichIncidence(cp);
 
 		// (* Region I and Region II: *)
 		for (int region = 0; region < 2; region++) {

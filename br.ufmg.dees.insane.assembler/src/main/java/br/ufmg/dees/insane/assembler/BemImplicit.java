@@ -828,8 +828,8 @@ public class BemImplicit extends BemAssembler {
 			IMatrix mSX = coefficients.get(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL);
 			IMatrix mDN = coefficients.get(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL);
 
-			// (* 'sharenbn' = a boolean which informs if the element being integrated contains the 'nbn' ( = true) or not ( = false). *)
-			boolean sharenbn = element.containNode(nbn);
+			// (* 'sharenbn' = a boolean which informs if the element being integrated contains the 'nbn' ( = true) or not ( = false). as an incidence*)
+			boolean sharenbn = element.containNodeAsIncidence(nbn);
 
 			// (* Allocating second integral equation self-regular formulation boundary coefficients. *)
 			// (* For boundary and internal collocation points. *)
@@ -841,7 +841,7 @@ public class BemImplicit extends BemAssembler {
 				if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 					// >> (* DISPLACEMENT PRESCRIBED. *)
 					for (int t = 0; t < nbnElements.size(); t++) {
-						ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
+						ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).coincidesWithWhichIncidence(nbn));
 						ArrayList<Integer> nbnExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 						for (int i = 0; i < ccpDIVEquations.size(); i++) {
 							mBs.addElement(ccpDIVEquations.get(i) - 1, nbnExpEquations.get(r) - 1, mS.getElement(i, r) / nbnElements.size());
@@ -871,7 +871,7 @@ public class BemImplicit extends BemAssembler {
 			for (int nbes = 0; nbes < auxUkmNbnElements.size(); nbes++) {
 
 				BemElement be = auxUkmNbnElements.get(nbes);
-				ElementNode nearestBoundaryElementNode = be.getIncidence().get(be.whichNode(nbn));
+				ElementNode nearestBoundaryElementNode = be.getIncidence().get(be.coincidesWithWhichIncidence(nbn));
 				ArrayList<Integer> nbnExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 				HashMap<String, IMatrix> displacementGradientMatrices = be.getDisplacementGradientMatrices(nbn);
@@ -979,7 +979,7 @@ public class BemImplicit extends BemAssembler {
 		for (int nbes = 0; nbes < nbnElements.size(); nbes++) {
 
 			BemElement be = nbnElements.get(nbes);
-			ElementNode nearestBoundaryElementNode = be.getIncidence().get(be.whichNode(nbn));
+			ElementNode nearestBoundaryElementNode = be.getIncidence().get(be.coincidesWithWhichIncidence(nbn));
 			ArrayList<Integer> nbnExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 			HashMap<String, IMatrix> displacementGradientMatrices = be.getDisplacementGradientMatrices(nbn);
@@ -1106,7 +1106,7 @@ public class BemImplicit extends BemAssembler {
 
 						if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
 
-							ElementNode ccpElementNode = e.getIncidence().get(e.whichNode(ccp));
+							ElementNode ccpElementNode = e.getIncidence().get(e.coincidesWithWhichIncidence(ccp));
 							ArrayList<Integer> ccpExpEquations = ccpElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 							for (int k = 0; k < ccpExpEquations.size(); k++) {
 								mBs.addElement(ccpDIVEquations.get(i) - 1, ccpExpEquations.get(k) - 1, mCmn.getElement(i, k) / ccpDomainElements.size());
@@ -1154,7 +1154,7 @@ public class BemImplicit extends BemAssembler {
 				double aux = 0.0;
 				if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
 
-				ElementNode cen = cppInternalElements.get(j).getIncidence().get(cppInternalElements.get(j).whichNode(ccp));
+				ElementNode cen = cppInternalElements.get(j).getIncidence().get(cppInternalElements.get(j).coincidesWithWhichIncidence(ccp));
 
 				FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
 				IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());

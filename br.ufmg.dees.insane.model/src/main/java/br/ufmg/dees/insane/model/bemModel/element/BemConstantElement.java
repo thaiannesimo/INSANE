@@ -62,7 +62,7 @@ public class BemConstantElement extends BemElement {
 	@Override
 	public boolean checkIfSingular(BemNode n) {
 
-		if (this.containNode(n)) { return true; }
+		if (this.coincidesWithAnIncidence(n)) { return true; }
 
 		HashMap<String, IPoint3d> limitPoints = getLimitPoints();
 

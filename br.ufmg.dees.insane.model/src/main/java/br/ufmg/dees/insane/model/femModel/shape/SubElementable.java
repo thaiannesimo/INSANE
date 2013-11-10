@@ -30,22 +30,25 @@ import java.util.ArrayList;
 /** An interface for elements that can be divided in subelements and boundaries.
  * @author Filipe Emanuel */
 public interface SubElementable {
-	
+
 	/** Get the shape of the sub-element of a given element.
 	 * @return The shape of the sub-element. */
 	public Shape getSubElementShape();
-	
-	/** Get the array of nodes numbers for the creation of the sub-elements of the shape.
+
+	/** Get an array of nodes natural coordinates for the creation of the sub-elements of the shape.
 	 * @param n The reference incidence.
-	 * @return Array with the nodes numbers. */	
-	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n);
-	
+	 * @param lb The shift parameter.
+	 * @return Array with the nodes numbers. */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb);
+
 	/** Get the shape of the boundary of a given element.
 	 * @return The shape of the boundary. */
 	public Shape getBoundaryShape();
-	
-	/** Get the array of nodes numbers for the creation of the boundary elements of the shape.
+
+	/** Get an array of nodes natural coordinates for the creation of the outer boundary elements of the shape.
+	 * @param n The reference incidence.
+	 * @param lb The shift parameter.
 	 * @return Array with the nodes numbers. */
-	public ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers();
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb);
 
 }

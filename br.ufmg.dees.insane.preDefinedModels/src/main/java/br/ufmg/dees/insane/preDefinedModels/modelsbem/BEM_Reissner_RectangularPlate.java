@@ -185,13 +185,13 @@ public class BEM_Reissner_RectangularPlate  extends BEMModelInstance {
     }
 
     @Override
-    public void setModelParticularDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
+    public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
 
         ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
 
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.LAMBDA, Solver.LAMBDA);
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.LAMBDA);
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.LAMBDA, Solver.LAMBDA, 1.0);
+        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA);
+        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
+        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA, 1.0);
 
     }
 

@@ -61,9 +61,9 @@ public abstract class DiagonalTerms {
 				contributionForDiagonalTermsBoundaryNodes(model, mA, mB, ccp, nbn, bemElement, coefficients, nbnElements);
 			} else {
 				contributionForDiagonalTermsInternalNodes(model, mA, mB, ccp, nbn, bemElement, coefficients, nbnElements);
-			}			
+			}
 		}
-		
+
 	}
 
 	/** Adds the contribution for the matrix diagonal.
@@ -103,7 +103,7 @@ public abstract class DiagonalTerms {
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
 			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 	}
-	
+
 	/** Adds the contribution for the internal displacements evaluation.
 	 * @param model A BemModel.
 	 * @param vInternalDisplacements A IVector.
@@ -117,7 +117,7 @@ public abstract class DiagonalTerms {
 	 * @param nearestBoundaryNode A BemNode.*/
 	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
 	}
-	
+
 	/** Adds the contribution of the free term Cij to the matrix diagonal.
 	 * @param mCuu A IMatrix.
 	 * @param mCup A IMatrix.
@@ -125,16 +125,16 @@ public abstract class DiagonalTerms {
 	 * @param nbnElements An ArrayList with BemElements. */
 	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 	}
-	
+
 	/** Adds the contribution of the infinite domain change (I-) to the matrix diagonal.
 	 * @param model A BemModel.
 	 * @param mCuu A IMatrix.
 	 * @param mCup A IMatrix.
 	 * @param ccp A BemNode.
 	 * @param nbnElements An ArrayList with BemElements. */
-	public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {		
+	public void contributionForBoundaryDiagonalInfiniteDomain(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 	}
-	
+
 	/** Adds the contribution of the matrix diagonal.
 	 * @param mMij A IMatrix.
 	 * @param mCuu A IMatrix.
@@ -143,7 +143,7 @@ public abstract class DiagonalTerms {
 	 * @param nbnElements An ArrayList with BemElements. */
 	public void contributionForBoundaryDiagonal(IMatrix mMij, IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
-		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();		
+		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 		for (int j = 0; j < ccpDoF; j++) {
@@ -157,18 +157,18 @@ public abstract class DiagonalTerms {
 
 					for (int t = 0; t < nbnElements.size(); t++) {
 
-						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
+						int iNodeLocId = nbnElements.get(t).coincidesWithWhichIncidence(ccp);
 						ElementNode cen = nbnElements.get(t).getIncidence().get(iNodeLocId);
-						ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();						
+						ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 						mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, -coefficient);
 
 					}
 
 				} else {
-					
+
 					mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, coefficient);
-					
+
 				}
 			}
 		}

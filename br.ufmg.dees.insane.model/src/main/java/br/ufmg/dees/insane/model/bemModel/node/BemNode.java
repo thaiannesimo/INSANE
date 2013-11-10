@@ -29,12 +29,19 @@ package br.ufmg.dees.insane.model.bemModel.node;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BEM node.
  * @author Filipe Emanuel, Roque Pitangueira
@@ -42,9 +49,14 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public class BemNode extends Node {
 
 	private static final long serialVersionUID = 1L;
+
+	private boolean detached = false;
 	private boolean internal = false;
 	private boolean active = true;
+
 	private Degeneration dgn;
+
+
 
 	/** Constructs a BemNode settings its point and initializing the map.
 	 * @param p The point of this Node. */
@@ -99,6 +111,59 @@ public class BemNode extends Node {
 		this.active = active;
 	}
 
+	/** Set this node as detached from elements (true/false).
+	 *  @param detached The boolean value to be set. */
+	public void setDetached(boolean detached) {
+		this.detached = detached;
+	}
+
+	/** Get if this node is detached from elements.
+	 *  @return This node internal status (true/false). */
+	public boolean isDetached() {
+		return detached;
+	}
+
+	/** Initialize BemNodeDegeneration.
+	 * @param am AnalysisModel.
+	 * @param mat Material.
+	 * @param cm ConstitutiveModel.
+	 */
+	public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
+
+		// node first initialization setting the same material,
+		// constitutive and analysis model on all model nodes.
+		// yet to check alternative ways!!
+
+		if (this.getDgn() == null) {
+
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setOriginalLabel("PrescribedDegeneration");
+			dgn.setMaterial(mat);
+			Representation rep = new Representation(cm, am);
+			rep.init();
+			rep.setCartesianCoords(getPoint());
+			rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+			dgn.setRepresentation(rep);
+
+			setDgn(dgn);
+
+		}
+
+		// Temporary, yet to see a better way to initialize it.
+		if (am.getNumberOfInternalVariables() != 5) {
+			try { getDgn().mountDualInternalVariableVector(new IVector(am.getNumberOfInternalVariables())); } catch (Exception e) { e.printStackTrace(); }
+		}
+
+		// ----------------------------------------
+
+		clearDOFLables();
+		ArrayList<StringPointValues> nodalDOFlabels = am.getDOFLabels(1);
+		StringPointValues newDOFs = new StringPointValues();
+		newDOFs = nodalDOFlabels.get(0);
+		init(newDOFs);
+
+	}
+
 	@Override
 	public void init(PointValues dofLabels) {
 
@@ -120,6 +185,25 @@ public class BemNode extends Node {
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DIVEQUATIONS, divequations);
+
+	}
+
+	/** Check if a node coincides with another.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincides(BemNode n) {
+
+		if ((n == null) || (n.getClass() != this.getClass())) {
+			return false;
+		}
+
+		double tol = 1e-8;
+
+		for (int i = 0; i < this.getCoords().length; i++) {
+			if (Math.abs(this.getCoords()[i] - n.getCoords()[i]) > tol) { return false; }
+		}
+
+		return true;
 
 	}
 

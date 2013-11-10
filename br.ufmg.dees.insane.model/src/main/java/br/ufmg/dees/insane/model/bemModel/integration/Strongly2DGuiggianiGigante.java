@@ -61,7 +61,7 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
 		int numCol = coefficients.getNumCol();
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
-		int iSingularNode = e.whichNode(cp);
+		int iSingularNode = e.coincidesWithWhichIncidence(cp);
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;

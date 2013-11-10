@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -39,67 +40,67 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 /** */
 public abstract class SolutionSelector {
 
-    public static final String STEADY_STATE = "SS";
-    public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
+	public static final String STEADY_STATE = "SS";
+	public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
 
-    /**@param currentNumberOfSteps An int.
-     * @return A Solution. */
-    public static Solution create(int currentNumberOfSteps) {
+	/**@param currentNumberOfSteps An int.
+	 * @return A Solution. */
+	public static Solution create(int currentNumberOfSteps) {
 
-        if (Solver.ANALYSIS.equals(STEADY_STATE)) {
+		if (Solver.ANALYSIS.equals(STEADY_STATE)) {
 
-            if (Solver.METHOD.equals(MethodSelector.FEM)) {
-                SteadyState solution = new SteadyState();
-                return solution;
-            }
+			if (Solver.METHOD.equals(MethodSelector.FEM)) {
+				SteadyState solution = new SteadyState();
+				return solution;
+			}
 
-            if (Solver.METHOD.equals(MethodSelector.BEM)) {
-                BemSteadyState solution = new BemSteadyState();
-                return solution;
-            }
+			if (Solver.METHOD.equals(MethodSelector.BEM)) {
+				BemSteadyState solution = new BemSteadyState();
+				return solution;
+			}
 
-        }
+		}
 
-        if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
 
-            StaticEquilibriumPath solution = new StaticEquilibriumPath();
-            StandardNewtonRaphson step = new StandardNewtonRaphson();
+			StaticEquilibriumPath solution = new StaticEquilibriumPath();
+			StandardNewtonRaphson step = new StandardNewtonRaphson();
 
-            step.setTolerance(Solver.CONVERGENCE_TOLERANCE);
-            step.setConvType((byte) Solver.CONVERGENCE_TYPE);
-            step.setNumMaxIterations(100);
+			step.setTolerance(Solver.CONVERGENCE_TOLERANCE);
+			step.setConvType((byte) Solver.CONVERGENCE_TYPE);
+			step.setNumMaxIterations(100);
 
-            if (Solver.METHOD.equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
-            if (Solver.METHOD.equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
+			if (Solver.METHOD.equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
+			if (Solver.METHOD.equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
 
-            solution.setStep(step);
-            solution.setNumMaxSteps(currentNumberOfSteps);
+			solution.setStep(step);
+			solution.setNumMaxSteps(currentNumberOfSteps);
 
-            return solution;
+			return solution;
 
-        }
+		}
 
-        System.out.print("\n\nUndefined type of solution. \n\n");
-        throw new UnsupportedOperationException();
+		System.out.print("\n\nUndefined type of solution. \n\n");
+		throw new UnsupportedOperationException();
 
-    }
+	}
 
-    /**@param model A BemModel. */
-    public static void changeModelDueToChosenSolution(BemModel model) {
+	/**@param model A BemModel. */
+	public static void changeModelDueToChosenSolution(BemModel model) {
 
-        if (Solver.ANALYSIS.equals(STEADY_STATE)) {
+		if (Solver.ANALYSIS.equals(STEADY_STATE)) {
 
-            // (* Deactivating all automatic generated internal elements.
-            // They are still used to interpolate nodal evaluated
-            // variables during visual post-processing. *)
-            model.deactivateAllInternalElements();
+			// (* Deactivating all automatic generated internal elements.
+			// They are still used to interpolate nodal evaluated
+			// variables during visual post-processing. *)
+			model.deactivateAllInternalElements();
 
-        }
+		}
 
-        if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
-        }
+		if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
+		}
 
-    }
+	}
 
 
 

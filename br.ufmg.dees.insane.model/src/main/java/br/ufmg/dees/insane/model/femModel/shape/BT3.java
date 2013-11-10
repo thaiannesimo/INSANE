@@ -26,12 +26,11 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 /** A class representing a shape function for the SET3 element.
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since April 2013 */
-public class BT3 extends T3 implements SubElementable, Serializable  {
+public class BT3 extends T3 implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
@@ -46,41 +45,10 @@ public class BT3 extends T3 implements SubElementable, Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
-
-		return null;
-
-	}
-
-	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
 		return new BL2();
 	}
 
-	/** {@inheritDoc} */
-	public  ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
-
-		ArrayList<ArrayList<Integer>> eBoundary = new ArrayList<ArrayList<Integer>>();
-
-		ArrayList<Integer> boundary1 = new ArrayList<Integer>();
-		boundary1.add(1);
-		boundary1.add(2);
-		eBoundary.add(boundary1);
-
-		ArrayList<Integer> boundary2 = new ArrayList<Integer>();
-		boundary2.add(2);
-		boundary2.add(3);
-		eBoundary.add(boundary2);
-
-		ArrayList<Integer> boundary3 = new ArrayList<Integer>();
-		boundary3.add(3);
-		boundary3.add(1);
-		eBoundary.add(boundary3);
-
-		return eBoundary;
-
-	}
-	
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 2;

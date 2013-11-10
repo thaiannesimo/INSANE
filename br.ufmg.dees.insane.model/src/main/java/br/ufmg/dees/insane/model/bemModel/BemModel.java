@@ -30,10 +30,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
@@ -54,7 +51,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BEM model.
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
@@ -99,47 +95,12 @@ public class BemModel extends Model implements java.io.Serializable {
 		while (nodesList.hasNext()) {
 
 			BemNode node = (BemNode) nodesList.next();
-
-			AnalysisModel am = getGlobalAnalysisModel();
-			Material mat = getMaterialsList().get(0);
-
-			// node first initialization setting the same material,
-			// constitutive and analysis model on all model nodes.
-			// yet to check alternative ways!!
-
-			if (node.getDgn() == null) {
-
-				PrescribedDegeneration dgn = new PrescribedDegeneration();
-				dgn.setOriginalLabel("PrescribedDegeneration");
-				dgn.setMaterial(getMaterialsList().get(0));
-				Representation rep = new Representation(getConstitutiveModelsList().get(0), am);
-				rep.init();
-				rep.setCartesianCoords(node.getPoint());
-				rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
-				dgn.setRepresentation(rep);
-
-				node.setDgn(dgn);
-
-			}
-
-			// Temporary, yet to see a better way to initialize it.
-			if (am.getNumberOfInternalVariables() != 5) {
-				try { node.getDgn().mountDualInternalVariableVector(new IVector(am.getNumberOfInternalVariables())); } catch (Exception e) { e.printStackTrace(); }
-			}
+			node.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
 
 			// Temporary, yet to see a better way to initialize it.
 			if (getDegenerationsList().size() == 0) {
 				this.add(node.getDgn());
 			}
-
-
-			// ----------------------------------------
-
-			node.clearDOFLables();
-			ArrayList<StringPointValues> nodalDOFlabels = getGlobalAnalysisModel().getDOFLabels(1);
-			StringPointValues newDOFs = new StringPointValues();
-			newDOFs = nodalDOFlabels.get(0);
-			node.init(newDOFs);
 
 		}
 
@@ -224,10 +185,10 @@ public class BemModel extends Model implements java.io.Serializable {
 
 				if (d1 != 1.0 || d2 != 1.0 || d3 != 1.0 || d4 != 1.0) {
 
-					BemNode newIncidence0 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, -d3}).toDoubleArray()));
-					BemNode newIncidence1 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, -d3}).toDoubleArray()));
-					BemNode newIncidence2 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, +d4}).toDoubleArray()));
-					BemNode newIncidence3 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, +d4}).toDoubleArray()));
+					BemNode newIncidence0 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, -d3}).toDoubleArray())); newIncidence0.setInternal(true);
+					BemNode newIncidence1 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, -d3}).toDoubleArray())); newIncidence1.setInternal(true);
+					BemNode newIncidence2 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, +d4}).toDoubleArray())); newIncidence2.setInternal(true);
+					BemNode newIncidence3 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, +d4}).toDoubleArray())); newIncidence3.setInternal(true);
 
 					if (d1 != 1.0 || d3 != 1.0) {
 						newIncidence0.setLabel(be.getIncidence().get(0).getNode().getLabel() + be.getLabel());
@@ -261,15 +222,15 @@ public class BemModel extends Model implements java.io.Serializable {
 
 				if (d1 != 1.0 || d2 != 1.0 || d3 != 1.0 || d4 != 1.0) {
 
-					BemNode newIncidence0 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, -d3}).toDoubleArray()));
-					BemNode newIncidence1 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, -d3}).toDoubleArray()));
-					BemNode newIncidence2 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, +d4}).toDoubleArray()));
-					BemNode newIncidence3 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, +d4}).toDoubleArray()));
+					BemNode newIncidence0 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, -d3}).toDoubleArray())); newIncidence0.setInternal(true);
+					BemNode newIncidence1 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, -d3}).toDoubleArray())); newIncidence1.setInternal(true);
+					BemNode newIncidence2 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, +d4}).toDoubleArray())); newIncidence2.setInternal(true);
+					BemNode newIncidence3 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, +d4}).toDoubleArray())); newIncidence3.setInternal(true);
 
-					BemNode newIncidence4 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{0, -d3}).toDoubleArray()));
-					BemNode newIncidence5 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, 0}).toDoubleArray()));
-					BemNode newIncidence6 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{0, +d4}).toDoubleArray()));
-					BemNode newIncidence7 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, 0}).toDoubleArray()));
+					BemNode newIncidence4 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{0, -d3}).toDoubleArray())); newIncidence4.setInternal(true);
+					BemNode newIncidence5 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{+d2, 0}).toDoubleArray())); newIncidence5.setInternal(true);
+					BemNode newIncidence6 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{0, +d4}).toDoubleArray())); newIncidence6.setInternal(true);
+					BemNode newIncidence7 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{-d1, 0}).toDoubleArray())); newIncidence7.setInternal(true);
 
 					if (d1 != 1.0 || d3 != 1.0) {
 						newIncidence0.setLabel(be.getIncidence().get(0).getNode().getLabel() + be.getLabel());
@@ -324,29 +285,30 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		addBoundaryElementsIncidencesAsModelNodes();
 
-		removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions();
+		removeNodesWithoutElementsAndUpdateAllBoundaryConditions();
 
 	}
 
 	/** Checks and removes nodes which don't belong to any element. */
-	public void removeNodesWithoutBoundaryElementsAndUpdateAllBoundaryConditions() {
+	public void removeNodesWithoutElementsAndUpdateAllBoundaryConditions() {
 
 		ListIterator<Node> nodesList = getNodesList().listIterator();
 		while (nodesList.hasNext()) {
 			BemNode node = (BemNode) nodesList.next();
-			if (!node.isInternal()) {
-				ArrayList<BemElement> nodeElements = getNodeBoundaryElements(node);
+			if (!node.isDetached()) {
+				ArrayList<BemElement> nodeElements = getNodeElements(node);
 				if (nodeElements.size() == 0) { nodesList.remove(); }
 				if (nodeElements.size() == 1) {
 					BemElement be = nodeElements.get(0);
-					int loc = be.whichNode(node);
+					int loc = be.coincidesWithWhichIncidence(node);
 					if (be.getShape() instanceof BL1 || be.getShape() instanceof BL2 || be.getShape() instanceof BL3) {
 						if (loc != 2) {
-							setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.whichNode(node)));
+							setBoundaryConditionForNewDiscontinuousNode(be.getIncidence().get(be.coincidesWithWhichIncidence(node)));
 						}
 					}
 				}
 			}
+
 		}
 	}
 
@@ -484,7 +446,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
 
-			if (e.containNode(node)) {
+			if (e.containNodeAsIncidence(node)) {
 				ne.add(e);
 			}
 
@@ -503,7 +465,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
-			if (!e.isInternal() && e.containNode(node)) {
+			if (!e.isInternal() && e.containNodeAsIncidence(node)) {
 				nbe.add(e);
 			}
 		}
@@ -521,7 +483,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
 
-			if (e.isInternal() && e.containNode(node)) {
+			if (e.isInternal() && e.containNodeAsIncidence(node)) {
 				nie.add(e);
 			} else
 				if (e instanceof BemConstantElement && e.isInternal() && ((BemConstantElement) e).checkIfSingular(node)) {
@@ -542,7 +504,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
-			if (e.isInternal() && !e.isActive() && e.containNode(node)) {
+			if (e.isInternal() && !e.isActive() && e.containNodeAsIncidence(node)) {
 				niie.add(e);
 			}
 		}

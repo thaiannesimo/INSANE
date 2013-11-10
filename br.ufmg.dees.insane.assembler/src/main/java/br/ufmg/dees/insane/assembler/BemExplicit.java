@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing an explicit assembler for a getModel(). Assemble fisrt BIE as:
+/** A class representing an explicit assembler for a getModel(). Assemble first BIE as:
 	 <p> |  Cuu  |  Cup  | |Xu|   |--|
 	 <p> |-------|-------| |--| = |--|
 	 <p> |  ---  |  ---  | |Xp|   |--|
@@ -477,7 +477,7 @@ public class BemExplicit extends BemAssembler {
 						double aux = 0.0;
 						if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
 
-						ElementNode elmNode = e.getIncidence().get(e.whichNode(ccp));
+						ElementNode elmNode = e.getIncidence().get(e.coincidesWithWhichIncidence(ccp));
 						ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
 
 						if (dpv != null) {
@@ -576,7 +576,7 @@ public class BemExplicit extends BemAssembler {
 						for (int en = 0; en < nbnElements.size(); en++) {
 							String eLabel = nbnElements.get(en).getLabel();
 
-							ArrayList<Double> dpv = e.getElementNodeInternalElementField(e.getIncidence().get(e.whichNode(ccp)));
+							ArrayList<Double> dpv = e.getElementNodeInternalElementField(e.getIncidence().get(e.coincidesWithWhichIncidence(ccp)));
 							IMatrix mCmn = e.getInternalElementContributionToRecoveryDueToInitialFieldTerms(ccp, boundaryNormal.get(eLabel));
 
 							// ------------------------------------------

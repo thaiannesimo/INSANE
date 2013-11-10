@@ -53,8 +53,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class BemReissnerMindlinTestII extends TestCase {
 
 	private BemModel model = new BemModel();
+	private BemProblemDriver problemDriver = new BemProblemDriver();
 	private FundamentalSolution fs = new ReissnerMindlinPlate();
+
 	private AnalysisModel am = new BemPlateReissnerMindlin();
+	private ConstitutiveModel cm = new LinearElasticConstModel();
+	private Material mat = new LinearElasticIsotropic();
+
+	private BemNode cp1 = new BemNode(new IPoint3d(10.0, -6.4));
+	private BemNode cp2 = new BemNode(new IPoint3d(10.0, +9.6));
+	private BemNode cp3 = new BemNode(new IPoint3d(1.50, +5.9));
 
 	/**  */
 	@Override
@@ -64,16 +72,13 @@ public class BemReissnerMindlinTestII extends TestCase {
 		BemNode n2 = new BemNode(new IPoint3d(13.0, 5.4)); n2.setLabel("N2"); model.add(n2);
 		BemNode n3 = new BemNode(new IPoint3d(10.0, 6.4)); n3.setLabel("N3"); model.add(n3);
 
-		BemNode cp1 = new BemNode(new IPoint3d(10.0, -6.4)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
-		BemNode cp2 = new BemNode(new IPoint3d(10.0, 9.6)); cp2.setLabel("CP2"); cp2.setInternal(true); model.add(cp2);
-		BemNode cp3 = new BemNode(new IPoint3d(1.5, 5.9)); cp3.setLabel("CP3"); cp3.setInternal(true); model.add(cp3);
+		cp1.init(am, mat, cm);
+		cp2.init(am, mat, cm);
+		cp3.init(am, mat, cm);
 
-		ConstitutiveModel cm = new LinearElasticConstModel();
-		Material m = new LinearElasticIsotropic();
-
-		m.setMaterialValues(Material.ELASTICITY, 25000.0);
-		m.setMaterialValues(Material.POISSON, 0.25);
-		m.setMaterialValues("THICKNESS", 0.10);
+		mat.setMaterialValues(Material.ELASTICITY, 25000.0);
+		mat.setMaterialValues(Material.POISSON, 0.25);
+		mat.setMaterialValues("THICKNESS", 0.10);
 
 		Shape bl3 = new BL3();
 		Shape bl2 = new BL2();
@@ -84,7 +89,6 @@ public class BemReissnerMindlinTestII extends TestCase {
 		eq1.setShape(bl3);
 		el1.setShape(bl2);
 
-		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -97,7 +101,7 @@ public class BemReissnerMindlinTestII extends TestCase {
 		model.setProblemDriver(problemDriver);
 		model.setGlobalAnalysisModel(am);
 		model.add(cm);
-		model.add(m);
+		model.add(mat);
 		model.add(bl3);
 		model.add(bl2);
 		model.init();
@@ -111,7 +115,6 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
-		BemNode cp;
 		BemElement e;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
@@ -124,10 +127,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 5, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 5, fs);
 
 		m = coefficients.get("U");
 
@@ -177,10 +178,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP2");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp2, 8, fs);
 
 		m = coefficients.get("U");
 
@@ -230,10 +229,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP3");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 6, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp3, 6, fs);
 
 		m = coefficients.get("U");
 
@@ -293,7 +290,6 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 		IMatrix m;
-		BemNode cp;
 		BemElement e;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
@@ -306,10 +302,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP1");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 10, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
 		m = coefficients.get("U");
 
@@ -377,10 +371,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP2");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 20, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp2, 20, fs);
 
 		m = coefficients.get("U");
 
@@ -448,10 +440,8 @@ public class BemReissnerMindlinTestII extends TestCase {
 
 		// --------------------------------------------------------
 
-		cp = (BemNode) model.getNode("CP3");
-
 		coefficients.clear();
-		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 12, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp3, 12, fs);
 
 		m = coefficients.get("U");
 

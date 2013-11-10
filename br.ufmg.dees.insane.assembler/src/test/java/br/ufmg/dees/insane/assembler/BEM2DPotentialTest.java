@@ -99,11 +99,11 @@ public class BEM2DPotentialTest extends TestCase {
 		BemNode n11 = new BemNode(new IPoint3d(0.0, 10.0)); n11.setLabel("N11"); n11.setNodeValues(Node.RESTRAINTS, bpvtrue); model.add(n11);
 		BemNode n12 = new BemNode(new IPoint3d(0.0, 5.0)); n12.setLabel("N12"); n12.setNodeValues(Node.RESTRAINTS, bpvtrue); model.add(n12);
 
-		BemNode ni1 = new BemNode(new IPoint3d(4.0, 4.0)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
-		BemNode ni2 = new BemNode(new IPoint3d(4.5, 4.5)); ni2.setLabel("Ni2"); ni2.setInternal(true); model.add(ni2);
-		BemNode ni3 = new BemNode(new IPoint3d(4.9, 4.9)); ni3.setLabel("Ni3"); ni3.setInternal(true); model.add(ni3);
-		BemNode ni4 = new BemNode(new IPoint3d(4.999, 4.999)); ni4.setLabel("Ni4"); ni4.setInternal(true); model.add(ni4);
-		BemNode ni5 = new BemNode(new IPoint3d(5.0, 5.0)); ni5.setLabel("Ni5"); ni5.setInternal(true); model.add(ni5);
+		BemNode ni1 = new BemNode(new IPoint3d(4.000, 4.000)); ni1.setLabel("Ni1"); ni1.setInternal(true); ni1.setDetached(true); model.add(ni1);
+		BemNode ni2 = new BemNode(new IPoint3d(4.500, 4.500)); ni2.setLabel("Ni2"); ni2.setInternal(true); ni2.setDetached(true); model.add(ni2);
+		BemNode ni3 = new BemNode(new IPoint3d(4.900, 4.900)); ni3.setLabel("Ni3"); ni3.setInternal(true); ni3.setDetached(true); model.add(ni3);
+		BemNode ni4 = new BemNode(new IPoint3d(4.999, 4.999)); ni4.setLabel("Ni4"); ni4.setInternal(true); ni4.setDetached(true); model.add(ni4);
+		BemNode ni5 = new BemNode(new IPoint3d(5.000, 5.000)); ni5.setLabel("Ni5"); ni5.setInternal(true); ni5.setDetached(true); model.add(ni5);
 
 		// ------------------------------------
 
