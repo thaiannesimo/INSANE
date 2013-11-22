@@ -991,6 +991,9 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(GFemPlaneStress.class.getSimpleName())) {
 			return new GFemPlaneStress();
 		}
+		if (s.equals(GFemReissnerMindlinPlate.class.getSimpleName())) {
+			return new GFemReissnerMindlinPlate();
+		}		
 		if (s.equals(GFemSolid.class.getSimpleName())) {
 			return new GFemSolid();
 		}
