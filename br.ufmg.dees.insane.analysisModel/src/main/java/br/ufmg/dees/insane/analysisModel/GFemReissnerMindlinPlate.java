@@ -125,7 +125,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
 		IMatrix matrixN = new IMatrix(3, (3 * nDoF));
 		for (int i = 0; i < nDoF; i++) {
 			for (int j = 0; j < 3; j++) {
-				matrixN.setElement(j, (3 * i) + j, (n.getElement(0,i) ) ) ; 
+				matrixN.setElement(j, (3 * i) + j, (n.getElement(0, i)));
 			}
 		}
 		return matrixN;

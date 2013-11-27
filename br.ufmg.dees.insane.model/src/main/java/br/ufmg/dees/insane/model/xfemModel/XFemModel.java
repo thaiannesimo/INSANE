@@ -47,12 +47,12 @@ import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 
 /**
  * @author Kelson Wolff
- *
+ * 
  */
-public class XFemModel extends FemModel { 
-	
+public class XFemModel extends FemModel {
+
 	private static final long serialVersionUID = 1L;
-	
+
 	private PhenomenaDetector phd;
 	private List<GeometryEntity> geoEntityList = new ArrayList<GeometryEntity>();
 	private GeometryDescription geoDescription;
@@ -89,24 +89,28 @@ public class XFemModel extends FemModel {
 	/**
 	 * @param enrichmentFunctionList The enrichmentFunctionList to set.
 	 */
-	public void setEnrichmentFunctionList(
-			List<EnrichmentFunction> enrichmentFunctionList) {
+	public void setEnrichmentFunctionList(List<EnrichmentFunction> enrichmentFunctionList) {
 		this.enrichmentFunctionList = enrichmentFunctionList;
 	}
-	
+
 	/**
 	 * @param enrichFunction The EnrichmentFunction to set.
 	 */
 	public void setEnrichmentFunction(EnrichmentFunction enrichFunction) {
-		if(!this.enrichmentFunctionList.contains(enrichFunction))
+		if (!this.enrichmentFunctionList.contains(enrichFunction)) {
 			this.enrichmentFunctionList.add(enrichFunction);
+		}
 	}
-	
-	public EnrichmentFunction getEnrichmentFunctionLabel(String label){
+
+	/**
+	 * @param label label
+	 * @return EnrichmentFunction
+	 */
+	public EnrichmentFunction getEnrichmentFunctionLabel(String label) {
 		ListIterator<EnrichmentFunction> enrFns = this.getEnrichmentFunctionList().listIterator();
-		while(enrFns.hasNext()){
+		while (enrFns.hasNext()) {
 			EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
-			if(enrFn.getLabel().equals(label)){
+			if (enrFn.getLabel().equals(label)) {
 				return (enrFn);
 			}
 		}
@@ -119,12 +123,12 @@ public class XFemModel extends FemModel {
 	public GeometryDescription getGeoDescription() {
 		return geoDescription;
 	}
-	
+
 	/**
 	 * 
-	 * @return
+	 * @return description
 	 */
-	public String getGeoDescriptionName(){
+	public String getGeoDescriptionName() {
 		return this.getGeoDescription().getClass().getSimpleName();
 	}
 
@@ -163,16 +167,20 @@ public class XFemModel extends FemModel {
 		this.incrementLaw = incrementLaw;
 	}
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.model.femModel.Model#update()
-     */
-    public void update() throws Exception {
-    	if(this.nStep == 0)
-    		super.update(); 
-    	else
-        	this.solveFractureMechanicsProblem();
-    	this.nStep++;
-    }
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see br.ufmg.dees.insane.model.femModel.Model#update()
+	 */
+	/** {@inheritDoc} */
+	public void update() throws Exception {
+		if (this.nStep == 0) {
+			super.update();
+		} else {
+			this.solveFractureMechanicsProblem();
+		}
+		this.nStep++;
+	}
 
 	/**
 	 * @return Returns the phd.
@@ -181,14 +189,13 @@ public class XFemModel extends FemModel {
 		return phd;
 	}
 
-
 	/**
 	 * @param phd The phd to set.
 	 */
 	public void setPhd(PhenomenaDetector phd) {
 		this.phd = phd;
 	}
-	
+
 	/**
 	 * @return Returns the enrichmentItemList.
 	 */
@@ -202,197 +209,206 @@ public class XFemModel extends FemModel {
 	public void setEnrichmentItemList(List<EnrichmentItem> enrichmentItemList) {
 		this.enrichmentItemList = enrichmentItemList;
 	}
-	
+
 	/**
 	 * 
-	 * @param enrItem
+	 * @param enrItem enrItem
 	 */
-	public void setEnrichmentItem(EnrichmentItem enrItem){
+	public void setEnrichmentItem(EnrichmentItem enrItem) {
 		this.enrichmentItemList.add(enrItem);
 	}
 
 	/**
 	 * 
-	 * @param n
-	 * @return
+	 * @param n n
+	 * @return EnrichmentItem
 	 */
-	public EnrichmentItem getEnrichmentItem(int n){
+	public EnrichmentItem getEnrichmentItem(int n) {
 		return this.enrichmentItemList.get(n);
 	}
-	
+
 	/**
 	 * 
-	 * @param label
-	 * @return
+	 * @param label label
+	 * @return EnrichmentItem
 	 */
-	public EnrichmentItem getEnrichmentItem(String label){
+	public EnrichmentItem getEnrichmentItem(String label) {
 		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-		while(enrItems.hasNext()){
+		while (enrItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-			if(enrItem.getLabel().equals(label))
+			if (enrItem.getLabel().equals(label)) {
 				return enrItem;
+			}
 		}
 		return null;
 	}
-	
+
 	/**
 	 * 
-	 * @param n
-	 * @return
+	 * @param n n
+	 * @return EnrichmentFunction
 	 */
-	public EnrichmentFunction getEnrichmentFunction(int n){
+	public EnrichmentFunction getEnrichmentFunction(int n) {
 		return this.enrichmentFunctionList.get(n);
 	}
-	
+
 	/**
 	 * 
-	 * @param n
-	 * @return
+	 * @param n n
+	 * @return GeometryEntity
 	 */
-	public GeometryEntity getGeoEntity(int n){
+	public GeometryEntity getGeoEntity(int n) {
 		return this.geoEntityList.get(n);
 	}
-	
+
 	/**
 	 * 
-	 * @param label
-	 * @return
+	 * @param label label
+	 * @return GeometryEntity
 	 */
-	public GeometryEntity getGeoEntity(String label){
+	public GeometryEntity getGeoEntity(String label) {
 		ListIterator<GeometryEntity> geoEntities = this.getGeoEntityList().listIterator();
-		while(geoEntities.hasNext()){
+		while (geoEntities.hasNext()) {
 			GeometryEntity geoEnt = (GeometryEntity) geoEntities.next();
-			if(geoEnt.getLabel().equals(label))
-				return(geoEnt);
+			if (geoEnt.getLabel().equals(label)) {
+				return (geoEnt);
+			}
 		}
 		return null;
 	}
-	
+
 	/**
 	 * 
-	 * @param geoEntity
+	 * @param geoEntity geoEntity
 	 */
-	public void setGeoEntity(GeometryEntity geoEntity){
+	public void setGeoEntity(GeometryEntity geoEntity) {
 		this.geoEntityList.add(geoEntity);
 	}
-	
+
 	/**
-	 * Key method for fracture problem computation. Shoots the methods
-	 * for crack localization inside mesh, enrichment of elements splited
-	 * by line crack and crack propagation control.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
+	 * Key method for fracture problem computation. Shoots the methods for crack
+	 * localization inside mesh, enrichment of elements splited by line crack
+	 * and crack propagation control.
+	 * 
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
-	public void solveFractureMechanicsProblem() throws Exception{
-		if(this.nStep == 1){
+	public void solveFractureMechanicsProblem() throws Exception {
+		if (this.nStep == 1) {
 			this.treatMeshGeoInteractionPhase1();
 			this.treatMeshGeoInteractionPhase2();
 			this.treatEnrichment();
-//			this.resolveConflictsInEnrichment();
+			// this.resolveConflictsInEnrichment();
 			this.resolveLinearDependencyForEnrichment();
 		}
 		this.terminate();
 	}
-	
+
 	/**
-	 * This method find elements interacting with crack interiors,
-	 * not with crack tips.
-	 * @throws Exception 
+	 * This method find elements interacting with crack interiors, not with
+	 * crack tips.
+	 * 
+	 * @throws Exception e
 	 */
-	public void treatMeshGeoInteractionPhase1() throws Exception{
+	public void treatMeshGeoInteractionPhase1() throws Exception {
 		ListIterator<Element> elms = this.getElementsList().listIterator();
-		while(elms.hasNext()){
+		while (elms.hasNext()) {
 			XFEMElement e = (XFEMElement) elms.next();
 			e.treatGeoMeshInteraction(this.getEnrichmentItemList(), this);
 		}
 	}
-	
+
 	/**
 	 * This method find out elements interacted with the discontinuities.
 	 */
-	public void treatMeshGeoInteractionPhase2(){
+	public void treatMeshGeoInteractionPhase2() {
 		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-		while(enrItems.hasNext()){
+		while (enrItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-			if(enrItem instanceof CrackInterior){
+			if (enrItem instanceof CrackInterior) {
 				CrackInterior crackInt = (CrackInterior) enrItem;
 				crackInt.treatMeshGeoInteractionForMyTips();
-			}	
+			}
 		}
 	}
-	
+
 	/**
-	 * Sets enriched nodes after doing the
-	 * mesh-geo interaction
+	 * Sets enriched nodes after doing the mesh-geo interaction.
 	 */
-	public void treatEnrichment(){
+	public void treatEnrichment() {
 		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-		while(enrItems.hasNext()){
+		while (enrItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
 			enrItem.treatEnrichment(this);
 		}
 	}
-	
+
 	/**
 	 * 
 	 *
 	 */
-	public void resolveConflictsInEnrichment(){
-		
+	public void resolveConflictsInEnrichment() {
+
 	}
-	
+
 	/**
 	 * 
 	 *
 	 */
-	public void resolveLinearDependencyForEnrichment(){
-//		Remove node in H(x) enriched node list if this node is not satisfied
-//		area inclusion criterion. See Daux et al. 2000 for details.
+	public void resolveLinearDependencyForEnrichment() {
+		// Remove node in H(x) enriched node list if this node is not satisfied
+		// area inclusion criterion. See Daux et al. 2000 for details.
 
 		ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-		while(enrItems.hasNext()){
+		while (enrItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-			enrItem.resolveLinearDependency(this); 
+			enrItem.resolveLinearDependency(this);
 		}
 
 	}
-	
+
 	/**
-	 * Verifies the conditional test for crack propagation. If the
-	 * result is true, crack is allowed to propagate and the enrichment
-	 * item accomplish its enrichment update method.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
+	 * Verifies the conditional test for crack propagation. If the result is
+	 * true, crack is allowed to propagate and the enrichment item accomplish
+	 * its enrichment update method.
+	 * 
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
-	public void terminate() throws Exception{		
+	public void terminate() throws Exception {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
-		while(elements.hasNext()){
+		while (elements.hasNext()) {
 			XFEMElement element = (XFEMElement) elements.next();
 			element.reinitializeStateOfElement();
 		}
-		
-		if(this.crackPropagation instanceof CohesiveCrackPropagation){
 
-			CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation)this.getCrackPropagation();
+		if (this.crackPropagation instanceof CohesiveCrackPropagation) {
+
+			CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation) this.getCrackPropagation();
 
 			XFEMElement currentTipElm = null;
 			ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-			while(enrItems.hasNext()){
+			while (enrItems.hasNext()) {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-				if(enrItem instanceof CrackTip){
+				if (enrItem instanceof CrackTip) {
 					boolean propagation = true;
-					while(propagation == true){
-						int lastIndex = ((CrackTip)enrItem).getInteractedElements().size() - 1;
-						currentTipElm = ((CrackTip)enrItem).getInteractedElements().get(lastIndex);	
-						// Conditional test for crack propagation. If test result is true, the neighbor element reached 
-						// tensile strength and the crack is allowed to propagate.
-						if(crackPropagation.verifyPhenomenonOccurrence(currentTipElm) == true && ((CrackTip)enrItem).isOnBoundaryMesh() == false){
-							((CrackTip)enrItem).updateMyGeometry(this);
+					while (propagation) {
+						int lastIndex = ((CrackTip) enrItem).getInteractedElements().size() - 1;
+						currentTipElm = ((CrackTip) enrItem).getInteractedElements().get(lastIndex);
+						// Conditional test for crack propagation. If test
+						// result is true, the neighbor element reached
+						// tensile strength and the crack is allowed to
+						// propagate.
+						if (crackPropagation.verifyPhenomenonOccurrence(currentTipElm) && ((CrackTip) enrItem).isOnBoundaryMesh()) {
+							((CrackTip) enrItem).updateMyGeometry(this);
 							currentTipElm.reinitializeStateOfElement();
-							if(((CrackTip)enrItem).isOnBoundaryMesh() == true)
+							if (((CrackTip) enrItem).isOnBoundaryMesh()) {
 								propagation = false;
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-							//==>
+							}
+							// //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+							// ==>
 							System.out.println();
 							System.out.println("CRACK TIP COORDINATES");
 							double xT = 0.0;
@@ -400,105 +416,107 @@ public class XFemModel extends FemModel {
 							double xS = 0.0;
 							double yS = 0.0;
 							ListIterator<EnrichmentItem> enrIts = this.getEnrichmentItemList().listIterator();
-							while(enrIts.hasNext()){
+							while (enrIts.hasNext()) {
 								EnrichmentItem enrIt = (EnrichmentItem) enrIts.next();
-								if(enrIt instanceof CrackTip){
-									int index = ((CrackTip)enrIt).getTip().getMyParent().getSegmentList().size() - 1;
-									xT = ((CrackTip)enrIt).getTip().getCoordinates(0);
-									yT = ((CrackTip)enrIt).getTip().getCoordinates(1);
-									xS = ((CrackTip)enrIt).getTip().getMyParent().getSegmentList().get(index).getSecondPoint().getX();
-									yS = ((CrackTip)enrIt).getTip().getMyParent().getSegmentList().get(index).getSecondPoint().getY();
+								if (enrIt instanceof CrackTip) {
+									int index = ((CrackTip) enrIt).getTip().getMyParent().getSegmentList().size() - 1;
+									xT = ((CrackTip) enrIt).getTip().getCoordinates(0);
+									yT = ((CrackTip) enrIt).getTip().getCoordinates(1);
+									xS = ((CrackTip) enrIt).getTip().getMyParent().getSegmentList().get(index).getSecondPoint().getX();
+									yS = ((CrackTip) enrIt).getTip().getMyParent().getSegmentList().get(index).getSecondPoint().getY();
 								}
 							}
 							System.out.print("TIP COORDINATES  ==>  ");
-							System.out.println("x = "+xT+"  "+"y = "+yT);
+							System.out.println("x = " + xT + "  " + "y = " + yT);
 							System.out.print("SEG COORDINATES  ==>  ");
-							System.out.println("x = "+xS+"  "+"y = "+yS);
+							System.out.println("x = " + xS + "  " + "y = " + yS);
 							System.out.println();
-							//<==
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-						}	
-						else
+							// <==
+							// ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+						} else {
 							propagation = false;
-						if(((CrackTip)enrItem).isOnBoundaryMesh() == true && propagation == true){
-							((CrackTip)enrItem).updateMyGeometry(this);
+						}
+						if (((CrackTip) enrItem).isOnBoundaryMesh() && propagation) {
+							((CrackTip) enrItem).updateMyGeometry(this);
 							currentTipElm.update();
 							currentTipElm.reinitializeStateOfElement();
 							propagation = false;
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////
-							//==>
+							// /////////////////////////////////////////////////////////////////////////////////////////////////////////////
+							// ==>
 							System.out.println();
 							System.out.println("THE CRACK IS ON BOUNDARY MESH");
-							//<==
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+							// <==
+							// /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 						}
 					}
-				}	
-			}	 
-		}
-		else{
+				}
+			}
+		} else {
 			// Compute Stress Intensity Factor... and
-			
+
 			// ...Update Enrichment
 			ListIterator<EnrichmentItem> enrItems = this.getEnrichmentItemList().listIterator();
-			while(enrItems.hasNext()){
+			while (enrItems.hasNext()) {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
 				enrItem.updateEnrichment(this);
 			}
 		}
-//////////////////////////////////////////////////////////////////////////////////////////////////	
-		if(!this.getEnrichedNodesList().isEmpty()){
+		// ////////////////////////////////////////////////////////////////////////////////////////////////
+		if (!this.getEnrichedNodesList().isEmpty()) {
 			System.out.println();
 			System.out.println("ENRICHED NODES LIST");
 			ListIterator<XFEMElementNode> nds = this.getEnrichedNodesList().listIterator();
-			while(nds.hasNext()){
+			while (nds.hasNext()) {
 				XFEMElementNode nd = (XFEMElementNode) nds.next();
-				System.out.print(" "+nd.getNode().getLabel());
+				System.out.print(" " + nd.getNode().getLabel());
 			}
 			System.out.println();
-			
+
 			System.out.println("ENRICHED ELEMENT LIST");
 			ListIterator<Element> elms = this.getElementsList().listIterator();
-			while(elms.hasNext()){
+			while (elms.hasNext()) {
 				XFEMElement el = (XFEMElement) elms.next();
-				if(el.isEnriched())
-					System.out.print(" "+el.getLabel());
+				if (el.isEnriched()) {
+					System.out.print(" " + el.getLabel());
+				}
 			}
 			System.out.println();
-			
+
 			System.out.println("OMEGA + ELEMENT LIST");
 			elms = this.getElementsList().listIterator();
-			while(elms.hasNext()){
+			while (elms.hasNext()) {
 				XFEMElement el = (XFEMElement) elms.next();
-				if(el.isOmegaPositive())
-					System.out.print(" "+el.getLabel());
+				if (el.isOmegaPositive()) {
+					System.out.print(" " + el.getLabel());
+				}
 			}
 			System.out.println();
-			
+
 			System.out.println("COHESIVE CRACK ON EDGE - ELEMENT LIST");
 			elms = this.getElementsList().listIterator();
-			while(elms.hasNext()){
+			while (elms.hasNext()) {
 				XFEMElement el = (XFEMElement) elms.next();
-				if(el.isCohesiveCrackOnEdge())
-					System.out.print(" "+el.getLabel());
+				if (el.isCohesiveCrackOnEdge()) {
+					System.out.print(" " + el.getLabel());
+				}
 			}
 			System.out.println();
-			
+
 			System.out.println("COHESIVE CRACK ON NODE - ELEMENT LIST");
 			elms = this.getElementsList().listIterator();
-			while(elms.hasNext()){
+			while (elms.hasNext()) {
 				XFEMElement el = (XFEMElement) elms.next();
-				if(el.isCohesiveCrackOnNode())
-					System.out.print(" "+el.getLabel());
+				if (el.isCohesiveCrackOnNode()) {
+					System.out.print(" " + el.getLabel());
+				}
 			}
 			System.out.println();
-			
+
 			System.out.println();
 		}
-///////////////////////////////////////////////////////////////////////////////////////////////////		
+		// /////////////////////////////////////////////////////////////////////////////////////////////////
 		super.update();
 	}
-	
 
 	/**
 	 * @param enrichedNodesList The enrichedNodesList to set.
@@ -506,18 +524,19 @@ public class XFemModel extends FemModel {
 	public void setEnrichedNodesList(List<XFEMElementNode> enrichedNodesList) {
 		this.enrichedNodesList = enrichedNodesList;
 	}
-	
+
 	/**
-	 * Adds the provided XFEMElementNode enrichedNode to the
-	 * enrichedNodesList member.
+	 * Adds the provided XFEMElementNode enrichedNode to the enrichedNodesList
+	 * member.
+	 * 
 	 * @param enrichedNode The enriched node to set.
 	 */
 	public void setEnrichedNodesList(XFEMElementNode enrichedNode) {
-		if(!(this.enrichedNodesList.contains(enrichedNode))){
+		if (!(this.enrichedNodesList.contains(enrichedNode))) {
 			this.enrichedNodesList.add(enrichedNode);
 		}
 	}
-	
+
 	/**
 	 * @return Returns the enrichedNodesList.
 	 */
@@ -526,13 +545,14 @@ public class XFemModel extends FemModel {
 	}
 
 	/**
-	 * Removes the provided XFEMElementNode aNode from 
-	 * enrichedNodesList member.
+	 * Removes the provided XFEMElementNode aNode from enrichedNodesList member.
+	 * 
 	 * @param aNode The provided XFEMElementNode.
 	 */
-	public void removeNodeFromEnrichedNodesList(XFEMElementNode aNode){
-		while(this.enrichedNodesList.contains(aNode))
+	public void removeNodeFromEnrichedNodesList(XFEMElementNode aNode) {
+		while (this.enrichedNodesList.contains(aNode)) {
 			this.enrichedNodesList.remove(aNode);
+		}
 	}
 
 	/**
@@ -559,42 +579,40 @@ public class XFemModel extends FemModel {
 	/**
 	 * @param nonLinearConstitutiveModel the nonLinearConstitutiveModel to set
 	 */
-	public void setNonLinearConstitutiveModel(
-			ConstitutiveModel nonLinearConstitutiveModel) {
+	public void setNonLinearConstitutiveModel(ConstitutiveModel nonLinearConstitutiveModel) {
 		this.nonLinearConstitutiveModel = nonLinearConstitutiveModel;
 	}
 
-//	@SuppressWarnings("unchecked")
-//	public void readExternal(ObjectInput arg0) throws IOException,
-//			ClassNotFoundException {
-//		// TODO Auto-generated method stub
-//		phd = (PhenomenaDetector) arg0.readObject();
-//		geoEntityList = (List<GeometryEntity>) arg0.readObject();
-//		geoDescription = (GeometryDescription) arg0.readObject();
-//		enrichmentItemList = (List<EnrichmentItem>) arg0.readObject();
-//		enrichmentFunctionList = (List<EnrichmentFunction>) arg0.readObject();
-//		enrichedNodesList = (List<XFEMElementNode>) arg0.readObject();
-//		directionLaw = (CrackGrowthDirectionLaw) arg0.readObject();
-//		incrementLaw = (CrackGrowthIncrementLaw) arg0.readObject();
-//		crackPropagation = (PhenomenaDetector) arg0.readObject();
-//		nonLinearConstitutiveModel = (ConstitutiveModel) arg0.readObject();
-//		nStep = arg0.readInt();
-//	}
-//
-//	public void writeExternal(ObjectOutput arg0) throws IOException {
-//		// TODO Auto-generated method stub
-//		arg0.writeObject(phd);
-//		arg0.writeObject(geoEntityList);
-//		arg0.writeObject(geoDescription);
-//		arg0.writeObject(enrichmentItemList);
-//		arg0.writeObject(enrichmentFunctionList);
-//		arg0.writeObject(enrichedNodesList);
-//		arg0.writeObject(directionLaw);
-//		arg0.writeObject(incrementLaw);
-//		arg0.writeObject(crackPropagation);
-//		arg0.writeObject(nonLinearConstitutiveModel);
-//		arg0.writeInt(nStep);
-//	}
+	// @SuppressWarnings("unchecked")
+	// public void readExternal(ObjectInput arg0) throws IOException,
+	// ClassNotFoundException {
+	// // TODO Auto-generated method stub
+	// phd = (PhenomenaDetector) arg0.readObject();
+	// geoEntityList = (List<GeometryEntity>) arg0.readObject();
+	// geoDescription = (GeometryDescription) arg0.readObject();
+	// enrichmentItemList = (List<EnrichmentItem>) arg0.readObject();
+	// enrichmentFunctionList = (List<EnrichmentFunction>) arg0.readObject();
+	// enrichedNodesList = (List<XFEMElementNode>) arg0.readObject();
+	// directionLaw = (CrackGrowthDirectionLaw) arg0.readObject();
+	// incrementLaw = (CrackGrowthIncrementLaw) arg0.readObject();
+	// crackPropagation = (PhenomenaDetector) arg0.readObject();
+	// nonLinearConstitutiveModel = (ConstitutiveModel) arg0.readObject();
+	// nStep = arg0.readInt();
+	// }
+	//
+	// public void writeExternal(ObjectOutput arg0) throws IOException {
+	// // TODO Auto-generated method stub
+	// arg0.writeObject(phd);
+	// arg0.writeObject(geoEntityList);
+	// arg0.writeObject(geoDescription);
+	// arg0.writeObject(enrichmentItemList);
+	// arg0.writeObject(enrichmentFunctionList);
+	// arg0.writeObject(enrichedNodesList);
+	// arg0.writeObject(directionLaw);
+	// arg0.writeObject(incrementLaw);
+	// arg0.writeObject(crackPropagation);
+	// arg0.writeObject(nonLinearConstitutiveModel);
+	// arg0.writeInt(nStep);
+	// }
 
 }
-

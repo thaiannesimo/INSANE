@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -36,18 +61,30 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return f;
 	}
 
+	/**
+	 * @param e element
+	 * @return l
+	 */
 	private double getL0X(Element e) {
 		IMatrix coordGlobal = e.getCartesianNodalCoordsMatrix();
 		double l = (coordGlobal.getElement(1, 0) - coordGlobal.getElement(0, 0));
 		return l;
 	}
 
+	/**
+	 * @param e element
+	 * @return l
+	 */
 	private double getL0Y(Element e) {
 		IMatrix coordGlobal = e.getCartesianNodalCoordsMatrix();
 		double l = (coordGlobal.getElement(1, 1) - coordGlobal.getElement(0, 1));
 		return l;
 	}
 
+	/**
+	 * @param e element
+	 * @return l
+	 */
 	private double getL0(Element e) {
 		double lOX = this.getL0X(e);
 		double lOY = this.getL0Y(e);
@@ -55,6 +92,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return l;
 	}
 
+	/**
+	 * @param e element
+	 * @return l
+	 */
 	private double getL(Element e) {
 		IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
 		double auxL1 = Math.pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
@@ -63,6 +104,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return l;
 	}
 
+	/**
+	 * @param e element
+	 * @return alfa
+	 */
 	private double getAlfa(Element e) {
 		IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
 		double lX = this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0);
@@ -73,18 +118,25 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 			a = 0.0;
 		}
 		if (lX > 0.0) {
-			if (lY * lX < 0.0)
+			if (lY * lX < 0.0) {
 				a = -a;
+			}
 		} else if (lX < 0.0) {
-			if (lY * lX > 0.0)
+			if (lY * lX > 0.0) {
 				a = -a;
+			}
 		} else if (lX == 0.0) {
-			if (lY <= 0.0)
+			if (lY <= 0.0) {
 				a = (-Math.PI) / 2.0;
+			}
 		}
 		return a;
 	}
 
+	/**
+	 * @param e element
+	 * @return alfa
+	 */
 	private double getAlfaZero(Element e) {
 		double l0X = this.getL0X(e);
 		double l0Y = this.getL0Y(e);
@@ -94,18 +146,25 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 			a = 0.0;
 		}
 		if (l0X > 0.0) {
-			if (l0Y * l0X < 0.0)
+			if (l0Y * l0X < 0.0) {
 				a = -a;
+			}
 		} else if (l0X < 0.0) {
-			if (l0Y * l0X > 0.0)
+			if (l0Y * l0X > 0.0) {
 				a = -a;
+			}
 		} else if (l0X == 0.0) {
-			if (l0Y <= 0.0)
+			if (l0Y <= 0.0) {
 				a = (-Math.PI) / 2.0;
+			}
 		}
 		return a;
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 */
 	private IMatrix getTransfomationMatrix(Element e) {
 		FrameElement e1 = (FrameElement) e;
 		double alfa = this.getAlfa(e1);
@@ -131,6 +190,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return t;
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getKt1FromE2(Element e) {
 		FrameElement e1 = (FrameElement) e;
 
@@ -148,14 +211,14 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		double s = Math.sin(alfa);
 		double c = Math.cos(alfa);
 
-		double fi_z1 = displacement.getElement(0, 2);
-		double fi_z2 = displacement.getElement(1, 2);
+		double fiz1 = displacement.getElement(0, 2);
+		double fiz2 = displacement.getElement(1, 2);
 
-		double tetaZ1 = fi_z1 - (alfa - alfaZero);
+		double tetaZ1 = fiz1 - (alfa - alfaZero);
 		double tetaZ12 = tetaZ1 * tetaZ1;
-		double tetaZ2 = fi_z2 - (alfa - alfaZero);
+		double tetaZ2 = fiz2 - (alfa - alfaZero);
 		double tetaZ22 = tetaZ2 * tetaZ2;
-		double escalar = (elasticity) / lo; // dedu�ao Tese
+		double escalar = (elasticity) / lo; // deducao Tese
 
 		IMatrix kAux1 = new IMatrix(3, 3);
 
@@ -206,6 +269,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return kT1;
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getKt2FromE2(Element e) {
 		FrameElement e1 = (FrameElement) e;
 
@@ -221,16 +288,16 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		double s = Math.sin(alfa);
 		double c = Math.cos(alfa);
 
-		double fi_z1 = displacement.getElement(0, 2);
-		double fi_z2 = displacement.getElement(1, 2);
+		double fiz1 = displacement.getElement(0, 2);
+		double fiz2 = displacement.getElement(1, 2);
 
-		double tetaZ1 = fi_z1 - (alfa - alfaZero);
+		double tetaZ1 = fiz1 - (alfa - alfaZero);
 		double tetaZ12 = tetaZ1 * tetaZ1;
-		double tetaZ2 = fi_z2 - (alfa - alfaZero);
+		double tetaZ2 = fiz2 - (alfa - alfaZero);
 		double tetaZ22 = tetaZ2 * tetaZ2;
 
 		double u2 = l - lo;
-		double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
+		double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu���ao
 																													// Jonatas
 
 		IMatrix kAux1 = new IMatrix(3, 3);
@@ -280,6 +347,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return kT2;
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getKt3FromE2(Element e) {
 		FrameElement e1 = (FrameElement) e;
 
@@ -297,13 +368,13 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		double s = Math.sin(alfa);
 		double c = Math.cos(alfa);
 
-		double fi_z1 = displacement.getElement(0, 2);
-		double fi_z2 = displacement.getElement(1, 2);
+		double fiz1 = displacement.getElement(0, 2);
+		double fiz2 = displacement.getElement(1, 2);
 
-		double tetaZ1 = fi_z1 - (alfa - alfaZero);
+		double tetaZ1 = fiz1 - (alfa - alfaZero);
 		double tetaZ12 = tetaZ1 * tetaZ1;
 		double tetaZ13 = tetaZ1 * tetaZ1 * tetaZ1;
-		double tetaZ2 = fi_z2 - (alfa - alfaZero);
+		double tetaZ2 = fiz2 - (alfa - alfaZero);
 		double tetaZ22 = tetaZ2 * tetaZ2;
 		double tetaZ23 = tetaZ2 * tetaZ2 * tetaZ2;
 
@@ -353,6 +424,10 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 		return kT3;
 	}
 
+	/**
+	 * @param e element
+	 * @return vector
+	 */
 	private IVector getFFromE2(Element e) {
 		FrameElement e1 = (FrameElement) e;
 
@@ -366,13 +441,13 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends GeometricallyNonLine
 
 		double alfa = this.getAlfa(e1);
 		double alfaZero = this.getAlfaZero(e1);
-		double fi_z1 = displacement.getElement(0, 2);
-		double fi_z2 = displacement.getElement(1, 2);
+		double fiz1 = displacement.getElement(0, 2);
+		double fiz2 = displacement.getElement(1, 2);
 
-		double tetaZ1 = fi_z1 - (alfa - alfaZero);
+		double tetaZ1 = fiz1 - (alfa - alfaZero);
 		double tetaZ12 = tetaZ1 * tetaZ1;
 		double tetaZ13 = tetaZ1 * tetaZ1 * tetaZ1;
-		double tetaZ2 = fi_z2 - (alfa - alfaZero);
+		double tetaZ2 = fiz2 - (alfa - alfaZero);
 		double tetaZ22 = tetaZ2 * tetaZ2;
 		double tetaZ23 = tetaZ2 * tetaZ2 * tetaZ2;
 
