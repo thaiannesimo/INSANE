@@ -183,11 +183,11 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
-//			this.nonLocalModel(el, am, mat, cv, previous);
-//		} else {
+		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
+			this.nonLocalModel(el, am, mat, cv, previous);
+		} else {
 			this.localModel(el, am, mat, cv, previous);
-//		}
+		}
 	}
 
 	/**
@@ -200,8 +200,6 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 	private void localModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor strainEigenvalues = new Tensor(2);
 		double eqvStrain = 0.0;
-//		 if (!((Boolean) previous.get(SLFOCMSODamageDeBorstFilter.IS_DAMAGE)).booleanValue())
-//		 {
 
 		IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		aux.trim(2, 2);
@@ -216,16 +214,6 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 		ev.transpose();
 		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 
-		// IMatrix aux = am.getActiveInternalVariablesTensor(e);
-		// aux.trim(2, 2);
-		// IMatrix values1 = this.getPrincipalValues(e);
-		// Tensor strainEigenvalues1 = new Tensor(2);
-		// strainEigenvalues1.setTensor(values1);
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, strainEigenvalues);
-		// IMatrix transMatrix1 = getStrainTransformationMatrix(getPrincipalDirection(e));
-		// cv.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, transMatrix);
-
 		eqvStrain = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 
@@ -237,26 +225,6 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
 			previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
 		}
-
-//		 } else {
-//		 cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX,
-//		 previous.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
-//		
-//		 IMatrix aux = am.getActiveInternalVariablesTensor(e);
-//		 aux.trim(2, 2);
-//		 cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, strainEigenvalues);
-//		
-//		 IMatrix localStrain = am.getActiveInternalVariablesTensor(((IMatrix)
-//		 cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e));
-//		 strainEigenvalues = new Tensor(2);
-//		 strainEigenvalues.setTensor(localStrain);
-//		 cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, strainEigenvalues);
-//		 cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, strainEigenvalues);
-//		
-//		 eqvStrain = this.getEquivalentStrain(strainEigenvalues);
-//		 cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-//		
-//		 }
 
 		// Computing the history variable.
 		double preMaxStrain = (Double) previous.get(SLFOCMSODamageDeBorstFilter.KAPPA);
@@ -312,7 +280,10 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
 		} else {
-			// System.out.println("Tilt");
+			// Loading with damage
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
+			curSDAMAGE = ((ExponentialDamage) mat).getDamage(curEQVStrain);
+			curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEQVStrain);
 		}
 
 		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, f);
@@ -544,8 +515,7 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 	 */
 	public void nonLocalModel1(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector e = computeNonLocalVariables(el, am, mat, cv, previous);
-		// el.set(e);
-
+		
 		IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		aux.trim(2, 2);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);

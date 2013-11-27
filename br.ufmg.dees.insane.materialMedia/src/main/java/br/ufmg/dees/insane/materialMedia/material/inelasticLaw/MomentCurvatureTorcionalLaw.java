@@ -46,9 +46,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
 	 * @return Tangent modulus
 	 */
 	public double getTangentModulus(double c) {
-
 		double tangentModulus = 0.0;
-
 		if (c <= rtr) {
 			tangentModulus = (mtr / rtr);
 		} else {
@@ -107,32 +105,54 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
 		return mtr;
 	}
 
+	/**
+	 * @param mtr mtr
+	 */
 	public void setMtr(double mtr) {
 		this.mtr = mtr;
 	}
 
+	/**
+	 * @return mtcr
+	 */
 	public double getMtcr() {
 		return mtcr;
 	}
 
+	/**
+	 * @param mtcr mtcr
+	 */
 	public void setMtcr(double mtcr) {
 		this.mtcr = mtcr;
 	}
 
+	/**
+	 * @return rtr
+	 */
 	public double getRtr() {
 		return rtr;
 	}
 
+	/**
+	 * @param rtr rtr
+	 */
 	public void setRtr(double rtr) {
 		this.rtr = rtr;
 	}
 
+	/**
+	 * @return rtcr
+	 */
 	public double getRtcr() {
 		return rtcr;
 	}
 
+	/**
+	 * @param rtcr rtcr
+	 */
 	public void setRtcr(double rtcr) {
 		this.rtcr = rtcr;
 	}	
+	
 }
 	

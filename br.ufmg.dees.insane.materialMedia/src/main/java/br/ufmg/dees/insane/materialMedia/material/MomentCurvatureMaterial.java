@@ -272,7 +272,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	}
 
 	/**
-	 * @param lawEAPositive lawEAPositive
+	 * @param lawEA lawEA
 	 */
 	public void setLawEA(MomentCurvatureLaw lawEA) {
 		this.lawEA = lawEA;

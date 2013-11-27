@@ -50,13 +50,11 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 	 * @return Tangent modulus
 	 */
 	public double getTangentModulus(double c) {
-		
 		double tangentModulus = 0.0;
-
 		if (c <= cr) {
 			tangentModulus = (mr / cr);
 		} else if (c <= cy) {
-			tangentModulus = ((c*c + 4*(1/29200*i2r)*(bb*mr*(mr/(29200*i2r)-cr)))) - (c + (c*c +4*(1/29200*i2r)*(bb*mr*(mr/(29200*i2r)-cr))))/(2*(29200*i2r)*(2*(29200*i2r)));
+			tangentModulus = ((c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) - (c + (c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * (2 * (29200 * i2r)));
 		} else {
 			tangentModulus = ((mu - my) / (cu - cy));
 		}
@@ -71,16 +69,16 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 	 */
 	public double getSecantModulus(double c) {
 		double secantModulus = 0.0;
-		
 		if (c <= cr) {
 			secantModulus = (mr / cr);
 		} else if (c <= cy) {
-			secantModulus = (c + Math.sqrt(c*c + 4*(1/29200*i2r)*(bb*mr*(mr/(29200*i2r)-cr)))) / (2*(29200*i2r)*c);
+			secantModulus = (c + Math.sqrt(c * c + 4 * (1 / 29200 * i2r) * (bb * mr * (mr / (29200 * i2r) - cr)))) / (2 * (29200 * i2r) * c);
 		} else {
 			secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
 		}
 		return secantModulus;
 	};
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#getLabel()
 	 * @return label
@@ -107,66 +105,114 @@ public class MomentCurvatureGhaliFavreLaw implements MomentCurvatureLaw {
 		this.kappa0 = kappa0;	
 	}
 
+	/**
+	 * @return mr
+	 */
 	public double getMr() {
 		return mr;
 	}
 
+	/**
+	 * @param mr mr
+	 */
 	public void setMr(double mr) {
 		this.mr = mr;
 	}
 
+	/**
+	 * @return my
+	 */
 	public double getMy() {
 		return my;
 	}
 
+	/**
+	 * @param my my
+	 */
 	public void setMy(double my) {
 		this.my = my;
 	}
 
+	/**
+	 * @return mu
+	 */
 	public double getMu() {
 		return mu;
 	}
 
+	/**
+	 * @param mu mu
+	 */
 	public void setMu(double mu) {
 		this.mu = mu;
 	}
 
+	/**
+	 * @return cr
+	 */
 	public double getCr() {
 		return cr;
 	}
 
+	/**
+	 * @param cr cr
+	 */
 	public void setCr(double cr) {
 		this.cr = cr;
 	}
 
+	/**
+	 * @return cy
+	 */
 	public double getCy() {
 		return cy;
 	}
 
+	/**
+	 * @param cy cy
+	 */
 	public void setCy(double cy) {
 		this.cy = cy;
 	}
 
+	/**
+	 * @return cu
+	 */
 	public double getCu() {
 		return cu;
 	}
 
+	/**
+	 * @param cu cu
+	 */
 	public void setCu(double cu) {
 		this.cu = cu;
 	}
 
+	/**
+	 * @return i2r
+	 */
 	public double getI2r() {
 		return i2r;
 	}
 
+	/**
+	 * @param i2r i2r
+	 */
 	public void setI2r(double i2r) {
 		this.i2r = i2r;
 	}
 
+	/**
+	 * @return bb
+	 */
 	public double getBb() {
 		return bb;
 	}
 
+	/**
+	 * @param bb bb
+	 */
 	public void setBb(double bb) {
 		this.bb = bb;
 	}

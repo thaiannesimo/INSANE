@@ -81,14 +81,13 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 	 */
 	public double getSecantModulus(double c) {
 		double secantModulus = 0.0;
-		
 		if (c <= crn) {
 			secantModulus = (mrn / crn);
 		} else if (c <= cyn) {
 			secantModulus = (((myn - mrn) * c + mrn * cyn - myn * crn) / (cyn - crn)) / c;
 		} else if (c <= cun) {
 			secantModulus = (((mun - myn) * c + myn * cun - mun * cyn) / (cun - cyn)) / c;
-		}else if (c <= cr) {
+		} else if (c <= cr) {
 			secantModulus = (mr / cr);
 		} else if (c <= cy) {
 			secantModulus = (((my - mr) * c + mr * cy - my * cr) / (cy - cr)) / c;
@@ -96,7 +95,7 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 			secantModulus = (((mu - my) * c + my * cu - mu * cy) / (cu - cy)) / c;
 		}
 		return secantModulus;
-	};
+	}
 
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.inelasticLaw.MomentCurvatureLaw#getLabel()
@@ -131,94 +130,163 @@ public class MomentCurvatureBransonLaw implements MomentCurvatureLaw {
 		return mr;
 	}
 
+	/**
+	 * @param mr mr
+	 */
 	public void setMr(double mr) {
 		this.mr = mr;
 	}
 
+	/**
+	 * @return my
+	 */
 	public double getMy() {
 		return my;
 	}
 
+	/**
+	 * @param my my
+	 */
 	public void setMy(double my) {
 		this.my = my;
 	}
 
+	/**
+	 * @return mu
+	 */
 	public double getMu() {
 		return mu;
 	}
 
+	/**
+	 * @param mu mu
+	 */
 	public void setMu(double mu) {
 		this.mu = mu;
 	}
 
+	/**
+	 * @return cr
+	 */
 	public double getCr() {
 		return cr;
 	}
 
+	/**
+	 * @param cr cr
+	 */
 	public void setCr(double cr) {
 		this.cr = cr;
 	}
 
+	/**
+	 * @return cy
+	 */
 	public double getCy() {
 		return cy;
 	}
 
+	/**
+	 * @param cy cy
+	 */
 	public void setCy(double cy) {
 		this.cy = cy;
 	}
 
+	/**
+	 * @return cu
+	 */
 	public double getCu() {
 		return cu;
 	}
 
+	/**
+	 * @param cu cu
+	 */
 	public void setCu(double cu) {
 		this.cu = cu;
 	}
 
+	/**
+	 * @return mrn
+	 */
 	public double getMrn() {
 		return mrn;
 	}
 
+	/**
+	 * @param mrn mrn
+	 */
 	public void setMrn(double mrn) {
 		this.mrn = mrn;
 	}
 
+	/**
+	 * @return myn
+	 */
 	public double getMyn() {
 		return myn;
 	}
 
+	/**
+	 * @param myn myn
+	 */
 	public void setMyn(double myn) {
 		this.myn = myn;
 	}
 
+	/**
+	 * @return mun
+	 */
 	public double getMun() {
 		return mun;
 	}
 
+	/**
+	 * @param mun mun
+	 */
 	public void setMun(double mun) {
 		this.mun = mun;
 	}
 
+	/**
+	 * @return crn
+	 */
 	public double getCrn() {
 		return crn;
 	}
 
+	/**
+	 * @param crn crn
+	 */
 	public void setCrn(double crn) {
 		this.crn = crn;
 	}
 
+	/**
+	 * @return cyn
+	 */
 	public double getCyn() {
 		return cyn;
 	}
 
+	/**
+	 * @param cyn cyn
+	 */
 	public void setCyn(double cyn) {
 		this.cyn = cyn;
 	}
 
+	/**
+	 * @return cun
+	 */
 	public double getCun() {
 		return cun;
 	}
 
+	/**
+	 * @param cun cun
+	 */
 	public void setCun(double cun) {
 		this.cun = cun;
 	}
