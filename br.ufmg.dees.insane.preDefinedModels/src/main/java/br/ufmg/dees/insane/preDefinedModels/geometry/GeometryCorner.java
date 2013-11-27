@@ -72,6 +72,7 @@ public class GeometryCorner extends Geometry {
 	/**@param p The p to be set. */
 	public void setPoint(IPoint3d p) { this.p = p; }
 
+	/** {@inheritDoc} */
 	public String toString() {
 		String s = "\n";
 

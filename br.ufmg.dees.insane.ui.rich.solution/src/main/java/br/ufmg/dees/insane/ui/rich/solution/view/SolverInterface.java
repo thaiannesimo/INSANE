@@ -29,7 +29,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -38,7 +37,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -68,11 +66,8 @@ public class SolverInterface extends JFrame {
 	private JButton saveToButton;
 	private JButton solveButton;
 	private JButton closeButton;
-	private JCheckBox binCheckBox;
-	private JCheckBox xmlCheckBox;
 	private JPanel loadPanel;
 	private JPanel savePanel;
-	private JPanel persistencePanel;
 	private static JTextArea consoleTextArea;
 	private JTextField loadPathTextField;
 	private JTextField saveToPathTextField;
@@ -86,7 +81,6 @@ public class SolverInterface extends JFrame {
 	private PersistenceAsXML persistence = new PersistenceAsXML();
 	private boolean isPathSet = false;
 	private Thread t2 = new Thread();
-	private boolean t2Runs = false;
 	private final SolverInterface solverInterface;
 	private final ResourceBundle bundle;
 
@@ -105,10 +99,10 @@ public class SolverInterface extends JFrame {
 	 * Inits components.
 	 */
 	private void initComponents() {
-		this.setSize(new Dimension(755, 250));
-		this.setMaximumSize(new Dimension(755, 250));
-		this.setMinimumSize(new Dimension(755, 250));
-		this.setPreferredSize(new Dimension(755, 250));
+		this.setSize(new Dimension(755, 190));
+		this.setMaximumSize(new Dimension(755, 190));
+		this.setMinimumSize(new Dimension(755, 190));
+		this.setPreferredSize(new Dimension(755, 190));
 		this.setLocation(230, 200);
 		this.setResizable(false);
 		this.setTitle(bundle.getString("siSolverTitle"));
@@ -123,9 +117,6 @@ public class SolverInterface extends JFrame {
 		saveToButton = new JButton();
 		loadPathTextField = new JTextField();
 		saveToPathTextField = new JTextField();
-		persistencePanel = new JPanel();
-		binCheckBox = new JCheckBox();
-		xmlCheckBox = new JCheckBox();
 		solveButton = new JButton();
 		consoleTextArea = new JTextArea();
 		closeButton = new JButton();
@@ -192,8 +183,6 @@ public class SolverInterface extends JFrame {
 			}
 		});
 
-
-
 		loadPathTextField.setText("");
 		loadPanel.add(loadPathTextField);
 		loadPathTextField.setBounds(110, 20, 615, 25);
@@ -254,56 +243,25 @@ public class SolverInterface extends JFrame {
 		getContentPane().add(savePanel);
 		savePanel.setBounds(5, 60, 735, 60);
 
-		// Persistence panel
-		persistencePanel.setLayout(null);
-		persistencePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), bundle.getString("siSetPersistence"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0, 0, 0)));
-		persistencePanel.setSize(new Dimension(220, 60));
-		persistencePanel.setMaximumSize(new Dimension(220, 60));
-		persistencePanel.setMinimumSize(new Dimension(220, 60));
-		persistencePanel.setPreferredSize(new Dimension(220, 60));
-
-		binCheckBox.setText(bundle.getString("siBinary"));
-		binCheckBox.setFont(new Font("Arial", 0, 12));
-		binCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		binCheckBox.setMargin(new Insets(0, 0, 0, 0));
-		persistencePanel.add(binCheckBox);
-		binCheckBox.setSelected(true);
-		binCheckBox.setBounds(10, 25, 120, 20);
-
-		xmlCheckBox.setText(bundle.getString("siXML"));
-		xmlCheckBox.setFont(new Font("Arial", 0, 12));
-		xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		persistencePanel.add(xmlCheckBox);
-		xmlCheckBox.setSelected(true);
-		xmlCheckBox.setBounds(135, 25, 115, 20);
-
-		getContentPane().add(persistencePanel);
-		persistencePanel.setBounds(5, 120, 255, 60);
-
 		// Buttons Solve and Close
 		solveButton.setText(bundle.getString("siSolve"));
 		solveButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		getContentPane().add(solveButton);
-		solveButton.setBounds(272, 190, 100, 23);
+		solveButton.setBounds(272, 130, 100, 23);
 		solveButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				if (!isPathSet) {
 					savePath = parentPath;
 					saveName = name;
 				}
-				if (!binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
-					binCheckBox.setSelected(true);
-				} else {
-					solve();
-				}
+				solve();
 			}
 		});
 
 		closeButton.setText(bundle.getString("siClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(373, 190, 73, 23);
+		closeButton.setBounds(373, 130, 73, 23);
 		closeButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				close(event);
@@ -317,7 +275,6 @@ public class SolverInterface extends JFrame {
 	 */
 	@SuppressWarnings("deprecation")
 	public void close(ActionEvent event) {
-		t2Runs = false;
 		if (t2.isAlive()) {
 			t2.stop();
 		}
@@ -336,104 +293,37 @@ public class SolverInterface extends JFrame {
 	private void solve() {
 		if (path != null) {
 			String aux = saveName.replace(".xml", "");
-
 			persistence.setPath(savePath);
 			persistence.setSubPath(aux);
 			persistence.setFileName(aux);
-			if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
-				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence);
-				Thread t1 = new Thread(console);
-				t2 = new Thread(solver);
-				console.setCurrentThread(t2);
-				t1.start();
-				t2.start();
-				Thread n = new Thread() {
-
-					@Override
-					public void run() {
-						long startTime = System.currentTimeMillis();
-						String str = bundle.getString("siStartSolve");
-						console.getConsole().getTextArea().append(str + "\n\n");
-						while (t2.isAlive()) {
-							try {
-								sleep(100);
-							} catch (InterruptedException e) {
-								e.printStackTrace();
-							}
+			final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
+			SolverClass solver = new SolverClass(this.parent, persistence);
+			Thread t1 = new Thread(console);
+			t2 = new Thread(solver);
+			console.setCurrentThread(t2);
+			t1.start();
+			t2.start();
+			Thread n = new Thread() {
+				@Override
+				public void run() {
+					long startTime = System.currentTimeMillis();
+					String str = bundle.getString("siStartSolve");
+					console.getConsole().getTextArea().append(str + "\n\n");
+					while (t2.isAlive()) {
+						try {
+							sleep(100);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
 						}
-						long endTime = System.currentTimeMillis();
-						double dif = (endTime - startTime) / 1000.0;
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-						console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 					}
-				};
-				n.start();
-
-			} else if (binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
-				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence);
-				Thread t1 = new Thread(console);
-				t2 = new Thread(solver);
-				t1.start();
-				t2.start();
-
-				Thread n = new Thread() {
-
-					@Override
-					public void run() {
-						long startTime = System.currentTimeMillis();
-						String str = bundle.getString("siStartSolve");
-						console.getConsole().getTextArea().append(str + "\n\n");
-						while (t2.isAlive()) {
-							try {
-								sleep(100);
-							} catch (InterruptedException e) {
-								e.printStackTrace();
-							}
-						}
-						long endTime = System.currentTimeMillis();
-						double dif = (endTime - startTime) / 1000.0;
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve") + "\n\n\n");
-						console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-					}
-				};
-				n.start();
-
-			} else if (!binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
-				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence);
-				Thread t1 = new Thread(console);
-				final Thread t2 = new Thread(solver);
-				t1.start();
-				t2.start();
-				t2Runs = true;
-
-				Thread n = new Thread() {
-
-					@Override
-					public void run() {
-						long startTime = System.currentTimeMillis();
-						String str = bundle.getString("siStartSolve");
-						console.getConsole().getTextArea().append(str + "\n\n");
-						while (t2Runs) {
-							try {
-								sleep(100);
-							} catch (InterruptedException e) {
-								e.printStackTrace();
-							}
-						}
-						long endTime = System.currentTimeMillis();
-						double dif = (endTime - startTime) / 1000.0;
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-						console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve") + "\n\n\n");
-						console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-					}
-				};
-				n.start();
-			}
+					long endTime = System.currentTimeMillis();
+					double dif = (endTime - startTime) / 1000.0;
+					console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+					console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
+					console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+				}
+			};
+			n.start();
 		} else {
 			JLabel message = new JLabel();
 			message.setFont(new Font("Arial", 0, 12));

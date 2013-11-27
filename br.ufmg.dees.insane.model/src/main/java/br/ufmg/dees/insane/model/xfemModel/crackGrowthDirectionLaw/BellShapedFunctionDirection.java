@@ -1,28 +1,27 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email : insane@dees.ufmg.br
- * Author's Website : http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
- *
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw;
 
@@ -44,6 +43,7 @@ public class BellShapedFunctionDirection extends NonLocalPrincipalStressDirectio
 		// TODO Auto-generated constructor stub
 	}
 
+	/** {@inheritDoc} */
 	public double getWeightedFunction(IVector gaussPoint, IPoint3d crackTipPoint) {
 
 		double x = gaussPoint.getElement(0);
@@ -53,10 +53,11 @@ public class BellShapedFunctionDirection extends NonLocalPrincipalStressDirectio
 		double r = crackTipPoint.distance(gPoint);
 		double p = 0.866;
 		double w = Math.pow((1.0 - (Math.pow((r / (p * this.getDeclineL())), 2.0))), 2.0);
-		if (r <= (p * this.getDeclineL()))
+		if (r <= (p * this.getDeclineL())) {
 			return w;
-		else
+		} else {
 			return 0.0;
+		}
 	}
 
 }

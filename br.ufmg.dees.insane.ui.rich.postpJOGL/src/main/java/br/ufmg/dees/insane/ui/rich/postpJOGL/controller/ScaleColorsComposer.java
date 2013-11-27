@@ -93,7 +93,7 @@ public class ScaleColorsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!this.view.getViewStateJOGL().isInAction()) {
+		if (((PostpViewStateJOGL) this.view.getViewStateJOGL()).getNodalsPlotContoursViewState().isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			dr.getGL().glPushMatrix();
 			dr.getGL().glLoadIdentity();
 

@@ -40,7 +40,7 @@ import java.util.Map;
 public class IMatrix implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Exception Exception = null;
+	//private static final Exception Exception = null;
 	private int numRow;
 	private int numCol;
 	private double[][] matrix;
