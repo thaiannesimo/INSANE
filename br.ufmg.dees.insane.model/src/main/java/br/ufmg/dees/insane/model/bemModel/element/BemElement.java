@@ -1148,13 +1148,23 @@ public class BemElement extends ParametricElement {
 	/** Instantiate an array of sub-elements in natural coords corresponding to the incidence given.
 	 * @param n The reference incidence.
 	 * @return An array list of sub-elements. */
-	public ArrayList<BemElement> instanciateSubElements(int n) {
+	public ArrayList<BemElement> instanciateSubElements(BemNode cp) {
+		
+		int iSingularNode = this.coincidesWithWhichIncidence(cp);
 
 		assert (getShape() instanceof SubElementable);
 
 		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
+		
+		double[] lambdas = this.getShiftLambda();
+		
+		if(coincidesWithAnElementBoundaryPoint(cp)) {
+			lambdas = new double[lambdas.length];
+			for (int i = 0; i < lambdas.length; i++) {
+				lambdas[i] = 1.0;
+		}}
 
-		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinates(n + 1, this.getShiftLambda());
+		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinates(iSingularNode + 1, lambdas);
 		ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
 		while (elIterator.hasNext()) {
 
@@ -1252,11 +1262,29 @@ public class BemElement extends ParametricElement {
 	 * @param n A node.
 	 * @return A boolean. */
 	public boolean coincidesWithAnIncidence(BemNode n) {
+		
 		for (int i = 0; i < this.getIncidence().size(); i++) {
 			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
 				return true;
+			}			
+		}
+
+		return coincidesWithAnElementBoundaryPoint(n);
+		
+	}
+	
+	/** Check if the given node coordinates coincides with one of this element incidences'.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincidesWithAnElementBoundaryPoint(BemNode n) {
+
+		IPoint3d[] bpoints = getElementsBoundaryPointsList();
+		for (int i = 0; i < bpoints.length; i++) {
+			if(new BemNode(bpoints[i]).coincides(n)) {
+				return true;
 			}
 		}
+		
 		return false;
 	}
 
@@ -1270,9 +1298,47 @@ public class BemElement extends ParametricElement {
 				return i;
 			}
 		}
+		
+		IPoint3d[] bpoints = getElementsBoundaryPointsList();
+		for (int i = 0; i < bpoints.length; i++) {
+			if(new BemNode(bpoints[i]).coincides(n)) {
+				return i;
+			}
+		}
 
 		throw new UnsupportedOperationException();
 
+	}
+	
+	/** Get a matrix which lines are points located at the boundary of the element.
+	 * For continuous elements, these points are the element's nodes (incidences).
+	 * For discontinuous elements, these points are the original nodes, before "internalization". 
+	 * @return A IMatrix. */
+	public IPoint3d[] getElementsBoundaryPointsList() {
+		
+		IPoint3d[] bPoints = new IPoint3d[getIncidence().size()];
+		
+		double[] lb = getShiftLambda();		
+		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();		
+		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
+			
+		for (int i = 0; i < getIncidence().size(); i++) {
+			
+			double[] coords = new double[getAnalysisModel().getDominion()];
+			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
+				
+				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
+				IVector n = getShape().getShapeFunction(g, null, lb);
+				IVector coord = incidencesCoords.getColumn(j);
+				
+				coords[j] = n.dot(coord);
+				
+			}
+			
+			bPoints[i] = new IPoint3d(coords);
+		}
+		
+		return bPoints;
 	}
 	
 	/** Get a matrix which lines are points located at the boundary of the element.

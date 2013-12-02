@@ -74,7 +74,7 @@ public class Strongly2D3DGaoDavies extends BemIntegrator {
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
 		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 16, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
-		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode);
+		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(cp);
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
 		while (subElementsIterator.hasNext()) {
 

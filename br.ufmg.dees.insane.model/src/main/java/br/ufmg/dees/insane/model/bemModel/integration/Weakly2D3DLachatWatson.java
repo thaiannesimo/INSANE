@@ -62,16 +62,14 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 		IMatrix coefficients = fs.getKernelSize(key);
 		int numRow = coefficients.getNumRow();
 		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-
-		int iSingularNode = e.coincidesWithWhichIncidence(cp);
+		coefficients.setSize(numRow, numCol * iNodesPerElem);		
 
 		// (* Evaluation for each sub element. *)
 
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
 		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 16, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
-		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode);
+		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(cp);
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
 		while (subElementsIterator.hasNext()) {
 

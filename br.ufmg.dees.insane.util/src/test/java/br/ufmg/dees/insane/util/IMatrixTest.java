@@ -783,5 +783,5 @@ public class IMatrixTest extends TestCase {
 		assertEquals("error", 0.0, aux2.getElement(3, 3), 0.0001);
 
 	}
-
+	
 }
