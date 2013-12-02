@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -57,7 +57,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
-		integrate(coefficientsMap, integrations, e, cp, 7, 1, fs);
+		integrate(coefficientsMap, integrations, e, cp, 13, fs);
 		
 	}
 	
@@ -68,13 +68,12 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The collocation node.
 	 * @param io The integration order to be used.
-	 * @param nse The root square of the number of subelements.
 	 * @param fs The fundamental solution. */
-	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, int io, int nse, FundamentalSolution fs) {
+	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
-		integrate(coefficientsMap, integrations, e, cp, io, nse, fs);
+		integrate(coefficientsMap, integrations, e, cp, io, fs);
 		
 	}
 
@@ -84,9 +83,8 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The collocation node.
 	 * @param io The integration order to be used.
-	 * @param nse The root square of the number of subelements.
 	 * @param fs The fundamental solution. */
-	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, int nse, FundamentalSolution fs) {
+	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
@@ -100,8 +98,10 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+		
+		int nse = getNumberOfSubElements(e, cp);
 			
-		ListIterator<IMatrix> naturalCoordsTranfMatrices = ((T3) shape).getListOfSubElementsTransformationMatrices(nse).listIterator();
+		ListIterator<IMatrix> naturalCoordsTranfMatrices = ((BT3) shape).getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
 		
 		while (naturalCoordsTranfMatrices.hasNext()) {
 
@@ -135,6 +135,39 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 			}
 		}
 		
+	}
+	
+	/**
+	 * Get the number of subelements for regular integration.
+	 * @param be The boundary element to be integrated.
+	 * @param cp The current collocation node.
+	 * @return The number of subelements.
+	 */
+	public static int getNumberOfSubElements(BemElement be, BemNode cp) {
+
+		double dL = be.getElementMeanLengthOfSides();
+		IPoint3d elementCentroid = be.getElementCentroid();
+		double dR = cp.getPoint().distance(elementCentroid);
+
+		if (dR <= 5.0 * dL) {
+			// 49 Subelements
+			return 7;
+		} else if (dR <= 10.0 * dL) {
+			// 36 Subelements
+			return 6;
+		} else if (dR <= 20.0 * dL) {
+			// 25 Subelements
+			return 5;
+		} else if (dR <= 50.0 * dL) {
+			// 16 Subelements
+			return 4;
+		} else if (dR <= 100.0 * dL) {
+			// 9 Subelements
+			return 3;
+		} else {
+			// 4 Subelements
+			return 2;
+		}
 	}
 
 	/** Initiates the integration matrices setting the size of each one on the coefficientsMap.

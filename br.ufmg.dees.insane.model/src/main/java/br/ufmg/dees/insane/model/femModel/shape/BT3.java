@@ -26,6 +26,10 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for the SET3 element.
  * @author Filipe Emanuel, Rodrigo Peixoto
@@ -37,6 +41,67 @@ public class BT3 extends T3 implements Serializable  {
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BT3";
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN)	{
+
+		return getShapeFunction(g, cN, new double[] {0.0, 0.0, 0.0});
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
+
+		return getDerivedShapeFunction(g, cN, new double[] {0.0, 0.0, 0.0});
+
+	}
+
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
+
+		double xi1 = g[0];
+		double xi2 = g[1];
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+
+		double c = 1.0 - d1 - d2 -d3;
+
+		IVector n = new IVector(3);
+
+		n.setElement(0, (xi1 - d1) / c);
+		n.setElement(1, (xi2 - d2) / c);
+		n.setElement(2, (1.0 - xi1 - xi2 - d3) / c);
+
+		return (n);
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+
+		double c = 1.0 - d1 - d2 -d3;
+
+		IMatrix dl = new IMatrix(2, 3);
+
+		// dN/dxi1
+		dl.setElement(0, 0, 1.0 / c);
+		dl.setElement(0, 1, 0.0);
+		dl.setElement(0, 2, -1.0 / c);
+
+		// dN/dxi2
+		dl.setElement(1, 0, 0.0);
+		dl.setElement(1, 1, 1.0 / c);
+		dl.setElement(1, 2, -1.0 / c);
+
+		return (dl);
+
 	}
 
 	/** {@inheritDoc} */
@@ -52,6 +117,79 @@ public class BT3 extends T3 implements Serializable  {
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 2;
+	}
+	
+	/** {@inheritDoc} */
+	public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double lb[]) {
+		
+		// This method creates transformation matrices for subelements in regular integrations.
+		// (n * n) is the number of subelements.
+		
+		ArrayList<IMatrix> subElementsTransfMatrices = new ArrayList<IMatrix>();
+		
+		ArrayList<double[]> previousRowOfPoints = new ArrayList<double[]>();
+		ArrayList<double[]> currentRowOfPoints = new ArrayList<double[]>();
+		
+		double[] g = new double[2]; g[0] = 0.0; g[1] = 0.0;
+		
+		currentRowOfPoints.add(g);
+		
+		for (int i = 0; i < n; i++) {
+			
+			previousRowOfPoints.clear();
+			previousRowOfPoints.addAll(currentRowOfPoints);
+			currentRowOfPoints.clear();
+					
+			double xi1Num = i + 1;
+				
+			for (int k = 0; k < (i+2); k++) {
+					
+				double kl = k;
+				double[] gl = new double[2];
+				gl[0] = xi1Num / n;
+				gl[1] = kl / n;
+				currentRowOfPoints.add(gl);
+				xi1Num = xi1Num - 1.0;
+					
+				}
+				
+			
+			for (int j = 0; j < previousRowOfPoints.size(); j++) {
+				
+				IMatrix m1 = new IMatrix(3, 3);
+				
+				IVector v0 = getShapeFunction(currentRowOfPoints.get(j), null, lb);
+				IVector v1 = getShapeFunction(currentRowOfPoints.get(j+1), null, lb);
+				IVector v2 = getShapeFunction(previousRowOfPoints.get(j), null, lb);
+				
+				m1.setColumn(0, v0);
+				m1.setColumn(1, v1);
+				m1.setColumn(2, v2);
+				
+				subElementsTransfMatrices.add(m1);
+				
+				if (j < previousRowOfPoints.size() - 1) {
+					
+					IMatrix m2 = new IMatrix(3, 3);
+					
+					IVector v3 = getShapeFunction(currentRowOfPoints.get(j+1), null, lb);
+					IVector v4 = getShapeFunction(previousRowOfPoints.get(j+1), null, lb);
+					IVector v5 = getShapeFunction(previousRowOfPoints.get(j), null, lb);
+					
+					m2.setColumn(0, v3);
+					m2.setColumn(1, v4);
+					m2.setColumn(2, v5);
+					
+					subElementsTransfMatrices.add(m2);
+					
+				}
+				
+			}
+			
+		}
+	
+		return subElementsTransfMatrices;
+		
 	}
 
 }

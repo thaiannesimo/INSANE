@@ -30,6 +30,9 @@ import java.text.DecimalFormat;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
+
+import org.junit.Ignore;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -52,6 +55,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A test of the equivalence of integrations.
  * @author Rodrigo Peixoto
  * @since May 2013 */
+
+@Ignore
 public class BemTriangularCellsIntegrationTest extends TestCase {
 
 	private BemModel model = new BemModel();

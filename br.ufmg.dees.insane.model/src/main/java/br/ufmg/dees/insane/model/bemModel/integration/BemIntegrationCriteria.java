@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** A class defining a BEM integration criteria.
@@ -50,41 +49,6 @@ public abstract class BemIntegrationCriteria {
 	 * @return The Gauss quadrature order.
 	 */
 	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs);
-
-	/**
-	 * Get the number of subelements for regular integration.
-	 * @param be The boundary element to be integrated.
-	 * @param cp The current collocation node.
-	 * @return The number of subelements.
-	 */
-	public int getNumberOfSubElements(BemElement be, BemNode cp) {
-
-		double dL = be.getElementMeanLengthOfSides();
-		IPoint3d elementCentroid = be.getElementCentroid();
-		double dR = cp.getPoint().distance(elementCentroid);
-
-
-
-		if (dR <= 5.0 * dL) {
-			// 49 Subelements
-			return 7;
-		} else if (dR <= 10.0 * dL) {
-			// 36 Subelements
-			return 6;
-		} else if (dR <= 20.0 * dL) {
-			// 25 Subelements
-			return 5;
-		} else if (dR <= 50.0 * dL) {
-			// 16 Subelements
-			return 4;
-		} else if (dR <= 100.0 * dL) {
-			// 9 Subelements
-			return 3;
-		} else {
-			// 4 Subelements
-			return 2;
-		}
-	}
 
 	/** @return The integration criterion */
 	public ArrayList<IMatrix> getIntegCriterion() {

@@ -32,6 +32,7 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BT1;
@@ -40,6 +41,7 @@ import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 
 /** */
 public class BemConstantElement extends BemElement {
@@ -98,6 +100,15 @@ public class BemConstantElement extends BemElement {
 
 		return limitPoints;
 
+	}
+	
+	@Override
+	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
+		if (this.getIncidence().size() == 1) {
+			return getCartesianNodalCoordsMatrix();
+		} else {
+			return super.getGlobalCartesianNodalCoordsMatrix();
+		}
 	}
 
 	@Override
@@ -171,8 +182,29 @@ public class BemConstantElement extends BemElement {
 		}
 
 		n.setPoint(new IPoint3d(nodeCoords));
+		
+		// (* TEMPORARY CODE:
 
-		if (!(getShape() instanceof BL1)) { n.setInternal(true); }
+		if (!(getShape() instanceof BL1)) {
+			n.setInternal(true);
+		} else {
+			BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0).getNode().getNodeValues(Node.RESTRAINTS);
+			BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode().getNodeValues(Node.RESTRAINTS);
+			BooleanPointValues bpvN = new BooleanPointValues();
+			if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
+				bpvN.addPointValue(true);
+			} else {
+				bpvN.addPointValue(false);
+			}
+			if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
+				bpvN.addPointValue(true);
+			} else {
+				bpvN.addPointValue(false);
+			}		
+			n.setNodeValues(Node.RESTRAINTS, bpv1);
+		}
+		
+		// *)
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
 

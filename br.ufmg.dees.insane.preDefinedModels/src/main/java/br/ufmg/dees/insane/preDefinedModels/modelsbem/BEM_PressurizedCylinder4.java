@@ -31,7 +31,9 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
+import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
@@ -54,13 +56,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class BEM_PressurizedCylinder4  extends BEMModelInstance {
 
-    private static double dE = 730000.0;
-    private static double dNu = 0.32;
+    private static double dE = 120000.0;
+    private static double dNu = 0.3;
 
     // ----------------------------------------------
 
-    private static Double innerRadius = 50.0;
-    private static Double outerRadius = 100.0;
+    private static Double innerRadius = 100.0;
+    private static Double outerRadius = 200.0;
 
     // ----------------------------------------------
 
@@ -99,6 +101,18 @@ public class BEM_PressurizedCylinder4  extends BEMModelInstance {
             model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
             return true;
         }
+        
+		if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 240);
+
+			HardeningLawLinear vlinear = new HardeningLawLinear();
+			vlinear.setInelaticModulus(1E-8 * dE);
+			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
+
+			return true;
+		}
 
         return false;
 
@@ -146,7 +160,7 @@ public class BEM_PressurizedCylinder4  extends BEMModelInstance {
 
         // ------------------------------------
 
-        double[] dLoad1 = new double[] {0.0, -100.0};
+        double[] dLoad1 = new double[] {0.0, -181.5};
         BEMLoadings.dLoadLocal(dLoad1, "D", boundaryGeometryI, model);
 
         // ------------------------------------

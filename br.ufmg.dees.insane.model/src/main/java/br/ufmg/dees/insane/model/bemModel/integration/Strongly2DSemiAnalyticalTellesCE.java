@@ -64,7 +64,7 @@ public class Strongly2DSemiAnalyticalTellesCE extends Strongly2DSemiAnalyticalTe
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
-		IntegrationPoint.fillArrayWithIntegrationPoints(1, 5, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 64, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 		
 		HashMap<String, IPoint3d> eLimitPoints = ((BemConstantElement) e).getLimitPoints();
 		

@@ -176,8 +176,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 			if (e.getShape() instanceof T3) {
 
-				int nse = getIntegrationCriteria().getNumberOfSubElements(e, cp);
-				BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, nse, fundamentalSolution);
+				BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
 
 			} else {
 

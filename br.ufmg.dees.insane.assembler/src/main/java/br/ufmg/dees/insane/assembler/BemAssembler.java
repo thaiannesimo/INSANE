@@ -78,7 +78,7 @@ public abstract class BemAssembler implements Assembler {
 	private int sizeOfXp;
 
 	/** For multiThreading.*/
-	private int numberOfThreads = 3;
+	private int numberOfThreads = 1;
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
 	private DiagonalTerms firstBIEformulationBoundary;

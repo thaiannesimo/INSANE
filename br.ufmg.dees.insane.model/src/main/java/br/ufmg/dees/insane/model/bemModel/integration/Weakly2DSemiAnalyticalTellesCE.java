@@ -64,7 +64,7 @@ public class Weakly2DSemiAnalyticalTellesCE extends Weakly2DSemiAnalyticalTelles
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
-		IntegrationPoint.fillArrayWithIntegrationPoints(1, 5, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 64, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 		
 		HashMap<String, IPoint3d> eLimitPoints = ((BemConstantElement) e).getLimitPoints();
 		

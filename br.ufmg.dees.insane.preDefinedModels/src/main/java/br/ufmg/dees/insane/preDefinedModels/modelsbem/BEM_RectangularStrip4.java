@@ -200,12 +200,12 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		//ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+//		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// -----------------------------------------------------------------------------------
 
-		//double[] dLoad1 = new double[] {q, 0.0};
-		//BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+//		double[] dLoad1 = new double[] {q, 0.0};
+//		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 
