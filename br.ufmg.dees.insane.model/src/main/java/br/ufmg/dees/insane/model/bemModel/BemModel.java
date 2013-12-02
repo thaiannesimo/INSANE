@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -174,6 +175,36 @@ public class BemModel extends Model implements java.io.Serializable {
 					this.add(newIncidence1);
 				}
 
+			}
+			
+			if (be.getShape() instanceof BT3) {
+				
+				double d1 = be.getShiftLambda()[0];
+				double d2 = be.getShiftLambda()[1];
+				double d3 = be.getShiftLambda()[2];
+				
+				if ( d1 != 0.0 || d2 != 0.0 || d3 != 0.0) {
+					
+					BemNode newIncidence0 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{(1.0 - d2 - d3), d2}).toDoubleArray())); newIncidence0.setInternal(true);
+					BemNode newIncidence1 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{d1, (1.0 - d1 - d3)}).toDoubleArray())); newIncidence1.setInternal(true);
+					BemNode newIncidence2 = new BemNode(new IPoint3d(be.getCartesianPointCoords(new double[]{d1, d2}).toDoubleArray())); newIncidence2.setInternal(true);
+					
+					if (d2 != 0.0 || d3 != 0.0) {
+						newIncidence0.setLabel(be.getIncidence().get(0).getNode().getLabel() + be.getLabel());
+						be.getIncidence().get(0).setNode(newIncidence0);
+						this.add(newIncidence0);
+					}
+					if (d1 != 1.0 || d3 != 1.0) {
+						newIncidence1.setLabel(be.getIncidence().get(1).getNode().getLabel() + be.getLabel());
+						be.getIncidence().get(1).setNode(newIncidence1);
+						this.add(newIncidence1);
+					}
+					if (d1 != 1.0 || d2 != 1.0) {
+						newIncidence2.setLabel(be.getIncidence().get(2).getNode().getLabel() + be.getLabel());
+						be.getIncidence().get(2).setNode(newIncidence2);
+						this.add(newIncidence2);
+					}					
+				}				
 			}
 
 			if (be.getShape() instanceof BQ4) {
