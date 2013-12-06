@@ -243,9 +243,9 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv1 = this.getDOFLabels();
-		spv1.addPointValue("Dz");
-		spv1.addPointValue("Rx");
-		spv1.addPointValue("Ry");
+//		spv1.addPointValue("Dz");
+//		spv1.addPointValue("Rx");
+//		spv1.addPointValue("Ry");
 
 		StringPointValues spv2 = new StringPointValues();
 		spv2.addPointValue("Rx");
@@ -263,17 +263,30 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public int getDOFindex(String s) {
-		if (s.trim().equals("Dz")) {
-			return 0;
-		} else if (s.trim().equals("Rx")) {
-			return 1;
-		} else if (s.trim().equals("Ry")) {
-			return 2;
+	public int getDOFindex(String s, int nDOF) {
+		if (nDOF == 3) {
+			if (s.trim().equals("Dz")) {
+				return 0;
+			} else if (s.trim().equals("Rx")) {
+				return 1;
+			} else if (s.trim().equals("Ry")) {
+				return 2;
+			} else {
+				return -1;
+			}
+		} else if (nDOF == 2) {
+			if (s.trim().equals("Rx")) {
+				return 0;
+			} else if (s.trim().equals("Ry")) {
+				return 1;
+			} else {
+				return -1;
+			}
 		} else {
 			return -1;
 		}
 	}
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {

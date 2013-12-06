@@ -121,7 +121,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
  
 	/** {@inheritDoc} */
 	@Override
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		if (s.trim().equals("Dz")) {
 			return 0;
 		} else if (s.trim().equals("Rx")) {

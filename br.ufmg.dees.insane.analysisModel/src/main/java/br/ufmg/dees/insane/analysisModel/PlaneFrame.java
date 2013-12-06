@@ -272,7 +272,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		if (s.trim().equals("Dx")) {
 			return 0;
 		} else if (s.trim().equals("Dy")) {

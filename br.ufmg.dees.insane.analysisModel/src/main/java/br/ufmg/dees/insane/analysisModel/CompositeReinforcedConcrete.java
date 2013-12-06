@@ -557,10 +557,10 @@ public class CompositeReinforcedConcrete extends CompositAnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		int index = -1;
-		int nDOF = this.getDOFLabels().getSize();
-		for (int i = 0; i < nDOF; i++) {
+		int n = this.getDOFLabels().getSize();
+		for (int i = 0; i < n; i++) {
 			if (s.trim().equals(this.getDOFLabels().getStringPointValue(i))) {
 				index = i;
 			}

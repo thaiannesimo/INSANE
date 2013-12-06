@@ -48,10 +48,9 @@ public class T3 extends NCSTriangular implements Serializable {
 
 		IVector n = new IVector(3);
 
-		
-		double n0 = (a);
-		double n1 = (b);
-		double n2 = (1 - a - b);
+		double n0 = (1 - a - b);
+		double n1 = (a);
+		double n2 = (b);
 
 		n.setElement(0, n0);
 		n.setElement(1, n1);
@@ -91,12 +90,12 @@ public class T3 extends NCSTriangular implements Serializable {
 	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(2, 3);
 
-		//coordenadas naturais de xi_1
+		// coordenadas naturais de xi_1
 		natCoords.setElement(0, 0, 1);
 		natCoords.setElement(0, 1, 0);
 		natCoords.setElement(0, 2, 0);
 
-		//coordenadas naturais de xi_2
+		// coordenadas naturais de xi_2
 		natCoords.setElement(1, 0, 0);
 		natCoords.setElement(1, 1, 1);
 		natCoords.setElement(1, 2, 0);

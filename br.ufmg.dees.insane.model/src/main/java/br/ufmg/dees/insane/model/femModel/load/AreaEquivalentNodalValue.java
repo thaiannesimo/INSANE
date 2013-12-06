@@ -95,7 +95,7 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 		if (this.getElement() instanceof Triangular) {
 			j *= 0.5;
 		}
-				
+				   
 		return j;
 		
 	}

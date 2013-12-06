@@ -138,7 +138,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	}
 
 	@Override
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		// TODO Auto-generated method stub
 		return 0;
 	}

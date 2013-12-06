@@ -96,7 +96,7 @@ public abstract class HeatTransferAM extends AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		if (s.trim().equals("T")) {
 			return 0;
 

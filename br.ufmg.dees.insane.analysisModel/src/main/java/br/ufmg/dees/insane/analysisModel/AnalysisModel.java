@@ -387,9 +387,10 @@ public abstract class AnalysisModel implements Serializable {
 	 * Returns the number of degrees of freedom.
 	 * 
 	 * @param s The DOF label string.
+	 * @param nDOF The number of DOF of an specified node (elements which have different dofs per nodes. ex: Heterosis elements).
 	 * @return the index of the DOF label.
 	 */
-	public abstract int getDOFindex(String s);
+	public abstract int getDOFindex(String s, int nDOF);
 
 	/**
 	 * Checks if the analysisModel contains a DOF label.

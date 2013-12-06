@@ -336,7 +336,7 @@ public class BarCell extends Bar {
 			int nDOF = dofLabels.getSize();
 			IntPointValues indexes = new IntPointValues();
 			for (int j = 0; j < nDOF; j++) {
-				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
 				indexes.addPointValue(index);
 			}
 			node.setGlobalDOFIndexes(indexes);
@@ -349,7 +349,7 @@ public class BarCell extends Bar {
 			int nDOF = dofLabels.getSize();
 			IntPointValues indexes = new IntPointValues();
 			for (int j = 0; j < nDOF; j++) {
-				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
 				indexes.addPointValue(index);
 			}
 			node.setGlobalDOFIndexes(indexes);

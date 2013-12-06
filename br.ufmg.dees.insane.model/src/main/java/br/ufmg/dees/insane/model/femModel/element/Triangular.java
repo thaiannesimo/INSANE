@@ -181,6 +181,7 @@ public class Triangular extends ParametricElement {
 	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
+		
 		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++)	{
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();

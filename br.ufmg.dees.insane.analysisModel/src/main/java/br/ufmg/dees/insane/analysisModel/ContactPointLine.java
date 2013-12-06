@@ -86,7 +86,7 @@ public class ContactPointLine extends ContactAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-	public int getDOFindex(String s) {
+	public int getDOFindex(String s, int nDOF) {
 		if (s.trim().equals("Dx")) {
 			return 0;
 		} else {

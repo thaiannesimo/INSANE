@@ -131,21 +131,30 @@ public class RestraintsStateComposer implements Composable {
 				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
 					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
 				}
-
+				
+				double dxv = 0.0;
+				double dyv = 0.0;
+				double dzv = 0.0;
+				
 				double xv = 0.0;
 				double yv = 0.0;
 				double zv = 0.0;
 
 				if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-					xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+					dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
 				}
 				if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-					yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+					dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
 				}
 				if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-					zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+					dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 				}
-
+				
+				xv = vertex.getCoords().getX() + dxv;
+				yv = vertex.getCoords().getY() + dyv;
+				zv = vertex.getCoords().getZ() + dzv;
+				
+				
 				// Restraints DX
 				if (rdx) {
 					Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, vertex);
@@ -232,19 +241,27 @@ public class RestraintsStateComposer implements Composable {
 					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
 				}
 
+				double dxv = 0.0;
+				double dyv = 0.0;
+				double dzv = 0.0;
+				
 				double xv = 0.0;
 				double yv = 0.0;
 				double zv = 0.0;
 
 				if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-					xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+					dxv = ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
 				}
 				if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-					yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+					dyv = ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
 				}
 				if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-					zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+					dzv = ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 				}
+				
+				xv = vertex.getCoords().getX() + dxv;
+				yv = vertex.getCoords().getY() + dyv;
+				zv = vertex.getCoords().getZ() + dzv;
 
 				// Restraints DX
 				if (rdx) {

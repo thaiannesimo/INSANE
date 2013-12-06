@@ -488,7 +488,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			int nDOF = dofLabels.getSize();
 			IntPointValues indexes = new IntPointValues();
 			for (int j = 0; j < nDOF; j++) {
-				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j));
+				int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
 				indexes.addPointValue(index);
 			}
 			node.setGlobalDOFIndexes(indexes);
@@ -614,8 +614,8 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 					meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
 					IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
 					// System.out.print("*");
-					// TODO Pesquisa segmento (ponto gauss + nó) interceptando
-					// lista de segmentos determinante próximo de zero.
+					// TODO Pesquisa segmento (ponto gauss + n��) interceptando
+					// lista de segmentos determinante pr��ximo de zero.
 					// verificar
 					ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
 					// System.out.print("%");
