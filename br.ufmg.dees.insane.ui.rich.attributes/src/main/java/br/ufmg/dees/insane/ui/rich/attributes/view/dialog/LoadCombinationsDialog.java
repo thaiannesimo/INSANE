@@ -272,7 +272,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 		buttonSelect.setBounds(35, 195, 100, 25);
 		buttonSelect.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				if (buttonSelect.getText().equals("Select")) {
+				if (buttonSelect.getText().equals("Select") || buttonSelect.getText().equals("Selecionar")) {
 					btnOk.setEnabled(false);
 
 					buttonSelect.setText(bundle2.getString("update"));
