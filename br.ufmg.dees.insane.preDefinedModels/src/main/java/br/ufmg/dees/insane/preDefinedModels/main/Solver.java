@@ -53,12 +53,12 @@ public class Solver {
 	public static final boolean SOLVE = true;
 
 	public static final MethodSelector METHOD = MethodSelector.BEM;
-	public static final String PROBLEM = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+	public static final String PROBLEM = ModelSelector.BEM_MODELIX;
 
 	//-------------------------------------------------------------------------------
 
-	public static final String SHAPE_TYPE_1D = ShapeTypeSelector.QUADRATIC;
-	public static final String SHAPE_TYPE_2D = ShapeTypeSelector.QUADRATIC;
+	public static final String SHAPE_TYPE_1D = ShapeTypeSelector.LINEAR;
+	public static final String SHAPE_TYPE_2D = ShapeTypeSelector.LINEAR;
 	public static final String SHAPE_TYPE_3D = ShapeTypeSelector.NONE;
 
 	// OBS: Internal 2D elements generation code in need of revision
@@ -79,7 +79,7 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.LOAD_CONTROL;
+	public static final String ITERATIVE_STRATEGY = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	public static final double CONVERGENCE_TOLERANCE = 1E-4;
 	public static final int CONVERGENCE_TYPE = 1;
 
@@ -103,11 +103,11 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	public static final int THREADS_ASSEMBLY = 4;
+	public static final int THREADS_ASSEMBLY = 1;
 
 	public static final String ASSEMBLER = AssemblerSelector.EXPLICIT;
 
-	public static final boolean DOMAIN_DISCRETIZATION = true;
+	public static final boolean DOMAIN_DISCRETIZATION = false;
 
 	//-------------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ public class Solver {
 	public static final Double BOUNDARY_DELTA_THETA = Math.PI / 8.0;
 
 	public static final DomainContinuity DOMAIN_ELEMENTS_CONTINUITY = DomainContinuity.IMPOSE_CONTINUITY;
-	public static final Double DOMAIN_LAMBDA = 0.6;
+	public static final Double DOMAIN_LAMBDA = 0.4;
 
 	//-------------------------------------------------------------------------------
 
@@ -130,8 +130,8 @@ public class Solver {
 	public static final FirstBIEFormulation FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulation.SR;
 
 	public static final SecondBIESelector SECOND_BIE = SecondBIESelector.DIVBIE;
-	public static final SecondBIEFormulation SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulation.BR;
-	public static final SecondBIEFormulation SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulation.SR;
+	public static final SecondBIEFormulation SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulation.SR;
+	public static final SecondBIEFormulation SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulation.C;
 
 	public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.DIVAR;
 
@@ -348,10 +348,4 @@ public class Solver {
 
 	public enum DomainContinuity { IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL; }
 
-
-
-
-
 }
-
-

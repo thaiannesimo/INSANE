@@ -71,6 +71,7 @@ public class BEMModelCreator {
 		if (Solver.PROBLEM.equals(ModelSelector.BEM_STRIP_MULTIPLE_HOLES_4)) {	mI = new BEM_StripMultipleHoles4(); }
 		if (Solver.PROBLEM.equals(ModelSelector.BEM_VNOTCHED_STRIP_2)) { mI = new BEM_VNotchedStrip2(); }
 		if (Solver.PROBLEM.equals(ModelSelector.BEM_MODELVI)) { mI = new BEM_ModelVI(); }
+		if (Solver.PROBLEM.equals(ModelSelector.BEM_MODELIX)) { mI = new BEM_ModelIX(); }
 		if (Solver.PROBLEM.equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) { mI = new BEM_TensionTestSpecimen4(); }
 
 		// ----------------------------------------------------------------

@@ -1095,22 +1095,22 @@ public class BemElement extends ParametricElement {
 	//
 	//	}
 
-		@Override
-		public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
-	
-			int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
-			IMatrix values = new IMatrix(numRows, getIncidence().size());
-			for (int i = 0; i < getIncidence().size(); i++) {
-				BemNode node = (BemNode) getIncidence().get(i).getNode();
-				Degeneration dg = node.getDgn();
-				IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
-				for (int j = 0; j < iv.getSize(); j++) {
-					values.setElement(j, i, iv.getElement(j));
-				}
+	@Override
+	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+
+		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
+		IMatrix values = new IMatrix(numRows, getIncidence().size());
+		for (int i = 0; i < getIncidence().size(); i++) {
+			BemNode node = (BemNode) getIncidence().get(i).getNode();
+			Degeneration dg = node.getDgn();
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+			for (int j = 0; j < iv.getSize(); j++) {
+				values.setElement(j, i, iv.getElement(j));
 			}
-			return values;
-	
 		}
+		return values;
+
+	}
 
 
 
@@ -1146,23 +1146,24 @@ public class BemElement extends ParametricElement {
 	}
 
 	/** Instantiate an array of sub-elements in natural coords corresponding to the incidence given.
-	 * @param n The reference incidence.
+	 * @param cp The reference incidence.
 	 * @return An array list of sub-elements. */
 	public ArrayList<BemElement> instanciateSubElements(BemNode cp) {
-		
+
 		int iSingularNode = this.coincidesWithWhichIncidence(cp);
 
 		assert (getShape() instanceof SubElementable);
 
 		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
-		
+
 		double[] lambdas = this.getShiftLambda();
-		
-		if(coincidesWithAnElementBoundaryPoint(cp)) {
+
+		if (coincidesWithAnElementBoundaryPoint(cp)) {
 			lambdas = new double[lambdas.length];
 			for (int i = 0; i < lambdas.length; i++) {
 				lambdas[i] = 1.0;
-		}}
+			}
+		}
 
 		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinates(iSingularNode + 1, lambdas);
 		ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
@@ -1262,17 +1263,17 @@ public class BemElement extends ParametricElement {
 	 * @param n A node.
 	 * @return A boolean. */
 	public boolean coincidesWithAnIncidence(BemNode n) {
-		
+
 		for (int i = 0; i < this.getIncidence().size(); i++) {
 			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
 				return true;
-			}			
+			}
 		}
 
 		return coincidesWithAnElementBoundaryPoint(n);
-		
+
 	}
-	
+
 	/** Check if the given node coordinates coincides with one of this element incidences'.
 	 * @param n A node.
 	 * @return A boolean. */
@@ -1280,11 +1281,11 @@ public class BemElement extends ParametricElement {
 
 		IPoint3d[] bpoints = getElementsBoundaryPointsList();
 		for (int i = 0; i < bpoints.length; i++) {
-			if(new BemNode(bpoints[i]).coincides(n)) {
+			if (new BemNode(bpoints[i]).coincides(n)) {
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
 
@@ -1298,10 +1299,10 @@ public class BemElement extends ParametricElement {
 				return i;
 			}
 		}
-		
+
 		IPoint3d[] bpoints = getElementsBoundaryPointsList();
 		for (int i = 0; i < bpoints.length; i++) {
-			if(new BemNode(bpoints[i]).coincides(n)) {
+			if (new BemNode(bpoints[i]).coincides(n)) {
 				return i;
 			}
 		}
@@ -1309,62 +1310,62 @@ public class BemElement extends ParametricElement {
 		throw new UnsupportedOperationException();
 
 	}
-	
+
 	/** Get a matrix which lines are points located at the boundary of the element.
 	 * For continuous elements, these points are the element's nodes (incidences).
-	 * For discontinuous elements, these points are the original nodes, before "internalization". 
+	 * For discontinuous elements, these points are the original nodes, before "internalization".
 	 * @return A IMatrix. */
 	public IPoint3d[] getElementsBoundaryPointsList() {
-		
+
 		IPoint3d[] bPoints = new IPoint3d[getIncidence().size()];
-		
-		double[] lb = getShiftLambda();		
-		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();		
+
+		double[] lb = getShiftLambda();
+		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
 		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
-			
+
 		for (int i = 0; i < getIncidence().size(); i++) {
-			
+
 			double[] coords = new double[getAnalysisModel().getDominion()];
 			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
-				
+
 				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
 				IVector n = getShape().getShapeFunction(g, null, lb);
 				IVector coord = incidencesCoords.getColumn(j);
-				
+
 				coords[j] = n.dot(coord);
-				
+
 			}
-			
+
 			bPoints[i] = new IPoint3d(coords);
 		}
-		
+
 		return bPoints;
 	}
-	
+
 	/** Get a matrix which lines are points located at the boundary of the element.
 	 * For continuous elements, these points are the element's nodes (incidences).
-	 * For discontinuous elements, these points are the original nodes, before "internalization". 
+	 * For discontinuous elements, these points are the original nodes, before "internalization".
 	 * @return A IMatrix. */
 	public IMatrix getElementsBoundaryPoints() {
-		
+
 		IMatrix bPoints = new IMatrix(getIncidence().size(), getAnalysisModel().getDominion());
-		
-		double[] lb = getShiftLambda();		
-		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();		
+
+		double[] lb = getShiftLambda();
+		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
 		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
-			
-		for (int i = 0; i < getIncidence().size(); i++) {					
+
+		for (int i = 0; i < getIncidence().size(); i++) {
 			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
-				
+
 				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
 				IVector n = getShape().getShapeFunction(g, null, lb);
 				IVector coord = incidencesCoords.getColumn(j);
-				
+
 				bPoints.setElement(i, j, n.dot(coord));
-				
-			}			
+
+			}
 		}
-		
+
 		return bPoints;
 	}
 

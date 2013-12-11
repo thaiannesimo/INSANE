@@ -76,6 +76,7 @@ public class ModelSelector {
 	public static final String BEM_STRIP_MULTIPLE_HOLES_4 = "BEM_STRIP_MULTIPLE_HOLES_4";
 	public static final String BEM_VNOTCHED_STRIP_2 = "BEM_VNOTCHED_STRIP_2";
 	public static final String BEM_MODELVI = "BEM_MODELVI";
+	public static final String BEM_MODELIX = "BEM_MODELIX";
 	public static final String BEM_TENSION_TEST_SPECIMEN_4 = "BEM_TENSION_TEST_SPECIMEN_4";
 
 	// - 2D Elasticity Infinite Domain
