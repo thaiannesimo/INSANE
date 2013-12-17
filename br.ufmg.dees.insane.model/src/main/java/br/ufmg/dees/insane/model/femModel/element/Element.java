@@ -69,6 +69,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/** The label of this Element. */
 	private String label;
+	
+	/** The label of this Element. */
+	private String info;
 
 	/** The incidence of this Element. */
 	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
@@ -1684,6 +1687,20 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public IVector getQlm() throws Exception {
 		return this.problemDriver.getQlm(this);
+	}
+
+	/**
+	 * @return info of this element
+	 */
+	public String getInfo() {
+		return info;
+	}
+
+	/**
+	 * @param info return info of this element
+	 */
+	public void setInfo(String info) {
+		this.info = info;
 	}
 
 }

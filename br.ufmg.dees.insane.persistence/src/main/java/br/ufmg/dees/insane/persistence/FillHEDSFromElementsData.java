@@ -71,6 +71,7 @@ public class FillHEDSFromElementsData {
 		LinkedList<Vertex> vertices = heModel.getVerticesList();
 		Solid solid;
 		String label = "";
+		String info = "";
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
@@ -89,6 +90,10 @@ public class FillHEDSFromElementsData {
 					OMElement elementNode = elementListIter.next();
 					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
 
+					if (elementNode.getAttribute(new QName(null, "info")) != null) {
+						info = elementNode.getAttributeValue(new QName(null, "info")).trim();
+					}
+					
 					// Read "<Incidence ...>"
 					incidence = new ArrayList<String>();
 					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
@@ -1055,6 +1060,11 @@ public class FillHEDSFromElementsData {
 							throw new Exception("Invalid Element Class");
 						}
 
+						//Input info in solid HEDS
+						if (info != "") {
+							solid.getValues().put("info", info);
+						}
+						
 						// Read "<IntegrationOrder>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
@@ -1536,6 +1546,8 @@ public class FillHEDSFromElementsData {
 			if ((i + 1) == vertices.size()) {
 				// A edge is create.
 				edge = new Edge(vertices.get(i), vertices.getFirst());
+				edge.getRightHalfEdge().setLoop(loop);
+				edge.getLeftHalfEdge().setLoop(loop);
 				// Check if the edge exist. If it does, search the respective
 				// edge and put it on the
 				// list.
@@ -1554,6 +1566,8 @@ public class FillHEDSFromElementsData {
 				}
 			} else {
 				edge = new Edge(vertices.get(i), vertices.get(i + 1));
+				edge.getRightHalfEdge().setLoop(loop);
+				edge.getLeftHalfEdge().setLoop(loop);
 				if (checkEdge(edge, planarSubdivision.getEdgesList())) {
 					edge = searchEdge(edge, planarSubdivision.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);

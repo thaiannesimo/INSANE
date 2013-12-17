@@ -37,13 +37,14 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.LayerVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.MarkDraw;
+import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -191,11 +192,10 @@ public class LayersComposer implements Composable {
 							}
 							for (int j = 0; j < verticesList.size(); j++) {
 								Vertex v = verticesList.get(j);
-								MarkDraw draw = new MarkDraw(v.getCoords(), 0.15, 0.15, MarkDraw.TIMES, view, v);
-								draw.setSize(5.0);
-								draw.setColor(new Color(255, 0, 0));
-								draw.setWidth(2.0f);
-								verticesDraw.add(draw);
+								PointDraw pD = new PointDraw(v.getCoords(), (IViewJOGL) this.view, v);
+								pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
+								pD.setColor(new Color(255, 0, 0));
+								verticesDraw.add(pD);
 							}
 						}
 					}

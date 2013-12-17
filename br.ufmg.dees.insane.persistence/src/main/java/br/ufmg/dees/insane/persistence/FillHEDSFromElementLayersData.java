@@ -62,12 +62,13 @@ public class FillHEDSFromElementLayersData {
 	 */
 	@SuppressWarnings("unchecked")
 	public static void fillElementsLayersListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement elementListElement, String ns) throws Exception {
-		HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
-	LinkedList<Solid> solids = hemLayers.getSolidsList();
+		//HalfEdgeDataStructure hemLayers = new HalfEdgeDataStructure();
+		LinkedList<Solid> solids = heModel.getSolidsList();
 		LinkedList<Vertex> vertices = heModel.getVerticesList();
 		Solid solid;
-		Solid solidParent;
+//		Solid solidParent;
 		String label = "";
+		String info = "";
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
@@ -82,7 +83,8 @@ public class FillHEDSFromElementLayersData {
 				while (elementListIter.hasNext()) {
 					OMElement elementNode = elementListIter.next();
 					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
-					solidParent = heModel.getSolid(label);
+					
+					//solidParent = heModel.getSolid(label);
 					OMElement elementLayersListElement = elementNode.getFirstChildWithName(new QName(ns, "LayerList"));
 					if (!(elementLayersListElement == null)) {
 
@@ -90,7 +92,11 @@ public class FillHEDSFromElementLayersData {
 						while (layerListIter.hasNext()) {
 							OMElement elementLayerNode = layerListIter.next();
 							label = elementLayerNode.getAttributeValue(new QName(null, "label")).trim();
-
+							
+							if (elementLayerNode.getAttribute(new QName(null, "info")) != null) {
+								info = elementLayerNode.getAttributeValue(new QName(null, "info")).trim();
+							}
+							
 							// Read "<Incidence ...>"
 							incidence = new ArrayList<String>();
 							xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "Incidence"));
@@ -116,7 +122,7 @@ public class FillHEDSFromElementLayersData {
 										v.getFacesID().add(label);
 										vList.add(v);
 									}
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 								} else if (text.equals("L3")) {
 									solid.setValue("Shape", "L3");
 
@@ -127,12 +133,12 @@ public class FillHEDSFromElementLayersData {
 									LinkedList<Vertex> vList = new LinkedList<Vertex>();
 									vList.add(verticesMap.get(incidence.get(0)));
 									vList.add(verticesMap.get(incidence.get(1)));
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 
 									vList = new LinkedList<Vertex>();
 									vList.add(verticesMap.get(incidence.get(1)));
 									vList.add(verticesMap.get(incidence.get(2)));
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 
 								} else if (text.equals("L4")) {
 									solid.setValue("Shape", "L4");
@@ -144,21 +150,26 @@ public class FillHEDSFromElementLayersData {
 									LinkedList<Vertex> vList = new LinkedList<Vertex>();
 									vList.add(verticesMap.get(incidence.get(0)));
 									vList.add(verticesMap.get(incidence.get(1)));
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 
 									vList = new LinkedList<Vertex>();
 									vList.add(verticesMap.get(incidence.get(1)));
 									vList.add(verticesMap.get(incidence.get(2)));
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 
 									vList = new LinkedList<Vertex>();
 									vList.add(verticesMap.get(incidence.get(2)));
 									vList.add(verticesMap.get(incidence.get(3)));
-									createFace(hemLayers, vList, label, solid);
+									createFace(heModel, vList, label, solid);
 								} else {
 									throw new Exception("Invalid Element Class");
 								}
 
+								//Input info in solid HEDS
+								if (info != "") {
+									solid.getValues().put("info", info);
+								}
+								
 								// Read "<IntegrationOrder>"
 								xmlElement = elementLayerNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 								if (!(xmlElement == null)) {
@@ -393,8 +404,8 @@ public class FillHEDSFromElementLayersData {
 							} // end of each Element
 							solids.add(solid);
 						}
-						hemLayers.setSolidsList(solids);
-						solidParent.setValue("LayersList", hemLayers);
+						heModel.setSolidsList(solids);
+					//	solidParent.setValue("LayersList", hemLayers);
 					}
 				}
 
@@ -460,6 +471,8 @@ public class FillHEDSFromElementLayersData {
 			if ((i + 1) == vertices.size()) {
 				// A edge is create.
 				edge = new Edge(vertices.get(i), vertices.getFirst());
+				edge.getRightHalfEdge().setLoop(loop);
+				edge.getLeftHalfEdge().setLoop(loop);
 				// Check if the edge exist. If it does, search the respective
 				// edge and put it on the
 				// list.
@@ -478,6 +491,8 @@ public class FillHEDSFromElementLayersData {
 				}
 			} else {
 				edge = new Edge(vertices.get(i), vertices.get(i + 1));
+				edge.getRightHalfEdge().setLoop(loop);
+				edge.getLeftHalfEdge().setLoop(loop);
 				if (checkEdge(edge, planarSubdivision.getEdgesList())) {
 					edge = searchEdge(edge, planarSubdivision.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);

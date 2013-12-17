@@ -1202,6 +1202,7 @@
         		</xs:all>
         		<xs:attribute name="class" use="required"/>
         		<xs:attribute name="label" type="xs:string" use="required"/>
+			<xs:attribute name="info" type="xs:string" use="optional"/>
     		</xs:complexType>
 	</xs:element>
 
@@ -1319,6 +1320,7 @@
         	</xs:all>
 		<xs:attribute name="class" type="xs:string" use="required"/>
         	<xs:attribute name="label" type="xs:string" use="required"/>
+		<xs:attribute name="info" type="xs:string" use="optional"/>
     	</xs:complexType>
 	</xs:element>
 	<!-- End layer schema -->

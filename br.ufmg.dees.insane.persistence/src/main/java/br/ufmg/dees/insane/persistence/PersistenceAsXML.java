@@ -4298,6 +4298,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							elm.setParametricElm(oldElm);
 						}
 						elm.setLabel(elementNode.getAttributeValue(new QName(null, "label")).trim());
+						
+						if (elementNode.getAttribute(new QName(null, "info")) != null) {
+							elm.setInfo(elementNode.getAttributeValue(new QName(null, "info")).trim());
+						}
 
 						// Read "<Incidence ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
@@ -4424,6 +4428,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								Layer layer = Layer.createInstance(attlayer);
 
 								layer.setLabel(omElement.getAttributeValue(new QName(null, "label")).trim());
+								
+								if (omElement.getAttribute(new QName(null, "info")) != null) {
+									layer.setInfo(omElement.getAttributeValue(new QName(null, "info")).trim());
+								}
+								
 								// Read "<LayerShape...>"
 								OMElement layerElement = omElement.getFirstChildWithName(new QName(ns, "Shape"));
 								if (!(layerElement == null)) {
@@ -8846,6 +8855,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					}
 				}
 				elmElement.addAttribute("label", "" + elm.getLabel(), null);
+				if (elm.getInfo() != null) {
+					elmElement.addAttribute("info", "" + elm.getInfo(), null);
+				}
 				elmElementList.addChild(elmElement);
 
 				// Creating element "Incidence"
@@ -9024,6 +9036,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmElement.addAttribute("class", "" + s, null);
 				}
 				elmElement.addAttribute("label", "" + elm.getLabel(), null);
+				if (elm.getInfo() != null) {
+					elmElement.addAttribute("info", "" + elm.getInfo(), null);
+				}
 				elmElementList.addChild(elmElement);
 
 				// Creating element "Incidence"
@@ -9602,21 +9617,21 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								elmNode.addChild(elmNodalDam);
 							}
 						}
-
+					
 						// Creating elements "Constitutive variables"
 						if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
 							OMElement elmNodalConstVar = fac.createOMElement("NodalConstitutiveVariables", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("0.000000000E00"); 
+							fmt.applyPattern("0.000000000E00");
 							IVector cVar = constVar.getColumn(cont);
 							for (int i = 0; i < cVar.getSize(); i++) {
 								elmNodalConstVar.addChild(fac.createOMText(String.valueOf(fmt.format(cVar.getElement(i)))));
 								if (elm instanceof CompositeElement) {
-									if (i != ((CompositeReinforcedConcrete) (elm.getAnalysisModel())).getParentAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != elm.getConstitutiveModel().getConstitutiveVariablesLabels().length - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								} else {
 
-									if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+									if (i != elm.getConstitutiveModel().getConstitutiveVariablesLabels().length - 1) {
 										elmNodalConstVar.addChild(fac.createOMText(" "));
 									}
 								}
@@ -9686,7 +9701,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						OMElement elmElementLayer = fac.createOMElement("Layer", "http://www.dees.ufmg.br", null);
 						elmElementLayer.addAttribute("class", "" + layer.getClass().getSimpleName(), null);
 						elmElementLayer.addAttribute("label", "" + layer.getLabel(), null);
-
+						if (layer.getInfo() != null) {
+							elmElementLayer.addAttribute("info", "" + layer.getInfo(), null);
+						}
+						
 						//Creatin elemet "layer Shape"
 						OMElement elmElementLayerShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
 						elmElementLayerShape.addChild(fac.createOMText(layer.getShape().getClass().getSimpleName()));

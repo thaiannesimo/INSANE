@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -96,9 +97,26 @@ public class EdgesComposer implements Composable {
 		edgesDraw = new ArrayList<LineDraw>();
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
-			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
-				edgesDraw.add(line);
+			
+			boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues().containsKey("info");
+			if (cntrl) {
+				String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValue("info");
+				if (info.equals("Reinforcement_Bar")) {
+					LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
+					line.setWidth(3.0f);
+					line.setStippled(true);
+					line.setColor(new Color(200, 0, 0));
+					this.edgesDraw.add(line);
+				}
+			} else {
+				if (!edgeVisualizable.getInvisibleList().contains(edge)) {
+					LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
+					line.setColor(this.edgeVisualizable.getColor());
+					((LineDraw) line).setWidth(this.edgeVisualizable.getWidth());
+					((LineDraw) line).setIntensity(this.edgeVisualizable.getIntensity());
+					((LineDraw) line).setBlend(this.edgeVisualizable.isBlend());
+					edgesDraw.add(line);
+				}
 			}
 		}
 	}
@@ -124,10 +142,10 @@ public class EdgesComposer implements Composable {
 			ListIterator<LineDraw> sts = edgesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				draw.setColor(this.edgeVisualizable.getColor());
-				((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
-				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
-				((LineDraw) draw).setBlend(this.edgeVisualizable.isBlend());
+//				draw.setColor(this.edgeVisualizable.getColor());
+//				((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
+//				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
+//				((LineDraw) draw).setBlend(this.edgeVisualizable.isBlend());
 				draw.draw(gl.getGL());
 			}
 		}

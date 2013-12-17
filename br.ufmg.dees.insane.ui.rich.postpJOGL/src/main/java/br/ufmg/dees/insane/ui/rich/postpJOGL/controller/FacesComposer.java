@@ -168,9 +168,21 @@ public class FacesComposer implements Composable {
 						this.facesDraw.add(draw);
 					}
 				} else {
-					LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
-					line.setColor(new Color(0, 0, 255));
-					this.facesDraw2.add(line);
+					if (face.getPlanarSubdivision().getValues().containsKey("info")) {
+						String info = (String) face.getPlanarSubdivision().getValue("info");
+						if (info.equals("Reinforcement_Bar")) {
+							LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
+							line.setWidth(3.0f);
+							line.setColor(new Color(200, 0, 0));
+							this.facesDraw2.add(line);
+						}
+					} else {
+						LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
+						line.setColor(new Color(0, 0, 255));
+						this.facesDraw2.add(line);
+
+					}
+					
 				}
 
 			}

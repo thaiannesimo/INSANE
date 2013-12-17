@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing an emdedded layer.
  * @author Saulo Silvestre de castro
- * @since Março 2013
+ * @since Marï¿½o 2013
  */
 public abstract class Layer implements java.io.Serializable {
 
@@ -50,6 +50,9 @@ public abstract class Layer implements java.io.Serializable {
 
 	/** The label of this layer. */
 	private String label;
+	
+	/** The label of this info. */
+	private String info;
 
 	/** The incidence of this layer. */
 	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
@@ -270,8 +273,22 @@ public abstract class Layer implements java.io.Serializable {
 	
 	/**
 	 * Return the nodal state variable of this layer.
-	 * @param gNOfDOF gNOfDOF é o numero de graus de liberdade globlal do elemento
+	 * @param gNOfDOF gNOfDOF o numero de graus de liberdade globlal do elemento
 	 * @return state variables array
 	 */
 	public abstract double[] getStateVariables(int gNOfDOF);
+
+	/**
+	 * @return info of this element
+	 */
+	public String getInfo() {
+		return info;
+	}
+
+	/**
+	 * @param info return info of this element
+	 */
+	public void setInfo(String info) {
+		this.info = info;
+	}
 }
