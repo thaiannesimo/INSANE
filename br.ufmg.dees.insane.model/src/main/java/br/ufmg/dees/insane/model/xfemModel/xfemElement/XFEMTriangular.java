@@ -57,12 +57,12 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * @author Kelson Wolff
- *
+ * 
  */
-public abstract class XFEMTriangular extends XFEMElement { 
-	
+public abstract class XFEMTriangular extends XFEMElement {
+
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID</code>.
 	 */
 	private static final long serialVersionUID = 1L;
 
@@ -73,192 +73,209 @@ public abstract class XFEMTriangular extends XFEMElement {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#initDegenerations()
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#
+	 * initDegenerations()
 	 */
 	@Override
-	public void initDegenerations()
-    {
+	public void initDegenerations() {
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
-		for(int i = 0; i < (this.getIntegrationOrder()[0]); i++)
-		{
+		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0]-1,(3*i)));
-			nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0]-1,(3*i+1)));
+			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i)));
+			nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i + 1)));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0]-1,i));
+			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			((Degeneration)this.getDegenerations().get(k-1)).setRepresentation(representation);
-			((Degeneration)this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			((Degeneration) this.getDegenerations().get(k - 1)).setRepresentation(representation);
+			((Degeneration) this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
 			k++;
 		}
-    }
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#getElmCoefficient()
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#
+	 * getElmCoefficient()
 	 */
 	@Override
 	/** Return the element integrationCoefficient
-	*@return The thickness * 1/2 of this triangular parametric element.
-	*/
-	public double getElmCoefficient()
-	{
+	 *@return The thickness * 1/2 of this triangular parametric element.
+	 */
+	public double getElmCoefficient() {
 		return 0.5;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.ParametricElement#addDegeneration(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * br.ufmg.dees.insane.model.femModel.element.ParametricElement#addDegeneration
+	 * (br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
 	 */
 	@Override
-	public void addDegeneration(Degeneration dg){
+	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof XFEMPrescribedDegeneration) {
-		    try {
-			this.getDegenerations().add((XFEMPrescribedDegeneration)(((XFEMPrescribedDegeneration)dg).clone()));
-		    }
-		    catch (CloneNotSupportedException e) {
-			e.printStackTrace();
-		    }
-		}
-		else {
-		    Degeneration dgn = new Thickness();
-		    dgn.setOriginalLabel(dg.getOriginalLabel());
+			try {
+				this.getDegenerations().add((XFEMPrescribedDegeneration) (((XFEMPrescribedDegeneration) dg).clone()));
+			} catch (CloneNotSupportedException e) {
+				e.printStackTrace();
+			}
+		} else {
+			Degeneration dgn = new Thickness();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
 
-		    for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-		    	try {
-		    		((Degeneration)dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-		    	}
-		    	catch (CloneNotSupportedException e) {
-		    		e.printStackTrace();
-		    	}
-		    }
-		    this.getDegenerations().add(dgn);
+			for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+				try {
+					((Degeneration) dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+				} catch (CloneNotSupportedException e) {
+					e.printStackTrace();
+				}
+			}
+			this.getDegenerations().add(dgn);
 		}
 	}
-	
-	public void addDegenerations(List<Degeneration> dgs){
+
+	public void addDegenerations(List<Degeneration> dgs) {
 		this.getDegenerations().addAll(dgs);
 	}
 
-	/* (non-Javadoc)
+	/*
+	 * (non-Javadoc)
+	 * 
 	 * @see br.ufmg.dees.insane.model.xfemModel.element.XFEMElement#getMyArea()
 	 */
 	@Override
-	public abstract double getMyArea(); 
-	
+	public abstract double getMyArea();
+
 	/**
 	 * Gets the number of faces of this Element.
+	 * 
 	 * @return Returns the number of faces of this Element.
 	 */
 	public abstract int getNbFaces();
-	
+
 	/**
 	 * Gets the number of nodes pertaining at each face of this Element.
-	 * @return Returns the number of nodes pertaining at each face of this Element.
+	 * 
+	 * @return Returns the number of nodes pertaining at each face of this
+	 *         Element.
 	 */
 	public abstract int getNbNodesFace();
-	
+
 	/**
-	 * Gets the Incidence List (Nodes List) of this Element setted in a counter-clock-wise order.
-	 * @return Returns the incidence List of this Element setted in a counter-clock-wise order.
+	 * Gets the Incidence List (Nodes List) of this Element setted in a
+	 * counter-clock-wise order.
+	 * 
+	 * @return Returns the incidence List of this Element setted in a
+	 *         counter-clock-wise order.
 	 */
 	public abstract ArrayList<ElementNode> getCCWIncidence();
-	
+
 	/**
-	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label of each node
-	 * getted in a counter-clock-wise order.
-	 * @return Returns the Incidence Array of this Element that hold the label of each node
-	 * getted in a counter-clock-wise order.
+	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label
+	 * of each node getted in a counter-clock-wise order.
+	 * 
+	 * @return Returns the Incidence Array of this Element that hold the label
+	 *         of each node getted in a counter-clock-wise order.
 	 */
 	public abstract String[] getCCWIncidenceString();
-	
+
 	/**
-	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label of each node
-	 * getted in a counter-clock-wise order.
-	 * @return Returns the Incidence Array of this Element that hold the label of each node
-	 * getted in a counter-clock-wise order.
+	 * Gets the Incidence Array (Nodes Array)of this Element that hold the label
+	 * of each node getted in a counter-clock-wise order.
+	 * 
+	 * @return Returns the Incidence Array of this Element that hold the label
+	 *         of each node getted in a counter-clock-wise order.
 	 */
 	public abstract String[] getIncidenceString();
-	
+
 	/**
-	 * Sets the Incidence List (Nodes List) of this Element in a 
+	 * Sets the Incidence List (Nodes List) of this Element in a
 	 * counter-clock-wise order.
 	 */
 	public abstract void setCCWIncidence();
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.element.Element#extrapolatesToNodes(java.util.ArrayList, java.util.ArrayList)
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * br.ufmg.dees.insane.model.femModel.element.Element#extrapolatesToNodes
+	 * (java.util.ArrayList, java.util.ArrayList)
 	 */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
+		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
 		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-		    IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
-		    values.setElement(i,extra.extrapolateTo(p));
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+			values.setElement(i, extra.extrapolateTo(p));
 		}
 		return values;
 	}
-	
+
 	public void setEnrichmentForMyNodes(EnrichmentItem enrItem, XFemModel model) {
 		// TODO Auto-generated method stub
-		if(model.getCrackPropagation() instanceof CohesiveCrackPropagation){
-			if(enrItem instanceof CrackInterior){
-				ListIterator<CrackTip> tips = ((CrackInterior)enrItem).getMyTips().listIterator();
-				while(tips.hasNext()){
+		if (model.getCrackPropagation() instanceof CohesiveCrackPropagation) {
+			if (enrItem instanceof CrackInterior) {
+				ListIterator<CrackTip> tips = ((CrackInterior) enrItem).getMyTips().listIterator();
+				while (tips.hasNext()) {
 					CrackTip tip = (CrackTip) tips.next();
-					if(!tip.isStillInTipElement() && (tip.isOnElementEdge() || (tip.isOnNode() && !tip.isParallelToElementEdge())) && this.isCohesiveCrackSplited()){
-						// Enriches all non-conflicting nodes that belongs to this XFEMElement		
+					if (!tip.isStillInTipElement() && (tip.isOnElementEdge() || (tip.isOnNode() && !tip.isParallelToElementEdge())) && this.isCohesiveCrackSplited()) {
+						// Enriches all non-conflicting nodes that belongs to
+						// this XFEMElement
 						List<XFEMElementNode> nonEnrichedNodes = new ArrayList<XFEMElementNode>();
 						List<XFEMElementNode> enrichedNodes = new ArrayList<XFEMElementNode>();
 						boolean areaInclusionCriterion = tip.getInclusionCriterion(this);
-						if(areaInclusionCriterion == false){
+						if (areaInclusionCriterion == false) {
 							ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-							while(nodes.hasNext()){
+							while (nodes.hasNext()) {
 								XFEMElementNode node = (XFEMElementNode) nodes.next();
-								if(!enrichedNodes.contains(node))
+								if (!enrichedNodes.contains(node))
 									nonEnrichedNodes.add(node);
 							}
 						}
-						if(tip.isOnNode()){
+						if (tip.isOnNode()) {
 							double xRef = tip.getTipSegment().getSecondPoint().getX();
 							double yRef = tip.getTipSegment().getSecondPoint().getY();
 							boolean isOnCornerNode = false;
 							ListIterator<XFEMElementNode> cornerNodes = this.getMyCorners().listIterator();
-							while(cornerNodes.hasNext() && !isOnCornerNode){
+							while (cornerNodes.hasNext() && !isOnCornerNode) {
 								XFEMElementNode cornerNode = cornerNodes.next();
 								double x = cornerNode.getX();
 								double y = cornerNode.getY();
-								if(x == xRef && y == yRef){
+								if (x == xRef && y == yRef) {
 									isOnCornerNode = true;
 									nonEnrichedNodes.add(cornerNode);
 								}
 							}
-							if(!isOnCornerNode)
+							if (!isOnCornerNode)
 								nonEnrichedNodes = this.getTipEdgeIncidence(tip);
-						}
-						else
+						} else
 							nonEnrichedNodes = this.getTipEdgeIncidence(tip);
 						List<XFEMElementNode> allNonEnrichedNodes = new ArrayList<XFEMElementNode>();
-						if(!nonEnrichedNodes.isEmpty())
+						if (!nonEnrichedNodes.isEmpty())
 							allNonEnrichedNodes.addAll(nonEnrichedNodes);
 						ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
-							if(!allNonEnrichedNodes.contains(node)){
+							if (!allNonEnrichedNodes.contains(node)) {
 								node.isEnrichable(true);
-								if(!(node.getEnrichmentItemListOfNode().contains(enrItem))){
+								if (!(node.getEnrichmentItemListOfNode().contains(enrItem))) {
 									node.setEnrichmentItemListOfNode(enrItem);
 								}
-							}	 
+							}
 						}
-					}
-					else if(tip.isOnNode() && tip.isParallelToElementEdge()){
-						
+					} else if (tip.isOnNode() && tip.isParallelToElementEdge()) {
+
 						List<XFEMElementNode> enrichedNodesList = new ArrayList<XFEMElementNode>();
 						Segment cTipSeg = tip.getTipSegment();
 						IPoint3d p0 = cTipSeg.getFirstPoint();
@@ -267,71 +284,72 @@ public abstract class XFEMTriangular extends XFEMElement {
 						int index = 0;
 						boolean found = false;
 						ListIterator<Segment> segs = this.getSegmentedEdgesCorners().listIterator();
-						while(segs.hasNext() && !found){
+						while (segs.hasNext() && !found) {
 							i = i + 1;
 							Segment seg = (Segment) segs.next();
-							double midX = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX())/2.0;
-							double midY = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY())/2.0;
+							double midX = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX()) / 2.0;
+							double midY = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY()) / 2.0;
 							IPoint3d test = new IPoint3d(midX, midY);
-							if(cTipSeg.isAligned(test, p0, p1)){
+							if (cTipSeg.isAligned(test, p0, p1)) {
 								index = i;
 								found = true;
 							}
-						}	
+						}
 						String[][] nodeLabels = this.getFacesIncidenceArray();
-						for(int j=0; j<nodeLabels.length; j++){
+						for (int j = 0; j < nodeLabels.length; j++) {
 							String labelNode = nodeLabels[index - 1][j];
 							ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-							while(nodes.hasNext()){
-								XFEMElementNode node = (XFEMElementNode) nodes.next();	
-								if(labelNode.equals(node.getNode().getLabel()) && !(node.getNode().getX() == p1.getX() && node.getNode().getY() == p1.getY()))
+							while (nodes.hasNext()) {
+								XFEMElementNode node = (XFEMElementNode) nodes.next();
+								if (labelNode.equals(node.getNode().getLabel()) && !(node.getNode().getX() == p1.getX() && node.getNode().getY() == p1.getY()))
 									enrichedNodesList.add(node);
 							}
 						}
-						
+
 						ListIterator<XFEMElementNode> enrichedNodes = enrichedNodesList.listIterator();
-						while(enrichedNodes.hasNext()){
+						while (enrichedNodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) enrichedNodes.next();
 							node.isEnrichable(true);
-							if(!(node.getEnrichmentItemListOfNode().contains(enrItem))){
+							if (!(node.getEnrichmentItemListOfNode().contains(enrItem))) {
 								node.setEnrichmentItemListOfNode(enrItem);
 							}
 						}
-					}
-					else if(tip.isOnElementEdge() && tip.isParallelToElementEdge() && !this.isCohesiveCrackSplited()){
-		
+					} else if (tip.isOnElementEdge() && tip.isParallelToElementEdge() && !this.isCohesiveCrackSplited()) {
+
 						Segment crackSeg = tip.getTipSegment();
-						double xCrackMidPoint = (crackSeg.getFirstPoint().getX() + crackSeg.getSecondPoint().getX())/2.0;
-						double yCrackMidPoint = (crackSeg.getFirstPoint().getY() + crackSeg.getSecondPoint().getY())/2.0;
-						IPoint3d crackMidPoint = new IPoint3d(xCrackMidPoint,yCrackMidPoint);
+						double xCrackMidPoint = (crackSeg.getFirstPoint().getX() + crackSeg.getSecondPoint().getX()) / 2.0;
+						double yCrackMidPoint = (crackSeg.getFirstPoint().getY() + crackSeg.getSecondPoint().getY()) / 2.0;
+						IPoint3d crackMidPoint = new IPoint3d(xCrackMidPoint, yCrackMidPoint);
 						IVector crackV = crackSeg.getUnitaryVector();
-						
+
 						ListIterator<Segment> segs = this.getSegmentedEdgesCorners().listIterator();
-						
+
 						int index = -1;
-						double smallestTheta = Double.POSITIVE_INFINITY;;
+						double smallestTheta = Double.POSITIVE_INFINITY;
+						;
 						double theta = 0.0;
-						double smallestDist = Double.POSITIVE_INFINITY;;
+						double smallestDist = Double.POSITIVE_INFINITY;
+						;
 						double dist = 0.0;
-						
-						while(segs.hasNext()){
+
+						while (segs.hasNext()) {
 							Segment seg = segs.next();
-							double xSegMidPoint = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX())/2.0;
-							double ySegMidPoint = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY())/2.0;
-							IPoint3d segMidPoint = new IPoint3d(xSegMidPoint,ySegMidPoint);
+							double xSegMidPoint = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX()) / 2.0;
+							double ySegMidPoint = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY()) / 2.0;
+							IPoint3d segMidPoint = new IPoint3d(xSegMidPoint, ySegMidPoint);
 							IVector segVp = seg.getUnitaryVector();
 							IVector segVn = new IVector(segVp);
 							segVn.negate();
 							double cos1 = crackV.dot(segVp);
 							double cos2 = crackV.dot(segVn);
 							double cosTheta = 0.0;
-							if(cos1 > 0 && cos2 < 0)
+							if (cos1 > 0 && cos2 < 0)
 								cosTheta = cos1;
-							else if(cos2 > 0 && cos1 < 0)
+							else if (cos2 > 0 && cos1 < 0)
 								cosTheta = cos2;
 							theta = Math.toDegrees(Math.acos(cosTheta));
 							dist = crackMidPoint.distance(segMidPoint);
-							if(theta < smallestTheta && dist < smallestDist){
+							if (theta < smallestTheta && dist < smallestDist) {
 								smallestTheta = theta;
 								smallestDist = dist;
 								index++;
@@ -348,60 +366,68 @@ public abstract class XFEMTriangular extends XFEMElement {
 						double z2 = pickedSeg.getSecondPoint().getZ();
 						Node n1 = model.getNode(x1, y1, z1);
 						Node n2 = model.getNode(x2, y2, z2);
-						String[][] pickedFaceLabelNodes = this.getFacesIncidenceArray(); 
-						for(int i=0; i<this.getNbFaces(); i++){
-							for(int j=0; j<this.getNbNodesFace(); j++){
+						String[][] pickedFaceLabelNodes = this.getFacesIncidenceArray();
+						for (int i = 0; i < this.getNbFaces(); i++) {
+							for (int j = 0; j < this.getNbNodesFace(); j++) {
 								String pickedFaceLabelNode = pickedFaceLabelNodes[i][j];
 								initialEnrichedNodes.add(model.getNode(pickedFaceLabelNode));
 							}
-							if(initialEnrichedNodes.contains(n1) && initialEnrichedNodes.contains(n2))
+							if (initialEnrichedNodes.contains(n1) && initialEnrichedNodes.contains(n2))
 								enrichedNodes.addAll(initialEnrichedNodes);
 							initialEnrichedNodes.clear();
 						}
-							
+
 						List<XFEMElementNode> enrichedXFEMElementNodes = new ArrayList<XFEMElementNode>();
 						ListIterator<Node> nodes = enrichedNodes.listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							Node node = nodes.next();
 							ListIterator<ElementNode> xfemElementNodes = this.getIncidence().listIterator();
-							while(xfemElementNodes.hasNext()){
+							while (xfemElementNodes.hasNext()) {
 								XFEMElementNode xfemElementNode = (XFEMElementNode) xfemElementNodes.next();
-								if(xfemElementNode.getNode().equals(node))
+								if (xfemElementNode.getNode().equals(node))
 									enrichedXFEMElementNodes.add(xfemElementNode);
 							}
 						}
-						
+
 						IPoint3d point1 = enrichedXFEMElementNodes.get(0).getNode().getPoint();
-						IPoint3d point2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint(); 
-						Segment segDirection1 = new Segment(point1,point2);
+						IPoint3d point2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint();
+						Segment segDirection1 = new Segment(point1, point2);
 						XFEMElementNode[] enrichedNodesArray = new XFEMElementNode[enrichedXFEMElementNodes.size()];
-						if(crackV.dot(segDirection1.getUnitaryVector()) < 0){
+						if (crackV.dot(segDirection1.getUnitaryVector()) < 0) {
 							int k = 0;
 							ListIterator<XFEMElementNode> nds = enrichedXFEMElementNodes.listIterator();
-							while(nds.hasNext()){
+							while (nds.hasNext()) {
 								XFEMElementNode nd = nds.next();
 								enrichedNodesArray[k] = nd;
 								k++;
 							}
 							enrichedXFEMElementNodes.clear();
-							for(int m=enrichedNodesArray.length-1; m>=0; m--)
-								enrichedXFEMElementNodes.add(enrichedNodesArray[m]); 
+							for (int m = enrichedNodesArray.length - 1; m >= 0; m--)
+								enrichedXFEMElementNodes.add(enrichedNodesArray[m]);
 						}
-						
+
 						IPoint3d tipPoint = tip.getTip().getPoint();
 						IPoint3d mP1 = enrichedXFEMElementNodes.get(0).getNode().getPoint();
-						IPoint3d mP2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size()-1).getNode().getPoint();
-						Segment mSeg = new Segment(mP1,mP2);
+						IPoint3d mP2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint();
+						Segment mSeg = new Segment(mP1, mP2);
 						IVector m = mSeg.getUnitaryVector();
-						
-						//Tests if crack tip segment is parallel to element edge
+
+						// Tests if crack tip segment is parallel to element
+						// edge
 						boolean crackTipIsParallelToElementEdge = false;
 						IPoint3d auxTip = new IPoint3d(tip.getTip().getCoordinates(0), tip.getTip().getCoordinates(1));
 						IPoint3d p0 = pickedSeg.getFirstPoint();
 						IPoint3d p1 = pickedSeg.getSecondPoint();
-						if(pickedSeg.on(auxTip) || pickedSeg.isAligned(auxTip, p0, p1))
-							crackTipIsParallelToElementEdge = true;		//The crack tip segment is parallel to element edge
-						if(crackTipIsParallelToElementEdge){						
+						if (pickedSeg.on(auxTip) || pickedSeg.isAligned(auxTip, p0, p1))
+							crackTipIsParallelToElementEdge = true; // The crack
+																	// tip
+																	// segment
+																	// is
+																	// parallel
+																	// to
+																	// element
+																	// edge
+						if (crackTipIsParallelToElementEdge) {
 							double tx = tip.getCrackOrientationVector().getElement(0);
 							double ty = tip.getCrackOrientationVector().getElement(1);
 
@@ -411,17 +437,17 @@ public abstract class XFEMTriangular extends XFEMElement {
 							double v2x = p1.getX() - auxTip.getX();
 							double v2y = p1.getY() - auxTip.getY();
 
-							double dotProduct1 = tx*v1x + ty*v1y;
-							double dotProduct2 = tx*v2x + ty*v2y;
+							double dotProduct1 = tx * v1x + ty * v1y;
+							double dotProduct2 = tx * v2x + ty * v2y;
 
-							if(dotProduct1 > 0)
+							if (dotProduct1 > 0)
 								tipPoint = p0;
-							else if(dotProduct2 > 0)
+							else if (dotProduct2 > 0)
 								tipPoint = p1;
 						}
-						
+
 						ListIterator<XFEMElementNode> nds = enrichedXFEMElementNodes.listIterator();
-						while(nds.hasNext()){
+						while (nds.hasNext()) {
 							XFEMElementNode nd = (XFEMElementNode) nds.next();
 							IPoint3d nodePoint = nd.getNode().getPoint();
 							IVector p = new IVector(3);
@@ -429,139 +455,139 @@ public abstract class XFEMTriangular extends XFEMElement {
 							p.setElement(1, nodePoint.getY() - tipPoint.getY());
 							p.setElement(2, nodePoint.getZ() - tipPoint.getZ());
 							double onAboveBelowTest = m.dot(p);
-							if(onAboveBelowTest < 0){
+							if (onAboveBelowTest < 0) {
 								ListIterator<ElementNode> myNodes = this.getIncidence().listIterator();
-								while(myNodes.hasNext()){
+								while (myNodes.hasNext()) {
 									XFEMElementNode myNode = (XFEMElementNode) myNodes.next();
-									if(nd.getNode().getLabel().toString().equals(myNode.getNode().getLabel().toString()) && !myNode.isEnrichable()){
+									if (nd.getNode().getLabel().toString().equals(myNode.getNode().getLabel().toString()) && !myNode.isEnrichable()) {
 										myNode.isEnrichable(true);
-										if(!(myNode.getEnrichmentItemListOfNode().contains(enrItem)))
+										if (!(myNode.getEnrichmentItemListOfNode().contains(enrItem)))
 											myNode.setEnrichmentItemListOfNode(enrItem);
 									}
 								}
-							}	 
+							}
 						}
-					}
-					else if(tip.isOnElementEdge() && tip.isOnNode() && !this.isCohesiveCrackSplited()){
-						// Enriches all non-conflicting nodes that belongs to this XFEMElement		
+					} else if (tip.isOnElementEdge() && tip.isOnNode() && !this.isCohesiveCrackSplited()) {
+						// Enriches all non-conflicting nodes that belongs to
+						// this XFEMElement
 						List<XFEMElementNode> nonEnrichedNodes = new ArrayList<XFEMElementNode>();
 						double xRef = tip.getTipSegment().getSecondPoint().getX();
 						double yRef = tip.getTipSegment().getSecondPoint().getY();
 						boolean isOnCornerNode = false;
 						ListIterator<XFEMElementNode> cornerNodes = this.getMyCorners().listIterator();
-						while(cornerNodes.hasNext() && !isOnCornerNode){
+						while (cornerNodes.hasNext() && !isOnCornerNode) {
 							XFEMElementNode cornerNode = cornerNodes.next();
 							double x = cornerNode.getX();
 							double y = cornerNode.getY();
-							if(x == xRef && y == yRef){
+							if (x == xRef && y == yRef) {
 								isOnCornerNode = true;
 								nonEnrichedNodes.add(cornerNode);
 							}
 						}
-						if(!isOnCornerNode)
+						if (!isOnCornerNode)
 							nonEnrichedNodes = this.getTipEdgeIncidence(tip);
 						List<XFEMElementNode> allNonEnrichedNodes = new ArrayList<XFEMElementNode>();
-						if(!nonEnrichedNodes.isEmpty())
+						if (!nonEnrichedNodes.isEmpty())
 							allNonEnrichedNodes.addAll(nonEnrichedNodes);
 						ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
-							if(!allNonEnrichedNodes.contains(node)){
+							if (!allNonEnrichedNodes.contains(node)) {
 								node.isEnrichable(true);
-								if(!(node.getEnrichmentItemListOfNode().contains(enrItem))){
+								if (!(node.getEnrichmentItemListOfNode().contains(enrItem))) {
 									node.setEnrichmentItemListOfNode(enrItem);
 								}
-							}	 
+							}
 						}
 					}
 				}
 			}
 		}
 	}
-	
+
 	public void setEnrichmentDelayedForMyNodes(EnrichmentItem enrItem, XFemModel model, XFEMElement currentTipElement) {
 		// TODO Auto-generated method stub
-		if(model.getCrackPropagation() instanceof CohesiveCrackPropagation){
-			if(enrItem instanceof CrackInterior){
-				ListIterator<CrackTip> tips = ((CrackInterior)enrItem).getMyTips().listIterator();
-				while(tips.hasNext()){
+		if (model.getCrackPropagation() instanceof CohesiveCrackPropagation) {
+			if (enrItem instanceof CrackInterior) {
+				ListIterator<CrackTip> tips = ((CrackInterior) enrItem).getMyTips().listIterator();
+				while (tips.hasNext()) {
 					CrackTip tip = (CrackTip) tips.next();
-					if(this.isCohesiveCrackSplited()){
+					if (this.isCohesiveCrackSplited()) {
 						List<XFEMElementNode> nonEnrichedNodesCurrentList = new ArrayList<XFEMElementNode>();
 						List<XFEMElementNode> nonEnrichedNodesList = new ArrayList<XFEMElementNode>();
-						if(tip.isOnNode()){
+						if (tip.isOnNode()) {
 							double xRef = tip.getTipSegment().getSecondPoint().getX();
 							double yRef = tip.getTipSegment().getSecondPoint().getY();
 							boolean isOnCornerNode = false;
 							ListIterator<XFEMElementNode> cornerNodes = currentTipElement.getMyCorners().listIterator();
-							while(cornerNodes.hasNext() && !isOnCornerNode){
+							while (cornerNodes.hasNext() && !isOnCornerNode) {
 								XFEMElementNode cornerNode = cornerNodes.next();
 								double x = cornerNode.getX();
 								double y = cornerNode.getY();
-								if(x == xRef && y == yRef){
+								if (x == xRef && y == yRef) {
 									isOnCornerNode = true;
 									nonEnrichedNodesList.add(cornerNode);
 								}
 							}
-							if(!isOnCornerNode)
+							if (!isOnCornerNode)
 								nonEnrichedNodesList = currentTipElement.getTipEdgeIncidence(tip);
-						}
-						else
+						} else
 							nonEnrichedNodesList = currentTipElement.getTipEdgeIncidence(tip);
 						ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
 							ListIterator<XFEMElementNode> nonEnrichedNodes = nonEnrichedNodesList.listIterator();
-							while(nonEnrichedNodes.hasNext()){
+							while (nonEnrichedNodes.hasNext()) {
 								XFEMElementNode nonEnrichednode = (XFEMElementNode) nonEnrichedNodes.next();
-								if(node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
+								if (node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
 									nonEnrichedNodesCurrentList.add(node);
-							}	 
+							}
 						}
 						nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
-							if(!nonEnrichedNodesCurrentList.contains(node) && !node.getIsEnriched()){
+							if (!nonEnrichedNodesCurrentList.contains(node) && !node.getIsEnriched()) {
 								node.isEnrichable(true);
-								if(!(node.getEnrichmentItemListOfNode().contains(enrItem)))
+								if (!(node.getEnrichmentItemListOfNode().contains(enrItem)))
 									node.setEnrichmentItemListOfNode(enrItem);
 							}
 						}
-					}
-					else if(this.isCohesiveCrackOnEdge()){
-						int indexOfLastSeg = ((PiecewiseLinear)tip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() - 2;
-						Segment crackSeg = ((PiecewiseLinear)tip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(indexOfLastSeg);
-						double xCrackMidPoint = (crackSeg.getFirstPoint().getX() + crackSeg.getSecondPoint().getX())/2.0;
-						double yCrackMidPoint = (crackSeg.getFirstPoint().getY() + crackSeg.getSecondPoint().getY())/2.0;
-						IPoint3d crackMidPoint = new IPoint3d(xCrackMidPoint,yCrackMidPoint);
+					} else if (this.isCohesiveCrackOnEdge()) {
+						int indexOfLastSeg = ((PiecewiseLinear) tip.getMyCrackInterior().getMyGeometry()).getSegmentList().size() - 2;
+						Segment crackSeg = ((PiecewiseLinear) tip.getMyCrackInterior().getMyGeometry()).getSegmentList().get(indexOfLastSeg);
+						double xCrackMidPoint = (crackSeg.getFirstPoint().getX() + crackSeg.getSecondPoint().getX()) / 2.0;
+						double yCrackMidPoint = (crackSeg.getFirstPoint().getY() + crackSeg.getSecondPoint().getY()) / 2.0;
+						IPoint3d crackMidPoint = new IPoint3d(xCrackMidPoint, yCrackMidPoint);
 						IVector crackV = crackSeg.getUnitaryVector();
-						
+
 						ListIterator<Segment> segs = this.getSegmentedEdgesCorners().listIterator();
-						
+
 						int index = -1;
-						double smallestTheta = Double.POSITIVE_INFINITY;;
+						double smallestTheta = Double.POSITIVE_INFINITY;
+						;
 						double theta = 0.0;
-						double smallestDist = Double.POSITIVE_INFINITY;;
+						double smallestDist = Double.POSITIVE_INFINITY;
+						;
 						double dist = 0.0;
-						
-						while(segs.hasNext()){
+
+						while (segs.hasNext()) {
 							Segment seg = segs.next();
-							double xSegMidPoint = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX())/2.0;
-							double ySegMidPoint = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY())/2.0;
-							IPoint3d segMidPoint = new IPoint3d(xSegMidPoint,ySegMidPoint);
+							double xSegMidPoint = (seg.getFirstPoint().getX() + seg.getSecondPoint().getX()) / 2.0;
+							double ySegMidPoint = (seg.getFirstPoint().getY() + seg.getSecondPoint().getY()) / 2.0;
+							IPoint3d segMidPoint = new IPoint3d(xSegMidPoint, ySegMidPoint);
 							IVector segVp = seg.getUnitaryVector();
 							IVector segVn = new IVector(segVp);
 							segVn.negate();
 							double cos1 = crackV.dot(segVp);
 							double cos2 = crackV.dot(segVn);
 							double cosTheta = 0.0;
-							if(cos1 > 0 && cos2 < 0)
+							if (cos1 > 0 && cos2 < 0)
 								cosTheta = cos1;
-							else if(cos2 > 0 && cos1 < 0)
+							else if (cos2 > 0 && cos1 < 0)
 								cosTheta = cos2;
 							theta = Math.toDegrees(Math.acos(cosTheta));
 							dist = crackMidPoint.distance(segMidPoint);
-							if(theta < smallestTheta && dist < smallestDist){
+							if (theta < smallestTheta && dist < smallestDist) {
 								smallestTheta = theta;
 								smallestDist = dist;
 								index++;
@@ -578,67 +604,67 @@ public abstract class XFEMTriangular extends XFEMElement {
 						double z2 = pickedSeg.getSecondPoint().getZ();
 						Node n1 = model.getNode(x1, y1, z1);
 						Node n2 = model.getNode(x2, y2, z2);
-						String[][] pickedFaceLabelNodes = this.getFacesIncidenceArray(); 
-						for(int i=0; i<this.getNbFaces(); i++){
-							for(int j=0; j<this.getNbNodesFace(); j++){
+						String[][] pickedFaceLabelNodes = this.getFacesIncidenceArray();
+						for (int i = 0; i < this.getNbFaces(); i++) {
+							for (int j = 0; j < this.getNbNodesFace(); j++) {
 								String pickedFaceLabelNode = pickedFaceLabelNodes[i][j];
 								initialEnrichedNodes.add(model.getNode(pickedFaceLabelNode));
 							}
-							if(initialEnrichedNodes.contains(n1) && initialEnrichedNodes.contains(n2))
+							if (initialEnrichedNodes.contains(n1) && initialEnrichedNodes.contains(n2))
 								enrichedNodes.addAll(initialEnrichedNodes);
 							initialEnrichedNodes.clear();
 						}
-							
+
 						List<XFEMElementNode> enrichedXFEMElementNodes = new ArrayList<XFEMElementNode>();
 						ListIterator<Node> nodes = enrichedNodes.listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							Node node = nodes.next();
 							ListIterator<ElementNode> xfemElementNodes = this.getIncidence().listIterator();
-							while(xfemElementNodes.hasNext()){
+							while (xfemElementNodes.hasNext()) {
 								XFEMElementNode xfemElementNode = (XFEMElementNode) xfemElementNodes.next();
-								if(xfemElementNode.getNode().equals(node))
+								if (xfemElementNode.getNode().equals(node))
 									enrichedXFEMElementNodes.add(xfemElementNode);
 							}
 						}
-						
+
 						IPoint3d point1 = enrichedXFEMElementNodes.get(0).getNode().getPoint();
-						IPoint3d point2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint(); 
-						Segment segDirection1 = new Segment(point1,point2);
+						IPoint3d point2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint();
+						Segment segDirection1 = new Segment(point1, point2);
 						XFEMElementNode[] enrichedNodesArray = new XFEMElementNode[enrichedXFEMElementNodes.size()];
-						if(crackV.dot(segDirection1.getUnitaryVector()) < 0){
+						if (crackV.dot(segDirection1.getUnitaryVector()) < 0) {
 							int k = 0;
 							ListIterator<XFEMElementNode> nds = enrichedXFEMElementNodes.listIterator();
-							while(nds.hasNext()){
+							while (nds.hasNext()) {
 								XFEMElementNode nd = nds.next();
 								enrichedNodesArray[k] = nd;
 								k++;
 							}
 							enrichedXFEMElementNodes.clear();
-							for(int m=enrichedNodesArray.length-1; m>=0; m--)
-								enrichedXFEMElementNodes.add(enrichedNodesArray[m]); 
+							for (int m = enrichedNodesArray.length - 1; m >= 0; m--)
+								enrichedXFEMElementNodes.add(enrichedNodesArray[m]);
 						}
-						
+
 						IPoint3d tipPoint = tip.getTip().getPoint();
 						IPoint3d mP1 = enrichedXFEMElementNodes.get(0).getNode().getPoint();
-						IPoint3d mP2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size()-1).getNode().getPoint();
-						Segment mSeg = new Segment(mP1,mP2);
+						IPoint3d mP2 = enrichedXFEMElementNodes.get(enrichedXFEMElementNodes.size() - 1).getNode().getPoint();
+						Segment mSeg = new Segment(mP1, mP2);
 						IVector m = mSeg.getUnitaryVector();
-						
+
 						List<XFEMElementNode> nonEnrichedNodesList = currentTipElement.getTipEdgeIncidence(tip);
 						List<XFEMElementNode> nonEnrichedNodesCurrentList = new ArrayList<XFEMElementNode>();
 						ListIterator<ElementNode> nodesList = this.getIncidence().listIterator();
-						while(nodesList.hasNext()){
+						while (nodesList.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodesList.next();
 							ListIterator<XFEMElementNode> nonEnrichedNodes = nonEnrichedNodesList.listIterator();
-							while(nonEnrichedNodes.hasNext()){
+							while (nonEnrichedNodes.hasNext()) {
 								XFEMElementNode nonEnrichednode = (XFEMElementNode) nonEnrichedNodes.next();
-								if(node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
+								if (node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
 									nonEnrichedNodesCurrentList.add(node);
-							}	 
+							}
 						}
-						
+
 						ListIterator<XFEMElementNode> nds = enrichedXFEMElementNodes.listIterator();
-						while(nds.hasNext()){
+						while (nds.hasNext()) {
 							XFEMElementNode nd = (XFEMElementNode) nds.next();
 							IPoint3d nodePoint = nd.getNode().getPoint();
 							IVector p = new IVector(3);
@@ -646,54 +672,52 @@ public abstract class XFEMTriangular extends XFEMElement {
 							p.setElement(1, nodePoint.getY() - tipPoint.getY());
 							p.setElement(2, nodePoint.getZ() - tipPoint.getZ());
 							double onAboveBelowTest = m.dot(p);
-							if(onAboveBelowTest < 0 && !nd.isEnrichable()){
-								if(nonEnrichedNodesCurrentList.isEmpty() || (!nonEnrichedNodesCurrentList.isEmpty() && !nonEnrichedNodesCurrentList.contains(nd))){
+							if (onAboveBelowTest < 0 && !nd.isEnrichable()) {
+								if (nonEnrichedNodesCurrentList.isEmpty() || (!nonEnrichedNodesCurrentList.isEmpty() && !nonEnrichedNodesCurrentList.contains(nd))) {
 									nd.isEnrichable(true);
-									if(!(nd.getEnrichmentItemListOfNode().contains(enrItem)))
+									if (!(nd.getEnrichmentItemListOfNode().contains(enrItem)))
 										nd.setEnrichmentItemListOfNode(enrItem);
 								}
-							}	 
+							}
 						}
-					}
-					else if(this.isCohesiveCrackOnNode()){
+					} else if (this.isCohesiveCrackOnNode()) {
 						List<XFEMElementNode> nonEnrichedNodesCurrentList = new ArrayList<XFEMElementNode>();
 						List<XFEMElementNode> nonEnrichedNodesList = new ArrayList<XFEMElementNode>();
-						if(tip.isOnNode()){
+						if (tip.isOnNode()) {
 							double xRef = tip.getTipSegment().getSecondPoint().getX();
 							double yRef = tip.getTipSegment().getSecondPoint().getY();
 							boolean isOnCornerNode = false;
 							ListIterator<XFEMElementNode> cornerNodes = currentTipElement.getMyCorners().listIterator();
-							while(cornerNodes.hasNext() && !isOnCornerNode){
+							while (cornerNodes.hasNext() && !isOnCornerNode) {
 								XFEMElementNode cornerNode = cornerNodes.next();
 								double x = cornerNode.getX();
 								double y = cornerNode.getY();
-								if(x == xRef && y == yRef){
+								if (x == xRef && y == yRef) {
 									isOnCornerNode = true;
 									nonEnrichedNodesList.add(cornerNode);
 								}
 							}
-							if(!isOnCornerNode)
+							if (!isOnCornerNode)
 								nonEnrichedNodesList = currentTipElement.getTipEdgeIncidence(tip);
-						}
-						else
+						} else
 							nonEnrichedNodesList = currentTipElement.getTipEdgeIncidence(tip);
 
 						ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
 							ListIterator<XFEMElementNode> nonEnrichedNodes = nonEnrichedNodesList.listIterator();
-							while(nonEnrichedNodes.hasNext()){
+							while (nonEnrichedNodes.hasNext()) {
 								XFEMElementNode nonEnrichednode = (XFEMElementNode) nonEnrichedNodes.next();
-								if(node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
+								if (node.getNode().getLabel().toString().equals(nonEnrichednode.getNode().getLabel().toString()) && !nonEnrichedNodesCurrentList.contains(node))
 									nonEnrichedNodesCurrentList.add(node);
-							}	 
+							}
 						}
 						nodes = this.getIncidence().listIterator();
-						while(nodes.hasNext()){
+						while (nodes.hasNext()) {
 							XFEMElementNode node = (XFEMElementNode) nodes.next();
-							if(!nonEnrichedNodesCurrentList.contains(node) && !node.getIsEnriched()){
+							if (!nonEnrichedNodesCurrentList.contains(node) && !node.getIsEnriched()) {
 								node.isEnrichable(true);
-								if(!(node.getEnrichmentItemListOfNode().contains(enrItem)))
+								if (!(node.getEnrichmentItemListOfNode().contains(enrItem)))
 									node.setEnrichmentItemListOfNode(enrItem);
 							}
 						}
@@ -702,26 +726,30 @@ public abstract class XFEMTriangular extends XFEMElement {
 			}
 		}
 	}
-	
+
 	@Override
 	public abstract List<Segment> getSegmentedEdgesCorners();
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#partitionMySelf()
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#partitionMySelf
+	 * ()
 	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public List<List<IPoint3d>> partitionMySelfInLocalCoords() {
-		// TODO Auto-generated method stub		
+		// TODO Auto-generated method stub
 		// Nodal incidence labels
 		String[] nodIncid = this.getCCWIncidenceString();
 		// Nodal local coordinates
 		double[][] nodCoords = new double[this.getNbNodes()][3];
 		IMatrix natNodCoords = this.getShape().getNaturalNodalCoords();
-		for(int i=0; i<this.getNbNodes(); i++)
-			for(int j=0; j<2; j++)
-				nodCoords[i][j] = natNodCoords.getElement(j,i);
-		for(int i=0; i<this.getNbNodes(); i++)
+		for (int i = 0; i < this.getNbNodes(); i++)
+			for (int j = 0; j < 2; j++)
+				nodCoords[i][j] = natNodCoords.getElement(j, i);
+		for (int i = 0; i < this.getNbNodes(); i++)
 			nodCoords[i][2] = 0.0;
 		// Faces incidence labels
 		String[][] facIncid = this.getFacesIncidenceArray();
@@ -731,13 +759,13 @@ public abstract class XFEMTriangular extends XFEMElement {
 		int nFaces = this.getNbFaces();
 		// Number of nodes by face
 		int nNodesFace = this.getNbNodesFace();
-		// Crack point and cracked surface normal vector 
+		// Crack point and cracked surface normal vector
 		double[] point = new double[3];
 		double[] normal = new double[3];
 		ListIterator<EnrichmentItem> enrichItems = this.getEnrichmentItemList().listIterator();
-		while(enrichItems.hasNext()){
+		while (enrichItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
-			if(enrItem instanceof CrackInterior){
+			if (enrItem instanceof CrackInterior) {
 				IPoint3d cartPoint = this.getMyCrackFirstPoint();
 				IPoint3d natPoint = this.cartesianCoordsToNaturalCoords(cartPoint);
 				point[0] = natPoint.getX();
@@ -745,7 +773,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 				point[2] = natPoint.getZ();
 				double x = this.getMyCrackNormalVector().getElement(0);
 				double y = this.getMyCrackNormalVector().getElement(1);
-				IPoint3d cartNormal = new IPoint3d(x,y);
+				IPoint3d cartNormal = new IPoint3d(x, y);
 				IPoint3d natNormal = this.cartesianCoordsToNaturalCoords(cartNormal);
 				normal[0] = natNormal.getX();
 				normal[1] = natNormal.getY();
@@ -753,49 +781,50 @@ public abstract class XFEMTriangular extends XFEMElement {
 			}
 		}
 		// Partitioning of this element in sub-triangles
-		Partitioning2D part = new Partitioning2D(nodIncid,nodCoords,facIncid,nNodes,nFaces,nNodesFace,point,normal);
-		
+		Partitioning2D part = new Partitioning2D(nodIncid, nodCoords, facIncid, nNodes, nFaces, nNodesFace, point, normal);
+
 		List<List<IPoint3d>> fResult = new ArrayList<List<IPoint3d>>();
-		
+
 		// Sets subtriangles coordinates located above the crack
 		ListIterator subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
-		while(subTrianglesAbove.hasNext()){
+		while (subTrianglesAbove.hasNext()) {
 			List<IPoint3d> pResultAbove = new ArrayList<IPoint3d>();
 			List<double[]> subTriangleAbove = (List<double[]>) subTrianglesAbove.next();
 			ListIterator subTriCoordsAbove = subTriangleAbove.listIterator();
-			while(subTriCoordsAbove.hasNext()){
+			while (subTriCoordsAbove.hasNext()) {
 				double[] nodalcoordsAbove = (double[]) subTriCoordsAbove.next();
-				IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0],nodalcoordsAbove[1],nodalcoordsAbove[2]);
+				IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0], nodalcoordsAbove[1], nodalcoordsAbove[2]);
 				pResultAbove.add(ndCoordAbove);
 			}
 			fResult.add(pResultAbove);
 		}
-		
+
 		// Sets subtriangles coordinates located below the crack
 		ListIterator subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
-		while(subTrianglesBelow.hasNext()){
+		while (subTrianglesBelow.hasNext()) {
 			List<IPoint3d> pResultBelow = new ArrayList<IPoint3d>();
 			List<double[]> subTriangleBelow = (List<double[]>) subTrianglesBelow.next();
 			ListIterator subTriCoordsBelow = subTriangleBelow.listIterator();
-			while(subTriCoordsBelow.hasNext()){
+			while (subTriCoordsBelow.hasNext()) {
 				double[] nodalcoordsBelow = (double[]) subTriCoordsBelow.next();
-				IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0],nodalcoordsBelow[1],nodalcoordsBelow[2]);
+				IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0], nodalcoordsBelow[1], nodalcoordsBelow[2]);
 				pResultBelow.add(ndCoordBelow);
 			}
 			fResult.add(pResultBelow);
 		}
 		return fResult;
 	}
-	
+
 	/**
-	 * Transforms the coordinates of a provided cartesian point
-	 * to natural coordinates. This method is valid only for cartesian 
-	 * points that belong to triangular elements.
+	 * Transforms the coordinates of a provided cartesian point to natural
+	 * coordinates. This method is valid only for cartesian points that belong
+	 * to triangular elements.
+	 * 
 	 * @param cartesianPoint The provided point in cartesian coordinates.
-	 * @return The local coordinates for provided point that belongs to 
-	 * a triangular element.
+	 * @return The local coordinates for provided point that belongs to a
+	 *         triangular element.
 	 */
-	public IPoint3d cartesianCoordsToNaturalCoords(IPoint3d cartesianPoint){
+	public IPoint3d cartesianCoordsToNaturalCoords(IPoint3d cartesianPoint) {
 		double area = this.getMyArea();
 		XFEMElementNode node1 = this.getMyCorners().get(0);
 		XFEMElementNode node2 = this.getMyCorners().get(1);
@@ -806,16 +835,16 @@ public abstract class XFEMTriangular extends XFEMElement {
 		double y1 = node1.getY();
 		double y2 = node2.getY();
 		double y3 = node3.getY();
-		double a11 = x2*y3 - x3*y2;
+		double a11 = x2 * y3 - x3 * y2;
 		double a12 = -(y3 - y2);
 		double a13 = x3 - x2;
-		double a21 = x3*y1 - x1*y3;
+		double a21 = x3 * y1 - x1 * y3;
 		double a22 = -(y1 - y3);
 		double a23 = x1 - x3;
-		double a31 = x1*y2 - x2*y1;
+		double a31 = x1 * y2 - x2 * y1;
 		double a32 = -(y2 - y1);
 		double a33 = x2 - x1;
-		IMatrix a = new IMatrix(3,3);
+		IMatrix a = new IMatrix(3, 3);
 		a.setElement(0, 0, a11);
 		a.setElement(0, 1, a12);
 		a.setElement(0, 2, a13);
@@ -825,22 +854,23 @@ public abstract class XFEMTriangular extends XFEMElement {
 		a.setElement(2, 0, a31);
 		a.setElement(2, 1, a32);
 		a.setElement(2, 2, a33);
-		IMatrix b = new IMatrix(3,1);
+		IMatrix b = new IMatrix(3, 1);
 		b.setElement(0, 0, 1.0);
 		b.setElement(1, 0, cartesianPoint.getX());
 		b.setElement(2, 0, cartesianPoint.getY());
 		a.mul(b);
-		a.scale(1.0/(2.0*area));
+		a.scale(1.0 / (2.0 * area));
 		double qsi1 = a.getElement(0, 0);
 		double qsi2 = a.getElement(1, 0);
 		double qsi3 = a.getElement(2, 0);
-		return new IPoint3d(qsi2,qsi3,qsi1);
+		return new IPoint3d(qsi2, qsi3, qsi1);
 	}
-	
-	
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#naturalCoordsToCartesianCoords(br.ufmg.dees.insane.util.IPoint3d)
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#
+	 * naturalCoordsToCartesianCoords(br.ufmg.dees.insane.util.IPoint3d)
 	 */
 	@Override
 	public IPoint3d naturalCoordsToCartesianCoords(IPoint3d naturalPoint) {
@@ -848,7 +878,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 		double qsi1 = naturalPoint.getX();
 		double qsi2 = naturalPoint.getY();
 		double qsi3 = 1.0 - qsi1 - qsi2;
-		
+
 		XFEMElementNode node1 = this.getMyCorners().get(0);
 		XFEMElementNode node2 = this.getMyCorners().get(1);
 		XFEMElementNode node3 = this.getMyCorners().get(2);
@@ -858,25 +888,29 @@ public abstract class XFEMTriangular extends XFEMElement {
 		double y1 = node1.getY();
 		double y2 = node2.getY();
 		double y3 = node3.getY();
-		
-		double x = qsi1*x1 + qsi2*x2 + qsi3*x3;
-		double y = qsi1*y1 + qsi2*y2 + qsi3*y3;
+
+		double x = qsi1 * x1 + qsi2 * x2 + qsi3 * x3;
+		double y = qsi1 * y1 + qsi2 * y2 + qsi3 * y3;
 		double z = 0.0;
-		return new IPoint3d(x,y,z);
+		return new IPoint3d(x, y, z);
 	}
 
 	/**
 	 * Gets the corner nodes of this element
+	 * 
 	 * @return A list of corner nodes of this element.
 	 */
 	public abstract List<XFEMElementNode> getMyCorners();
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#partitionMySelfInGlobalCoords()
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement#
+	 * partitionMySelfInGlobalCoords()
 	 */
 	@SuppressWarnings("unchecked")
 	@Override
-	public Map<String,List<List<IPoint3d>>> partitionMySelfInGlobalCoords() {
+	public Map<String, List<List<IPoint3d>>> partitionMySelfInGlobalCoords() {
 		// TODO Auto-generated method stub
 		// Nodal incidence labels
 		String[] nodIncid = this.getIncidenceString();
@@ -884,7 +918,7 @@ public abstract class XFEMTriangular extends XFEMElement {
 		double[][] nodCoords = new double[this.getNbNodes()][3];
 		ListIterator nodes = this.getIncidence().listIterator();
 		int i = 0;
-		while(nodes.hasNext()){
+		while (nodes.hasNext()) {
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			nodCoords[i][0] = node.getX();
 			nodCoords[i][1] = node.getY();
@@ -899,13 +933,13 @@ public abstract class XFEMTriangular extends XFEMElement {
 		int nFaces = this.getNbFaces();
 		// Number of nodes by face
 		int nNodesFace = this.getNbNodesFace();
-		// Crack point and cracked surface normal vector 
+		// Crack point and cracked surface normal vector
 		double[] point = new double[3];
 		double[] normal = new double[3];
 		ListIterator enrichItems = this.getEnrichmentItemList().listIterator();
-		while(enrichItems.hasNext()){
+		while (enrichItems.hasNext()) {
 			EnrichmentItem enrItem = (EnrichmentItem) enrichItems.next();
-			if(enrItem instanceof CrackTip){
+			if (enrItem instanceof CrackTip) {
 				IPoint3d oldTip = this.getMyCrackFirstPoint();
 				point[0] = oldTip.getX();
 				point[1] = oldTip.getY();
@@ -917,47 +951,46 @@ public abstract class XFEMTriangular extends XFEMElement {
 			}
 		}
 		// Partitioning of this element in sub-triangles
-		Partitioning2D part = new Partitioning2D(nodIncid,nodCoords,facIncid,nNodes,nFaces,nNodesFace,point,normal);
-		
-		Map<String,List<List<IPoint3d>>> fResult = new HashMap<String,List<List<IPoint3d>>>();
-		
-		if(part.isPartitioned()){
+		Partitioning2D part = new Partitioning2D(nodIncid, nodCoords, facIncid, nNodes, nFaces, nNodesFace, point, normal);
+
+		Map<String, List<List<IPoint3d>>> fResult = new HashMap<String, List<List<IPoint3d>>>();
+
+		if (part.isPartitioned()) {
 			// Sets subtriangles coordinates located above the crack
 			List<List<IPoint3d>> pResultAboveList = new ArrayList<List<IPoint3d>>();
-			ListIterator<List<double[]>> subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator(); 
-			while(subTrianglesAbove.hasNext()){ 
+			ListIterator<List<double[]>> subTrianglesAbove = part.getSubElementsCoordsAboveCrack().listIterator();
+			while (subTrianglesAbove.hasNext()) {
 				List<IPoint3d> pResultAbove = new ArrayList<IPoint3d>();
 				List<double[]> subTriangleAbove = (List<double[]>) subTrianglesAbove.next();
 				ListIterator<double[]> subTriCoordsAbove = subTriangleAbove.listIterator();
-				while(subTriCoordsAbove.hasNext()){
+				while (subTriCoordsAbove.hasNext()) {
 					double[] nodalcoordsAbove = (double[]) subTriCoordsAbove.next();
-					IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0],nodalcoordsAbove[1],nodalcoordsAbove[2]);
-					pResultAbove.add(ndCoordAbove); 
+					IPoint3d ndCoordAbove = new IPoint3d(nodalcoordsAbove[0], nodalcoordsAbove[1], nodalcoordsAbove[2]);
+					pResultAbove.add(ndCoordAbove);
 				}
 				pResultAboveList.add(pResultAbove);
 			}
 			fResult.put("SubTrianglesCoordsAbove", pResultAboveList);
-			
+
 			// Sets subtriangles coordinates located below the crack
 			List<List<IPoint3d>> pResultBelowList = new ArrayList<List<IPoint3d>>();
 			ListIterator<List<double[]>> subTrianglesBelow = part.getSubElementsCoordsBelowCrack().listIterator();
-			while(subTrianglesBelow.hasNext()){
+			while (subTrianglesBelow.hasNext()) {
 				List<IPoint3d> pResultBelow = new ArrayList<IPoint3d>();
 				List<double[]> subTriangleBelow = (List<double[]>) subTrianglesBelow.next();
 				ListIterator subTriCoordsBelow = subTriangleBelow.listIterator();
-				while(subTriCoordsBelow.hasNext()){
+				while (subTriCoordsBelow.hasNext()) {
 					double[] nodalcoordsBelow = (double[]) subTriCoordsBelow.next();
-					IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0],nodalcoordsBelow[1],nodalcoordsBelow[2]);
+					IPoint3d ndCoordBelow = new IPoint3d(nodalcoordsBelow[0], nodalcoordsBelow[1], nodalcoordsBelow[2]);
 					pResultBelow.add(ndCoordBelow);
 				}
 				pResultBelowList.add(pResultBelow);
 			}
 			fResult.put("SubTrianglesCoordsBelow", pResultBelowList);
-		}
-		else{
+		} else {
 			System.out.println("ELEMENT " + this.getLabel() + " WASN'T PARTITIONED");
 		}
-		
+
 		return fResult;
 	}
 

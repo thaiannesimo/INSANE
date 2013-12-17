@@ -79,6 +79,8 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 	 *        point.
 	 * @param crackTipPoint The crack tip point.
 	 * @param radius The radius for gauss point inclusion.
+	 * @param tensileStrengthFactor tensileStrengthFactor
+	 * @param cTip cTip
 	 * @return The crack surface normal vector.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
@@ -88,6 +90,15 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 		return this.getWeightedAverageOfEigenVectors(elements, crackTipPoint, radius, tensileStrengthFactor, cTip);
 	}
 
+	/**
+	 * @param elements elements
+	 * @param crackTipPoint crackTipPoint
+	 * @param radius radius
+	 * @param tensileStrengthFactor tensileStrengthFactor
+	 * @param cTip cTip
+	 * @return vector
+	 * @throws Exception e
+	 */
 	public IVector getInitialDirection(List<XFEMElement> elements, IPoint3d crackTipPoint, double radius, double tensileStrengthFactor, CrackTip cTip) throws Exception {
 		List<Degeneration> degenerations = new ArrayList<Degeneration>();
 		ListIterator<XFEMElement> elms = elements.listIterator();
@@ -268,6 +279,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
 	 * @param radius The radius for gauss point inclusion.
+	 * @param tensileStrengthFactor tensileStrengthFactor
 	 * @return The weighted average stress tensor computed only at gauss points
 	 *         that yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
@@ -357,6 +369,13 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 		return 0;
 	}
 
+	/**
+	 * @param elm element
+	 * @param dg dg
+	 * @param tensileStrengthFactor tensileStrengthFactor
+	 * @return true or false
+	 * @throws Exception e
+	 */
 	private boolean hasTractionPrincipalStress(XFEMElement elm, Degeneration dg, double tensileStrengthFactor) throws Exception {
 		IVector stress = elm.getDegenerationDualInternalVariables(dg);
 		IMatrix sigma = new IMatrix(2, 2);
@@ -393,6 +412,8 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
 	 * @param radius The radius for gauss point inclusion.
+	 * @param tensileStrengthFactor tensileStrengthFactor
+	 * @param cTip cTip
 	 * @return The weighted average eigen-vector computed only at gauss points
 	 *         that yield traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
@@ -431,15 +452,16 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 						pz = gPoint.getZ();
 						// On, Above, Below Test
 						double onAboveBelowTest = m[0] * (px - pCrack[0]) + m[1] * (py - pCrack[1]) + m[2] * (pz - pCrack[2]);
-						if (onAboveBelowTest > tolerance)
+						if (onAboveBelowTest > tolerance) {
 							degenerationsAboveCrack.add(dg);
-						else if (onAboveBelowTest < tolerance)
+						} else if (onAboveBelowTest < tolerance) {
 							degenerationsBelowCrack.add(dg);
-						else if (Math.abs(onAboveBelowTest) <= tolerance)
+						} else if (Math.abs(onAboveBelowTest) <= tolerance) {
 							degenerationsOnCrack.add(dg);
-
-						if (!degenerations.contains(dg))
+						}
+						if (!degenerations.contains(dg)) {
 							degenerations.add(dg);
+						}
 					}
 				}
 			}
@@ -530,7 +552,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 		}
 
 		IPoint3d cTP = crackTipPoint;
-		double A = (Math.PI * Math.pow(this.getDeclineL(), 2)) / 4.0;
+		double area = (Math.PI * Math.pow(this.getDeclineL(), 2)) / 4.0;
 		double sumW = 0.0;
 		elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -541,7 +563,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 				IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
 				if (((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
 					double w = this.getWeightedFunction(p, cTP);
-					sumW = sumW + (w * A);
+					sumW = sumW + (w * area);
 				}
 			}
 		}
@@ -581,15 +603,16 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 					IMatrix eVectors = direction.getV();
 					IVector normalVector = new IVector(2);
 					eVectors.getColumn(a, normalVector);
-					normalVector.scale(w * A);
+					normalVector.scale(w * area);
 					sumNormalVector.add(normalVector);
 					el.addOldDegenerations(dg);
 				}
 			}
 		}
 		IVector eigenVector = new IVector(2);
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < 2; i++) {
 			eigenVector.setElement(i, sumNormalVector.getElement(i));
+		}
 
 		return eigenVector;
 	}
@@ -604,6 +627,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 	 * @param elements The List containing an Element and all his neighbors.
 	 * @param crackTipPoint The crack tip point.
 	 * @param radius The radius for gauss point inclusion.
+	 * @param tensileStrengthFactor tensileStrengthFactor
 	 * @return The average eigen-vector computed only at gauss points that yield
 	 *         traction in principal stress direction.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
@@ -623,8 +647,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 				double distance = crackTipPoint.distance(gPoint);
 				if (distance <= radius) {
 					ConstitutiveModel cm = dg.getRepresentation().getCm();
-					if (cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor))
+					if (cm instanceof LinearElasticConstModel && this.hasTractionPrincipalStress(el, dg, tensileStrengthFactor)) {
 						nPoints = nPoints + 1.0;
+					}
 				}
 			}
 		}
@@ -673,8 +698,9 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 			}
 		}
 		IVector eigenVector = new IVector(2);
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < 2; i++) {
 			eigenVector.setElement(i, sumNormalVector.getElement(i));
+		}
 
 		return eigenVector;
 	}

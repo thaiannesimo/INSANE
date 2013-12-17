@@ -49,10 +49,10 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	protected String label;
-	protected List<EnrichmentItem> myEnrItems;
-	protected EnrichmentItem activeEnrItem;
-	protected PointValues enrichedDofLabels;
+	private String label;
+	private List<EnrichmentItem> myEnrItems;
+	private EnrichmentItem activeEnrItem;
+	private PointValues enrichedDofLabels;
 
 	/**
 	 * 
@@ -119,13 +119,15 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
 	/**
 	 * If the myEnrItems List parameter contains the provided enrItem, then sets
 	 * the provided EnrichmentItem enrItem to the activeEnrItem parameter.
+	 * @param enrItem enrItem
 	 */
 	public void findActiveEnrichmentItem(EnrichmentItem enrItem) {
 		ListIterator<EnrichmentItem> enrItemsList = this.myEnrItems.listIterator();
 		while (enrItemsList.hasNext()) {
 			EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
-			if (enrichItem.equals(enrItem))
+			if (enrichItem.equals(enrItem)) {
 				this.setActiveEnrItem(enrichItem);
+			}
 		}
 	}
 
@@ -160,32 +162,42 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
 	}
 
 	/**
-	 * 
+	 * @param e element
+	 * @param p point
+	 * @return value
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, IPoint3d p);
 
 	/**
-	 * 
+	 * @param e element
+	 * @param gp dg
+	 * @return value
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
 
 	/**
-	 * 
+	 * @param e element
+	 * @param n element node
+	 * @param gp dg
+	 * @return value
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp);
 
 	/**
-	 * 
+	 * @param n element node
+	 * @return value
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElementNode n);
 
 	/**
-	 * 
+	 * @param gp dg
+	 * @return value
 	 */
 	public abstract IMatrix evaluateYourGradAt(Degeneration gp);
 
 	/**
-	 * 
+	 * @param p point
+	 * @return value
 	 */
 	public abstract IMatrix evaluateYourGradAt(IPoint3d p);
 
