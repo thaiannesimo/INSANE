@@ -1,29 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2004
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-*
-* Author's email : insane@dees.ufmg.br
-* Author's Website : http://www.dees.ufmg.br/insane
-*
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.xfemModel.enrichmentFunction;
 
 import java.util.ArrayList;
@@ -40,16 +39,16 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- * @author Kelson Wolff 
- *
+ * @author Kelson Wolff
+ * 
  */
-public abstract class EnrichmentFunction implements java.io.Serializable{
-	
+public abstract class EnrichmentFunction implements java.io.Serializable {
+
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID</code>.
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	protected String label;
 	protected List<EnrichmentItem> myEnrItems;
 	protected EnrichmentItem activeEnrItem;
@@ -64,7 +63,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 		this.activeEnrItem = null;
 		this.enrichedDofLabels = new StringPointValues();
 	}
-	
 
 	/**
 	 * @return Returns the label.
@@ -73,7 +71,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 		return label;
 	}
 
-
 	/**
 	 * @param label The label to set.
 	 */
@@ -81,14 +78,12 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 		this.label = label;
 	}
 
-
 	/**
 	 * @return Returns the activeEnrItem.
 	 */
 	public EnrichmentItem getActiveEnrItem() {
 		return activeEnrItem;
 	}
-	
 
 	/**
 	 * @param activeEnrItem The activeEnrItem to set.
@@ -96,7 +91,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	public void setActiveEnrItem(EnrichmentItem activeEnrItem) {
 		this.activeEnrItem = activeEnrItem;
 	}
-	
 
 	/**
 	 * @return Returns the myEnrItems.
@@ -104,7 +98,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	public List<EnrichmentItem> getMyEnrItems() {
 		return myEnrItems;
 	}
-	
 
 	/**
 	 * @param myEnrItems The myEnrItems to set.
@@ -112,44 +105,42 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 	public void setMyEnrItems(List<EnrichmentItem> myEnrItems) {
 		this.myEnrItems = myEnrItems;
 	}
-	
+
 	/**
 	 * 
 	 * @param enrItem The enrichment item to set.
 	 */
-	public void setMyEnrItem(EnrichmentItem enrItem){
-		if(!this.myEnrItems.contains(enrItem)){
+	public void setMyEnrItem(EnrichmentItem enrItem) {
+		if (!this.myEnrItems.contains(enrItem)) {
 			this.getMyEnrItems().add(enrItem);
 		}
 	}
-	
+
 	/**
-	 * If the myEnrItems List parameter contains the provided enrItem, then
-	 * sets the provided EnrichmentItem enrItem to the activeEnrItem parameter.
+	 * If the myEnrItems List parameter contains the provided enrItem, then sets
+	 * the provided EnrichmentItem enrItem to the activeEnrItem parameter.
 	 */
-	public void findActiveEnrichmentItem(EnrichmentItem enrItem){
+	public void findActiveEnrichmentItem(EnrichmentItem enrItem) {
 		ListIterator<EnrichmentItem> enrItemsList = this.myEnrItems.listIterator();
-		while(enrItemsList.hasNext()){
+		while (enrItemsList.hasNext()) {
 			EnrichmentItem enrichItem = (EnrichmentItem) enrItemsList.next();
-			if(enrichItem.equals(enrItem))
+			if (enrichItem.equals(enrItem))
 				this.setActiveEnrItem(enrichItem);
 		}
 	}
-	
-	
+
 	/**
-	 * Gets the DOFs(Degrees of Freedom) labels 
-	 * enriched by this Enrichment Function. The
-	 * object returned is a StringPointValues 
-	 * that holds the enriched DOF labels of this
-	 * EnrichmentFunction properly concatenated 
-	 * with this EnrichmentFunction label. 
+	 * Gets the DOFs(Degrees of Freedom) labels enriched by this Enrichment
+	 * Function. The object returned is a StringPointValues that holds the
+	 * enriched DOF labels of this EnrichmentFunction properly concatenated with
+	 * this EnrichmentFunction label.
+	 * 
 	 * @return the enrichedDofLabels
 	 */
 	public PointValues getEnrichedDofLabels() {
 		PointValues enrDofLbls = new StringPointValues();
 		ListIterator<String> enrDofLabels = this.enrichedDofLabels.getStringPointValue().listIterator();
-		while(enrDofLabels.hasNext()){
+		while (enrDofLabels.hasNext()) {
 			String enrDofLabel = (String) enrDofLabels.next();
 			String enrDofLbl = new String();
 			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat(" ").concat(this.getLabel());
@@ -158,42 +149,41 @@ public abstract class EnrichmentFunction implements java.io.Serializable{
 		return enrDofLbls;
 	}
 
-
 	/**
-	 * Sets the provided DOFs(Degrees of Freedom) labels that 
-	 * must be enriched by this Enrichment Function.
+	 * Sets the provided DOFs(Degrees of Freedom) labels that must be enriched
+	 * by this Enrichment Function.
+	 * 
 	 * @param enrichedDofLabels the enrichedDofLabels to set
 	 */
 	public void setEnrichedDofLabels(PointValues enrichedDofLabels) {
 		this.enrichedDofLabels = enrichedDofLabels;
 	}
 
-
 	/**
 	 * 
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, IPoint3d p);
-	
+
 	/**
 	 * 
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, Degeneration gp);
-	
+
 	/**
 	 * 
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElement e, XFEMElementNode n, Degeneration gp);
-	
+
 	/**
 	 * 
 	 */
 	public abstract double evaluateYourSelfAt(XFEMElementNode n);
-	
+
 	/**
 	 * 
 	 */
 	public abstract IMatrix evaluateYourGradAt(Degeneration gp);
-	
+
 	/**
 	 * 
 	 */
