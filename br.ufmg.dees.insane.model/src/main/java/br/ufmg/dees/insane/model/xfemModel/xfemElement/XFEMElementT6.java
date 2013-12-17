@@ -253,7 +253,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		// TODO Auto-generated method stub
 		XFEMElement clone = new XFEMElementT6();
 
-		clone.setUpdated(this.isUpdated);
+		clone.setUpdated(this.isUpdated());
 		clone.setEnrichmentItemList(this.getEnrichmentItemList());
 		clone.setIntegrationOrder(this.getIntegrationOrder());
 		clone.setLabel(this.getLabel());
