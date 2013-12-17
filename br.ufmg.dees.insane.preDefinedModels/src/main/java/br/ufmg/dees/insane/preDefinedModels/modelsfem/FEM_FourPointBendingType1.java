@@ -106,15 +106,15 @@ public class FEM_FourPointBendingType1  extends FEMModelInstance {
 		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
 		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FF, new IPoint3d(0.0, 0.0));
-		GeometryCorner ai = new GeometryCorner("ai", Mesh.BPV_FF, new IPoint3d(0.05*b1, 0.0));
+		GeometryCorner ai = new GeometryCorner("ai", Mesh.BPV_FF, new IPoint3d(0.05 * b1, 0.0));
 
-		GeometryCorner bi = new GeometryCorner("bi", Mesh.BPV_FF, new IPoint3d(0.95*b1,  0.0));
-		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(b1,  0.0));
+		GeometryCorner bi = new GeometryCorner("bi", Mesh.BPV_FF, new IPoint3d(0.95 * b1, 0.0));
+		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(b1, 0.0));
 
-		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(b1,  h1));
-		GeometryCorner ci = new GeometryCorner("ci", Mesh.BPV_FF, new IPoint3d(0.95*b1,  h1));
+		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(b1, h1));
+		GeometryCorner ci = new GeometryCorner("ci", Mesh.BPV_FF, new IPoint3d(0.95 * b1, h1));
 
-		GeometryCorner di = new GeometryCorner("di", Mesh.BPV_FF, new IPoint3d(0.05*b1, h1));
+		GeometryCorner di = new GeometryCorner("di", Mesh.BPV_FF, new IPoint3d(0.05 * b1, h1));
 		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(0.0, h1));
 
 		cornersGeometryI.add(a);

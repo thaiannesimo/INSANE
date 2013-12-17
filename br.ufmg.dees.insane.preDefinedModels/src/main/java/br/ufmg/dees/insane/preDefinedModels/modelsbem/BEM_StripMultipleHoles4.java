@@ -154,10 +154,10 @@ public class BEM_StripMultipleHoles4  extends BEMModelInstance {
 
 		double domainloadH = halfHeight - (halfHeight - upperHoleUpperOffset + radiusUpperHole);
 
-		GeometryCorner ia = new GeometryCorner("ia", new IPoint3d(0.2 * halfUpperBase, halfHeight - (3.0/4.0) * domainloadH));
-		GeometryCorner ib = new GeometryCorner("ib", new IPoint3d(0.8 * halfUpperBase, halfHeight - (3.0/4.0) * domainloadH));
-		GeometryCorner ic = new GeometryCorner("ic", new IPoint3d(0.8 * halfUpperBase, halfHeight - (1.0/4.0) * domainloadH));
-		GeometryCorner id = new GeometryCorner("id", new IPoint3d(0.2 * halfUpperBase, halfHeight - (1.0/4.0) * domainloadH));
+		GeometryCorner ia = new GeometryCorner("ia", new IPoint3d(0.2 * halfUpperBase, halfHeight - (3.0 / 4.0) * domainloadH));
+		GeometryCorner ib = new GeometryCorner("ib", new IPoint3d(0.8 * halfUpperBase, halfHeight - (3.0 / 4.0) * domainloadH));
+		GeometryCorner ic = new GeometryCorner("ic", new IPoint3d(0.8 * halfUpperBase, halfHeight - (1.0 / 4.0) * domainloadH));
+		GeometryCorner id = new GeometryCorner("id", new IPoint3d(0.2 * halfUpperBase, halfHeight - (1.0 / 4.0) * domainloadH));
 
 		cornersGeometryI.add(a);
 		cornersGeometryI.add(b);

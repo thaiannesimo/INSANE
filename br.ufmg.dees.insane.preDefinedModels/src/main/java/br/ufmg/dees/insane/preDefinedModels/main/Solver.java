@@ -334,18 +334,60 @@ public class Solver {
 
 	}
 
-	public enum MethodSelector { BEM, FEM; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum MethodSelector {
+		BEM, FEM;
+	}
 
-	public enum FirstBIEFormulation { C, ICPV, SR, NONE; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum FirstBIEFormulation {
+		C, ICPV, SR, NONE;
+	}
 
-	public enum FirstBIESelector { SBIE; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum FirstBIESelector {
+		SBIE;
+	}
 
-	public enum SecondBIEFormulation { C, BR, SR, NONE; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum SecondBIEFormulation {
+		C, BR, SR, NONE;
+	}
 
-	public enum SecondBIESelector { IVBIE, DIVBIE, NONE; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum SecondBIESelector {
+		IVBIE, DIVBIE, NONE;
+	}
 
-	public enum BoundaryContinuity { IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS, AS_DEFINED_BY_MODEL; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum BoundaryContinuity {
+		IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS, AS_DEFINED_BY_MODEL;
+	}
 
-	public enum DomainContinuity { IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL; }
+	/**
+	 * Inner class.
+	 *
+	 */
+	public enum DomainContinuity {
+		IMPOSE_CONTINUITY, IMPOSE_DISCONTINUITY, IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN, AS_DEFINED_BY_MODEL;
+	}
 
 }

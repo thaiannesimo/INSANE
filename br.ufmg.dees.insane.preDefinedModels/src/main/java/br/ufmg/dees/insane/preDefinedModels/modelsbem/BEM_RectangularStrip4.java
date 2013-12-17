@@ -219,7 +219,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-		double [] qLoad = new double[] { q, 2*q, 0.0};
+		double[] qLoad = new double[] { q, 2 * q, 0.0 };
 		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
 		// -----------------------------------------------------------------------------------
