@@ -60,17 +60,17 @@ public class CrackTip extends EnrichmentItem {
 	/**
 	 * 
 	 */
-	protected Segment tipSegment;
+	private Segment tipSegment;
 
 	/**
 	 * 
 	 */
-	protected boolean isActive;
+	private boolean isActive;
 
 	/**
 	 * 
 	 */
-	protected CrackInterior myCrackInterior;
+	private CrackInterior myCrackInterior;
 
 	/**
 	 * The boolean information if this crack tip is on an element edge or not.
@@ -78,35 +78,35 @@ public class CrackTip extends EnrichmentItem {
 	 * isOnElementEdge holds false, this crack tip is inside an element or on a
 	 * node.
 	 */
-	protected boolean isOnElementEdge;
+	private boolean isOnElementEdge;
 
 	/**
 	 * 
 	 */
-	protected boolean stillInTipElement;
+	private boolean stillInTipElement;
 
 	/**
 	 * The boolean information if this crack tip is on an node or not. If
 	 * isOnNode holds true, this crack tip is on node. If isOnNode holds false,
 	 * this crack tip is inside an element or on element edge.
 	 */
-	protected boolean isOnNode;
+	private boolean isOnNode;
 
-	protected boolean isOnBoundaryMesh;
+	private boolean isOnBoundaryMesh;
 
-	protected boolean isInsideElement;
+	private boolean isInsideElement;
 
-	protected boolean isParallelToElementEdge;
+	private boolean isParallelToElementEdge;
 
 	/**
 	 * The crack surface normal vector computed at this crack tip.
 	 */
-	protected IVector normalCrackVector;
+	private IVector normalCrackVector;
 
 	/**
 	 * The unit vector oriented from last to next crack tip.
 	 */
-	protected IVector crackOrientationVector;
+	private IVector crackOrientationVector;
 
 	/**
 	 * 
@@ -218,6 +218,9 @@ public class CrackTip extends EnrichmentItem {
 		return myCrackInterior;
 	}
 
+	/**
+	 * Integral.
+	 */
 	public void computeInteractionIntegral() {
 
 	}
@@ -256,7 +259,7 @@ public class CrackTip extends EnrichmentItem {
 	}
 
 	/**
-	 * 
+	 * @return true or false
 	 */
 	public boolean giveState() {
 		return this.isActive;
@@ -287,6 +290,10 @@ public class CrackTip extends EnrichmentItem {
 
 	}
 
+	/**
+	 * @param model model
+	 * @throws Exception e
+	 */
 	public void updateMyGeometry(XFemModel model) throws Exception {
 		// TODO Auto-generated method stub
 		int lastIndex = this.getInteractedElements().size() - 1;
@@ -294,9 +301,9 @@ public class CrackTip extends EnrichmentItem {
 		IPoint3d currentCrackTipPoint = null;
 		if (this.getInteractedElements().size() == 1) {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
-		} else
+		} else {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
-
+		}
 		IPoint3d center = currentCrackTipPoint;
 
 		double inCircleRadius = 1.5 * Math.sqrt(currentTipElement.getMyArea());
@@ -324,11 +331,11 @@ public class CrackTip extends EnrichmentItem {
 		}
 
 		IVector normalDirection;
-		if (this.normalCrackVector == null)
+		if (this.normalCrackVector == null) {
 			normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
-		else
+		} else {
 			normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, center, gaussPointsRadius, tensileStrengthFactor, this);
-
+		}
 		// normalDirection = new IVector(2);
 		// normalDirection.setElement(0, 1.0);
 		// normalDirection.setElement(1, 0.0);
@@ -342,7 +349,7 @@ public class CrackTip extends EnrichmentItem {
 		currentTipElement.setMyCrackNormalVector(this.getNormalCrackVector());
 
 		CohesiveCrackPropagation crackPropagation = (CohesiveCrackPropagation) model.getCrackPropagation();
-		if (crackPropagation.verifyPhenomenonOccurrence(currentTipElement) == true && (this.isOnBoundaryMesh() == false)) {
+		if (crackPropagation.verifyPhenomenonOccurrence(currentTipElement) && (!this.isOnBoundaryMesh())) {
 
 			IPoint3d updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
 			if (updatedCrackTipPoint == null) {
@@ -366,34 +373,38 @@ public class CrackTip extends EnrichmentItem {
 					System.out.println("NEW CRACK ORIENTATION VECTOR = " + this.getCrackOrientationVector());
 					updatedCrackTipPoint = ((BoundaryElementIncrement) model.getIncrementLaw()).getCrackTip(currentTipElement, this.getCrackOrientationVector(), this);
 				}
-				if (updatedCrackTipPoint == null)
+				if (updatedCrackTipPoint == null) {
 					System.out.println(" ========= I CAN'T UPDATE MY CRACK TIP POINT - NEW TIP ELEMENT WASN'T FOUND =========");
+				}
 			}
 			currentTipElement.setMyCrackSecondPoint(updatedCrackTipPoint);
 
 			if (this.isOnElementEdge()) {
-				if (this.getEnrichmentAreaCriterion(currentTipElement) == true) {
+				if (this.getEnrichmentAreaCriterion(currentTipElement)) {
 					// The area above or below crack of splitted element is
 					// smallest than area inclusion criterion
-					if (this.getEnrichmentLengthCriterion(currentTipElement) == true)
+					if (this.getEnrichmentLengthCriterion(currentTipElement)) {
 						// the length of the cohesive crack is larger than
 						// length inclusion criterion
 						this.setParallelToElementEdge(true);
-					else
+					} else {
 						this.setOnNode(true);
+					}
 				}
 			}
 
 			double crackSegmentLength = updatedCrackTipPoint.distance(currentCrackTipPoint);
 			if (crackSegmentLength > 0) {
-				if (!((Vertice) this.getMyGeometry()).interactsWith(currentTipElement))
+				if (!((Vertice) this.getMyGeometry()).interactsWith(currentTipElement)) {
 					this.setStillInTipElement(false);
+				}
 				this.updateEnrichment(model);
 			}
 		}
 	}
 
 	// @SuppressWarnings("unchecked")
+	/** {@inheritDoc} */
 	public void updateEnrichment(XFemModel model) {
 		// TODO Auto-generated method stub
 
@@ -419,9 +430,9 @@ public class CrackTip extends EnrichmentItem {
 			XFEMElement newTipElem = null;
 
 			// Tip touches element edge or goes through node !!!
-			if ((this.isOnElementEdge == true) || (this.isOnNode == true) || this.isParallelToElementEdge == true) {
+			if ((this.isOnElementEdge) || (this.isOnNode) || this.isParallelToElementEdge) {
 
-				if (this.isOnElementEdge == true) {
+				if (this.isOnElementEdge) {
 					double x = this.getTipSegment().getSecondPoint().getX();
 					double y = this.getTipSegment().getSecondPoint().getY();
 					IPoint3d p = new IPoint3d(x, y);
@@ -434,7 +445,7 @@ public class CrackTip extends EnrichmentItem {
 							found = true;
 						}
 					}
-				} else if ((this.isOnNode == true || this.isParallelToElementEdge == true) && this.isOnElementEdge == false) {
+				} else if ((this.isOnNode || this.isParallelToElementEdge) && (!this.isOnElementEdge)) {
 					// Tests if new crack tip will be parallel to new element's
 					// edge
 					boolean foundParallelToEdge = false;
@@ -506,8 +517,9 @@ public class CrackTip extends EnrichmentItem {
 					}
 				}
 
-				if (!currentTipElement.isCohesiveCrackOnEdge())
+				if (!currentTipElement.isCohesiveCrackOnEdge()) {
 					currentTipElement.setCohesiveCrackSplited(true);
+				}
 
 				if (this.isOnElementEdge() && this.isOnNode()) {
 					currentTipElement.setCohesiveCrackSplited(false);
@@ -523,8 +535,9 @@ public class CrackTip extends EnrichmentItem {
 					newTipElem = currentTipElement;
 					this.setOnBoundaryMesh(true);
 				}
-				if (newTipElem.isBoundaryElement())
+				if (newTipElem.isBoundaryElement()) {
 					this.setOnBoundaryMesh(true);
+				}
 
 				// ***********************************************************************
 				// ***** Update the enrichment ****
@@ -554,10 +567,11 @@ public class CrackTip extends EnrichmentItem {
 
 				// Tests if current tip element is partitioned or not
 				Map<String, List<List<IPoint3d>>> triMap = currentTipElement.partitionMySelfInGlobalCoords();
-				if (triMap.isEmpty())
+				if (triMap.isEmpty()) {
 					currentTipElement.setPartitioned(false);
-				else
+				} else {
 					currentTipElement.setPartitioned(true);
+				}
 
 				// Set node position to current tip element nodes
 				if (currentTipElement.isCohesiveCrackSplited() || currentTipElement.isPartitioned()) {
@@ -568,15 +582,16 @@ public class CrackTip extends EnrichmentItem {
 					point[1] = oldTip.getY();
 					point[2] = oldTip.getZ();
 					IVector cartNormal = currentTipElement.getMyCrackNormalVector();
-					if (cartNormal == null)
+					if (cartNormal == null) {
 						cartNormal = this.getNormalCrackVector();
+					}
 					normal[0] = cartNormal.getElement(0);
 					normal[1] = cartNormal.getElement(1);
 					normal[2] = 0.0;
 					ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
 					while (nodes.hasNext()) {
 						XFEMElementNode node = (XFEMElementNode) nodes.next();
-						if (node.isEnrichable() == true) {
+						if (node.isEnrichable()) {
 							PiecewiseLinear pwl = (PiecewiseLinear) (this.getMyCrackInterior()).getMyGeometry();
 							int position = pwl.getPositionComparedTo(node.getPoint(), point, normal);
 							node.setPosition(position);
@@ -586,8 +601,9 @@ public class CrackTip extends EnrichmentItem {
 					ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
 					while (nodes.hasNext()) {
 						XFEMElementNode node = (XFEMElementNode) nodes.next();
-						if (node.isEnrichable() == true)
+						if (node.isEnrichable()) {
 							node.setPosition(0);
+						}
 					}
 				}
 
@@ -600,10 +616,11 @@ public class CrackTip extends EnrichmentItem {
 					while (nodes.hasNext()) {
 						XFEMElementNode node = (XFEMElementNode) nodes.next();
 						if (node.isEnrichable() && !node.getIsEnriched()) {
-							if (node.getAreaInclusionCriterion(this))
+							if (node.getAreaInclusionCriterion(this)) {
 								node.isEnrichedWith(this.getMyCrackInterior(), model);
-							else
+							} else {
 								node.isEnrichable(false);
+							}
 						}
 					}
 				}
@@ -611,10 +628,11 @@ public class CrackTip extends EnrichmentItem {
 				while (nodes.hasNext()) {
 					XFEMElementNode node = (XFEMElementNode) nodes.next();
 					if (node.isEnrichable() && !node.getIsEnriched()) {
-						if (node.getAreaInclusionCriterion(this))
+						if (node.getAreaInclusionCriterion(this)) {
 							node.isEnrichedWith(this.getMyCrackInterior(), model);
-						else
+						} else {
 							node.isEnrichable(false);
+						}
 					}
 				}
 
@@ -695,7 +713,7 @@ public class CrackTip extends EnrichmentItem {
 
 	/**
 	 * 
-	 * @return
+	 * @return list
 	 */
 	public List<XFEMElement> defineUpdatedElements() {
 		return null;
@@ -748,56 +766,71 @@ public class CrackTip extends EnrichmentItem {
 		this.isOnBoundaryMesh = isOnBoundaryMesh;
 	}
 
+	/**
+	 * @param e element
+	 * @return true or false
+	 */
 	public boolean getInclusionCriterion(XFEMElement e) {
 		double eps = 0.001;
 		boolean inclusion = true;
-		double A = 0.0; // A is the area of the support
-		double AreaAbove = 0.0; // the area above the CrackInterior
-		double AreaBelow = 0.0; // the area below the CrackInterior
+		double areaSupport = 0.0; // A is the area of the support
+		double areaAbove = 0.0; // the area above the CrackInterior
+		double areaBelow = 0.0; // the area below the CrackInterior
 		XFEMElement currentTipElm = e;
-		A = e.getMyArea();
-		AreaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
+		areaSupport = e.getMyArea();
+		areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
 																	// of
 																	// element
 																	// above the
 																	// enrItem
-		AreaBelow = A - AreaAbove;
-		if ((AreaAbove / A < eps) || (AreaBelow / A < eps)) {
-			double caractLength = Math.sqrt(A);
+		areaBelow = areaSupport - areaAbove;
+		if ((areaAbove / areaSupport < eps) || (areaBelow / areaSupport < eps)) {
+			double caractLength = Math.sqrt(areaSupport);
 			double crackLength = this.getTipSegment().getFirstPoint().distance(this.getTipSegment().getSecondPoint());
-			if (crackLength < (0.1 * caractLength))
+			if (crackLength < (0.1 * caractLength)) {
 				inclusion = false;
+			}
 		}
 		return inclusion;
 	}
 
+	/**
+	 * @param e element
+	 * @return true or false
+	 */
 	public boolean getEnrichmentAreaCriterion(XFEMElement e) {
 		double eps = 0.02;
 		boolean inclusion = false;
-		double A = 0.0; // A is the area of the support
-		double AreaAbove = 0.0; // the area above the CrackInterior
-		double AreaBelow = 0.0; // the area below the CrackInterior
+		double areaSupport = 0.0; // A is the area of the support
+		double areaAbove = 0.0; // the area above the CrackInterior
+		double areaBelow = 0.0; // the area below the CrackInterior
 		XFEMElement currentTipElm = e;
-		A = e.getMyArea();
-		AreaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
+		areaSupport = e.getMyArea();
+		areaAbove = currentTipElm.computeAreaAboveEnrItem(this); // area of part
 																	// of
 																	// element
 																	// above the
 																	// enrItem
-		AreaBelow = A - AreaAbove;
-		if ((AreaAbove / A < eps) || (AreaBelow / A < eps))
+		areaBelow = areaSupport - areaAbove;
+		if ((areaAbove / areaSupport < eps) || (areaBelow / areaSupport < eps)) {
 			inclusion = true;
+		}
 		return inclusion;
 	}
 
+	/**
+	 * @param e element
+	 * @return true pr false
+	 */
 	public boolean getEnrichmentLengthCriterion(XFEMElement e) {
 		double eps = 0.3;
 		boolean inclusion = false;
-		double A = e.getMyArea();
-		double caractLength = Math.sqrt(A);
+		double area = e.getMyArea();
+		double caractLength = Math.sqrt(area);
 		double crackLength = this.getTipSegment().getFirstPoint().distance(this.getTipSegment().getSecondPoint());
-		if ((crackLength / caractLength) > eps)
+		if ((crackLength / caractLength) > eps) {
 			inclusion = true;
+		}
 		return inclusion;
 	}
 
@@ -847,18 +880,21 @@ public class CrackTip extends EnrichmentItem {
 				ListIterator<XFEMElement> neighbors = borderElm.getMyNeighbors().listIterator();
 				while (neighbors.hasNext()) {
 					XFEMElement neighbor = neighbors.next();
-					if (!newBorderElms.contains(neighbor) && !borderElms.contains(neighbor) && !inCircleElms.contains(neighbor))
+					if (!newBorderElms.contains(neighbor) && !borderElms.contains(neighbor) && !inCircleElms.contains(neighbor)) {
 						newBorderElms.add(neighbor);
+					}
 				}
 			}
 			ListIterator<XFEMElement> newBorderElmsIt = newBorderElms.listIterator();
 			while (newBorderElmsIt.hasNext()) {
 				XFEMElement newBorderElm = newBorderElmsIt.next();
-				if (!borderInCircleElms.contains(newBorderElm) && newBorderElm.hasNodeInsideCircle(center, radius))
+				if (!borderInCircleElms.contains(newBorderElm) && newBorderElm.hasNodeInsideCircle(center, radius)) {
 					borderInCircleElms.add(newBorderElm);
+				}
 			}
-			if (!borderInCircleElms.isEmpty())
+			if (!borderInCircleElms.isEmpty()) {
 				inCircleElms.addAll(borderInCircleElms);
+			}
 			borderElms.clear();
 			borderElms.addAll(newBorderElms);
 		}
@@ -877,8 +913,9 @@ public class CrackTip extends EnrichmentItem {
 		IPoint3d currentCrackTipPoint = null;
 		if (this.getInteractedElements().size() == 1) {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
-		} else
+		} else {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
+		}
 		IPoint3d tipPoint = currentCrackTipPoint;
 
 		XFEMElementNode pickedCornerNode = null;
@@ -907,10 +944,11 @@ public class CrackTip extends EnrichmentItem {
 			double segLength1 = tipPoint.distance(cornerPoint1);
 			double segLength2 = tipPoint.distance(cornerPoint2);
 			double tolerance = 0.5;
-			if (segLength1 / edgeLength <= tolerance)
+			if (segLength1 / edgeLength <= tolerance) {
 				pickedCornerNode = cornerEdgeNodes.get(0);
-			else if (segLength2 / edgeLength < tolerance)
+			} else if (segLength2 / edgeLength < tolerance) {
 				pickedCornerNode = cornerEdgeNodes.get(1);
+			}
 		} else if (cornerEdgeNodes.size() == 1) {
 			pickedCornerNode = cornerEdgeNodes.get(0);
 			edgeLength = Math.sqrt(e.getMyArea());
@@ -931,8 +969,9 @@ public class CrackTip extends EnrichmentItem {
 		IPoint3d currentCrackTipPoint = null;
 		if (this.getInteractedElements().size() == 1) {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getFirstPoint().getX(), this.getTipSegment().getFirstPoint().getY());
-		} else
+		} else {
 			currentCrackTipPoint = new IPoint3d(this.getTipSegment().getSecondPoint().getX(), this.getTipSegment().getSecondPoint().getY());
+		}
 		IPoint3d tipPoint = currentCrackTipPoint;
 
 		XFEMElementNode pickedCornerNode = null;
@@ -961,21 +1000,26 @@ public class CrackTip extends EnrichmentItem {
 			double segLength1 = tipPoint.distance(cornerPoint1);
 			double segLength2 = tipPoint.distance(cornerPoint2);
 			double tolerance = 0.1;
-			if (segLength1 / edgeLength <= tolerance)
+			if (segLength1 / edgeLength <= tolerance) {
 				pickedCornerNode = cornerEdgeNodes.get(0);
-			else if (segLength2 / edgeLength < tolerance)
+			} else if (segLength2 / edgeLength < tolerance) {
 				pickedCornerNode = cornerEdgeNodes.get(1);
+			}
 		} else if (cornerEdgeNodes.size() == 1) {
 			pickedCornerNode = cornerEdgeNodes.get(0);
 			edgeLength = Math.sqrt(e.getMyArea());
 		}
-		if (pickedCornerNode == null)
-			System.out.println("ERRO NO M�TODO isCloseToCornerNode(XFEMElement e) na classe CrackTip");
-
+		if (pickedCornerNode == null) {
+			System.out.println("ERRO NO METODO isCloseToCornerNode(XFEMElement e) na classe CrackTip");
+		}
 		return (pickedCornerNode.getNode().getPoint().distance(tipPoint) / edgeLength) <= 0.10 ? true : false;
 	}
 
-	protected void drawTipToNode(XFEMElementNode cornerNode, XFemModel model) {
+	/**
+	 * @param cornerNode cornerNode
+	 * @param model model
+	 */
+	private void drawTipToNode(XFEMElementNode cornerNode, XFemModel model) {
 		int lastIndex = this.getInteractedElements().size() - 1;
 		XFEMElement currentTipElement = this.getInteractedElements().get(lastIndex);
 		XFEMElement newTipElement = null;
@@ -1038,7 +1082,10 @@ public class CrackTip extends EnrichmentItem {
 		}
 	}
 
-	protected void setCrackSystemVectors(IVector normalDirection) {
+	/**
+	 * @param normalDirection direction
+	 */
+	private void setCrackSystemVectors(IVector normalDirection) {
 		double norm1 = Math.sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
 		double xNorm1 = normalDirection.getElement(0) / norm1;
 		double yNorm1 = normalDirection.getElement(1) / norm1;
@@ -1067,11 +1114,19 @@ public class CrackTip extends EnrichmentItem {
 			tgDirection1Norm.setElement(0, -auxX);
 			tgDirection1Norm.setElement(1, -auxY);
 			this.setCrackOrientationVector(tgDirection1Norm);
-		} else
+		} else {
 			this.setCrackOrientationVector(tgDirection1Norm);
+		}
 	}
 
-	protected List<XFEMElement> getSetOfElementsForCrackDirectionComputation(XFEMElement currentTipElement, IPoint3d center, double radius, String a) {
+	/**
+	 * @param currentTipElement currentTipElement
+	 * @param center center
+	 * @param radius radius
+	 * @param a a
+	 * @return list
+	 */
+	private List<XFEMElement> getSetOfElementsForCrackDirectionComputation(XFEMElement currentTipElement, IPoint3d center, double radius, String a) {
 		List<XFEMElement> setOfElms = null;
 		List<XFEMElement> inCircleElms = null;
 		if (a.equals("TIP ELEMENT")) {
@@ -1082,8 +1137,9 @@ public class CrackTip extends EnrichmentItem {
 				ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 				while (inCircleElmsIterator.hasNext()) {
 					XFEMElement elm = inCircleElmsIterator.next();
-					if (!elm.isEnriched())
+					if (!elm.isEnriched()) {
 						inCircleElmsNotEnriched.add(elm);
+					}
 				}
 				inCircleElms = inCircleElmsNotEnriched;
 			} else {
@@ -1097,8 +1153,9 @@ public class CrackTip extends EnrichmentItem {
 			ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 			while (inCircleElmsIterator.hasNext()) {
 				XFEMElement elm = inCircleElmsIterator.next();
-				if (!elm.isEnriched())
+				if (!elm.isEnriched()) {
 					inCircleElmsNotEnriched.add(elm);
+				}
 			}
 			setOfElms = inCircleElmsNotEnriched;
 		} else if (a.equals("SPLITTED ELEMENTS ARE EXCLUDED")) {
@@ -1107,8 +1164,9 @@ public class CrackTip extends EnrichmentItem {
 			ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 			while (inCircleElmsIterator.hasNext()) {
 				XFEMElement elm = inCircleElmsIterator.next();
-				if (!elm.isCohesiveCrackSplited())
+				if (!elm.isCohesiveCrackSplited()) {
 					inCircleElmsNotEnriched.add(elm);
+				}
 			}
 			setOfElms = inCircleElmsNotEnriched;
 		} else if (a.equals("AHEAD TIP ELEMENTS")) {
@@ -1128,8 +1186,9 @@ public class CrackTip extends EnrichmentItem {
 				ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 				while (inCircleElmsIterator.hasNext()) {
 					XFEMElement elm = inCircleElmsIterator.next();
-					if (!elm.isCohesiveCrackSplited() && !elm.isEnriched())
+					if (!elm.isCohesiveCrackSplited() && !elm.isEnriched()) {
 						inCircleElmsNotEnriched.add(elm);
+					}
 				}
 				setOfElms = inCircleElmsNotEnriched;
 			} else {
@@ -1153,8 +1212,9 @@ public class CrackTip extends EnrichmentItem {
 				ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 				while (inCircleElmsIterator.hasNext()) {
 					XFEMElement elm = inCircleElmsIterator.next();
-					if (!elm.isCohesiveCrackSplited() && !elm.isEnriched())
+					if (!elm.isCohesiveCrackSplited() && !elm.isEnriched()) {
 						inCircleElmsNotEnriched.add(elm);
+					}
 				}
 				setOfElms = new ArrayList<XFEMElement>();
 				Vertice vertex = new Vertice();
@@ -1162,11 +1222,13 @@ public class CrackTip extends EnrichmentItem {
 				ListIterator<XFEMElement> inCircleElmsNotEnrichedIterator = inCircleElmsNotEnriched.listIterator();
 				while (inCircleElmsNotEnrichedIterator.hasNext()) {
 					XFEMElement elm = inCircleElmsNotEnrichedIterator.next();
-					if (vertex.isInside(elm) || vertex.isOnEdge(elm))
+					if (vertex.isInside(elm) || vertex.isOnEdge(elm)) {
 						setOfElms.add(elm);
+					}
 				}
-				if (setOfElms.isEmpty())
+				if (setOfElms.isEmpty()) {
 					setOfElms.add(currentTipElement);
+				}
 			} else {
 				setOfElms = currentTipElement.getMyNeighbors();
 				setOfElms.add(currentTipElement);

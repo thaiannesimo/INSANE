@@ -94,7 +94,7 @@ public class CrackInterior extends EnrichmentItem {
 
 	/**
 	 * 
-	 * @param tip
+	 * @param tip tip
 	 */
 	public void setMyTips(CrackTip tip) {
 		this.myTips.add(tip);
@@ -135,8 +135,9 @@ public class CrackInterior extends EnrichmentItem {
 				// if node lies on the crack, always enriched by H(x),i.e., no
 				// need to check :)
 				int check = nd.getPosition();
-				if (check == 1 || check == -1)
+				if (check == 1 || check == -1) {
 					nd.resolveLinearDependency(this, model);
+				}
 			}
 		}
 	}
@@ -178,9 +179,9 @@ public class CrackInterior extends EnrichmentItem {
 
 			geo.insertNewSegmentAtBack(seg);
 			geo.insertNewVertexAtBack(tip);
-		}
-		// CrackInterior with TWO tips
-		else if (this.getMyTips().size() == 2) {
+
+		} else if (this.getMyTips().size() == 2) { // CrackInterior with TWO
+													// tips
 			for (int i = 0; i < this.getMyTips().size(); i++) {
 				t = this.getMyTips().get(i).getTip();
 				s = this.getMyTips().get(i).getTipSegment();
@@ -194,9 +195,7 @@ public class CrackInterior extends EnrichmentItem {
 					geo.insertNewVertexInFront(tip);
 					seg = new Segment(s.getFirstPoint(), s.getSecondPoint());
 					geo.insertNewSegmentInFront(seg);
-				}
-				// second tip, i.e., right tip !!!
-				else if (i == 1) {
+				} else if (i == 1) { // second tip, i.e., right tip !!!
 					tip = new Vertice();
 					tip.setCoordinates(s.getSecondPoint().getX(), s.getSecondPoint().getY());
 					tip.setLabel(t.getLabel());
@@ -311,14 +310,14 @@ public class CrackInterior extends EnrichmentItem {
 
 	/**
 	 * 
-	 * @return
+	 * @return crack length
 	 */
 	public double getCrackLength() {
 		return 0;
 	}
 
 	/**
-	 *
+	 * set crack length.
 	 */
 	public void setCrackLength() {
 
@@ -326,9 +325,9 @@ public class CrackInterior extends EnrichmentItem {
 
 	/**
 	 * 
-	 * @return
+	 * @return true or false
 	 */
-	public boolean IsABranchedCrack() {
+	public boolean isABranchedCrack() {
 		return this.isBranchedCrack;
 	}
 
@@ -344,7 +343,8 @@ public class CrackInterior extends EnrichmentItem {
 	 * so, insert this element into the list of each enrichment item.
 	 * 
 	 * @param e The provided XFEMElement e.
-	 * @throws Exception
+	 * @param model model.
+	 * @throws Exception e
 	 */
 	public void treatMeshGeoInteraction(XFEMElement e, XFemModel model) throws Exception {
 		ListIterator<CrackTip> cTips = this.getMyTips().listIterator();
@@ -367,20 +367,21 @@ public class CrackInterior extends EnrichmentItem {
 				ListIterator<XFEMElement> inCircleElmsIterator = inCircleElms.listIterator();
 				while (inCircleElmsIterator.hasNext()) {
 					XFEMElement elm = inCircleElmsIterator.next();
-					if (!elm.isEnriched())
+					if (!elm.isEnriched()) {
 						inCircleElmsNotEnriched.add(elm);
+					}
 				}
 				setOfElms = inCircleElmsNotEnriched;
-				if (setOfElms.isEmpty())
+				if (setOfElms.isEmpty()) {
 					setOfElms.add(e);
-
+				}
 				double tensileStrengthFactor = 0.0 * ((CohesiveCrackPropagation) model.getCrackPropagation()).getTensileStrength();
 				IVector normalDirection;
-				if (cTip.getNormalCrackVector() == null)
+				if (cTip.getNormalCrackVector() == null) {
 					normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getInitialDirection(setOfElms, currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
-				else
+				} else {
 					normalDirection = ((NonLocalPrincipalStressDirection) model.getDirectionLaw()).getDirection(setOfElms, currentCrackTipPoint, radius, tensileStrengthFactor, cTip);
-
+				}
 				double norm1 = Math.sqrt(Math.pow(normalDirection.getElement(0), 2.0) + Math.pow(normalDirection.getElement(1), 2.0));
 				double xNorm1 = normalDirection.getElement(0) / norm1;
 				double yNorm1 = normalDirection.getElement(1) / norm1;
@@ -418,9 +419,9 @@ public class CrackInterior extends EnrichmentItem {
 					tgDirection1Norm.setElement(0, -auxX);
 					tgDirection1Norm.setElement(1, -auxY);
 					cTip.setCrackOrientationVector(tgDirection1Norm);
-				} else
+				} else {
 					cTip.setCrackOrientationVector(tgDirection1Norm);
-
+				}
 				e.setMyCrackFirstPoint(currentCrackTipPoint);
 				e.setMyCrackNormalVector(cTip.getNormalCrackVector());
 
