@@ -26,16 +26,19 @@
 package br.ufmg.dees.insane.model.xfemModel.phenomenaDetector;
 
 /**
- * @author Kelson Wolff 
+ * @author Kelson Wolff
  * 
  */
-public abstract class PhenomenaDetector implements java.io.Serializable{
-	
+public abstract class PhenomenaDetector implements java.io.Serializable {
+
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID</code>.
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
+	/**
+	 *  Constructor.
+	 */
 	public PhenomenaDetector() {
 		// TODO Auto-generated constructor stub
 	}

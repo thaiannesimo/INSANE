@@ -57,40 +57,43 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 
 	private int numberOfIntegrationPointsOn2dDomain;
 	private int numberOfIntegrationPointsOn1dDomain;
-	private int numberOfIntegrationPointsOn1dDomainFor1dComputations;
+	//private int numberOfIntegrationPointsOn1dDomainFor1dComputations;
 	private int numberOfIntegrationPointsOn1dDomainFor2dComputations;
 	private Map<String, List<IPoint3d>> integrationPointsListOn2dDomain;
 	private Map<String, List<IPoint3d>> integrationPointsListOn2dDomainAboveCrack;
 	private Map<String, List<IPoint3d>> integrationPointsListOn2dDomainBelowCrack;
 	private List<IPoint3d> integrationPointsListOn1dDomain;
-	private List<IPoint3d> integrationPointsListOn1dDomainFor1dComputations;
+	//private List<IPoint3d> integrationPointsListOn1dDomainFor1dComputations;
 	private List<IPoint3d> integrationPointsListOn1dDomainFor2dComputations;
 	private Map<String, List<Double>> weightListOn2dDomain;
 	private Map<String, List<Double>> weightListOn2dDomainAboveCrack;
 	private Map<String, List<Double>> weightListOn2dDomainBelowCrack;
 	private List<Double> weightListOn1dDomain;
-	private List<Double> weightListOn1dDomainFor1dComputations;
+	//private List<Double> weightListOn1dDomainFor1dComputations;
 	private List<Double> weightListOn1dDomainFor2dComputations;
 	private boolean computedNewGaussPointOn2dDomain;
 
+	/**
+	 * Constructor.
+	 */
 	public SplitGaussLegendreQuadrature() {
 		super();
 		// TODO Auto-generated constructor stub
 		this.numberOfIntegrationPointsOn2dDomain = 0;
 		this.numberOfIntegrationPointsOn1dDomain = 0;
-		this.numberOfIntegrationPointsOn1dDomainFor1dComputations = 0;
+		//this.numberOfIntegrationPointsOn1dDomainFor1dComputations = 0;
 		this.numberOfIntegrationPointsOn1dDomainFor2dComputations = 0;
 		this.integrationPointsListOn2dDomain = new HashMap<String, List<IPoint3d>>();
 		this.integrationPointsListOn2dDomainAboveCrack = new HashMap<String, List<IPoint3d>>();
 		this.integrationPointsListOn2dDomainBelowCrack = new HashMap<String, List<IPoint3d>>();
 		this.integrationPointsListOn1dDomain = new ArrayList<IPoint3d>();
-		this.integrationPointsListOn1dDomainFor1dComputations = new ArrayList<IPoint3d>();
+		//this.integrationPointsListOn1dDomainFor1dComputations = new ArrayList<IPoint3d>();
 		this.integrationPointsListOn1dDomainFor2dComputations = new ArrayList<IPoint3d>();
 		this.weightListOn2dDomain = new HashMap<String, List<Double>>();
 		this.weightListOn2dDomainAboveCrack = new HashMap<String, List<Double>>();
 		this.weightListOn2dDomainBelowCrack = new HashMap<String, List<Double>>();
 		this.weightListOn1dDomain = new ArrayList<Double>();
-		this.weightListOn1dDomainFor1dComputations = new ArrayList<Double>();
+		//this.weightListOn1dDomainFor1dComputations = new ArrayList<Double>();
 		this.weightListOn1dDomainFor2dComputations = new ArrayList<Double>();
 		this.computedNewGaussPointOn2dDomain = false;
 	}
@@ -99,19 +102,27 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 	public void setUpIntegrationPoints(XFEMElement e, int nPoints) {
 		// TODO Auto-generated method stub
 		if (e.isCohesiveCrackSplited() || e.isPartitioned()) {
-			this.SetUpPointsOn2dDomain(e, nPoints);
-			this.SetUpPointsOn1dDomainFor2dComputations(e, 2);
+			this.setUpPointsOn2dDomain(e, nPoints);
+			this.setUpPointsOn1dDomainFor2dComputations(e, 2);
 		} else if ((e.isCohesiveCrackOnEdge() || e.isCohesiveCrackOnNode()) && !e.isPartitioned()) {
-			this.SetUpPointsOn1dDomainFor2dComputations(e, 2);
+			this.setUpPointsOn1dDomainFor2dComputations(e, 2);
 		}
 
 	}
 
-	public void SetUpPointsOn1dDomainFor1dComputations(XFEMElement e, int nPoints) {
+	/**
+	 * @param e element
+	 * @param nPoints n points.
+	 */
+	public void setUpPointsOn1dDomainFor1dComputations(XFEMElement e, int nPoints) {
 
 	}
 
-	public void SetUpPointsOn1dDomainFor2dComputations(XFEMElement e, int nPoints) {
+	/**
+	 * @param e element
+	 * @param nPoints n points.
+	 */
+	public void setUpPointsOn1dDomainFor2dComputations(XFEMElement e, int nPoints) {
 		// get the crack segment defined in the global coordinate system
 		Segment tipSeg = null;
 		IPoint3d firstCrackGlobalPoint = null;
@@ -169,13 +180,13 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			gpWeightArray.add(gpWeight);
 		}
 
-		NCSUnidimensional FEInterpol = new L2();
+		NCSUnidimensional feInterpol = new L2();
 
 		for (int i = 0; i < gpCoordArray.size(); i++) {
 			// transform this Gauss point to the global coord : \sum{N_i*x_i}
 			double[] gpCoords = new double[1];
 			gpCoords[0] = gpCoordArray.get(i);
-			IVector Ni = FEInterpol.getShapeFunction(gpCoords, null);
+			IVector ni = feInterpol.getShapeFunction(gpCoords, null);
 
 			double xAux = 0.0;
 			double yAux = 0.0;
@@ -183,8 +194,8 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			for (int k = 0; k < 2; k++) {
 				double xCrackCoord = crackCoords.getElement(k, 0);
 				double yCrackCoord = crackCoords.getElement(k, 1);
-				xAux += Ni.getElement(k) * xCrackCoord;
-				yAux += Ni.getElement(k) * yCrackCoord;
+				xAux += ni.getElement(k) * xCrackCoord;
+				yAux += ni.getElement(k) * yCrackCoord;
 			}
 			// transform the GP in global coords to local coords of parent plane
 			// (2D) element
@@ -207,7 +218,11 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		this.numberOfIntegrationPointsOn1dDomainFor2dComputations = this.integrationPointsListOn1dDomainFor2dComputations.size();
 	}
 
-	public void SetUpPointsOn1dDomain(XFEMElement e, int nPoints) {
+	/**
+	 * @param e element
+	 * @param nPoints n points.
+	 */
+	public void setUpPointsOn1dDomain(XFEMElement e, int nPoints) {
 		// get the crack segment defined in the global coordinate system
 		Segment tipSeg = null;
 		IPoint3d firstGlobalPoint = null;
@@ -254,7 +269,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		// initialization ...
 		List<IPoint3d> integrationPointVector = new ArrayList<IPoint3d>();
 		List<Double> weightArray = new ArrayList<Double>();
-		NCSUnidimensional FEInterpol = new L2();
+		NCSUnidimensional feInterpol = new L2();
 
 		// ********************************************************************************
 		// ****** GET THE CRACK COORDS ******
@@ -278,7 +293,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			// transform this Gauss point to the global coord : \sum{N_i*x_i}
 			double[] coords = new double[1];
 			coords[0] = coordArray.get(i);
-			IVector temp = FEInterpol.getShapeFunction(coords, null);
+			IVector temp = feInterpol.getShapeFunction(coords, null);
 
 			double xAux = 0.0;
 			double yAux = 0.0;
@@ -312,7 +327,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 	 * @param nPoints The number of integration points for provided XFEMElement
 	 *        e.
 	 */
-	public void SetUpPointsOn2dDomain(XFEMElement e, int nPoints) {
+	public void setUpPointsOn2dDomain(XFEMElement e, int nPoints) {
 		// get the subtriangles defined in the global coordinate system
 		Map<String, List<List<IPoint3d>>> globalSubTri = e.partitionMySelfInGlobalCoords();
 		if (!globalSubTri.isEmpty()) {
@@ -380,7 +395,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 			List<Double> weightAboveArray = new ArrayList<Double>();
 			List<IPoint3d> integrationPointBelowVector = new ArrayList<IPoint3d>();
 			List<Double> weightBelowArray = new ArrayList<Double>();
-			NCSTriangular FEInterpol = new T3();
+			NCSTriangular feInterpol = new T3();
 
 			// ********************************************************************************
 			// ****** LOOP ON SUB-TRIANGLES ******
@@ -428,7 +443,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 					coords[0] = coordArray.get(i).getX();
 					coords[1] = coordArray.get(i).getY();
 					coords[2] = coordArray.get(i).getZ();
-					IVector temp = FEInterpol.getShapeFunction(coords, null);
+					IVector temp = feInterpol.getShapeFunction(coords, null);
 
 					double xAux = 0.0;
 					double yAux = 0.0;
@@ -495,7 +510,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 					coords[0] = coordArray.get(i).getX();
 					coords[1] = coordArray.get(i).getY();
 					coords[2] = coordArray.get(i).getZ();
-					IVector temp = FEInterpol.getShapeFunction(coords, null);
+					IVector temp = feInterpol.getShapeFunction(coords, null);
 
 					double xAux = 0.0;
 					double yAux = 0.0;
@@ -525,30 +540,52 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		}
 	}
 
-	public void SetUpPointsOn3dDomain(XFEMElement e, int nPoints) {
+	/**
+	 * @param e element
+	 * @param nPoints n points.
+	 */
+	public void setUpPointsOn3dDomain(XFEMElement e, int nPoints) {
 
 	}
 
+	/**
+	 * @return map.
+	 */
 	public Map<String, List<IPoint3d>> getIntegrationPointsListOn2dDomain() {
 		return this.integrationPointsListOn2dDomain;
 	}
 
+	/**
+	 * @return map.
+	 */
 	public Map<String, List<Double>> getWeightListOn2dDomain() {
 		return this.weightListOn2dDomain;
 	}
 
+	/**
+	 * @return integration points
+	 */
 	public int getNumberOfIntegrationPointsOn2dDomain() {
 		return this.numberOfIntegrationPointsOn2dDomain;
 	}
 
+	/**
+	 * @return integration points
+	 */
 	public List<IPoint3d> getIntegrationPointsListOn1dDomain() {
 		return this.integrationPointsListOn1dDomain;
 	}
 
+	/**
+	 * @return weight
+	 */
 	public List<Double> getWeightListOn1dDomain() {
 		return this.weightListOn1dDomain;
 	}
 
+	/**
+	 * @return integration point
+	 */
 	public int getNumberOfIntegrationPointsOn1dDomain() {
 		return this.numberOfIntegrationPointsOn1dDomain;
 	}

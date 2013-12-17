@@ -36,21 +36,24 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * @author Kelson Wolff 
- *
+ * @author Kelson Wolff
+ * 
  */
 public class CohesiveCrackPropagation extends PhenomenaDetector {
-	
+
 	/**
-	 * Comment for <code>serialVersionUID</code>
+	 * Comment for <code>serialVersionUID</code>.
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	/**
 	 * The tensile strength of the material.
 	 */
 	private double tensileStrength;
-	
+
+	/**
+	 * Constructor.
+	 */
 	public CohesiveCrackPropagation() {
 
 	}
@@ -68,41 +71,45 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
 	public void setTensileStrength(double tensileStrength) {
 		this.tensileStrength = tensileStrength;
 	}
-	
+
 	/**
-	 * Verifies if the tensile strength limit is reached in any
-	 * degeneration point that belongs to provided XFEMElement elm.
-	 * If this limit is reached, the crack is allowed to carry its
-	 * propagation out. 
+	 * Verifies if the tensile strength limit is reached in any degeneration
+	 * point that belongs to provided XFEMElement elm. If this limit is reached,
+	 * the crack is allowed to carry its propagation out.
+	 * 
 	 * @param elm The provided XFEMElement.
-	 * @return True if tensile strength limit is reached in any
-	 * degeneration point that belongs to provided XFEMElement elm
-	 * and false if it isn't reached.
-	 * @throws Exception 
+	 * @return True if tensile strength limit is reached in any degeneration
+	 *         point that belongs to provided XFEMElement elm and false if it
+	 *         isn't reached.
+	 * @throws Exception e
 	 */
 	public boolean verifyPhenomenonOccurrence(XFEMElement elm) throws Exception {
 		ListIterator<Degeneration> dgns = elm.getDegenerations().listIterator();
-		while(dgns.hasNext()){
-			Degeneration dg = (Degeneration)dgns.next();
+		while (dgns.hasNext()) {
+			Degeneration dg = (Degeneration) dgns.next();
 			ConstitutiveModel cm = dg.getRepresentation().getCm();
-			if(cm instanceof LinearElasticConstModel){
+			if (cm instanceof LinearElasticConstModel) {
 				IVector stresses = elm.getDegenerationDualInternalVariables(dg);
 				IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
-				IMatrix stressTensor2D = new IMatrix(2,2);
-				for(int i=0; i<2; i++)
-					for(int j=0; j<2; j++)
+				IMatrix stressTensor2D = new IMatrix(2, 2);
+				for (int i = 0; i < 2; i++) {
+					for (int j = 0; j < 2; j++) {
 						stressTensor2D.setElement(i, j, stressTensor.getElement(i, j));
+					}
+				}
 				IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor2D);
 				IMatrix principalStresses = eigenValues.getD();
-				for(int i = 0; i<principalStresses.getNumRow(); i++)
-					for(int j = 0; j<principalStresses.getNumCol(); j++) 
-						if(i == j){
-							if(principalStresses.getElement(i,j) >= this.tensileStrength) {
+				for (int i = 0; i < principalStresses.getNumRow(); i++) {
+					for (int j = 0; j < principalStresses.getNumCol(); j++) {
+						if (i == j) {
+							if (principalStresses.getElement(i, j) >= this.tensileStrength) {
 								return true;
 							}
 						}
-			}		
-		}	        
+					}
+				}
+			}
+		}
 		return false;
 	}
 
