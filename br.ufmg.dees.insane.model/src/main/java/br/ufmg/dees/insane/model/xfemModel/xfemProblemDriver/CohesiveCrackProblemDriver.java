@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 
 /**
  * @author Kelson Wolff
@@ -61,7 +60,8 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver. ParametricPhysicallyNonLinearSolidMech
+	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.
+	 * ParametricPhysicallyNonLinearSolidMech
 	 * #getC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
 	@Override
@@ -73,7 +73,8 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver. ParametricPhysicallyNonLinearSolidMech
+	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.
+	 * ParametricPhysicallyNonLinearSolidMech
 	 * #getE(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
 	@Override
@@ -85,16 +86,17 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver. ParametricPhysicallyNonLinearSolidMech
+	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.
+	 * ParametricPhysicallyNonLinearSolidMech
 	 * #getF(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
 	@Override
 	public IVector getF(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		if (((XFEMElement) e).isEnriched()) {
-			IVector F = this.getStandardF((XFEMElement) e);
-			F.followedByBottom(this.getEnrichedF((XFEMElement) e));
-			return F;
+			IVector f = this.getStandardF((XFEMElement) e);
+			f.followedByBottom(this.getEnrichedF((XFEMElement) e));
+			return f;
 		} else if (((XFEMElement) e).wasUpdated() && !((XFEMElement) e).isEnriched()) {
 			int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 			IVector internalForce = new IVector(numberOfDegreesOfFreedom);
@@ -102,8 +104,9 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
 			int lastPosition = ((ParametricElement) e).getDegenerations().size() - 1;
 			List<Degeneration> dgns2D = new ArrayList<Degeneration>();
-			for (int i = 0; i < lastPosition - 1; i++)
+			for (int i = 0; i < lastPosition - 1; i++) {
 				dgns2D.add(dgs.get(i));
+			}
 			ListIterator<Degeneration> gns = dgns2D.listIterator();
 			AnalysisModel analysisModel = e.getAnalysisModel();
 			Shape shape = e.getShape();
@@ -129,31 +132,35 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 				internalForce.add(matrixT.mul(f));
 			}
 			return internalForce;
-		} else
+		} else {
 			return super.getF(e);
+		}
 	}
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver. ParametricPhysicallyNonLinearSolidMech
+	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.
+	 * ParametricPhysicallyNonLinearSolidMech
 	 * #getIncrementalC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		// TODO Auto-generated method stub
-		if (((XFEMElement) e).isEnriched())
+		if (((XFEMElement) e).isEnriched()) {
 			// Computes the enriched stiffness matrix
 			return this.getEnrichedIncrementalC((XFEMElement) e);
-		else
+		} else {
 			// Computes the standard stiffness matrix
 			return this.getStandardIncrementalC((XFEMElement) e);
+		}
 	}
 
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see br.ufmg.dees.insane.model.femModel.problemDriver. ParametricPhysicallyNonLinearSolidMech
+	 * @see br.ufmg.dees.insane.model.femModel.problemDriver.
+	 * ParametricPhysicallyNonLinearSolidMech
 	 * #getTotalC(br.ufmg.dees.insane.model.femModel.element.Element)
 	 */
 	@Override
@@ -162,6 +169,11 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		return super.getTotalC(e);
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 * @throws Exception e
+	 */
 	public IMatrix getStandardIncrementalC(XFEMElement e) throws Exception {
 		if (e.wasUpdated() && !e.isEnriched()) {
 			int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -170,8 +182,9 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
 			int lastPosition = ((ParametricElement) e).getDegenerations().size() - 1;
 			List<Degeneration> dgns2D = new ArrayList<Degeneration>();
-			for (int i = 0; i < lastPosition - 1; i++)
+			for (int i = 0; i < lastPosition - 1; i++) {
 				dgns2D.add(dgs.get(i));
+			}
 			ListIterator<Degeneration> gns = dgns2D.listIterator();
 			AnalysisModel analysisModel = e.getAnalysisModel();
 			Shape shape = e.getShape();
@@ -200,10 +213,16 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 				finalStiffnessMatrix.add(matrixT);
 			}
 			return (finalStiffnessMatrix);
-		} else
+		} else {
 			return super.getIncrementalC(e);
+		}
 	}
 
+	/**
+	 * @param e element
+	 * @return matrix
+	 * @throws Exception e
+	 */
 	public IMatrix getEnrichedIncrementalC(XFEMElement e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfStandardDOFs() + e.getNumberOfEnrichedDOFs();
 		IMatrix enrStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -229,11 +248,11 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 				IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-				IMatrix Bu = this.getStandardBmatrixAt(degeneration, e);
-				IMatrix Ba = null;
-				Ba = this.getEnrichedBmatrixAt(degeneration, e);
-				Bu.followedByAtRight(Ba);
-				IMatrix matrixB = degeneration.internalVariableOperatorModifier(Bu);
+				IMatrix bu = this.getStandardBmatrixAt(degeneration, e);
+				IMatrix ba = null;
+				ba = this.getEnrichedBmatrixAt(degeneration, e);
+				bu.followedByAtRight(ba);
+				IMatrix matrixB = degeneration.internalVariableOperatorModifier(bu);
 				IMatrix matrixC = degeneration.mountCt();
 				IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 				k1.mulTransposeLeft(matrixB, matrixC);
@@ -253,10 +272,10 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 					double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 					IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-					IMatrix Bu = this.getStandardBmatrixAt(degeneration, e);
-					IMatrix Ba = this.getEnrichedBmatrixAt(degeneration, e);
-					Bu.followedByAtRight(Ba);
-					IMatrix matrixB = degeneration.internalVariableOperatorModifier(Bu);
+					IMatrix bu = this.getStandardBmatrixAt(degeneration, e);
+					IMatrix ba = this.getEnrichedBmatrixAt(degeneration, e);
+					bu.followedByAtRight(ba);
+					IMatrix matrixB = degeneration.internalVariableOperatorModifier(bu);
 					IMatrix matrixC = degeneration.mountCt();
 					IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 					k1.mulTransposeLeft(matrixB, matrixC);
@@ -277,10 +296,10 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 					double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 					IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-					IMatrix Bu = this.getStandardBmatrixAt(degeneration, e);
-					IMatrix Ba = this.getEnrichedBmatrixAt(degeneration, e);
-					Bu.followedByAtRight(Ba);
-					IMatrix matrixB = degeneration.internalVariableOperatorModifier(Bu);
+					IMatrix bu = this.getStandardBmatrixAt(degeneration, e);
+					IMatrix ba = this.getEnrichedBmatrixAt(degeneration, e);
+					bu.followedByAtRight(ba);
+					IMatrix matrixB = degeneration.internalVariableOperatorModifier(bu);
 					IMatrix matrixC = degeneration.mountCt();
 					IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 					k1.mulTransposeLeft(matrixB, matrixC);
@@ -302,12 +321,14 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while (enrItems.hasNext()) {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-				if (enrItem instanceof CrackTip)
+				if (enrItem instanceof CrackTip) {
 					crackTip = (CrackTip) enrItem;
+				}
 			}
 			IVector normal = ((XFEMElement) e).getMyCrackNormalVector();
-			if (normal == null)
+			if (normal == null) {
 				normal = crackTip.getNormalCrackVector();
+			}
 			IVector tangent = new IVector(3);
 			tangent.setElement(0, normal.getElement(1));
 			tangent.setElement(1, -normal.getElement(0));
@@ -318,11 +339,11 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			while (gns1D.hasNext()) {
 				Degeneration degeneration = (Degeneration) gns1D.next();
 				IPoint3d p = new IPoint3d(degeneration.getRepresentation().getNaturalcoords().getCsi1(), degeneration.getRepresentation().getNaturalcoords().getCsi2());
-				IVector u_n_t = e.getCohesiveCrackDisplacementsAt(p);
+				IVector unt = e.getCohesiveCrackDisplacementsAt(p);
 				Representation repr = degeneration.getRepresentation();
 				AnalysisModel am = repr.getAnalysisModel();
-				IMatrix Tlocal = ((CohesiveCrackConstModel) repr.getCm()).mountC(u_n_t, am, degeneration.getMaterial(), repr.getConstitutiveVariables());
-				IMatrix cohesiveCrackStiffnessMatrix = this.getCohesiveCrackIncrementalC(degeneration, e, normal, Tlocal);
+				IMatrix tLocal = ((CohesiveCrackConstModel) repr.getCm()).mountC(unt, am, degeneration.getMaterial(), repr.getConstitutiveVariables());
+				IMatrix cohesiveCrackStiffnessMatrix = this.getCohesiveCrackIncrementalC(degeneration, e, normal, tLocal);
 				cohesiveCrackGlobalStiffnessMatrix.add(cohesiveCrackStiffnessMatrix);
 			}
 
@@ -339,6 +360,11 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		return (enrFinalStiffnessMatrix);
 	}
 
+	/**
+	 * @param gaussPoint  gaussPoint
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getStandardBmatrixAt(Degeneration gaussPoint, XFEMElement e) {
 		// computes the standard part of B matrix --> Bu
 		AnalysisModel analysisModel = e.getAnalysisModel();
@@ -348,13 +374,18 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 		IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 		IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-		IMatrix Bu = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-		return Bu;
+		IMatrix bu = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+		return bu;
 	}
 
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e element
+	 * @return matrix
+	 */ 
 	public IMatrix getEnrichedBmatrixAt(Degeneration gaussPoint, XFEMElement e) {
 		// computes the enriched part of B matrix --> Ba
-		IMatrix Ba = new IMatrix(1, 1);
+		IMatrix ba = new IMatrix(1, 1);
 		XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
@@ -363,18 +394,18 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		IVector shapeFunctionAtX = shape.getShapeFunction(naturalCoordsAtX, cartesianNodalCoordsMatrix);
 		IMatrix derivedShapeFunctionAtX = shape.getDerivedShapeFunction(naturalCoordsAtX, cartesianNodalCoordsMatrix);
 		IMatrix secondDerivedShapeFunctionAtX = shape.getSecondDerivedShapeFunction(naturalCoordsAtX, cartesianNodalCoordsMatrix);
-		IMatrix BuAtX = analysisModel.getInternalVariablesOperator(derivedShapeFunctionAtX, secondDerivedShapeFunctionAtX, shapeFunctionAtX, cartesianNodalCoordsMatrix);
+		IMatrix buAtX = analysisModel.getInternalVariablesOperator(derivedShapeFunctionAtX, secondDerivedShapeFunctionAtX, shapeFunctionAtX, cartesianNodalCoordsMatrix);
 		IMatrix gradPhiGP = null; // gradient of enrichment function at gauss
 									// point
 		IMatrix temp = null;
-		double Nx, dNdX, dNdY, phiGP, dPhidXGP, dPhidYGP;
+		double nx, dNdX, dNdY, phiGP, dPhidXGP, dPhidYGP;
 		ArrayList<ElementNode> nodes = e.getIncidence();
 		for (int i = 0; i < nodes.size(); i++) {
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if (node.getIsEnriched()) {
-				Nx = shapeFunctionAtX.getElement(i);
-				dNdX = BuAtX.getElement(0, 2 * i);
-				dNdY = BuAtX.getElement(1, (2 * i) + 1);
+				nx = shapeFunctionAtX.getElement(i);
+				dNdX = buAtX.getElement(0, 2 * i);
+				dNdY = buAtX.getElement(1, (2 * i) + 1);
 
 				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
 				while (enrItems.hasNext()) {
@@ -385,21 +416,22 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 
-						if (e.isCohesiveCrackSplited() && e.isPartitioned() && dg.getPosition() == -1)
+						if (e.isCohesiveCrackSplited() && e.isPartitioned() && dg.getPosition() == -1) {
 							phiGP = 0.0;
-						else if (!e.isCohesiveCrackSplited() && e.isPartitioned() && dg.getPosition() == -1)
+						} else if (!e.isCohesiveCrackSplited() && e.isPartitioned() && dg.getPosition() == -1) {
 							phiGP = 0.0;
-						else if (!e.isCohesiveCrackSplited() && !e.isPartitioned() && !e.belongsToPositiveOmega())
+						} else if (!e.isCohesiveCrackSplited() && !e.isPartitioned() && !e.belongsToPositiveOmega()) {
 							phiGP = 0.0;
-						else
+						} else {
 							phiGP = 1.0;
+						}
 
 						gradPhiGP = enrFn.evaluateYourGradAt(gaussPoint);
 						dPhidXGP = gradPhiGP.getElement(0, 0);
 						dPhidYGP = gradPhiGP.getElement(1, 0);
 
-						double a = dNdX * (phiGP) + Nx * dPhidXGP;
-						double b = dNdY * (phiGP) + Nx * dPhidYGP;
+						double a = dNdX * (phiGP) + nx * dPhidXGP;
+						double b = dNdY * (phiGP) + nx * dPhidYGP;
 
 						temp = new IMatrix(3, 2);
 						temp.setElement(0, 0, a);
@@ -409,37 +441,42 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						temp.setElement(2, 0, b);
 						temp.setElement(2, 1, a);
 
-						Ba.followedByAtRight(temp);
+						ba.followedByAtRight(temp);
 					}
 				}
 			}
 		}
-		return Ba;
+		return ba;
 	}
 
+	/**
+	 * @param a a
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getEnrichedBmatrixAt(double[] a, XFEMElement e) {
 		// computes the enriched part of B matrix --> Ba
 		IVector cartesianNodePoint = e.getCartesianPointCoords(a);
 		IPoint3d cartesianNdPoint = new IPoint3d(cartesianNodePoint.getElement(0), cartesianNodePoint.getElement(1), cartesianNodePoint.getElement(2));
-		IMatrix Ba = new IMatrix(1, 1);
+		IMatrix ba = new IMatrix(1, 1);
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		IVector shapeFunctionAtX = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);
 		IMatrix derivedShapeFunctionAtX = shape.getDerivedShapeFunction(a, cartesianNodalCoordsMatrix);
 		IMatrix secondDerivedShapeFunctionAtX = shape.getSecondDerivedShapeFunction(a, cartesianNodalCoordsMatrix);
-		IMatrix BuAtX = analysisModel.getInternalVariablesOperator(derivedShapeFunctionAtX, secondDerivedShapeFunctionAtX, shapeFunctionAtX, cartesianNodalCoordsMatrix);
+		IMatrix buAtX = analysisModel.getInternalVariablesOperator(derivedShapeFunctionAtX, secondDerivedShapeFunctionAtX, shapeFunctionAtX, cartesianNodalCoordsMatrix);
 		IMatrix gradPhiGP = null; // gradient of enrichment function at gauss
 									// point
 		IMatrix temp = null;
-		double Nx, dNdX, dNdY, phiGP, dPhidXGP, dPhidYGP;
+		double nx, dNdX, dNdY, phiGP, dPhidXGP, dPhidYGP;
 		ArrayList<ElementNode> nodes = e.getIncidence();
 		for (int i = 0; i < nodes.size(); i++) {
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if (node.getIsEnriched()) {
-				Nx = shapeFunctionAtX.getElement(i);
-				dNdX = BuAtX.getElement(0, 2 * i);
-				dNdY = BuAtX.getElement(1, (2 * i) + 1);
+				nx = shapeFunctionAtX.getElement(i);
+				dNdX = buAtX.getElement(0, 2 * i);
+				dNdY = buAtX.getElement(1, (2 * i) + 1);
 				int nodePosition = node.getPosition();
 
 				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
@@ -451,21 +488,22 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 
-						if (e.isCohesiveCrackSplited() && e.isPartitioned() && nodePosition == -1)
+						if (e.isCohesiveCrackSplited() && e.isPartitioned() && nodePosition == -1) {
 							phiGP = 0.0;
-						else if (!e.isCohesiveCrackSplited() && e.isPartitioned() && nodePosition == -1)
+						} else if (!e.isCohesiveCrackSplited() && e.isPartitioned() && nodePosition == -1) {
 							phiGP = 0.0;
-						else if (!e.isCohesiveCrackSplited() && !e.isPartitioned() && !e.belongsToPositiveOmega())
+						} else if (!e.isCohesiveCrackSplited() && !e.isPartitioned() && !e.belongsToPositiveOmega()) {
 							phiGP = 0.0;
-						else
+						} else {
 							phiGP = 1.0;
+						}
 
 						gradPhiGP = enrFn.evaluateYourGradAt(cartesianNdPoint);
 						dPhidXGP = gradPhiGP.getElement(0, 0);
 						dPhidYGP = gradPhiGP.getElement(1, 0);
 
-						double valueA = dNdX * (phiGP) + Nx * dPhidXGP;
-						double valueB = dNdY * (phiGP) + Nx * dPhidYGP;
+						double valueA = dNdX * (phiGP) + nx * dPhidXGP;
+						double valueB = dNdY * (phiGP) + nx * dPhidYGP;
 
 						temp = new IMatrix(3, 2);
 						temp.setElement(0, 0, valueA);
@@ -475,28 +513,35 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						temp.setElement(2, 0, valueB);
 						temp.setElement(2, 1, valueA);
 
-						Ba.followedByAtRight(temp);
+						ba.followedByAtRight(temp);
 					}
 				}
 			}
 		}
-		return Ba;
+		return ba;
 	}
 
-	public IVector getStandardF(XFEMElement e) throws MismatchedSizeException, Exception {
+	/**
+	 * @param e element
+	 * @return vector
+	 * @throws Exception e
+	 */
+	public IVector getStandardF(XFEMElement e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfStandardDOFs();
 		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 		internalForce.zero();
 		List<Degeneration> dgs = ((ParametricElement) e).getDegenerations();
 		int lastPosition = ((ParametricElement) e).getDegenerations().size() - 1;
 		List<Degeneration> dgns = new ArrayList<Degeneration>();
-		for (int i = 0; i < lastPosition - 1; i++)
+		for (int i = 0; i < lastPosition - 1; i++) {
 			dgns.add(dgs.get(i));
+		}
 		ListIterator<Degeneration> gns;
-		if (e.isCohesiveCrackSplited() || e.isCohesiveCrackOnEdge() || e.isCohesiveCrackOnNode())
+		if (e.isCohesiveCrackSplited() || e.isCohesiveCrackOnEdge() || e.isCohesiveCrackOnNode()) {
 			gns = dgns.listIterator();
-		else
+		} else {
 			gns = dgs.listIterator();
+		}
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -520,7 +565,12 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		return internalForce;
 	}
 
-	public IVector getEnrichedF(XFEMElement e) throws MismatchedSizeException, Exception {
+	/**
+	 * @param e element
+	 * @return vector
+	 * @throws Exception e
+	 */
+	public IVector getEnrichedF(XFEMElement e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfEnrichedDOFs();
 		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 		internalForce.zero();
@@ -528,15 +578,18 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		int lastPosition = ((ParametricElement) e).getDegenerations().size() - 1;
 		List<Degeneration> dgns2D = new ArrayList<Degeneration>();
 		List<Degeneration> dgns1D = new ArrayList<Degeneration>();
-		for (int i = 0; i < lastPosition - 1; i++)
+		for (int i = 0; i < lastPosition - 1; i++) {
 			dgns2D.add(dgs.get(i));
-		for (int j = lastPosition - 1; j <= lastPosition; j++)
+		}
+		for (int j = lastPosition - 1; j <= lastPosition; j++) {
 			dgns1D.add(dgs.get(j));
+		}
 		ListIterator<Degeneration> gns;
-		if (e.isCohesiveCrackSplited() || e.isCohesiveCrackOnEdge() || e.isCohesiveCrackOnNode())
+		if (e.isCohesiveCrackSplited() || e.isCohesiveCrackOnEdge() || e.isCohesiveCrackOnNode()) {
 			gns = dgns2D.listIterator();
-		else
+		} else {
 			gns = dgs.listIterator();
+		}
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -589,12 +642,14 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			ListIterator<EnrichmentItem> enrItems = e.getEnrichmentItemList().listIterator();
 			while (enrItems.hasNext()) {
 				EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
-				if (enrItem instanceof CrackTip)
+				if (enrItem instanceof CrackTip) {
 					crackTip = (CrackTip) enrItem;
+				}
 			}
 			IVector normal = ((XFEMElement) e).getMyCrackNormalVector();
-			if (normal == null)
+			if (normal == null) {
 				normal = crackTip.getNormalCrackVector();
+			}
 			IVector tangent = new IVector(3);
 			tangent.setElement(0, normal.getElement(1));
 			tangent.setElement(1, -normal.getElement(0));
@@ -609,7 +664,7 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			while (gns1D.hasNext()) {
 				Degeneration degeneration = (Degeneration) gns1D.next();
 				IPoint3d p = new IPoint3d(degeneration.getRepresentation().getNaturalcoords().getCsi1(), degeneration.getRepresentation().getNaturalcoords().getCsi2());
-				IVector u_n_t = e.getCohesiveCrackDisplacementsAt(p);
+				IVector unt = e.getCohesiveCrackDisplacementsAt(p);
 				AnalysisModel aModel = degeneration.getRepresentation().getAnalysisModel();
 				Material mater = degeneration.getMaterial();
 				HashMap<Object, Object> cv = degeneration.getRepresentation().getConstitutiveVariables();
@@ -617,8 +672,8 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 				// ////////////////////////////////////////////////////////////////////////////////////////
 				System.out.print(" " + degeneration.getLabel() + "=");
 				// ////////////////////////////////////////////////////////////////////////////////////////
-				IVector t_local = degeneration.getRepresentation().getCm().mountDualInternalVariableVector(u_n_t, aModel, mater, cv, pv);
-				IMatrix fInternal2 = this.getCohesiveCrackInternalForce(degeneration, e, normal, t_local);
+				IVector tLocal = degeneration.getRepresentation().getCm().mountDualInternalVariableVector(unt, aModel, mater, cv, pv);
+				IMatrix fInternal2 = this.getCohesiveCrackInternalForce(degeneration, e, normal, tLocal);
 				IVector f2 = new IVector(e.getNumberOfEnrichedDOFs());
 				for (int i = 0; i < f2.getSize(); i++) {
 					f2.setElement(i, fInternal2.getElement(i, 0));
@@ -636,8 +691,13 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		return internalForce;
 	}
 
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getEnrichedNmatrixAt1Ddomain(Degeneration gaussPoint, XFEMElement e) {
-		IMatrix N = new IMatrix(1, 1);
+		IMatrix nMatrix = new IMatrix(1, 1);
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		double[] naturalCoords = gaussPoint.getRepresentation().getNaturalcoords().toDouble();
@@ -654,15 +714,22 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 				temp.setElement(0, 1, 0.0);
 				temp.setElement(1, 0, 0.0);
 				temp.setElement(1, 1, n);
-				N.followedByAtRight(temp);
+				nMatrix.followedByAtRight(temp);
 			}
 		}
-		return N;
+		return nMatrix;
 	}
 
-	public IMatrix getCohesiveCrackInternalForce(Degeneration gaussPoint, XFEMElement e, IVector normalCrack, IVector t_local) {
-		double sigma = t_local.getElement(0);
-		double tau = t_local.getElement(1);
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e element
+	 * @param normalCrack normalCrack
+	 * @param tLocal local
+	 * @return matrix
+	 */
+	public IMatrix getCohesiveCrackInternalForce(Degeneration gaussPoint, XFEMElement e, IVector normalCrack, IVector tLocal) {
+		double sigma = tLocal.getElement(0);
+		double tau = tLocal.getElement(1);
 		double nx = normalCrack.getElement(0);
 		double ny = normalCrack.getElement(1);
 		double tx = normalCrack.getElement(1);
@@ -702,9 +769,16 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		return f;
 	}
 
-	public IMatrix getCohesiveCrackIncrementalC(Degeneration gaussPoint, XFEMElement e, IVector normalCrack, IMatrix Tlocal) {
-		double Tn = Tlocal.getElement(0, 0);
-		double Ts = Tlocal.getElement(1, 1);
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e elenent
+	 * @param normalCrack normalCrack
+	 * @param tLocal tLocal
+	 * @return matrix
+	 */
+	public IMatrix getCohesiveCrackIncrementalC(Degeneration gaussPoint, XFEMElement e, IVector normalCrack, IMatrix tLocal) {
+		double tn = tLocal.getElement(0, 0);
+		double ts = tLocal.getElement(1, 1);
 		double nx = normalCrack.getElement(0);
 		double ny = normalCrack.getElement(1);
 		double tx = normalCrack.getElement(1);
@@ -720,18 +794,18 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 		double weight = gaussPoint.getRepresentation().getWeight();
 		double integrationCoef = (intFactor * weight);
 
-		double Tg11 = tx * Ts * tx + nx * Tn * nx;
-		double Tg12 = tx * Ts * ty + nx * Tn * ny;
-		double Tg21 = ty * Ts * tx + ny * Tn * nx;
-		double Tg22 = ty * Ts * ty + ny * Tn * ny;
+		double tg11 = tx * ts * tx + nx * tn * nx;
+		double tg12 = tx * ts * ty + nx * tn * ny;
+		double tg21 = ty * ts * tx + ny * tn * nx;
+		double tg22 = ty * ts * ty + ny * tn * ny;
 
-		IMatrix Tg = new IMatrix(2, 2);
-		Tg.setElement(0, 0, Tg11);
-		Tg.setElement(0, 1, Tg12);
-		Tg.setElement(1, 0, Tg21);
-		Tg.setElement(1, 1, Tg22);
+		IMatrix tg = new IMatrix(2, 2);
+		tg.setElement(0, 0, tg11);
+		tg.setElement(0, 1, tg12);
+		tg.setElement(1, 0, tg21);
+		tg.setElement(1, 1, tg22);
 
-		IMatrix N = new IMatrix(1, 1);
+		IMatrix normal = new IMatrix(1, 1);
 		double n = 0;
 		int i = 0;
 		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
@@ -739,37 +813,42 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 			XFEMElementNode node = (XFEMElementNode) nodes.next();
 			if (node.getIsEnriched()) {
 				n = shapeFunction.getElement(i);
-				IMatrix NAux = new IMatrix(2, 2);
-				NAux.setElement(0, 0, n);
-				NAux.setElement(0, 1, 0);
-				NAux.setElement(1, 0, 0);
-				NAux.setElement(1, 1, n);
-				N.followedByAtRight(NAux);
+				IMatrix nAux = new IMatrix(2, 2);
+				nAux.setElement(0, 0, n);
+				nAux.setElement(0, 1, 0);
+				nAux.setElement(1, 0, 0);
+				nAux.setElement(1, 1, n);
+				normal.followedByAtRight(nAux);
 			}
 			i++;
 		}
 
-		IMatrix k = new IMatrix(N.getNumCol(), N.getNumCol());
-		IMatrix kAux = new IMatrix(k.getNumCol(), N.getNumRow());
-		kAux.mulTransposeLeft(N, Tg);
-		k.mul(kAux, N);
+		IMatrix k = new IMatrix(normal.getNumCol(), normal.getNumCol());
+		IMatrix kAux = new IMatrix(k.getNumCol(), normal.getNumRow());
+		kAux.mulTransposeLeft(normal, tg);
+		k.mul(kAux, normal);
 		k.scale(integrationCoef);
 
 		return k;
 	}
 
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getEnrichedNmatrixAboveCrack(Degeneration gaussPoint, XFEMElement e) {
-		IMatrix N = new IMatrix(1, 1);
+		IMatrix nMatrix = new IMatrix(1, 1);
 		XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-		double Ni, phiGP;
+		double ni, phiGP;
 		ArrayList<ElementNode> nodes = e.getIncidence();
 		for (int i = 0; i < nodes.size(); i++) {
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if (node.getIsEnriched()) {
-				Ni = shapeFunction.getElement(i);
+				ni = shapeFunction.getElement(i);
 				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
 				while (enrItems.hasNext()) {
 					EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
@@ -778,32 +857,37 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 						phiGP = 1.0;
-						double a = Ni * (phiGP);
+						double a = ni * (phiGP);
 						IMatrix temp = new IMatrix(2, 2);
 						temp.setElement(0, 0, a);
 						temp.setElement(0, 1, 0.0);
 						temp.setElement(1, 0, 0.0);
 						temp.setElement(1, 1, a);
-						N.followedByAtRight(temp);
+						nMatrix.followedByAtRight(temp);
 					}
 				}
 			}
 		}
-		return N;
+		return nMatrix;
 	}
 
+	/**
+	 * @param gaussPoint gaussPoint
+	 * @param e element
+	 * @return matrix
+	 */
 	public IMatrix getEnrichedNmatrixBelowCrack(Degeneration gaussPoint, XFEMElement e) {
-		IMatrix N = new IMatrix(1, 1);
+		IMatrix nMatrix = new IMatrix(1, 1);
 		XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-		double Ni, phiGP;
+		double ni, phiGP;
 		ArrayList<ElementNode> nodes = e.getIncidence();
 		for (int i = 0; i < nodes.size(); i++) {
 			XFEMElementNode node = (XFEMElementNode) nodes.get(i);
 			if (node.getIsEnriched()) {
-				Ni = shapeFunction.getElement(i);
+				ni = shapeFunction.getElement(i);
 				ListIterator<EnrichmentItem> enrItems = node.getEnrichmentItemListOfNode().listIterator();
 				while (enrItems.hasNext()) {
 					EnrichmentItem enrItem = (EnrichmentItem) enrItems.next();
@@ -812,18 +896,18 @@ public class CohesiveCrackProblemDriver extends PhysicallyNonLinear {
 						EnrichmentFunction enrFn = (EnrichmentFunction) enrFns.next();
 						enrFn.findActiveEnrichmentItem(enrItem);
 						phiGP = 0.0;
-						double a = Ni * (phiGP);
+						double a = ni * (phiGP);
 						IMatrix temp = new IMatrix(2, 2);
 						temp.setElement(0, 0, a);
 						temp.setElement(0, 1, 0.0);
 						temp.setElement(1, 0, 0.0);
 						temp.setElement(1, 1, a);
-						N.followedByAtRight(temp);
+						nMatrix.followedByAtRight(temp);
 					}
 				}
 			}
 		}
-		return N;
+		return nMatrix;
 	}
 
 }
