@@ -1012,7 +1012,15 @@ public class CrackTip extends EnrichmentItem {
 		if (pickedCornerNode == null) {
 			System.out.println("ERRO NO METODO isCloseToCornerNode(XFEMElement e) na classe CrackTip");
 		}
-		return (pickedCornerNode.getNode().getPoint().distance(tipPoint) / edgeLength) <= 0.10 ? true : false;
+		
+		boolean check = false;
+		if (pickedCornerNode.getNode().getPoint().distance(tipPoint) / edgeLength <= 0.10) {
+			check = true;
+		} else {
+			check = false;
+		}
+
+		return check;
 	}
 
 	/**

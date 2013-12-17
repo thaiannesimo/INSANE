@@ -399,7 +399,14 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
 				}
 			}
 		}
-		return ((numberOfPositiveStresses > 0 && isOverTensileStrengthFactor) ? true : false);
+		
+		boolean check = false;
+		if (numberOfPositiveStresses > 0 && isOverTensileStrengthFactor) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**

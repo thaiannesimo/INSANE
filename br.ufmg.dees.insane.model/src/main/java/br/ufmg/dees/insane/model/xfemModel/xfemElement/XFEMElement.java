@@ -114,10 +114,10 @@ public abstract class XFEMElement extends ParametricElement {
 	 */
 	private boolean cohesiveCrackOnNode;
 
-	/**
-	 * A marker to know this XFEMElement is on boundary.
-	 */
-	private boolean isBoundaryElement;
+//	/**
+//	 * A marker to know this XFEMElement is on boundary.
+//	 */
+//	private boolean isBoundaryElement;
 
 	/**
 	 * A marker to know this XFEMElement belongs to Positive Omega domain.
@@ -125,7 +125,7 @@ public abstract class XFEMElement extends ParametricElement {
 	private boolean omegaPositive;
 
 	/**
-	 * A marker to know this XFEMElement was computed for Positive Omega domain
+	 * A marker to know this XFEMElement was computed for Positive Omega domain.
 	 * definition.
 	 */
 	private boolean omegaComputed;
@@ -142,7 +142,7 @@ public abstract class XFEMElement extends ParametricElement {
 	private IPoint3d myCrackFirstPoint;
 
 	/**
-	 * The second point of the crack line segment that splits this element
+	 * The second point of the crack line segment that splits this element.
 	 */
 	private IPoint3d myCrackSecondPoint;
 
@@ -480,7 +480,13 @@ public abstract class XFEMElement extends ParametricElement {
 				count = count + 1;
 			}
 		}
-		return (count > 0) ? true : false;
+		boolean check = false;
+		if (count > 0) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**
@@ -498,7 +504,14 @@ public abstract class XFEMElement extends ParametricElement {
 				count = count + 1;
 			}
 		}
-		return (count > 0) ? true : false;
+		
+		boolean check = false;
+		if (count > 0) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**
@@ -746,14 +759,20 @@ public abstract class XFEMElement extends ParametricElement {
 				}
 			}
 		}
-		return ((nbNeighSegs != nbMySegs) ? true : false);
+		boolean check = false;
+		if (nbNeighSegs != nbMySegs) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**
 	 * @param isBoundaryElement the isBoundaryElement to set
 	 */
 	public void setBoundaryElement(boolean isBoundaryElement) {
-		this.isBoundaryElement = isBoundaryElement;
+		//this.isBoundaryElement = isBoundaryElement;
 	}
 
 	/*
@@ -2158,7 +2177,13 @@ public abstract class XFEMElement extends ParametricElement {
 				count = count + 1;
 			}
 		}
-		return (count > 0 ? true : false);
+		boolean check = false;
+		if (count > 0) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**
