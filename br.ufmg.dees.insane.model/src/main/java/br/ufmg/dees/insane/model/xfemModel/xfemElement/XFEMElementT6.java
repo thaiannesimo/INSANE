@@ -66,14 +66,17 @@ public class XFEMElementT6 extends XFEMTriangular {
 		// TODO Auto-generated constructor stub
 	}
 
+	/** {@inheritDoc} */
 	public int getNbFaces() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	public int getNbNodesFace() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	public ArrayList<ElementNode> getCCWIncidence() {
 		// setting aside initial node from XFEMElement incidence. Initial node
 		// is picked up
@@ -153,7 +156,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		dotVector.zero();
 		IVector crossVector = new IVector(3);
 		crossVector.zero();
-		int count = 1;
+		// int count = 1;
 
 		for (int i = 0; i < nbNodes; i++) {
 			auxNodes = auxIncidence.listIterator();
@@ -167,7 +170,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 				if ((refVector.dot(dotVector) > 0) && (refVector.dot(crossVector) < 0)) {
 					ccwIncidence.add(actualNode);
 					refVector.set(dotVector);
-					count++;
+					// count++;
 					auxNodes.remove();
 				}
 				nodeVector.zero();
@@ -179,6 +182,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncidence;
 	}
 
+	/** {@inheritDoc} */
 	public String[] getCCWIncidenceString() {
 
 		int i = 0;
@@ -195,6 +199,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncid;
 	}
 
+	/** {@inheritDoc} */
 	public String[] getIncidenceString() {
 
 		int i = 0;
@@ -211,8 +216,8 @@ public class XFEMElementT6 extends XFEMTriangular {
 		return ccwIncid;
 	}
 
+	/** {@inheritDoc} */
 	public void setCCWIncidence() {
-
 		ArrayList<ElementNode> inciden = this.getCCWIncidence();
 		ArrayList<ElementNode> incid = new ArrayList<ElementNode>();
 		incid.addAll(inciden);
@@ -313,7 +318,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 		// TODO Auto-generated method stub
 		// The enrItem splits Tri_U into two portions : compute the area of the
 		// portion above the enrItem.
-		double A = 0.0;
+		double a = 0.0;
 
 		Map<String, List<List<IPoint3d>>> triMap = this.partitionMySelfInGlobalCoords();
 
@@ -337,7 +342,7 @@ public class XFEMElementT6 extends XFEMTriangular {
 				areaTri.setElement(1, 2, 1.0);
 				areaTri.setElement(2, 2, 1.0);
 
-				A += 0.5 * areaTri.determinantLU();
+				a += 0.5 * areaTri.determinantLU();
 			}
 		} else {
 			CrackTip cTip = (CrackTip) enrItem;
@@ -363,21 +368,25 @@ public class XFEMElementT6 extends XFEMTriangular {
 				PiecewiseLinear pwl = (PiecewiseLinear) cInt.getMyGeometry();
 				int position = pwl.getPositionComparedTo(node.getPoint(), point, normal);
 				node.setPosition(position);
-				if (position == 1)
+				if (position == 1) {
 					countAbove = countAbove + 1;
-				if (position == -1)
+				}
+				if (position == -1) {
 					countBelow = countBelow + 1;
+				}
 			}
 
-			if (countAbove > countBelow)
-				A = this.getMyArea();
-			else
-				A = 0.0;
+			if (countAbove > countBelow) {
+				a = this.getMyArea();
+			} else {
+				a = 0.0;
+			}
 		}
 
-		return A;
+		return a;
 	}
 
+	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel a) {
 		if (a instanceof Plane || a instanceof PolarPlane || a instanceof KirchhoffPlate || a instanceof ReissnerMindlinPlate) {
 			return true;

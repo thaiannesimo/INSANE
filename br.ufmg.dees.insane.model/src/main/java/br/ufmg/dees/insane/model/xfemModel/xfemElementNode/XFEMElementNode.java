@@ -221,7 +221,14 @@ public class XFEMElementNode extends ElementNode {
 				itEnrItem = itEnrItem + 1;
 			}
 		}
-		return ((itEnrItem != itEnd) ? true : false);
+
+		boolean check = false;
+		if (itEnrItem != itEnd) {
+			check = true;
+		} else {
+			check = false;
+		}
+		return check;
 	}
 
 	/**
@@ -257,6 +264,7 @@ public class XFEMElementNode extends ElementNode {
 	/**
 	 * 
 	 * @param enrItem The provided Enrichment Item.
+	 * @param model model
 	 */
 	public void resolveLinearDependency(EnrichmentItem enrItem, XFemModel model) {
 		// Using the area inclusion criterion to remove discontinuous enriched
@@ -266,8 +274,8 @@ public class XFEMElementNode extends ElementNode {
 		List<XFEMElement> mySupport = this.getElementsThatIbelongTo();
 		ListIterator<XFEMElement> mySupportIter = mySupport.listIterator();
 
-		double A = 0.0; // A is the area of the support
-		double A1 = 0.0; // the area above the CrackInterior
+		double a = 0.0; // A is the area of the support
+		double a1 = 0.0; // the area above the CrackInterior
 		double temp = 0.0;
 
 		List<XFEMElement> elemList = enrItem.getInteractedElements();
@@ -277,11 +285,11 @@ public class XFEMElementNode extends ElementNode {
 		// compute the area of e above enrItem by e->giveAreaAboveEnrItem() ;
 		while (mySupportIter.hasNext()) {
 			XFEMElement e = mySupportIter.next();
-			A += e.getMyArea();
+			a += e.getMyArea();
 			while (iter.hasNext()) {
 				XFEMElement eInteracted = iter.next();
 				if (e.equals(eInteracted)) {
-					A1 += e.computeAreaAboveEnrItem(enrItem); // area of part of
+					a1 += e.computeAreaAboveEnrItem(enrItem); // area of part of
 																// element above
 																// the enrItem
 					temp += e.getMyArea(); // area of elements in nodal support
@@ -293,12 +301,13 @@ public class XFEMElementNode extends ElementNode {
 		double eps = 0.0001;
 		int check = this.getPosition();
 
-		if (check == 1) // node is above the crack
-			A1 += A - temp;
-		double A2 = A - A1; // the area below the Crack
+		if (check == 1) { // node is above the crack
+			a1 += a - temp;
+		}
+		double a2 = a - a1; // the area below the Crack
 
 		// finally the area inclusion criteria is applied
-		if ((A1 / A < eps) || (A2 / A < eps)) {
+		if ((a1 / a < eps) || (a2 / a < eps)) {
 			this.getEnrichmentItemListOfNode().remove(enrItem); // do not enrich
 																// this node
 																// with H(x) any
@@ -318,7 +327,7 @@ public class XFEMElementNode extends ElementNode {
 	 * If this Node is enriched, then adds the new degrees of freedom at this
 	 * Node.
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings("rawtypes")
 	public void update() {
 		if (this.isUpdated()) {
 			// Adds new DOF labels to Node
@@ -338,10 +347,12 @@ public class XFEMElementNode extends ElementNode {
 			}
 
 			ArrayList<String> newDofLbls = new ArrayList<String>();
-			for (int i = 0; i < stdDofLbls.size(); i++)
+			for (int i = 0; i < stdDofLbls.size(); i++) {
 				newDofLbls.add(stdDofLbls.get(i));
-			for (int j = 0; j < enrDofLbls.size(); j++)
+			}
+			for (int j = 0; j < enrDofLbls.size(); j++) {
 				newDofLbls.add(enrDofLbls.get(j));
+			}
 
 			stdDofLabels.setPointValueAsString(stdDofLbls);
 			enrDofLabels.setPointValueAsString(enrDofLbls);
@@ -361,8 +372,9 @@ public class XFEMElementNode extends ElementNode {
 				int j = 0;
 				ArrayList<Boolean> newRestraints = new ArrayList<Boolean>(numberOfNewDofs);
 				while (j < numberOfNewDofs) {
-					if (i == stdDofLbls.size())
+					if (i == stdDofLbls.size()) {
 						i = 0;
+					}
 					newRestraints.add(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
 					i = i + 1;
 					j = j + 1;
@@ -373,93 +385,107 @@ public class XFEMElementNode extends ElementNode {
 			// Adds new COEFFICIENTS_A (Mass) to Node
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
 				ArrayList<Double> newCoefficientsA = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newCoefficientsA.add(0.0);
+				}
 				(node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue()).addAll(newCoefficientsA);
 			}
 
 			// Adds new COEFFICIENTS_B (Damping) to Node
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
 				ArrayList<Double> newCoefficientsB = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newCoefficientsB.add(0.0);
+				}
 				(node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue()).addAll(newCoefficientsB);
 			}
 
 			// Adds new COEFFICIENTS_C (Stiffness) to Node
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
 				ArrayList<Double> newCoefficientsC = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newCoefficientsC.add(0.0);
+				}
 				(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue()).addAll(newCoefficientsC);
 			}
 
 			// Adds new PRE_STATE_VARIABLE (PreDisplacements) to Node
 			if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
 				ArrayList<Double> newPreStateVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newPreStateVar.add(0.0);
+				}
 				(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue()).addAll(newPreStateVar);
 			}
 
 			// Adds new PRE_DERIVED_STATE_VARIABLE (PreVelocities) to Node
 			if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
 				ArrayList<Double> newPreDerivedStateVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newPreDerivedStateVar.add(0.0);
+				}
 				(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue()).addAll(newPreDerivedStateVar);
 			}
 
 			// Adds new STATE_VARIABLE (Displacements) to Node
 			if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 				ArrayList<Double> newStateVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newStateVar.add(0.0);
+				}
 				(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()).addAll(newStateVar);
 			}
 
 			// Adds new DERIVED_STATE_VARIABLE (Velocities) to Node
 			if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
 				ArrayList<Double> newDerivedStateVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newDerivedStateVar.add(0.0);
+				}
 				(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue()).addAll(newDerivedStateVar);
 			}
 
 			// Adds new SECOND_DERIVED_STATE_VARIABLE (Accelerations) to Node
 			if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
 				ArrayList<Double> newSecondDerivedStateVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newSecondDerivedStateVar.add(0.0);
+				}
 				(node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue()).addAll(newSecondDerivedStateVar);
 			}
 
 			// Adds new UNKNOWN_DUAL_VARIABLE (Reactions) to Node
 			if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
 				ArrayList<Double> newUnknownDualVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newUnknownDualVar.add(0.0);
+				}
 				(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()).addAll(newUnknownDualVar);
 			}
 
 			// Adds new DUAL_VARIABLE (Force/Momentum) to Node
 			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
 				ArrayList<Double> newDualVar = new ArrayList<Double>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newDualVar.add(0.0);
+				}
 				(node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue()).addAll(newDualVar);
 			}
 
 			// Adds new EQUATIONS to Node
 			if (node.nodeValuesContainsKey(Node.EQUATIONS)) {
 				ArrayList<Integer> newEquations = new ArrayList<Integer>(numberOfNewDofs);
-				for (int i = 0; i < numberOfNewDofs; i++)
+				for (int i = 0; i < numberOfNewDofs; i++) {
 					newEquations.add(0);
+				}
 				(node.getNodeValues(Node.EQUATIONS).getIntPointValue()).addAll(newEquations);
 			}
 		}
 	}
 
+	/**
+	 * @param model model
+	 */
 	public void setUnenriched(XFemModel model) {
 		if (this.getIsEnriched()) {
 			// Removes new DOF labels from Node
@@ -521,14 +547,16 @@ public class XFEMElementNode extends ElementNode {
 			if (pv.getSize() != 2) {
 				System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO " + this.getLabel() + " LOOP 1 - PV.SIZE = " + pv.getSize());
 				return 2;
-			} else
+			} else {
 				return pv.getSize();
+			}
 		} else {
 			if (this.getNumberOfDegreesOfFreedom() != 2) {
 				System.out.println("O ERRO EST� NA CLASSE XFEMElementNode NO M�TODO getNumberOfStandardDOFs NO NO " + this.getLabel() + " LOOP 2 - PV.SIZE = " + this.getNumberOfDegreesOfFreedom());
 				return 2;
-			} else
+			} else {
 				return (this.getNumberOfDegreesOfFreedom());
+			}
 		}
 
 	}
@@ -545,8 +573,9 @@ public class XFEMElementNode extends ElementNode {
 		if (this.getIsEnriched() && node.nodeValuesContainsKey(XFEMElementNode.ENRICHED_DOF_LABELS)) {
 			PointValues pv = this.getNodeValues(XFEMElementNode.ENRICHED_DOF_LABELS);
 			return pv.getSize();
-		} else
+		} else {
 			return 0;
+		}
 	}
 
 	/**
@@ -561,9 +590,9 @@ public class XFEMElementNode extends ElementNode {
 	}
 
 	/**
-	 * @param Sets the Position in regard of crack.
+	 * @param position Sets the Position in regard of crack.
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void setPosition(int position) {
 		HashMap hm1 = this.getNode().getNodeValues();
 		HashMap hm2 = (HashMap) hm1.get(XFEM_NODE_VALUES);
@@ -571,6 +600,9 @@ public class XFEMElementNode extends ElementNode {
 		hm2.put(POSITION, value);
 	}
 
+	/**
+	 * @return true or false
+	 */
 	@SuppressWarnings("unchecked")
 	public boolean isEnrichable() {
 		HashMap<String, Object> hm1 = this.getNode().getNodeValues();
@@ -579,7 +611,10 @@ public class XFEMElementNode extends ElementNode {
 		return value;
 	}
 
-	@SuppressWarnings("unchecked")
+	/**
+	 * @param value true or false
+	 */
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public void isEnrichable(boolean value) {
 		HashMap hm1 = this.getNode().getNodeValues();
 		HashMap hm2 = (HashMap) hm1.get(XFEM_NODE_VALUES);
@@ -587,6 +622,10 @@ public class XFEMElementNode extends ElementNode {
 		hm2.put(IS_ENRICHABLE, setValue);
 	}
 
+	/**
+	 * @param tip tip
+	 * @return true or false
+	 */
 	public boolean getAreaInclusionCriterion(CrackTip tip) {
 		double tolerance = 0.0001;
 		double areaAbove = 0.0;
@@ -600,22 +639,25 @@ public class XFEMElementNode extends ElementNode {
 				areaAbove = areaAbove + areaAboveSplitedElm;
 				areaBelow = areaBelow + areaBelowSplitedElm;
 			} else {
-				if (elm.belongsToPositiveOmega())
+				if (elm.belongsToPositiveOmega()) {
 					areaAbove = areaAbove + elm.getMyArea();
-				else
+				} else {
 					areaBelow = areaBelow + elm.getMyArea();
+				}
 			}
 		}
 		double areaMinimal;
-		if (areaAbove < areaBelow)
+		if (areaAbove < areaBelow) {
 			areaMinimal = areaAbove;
-		else
+		} else {
 			areaMinimal = areaBelow;
+		}
 		double area = areaAbove + areaBelow;
 		boolean result = false;
 		double test = areaMinimal / area;
-		if (test >= tolerance)
+		if (test >= tolerance) {
 			result = true;
+		}
 
 		return result;
 	}

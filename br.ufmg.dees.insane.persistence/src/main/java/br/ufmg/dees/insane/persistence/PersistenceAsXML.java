@@ -7421,7 +7421,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getK0())));
 			elmILV.addChild(elmMatPar);
 
-			elmMatPar = fac.createOMElement("Kdlf", "http://www.dees.ufmg.br", null);
+			elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getKf())));
 			elmILV.addChild(elmMatPar);
 
