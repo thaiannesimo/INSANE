@@ -73,6 +73,8 @@ public class FillHEDSFromDegenerationsData {
 								degenerationsList.add(label);
 								if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
 									heModel.setValue("Degeneration" + "-" + label, "PrescribedDegeneration");
+								} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
+									heModel.setValue("Degeneration" + "-" + label, "NonLinearPrescribedDegeneration");
 								} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
 									heModel.setValue("Degeneration" + "-" + label, "UnifiedMicroplaneDegeneration");
 								} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
