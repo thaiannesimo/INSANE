@@ -31,29 +31,36 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for triangular constant elements.
+ * @author Rodrigo Peixoto, Filipe Emanuel 
  * @since May 2013 */
-public class BT1 extends T3 implements Serializable  {
-
+public class BT1 extends BT3 implements Serializable  {
+	
 	private static final long serialVersionUID = 1L;
-
+	
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BT1";
 	}
-
+	
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-
+		
 		IVector n = new IVector(1);
 
 		n.setElement(0, 1.0);
 
 		return (n);
+		
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
+
+		return getShapeFunction(g, cN);
 
 	}
-
+	
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfNodes() {
 		return 1;
 	}
@@ -72,10 +79,10 @@ public class BT1 extends T3 implements Serializable  {
 	public NaturalCoordsShape getVolumeShape() {
 		return null;
 	}
-
+	
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 2;
 	}
-
+		
 }

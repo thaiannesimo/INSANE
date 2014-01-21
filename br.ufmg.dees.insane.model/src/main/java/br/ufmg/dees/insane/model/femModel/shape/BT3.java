@@ -34,20 +34,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A class representing a shape function for the SET3 element.
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since April 2013 */
-public class BT3 extends T3 implements Serializable  {
+public class BT3 extends NCSTriangular implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BT3";
-	}
-
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-
-		return getShapeFunction(g, cN, new double[] {0.0, 0.0, 0.0});
-
 	}
 
 	/** {@inheritDoc} */
@@ -60,6 +53,33 @@ public class BT3 extends T3 implements Serializable  {
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
 
+		return getShapeFunction(g, lb);
+
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getShapeFunction(double[] g, IMatrix cN)	{
+		double a = g[0];
+		double b = g[1];
+
+		IVector n = new IVector(3);
+
+		
+		double n0 = (a);
+		double n1 = (b);
+		double n2 = (1 - a - b);
+
+		n.setElement(0, n0);
+		n.setElement(1, n1);
+		n.setElement(2, n2);
+
+		return (n);
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, double[] lb)	{
+
 		double xi1 = g[0];
 		double xi2 = g[1];
 
@@ -67,7 +87,7 @@ public class BT3 extends T3 implements Serializable  {
 		double d2 = lb[1];
 		double d3 = lb[2];
 
-		double c = 1.0 - d1 - d2 - d3;
+		double c = 1.0 - d1 - d2 -d3;
 
 		IVector n = new IVector(3);
 
@@ -86,7 +106,7 @@ public class BT3 extends T3 implements Serializable  {
 		double d2 = lb[1];
 		double d3 = lb[2];
 
-		double c = 1.0 - d1 - d2 - d3;
+		double c = 1.0 - d1 - d2 -d3;
 
 		IMatrix dl = new IMatrix(2, 3);
 
@@ -118,78 +138,147 @@ public class BT3 extends T3 implements Serializable  {
 	public int getNumberOfNaturalCoords() {
 		return 2;
 	}
-
+	
 	/** {@inheritDoc} */
-	public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double[] lb) {
-
+	public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double lb[]) {
+		
 		// This method creates transformation matrices for subelements in regular integrations.
 		// (n * n) is the number of subelements.
-
+		
 		ArrayList<IMatrix> subElementsTransfMatrices = new ArrayList<IMatrix>();
-
+		
 		ArrayList<double[]> previousRowOfPoints = new ArrayList<double[]>();
 		ArrayList<double[]> currentRowOfPoints = new ArrayList<double[]>();
-
+		
 		double[] g = new double[2]; g[0] = 0.0; g[1] = 0.0;
-
+		
 		currentRowOfPoints.add(g);
-
+		
 		for (int i = 0; i < n; i++) {
-
+			
 			previousRowOfPoints.clear();
 			previousRowOfPoints.addAll(currentRowOfPoints);
 			currentRowOfPoints.clear();
-
+					
 			double xi1Num = i + 1;
-
-			for (int k = 0; k < (i + 2); k++) {
-
+				
+			for (int k = 0; k < (i+2); k++) {
+					
 				double kl = k;
 				double[] gl = new double[2];
 				gl[0] = xi1Num / n;
 				gl[1] = kl / n;
 				currentRowOfPoints.add(gl);
 				xi1Num = xi1Num - 1.0;
-
-			}
-
-
+					
+				}
+				
+			
 			for (int j = 0; j < previousRowOfPoints.size(); j++) {
-
+				
 				IMatrix m1 = new IMatrix(3, 3);
-
-				IVector v0 = getShapeFunction(currentRowOfPoints.get(j), null, lb);
-				IVector v1 = getShapeFunction(currentRowOfPoints.get(j + 1), null, lb);
-				IVector v2 = getShapeFunction(previousRowOfPoints.get(j), null, lb);
-
+				
+				IVector v0 = this.getShapeFunction(currentRowOfPoints.get(j), lb);
+				IVector v1 = this.getShapeFunction(currentRowOfPoints.get(j+1), lb);
+				IVector v2 = this.getShapeFunction(previousRowOfPoints.get(j), lb);
+				
 				m1.setColumn(0, v0);
 				m1.setColumn(1, v1);
 				m1.setColumn(2, v2);
-
+				
 				subElementsTransfMatrices.add(m1);
-
+				
 				if (j < previousRowOfPoints.size() - 1) {
-
+					
 					IMatrix m2 = new IMatrix(3, 3);
-
-					IVector v3 = getShapeFunction(currentRowOfPoints.get(j + 1), null, lb);
-					IVector v4 = getShapeFunction(previousRowOfPoints.get(j + 1), null, lb);
-					IVector v5 = getShapeFunction(previousRowOfPoints.get(j), null, lb);
-
+					
+					IVector v3 = this.getShapeFunction(currentRowOfPoints.get(j+1), lb);
+					IVector v4 = this.getShapeFunction(previousRowOfPoints.get(j+1), lb);
+					IVector v5 = this.getShapeFunction(previousRowOfPoints.get(j), lb);
+					
 					m2.setColumn(0, v3);
 					m2.setColumn(1, v4);
 					m2.setColumn(2, v5);
-
+					
 					subElementsTransfMatrices.add(m2);
-
+					
 				}
-
+				
 			}
-
+			
 		}
-
+	
 		return subElementsTransfMatrices;
+		
+	}
 
+	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords() {
+		IMatrix natCoords = new IMatrix(2, 3);
+
+		//coordenadas naturais de xi_1
+		natCoords.setElement(0, 0, 1);
+		natCoords.setElement(0, 1, 0);
+		natCoords.setElement(0, 2, 0);
+
+		//coordenadas naturais de xi_2
+		natCoords.setElement(1, 0, 0);
+		natCoords.setElement(1, 1, 1);
+		natCoords.setElement(1, 2, 0);
+
+		return natCoords;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+		return getNaturalNodalCoords();
+	}
+
+	@Override
+	public int getIntegrationOrder() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int[] getDerivedIntegrationOrder() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public int getNumberOfNodes() {
+		return 3;
+	}
+
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getLineShape() {
+		return new BL2();
+	}
+
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getAreaShape() {
+		return new BT3();
+	}
+
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getVolumeShape() {
+		return new BT3();
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
 	}
 
 }
