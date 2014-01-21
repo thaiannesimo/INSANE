@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.bemModel.integration;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
@@ -42,6 +43,7 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
@@ -50,9 +52,10 @@ import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /** A test of the equivalence of integrations.
- * @author Filipe Emanuel
  * @since September 2012 */
 public class Bem2DEquivalenceTest extends TestCase {
 
@@ -254,18 +257,12 @@ public class Bem2DEquivalenceTest extends TestCase {
 
 	}
 
-	/**  */
+	/** This test creates one discontinuous quadrilateral linear internal element,
+		and compare its singular integrations (weak and strong) with two equivalent,
+		but continuous, linear quadrilaterals. */
 	public void testEquivalence3() {
 
-		// This test creates one continuous quadrilateral linear internal element,
-		// and compare its regular integration with two analogous, but degenerated as triangles,
-		// quadrilateral linear internal element.
-
-		if (print) {
-			System.out.println("\n------------------");
-			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-			System.out.println("------------------");
-		}
+		if (print) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
 		// ---------------------------------------------------------------------------------------
 
@@ -315,18 +312,18 @@ public class Bem2DEquivalenceTest extends TestCase {
 
 	}
 
-	/**  */
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+
+	/** This test creates one discontinuous quadrilateral linear internal element,
+		and compare its singular integrations (weak and strong) with two equivalent,
+		but continuous, linear quadrilaterals. */
 	public void testEquivalence4() {
 
-		// This test creates one discontinuous quadrilateral linear internal element,
-		// and compare its singular integrations (weak and strong) with two equivalent,
-		// but continuous, linear quadrilaterals.
-
-		if (print) {
-			System.out.println("\n------------------");
-			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-			System.out.println("------------------");
-		}
+		if (print) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
 		// ---------------------------------------------------------------------------------------
 
@@ -339,6 +336,11 @@ public class Bem2DEquivalenceTest extends TestCase {
 		BemNode nd7 = new BemNode(new IPoint3d(-4.52, +10.0)); nd7.setLabel("Nd7"); nd7.setInternal(true); model.add(nd7);
 
 		BemNode cp1 = new BemNode(new IPoint3d(-4.52, -10.0)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+		BemNode cp2 = new BemNode(new IPoint3d(-4.52, +10.0)); cp2.setLabel("CP2"); cp2.setInternal(true); model.add(cp2);
+		BemNode cpb1 = new BemNode(new IPoint3d(-10.0, -10.0)); cpb1.setLabel("CPb1"); cpb1.setInternal(true); model.add(cpb1);
+		BemNode cpb2 = new BemNode(new IPoint3d(+10.0, -10.0)); cpb2.setLabel("CPb2"); cpb2.setInternal(true); model.add(cpb2);
+		BemNode cpb3 = new BemNode(new IPoint3d(+10.0, +10.0)); cpb3.setLabel("CPb3"); cpb3.setInternal(true); model.add(cpb3);
+		BemNode cpb4 = new BemNode(new IPoint3d(-10.0, +10.0)); cpb4.setLabel("CPb4"); cpb4.setInternal(true); model.add(cpb4);
 
 		// ---------------------------------------------------------------------------------------
 
@@ -349,53 +351,64 @@ public class Bem2DEquivalenceTest extends TestCase {
 		eLL.addNode(nc1); eLL.addNode(nd6); eLL.addNode(nd7); eLL.addNode(nc4); eLL.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		eLR.addNode(nd6); eLR.addNode(nc2); eLR.addNode(nc3); eLR.addNode(nd7); eLR.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
-		eLD.setElementValues(BemElement.LAMBDA, new double[] {0.452, 0.9, 1.0, 0.273});
+		eLD.setElementValues(BemElement.LAMBDA, new double[] {0.452, 1.0, 1.0, 1.0});
+
+		BemElement[] es = new BemElement[] { eLL, eLR };
+
+		// ---------------------------------------------------------------------------------------
+
+		// Arbitrary PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD.
+
+		double[][] eLDvalues = new double[][] {
+				{20.0, +50.0, 10.0, 10.0},
+				{10.0, -30.0, 15.0, 10.0},
+				{40.0, -20.0, 18.0, 10.0},
+				{60.0, +10.0, 12.0, 10.0}};
+		setNodalValuesForInternalElementField(eLD, eLDvalues);
+
+		setInternalElementFieldNodalValues(eLL, eLD, new double[][] {{-1.000, -1.0}, {-0.452, -1.0}, {-0.452, +1.0}, {-1.000, +1.0} });
+		setInternalElementFieldNodalValues(eLR, eLD, new double[][] {{-0.452, -1.0}, {+1.000, -1.0}, {+1.000, +1.0}, {-0.452, +1.0} });
 
 		// ---------------------------------------------------------------------------------------
 
 		initModel();
 
+		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(20);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(20);
+
 		// ---------------------------------------------------------------------------------------
 
-		HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+		// These verifications consider the property that if a uniform field is considered, the simple summation of the nodal contributions in both cases must be equal.
 
-		IMatrix eWLDm = new IMatrix(2, 4);
-		IMatrix eWLLDm = new IMatrix(2, 4);
-		IMatrix eSLDm = new IMatrix(4, 4);
-		IMatrix eSLLDm = new IMatrix(4, 4);
+		auxTestEquivalenceUniformField(cp1, eLD, es, 1e+9);
+		auxTestEquivalenceUniformField(cp2, eLD, es, 1e+9);
+		auxTestEquivalenceUniformField(cpb1, eLD, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb2, eLD, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb3, eLD, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb4, eLD, es, 1e-9);
 
-		eLD.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eWLDm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eSLDm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
+		// ---------------------------------------------------------------------------------------
 
-		eLL.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eWLLDm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eSLLDm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
+		// These verifications consider the above defined arbitrary field.
 
-		eLR.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eWLLDm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eSLLDm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
+		auxTestEquivalenceDeterminedField(cp1, eLD, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cp2, eLD, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb1, eLD, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb2, eLD, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb3, eLD, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb4, eLD, es, 1e-9);
 
-		compareTwoMatrices(eWLDm, eWLLDm, 1e-10, print);
-		compareTwoMatrices(eSLDm, eSLLDm, 1e-10, print);
+		// ---------------------------------------------------------------------------------------
 
 	}
 
-	/**  */
+
+	/** This test creates one discontinuous quadrilateral linear internal element,
+		and compare its singular integrations (weak and strong) with four equivalent,
+		but continuous, linear quadrilaterals. */
 	public void testEquivalence5() {
 
-		// This test creates one discontinuous quadrilateral linear internal element,
-		// and compare its singular integrations (weak and strong) with four equivalent,
-		// but continuous, linear quadrilaterals.
-
-		if (print) {
-			System.out.println("\n------------------");
-			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-			System.out.println("------------------");
-		}
+		if (print) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
 		// ---------------------------------------------------------------------------------------
 
@@ -412,6 +425,10 @@ public class Bem2DEquivalenceTest extends TestCase {
 		BemNode nc9 = new BemNode(new IPoint3d(+2.253, -5.779)); nc9.setLabel("nc9"); nc9.setInternal(true); model.add(nc9);
 
 		BemNode cp1 = new BemNode(new IPoint3d(+2.253, -5.779)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+		BemNode cpb1 = new BemNode(new IPoint3d(-10.0, -10.0)); cpb1.setLabel("CPb1"); cpb1.setInternal(true); model.add(cpb1);
+		BemNode cpb2 = new BemNode(new IPoint3d(+10.0, -10.0)); cpb2.setLabel("CPb2"); cpb2.setInternal(true); model.add(cpb2);
+		BemNode cpb3 = new BemNode(new IPoint3d(+10.0, +10.0)); cpb3.setLabel("CPb3"); cpb3.setInternal(true); model.add(cpb3);
+		BemNode cpb4 = new BemNode(new IPoint3d(-10.0, +10.0)); cpb4.setLabel("CPb4"); cpb4.setInternal(true); model.add(cpb4);
 
 		// ---------------------------------------------------------------------------------------
 
@@ -428,50 +445,245 @@ public class Bem2DEquivalenceTest extends TestCase {
 
 		elmd.setElementValues(BemElement.LAMBDA, new double[] {1.0, 0.2253, 0.5779, 1.0});
 
+		BemElement[] es = new BemElement[] { eLDL, eLDR, eLUR, eLUL };
+
+		// ---------------------------------------------------------------------------------------
+
+		// Arbitrary PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD.
+
+		double[][] eLDvalues = new double[][] {
+				{20.0, +50.0, 10.0, 10.0},
+				{10.0, -30.0, 15.0, 10.0},
+				{40.0, -20.0, 18.0, 10.0},
+				{60.0, +10.0, 12.0, 10.0}};
+		setNodalValuesForInternalElementField(elmd, eLDvalues);
+
+		setInternalElementFieldNodalValues(eLDL, elmd, new double[][] {{-1.0000, -1.0000}, {+0.2253, -1.0000}, {+0.2253, -0.5779}, {-1.0000, -0.5779} });
+		setInternalElementFieldNodalValues(eLDR, elmd, new double[][] {{+0.2253, -1.0000}, {+1.0000, -1.0000}, {+1.0000, -0.5779}, {+0.2253, -0.5779} });
+		setInternalElementFieldNodalValues(eLUR, elmd, new double[][] {{+0.2253, -0.5779}, {+1.0000, -0.5779}, {+1.0000, +1.0000}, {+0.2253, +1.0000} });
+		setInternalElementFieldNodalValues(eLUL, elmd, new double[][] {{-1.0000, -0.5779}, {+0.2253, -0.5779}, {+0.2253, +1.0000}, {-1.0000, +1.0000} });
+
 		// ---------------------------------------------------------------------------------------
 
 		initModel();
 
+		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(64);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(64);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsStronglySingPart(64);
+
 		// ---------------------------------------------------------------------------------------
 
-		HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+		// These verifications consider the property that if a uniform field is considered, the simple summation of the nodal contributions in both cases must be equal.
 
-		IMatrix elmdWm = new IMatrix(2, 4);
-		IMatrix eLWm = new IMatrix(2, 4);
+		auxTestEquivalenceUniformField(cp1, elmd, es, 1e+9);
+		auxTestEquivalenceUniformField(cpb1, elmd, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb2, elmd, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb3, elmd, es, 1e-9);
+		auxTestEquivalenceUniformField(cpb4, elmd, es, 1e-9);
 
-		IMatrix elmdSm = new IMatrix(4, 4);
-		IMatrix eLSm = new IMatrix(4, 4);
+		// ---------------------------------------------------------------------------------------
 
+		// These verifications consider the above defined arbitrary field.
 
-		elmd.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(elmdWm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(elmdSm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
+		auxTestEquivalenceDeterminedField(cp1, elmd, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb1, elmd, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb2, elmd, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb3, elmd, es, 1e-9);
+		auxTestEquivalenceDeterminedField(cpb4, elmd, es, 1e-9);
 
-		eLDL.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eLWm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eLSm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
-
-		eLDR.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eLWm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eLSm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
-
-		eLUR.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eLWm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eLSm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
-
-		eLUL.getC(cp1, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
-		addMatrixColumns(eLWm, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
-		addMatrixColumns(eLSm, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
-		coefficientsMap.clear();
-
-		compareTwoMatrices(elmdWm, eLWm, 1e-4, print);
-		compareTwoMatrices(elmdSm, eLSm, 1e-4, print);
+		// ---------------------------------------------------------------------------------------
 
 	}
+
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+
+	/**
+	 * @param cp A BemNode.
+	 * @param e A BemElement.
+	 * @param es A BemElement[].
+	 * @param tol A double. */
+	private void auxTestEquivalenceUniformField(BemNode cp, BemElement e, BemElement[] es, double tol) {
+
+		IMatrix eWLDm = new IMatrix(2, 4);
+		IMatrix eSLDm = new IMatrix(4, 4);
+		IMatrix eWLLDm = new IMatrix(2, 4);
+		IMatrix eSLLDm = new IMatrix(4, 4);
+
+		auxTestDomainWeaklyStronglyIntegration(cp, e, eWLDm, eSLDm);
+		for (int i = 0; i < es.length; i++) { auxTestDomainWeaklyStronglyIntegration(cp, es[i], eWLLDm, eSLLDm); }
+
+		compareTwoMatrices(eWLDm, eWLLDm, tol, print);
+		compareTwoMatrices(eSLDm, eSLLDm, tol, print);
+
+	}
+
+	/**
+	 * @param cp A BemNode.
+	 * @param e A BemElement.
+	 * @param es A BemElement[].
+	 * @param tol A double. */
+	private void auxTestEquivalenceDeterminedField(BemNode cp, BemElement e, BemElement[] es, double tol) {
+
+		IVector eWLDv = new IVector(2);
+		IVector eSLDv = new IVector(4);
+		IVector eWLLDv = new IVector(2);
+		IVector eSLLDv = new IVector(4);
+
+		auxTestDomainWeaklyStronglyIntegration(cp, e, eWLDv, eSLDv);
+		for (int i = 0; i < es.length; i++) { auxTestDomainWeaklyStronglyIntegration(cp, es[i], eWLLDv, eSLLDv); }
+
+		compareTwoVectors(eWLDv, eWLLDv, tol, print);
+		compareTwoVectors(eSLDv, eSLLDv, tol, print);
+
+	}
+
+	/**
+	 * @param cp A BemNode.
+	 * @param e A BemElement.
+	 * @param m1 A IMatrix.
+	 * @param m2 A IMatrix. */
+	private void auxTestDomainWeaklyStronglyIntegration(BemNode cp, BemElement e, IMatrix m1, IMatrix m2) {
+
+		HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+		e.getC(cp, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
+		addMatrixColumns(m1, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL));
+		addMatrixColumns(m2, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL));
+
+	}
+
+	/**
+	 * @param cp A BemNode.
+	 * @param e A BemElement.
+	 * @param v1 A IVector.
+	 * @param v2 A IVector. */
+	private void auxTestDomainWeaklyStronglyIntegration(BemNode cp, BemElement e, IVector v1, IVector v2) {
+
+		HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+		e.getC(cp, coefficientsMap, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
+		multipleCoefficientAndFieldValueMatrices(v1, coefficientsMap.get(BemElement.FIRST_BIE + BemElement.THIRD_KERNEL), getInternalElementFieldNodalValues(e));
+		multipleCoefficientAndFieldValueMatrices(v2, coefficientsMap.get(BemElement.SECOND_BIE + BemElement.THIRD_KERNEL), getInternalElementFieldNodalValues(e));
+
+	}
+
+	/** Sums the sub-matrices of m in the repository matrix res.
+	 * @param res repository matrix.
+	 * @param m a matrix. */
+	private void addMatrixColumns(IMatrix res, IMatrix m) {
+		int r = res.getNumRow();
+		int c = res.getNumCol();
+		for (int i = 0; i < m.getNumCol() / c; i++) {
+			res.add(m.getMatrix(0, i * c, r, (i + 1) * c), 0, 0);
+		}
+	}
+
+	/**
+	 * @param res A IVector.
+	 * @param m A IMatrix.
+	 * @param f A IMatrix. */
+	private void multipleCoefficientAndFieldValueMatrices(IVector res, IMatrix m, IMatrix f) {
+		int r = m.getNumRow();
+		int c = f.getNumRow();
+		int v = f.getNumCol();
+
+		for (int i = 0; i < r; i++) {
+			for (int j = 0; j < c; j++) {
+				for (int k = 0; k < v; k++) {
+					res.addElement(i, m.getElement(i, j * c + k) * f.getElement(j, k));
+				}
+			}
+		}
+	}
+
+	/** Evaluates and sets the element internal field nodal values based on an reference internal element.
+	 * It is used when initializing discontinuous internal elements in order to
+	 * defined the internal field correct nodal values for the newly created incidences.
+	 * @param be The element to be changed.
+	 * @param ref The reference element.
+	 * @param naturalNodalCoords The natural coordinates of 'be' element incidences using the
+	 * reference element axes system of natural coordinates. */
+	private void setInternalElementFieldNodalValues(BemElement be, BemElement ref, double[][] naturalNodalCoords) {
+
+		double[][] eLRvalues = getInternalElementFieldNodalValues(ref, naturalNodalCoords);
+		setNodalValuesForInternalElementField(be, eLRvalues);
+
+	}
+
+	/** Sets the given values as the given element internal field nodal values.
+	 * @param be The element to be changed.
+	 * @param nodalValuesToSet The values to be set. */
+	public void setNodalValuesForInternalElementField(BemElement be, double[][] nodalValuesToSet) {
+
+		assert (be.isInternal());
+		assert (nodalValuesToSet.length == be.getIncidence().size());
+
+		for (int i = 0; i < nodalValuesToSet.length; i++) {
+
+			be.getIncidence().get(i).getElementNodeValues().put(be.getFieldLabel(), new DoublePointValues());
+
+			for (int j = 0; j < nodalValuesToSet[0].length; j++) {
+
+				be.getIncidence().get(i).getElementNodeValues(be.getFieldLabel()).addPointValue(nodalValuesToSet[i][j]);
+
+			}
+
+		}
+
+	}
+
+	/** Evaluates and returns an set of element internal field nodal values based on an reference internal element.
+	 * It is used when initializing discontinuous internal elements in order to
+	 * defined the internal field correct nodal values for the newly created incidences.
+	 * @param ref The reference element.
+	 * @param naturalNodalCoords The natural coordinates in which the internal field is to be evaluated.
+	 * Using the reference element axes system of natural coordinates.
+	 * @return An IMatrix. */
+	private static double[][] getInternalElementFieldNodalValues(BemElement ref, double[][] naturalNodalCoords) {
+
+		double[][] refNodalValues = getInternalElementFieldNodalValues(ref).getMatrix();
+
+		return new double[][] {
+				ref.getElementFieldApproximatedPointValue(naturalNodalCoords[0], refNodalValues, ref.getShiftLambda()),
+				ref.getElementFieldApproximatedPointValue(naturalNodalCoords[1], refNodalValues, ref.getShiftLambda()),
+				ref.getElementFieldApproximatedPointValue(naturalNodalCoords[2], refNodalValues, ref.getShiftLambda()),
+				ref.getElementFieldApproximatedPointValue(naturalNodalCoords[3], refNodalValues, ref.getShiftLambda())};
+
+	}
+
+	/**
+	 * @param be A BemElement.
+	 * @return A IMatrix. */
+	private static IMatrix getInternalElementFieldNodalValues(BemElement be) {
+
+		assert (be.isInternal());
+
+		ArrayList<ArrayList<Double>> nodalfield = new ArrayList<ArrayList<Double>>();
+
+		for (int i = 0; i < be.getIncidence().size(); i++) {
+
+			ElementNode elmnode = be.getIncidence().get(i);
+
+			nodalfield.add(elmnode.getElementNodeValues(be.getFieldLabel()).getDoublePointValue());
+
+		}
+
+		IMatrix m = new IMatrix(be.getIncidence().size(), nodalfield.get(0).size());
+
+		for (int i = 0; i < m.getNumRow(); i++) {
+			for (int j = 0; j < m.getNumCol(); j++) {
+				m.setElement(i, j, nodalfield.get(i).get(j));
+			}
+		}
+
+		return m;
+
+	}
+
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
+	// ======================================================================================================================================================
 
 	/**  */
 	public void testEquivalence8() {
@@ -792,25 +1004,37 @@ public class Bem2DEquivalenceTest extends TestCase {
 	//
 	//	}
 
-	/** Sums the sub-matrices of m in the repository matrix res.
-	 * @param res repository matrix.
-	 * @param m a matrix. */
-	private void addMatrixColumns(IMatrix res, IMatrix m) {
-		int r = res.getNumRow();
-		int c = res.getNumCol();
-		for (int i = 0; i < m.getNumCol() / c; i++) {
-			res.add(m.getMatrix(0, i * c, r, (i + 1) * c), 0, 0);
-		}
-	}
+
 
 
 	/**  */
 	private void initModel() {
+
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setProblemDriver(problemDriver);
 		}
 		model.init();
+
+	}
+
+	/** Verify two vectors with an error margin.
+	 * @param v1 reference vector.
+	 * @param v2 test vector.
+	 * @param e precision [unit].
+	 * @param print display on console, true or false. */
+	private void compareTwoVectors(IVector v1, IVector v2, double e, boolean print) {
+		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
+		for (int i = 0; i < v1.getSize(); i++) {
+			double d1 = v1.getElement(i);
+			double d2 = v2.getElement(i);
+			if (print) {
+				DecimalFormat exp = new DecimalFormat("0E00");
+				if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+			}
+			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+		}
+		if (print) { System.out.print("\n"); }
 	}
 
 	/** Verify two matrices with an error margin.
@@ -827,11 +1051,12 @@ public class Bem2DEquivalenceTest extends TestCase {
 				double d2 = m2.getElement(i, j);
 				if (print) {
 					DecimalFormat exp = new DecimalFormat("0E00");
-					if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+					if (Math.abs(d1) > e) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
 				}
-				if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+				if (Math.abs(d1) > e) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, e); }
 			}
 		}
+		if (print) { System.out.print("\n"); }
 	}
 
 	/** Print a matrix in console.

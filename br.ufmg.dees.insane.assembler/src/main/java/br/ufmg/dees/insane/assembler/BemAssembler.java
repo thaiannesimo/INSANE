@@ -78,7 +78,7 @@ public abstract class BemAssembler implements Assembler {
 	private int sizeOfXp;
 
 	/** For multiThreading.*/
-	private int numberOfThreads = 1;
+	private int numberOfThreads = 3;
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
 	private DiagonalTerms firstBIEformulationBoundary;
@@ -103,7 +103,7 @@ public abstract class BemAssembler implements Assembler {
 
 
 
-	
+
 	/** {@inheritDoc} */
 	public boolean isSingular() { return isSingular; }
 
@@ -143,7 +143,7 @@ public abstract class BemAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public IVector getEu() { return null; }
 
-	/** {@inheritDoc} */	
+	/** {@inheritDoc} */
 	public void update() throws Exception {
 		getModel().update();
 	}
@@ -226,7 +226,7 @@ public abstract class BemAssembler implements Assembler {
 
 				threads[n] = new Thread() {
 
-					
+
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
@@ -407,23 +407,20 @@ public abstract class BemAssembler implements Assembler {
 
 		IVector vXp = new IVector(getiSizeExpEqElementNodes());
 
-		ListIterator<Element> elements = getModel().getElementsList().listIterator();
-		while (elements.hasNext()) {
+		for (Element e : getModel().getElementsList()) {
 
-			BemElement element = (BemElement) elements.next();
+			BemElement be = (BemElement) e;
 
-			element.setElementPrescribedConditionsOnMapElementNodesMap();
+			be.setElementPrescribedConditionsOnMapElementNodesMap();
 
+			if (be.isActive()) {
+				if (!be.isInternal()) {
 
-
-			if (element.isActive()) {
-				if (!element.isInternal()) {
-
-					for (int i = 0; i < element.getIncidence().size(); i++) {
-						ElementNode elmnode = element.getIncidence().get(i);
+					for (int i = 0; i < be.getIncidence().size(); i++) {
+						ElementNode elmnode = be.getIncidence().get(i);
 						BemNode node = (BemNode) elmnode.getNode();
 
-						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+						for (int j = 0; j < node.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
 
 							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
@@ -447,13 +444,15 @@ public abstract class BemAssembler implements Assembler {
 
 				} else {
 
-					for (int i = 0; i < element.getIncidence().size(); i++) {
-						ElementNode elmnode = element.getIncidence().get(i);
-						ArrayList<Double> dpv = element.getElementNodeInternalElementField(elmnode);
-						if (dpv != null) {
-							for (int j = 0; j < dpv.size(); j++) {
-								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-								vXp.setElement(tempRow - 1, dpv.get(j));
+					if (!be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+						for (int i = 0; i < be.getIncidence().size(); i++) {
+							ElementNode elmnode = be.getIncidence().get(i);
+							ArrayList<Double> dpv = be.getElementNodeInternalElementField(elmnode);
+							if (dpv != null) {
+								for (int j = 0; j < dpv.size(); j++) {
+									int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+									vXp.setElement(tempRow - 1, dpv.get(j));
+								}
 							}
 						}
 					}
@@ -570,7 +569,7 @@ public abstract class BemAssembler implements Assembler {
 
 
 
-	
+
 	/** {@inheritDoc} */
 	public int getSizeOfX() {
 		// TODO Auto-generated method stub

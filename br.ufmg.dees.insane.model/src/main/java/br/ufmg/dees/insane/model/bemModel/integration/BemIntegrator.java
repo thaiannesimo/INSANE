@@ -80,7 +80,7 @@ public abstract class BemIntegrator {
 		String singularity = getElementIntegrationSingularity(order, nNaturalCoords);
 
 		if (nNaturalCoords == 0) { return null; }
-		
+
 		if (singularity.equals(REGULAR)) {
 			return new BemRegularIntegrator();
 		}
@@ -88,24 +88,24 @@ public abstract class BemIntegrator {
 		if (singularity.equals(WEAKLY_SINGULAR)) {
 			switch (nNaturalCoords) {
 			case 1:
-				
+
 				if (be.getShape() instanceof BL1) {
 					return new BemAnalyticalIntegrator();
 				} else {
 					return new Weakly1DHuang();
 				}
-			
+
 			case 2:
-				
+
 				if (be.getShape() instanceof BT3) {
 					return new Weakly2DSemiAnalyticalTelles();
 				} else if (be.getShape() instanceof BT1) {
-//					return new Weakly2DSemiAnalyticalTellesCE();
+					//					return new Weakly2DSemiAnalyticalTellesCE();
 					return new Weakly2DSemiAnalyticalConstElem();
 				} else {
 					return new Weakly2D3DLachatWatson();
-				} 
-				
+				}
+
 			case 3: return new Weakly2D3DLachatWatson();
 			default: throw new UnsupportedOperationException("Error defining singular integration technique.");
 			}
@@ -113,31 +113,31 @@ public abstract class BemIntegrator {
 
 		if (singularity.equals(STRONGLY_SINGULAR)) {
 			switch (domain) {
-			
+
 			case 2:
 				switch (nNaturalCoords) {
 				case 1:
-					
-				if (be.getShape() instanceof BL1) {
-					return new BemAnalyticalIntegrator();
-				} else {
-					return new Strongly1DGuiggianiCasalini();
-				}
-				
-				case 2: 
-					
-				if (be.getShape() instanceof BT3) {
-					return new Strongly2DSemiAnalyticalTelles();
-				} else if (be.getShape() instanceof BT1) {
-//					return new Strongly2DSemiAnalyticalTellesCE();
-					return new Strongly2DSemiAnalyticalConstElem();
-				} else {
-					return new Strongly2D3DGaoDavies();
-				}	
-					
+
+					if (be.getShape() instanceof BL1) {
+						return new BemAnalyticalIntegrator();
+					} else {
+						return new Strongly1DGuiggianiCasalini();
+					}
+
+				case 2:
+
+					if (be.getShape() instanceof BT3) {
+						return new Strongly2DSemiAnalyticalTelles();
+					} else if (be.getShape() instanceof BT1) {
+						//					return new Strongly2DSemiAnalyticalTellesCE();
+						return new Strongly2DSemiAnalyticalConstElem();
+					} else {
+						return new Strongly2D3DGaoDavies();
+					}
+
 				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
 				}
-				
+
 			case 3:
 				switch (nNaturalCoords) {
 				case 1: return new Strongly1DGuiggianiCasalini();

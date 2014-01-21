@@ -35,10 +35,13 @@ import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** A class defining the Beer BEM integration criterion.
- * @author Filipe Emanuel
  * @since June 2012
  */
 public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
+
+	private static int distant = 6;
+	private static int close = 16;
+	private static int veryclose = 64;
 
 	/** Integration criterion constructor. */
 	public BemIntegrationCriterionBeer() {
@@ -97,39 +100,29 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 
 		double dR = be.getMinDistance(cp);
 
-		if (dR == 0) {
+		if (dR < 1.000) {
 			if  (be.getShape() instanceof T3) { return 13; }
-			//System.out.print(" 12");
-			return 12;
-
+			return veryclose;
+		} else if (dR < 4.000) {
+			if  (be.getShape() instanceof T3) { return 13; }
+			return close;
 		} else {
-			//System.out.print(" 4");
-			return 4;
-
+			return distant;
 		}
 
-		//		IVector dL = be.getElementLength();
-		//
-		//		double mindRdL = dR / dL.getElement(0);
-		//
-		//		for (int i = 0; i < dL.getSize(); i++) {
-		//			if (mindRdL > dR / dL.getElement(i)) {
-		//				mindRdL = dR / dL.getElement(i);
-		//			}
-		//		}
-		//
-		//		IMatrix m = getIntegCriterion().get(kernelType);
-		//
-		//		for (int i = 0; i < m.getNumRow(); i++) {
-		//			if (m.getElement(i, singularityOrder) <= mindRdL) {
-		//				System.out.print("  " + m.getElement(i, 0));
-		//				return (int) m.getElement(i, 0);
-		//			}
-		//		}
-		//
-		//		return 10;
-
 	}
+
+	/** Set the criterion number of gauss points for 'distant' points. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsWhenDistant(int n) { distant = n; }
+
+	/** Set the criterion number of gauss points for 'close' points. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsWhenClose(int n) { close = n; }
+
+	/** Set the criterion number of gauss points for 'very close' points. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsWhenVeryClose(int n) { veryclose = n; }
 
 
 }

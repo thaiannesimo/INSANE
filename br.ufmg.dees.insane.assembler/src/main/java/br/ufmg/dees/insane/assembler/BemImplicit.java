@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.assembler;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -280,31 +279,37 @@ public class BemImplicit extends BemAssembler {
 	 * @param tol A double. */
 	public void normalizeSecondVariable(String var, double tol) {
 
-		IVector v = new IVector(getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
-		Integer n = 0;
+		BemModel model = ((BemModel) getModel());
 
-		for (Iterator<Node> nl = getModel().getNodesList().iterator(); nl.hasNext();) {
-			BemNode node = (BemNode) nl.next();
-			if (node.isActive()) {
-				IVector nodalv = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(var));
+		IVector v = new IVector(getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
+		Integer in = 0;
+
+		for (Node n : getModel().getNodesList()) {
+			BemNode bn = (BemNode) n;
+			if (model.nodeActiveInitialField(bn)) {
+
+				IVector nodalv = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(var));
 				v.add(nodalv);
-				n++;
+				in++;
+
 			}
 		}
 
-		v.scale(1 / n.doubleValue());
+		v.scale(1 / in.doubleValue());
 
-		for (Iterator<Node> nl = getModel().getNodesList().iterator(); nl.hasNext();) {
-			BemNode node = (BemNode) nl.next();
-			if (node.isActive()) {
-				IVector nodalv = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(var));
+		for (Node n : getModel().getNodesList()) {
+			BemNode bn = (BemNode) n;
+			if (model.nodeActiveInitialField(bn)) {
+
+				IVector nodalv = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(var));
 				for (int i = 0; i < v.getSize(); i++) {
 					double dif = Math.abs((nodalv.getElement(i) - v.getElement(i)) / v.getElement(i));
 					if (dif < tol) {
 						nodalv.setElement(i, v.getElement(i));
 					}
 				}
-				node.getDgn().getRepresentation().setConstitutiveVariables(var, new IVector(nodalv));
+				bn.getDgn().getRepresentation().setConstitutiveVariables(var, new IVector(nodalv));
+
 			}
 		}
 	}
@@ -397,24 +402,23 @@ public class BemImplicit extends BemAssembler {
 	/**@return A IVector. */
 	public IVector getSo() {
 
+		BemModel model = ((BemModel) getModel());
+
 		IVector vSo = new IVector(getSizeOfS());
 
 		try {
 
-			ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-			while (nodes.hasNext()) {
+			for (Node n : getModel().getNodesList()) {
+				BemNode bn = (BemNode) n;
+				if (model.nodeActiveInitialField(bn)) {
 
-				BemNode node = (BemNode) nodes.next();
-
-				if (node.isActive()) {
-
-					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
-					IVector nodalE = new IVector((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-					IVector nodalS =  new IVector(node.getDgn().mountDualInternalVariableVector(nodalE));
+					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+					IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+					IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
 
 					// ------------------
 
-					vSo.add2((nodalC.mul(nodalE)).sub2(nodalS) , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+					vSo.add2((nodalC.mul(nodalE)).sub2(nodalS) , bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
 				}
 
@@ -429,17 +433,22 @@ public class BemImplicit extends BemAssembler {
 	/** @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix. */
 	public IMatrix getmCdSde() {
 
+		BemModel model = ((BemModel) getModel());
+
 		IMatrix mCdSde = new IMatrix(getSizeOfS(), getSizeOfS());
 
 		try {
 
-			ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-			while (nodes.hasNext()) {
-				BemNode node;
-				node = (BemNode) nodes.next();
-				IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
-				IMatrix nodaldSde = node.getDgn().mountCt();
-				mCdSde.add(initialElastic.sub2(nodaldSde), node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+			for (Node n : getModel().getNodesList()) {
+				BemNode bn = (BemNode) n;
+				if (model.nodeActiveInitialField(bn)) {
+
+					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+					IMatrix nodaldSde = bn.getDgn().mountCt();
+					mCdSde.add(initialElastic.sub2(nodaldSde), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+
+				}
+
 			}
 
 		} catch (Exception e) { e.printStackTrace(); }
@@ -451,14 +460,20 @@ public class BemImplicit extends BemAssembler {
 	 * @return mC Matrix. */
 	public IMatrix getmC() {
 
+		BemModel model = ((BemModel) getModel());
+
 		IMatrix mC = new IMatrix(getSizeOfS(), getSizeOfS());
-		BemNode node;
-		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			node = (BemNode) nodes.next();
-			IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
-			mC.add(initialElastic, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+
+		for (Node n : getModel().getNodesList()) {
+			BemNode bn = (BemNode) n;
+			if (model.nodeActiveInitialField(bn)) {
+
+				IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+				mC.add(initialElastic, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+
+			}
 		}
+
 		return mC;
 
 	}
@@ -1217,6 +1232,8 @@ public class BemImplicit extends BemAssembler {
 	/** {@inheritDoc} */
 	public void numberEquations() {
 
+		BemModel model = (BemModel) getModel();
+
 		int nunEqBoundaryDoF = 0;
 		int nunExpEqElementNodesDoF = 0;
 
@@ -1224,50 +1241,54 @@ public class BemImplicit extends BemAssembler {
 
 		int nunEqInternalDoF = 0;
 
-		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			BemNode node = (BemNode) nodes.next();
+		for (Node n : getModel().getNodesList()) {
 
-			if (node.isActive()) {
+			BemNode bn = (BemNode) n;
 
-				if (!node.isInternal()) {
-					for (int i = 0; i < node.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+			if (bn.isActive()) {
+
+				if (!bn.isInternal()) {
+					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
 						nunEqBoundaryDoF++;
-						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+						bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
 					}
 				}
 
-				if (node.isInternal()) {
-					for (int i = 0; i < node.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+				if (bn.isInternal()) {
+					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
 						nunEqInternalDoF++;
-						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
+						bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
 					}
 				}
 
-				for (int j = 0; j < node.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
-					nunBoundaryAndInternalDIV++;
-					node.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+				if (model.nodeActiveInitialField(bn)) {
+
+					for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
+						nunBoundaryAndInternalDIV++;
+						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+					}
+
 				}
 			}
 		}
 
-		ListIterator<Element> elements = getModel().getElementsList().listIterator();
-		while (elements.hasNext()) {
-			BemElement element = (BemElement) elements.next();
+		for (Element e : getModel().getElementsList()) {
 
-			if (element.isActive()) {
+			BemElement be = (BemElement) e;
 
-				for (int i = 0; i < element.getIncidence().size(); i++) {
-					ElementNode elmnode = element.getIncidence().get(i);
+			if (be.isActive()) {
 
-					if (!element.isInternal()) {
+				for (int i = 0; i < be.getIncidence().size(); i++) {
+					ElementNode elmnode = be.getIncidence().get(i);
+
+					if (!be.isInternal()) {
 						for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
 							nunExpEqElementNodesDoF++;
 							elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
 						}
 					}
 
-					if (element.isInternal() && !element.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+					if (be.isInternal() && !be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 						for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
 							nunExpEqElementNodesDoF++;
 							elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
@@ -1296,6 +1317,26 @@ public class BemImplicit extends BemAssembler {
 		// (* Apparently the best way is to implement appropriate fundamental solution. *)
 
 		return vNu;
+
+	}
+
+	/** {@inheritDoc} */
+	public void update() throws Exception {
+
+		// ---------------------------------------------------------------------------------------------
+		// (* Extrapolating and setting on model the internal and dual internal variable for boundary. *)
+		// (* This method is only called if the second BIE boundary formulation is equal to NONE.  *)
+
+		BemModel model = ((BemModel) getModel());
+		BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
+
+		if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+			model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+		}
+
+		// ---------------------------------------------------------------------------------------------
+
+		getModel().update();
 
 	}
 

@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
@@ -200,12 +199,12 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-//		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// -----------------------------------------------------------------------------------
 
-//		double[] dLoad1 = new double[] {q, 0.0};
-//		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		double[] dLoad1 = new double[] {q, 0.0};
+		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 
@@ -219,8 +218,8 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-		double[] qLoad = new double[] { q, 2 * q, 0.0 };
-		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+		//double[] qLoad = new double[] { q, 2 * q, 0.0 };
+		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
 		// -----------------------------------------------------------------------------------
 

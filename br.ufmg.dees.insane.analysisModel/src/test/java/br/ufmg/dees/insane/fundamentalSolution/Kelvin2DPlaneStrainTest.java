@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test of class Kelvin2D EPD.
- * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto.
+ * @author Luiza Barroso, Carolina Resende, Rodrigo Peixoto.
  * @since May 2011. */
 public class Kelvin2DPlaneStrainTest extends TestCase {
 
@@ -54,6 +54,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
 	private static IVector dispDueInitialStress = new IVector(iDoF);
 	private static IVector dispDueInitialStrain = new IVector(iDoF);
+
+	private static boolean print = false;
 
 	static {
 
@@ -85,7 +87,7 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		residualStrain.setElement(1, c1 * (s22 - dNu * (s11 + s22)));
 		residualStrain.setElement(2, c1 * s12);
 
-		System.out.print("2DPlaneStrain-residualStress-residualStrain:");
+		if (print) { System.out.print("2DPlaneStrain-residualStress-residualStrain:"); }
 		checkPlaneStrainElasticStressStrainRelation(residualStress, residualStrain);
 
 	}
@@ -569,9 +571,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strain.addElement(i, arbitraryTraction.getElement(j) * mDekij.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Dijk-Deijk:");
+		if (print) { System.out.print("2D Plane Stress - Dijk-Deijk:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -582,9 +583,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strain.addElement(i, arbitraryDisplacement.getElement(j) * mSekij.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Sijk-Seijk:");
+		if (print) { System.out.print("2D Plane Stress - Sijk-Seijk:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -595,9 +595,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strain.addElement(i, residualStress.getElement(j) * mWeijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Wijkl-Weijkl:");
+		if (print) { System.out.print("2D Plane Stress - Wijkl-Weijkl:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -608,9 +607,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Vijkl-Veijkl:");
+		if (print) { System.out.print("2D Plane Stress - Vijkl-Veijkl:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -623,9 +621,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			stress.addElement(i, residualStress.getElement(i));
 			//strain.addElement(i, -residualStrain.getElement(i));
 		}
-		System.out.print("2D Plane Stress - Fijkl-Feijkl:");
+		if (print) { System.out.print("2D Plane Stress - Fijkl-Feijkl:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -638,9 +635,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			//stress.addElement(i, residualStress.getElement(i));
 			strain.addElement(i, -residualStrain.getElement(i));
 		}
-		System.out.print("2D Plane Stress - Hijkl-Heijkl:");
+		if (print) { System.out.print("2D Plane Stress - Hijkl-Heijkl:"); }
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
 	}
 	//
 	/**  */
@@ -651,9 +647,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Weijkl-Veijkl:");
+		if (print) { System.out.print("2D Plane Stress - Weijkl-Veijkl:"); }
 		assertVectors(strainDueInitialStress, strainDueInitialStrain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -664,9 +659,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Wijkl-Vijkl:");
+		if (print) { System.out.print("2D Plane Stress - Wijkl-Vijkl:"); }
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -677,9 +671,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHeijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Feijkl-Heijkl:");
+		if (print) { System.out.print("2D Plane Stress - Feijkl-Heijkl:"); }
 		assertVectors(strainDueInitialStress, strainDueInitialStrain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -690,9 +683,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHijkl.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Fijkl-Hijkl:");
+		if (print) { System.out.print("2D Plane Stress - Fijkl-Hijkl:"); }
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
-		System.out.print("\n");
 	}
 
 	/**  */
@@ -703,9 +695,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				dispDueInitialStrain.addElement(i, residualStrain.getElement(j) * mRijk.getElement(i, j));
 			}
 		}
-		System.out.print("2D Plane Stress - Eijk-Rijk:");
+		if (print) { System.out.print("2D Plane Stress - Eijk-Rijk:"); }
 		assertVectors(dispDueInitialStress, dispDueInitialStrain);
-		System.out.print("\n");
 	}
 
 	/** @param v1 The first vector.
@@ -715,12 +706,17 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		assertEquals("error", v1.getSize(), v2.getSize());
 
 		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
 
-		for (int i = 0; i < v1.getSize(); i++) {
-			System.out.print(exp.format(v1.getElement(i) / v2.getElement(i)) + " ");
+		if (print) {
+
+			System.out.print("\n");
+
+			for (int i = 0; i < v1.getSize(); i++) {
+				System.out.print(exp.format(v1.getElement(i) / v2.getElement(i)) + " ");
+			}
+			System.out.print("\n\n");
+
 		}
-		System.out.print("\n");
 
 		for (int i = 0; i < v1.getSize(); i++) {
 			assertEquals("error", 1, v1.getElement(i) / v2.getElement(i), 1e-10);
@@ -736,7 +732,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double dNu = matValues.get("POISSON");
 
 		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+
+		if (print) { System.out.print("\n"); }
 
 		double s11 = stress.getElement(0);
 		double s22 = stress.getElement(1);
@@ -748,10 +745,13 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 
 		// boresi plane strain relations
 		double c1 = (1 + dNu) / dE;
-		System.out.print(exp.format(d11 / (c1 * (s11 - dNu * (s11 + s22)))) + " ");
-		System.out.print(exp.format(d22 / (c1 * (s22 - dNu * (s11 + s22)))) + " ");
-		System.out.print(exp.format(d12 / (c1 * s12)) + " ");
-		System.out.print("\n");
+
+		if (print) {
+			System.out.print(exp.format(d11 / (c1 * (s11 - dNu * (s11 + s22)))) + " ");
+			System.out.print(exp.format(d22 / (c1 * (s22 - dNu * (s11 + s22)))) + " ");
+			System.out.print(exp.format(d12 / (c1 * s12)) + " ");
+			System.out.print("\n");
+		}
 
 		assertEquals("error", 1, d11 / (c1 * (s11 - dNu * (s11 + s22))), 1e-10);
 		assertEquals("error", 1, d22 / (c1 * (s22 - dNu * (s11 + s22))), 1e-10);
@@ -760,10 +760,13 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		// aliabadi plane strain relations
 		double c2 = (1 - dNu * dNu) / dE;
 		double c3 = dNu / (1 - dNu);
-		System.out.print(exp.format(d11 / (c2 * (s11 - c3 * s22))) + " ");
-		System.out.print(exp.format(d22 / (c2 * (s22 - c3 * s11))) + " ");
-		System.out.print(exp.format(d12 / (c1 * s12)) + " ");
-		System.out.print("\n\n");
+
+		if (print) {
+			System.out.print(exp.format(d11 / (c2 * (s11 - c3 * s22))) + " ");
+			System.out.print(exp.format(d22 / (c2 * (s22 - c3 * s11))) + " ");
+			System.out.print(exp.format(d12 / (c1 * s12)) + " ");
+			System.out.print("\n\n");
+		}
 
 		assertEquals("error", 1, d11 / (c2 * (s11 - c3 * s22)), 1e-10);
 		assertEquals("error", 1, d22 / (c2 * (s22 - c3 * s11)), 1e-10);

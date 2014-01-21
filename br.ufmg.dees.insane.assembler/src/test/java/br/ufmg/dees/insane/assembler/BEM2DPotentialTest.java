@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /** A test of the class BemAssembler.
- * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2011 */
 public class BEM2DPotentialTest extends TestCase {
 

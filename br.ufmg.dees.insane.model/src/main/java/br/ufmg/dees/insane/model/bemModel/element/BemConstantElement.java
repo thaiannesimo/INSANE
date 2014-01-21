@@ -61,10 +61,12 @@ public class BemConstantElement extends BemElement {
 
 	}
 
-	@Override
+	/** Check if singular.
+	 * @param n A BemNode.
+	 * @return A boolean */
 	public boolean checkIfSingular(BemNode n) {
 
-		if (this.coincidesWithAnIncidence(n)) { return true; }
+		if (this.coincidesWithAnElementIncidenceOrBoundaryPoint(n)) { return true; }
 
 		HashMap<String, IPoint3d> limitPoints = getLimitPoints();
 
@@ -72,8 +74,8 @@ public class BemConstantElement extends BemElement {
 
 			String pointKey = points.next();
 			IPoint3d p = limitPoints.get(pointKey);
-			//							double l = this.getElementLength().getElement(0);
-			//							if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
+			//double l = this.getElementLength().getElement(0);
+			//if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
 			if (p.distance(n.getPoint()) == 0.0) { return true; }
 
 		}
@@ -101,7 +103,7 @@ public class BemConstantElement extends BemElement {
 		return limitPoints;
 
 	}
-	
+
 	@Override
 	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
 		if (this.getIncidence().size() == 1) {
@@ -182,7 +184,7 @@ public class BemConstantElement extends BemElement {
 		}
 
 		n.setPoint(new IPoint3d(nodeCoords));
-		
+
 		// (* TEMPORARY CODE:
 
 		if (!(getShape() instanceof BL1)) {
@@ -200,10 +202,10 @@ public class BemConstantElement extends BemElement {
 				bpvN.addPointValue(true);
 			} else {
 				bpvN.addPointValue(false);
-			}		
+			}
 			n.setNodeValues(Node.RESTRAINTS, bpv1);
 		}
-		
+
 		// *)
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));

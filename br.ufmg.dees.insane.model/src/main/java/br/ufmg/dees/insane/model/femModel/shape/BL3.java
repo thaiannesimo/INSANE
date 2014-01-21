@@ -26,15 +26,15 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for L3 discontinuous elements. When lambda = 1.0 behave as continuous.
  * OBS. Nodes numbered differently from L3.
- * @author Rodrigo Peixoto, Filipe Emanuel
  * @since June 2011 */
-public class BL3 extends L3 implements Serializable  {
+public class BL3 extends L3 implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
@@ -99,11 +99,53 @@ public class BL3 extends L3 implements Serializable  {
 		IMatrix natCoords = new IMatrix(1, 3);
 
 		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 1);
-		natCoords.setElement(0, 2, 0);
+		natCoords.setElement(0, 1, +1);
+		natCoords.setElement(0, 2, 0.0);
 
 		return natCoords;
 
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+
+		IMatrix natCoords = new IMatrix(1, 3);
+
+		// xi1
+		natCoords.setElement(0, 0, -d1);
+		natCoords.setElement(0, 1, +d2);
+		natCoords.setElement(0, 2, 0.0);
+
+		return natCoords;
+
+	}
+
+	/** {@inheritDoc} */
+	public Shape getSubElementShape() {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public Shape getBoundaryShape() {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
 	}
 
 	/** {@inheritDoc} */

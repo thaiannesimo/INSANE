@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Weakly2D3DLachatWatson extends BemIntegrator {
 
+	private static int wn = 16;
+
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
@@ -62,12 +64,12 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 		IMatrix coefficients = fs.getKernelSize(key);
 		int numRow = coefficients.getNumRow();
 		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);		
+		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
 		// (* Evaluation for each sub element. *)
 
 		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
-		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 16, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, wn, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(cp);
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
@@ -87,8 +89,8 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 
 				double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(gaussPoint).toDoubleArray();
 
-				IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
+				IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, null, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, null, lb);
 				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords, lb).toDoubleArray());
 				double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -106,5 +108,9 @@ public class Weakly2D3DLachatWatson extends BemIntegrator {
 		return coefficients;
 
 	}
+
+	/** Set the number of gauss points for the weakly singular part integration. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsWeaklySingPart(int n) { wn = n; }
 
 }

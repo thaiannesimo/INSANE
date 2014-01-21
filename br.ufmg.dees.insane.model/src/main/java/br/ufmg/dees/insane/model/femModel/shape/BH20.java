@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for the SEH20 element.
  * OBS. Nodes numbered differently from H20.
- * @author Filipe Emanuel, Roque Pitangueira
  * @since April 2012 */
 public class BH20 extends NCSHexahedral implements SubElementable, Serializable  {
 
@@ -228,6 +227,13 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		return getNaturalNodalCoords();
+
+	}
+
+	/** {@inheritDoc} */
 	public int getIntegrationOrder() {
 		return h20.getIntegrationOrder();
 	}
@@ -265,6 +271,17 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BH8();
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+
+		double[] ds = lb.clone();
+
+		// to do (used for discontinuous element singular integration.)
+
+		return ds;
+
 	}
 
 	/** {@inheritDoc} */

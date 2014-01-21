@@ -53,12 +53,12 @@ public class Solver {
 	public static final boolean SOLVE = true;
 
 	public static final MethodSelector METHOD = MethodSelector.BEM;
-	public static final String PROBLEM = ModelSelector.BEM_MODELIX;
+	public static final String PROBLEM = ModelSelector.BEM_RECTANGULAR_STRIP_4;
 
 	//-------------------------------------------------------------------------------
 
-	public static final String SHAPE_TYPE_1D = ShapeTypeSelector.LINEAR;
-	public static final String SHAPE_TYPE_2D = ShapeTypeSelector.LINEAR;
+	public static final String SHAPE_TYPE_1D = ShapeTypeSelector.QUADRATIC;
+	public static final String SHAPE_TYPE_2D = ShapeTypeSelector.QUADRATIC;
 	public static final String SHAPE_TYPE_3D = ShapeTypeSelector.NONE;
 
 	// OBS: Internal 2D elements generation code in need of revision
@@ -85,8 +85,8 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final Integer INITIAL_DISCRETIZATION_FACTOR = 3;
-	public static final Integer FINAL_DISCRETIZATION_FACTOR = 3;
+	public static final Integer INITIAL_DISCRETIZATION_FACTOR = 2;
+	public static final Integer FINAL_DISCRETIZATION_FACTOR = 2;
 	public static final Integer DISCRETIZATION_FACTOR_STEP = 1;
 
 
@@ -103,11 +103,11 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	public static final int THREADS_ASSEMBLY = 1;
+	public static final int THREADS_ASSEMBLY = 4;
 
 	public static final String ASSEMBLER = AssemblerSelector.EXPLICIT;
 
-	public static final boolean DOMAIN_DISCRETIZATION = false;
+	public static final boolean DOMAIN_DISCRETIZATION = true;
 
 	//-------------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ public class Solver {
 	public static final Double BOUNDARY_DELTA_THETA = Math.PI / 8.0;
 
 	public static final DomainContinuity DOMAIN_ELEMENTS_CONTINUITY = DomainContinuity.IMPOSE_CONTINUITY;
-	public static final Double DOMAIN_LAMBDA = 0.4;
+	public static final Double DOMAIN_LAMBDA = 0.6;
 
 	//-------------------------------------------------------------------------------
 
@@ -130,7 +130,7 @@ public class Solver {
 	public static final FirstBIEFormulation FIRST_BIE_DOMAIN_FORMULATION = FirstBIEFormulation.SR;
 
 	public static final SecondBIESelector SECOND_BIE = SecondBIESelector.DIVBIE;
-	public static final SecondBIEFormulation SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulation.SR;
+	public static final SecondBIEFormulation SECOND_BIE_BOUNDARY_FORMULATION = SecondBIEFormulation.BR;
 	public static final SecondBIEFormulation SECOND_BIE_DOMAIN_FORMULATION = SecondBIEFormulation.C;
 
 	public static final String NON_LINEAR_INITIAL_FIELD = Degeneration.DIVAR;
@@ -248,11 +248,37 @@ public class Solver {
 			}
 
 			if (!BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
-				if (DOMAIN_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
-					System.out.print("\nYou better not allow domain continuity and element discontinuity. \n\n");
-					throw new UnsupportedOperationException();
-				}
+				System.out.print("\nYou better not allow DOMAIN_DISCRETIZATION and BOUNDARY ELEMENTS DISCONTINUITY. \n\n");
+				throw new UnsupportedOperationException();
 			}
+
+			if (DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)	&& !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.NONE)) {
+				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+			if (DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)	&& SECOND_BIE_DOMAIN_FORMULATION.equals(SecondBIEFormulation.SR)) {
+				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and select SR as SECOND_BIE_DOMAIN_FORMULATION. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+			if (DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY) && !SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.NONE)) {
+				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY and not select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+			if (DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY) && SECOND_BIE_DOMAIN_FORMULATION.equals(SecondBIEFormulation.SR)) {
+				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY and select SR as SECOND_BIE_DOMAIN_FORMULATION. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+			if (DOMAIN_ELEMENTS_CONTINUITY.equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN) && SECOND_BIE_BOUNDARY_FORMULATION.equals(SecondBIEFormulation.NONE)) {
+				System.out.print("\n You better not IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN and select NONE as SECOND_BIE_BOUNDARY_FORMULATION. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+
+
 		}
 
 

@@ -40,6 +40,9 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -63,7 +66,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test for the BemAssembler classes.
  * Tests the results of a problem with prescribed displacement different from zero and with a domain load.
  * With the three formulations: ICPV, DCPV and SR.
- * @author Filipe Emanuel
  * @since October 2012 */
 public class BEM2DElasticTestLoadingI extends TestCase {
 
@@ -243,6 +245,14 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		eAssembler.setModel(model);
 		iAssembler.setModel(model);
+
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(4);
+
+		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(8);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(8);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsStronglySingPart(12);
 
 	}
 

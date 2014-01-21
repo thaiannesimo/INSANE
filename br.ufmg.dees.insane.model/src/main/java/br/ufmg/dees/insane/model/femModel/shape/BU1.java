@@ -37,9 +37,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for one node elements.
- * @author Filipe Emanuel 
  * @since October 2012 */
-public class BU1 extends NaturalCoordsShape implements Serializable  {
+public class BU1 extends NaturalCoordsShape implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
@@ -82,6 +81,38 @@ public class BU1 extends NaturalCoordsShape implements Serializable  {
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		return getNaturalNodalCoords();
+
+	}
+
+	/** {@inheritDoc} */
+	public Shape getSubElementShape() {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public Shape getBoundaryShape() {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb) {
+		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
+	}
+
+	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
 		return new BU1();
 	}
@@ -99,7 +130,7 @@ public class BU1 extends NaturalCoordsShape implements Serializable  {
 	/** {@inheritDoc} */
 	public int getNumberOfNodes() {
 		return 0;
-	}	
+	}
 
 	/** {@inheritDoc} */
 	public int getIntegrationOrder() {

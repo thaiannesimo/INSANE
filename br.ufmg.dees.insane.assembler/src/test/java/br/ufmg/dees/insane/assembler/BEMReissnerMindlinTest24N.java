@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -59,8 +60,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /** A test for some BemAssembler classes.
- * @author Filipe Emanuel
- * @since October 2011 */
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class BEMReissnerMindlinTest24N extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -211,6 +212,9 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		eAssembler.setModel(model);
 		eAssembler.setPrint(print);
 
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
+
 	}
 
 	/**  */
@@ -229,7 +233,7 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 
 		if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print)); }
 
-		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
+		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
 
 	}
 

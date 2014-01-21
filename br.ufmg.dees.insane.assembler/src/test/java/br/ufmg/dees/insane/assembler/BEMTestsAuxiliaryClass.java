@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /** A auxiliary test class for BemAssembler test classes.
- * @author Filipe Emanuel.
  * @since January 2012 */
 public class BEMTestsAuxiliaryClass {
 

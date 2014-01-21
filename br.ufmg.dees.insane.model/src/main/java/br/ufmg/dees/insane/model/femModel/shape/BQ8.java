@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for the SEQ8 element.
  * OBS. Nodes numbered differently from Q8.
- * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2011 */
 public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializable {
 
@@ -128,7 +127,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords() {
 
 		IMatrix temp = q8.getNaturalNodalCoords();
@@ -157,8 +156,61 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		IMatrix natCoords = new IMatrix(2, 8);
+
+		// xi1
+		natCoords.setElement(0, 0, -d1);
+		natCoords.setElement(0, 1, +d2);
+		natCoords.setElement(0, 2, +d2);
+		natCoords.setElement(0, 3, -d1);
+		natCoords.setElement(0, 4, 0.0);
+		natCoords.setElement(0, 5, +d2);
+		natCoords.setElement(0, 6, 0.0);
+		natCoords.setElement(0, 7, -d1);
+
+		// xi2
+		natCoords.setElement(1, 0, -d3);
+		natCoords.setElement(1, 1, -d3);
+		natCoords.setElement(1, 2, +d4);
+		natCoords.setElement(1, 3, +d4);
+		natCoords.setElement(1, 4, -d3);
+		natCoords.setElement(1, 5, 0.0);
+		natCoords.setElement(1, 6, +d4);
+		natCoords.setElement(1, 7, 0.0);
+
+		return natCoords;
+
+	}
+
+	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+
+		double[] ds = lb.clone();
+
+		if (n == 0) { ds[0] = 1f; ds[2] = 1f; }
+		if (n == 1) { ds[1] = 1f; ds[2] = 1f; }
+		if (n == 2) { ds[1] = 1f; ds[3] = 1f; }
+		if (n == 3) { ds[0] = 1f; ds[3] = 1f; }
+
+		if (n == 4) { ds[2] = 1f; }
+		if (n == 5) { ds[1] = 1f; }
+		if (n == 6) { ds[3] = 1f; }
+		if (n == 7) { ds[0] = 1f; }
+
+		return ds;
+
 	}
 
 	/** {@inheritDoc} */

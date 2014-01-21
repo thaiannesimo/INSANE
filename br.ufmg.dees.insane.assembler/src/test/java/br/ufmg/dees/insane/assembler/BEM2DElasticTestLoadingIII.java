@@ -64,7 +64,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test for the BemAssembler classes.
  * Tests the results of a problem with prescribed displacement different from zero and with a domain load.
  * With the three formulations: ICPV, DCPV and SR.
- * @author Filipe Emanuel
  * @since October 2012 */
 public class BEM2DElasticTestLoadingIII extends TestCase {
 

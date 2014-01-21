@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A test of the equivalence of integrations.
  * @author Rodrigo Peixoto
  * @since May 2013 */
-
 @Ignore
 public class BemTriangularCellsIntegrationTest extends TestCase {
 

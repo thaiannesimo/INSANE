@@ -65,6 +65,15 @@ public class BemNode extends Node {
 		this.setNodeValues(new HashMap<String, Object>());
 	}
 
+	/** Constructs a BemNode settings its point and initializing the map.
+	 * @param p The point of this Node.
+	 * @param l The label of this Node. */
+	public BemNode(IPoint3d p, String l) {
+		setPoint(p);
+		setLabel(l);
+		this.setNodeValues(new HashMap<String, Object>());
+	}
+
 	/** Constructs a Node and and initialize the map. */
 	public BemNode() {
 		this.setNodeValues(new HashMap<String, Object>());

@@ -114,6 +114,14 @@ public class BemExplicit extends BemAssembler {
 			model.evaluateThirdBIEUsingElasticRelationship(pd.getSecondBieKey());
 		}
 
+		// ---------------------------------------------------------------------------------------------
+		// (* Extrapolating and setting on model the internal and dual internal variable for boundary. *)
+		// (* This method is only called if the second BIE boundary formulation is equal to NONE.  *)
+
+		if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+			model.extrapolateToBoundaryNodesSecondAndThirdBIE();
+		}
+
 	}
 
 

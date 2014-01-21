@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** An abstract class representing a parametric BEM DegenTriangle used for singular integration.
- * @author Filipe Emanuel, Tatiana Ribeiro
  * @since July 2012 */
 public class BemAuxiliaryShapePolarTriangle {
 

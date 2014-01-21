@@ -32,7 +32,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** A class representing a shape function for the SEH8 element.
- * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
 public class BH8 extends H8 implements SubElementable, Serializable  {
 
@@ -44,8 +43,26 @@ public class BH8 extends H8 implements SubElementable, Serializable  {
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		return getNaturalNodalCoords();
+
+	}
+
+	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BH8();
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+
+		double[] ds = lb.clone();
+
+		// to do (used for discontinuous element singular integration.)
+
+		return ds;
+
 	}
 
 	/** {@inheritDoc} */

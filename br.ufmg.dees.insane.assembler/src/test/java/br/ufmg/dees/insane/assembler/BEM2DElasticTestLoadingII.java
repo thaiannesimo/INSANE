@@ -66,7 +66,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test for some BemAssembler classes.
  * Tests the results of a problem with multiple domain loads which are specified using varied shapes.
  * With the three formulations: ICPV, DCPV and SR.
- * @author Filipe Emanuel
  * @since October 2012 */
 public class BEM2DElasticTestLoadingII extends TestCase {
 
@@ -335,22 +334,22 @@ public class BEM2DElasticTestLoadingII extends TestCase {
 
 		IVector v = new IVector(16);
 
-		v.setElement(0, 57.6227786855385);
-		v.setElement(1, -0.160796511523495);
-		v.setElement(2, -27.0719869207131);
-		v.setElement(3, 7.38661679975507E-15);
-		v.setElement(4, 57.6227786855412);
-		v.setElement(5, 0.160796511523496);
-		v.setElement(6, 0.197486974596974);
-		v.setElement(7, -0.181647006455839);
-		v.setElement(8, 3.04135647015241);
-		v.setElement(9, 1.2437888262394);
-		v.setElement(10, 1.90053553202633);
-		v.setElement(11, -1.41045702747712E-14);
-		v.setElement(12, 3.04135647015241);
-		v.setElement(13, -1.24378882623943);
-		v.setElement(14, 0.197486974596985);
-		v.setElement(15, 0.181647006455828);
+		v.setElement(0, 57.63854090452274);
+		v.setElement(1, -0.1608865716714463);
+		v.setElement(2, -27.10642001602131);
+		v.setElement(3, 5.761561125203076E-14);
+		v.setElement(4, 57.638540904516596);
+		v.setElement(5, 0.16088657167144962);
+		v.setElement(6, 0.19757588974810622);
+		v.setElement(7, -0.1818806720972311);
+		v.setElement(8, 3.043023379625476);
+		v.setElement(9, 1.2457506080913459);
+		v.setElement(10, 1.8972557776036283);
+		v.setElement(11, 8.489355918196732E-14);
+		v.setElement(12, 3.0430233796253656);
+		v.setElement(13, -1.2457506080911702);
+		v.setElement(14, 0.19757588974807241);
+		v.setElement(15, 0.18188067209726533);
 
 		return v;
 

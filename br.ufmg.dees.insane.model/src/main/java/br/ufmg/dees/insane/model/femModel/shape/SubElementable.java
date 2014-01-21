@@ -27,8 +27,9 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.util.ArrayList;
 
-/** An interface for elements that can be divided in subelements and boundaries.
- * @author Filipe Emanuel */
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+/** An interface for elements that can be divided in subelements and boundaries. */
 public interface SubElementable {
 
 	/** Get the shape of the sub-element of a given element.
@@ -50,5 +51,16 @@ public interface SubElementable {
 	 * @param lb The shift parameter.
 	 * @return Array with the nodes numbers. */
 	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb);
+
+	/** Get an IMatrix containing nodal coordinates of this shape in natural system. This method consider the lambda parameters of discontinuous elements.
+	 * @param lb The shift parameter.
+	 * @return An IMatrix. */
+	public IMatrix getNaturalNodalCoords(double[] lb);
+
+	/** Get an double array containing nodal natural coordinates specifically used during weakly and strongly singular integration procedures.
+	 * @param n The reference incidence.
+	 * @param lb The shift parameter.
+	 * @return A double array. */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb);
 
 }

@@ -62,13 +62,11 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /** A class representing a BEM elements (Domain or boundary).
- * @author Filipe Emanuel
  * @since April 2012 */
 public class BemElement extends ParametricElement {
 
@@ -147,57 +145,47 @@ public class BemElement extends ParametricElement {
 
 	// --------------------------------------------------------------------
 
-	/** Init for a internal elements. */
+	/** Sets the prescribed element conditions (tractions and initial domain fields) on the elements ElmentNodes map.
+	 * If discontinuous elements are used, that is, a lambda parameter different from 1, the adequate value is evaluated for the discontinuous node position. */
 	public void setElementPrescribedConditionsOnMapElementNodesMap() {
 
 		if (isActive()) {
 
-			if (!isInternal()) {
+			if (this.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 
-				for (int i = 0; i < getIncidence().size(); i++) {
+				@SuppressWarnings("unchecked")
+				ElementLoad eload = ((ArrayList<ElementLoad>) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
 
-					ElementNode elmnode = getIncidence().get(i);
-					BemNode node = (BemNode) elmnode.getNode();
+				assert (getIncidence().size() == eload.getPointLoadsList().size());
 
-					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				double[][] definedNodalValues = new double[eload.getPointLoadsList().size()][eload.getPointLoadsList().get(0).getSize()];
 
-						if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
-
-							double dt = 0;
-
-							if (this.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
-								@SuppressWarnings("unchecked")
-								ElementLoad eload = ((ArrayList<ElementLoad>) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
-								PointLoad pload = eload.getPointLoadsList().get(i);
-								dt = pload.getLoad(j);
-							}
-
-							elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
-
-						}
+				for (int i = 0; i < definedNodalValues.length; i++) {
+					for (int j = 0; j < definedNodalValues[0].length; j++) {
+						definedNodalValues[i][j] = eload.getPointLoadsList().get(i).getLoad(j);
 					}
 				}
-			}
 
-			if (isInternal()) {
+				double[][] nodesNaturalCoords = ((SubElementable) getShape()).getNaturalNodalCoords(getShiftLambda()).transpose3().getMatrix();
 
-				for (int i = 0; i < getIncidence().size(); i++) {
+				double[][] evaluatedNodalValues = new double[definedNodalValues.length][definedNodalValues[0].length];
 
-					ElementNode elmnode = getIncidence().get(i);
+				for (int i = 0; i < evaluatedNodalValues.length; i++) {
+					evaluatedNodalValues[i] = getElementFieldApproximatedPointValue(nodesNaturalCoords[i], definedNodalValues, null);
+				}
 
-					elmnode.getElementNodeValues().put(fieldLabel, new DoublePointValues());
+				for (int i = 0; i < evaluatedNodalValues.length; i++) {
+					for (int j = 0; j < evaluatedNodalValues[0].length; j++) {
 
-					if (this.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
-
-						@SuppressWarnings("unchecked")
-						ElementLoad eload = ((ArrayList<ElementLoad>) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
-						PointLoad pload = eload.getPointLoadsList().get(i);
-
-						for (int j = 0; j < pload.getSize(); j++) {
-							elmnode.getElementNodeValues(fieldLabel).addPointValue(pload.getLoad(j));
+						if (isInternal()) {
+							getIncidence().get(i).getElementNodeValues(fieldLabel).setPointValueAsDouble(j, evaluatedNodalValues[i][j]);
+						} else {
+							getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, evaluatedNodalValues[i][j]);
 						}
+
 					}
 				}
+
 			}
 		}
 	}
@@ -223,6 +211,31 @@ public class BemElement extends ParametricElement {
 
 	}
 
+	/** Evaluates and return the approximate value of a field at a given point. The field is defined by its nodal values. The point is defined in natural coordinates.
+	 * @param pointNaturalCoords The natural coordinates which defines the point to be approximated the field.
+	 * @param nodalFieldValues The field nodal values. Each line is an incidence. Each column is a nodal value component. If the field is an scalar quantity, then only one column.
+	 * @param lb The discontinuous shift parameters.
+	 * @return The element node internal element field. */
+	public double[] getElementFieldApproximatedPointValue(double[] pointNaturalCoords, double[][] nodalFieldValues, double[] lb) {
+
+		IVector vecN = getShape().getShapeFunction(pointNaturalCoords, null);
+
+		if (lb != null) { vecN = getShape().getShapeFunction(pointNaturalCoords, null, lb); }
+
+		double[] var = new double[nodalFieldValues[0].length];
+
+		assert (nodalFieldValues.length == vecN.getSize());
+
+		for (int i = 0; i < nodalFieldValues.length; i++) {
+			for (int j = 0; j < nodalFieldValues[0].length; j++) {
+				var[j] += vecN.getElement(i) * nodalFieldValues[i][j];
+			}
+		}
+
+		return var;
+
+	}
+
 	// --------------------------------------------------------------------
 
 	@Override
@@ -235,11 +248,11 @@ public class BemElement extends ParametricElement {
 
 				int nSize = getAnalysisModel().getDOFLabels().getSize();
 				for (int n = 0; n < getIncidence().size(); n++) {
-					DoublePointValues dualVar = new DoublePointValues();
 					IntPointValues equations = new IntPointValues();
+					DoublePointValues dualVar = new DoublePointValues();
 					for (int k = 0; k < nSize; k++) {
-						dualVar.addPointValue(0.0);
 						equations.addPointValue(0);
+						dualVar.addPointValue(0.0);
 					}
 					getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 					getIncidence().get(n).getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);
@@ -258,8 +271,13 @@ public class BemElement extends ParametricElement {
 						equations.addPointValue(0);
 						divEquations.addPointValue(0);
 					}
+					DoublePointValues fieldVar = new DoublePointValues();
+					for (int i = 0; i < getNumberOfEquationsForInternalElementNodes(); i++) {
+						fieldVar.addPointValue(0.0);
+					}
 					getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 					getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);
+					getIncidence().get(n).getElementNodeValues().put(fieldLabel, fieldVar);
 				}
 			}
 		}
@@ -500,13 +518,6 @@ public class BemElement extends ParametricElement {
 		throw new UnsupportedOperationException("Undefined free term fundamental solution for the second BIE.");
 	}
 
-	/** Check if the element contains the given node.
-	 * @param n A node.
-	 * @return A boolean. */
-	public boolean checkIfSingular(BemNode n) {
-		return this.coincidesWithAnIncidence(n);
-	}
-
 	/** Gets the number of equations per node for the current field.
 	 * @return The number of equations per node for the current field. */
 	public int getNumberOfEquationsForInternalElementNodes() {
@@ -604,29 +615,13 @@ public class BemElement extends ParametricElement {
 
 		int iDim = getShape().getNumberOfNaturalCoords();
 
-		//System.out.println("\n\n" + node.getLabel() + "-" + this.getLabel());
 		double[] naturalGaussCoords = new double[iDim];
 		IPoint3d cartesianGaussPoint = new IPoint3d(this.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 		double dR1 = node.getPoint().distance(cartesianGaussPoint);
 		IVector dL = getElementLength();
 
-		int ratio = 0;
-
-		for (int i = 0; i < dL.getSize(); i++) {
-			double aux = (dR1 - dL.getElement(i) / 2) / dL.getElement(i);
-			if (aux > 4.0) {
-				ratio++;
-			}
-		}
-
-		if (ratio == dL.getSize()) {
-			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.NOT.needed");
-			return (dR1 - dL.getElement(0) / 2);
-		} else {
-			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.needed");
-			return 0.0;
-		}
+		return (dR1 / dL.norm());
 
 	}
 
@@ -1112,18 +1107,64 @@ public class BemElement extends ParametricElement {
 
 	}
 
+	/** Returns the internal variable values at the point defined by the given natural coordinates.
+	 * @param pointNaturalCoords The point natural coordinates.
+	 * @return A vector. */
+	public IVector getExtrapolatedInternalVariable(double[] pointNaturalCoords) {
 
+		IVector vecN = getShape().getShapeFunction(pointNaturalCoords, null, this.getShiftLambda());
+		IVector var = new IVector(getAnalysisModel().getNumberOfInternalVariables());
+
+		for (int i = 0; i < getIncidence().size(); i++) {
+			IVector nodalVar = ((IVector) ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+
+			for (int j = 0; j < var.getSize(); j++) {
+				var.addElement(j, vecN.getElement(i) * nodalVar.getElement(j));
+			}
+		}
+
+		return var;
+
+	}
+
+	/** Returns the dual internal variable values at the point defined by the given natural coordinates.
+	 * @param pointNaturalCoords The point natural coordinates.
+	 * @return A vector. */
+	public IVector getExtrapolatedDualInternalVariable(double[] pointNaturalCoords) {
+
+		IVector vecN = getShape().getShapeFunction(pointNaturalCoords, null, this.getShiftLambda());
+		IVector var = new IVector(getAnalysisModel().getNumberOfDualInternalVariables());
+
+		for (int i = 0; i < getIncidence().size(); i++) {
+			IVector nodalVar = ((IVector) ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+
+			for (int j = 0; j < var.getSize(); j++) {
+				var.addElement(j, vecN.getElement(i) * nodalVar.getElement(j));
+			}
+		}
+
+		return var;
+
+	}
 
 	/** Instantiate an array of elements corresponding to the outer boundaries of this element.
-	 * @param n The reference incidence.
+	 * @param cp The reference incidence.
 	 * @return An array list of elements. */
-	public ArrayList<BemElement> instanciateOuterElementBoundaries(int n) {
+	public ArrayList<BemElement> instanciateOuterElementBoundaries(BemNode cp) {
 
 		assert (getShape() instanceof SubElementable);
 
+		int iSingularNode = this.coincidesWithWhichIncidenceOrBoundaryPoint(cp);
+
 		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();
 
-		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getOuterBoundaryNodesNaturalCoordinates(n + 1, this.getShiftLambda());
+		double[] lambdas = this.getShiftLambda().clone();
+
+		if (coincidesWithAnElementBoundaryPoint(cp)) {
+			lambdas = ((SubElementable) getShape()).getNaturalCoordsArrayToMakeSubElements(iSingularNode, this.getShiftLambda());
+		}
+
+		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getOuterBoundaryNodesNaturalCoordinates(iSingularNode + 1, lambdas);
 		ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
 		while (elIterator.hasNext()) {
 
@@ -1132,7 +1173,7 @@ public class BemElement extends ParametricElement {
 			be.setShape(((SubElementable) getShape()).getBoundaryShape());
 
 			for (int i = 0; i < elmNaturalCoords.length; i++) {
-				be.addNode(new Node(new IPoint3d(getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray())));
+				be.addNode(new BemNode(new IPoint3d(getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray()), "-"));
 			}
 
 			be.setAnalysisModel(getAnalysisModel());
@@ -1150,19 +1191,16 @@ public class BemElement extends ParametricElement {
 	 * @return An array list of sub-elements. */
 	public ArrayList<BemElement> instanciateSubElements(BemNode cp) {
 
-		int iSingularNode = this.coincidesWithWhichIncidence(cp);
-
 		assert (getShape() instanceof SubElementable);
+
+		int iSingularNode = this.coincidesWithWhichIncidenceOrBoundaryPoint(cp);
 
 		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
 
-		double[] lambdas = this.getShiftLambda();
+		double[] lambdas = this.getShiftLambda().clone();
 
 		if (coincidesWithAnElementBoundaryPoint(cp)) {
-			lambdas = new double[lambdas.length];
-			for (int i = 0; i < lambdas.length; i++) {
-				lambdas[i] = 1.0;
-			}
+			lambdas = ((SubElementable) getShape()).getNaturalCoordsArrayToMakeSubElements(iSingularNode, this.getShiftLambda());
 		}
 
 		ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinates(iSingularNode + 1, lambdas);
@@ -1174,10 +1212,9 @@ public class BemElement extends ParametricElement {
 			be.setShape(((SubElementable) getShape()).getSubElementShape());
 
 			for (int i = 0; i < elmNaturalCoords.length; i++) {
-				be.addNode(new Node(new IPoint3d(elmNaturalCoords[i])));
+				be.addNode(new BemNode(new IPoint3d(elmNaturalCoords[i]), "-"));
 			}
 
-			//be.setInternal(isInternal());
 			be.setAnalysisModel(getAnalysisModel());
 
 			eSubElements.add(be);
@@ -1186,6 +1223,148 @@ public class BemElement extends ParametricElement {
 
 		return eSubElements;
 
+	}
+
+	/** Check if the given node coordinates coincides exactly with one of this element incidences'.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean containNodeAsIncidence(BemNode n) {
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.equals(this.getIncidence().get(i).getNode())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Check if the given node coordinates coincides with one of this element incidences or boundary points.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincidesWithAnElementIncidenceOrBoundaryPoint(BemNode n) {
+
+		if (coincidesWithAnElementIncidence(n)) { return true;	}
+		if (coincidesWithAnElementBoundaryPoint(n)) { return true; }
+
+		return false;
+
+	}
+
+	/** Check if the given node coordinates coincides with one of this element incidences.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincidesWithAnElementIncidence(BemNode n) {
+
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) { return true; }
+		}
+		return false;
+
+	}
+
+	/** Check if the given node coordinates coincides with one of this element boundary points.
+	 * @param n A node.
+	 * @return A boolean. */
+	public boolean coincidesWithAnElementBoundaryPoint(BemNode n) {
+
+		IPoint3d[] bpoints = getElementsBoundaryPointsList();
+		for (int i = 0; i < bpoints.length; i++) {
+			if (new BemNode(bpoints[i]).coincides(n)) { return true; }
+		}
+		return false;
+	}
+
+	/** Get the incidence or boundary point position of the given node.
+	 * @param n A node.
+	 * @return An int. */
+	public int coincidesWithWhichIncidenceOrBoundaryPoint(BemNode n) {
+
+		if (coincidesWithAnElementIncidence(n)) { return coincidesWithWhichIncidence(n); }
+		if (coincidesWithAnElementBoundaryPoint(n)) { return coincidesWithWhichBoundaryPoint(n); }
+		throw new UnsupportedOperationException();
+
+	}
+
+	/** Get the incidence position of the given node.
+	 * @param n A node.
+	 * @return An int. */
+	public int coincidesWithWhichIncidence(BemNode n) {
+
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) { return i; }
+		}
+		throw new UnsupportedOperationException();
+
+	}
+
+	/** Get the boundary point position of the given node.
+	 * @param n A node.
+	 * @return An int. */
+	public int coincidesWithWhichBoundaryPoint(BemNode n) {
+
+		IPoint3d[] bpoints = getElementsBoundaryPointsList();
+		for (int i = 0; i < bpoints.length; i++) {
+			if (new BemNode(bpoints[i]).coincides(n)) { return i; }
+		}
+		throw new UnsupportedOperationException();
+
+	}
+
+	/** Get an array of points related with the nodes at the boundary of the element.
+	 * For continuous elements, these points are the same as the element's nodes (incidences).
+	 * For discontinuous elements, these points are the original nodes (before "internalization") which can be different from the incidences.
+	 * @return An array of points. */
+	public IPoint3d[] getElementsBoundaryPointsList() {
+
+		IPoint3d[] bPoints = new IPoint3d[getIncidence().size()];
+
+		double[] lb = getShiftLambda();
+		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
+		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
+
+		for (int i = 0; i < getIncidence().size(); i++) {
+
+			double[] coords = new double[getAnalysisModel().getDominion()];
+			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
+
+				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
+				IVector n = getShape().getShapeFunction(g, null, lb);
+				IVector coord = incidencesCoords.getColumn(j);
+
+				coords[j] = n.dot(coord);
+
+			}
+
+			bPoints[i] = new IPoint3d(coords);
+		}
+
+		return bPoints;
+	}
+
+	/** Get a matrix which lines are points located at the boundary of the element.
+	 * For continuous elements, these points are the element's nodes (incidences).
+	 * For discontinuous elements, these points are the original nodes, before "internalization".
+	 * @return A IMatrix. */
+	public IMatrix getElementsBoundaryPoints() {
+
+		IMatrix bPoints = new IMatrix(getIncidence().size(), getAnalysisModel().getDominion());
+
+		double[] lb = getShiftLambda();
+		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
+		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
+
+		for (int i = 0; i < getIncidence().size(); i++) {
+			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
+
+				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
+				IVector n = getShape().getShapeFunction(g, null, lb);
+				IVector coord = incidencesCoords.getColumn(j);
+
+				bPoints.setElement(i, j, n.dot(coord));
+
+			}
+		}
+
+		return bPoints;
 	}
 
 	@Override
@@ -1246,128 +1425,6 @@ public class BemElement extends ParametricElement {
 		return s;
 	}
 
-
-	/** Check if the given node coordinates coincides exactly with one of this element incidences'.
-	 * @param n A node.
-	 * @return A boolean. */
-	public boolean containNodeAsIncidence(BemNode n) {
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			if (n.equals(this.getIncidence().get(i).getNode())) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/** Check if the given node coordinates coincides with one of this element incidences'.
-	 * @param n A node.
-	 * @return A boolean. */
-	public boolean coincidesWithAnIncidence(BemNode n) {
-
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
-				return true;
-			}
-		}
-
-		return coincidesWithAnElementBoundaryPoint(n);
-
-	}
-
-	/** Check if the given node coordinates coincides with one of this element incidences'.
-	 * @param n A node.
-	 * @return A boolean. */
-	public boolean coincidesWithAnElementBoundaryPoint(BemNode n) {
-
-		IPoint3d[] bpoints = getElementsBoundaryPointsList();
-		for (int i = 0; i < bpoints.length; i++) {
-			if (new BemNode(bpoints[i]).coincides(n)) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
-	/** Get the incidence position of the given node.
-	 * @param n A node.
-	 * @return An int. */
-	public int coincidesWithWhichIncidence(BemNode n) {
-
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) {
-				return i;
-			}
-		}
-
-		IPoint3d[] bpoints = getElementsBoundaryPointsList();
-		for (int i = 0; i < bpoints.length; i++) {
-			if (new BemNode(bpoints[i]).coincides(n)) {
-				return i;
-			}
-		}
-
-		throw new UnsupportedOperationException();
-
-	}
-
-	/** Get a matrix which lines are points located at the boundary of the element.
-	 * For continuous elements, these points are the element's nodes (incidences).
-	 * For discontinuous elements, these points are the original nodes, before "internalization".
-	 * @return A IMatrix. */
-	public IPoint3d[] getElementsBoundaryPointsList() {
-
-		IPoint3d[] bPoints = new IPoint3d[getIncidence().size()];
-
-		double[] lb = getShiftLambda();
-		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
-		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
-
-		for (int i = 0; i < getIncidence().size(); i++) {
-
-			double[] coords = new double[getAnalysisModel().getDominion()];
-			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
-
-				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
-				IVector n = getShape().getShapeFunction(g, null, lb);
-				IVector coord = incidencesCoords.getColumn(j);
-
-				coords[j] = n.dot(coord);
-
-			}
-
-			bPoints[i] = new IPoint3d(coords);
-		}
-
-		return bPoints;
-	}
-
-	/** Get a matrix which lines are points located at the boundary of the element.
-	 * For continuous elements, these points are the element's nodes (incidences).
-	 * For discontinuous elements, these points are the original nodes, before "internalization".
-	 * @return A IMatrix. */
-	public IMatrix getElementsBoundaryPoints() {
-
-		IMatrix bPoints = new IMatrix(getIncidence().size(), getAnalysisModel().getDominion());
-
-		double[] lb = getShiftLambda();
-		IMatrix bPointsNaturalCoords = getShape().getNaturalNodalCoords();
-		IMatrix incidencesCoords = getCartesianNodalCoordsMatrix();
-
-		for (int i = 0; i < getIncidence().size(); i++) {
-			for (int j = 0; j < getAnalysisModel().getDominion(); j++) {
-
-				double[] g = bPointsNaturalCoords.getColumn(i).toDoubleArray();
-				IVector n = getShape().getShapeFunction(g, null, lb);
-				IVector coord = incidencesCoords.getColumn(j);
-
-				bPoints.setElement(i, j, n.dot(coord));
-
-			}
-		}
-
-		return bPoints;
-	}
 
 	@Override
 	public void addDegeneration(Degeneration dg) {

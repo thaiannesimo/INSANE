@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a shape function for the SEQ4 element.
- * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
 public class BQ4 extends Q4 implements SubElementable, Serializable  {
 
@@ -114,8 +113,48 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getNaturalNodalCoords(double[] lb) {
+
+		double d1 = lb[0];
+		double d2 = lb[1];
+		double d3 = lb[2];
+		double d4 = lb[3];
+
+		IMatrix natCoords = new IMatrix(2, 4);
+
+		// xi1
+		natCoords.setElement(0, 0, -d1);
+		natCoords.setElement(0, 1, +d2);
+		natCoords.setElement(0, 2, +d2);
+		natCoords.setElement(0, 3, -d1);
+
+		// xi2
+		natCoords.setElement(1, 0, -d3);
+		natCoords.setElement(1, 1, -d3);
+		natCoords.setElement(1, 2, +d4);
+		natCoords.setElement(1, 3, +d4);
+
+		return natCoords;
+
+	}
+
+	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
 		return new BQ4();
+	}
+
+	/** {@inheritDoc} */
+	public double[] getNaturalCoordsArrayToMakeSubElements(int n, double[] lb) {
+
+		double[] ds = lb.clone();
+
+		if (n == 0) { ds[0] = 1f; ds[2] = 1f; }
+		if (n == 1) { ds[1] = 1f; ds[2] = 1f; }
+		if (n == 2) { ds[1] = 1f; ds[3] = 1f; }
+		if (n == 3) { ds[0] = 1f; ds[3] = 1f; }
+
+		return ds;
+
 	}
 
 	/** {@inheritDoc} */
