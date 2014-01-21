@@ -49,10 +49,12 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BH20;
 import br.ufmg.dees.insane.model.femModel.shape.BH8;
+import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
+import br.ufmg.dees.insane.model.femModel.shape.BT1;
 import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.BU1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -624,6 +626,93 @@ public class BemElement extends ParametricElement {
 		return (dR1 / dL.norm());
 
 	}
+	
+	/** Get the number of non-internal element's incidences.
+	 * @return An int nbi. */
+	public int getNumberOfBoundaryIncidences() {
+		
+		int nbi = 0;
+		
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) { nbi++;}
+		}
+		
+		return nbi;
+	}
+	
+		/** Evaluate the mean value of element's sides length.
+	 * @return The mean value of element's sides length.
+	 */
+	public double getElementMeanLengthOfSides() {
+		
+		IPoint3d[] bPoints = getElementsBoundaryPointsList();
+
+		if (getShape() instanceof BU1) {
+			
+			return 0.0;
+			
+		} else if (getShape() instanceof BL2 || getShape() instanceof BL1) {
+			
+			return bPoints[0].distance(bPoints[1]);
+		
+		} else if (getShape() instanceof BL3) {
+			
+			return bPoints[0].distance(bPoints[2]) + bPoints[1].distance(bPoints[2]);
+			
+		} else if (getShape() instanceof BQ4) {
+			
+			double l1 = bPoints[0].distance(bPoints[1]);
+			double l2 = bPoints[1].distance(bPoints[2]);
+			double l3 = bPoints[2].distance(bPoints[3]);
+			double l4 = bPoints[3].distance(bPoints[0]);
+			return (l1 + l2 + l3 + l4) / 4.0;
+			
+		} else if (getShape() instanceof BQ8) {
+			
+			double l1 = bPoints[0].distance(bPoints[4]) + bPoints[1].distance(bPoints[4]);
+			double l2 = bPoints[1].distance(bPoints[5]) + bPoints[2].distance(bPoints[5]);
+			double l3 = bPoints[2].distance(bPoints[6]) + bPoints[3].distance(bPoints[6]);
+			double l4 = bPoints[3].distance(bPoints[7]) + bPoints[0].distance(bPoints[7]);
+			return (l1 + l2 + l3 + l4) / 4.0;
+			
+		} else if (getShape() instanceof BT3 || getShape() instanceof BT1) {
+			
+			double l1 = bPoints[0].distance(bPoints[1]);
+			double l2 = bPoints[0].distance(bPoints[2]);
+			double l3 = bPoints[1].distance(bPoints[2]);
+			return (l1 + l2 + l3) / 3.0;
+
+//			double l1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
+//			double l2 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+//			double l3 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+//			return (l1 + l2 + l3) / 3.0;
+
+		} else { return 0.0; }
+
+	}
+	
+	/** Get the less distance from a given point to the element's incidences and element's boundary poins.
+	 * @param An IPoint3d p. 
+	 * @return A double dR. */
+	public double getLessDistanceToAnIncidenceOrBoundaryPoint(IPoint3d p) {
+		
+		double dR = p.distance(this.getIncidence().get(0));
+		for (int i = 1; i < this.getIncidence().size(); i++) {
+			if (dR > p.distance(this.getIncidence().get(i))) {
+				dR = p.distance(this.getIncidence().get(i));
+			}
+		}
+		
+		IPoint3d[] bPoints = getElementsBoundaryPointsList();
+		for (int i = 0; i < bPoints.length; i++) {
+			if (dR > p.distance(bPoints[i])) {
+				dR = p.distance(bPoints[i]);
+			}
+		}
+		
+		
+		return dR;
+	}
 
 	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
 	 * @param point the given natural coords.
@@ -877,22 +966,6 @@ public class BemElement extends ParametricElement {
 		}
 
 		return vTractions;
-
-	}
-
-	/** Evaluate the mean value of element's sides length.
-	 * @return The mean value of element's sides length.
-	 */
-	public double getElementMeanLengthOfSides() {
-
-		if (getShape() instanceof T3) {
-
-			double l1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
-			double l2 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
-			double l3 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
-			return (l1 + l2 + l3) / 3.0;
-
-		} else { return 0.0; }
 
 	}
 

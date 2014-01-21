@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
 import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -67,7 +68,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
 	private BemExplicit assembler = new BemExplicit();
-	private FundamentalSolution fs = new Kelvin3D();
+	private FundamentalSolution fs = new Kelvin3D(); 
 	private AnalysisModel am = new BemSolidElasticity();
 
 	private LoadCase loadCase = new LoadCase();
@@ -196,6 +197,8 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 		assembler.setModel(model);
 		assembler.setPrint(print);
+		
+		BemRegularIntegrator.setSubdivisionFactor(0);
 
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);

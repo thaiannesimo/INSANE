@@ -246,7 +246,7 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		eAssembler.setModel(model);
 		iAssembler.setModel(model);
 
-		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12); 
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(4);
 

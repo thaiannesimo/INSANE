@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /** A test for some BemAssembler classes.
  * @author Adimar Fernandes Maia.
- * @since September 2012. */
+ * @since September 2012. */ 
 public class BEMReissnerMindlinTest24N extends TestCase {
 
 	private BemModel model = new BemModel();

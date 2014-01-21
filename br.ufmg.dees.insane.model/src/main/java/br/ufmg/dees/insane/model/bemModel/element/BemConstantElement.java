@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BT1;
 import br.ufmg.dees.insane.model.femModel.shape.BT3;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -61,21 +60,18 @@ public class BemConstantElement extends BemElement {
 
 	}
 
-	/** Check if singular.
-	 * @param n A BemNode.
-	 * @return A boolean */
+	/** */
 	public boolean checkIfSingular(BemNode n) {
 
-		if (this.coincidesWithAnElementIncidenceOrBoundaryPoint(n)) { return true; }
+		if (this.coincidesWithAnElementIncidence(n)) { return true; }
 
-		HashMap<String, IPoint3d> limitPoints = getLimitPoints();
+		IPoint3d[] limitPoints = getElementsBoundaryPointsList();
 
-		for (Iterator<String> points = limitPoints.keySet().iterator(); points.hasNext();) {
+		for (int i = 0; i < limitPoints.length; i++) {
 
-			String pointKey = points.next();
-			IPoint3d p = limitPoints.get(pointKey);
-			//double l = this.getElementLength().getElement(0);
-			//if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
+			IPoint3d p = limitPoints[i];
+//			double l = this.getElementLength().getElement(0);
+//			if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
 			if (p.distance(n.getPoint()) == 0.0) { return true; }
 
 		}
@@ -103,7 +99,7 @@ public class BemConstantElement extends BemElement {
 		return limitPoints;
 
 	}
-
+	
 	@Override
 	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
 		if (this.getIncidence().size() == 1) {
@@ -184,7 +180,7 @@ public class BemConstantElement extends BemElement {
 		}
 
 		n.setPoint(new IPoint3d(nodeCoords));
-
+		
 		// (* TEMPORARY CODE:
 
 		if (!(getShape() instanceof BL1)) {
@@ -202,10 +198,10 @@ public class BemConstantElement extends BemElement {
 				bpvN.addPointValue(true);
 			} else {
 				bpvN.addPointValue(false);
-			}
+			}		
 			n.setNodeValues(Node.RESTRAINTS, bpv1);
 		}
-
+		
 		// *)
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
@@ -221,7 +217,7 @@ public class BemConstantElement extends BemElement {
 
 	}
 
-	/** RMethod to return internal nodes with no more elements.
+	/** Method to return internal nodes with no more elements.
 	 * @param model A BemModel. */
 	public void removeInternalNodesWithNoMoreElement(BemModel model) {
 
@@ -297,27 +293,33 @@ public class BemConstantElement extends BemElement {
 			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined.\n\n");
 
 		}
-
+		
 	}
-
+	
 	@Override
-	public double getElementMeanLengthOfSides() {
+	public IPoint3d[] getElementsBoundaryPointsList() {
+		
+		IMatrix mLimitPoints = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
+		IPoint3d[] bPoints = new IPoint3d[mLimitPoints.getNumRow()];
 
-		if (getShape() instanceof T3) {
-
-			HashMap<String, IPoint3d> limitPoints = getLimitPoints();
-
-			IPoint3d p0 = limitPoints.get("p0");
-			IPoint3d p1 = limitPoints.get("p1");
-			IPoint3d p2 = limitPoints.get("p2");
-
-			double l1 = p0.distance(p1);
-			double l2 = p1.distance(p2);
-			double l3 = p0.distance(p2);
-			return (l1 + l2 + l3) / 3.0;
-
-		} else { return 0.0; }
-
+		for (int i = 0; i < mLimitPoints.getNumRow(); i++) {
+			IPoint3d p = new IPoint3d();
+			p.setX(mLimitPoints.getElement(i, 0));
+			p.setY(mLimitPoints.getElement(i, 1));
+			if (mLimitPoints.getNumCol() > 2) { p.setZ(mLimitPoints.getElement(i, 2)); }
+			bPoints[i] = p;
+		}
+		
+		return bPoints;
+	}
+	
+	@Override
+	public IMatrix getElementsBoundaryPoints() {
+		
+		IMatrix cN = getCartesianNodalCoordsMatrix();		
+		IMatrix bPoints = new IMatrix (cN);
+		return bPoints;
+		
 	}
 
 }

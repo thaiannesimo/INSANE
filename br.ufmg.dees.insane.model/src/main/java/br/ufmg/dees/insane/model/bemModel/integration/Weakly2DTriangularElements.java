@@ -56,7 +56,7 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-		IntegrationPoint.fillArrayWithIntegrationPoints(1, 20, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 25, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		Shape shape = e.getShape();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
@@ -156,12 +156,15 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 					
 					IMatrix kernel = fs.getKernel(key, lcp, getAuxiliarPointForFSEvaluation(ri, lcp), vNormal2, materialvalues);
 					kernel.scale(lcp.distance(getAuxiliarPointForFSEvaluation(ri, lcp)));
+					
+					int pos = 0;
 
-					for (int k = 0; k < iNodesPerElem; k++) {
+					for (int k = 0; k < 3; k++) {
 						
 						double shf = (0.5 * a.getElement(k) * cip.getX()) + (0.5 * b.getElement(k) * cip.getY()) + c.getElement(k);
 						IMatrix scaledKernel = kernel.scale2(shf * drdn * jac * gaussWeight);
-						coefficients.add(scaledKernel, 0, numCol * k);
+						coefficients.add(scaledKernel, 0, numCol * pos);
+						if (!(iNodesPerElem == 1)) { pos++; }
 
 					}
 				}
@@ -224,7 +227,7 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 		double d1 = cp.distance(p1);
 		double d2 = cp.distance(p2);
 		int m = 1 + (int) ((2.0 * edgeLength) / (d1 + d2));
-		m = 1;
+//		m = 10;
 		
 		IPoint3d[] subEdgesLimits = new IPoint3d[m + 1];
 		subEdgesLimits[0] = p1;

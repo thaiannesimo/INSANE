@@ -101,11 +101,11 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		
 		int nse = getNumberOfSubElements(e, cp);
 			
-		ListIterator<IMatrix> naturalCoordsTranfMatrices = ((BT3) shape).getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
+		ListIterator<IMatrix> naturalCoordsTransfMatrices = ((BT3) shape).getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
 		
-		while (naturalCoordsTranfMatrices.hasNext()) {
+		while (naturalCoordsTransfMatrices.hasNext()) {
 
-			IMatrix mNaturalCoordsTransf = naturalCoordsTranfMatrices.next();
+			IMatrix mNaturalCoordsTransf = naturalCoordsTransfMatrices.next();
 
 			for (int i = 0; i < gaussPoints.size(); i++) {
 
@@ -146,27 +146,40 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 	public static int getNumberOfSubElements(BemElement be, BemNode cp) {
 
 		double dL = be.getElementMeanLengthOfSides();
-		IPoint3d elementCentroid = be.getElementCentroid();
-		double dR = cp.getPoint().distance(elementCentroid);
+//		IPoint3d elementCentroid = be.getElementCentroid();
+//		double dR = cp.getPoint().distance(elementCentroid);
+		double dR = be.getLessDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
 
-		if (dR <= 5.0 * dL) {
+		if (dR <= 0.1 * dL) {
+			// 100 Subelements
+			return 10;
+		} else if (dR <= 1.0 * dL) {
+			// 81 Subelements
+			return 9;
+		} else if (dR <= 2.0 * dL) {
+			// 64 Subelements
+			return 8;
+		} else if (dR <= 5.0 * dL) {
 			// 49 Subelements
 			return 7;
 		} else if (dR <= 10.0 * dL) {
 			// 36 Subelements
 			return 6;
-		} else if (dR <= 20.0 * dL) {
+		} else if (dR <= 20.0 * dL){
 			// 25 Subelements
 			return 5;
-		} else if (dR <= 50.0 * dL) {
+		} else if (dR <= 50.0 * dL){
 			// 16 Subelements
 			return 4;
-		} else if (dR <= 100.0 * dL) {
+		} else if (dR <= 100.0 * dL){
 			// 9 Subelements
 			return 3;
-		} else {
+		} else if (dR <= 150.0 * dL){
 			// 4 Subelements
 			return 2;
+		} else {
+			// no Subelements
+			return 1;
 		}
 	}
 

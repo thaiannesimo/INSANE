@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.bemModel.integration.BemRegularTriangularElemen
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -174,7 +174,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 			int io = getIntegrationCriteria().getNumberOfGaussPoints(e, cp, fundamentalSolution);
 
-			if (e.getShape() instanceof T3) {
+			if (e.getShape() instanceof BT3) { 
 
 				BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
 
