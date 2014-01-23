@@ -57,7 +57,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 	private IVector du;
 	private IVector up;
 	private IVector duq;
-	
+
 	/** Temporary. For timing tests.*/
 	private boolean print = true;
 
@@ -80,7 +80,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 		//System.out.print("  - Due to P \n");
 
 		//print("     - Evaluating strain {ep}. \n");
-		if (print) {System.out.print("      Start evaluation of {ep} ... \n");}
+		if (print) { System.out.print("      Start evaluation of {ep} ... \n"); }
 		int[] eqNumE = ((BemImplicit) getAssembler()).getElasticDIVEqNum();
 		int[] eqNumI = ((BemImplicit) getAssembler()).getInelasticDIVEqNum();
 		if (eqNumE.length == 0 || eqNumI.length == 0) {
@@ -97,24 +97,24 @@ public class BEMSolverAdapter extends SolverAdapter {
 				IVector aux = (new LinearEquationSystems()).croutSolver(mDee, epe);
 				epe.set(aux);
 			}
-			ep = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(epi, epe, eqNumE, eqNumI);			
+			ep = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(epi, epe, eqNumE, eqNumI);
 		}
-		if (print) {System.out.print("            ... {ep} done! \n");}
+		if (print) { System.out.print("            ... {ep} done! \n"); }
 
 		//print("     - Evaluating boundary solution {bp}. \n");
-//		if (print) {System.out.print("      Start evaluation of {bp} ... \n");}
+		//		if (print) {System.out.print("      Start evaluation of {bp} ... \n");}
 		bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep);
-		if (print) {System.out.print("            ... {bp} done! \n");}
+		if (print) { System.out.print("            ... {bp} done! \n"); }
 
 		//print("     - Evaluating internal displacements solution {up}. \n");
-//		if (print) {System.out.print("      Start evaluation of {up} ... \n");}
+		//		if (print) {System.out.print("      Start evaluation of {up} ... \n");}
 		up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep);
-		if (print) {System.out.print("            ... {up} done! \n");}
-		
+		if (print) { System.out.print("            ... {up} done! \n"); }
+
 		//print("     - Collecting boundary displacement solution {xp}. \n");
-//		if (print) {System.out.print("      Start construction of {xp} ... \n");}
+		//		if (print) {System.out.print("      Start construction of {xp} ... \n");}
 		IVector xp = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(bp);
-		if (print) {System.out.print("            ... {xp} done! \n");}
+		if (print) { System.out.print("            ... {xp} done! \n"); }
 
 		return xp;
 
@@ -126,7 +126,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 		//System.out.print("  - Due to Q \n");
 
 		//print("     - Evaluating strain increment {deq}. \n");
-		if (print) {System.out.print("      Start evaluation of {deq} ... \n");}
+		if (print) { System.out.print("      Start evaluation of {deq} ... \n"); }
 		int[] eqNumE = ((BemImplicit) getAssembler()).getElasticDIVEqNum();
 		int[] eqNumI = ((BemImplicit) getAssembler()).getInelasticDIVEqNum();
 		if (eqNumE.length == 0 || eqNumI.length == 0) {
@@ -143,24 +143,24 @@ public class BEMSolverAdapter extends SolverAdapter {
 				IVector aux = (new LinearEquationSystems()).croutSolver(mDee, deqe);
 				deqe.set(aux);
 			}
-			deq = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(deqi, deqe, eqNumE, eqNumI);			
+			deq = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(deqi, deqe, eqNumE, eqNumI);
 		}
-		if (print) {System.out.print("            ... {deq} done! \n");}
+		if (print) { System.out.print("            ... {deq} done! \n"); }
 
 		//print("     - Evaluating boundary solution increment {dbq}. \n");
-//		if (print) {System.out.print("      Start evaluation of {dbq} ... \n");}
+		//		if (print) {System.out.print("      Start evaluation of {dbq} ... \n");}
 		dbq = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToQ(deq);
-		if (print) {System.out.print("            ... {dbq} done! \n");}
+		if (print) { System.out.print("            ... {dbq} done! \n"); }
 
 		//print("     - Evaluating internal displacements solution increment {duq}. \n");
-//		if (print) {System.out.print("      Start evaluation of {duq} ... \n");}
+		//		if (print) {System.out.print("      Start evaluation of {duq} ... \n");}
 		duq = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToQ(deq);
-		if (print) {System.out.print("            ... {duq} done! \n");}
+		if (print) { System.out.print("            ... {duq} done! \n"); }
 
 		//print("     - Collecting boundary displacement solution increment {dxq}. \n");
-//		if (print) {System.out.print("      Start construction of {dxq} ... \n");}
+		//		if (print) {System.out.print("      Start construction of {dxq} ... \n");}
 		IVector dxq = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(dbq);
-		if (print) {System.out.print("            ... {dxq} done! \n");}
+		if (print) { System.out.print("            ... {dxq} done! \n"); }
 
 		return dxq;
 
@@ -250,8 +250,8 @@ public class BEMSolverAdapter extends SolverAdapter {
 
 	/** @param jumpElasticPart A boolean. */
 	public void setJumpElasticPart(boolean jumpElasticPart) { this.jumpElasticPart = jumpElasticPart; }
-	
-	
+
+
 
 	// * --------------------------------------------------------------------------------
 	// * --------------------------------------------------------------------------------

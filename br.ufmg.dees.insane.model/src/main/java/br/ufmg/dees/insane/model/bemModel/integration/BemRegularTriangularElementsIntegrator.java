@@ -58,9 +58,9 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 		integrate(coefficientsMap, integrations, e, cp, 13, fs);
-		
+
 	}
-	
+
 	/** Integration drive for specified numbers of Hammer integration Points and subelements.
 	 * @param coefficientsMap A hash map to hold the integration coefficients.
 	 * @param kernelKey The string of the current kernel.
@@ -74,7 +74,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(kernelKey, kernelToIntegrate);
 		integrate(coefficientsMap, integrations, e, cp, io, fs);
-		
+
 	}
 
 	/** Evaluates BEM regular integrations.
@@ -98,11 +98,11 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-		
+
 		int nse = getNumberOfSubElements(e, cp);
-			
+
 		ListIterator<IMatrix> naturalCoordsTransfMatrices = ((BT3) shape).getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
-		
+
 		while (naturalCoordsTransfMatrices.hasNext()) {
 
 			IMatrix mNaturalCoordsTransf = naturalCoordsTransfMatrices.next();
@@ -134,9 +134,9 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 				}
 			}
 		}
-		
+
 	}
-	
+
 	/**
 	 * Get the number of subelements for regular integration.
 	 * @param be The boundary element to be integrated.
@@ -146,8 +146,8 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 	public static int getNumberOfSubElements(BemElement be, BemNode cp) {
 
 		double dL = be.getElementMeanLengthOfSides();
-//		IPoint3d elementCentroid = be.getElementCentroid();
-//		double dR = cp.getPoint().distance(elementCentroid);
+		//		IPoint3d elementCentroid = be.getElementCentroid();
+		//		double dR = cp.getPoint().distance(elementCentroid);
 		double dR = be.getLessDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
 
 		if (dR <= 0.1 * dL) {
@@ -165,16 +165,16 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		} else if (dR <= 10.0 * dL) {
 			// 36 Subelements
 			return 6;
-		} else if (dR <= 20.0 * dL){
+		} else if (dR <= 20.0 * dL) {
 			// 25 Subelements
 			return 5;
-		} else if (dR <= 50.0 * dL){
+		} else if (dR <= 50.0 * dL) {
 			// 16 Subelements
 			return 4;
-		} else if (dR <= 100.0 * dL){
+		} else if (dR <= 100.0 * dL) {
 			// 9 Subelements
 			return 3;
-		} else if (dR <= 150.0 * dL){
+		} else if (dR <= 150.0 * dL) {
 			// 4 Subelements
 			return 2;
 		} else {

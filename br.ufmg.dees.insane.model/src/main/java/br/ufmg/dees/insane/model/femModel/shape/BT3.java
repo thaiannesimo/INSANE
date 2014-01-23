@@ -56,7 +56,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 		return getShapeFunction(g, lb);
 
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
@@ -65,7 +65,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 
 		IVector n = new IVector(3);
 
-		
+
 		double n0 = (a);
 		double n1 = (b);
 		double n2 = (1 - a - b);
@@ -76,7 +76,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 
 		return (n);
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, double[] lb)	{
 
@@ -87,7 +87,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 		double d2 = lb[1];
 		double d3 = lb[2];
 
-		double c = 1.0 - d1 - d2 -d3;
+		double c = 1.0 - d1 - d2 - d3;
 
 		IVector n = new IVector(3);
 
@@ -106,7 +106,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 		double d2 = lb[1];
 		double d3 = lb[2];
 
-		double c = 1.0 - d1 - d2 -d3;
+		double c = 1.0 - d1 - d2 - d3;
 
 		IMatrix dl = new IMatrix(2, 3);
 
@@ -138,78 +138,78 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 	public int getNumberOfNaturalCoords() {
 		return 2;
 	}
-	
+
 	/** {@inheritDoc} */
-	public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double lb[]) {
-		
+	public ArrayList<IMatrix> getListOfSubElementsTransformationMatrices(int n, double[] lb) {
+
 		// This method creates transformation matrices for subelements in regular integrations.
 		// (n * n) is the number of subelements.
-		
+
 		ArrayList<IMatrix> subElementsTransfMatrices = new ArrayList<IMatrix>();
-		
+
 		ArrayList<double[]> previousRowOfPoints = new ArrayList<double[]>();
 		ArrayList<double[]> currentRowOfPoints = new ArrayList<double[]>();
-		
+
 		double[] g = new double[2]; g[0] = 0.0; g[1] = 0.0;
-		
+
 		currentRowOfPoints.add(g);
-		
+
 		for (int i = 0; i < n; i++) {
-			
+
 			previousRowOfPoints.clear();
 			previousRowOfPoints.addAll(currentRowOfPoints);
 			currentRowOfPoints.clear();
-					
+
 			double xi1Num = i + 1;
-				
-			for (int k = 0; k < (i+2); k++) {
-					
+
+			for (int k = 0; k < (i + 2); k++) {
+
 				double kl = k;
 				double[] gl = new double[2];
 				gl[0] = xi1Num / n;
 				gl[1] = kl / n;
 				currentRowOfPoints.add(gl);
 				xi1Num = xi1Num - 1.0;
-					
-				}
-				
-			
+
+			}
+
+
 			for (int j = 0; j < previousRowOfPoints.size(); j++) {
-				
+
 				IMatrix m1 = new IMatrix(3, 3);
-				
+
 				IVector v0 = this.getShapeFunction(currentRowOfPoints.get(j), lb);
-				IVector v1 = this.getShapeFunction(currentRowOfPoints.get(j+1), lb);
+				IVector v1 = this.getShapeFunction(currentRowOfPoints.get(j + 1), lb);
 				IVector v2 = this.getShapeFunction(previousRowOfPoints.get(j), lb);
-				
+
 				m1.setColumn(0, v0);
 				m1.setColumn(1, v1);
 				m1.setColumn(2, v2);
-				
+
 				subElementsTransfMatrices.add(m1);
-				
+
 				if (j < previousRowOfPoints.size() - 1) {
-					
+
 					IMatrix m2 = new IMatrix(3, 3);
-					
-					IVector v3 = this.getShapeFunction(currentRowOfPoints.get(j+1), lb);
-					IVector v4 = this.getShapeFunction(previousRowOfPoints.get(j+1), lb);
+
+					IVector v3 = this.getShapeFunction(currentRowOfPoints.get(j + 1), lb);
+					IVector v4 = this.getShapeFunction(previousRowOfPoints.get(j + 1), lb);
 					IVector v5 = this.getShapeFunction(previousRowOfPoints.get(j), lb);
-					
+
 					m2.setColumn(0, v3);
 					m2.setColumn(1, v4);
 					m2.setColumn(2, v5);
-					
+
 					subElementsTransfMatrices.add(m2);
-					
+
 				}
-				
+
 			}
-			
+
 		}
-	
+
 		return subElementsTransfMatrices;
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -228,7 +228,7 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 
 		return natCoords;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords(double[] lb) {
 		return getNaturalNodalCoords();

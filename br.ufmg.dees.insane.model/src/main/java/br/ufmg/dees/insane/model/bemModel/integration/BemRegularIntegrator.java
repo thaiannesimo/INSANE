@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Filipe Emanuel
  * @since August 2012 */
 public class BemRegularIntegrator extends BemIntegrator {
-	
+
 	private static double subdivisionFactor = 1;
 
 	// (* Types of regular integrations available. *)
@@ -90,23 +90,23 @@ public class BemRegularIntegrator extends BemIntegrator {
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-		
-		// (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse. *)		
+
+		// (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse. *)
 		int nse = getNumberOfSubElements(e, cp);
 
 		ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(shape, nse);
-		
+
 		for (int j = 0; j < subelements.size(); j++) {
-			
+
 			IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-			
+
 			IMatrix subelementLimits = subelements.get(j);
 
 			for (int i = 0; i < gaussPoints.size(); i++) {
 
 				double[] gaussPoint = gaussPoints.get(i);
 				double gaussWeight = gaussWeights.get(i);
-				
+
 				double subelementJac = getSubelementJacobian(e, subelementLimits, gaussPoint);
 				transformSubelementNatCoordsToElementNatCoords(e, subelementLimits, gaussPoint);
 
@@ -127,32 +127,32 @@ public class BemRegularIntegrator extends BemIntegrator {
 					kernel.scale(jac * subelementJac * gaussWeight);
 
 					integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
-				
+
 				}
-			}		
+			}
 		}
 	}
-	
 
-	/** This method transforms the local subelement natural coordinates of a point to the corresponding original element's natural coordinates. 
+
+	/** This method transforms the local subelement natural coordinates of a point to the corresponding original element's natural coordinates.
 	 * @param e The BemElement which is being integrated.
 	 * @param subelementLimits An IMatrix with the limits of the subelement in the original natural coordinates system.
 	 * @param originalNaturalCoordinate The coordinate of the integration point in the original natural coordinates system. */
 	private static void transformSubelementNatCoordsToElementNatCoords(BemElement e, IMatrix subelementLimits, double[] originalNaturalCoordinate) {
-		
+
 		if (!(e.getShape() instanceof BU1)) {
-		
+
 			for (int i = 0; i < originalNaturalCoordinate.length; i++) {
-			
+
 				double k1 = (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0)) / 2.0;
 				double k2 = (subelementLimits.getElement(i, 1) + subelementLimits.getElement(i, 0)) / 2.0;
-			
-				originalNaturalCoordinate[i] = k1 * originalNaturalCoordinate[i] + k2;			
-			
+
+				originalNaturalCoordinate[i] = k1 * originalNaturalCoordinate[i] + k2;
+
 			}
-		
+
 		}
-		
+
 	}
 
 	/** Get the subelement jacobian relating original natural coordinates to subelement's local natural coordinates.
@@ -161,19 +161,19 @@ public class BemRegularIntegrator extends BemIntegrator {
 	 * @param originalNaturalCoordinate The coordinate of the integration point in the original natural coordinates system.
 	 * @return A double (the jacobian). */
 	private static double getSubelementJacobian(BemElement e, IMatrix subelementLimits, double[] originalNaturalCoordinate) {
-		
+
 		double jac = 1.0;
-		
+
 		if (!(e.getShape() instanceof BU1)) {
-		
+
 			for (int i = 0; i < subelementLimits.getNumRow(); i++) {
-			
+
 				jac = jac * 0.5 * (subelementLimits.getElement(i, 1) - subelementLimits.getElement(i, 0));
-			
+
 			}
-		
+
 		}
-		
+
 		return jac;
 	}
 
@@ -182,95 +182,95 @@ public class BemRegularIntegrator extends BemIntegrator {
 	 * @param nse The number of subelements.
 	 * @return An array of matrices. */
 	private static ArrayList<IMatrix> getSubelementsNaturalCoordsLimits(Shape shape, int nse) {
-		
+
 		ArrayList<IMatrix> subElementsMatrices = new ArrayList<IMatrix>();
-		
+
 		if (shape instanceof BU1) {
-			
+
 			IMatrix subelementMatrix = new IMatrix(1, 1);
-			subelementMatrix.setElement(0, 0, 1.0);			
+			subelementMatrix.setElement(0, 0, 1.0);
 			subElementsMatrices.add(subelementMatrix);
-			
+
 		}
-		
+
 		if (shape instanceof BL1 || shape instanceof BL2 || shape instanceof BL3) {
-			
+
 			double a = 0.0;
 			double b = -1.0;
-			
+
 			for (int i = 0; i < nse; i++) {
-				
+
 				a = b;
 				b = b + (2.0 / nse);
-				
+
 				IMatrix subelementMatrix = new IMatrix(1, 2);
 				subelementMatrix.setElement(0, 0, a);
 				subelementMatrix.setElement(0, 1, b);
-				
+
 				subElementsMatrices.add(subelementMatrix);
-				
+
 			}
-			
+
 		}
-		
+
 		if (shape instanceof BQ4 || shape instanceof BQ8) {
-			
+
 			double a1 = 0.0;
 			double b1 = -1.0;
-			
+
 			for (int i = 0; i < nse; i++) {
-				
+
 				a1 = b1;
 				b1 = b1 + (2.0 / nse);
-				
+
 				double a2 = 0.0;
 				double b2 = -1.0;
-				
+
 				for (int j = 0; j < nse; j++) {
-					
+
 					a2 = b2;
 					b2 = b2 + (2.0 / nse);
-					
+
 					IMatrix subelementMatrix = new IMatrix(2, 2);
 					subelementMatrix.setElement(0, 0, a1);
 					subelementMatrix.setElement(0, 1, b1);
 					subelementMatrix.setElement(1, 0, a2);
 					subelementMatrix.setElement(1, 1, b2);
-					
+
 					subElementsMatrices.add(subelementMatrix);
-					
+
 				}
-				
+
 			}
-		
+
 		}
-		
+
 		if (shape instanceof BH8 || shape instanceof BH20) {
-			
+
 			double a1 = 0.0;
 			double b1 = -1.0;
-			
+
 			for (int i = 0; i < nse; i++) {
-				
+
 				a1 = b1;
 				b1 = b1 + (2.0 / nse);
-				
+
 				double a2 = 0.0;
 				double b2 = -1.0;
-				
+
 				for (int j = 0; j < nse; j++) {
-					
+
 					a2 = b2;
 					b2 = b2 + (2.0 / nse);
-					
+
 					double a3 = 0.0;
 					double b3 = -1.0;
-					
+
 					for (int k = 0; k < nse; k++) {
-						
+
 						a3 = b3;
 						b3 = b3 + (2.0 / nse);
-						
+
 						IMatrix subelementMatrix = new IMatrix(3, 2);
 						subelementMatrix.setElement(0, 0, a1);
 						subelementMatrix.setElement(0, 1, b1);
@@ -278,17 +278,17 @@ public class BemRegularIntegrator extends BemIntegrator {
 						subelementMatrix.setElement(1, 1, b2);
 						subelementMatrix.setElement(2, 0, a3);
 						subelementMatrix.setElement(2, 1, b3);
-						
+
 						subElementsMatrices.add(subelementMatrix);
-						
-					}				
-					
+
+					}
+
 				}
-				
+
 			}
-			
-		}		
-		
+
+		}
+
 		return subElementsMatrices;
 	}
 
@@ -297,12 +297,12 @@ public class BemRegularIntegrator extends BemIntegrator {
 	 * @param cp The collocation point (a BemNode).
 	 * @return An int as the number of subelements. */
 	private static int getNumberOfSubElements(BemElement e, BemNode cp) {
-			
+
 		double dL = e.getElementMeanLengthOfSides();
 		double dR = e.getLessDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
-			
-		if(subdivisionFactor == 0) { return 1; }
-		
+
+		if (subdivisionFactor == 0) { return 1; }
+
 		if (dR <= 0.001 * dL) {
 			return 7;
 		} else if (dR <= 0.01 * dL) {
@@ -313,7 +313,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 			return 4;
 		} else if (dR <= 10.0 * dL) {
 			return 3;
-		} else if (dR <= 100.0 * dL){
+		} else if (dR <= 100.0 * dL) {
 			return 2;
 		} else {
 			return 1;
@@ -405,9 +405,11 @@ public class BemRegularIntegrator extends BemIntegrator {
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 		throw new UnsupportedOperationException("Regular integration not allowed.");
 	}
-	
-	public static void setSubdivisionFactor(double f) {
-		subdivisionFactor = f;
+
+	/** Set the regular integration subdivision factor subdivisionFactor.
+	 * @param n A int. */
+	public static void setSubdivisionFactor(double n) {
+		subdivisionFactor = n;
 	}
 
 }

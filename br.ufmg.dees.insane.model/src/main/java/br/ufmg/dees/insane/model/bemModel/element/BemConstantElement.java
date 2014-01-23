@@ -60,7 +60,9 @@ public class BemConstantElement extends BemElement {
 
 	}
 
-	/** */
+	/** Check if singular.
+	 * @param n A BemNode.
+	 * @return A boolean. */
 	public boolean checkIfSingular(BemNode n) {
 
 		if (this.coincidesWithAnElementIncidence(n)) { return true; }
@@ -70,8 +72,8 @@ public class BemConstantElement extends BemElement {
 		for (int i = 0; i < limitPoints.length; i++) {
 
 			IPoint3d p = limitPoints[i];
-//			double l = this.getElementLength().getElement(0);
-//			if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
+			//			double l = this.getElementLength().getElement(0);
+			//			if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
 			if (p.distance(n.getPoint()) == 0.0) { return true; }
 
 		}
@@ -99,7 +101,7 @@ public class BemConstantElement extends BemElement {
 		return limitPoints;
 
 	}
-	
+
 	@Override
 	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
 		if (this.getIncidence().size() == 1) {
@@ -180,7 +182,7 @@ public class BemConstantElement extends BemElement {
 		}
 
 		n.setPoint(new IPoint3d(nodeCoords));
-		
+
 		// (* TEMPORARY CODE:
 
 		if (!(getShape() instanceof BL1)) {
@@ -198,10 +200,10 @@ public class BemConstantElement extends BemElement {
 				bpvN.addPointValue(true);
 			} else {
 				bpvN.addPointValue(false);
-			}		
+			}
 			n.setNodeValues(Node.RESTRAINTS, bpv1);
 		}
-		
+
 		// *)
 
 		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
@@ -293,12 +295,12 @@ public class BemConstantElement extends BemElement {
 			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined.\n\n");
 
 		}
-		
+
 	}
-	
+
 	@Override
 	public IPoint3d[] getElementsBoundaryPointsList() {
-		
+
 		IMatrix mLimitPoints = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
 		IPoint3d[] bPoints = new IPoint3d[mLimitPoints.getNumRow()];
 
@@ -309,17 +311,17 @@ public class BemConstantElement extends BemElement {
 			if (mLimitPoints.getNumCol() > 2) { p.setZ(mLimitPoints.getElement(i, 2)); }
 			bPoints[i] = p;
 		}
-		
+
 		return bPoints;
 	}
-	
+
 	@Override
 	public IMatrix getElementsBoundaryPoints() {
-		
-		IMatrix cN = getCartesianNodalCoordsMatrix();		
-		IMatrix bPoints = new IMatrix (cN);
+
+		IMatrix cN = getCartesianNodalCoordsMatrix();
+		IMatrix bPoints = new IMatrix(cN);
 		return bPoints;
-		
+
 	}
 
 }

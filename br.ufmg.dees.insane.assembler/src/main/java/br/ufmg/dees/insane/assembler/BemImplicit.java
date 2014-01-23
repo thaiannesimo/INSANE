@@ -280,7 +280,7 @@ public class BemImplicit extends BemAssembler {
 	/**@param var String.
 	 * @param tol A double. */
 	public void normalizeSecondVariable(String var, double tol) {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		IVector v = new IVector(getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
@@ -288,12 +288,12 @@ public class BemImplicit extends BemAssembler {
 
 		for (Node n : getModel().getNodesList()) {
 			BemNode bn = (BemNode) n;
-			if (model.nodeActiveInitialField(bn)) {				
-				
+			if (model.nodeActiveInitialField(bn)) {
+
 				IVector nodalv = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(var));
 				v.add(nodalv);
 				in++;
-				
+
 			}
 		}
 
@@ -302,7 +302,7 @@ public class BemImplicit extends BemAssembler {
 		for (Node n : getModel().getNodesList()) {
 			BemNode bn = (BemNode) n;
 			if (model.nodeActiveInitialField(bn)) {
-				
+
 				IVector nodalv = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(var));
 				for (int i = 0; i < v.getSize(); i++) {
 					double dif = Math.abs((nodalv.getElement(i) - v.getElement(i)) / v.getElement(i));
@@ -310,9 +310,9 @@ public class BemImplicit extends BemAssembler {
 						nodalv.setElement(i, v.getElement(i));
 					}
 				}
-				
+
 				bn.getDgn().getRepresentation().setConstitutiveVariables(var, new IVector(nodalv));
-				
+
 			}
 		}
 	}
@@ -322,40 +322,40 @@ public class BemImplicit extends BemAssembler {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() {
 
 		BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
-//		print("     - Getting [C - dS/dE] matrix. \n");
+		//		print("     - Getting [C - dS/dE] matrix. \n");
 		IMatrix mCdSdE = getmCdSde();
 
-//		print("     - Getting [Ms] matrix. \n");
+		//		print("     - Getting [Ms] matrix. \n");
 		IMatrix mMs = new IMatrix(getmMs());
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-//			print("     - DIVAR Preparing [IncrementalCuu] matrix (pI, ");
+			//			print("     - DIVAR Preparing [IncrementalCuu] matrix (pI, ");
 			//IMatrix aux = mMs.mul2(mCdSdE);
 			IMatrix aux = specialMatrixReducedMultiplicationFullByDiagonal(mMs, mCdSdE, getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
 
-//			print("pII). \n");
+			//			print("pII). \n");
 			IMatrix c = getmC().sub2(aux);
 
 			return c;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-//			print("     - IVAR Preparing [IncrementalCuu] matrix (pI, ");
-//			IMatrix aux = mMs.mul2(mCdSdE);
+			//			print("     - IVAR Preparing [IncrementalCuu] matrix (pI, ");
+			//			IMatrix aux = mMs.mul2(mCdSdE);
 			IMatrix aux = specialMatrixReducedMultiplicationFullByDiagonal(mMs, mCdSdE, getModel().getGlobalAnalysisModel().getNumberOfInternalVariables());
 
-//			print("pII, ");
+			//			print("pII, ");
 			IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
 			mI.setIdentity();
 
-//			print("pIII). \n");
+			//			print("pIII). \n");
 			IMatrix c = mI.sub2(aux);
 
 			return c;
@@ -376,24 +376,24 @@ public class BemImplicit extends BemAssembler {
 		normalizeSecondVariable(Degeneration.IVAR, 1E-4);
 		// ----------------------
 
-//		print("     - Getting [Enn] vector. \n");
+		//		print("     - Getting [Enn] vector. \n");
 		IVector vEnn = getStrainSolutionVector();
 
-//		print("     - Getting {So} vector (may use a return algorithm). \n");
+		//		print("     - Getting {So} vector (may use a return algorithm). \n");
 		IVector vSo = getSo();
 
-//		print("     - Getting [Ms] matrix. \n");
+		//		print("     - Getting [Ms] matrix. \n");
 		IMatrix mMs = new IMatrix(getmMs());
 
 		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 
-//			print("     - DIVAR Preparing {fp} vector. \n");
+			//			print("     - DIVAR Preparing {fp} vector. \n");
 			IVector fp = (getmC().mul(vEnn)).sub2(mMs.mul(vSo));
 			return fp;
 
 		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
 
-//			print("     - IVAR Preparing {fp} vector. \n");
+			//			print("     - IVAR Preparing {fp} vector. \n");
 			IVector fp = (vEnn).sub2(mMs.mul(vSo));
 			return fp;
 
@@ -405,7 +405,7 @@ public class BemImplicit extends BemAssembler {
 
 	/**@return A IVector. */
 	public IVector getSo() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		IVector vSo = new IVector(getSizeOfS());
@@ -414,7 +414,7 @@ public class BemImplicit extends BemAssembler {
 
 			for (Node n : getModel().getNodesList()) {
 				BemNode bn = (BemNode) n;
-				if (model.nodeActiveInitialField(bn)) {	
+				if (model.nodeActiveInitialField(bn)) {
 
 					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
 					IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
@@ -433,10 +433,10 @@ public class BemImplicit extends BemAssembler {
 		return vSo;
 
 	}
-	
+
 	/** @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix. */
 	public IMatrix getmCdSde() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		IMatrix mCdSde = new IMatrix(getSizeOfS(), getSizeOfS());
@@ -445,12 +445,12 @@ public class BemImplicit extends BemAssembler {
 
 			for (Node n : getModel().getNodesList()) {
 				BemNode bn = (BemNode) n;
-				if (model.nodeActiveInitialField(bn)) {					
-				
+				if (model.nodeActiveInitialField(bn)) {
+
 					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
 					IMatrix nodaldSde = bn.getDgn().mountCt();
 					mCdSde.add(initialElastic.sub2(nodaldSde), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-				
+
 				}
 			}
 
@@ -459,64 +459,64 @@ public class BemImplicit extends BemAssembler {
 		return mCdSde;
 	}
 
-	/** 
+	/**
 	 * This method returns the assembler mC matrix (initial stiffness matrix).
 	 * @return mC Matrix. */
 	public IMatrix getmC() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		IMatrix mC = new IMatrix(getSizeOfS(), getSizeOfS());
-		
+
 		for (Node n : getModel().getNodesList()) {
 			BemNode bn = (BemNode) n;
-			if (model.nodeActiveInitialField(bn)) {				
-			
-			IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-			mC.add(initialElastic, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-			
+			if (model.nodeActiveInitialField(bn)) {
+
+				IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+				mC.add(initialElastic, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+
 			}
 		}
 		return mC;
 
 	}
-		
-	/** 
+
+	/**
 	 * This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to elastic nodes.
 	 * @return eqNumE An array with DIVEQUATIONS numbers of elastic nodes.
 	 */
 	public int[] getElasticDIVEqNum() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		int[] equations = new int[getSizeOfS()];
-		
+
 		int size = 0;
-		
+
 		try {
 
 			for (Node n : getModel().getNodesList()) {
 				BemNode bn = (BemNode) n;
 				if (model.nodeActiveInitialField(bn)) {
-					
-				IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-				IMatrix nodaldSde = bn.getDgn().mountCt();
-				int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
-				if (initialElastic.equals(nodaldSde)) {
-					size = size + divSize;
-					for (int i = 0; i < divSize; i++) {
-						equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
+
+					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+					IMatrix nodaldSde = bn.getDgn().mountCt();
+					int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
+					if (initialElastic.equals(nodaldSde)) {
+						size = size + divSize;
+						for (int i = 0; i < divSize; i++) {
+							equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
+						}
 					}
 				}
-				}
 			}
-			
+
 			int[] eqNumE = new int[size];
-			
+
 			for (int i = 0; i < size; i++) {
 				eqNumE[i] = equations [i];
 			}
-			
+
 			return eqNumE;
 
 		} catch (Exception e) { e.printStackTrace(); }
@@ -524,44 +524,44 @@ public class BemImplicit extends BemAssembler {
 		return null;
 
 	}
-	
+
 	/**
 	 * This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to non-elastic nodes.
 	 * @return eqNumI An array with DIVEQUATIONS numbers of elastic nodes.
 	 */
 	public int[] getInelasticDIVEqNum() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		int[] equations = new int[getSizeOfS()];
-		
+
 		int size = 0;
-		
+
 		try {
 
 			for (Node n : model.getNodesList()) {
 				BemNode bn = (BemNode) n;
-				if (model.nodeActiveInitialField(bn)) {					
-				
-				IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-				IMatrix nodaldSde = bn.getDgn().mountCt();
-				int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
-				if (!initialElastic.equals(nodaldSde)) {
-					size = size + divSize;
-					for (int i = 0; i < divSize; i++) {
-						equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
+				if (model.nodeActiveInitialField(bn)) {
+
+					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+					IMatrix nodaldSde = bn.getDgn().mountCt();
+					int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
+					if (!initialElastic.equals(nodaldSde)) {
+						size = size + divSize;
+						for (int i = 0; i < divSize; i++) {
+							equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
+						}
 					}
-				}
-				
+
 				}
 			}
-			
+
 			int[] eqNumI = new int[size];
-			
+
 			for (int i = 0; i < size; i++) {
 				eqNumI[i] = equations [i];
 			}
-			
+
 			return eqNumI;
 
 		} catch (Exception e) { e.printStackTrace(); }
@@ -569,49 +569,49 @@ public class BemImplicit extends BemAssembler {
 		return null;
 
 	}
-	
-	/** 
+
+	/**
 	 * This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to the same set nodes.
 	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
 	 * @param eqNum An array of integers with DIV-equation numbers of the set of nodes, e.g., elastic nodes or non-elastic nodes.
 	 * @return mDxx The sub-matrix.
 	 */
-	public IMatrix getD(IMatrix iCuu, int[] eqNum){
-		
+	public IMatrix getD(IMatrix iCuu, int[] eqNum) {
+
 		IMatrix mDxx = new IMatrix(eqNum.length, eqNum.length);
-		
+
 		for (int i = 0; i < eqNum.length; i++) {
-			for (int j = 0; j < eqNum.length; j++){
+			for (int j = 0; j < eqNum.length; j++) {
 				mDxx.setElement(i, j, iCuu.getElement(eqNum[i] - 1, eqNum[j] - 1));
 			}
 		}
-		
+
 		return mDxx;
-		
+
 	}
-	
-	/** 
+
+	/**
 	 * This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to different set nodes.
 	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
 	 * @param eqNumE An array of integers with DIV-equation numbers of the row's set of nodes.
 	 * @param eqNumI An array of integers with DIV-equation numbers of the columns's set of nodes.
 	 * @return mDei The sub-matrix.
 	 */
-	public IMatrix getDei(IMatrix iCuu, int[] eqNumE, int[] eqNumI){
-		
+	public IMatrix getDei(IMatrix iCuu, int[] eqNumE, int[] eqNumI) {
+
 		IMatrix mDei = new IMatrix(eqNumE.length, eqNumI.length);
-		
+
 		for (int i = 0; i < eqNumE.length; i++) {
-			for (int j = 0; j < eqNumI.length; j++){
+			for (int j = 0; j < eqNumI.length; j++) {
 				mDei.setElement(i, j, iCuu.getElement(eqNumE[i] - 1, eqNumI[j] - 1));
 			}
 		}
-		
+
 		return mDei;
-		
+
 	}
 
-	
+
 	/**
 	 * This method returns an array of two vectors which represents the elastic and the non-elastic parts of a DIV-based vector.
 	 * @param div An IVector with complete set of Dual Internal Variables.
@@ -619,47 +619,47 @@ public class BemImplicit extends BemAssembler {
 	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
 	 * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1], parts of div. */
 	public IVector[] getInelasticAndElasticVectorsOfDIV(IVector div, int[] eqNumE, int[] eqNumI) {
-		
+
 		IVector[] p = new IVector[2];
 
 		p[0] = new IVector(eqNumI.length);
 		p[1] = new IVector(eqNumE.length);
-		
+
 		for (int i = 0; i < eqNumI.length; i++) {
 			p[0].setElement(i, div.getElement(eqNumI[i] - 1));
 		}
-		
+
 		for (int j = 0; j < eqNumE.length; j++) {
 			p[1].setElement(j, div.getElement(eqNumE[j] - 1));
-		}	
-		
+		}
+
 		return p;
 
 	}
-	
+
 	/**
-	 * This method returns a complete DIV vector from its elastic and non-elastic parts
+	 * This method returns a complete DIV vector from its elastic and non-elastic parts.
 	 * @param pi An IVector with the non-elastic part of DIV vector.
 	 * @param pe An IVector with the elastic part of DIV vector.
 	 * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
 	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
 	 * @return div The complete DIV vector. */
 	public IVector getDIVFromElasticAndInelasticParts(IVector pi, IVector pe, int[] eqNumE, int[] eqNumI) {
-		
+
 		IVector div = new IVector(getSizeOfS());
-		
+
 		for (int i = 0; i < pi.getSize(); i++) {
 			div.setElement(eqNumI[i] - 1, pi.getElement(i));
 		}
-		
+
 		for (int j = 0; j < pe.getSize(); j++) {
 			div.setElement(eqNumE[j] - 1, pe.getElement(j));
 		}
-		
+
 		return div;
 
 	}
-	
+
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -728,7 +728,7 @@ public class BemImplicit extends BemAssembler {
 				ce.scale(-1.0);
 				ce.mul(mDei);
 				IVector spe = ce.mul(decomposedEp[0]);
-				return this.getDIVFromElasticAndInelasticParts(spi, spe, eqNumE, eqNumI);				
+				return this.getDIVFromElasticAndInelasticParts(spi, spe, eqNumE, eqNumI);
 			}
 
 		}
@@ -1436,7 +1436,7 @@ public class BemImplicit extends BemAssembler {
 
 	/** {@inheritDoc} */
 	public void numberEquations() {
-		
+
 		BemModel model = ((BemModel) getModel());
 
 		int nunEqBoundaryDoF = 0;
@@ -1465,12 +1465,12 @@ public class BemImplicit extends BemAssembler {
 					}
 				}
 
-				
-					if (model.nodeActiveInitialField(bn)) {	
-				
-				for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
-					nunBoundaryAndInternalDIV++;
-					bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+
+				if (model.nodeActiveInitialField(bn)) {
+
+					for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
+						nunBoundaryAndInternalDIV++;
+						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
 					}
 				}
 			}
@@ -1523,7 +1523,7 @@ public class BemImplicit extends BemAssembler {
 		return vNu;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void update() throws Exception {
 
