@@ -37,49 +37,49 @@ import br.ufmg.dees.insane.solution.Solution;
 /** */
 public class ConstitutiveModelSelector {
 
-    public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
-    public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
-    public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
-    public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
+	public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
+	public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+	public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
+	public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
 
-    /**@param model A BemModel.
-     * @param solution A Solution. */
-    public static void set(Model model, Solution solution) {
+	/**@param model A BemModel.
+	 * @param solution A Solution. */
+	public static void set(Model model, Solution solution) {
 
-        if (Solver.ANALYSIS.equals(SolutionSelector.STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(SolutionSelector.STEADY_STATE)) {
 
-            if (Solver.CONSTITUTIVE_MODEL.equals(CM_LINEAR_ELASTIC)) {
-                model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
-                return;
-            }
+			if (Solver.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
+				model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
+				return;
+			}
 
-        }
+		}
 
-        if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
-                model.add(ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", ""));
-                return;
-            }
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
+				model.add(ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", ""));
+				return;
+			}
 
-            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_SLF_MAZARS)) {
-                model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
-                return;
-            }
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
+				return;
+			}
 
-            if (Solver.CONSTITUTIVE_MODEL.equals(CM_UNIFIED_MLF_OSCM_FD)) {
-                if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
-                    model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
-                    return;
-                }
-            }
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
+				if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+					model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
+					return;
+				}
+			}
 
-        }
+		}
 
-        System.out.print("\nUnable to set constitutive model. \n"
-                + "Undefined constitutive model, or chosen constitutive model and solution are incompatible. \n\n");
-        throw new UnsupportedOperationException();
+		System.out.print("\nUnable to set constitutive model. \n"
+				+ "Undefined constitutive model, or chosen constitutive model and solution are incompatible. \n\n");
+		throw new UnsupportedOperationException();
 
-    }
+	}
 
 }

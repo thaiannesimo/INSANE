@@ -210,7 +210,7 @@ public abstract class LineMeshing {
 	/**@param model A BemModel. */
 	public static void setImposedElementDiscontinuities(BemModel model) {
 
-		if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+		if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
 			for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
 				BemElement be = (BemElement) el.next();
 				if (be.getElementValues().get(Element.LAMBDA) != null) {
@@ -221,17 +221,17 @@ public abstract class LineMeshing {
 			return;
 		}
 
-		if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+		if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
 			for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
 				BemElement be = (BemElement) el.next();
 				double[] lb = new double[2];
-				for (int i = 0; i < 2; i++) { lb[i] = Solver.BOUNDARY_LAMBDA; }
+				for (int i = 0; i < 2; i++) { lb[i] = Solver.getBoundaryLambda(); }
 				be.getElementValues().put(Element.LAMBDA, lb);
 			}
 			return;
 		}
 
-		if (Solver.BOUNDARY_ELEMENTS_CONTINUITY.equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+		if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
 			for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
 				BemElement be = (BemElement) el.next();
 				double[] lb = checkForCornersAndDefineLambdas(model, be);
@@ -241,7 +241,7 @@ public abstract class LineMeshing {
 		}
 
 		System.out.print("\nError defining elements discontinuities. "
-				+ "<< " + Solver.BOUNDARY_ELEMENTS_CONTINUITY + " >> is not a valid option.\n\n");
+				+ "<< " + Solver.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
 
 		throw new UnsupportedOperationException();
 
@@ -262,8 +262,8 @@ public abstract class LineMeshing {
 		ArrayList<BemElement> n0Elements = model.getNodeBoundaryElements(n0);
 		double dTheta0 = be.getAngleBetweenElementsOutwardNormalVectors(n0, n0Elements);
 
-		if (Math.abs(dTheta0) >= Solver.BOUNDARY_DELTA_THETA) {
-			lb[0] = Solver.BOUNDARY_LAMBDA;
+		if (Math.abs(dTheta0) >= Solver.getBoundaryDeltaTheta()) {
+			lb[0] = Solver.getBoundaryLambda();
 		}  else { lb[0] = 1.0; }
 
 		// ---------------------------
@@ -274,8 +274,8 @@ public abstract class LineMeshing {
 		ArrayList<BemElement> n1Elements = model.getNodeBoundaryElements(n1);
 		double dTheta1 = be.getAngleBetweenElementsOutwardNormalVectors(n1, n1Elements);
 
-		if (Math.abs(dTheta1) >= Solver.BOUNDARY_DELTA_THETA) {
-			lb[1] = Solver.BOUNDARY_LAMBDA;
+		if (Math.abs(dTheta1) >= Solver.getBoundaryDeltaTheta()) {
+			lb[1] = Solver.getBoundaryLambda();
 		} else { lb[1] = 1.0; }
 
 		// ---------------------------

@@ -467,7 +467,7 @@ public class BemExplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		//---------------------------------------------------------
-		// CLASSICAL FORMULATION FREE TERM
+		// CLASSICAL FORMULATION DOMAIN FREE TERM - (WORKING FOR INTERNAL POINTS - YET TO BE GENERALIZED)
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 
@@ -489,6 +489,7 @@ public class BemExplicit extends BemAssembler {
 						ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
 
 						if (dpv != null) {
+
 							FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
 							IMatrix mFreeTerm = fs.getSecondBIEFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
@@ -529,13 +530,14 @@ public class BemExplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		//---------------------------------------------------------
-		// BOUNDARY RECOVERY
+		// BOUNDARY RECOVERY - BOUNDARY FIELD CONTRIBUTION
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 
 		IVector recoveredBoundaryValues  = new IVector(nSBVar);
 
 		if (formulation.equals(BemProblemDriver.SELFREGULAR) || formulation.equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
+
 			IMatrix mRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBIETMatrix(ccp, am);
 			recoveredBoundaryValues.add(mRecoveryT.mul(nodalDisplacementGradient.get("AVERAGE")));
 
@@ -567,7 +569,7 @@ public class BemExplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		//---------------------------------------------------------
-		// DOMAIN FIELD RECOVERY
+		// BOUNDARY RECOVERY - DOMAIN FIELD CONTRIBUTION
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 

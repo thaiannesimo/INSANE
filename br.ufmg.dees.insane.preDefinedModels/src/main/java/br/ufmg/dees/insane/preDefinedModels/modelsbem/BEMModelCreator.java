@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
-import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /** */
@@ -48,44 +48,44 @@ public class BEMModelCreator {
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE)) { mI = new BEM_Reissner_RectangularPlate(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEI)) { mI = new BEM_Reissner_PseudoMushroom_PlateI(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEII)) { mI = new BEM_Reissner_PseudoMushroom_PlateII(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII)) { mI = new BEM_Reissner_PseudoMushroom_PlateIII(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV)) { mI = new BEM_Reissner_PseudoMushroom_PlateIV(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE)) { mI = new BEM_Reissner_RectangularPlate(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEI)) { mI = new BEM_Reissner_PseudoMushroom_PlateI(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEII)) { mI = new BEM_Reissner_PseudoMushroom_PlateII(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIII)) { mI = new BEM_Reissner_PseudoMushroom_PlateIII(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_REISSNER_PSEUDOMUSHROOM_PLATEIV)) { mI = new BEM_Reissner_PseudoMushroom_PlateIV(); }
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) { mI = new BEM_Potential_RectangularStrip(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) { mI = new BEM_Potential_3D_Bar(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) { mI = new BEM_Potential_RectangularStrip(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) { mI = new BEM_Potential_3D_Bar(); }
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_PERFORATED_STRIP_1)) { mI = new BEM_PerfuratedStrip1(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeI(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeII(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_PERFORATED_STRIP_4)) { mI = new BEM_PerfuratedStrip4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_RECTANGULAR_STRIP_1)) { mI = new BEM_RectangularStrip1(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) { mI = new BEM_RectangularStrip4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) { mI = new BEM_PressurizedCylinder4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_STRIP_MULTIPLE_HOLES_4)) {	mI = new BEM_StripMultipleHoles4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_VNOTCHED_STRIP_2)) { mI = new BEM_VNotchedStrip2(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_MODELVI)) { mI = new BEM_ModelVI(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_MODELIX)) { mI = new BEM_ModelIX(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) { mI = new BEM_TensionTestSpecimen4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_1)) { mI = new BEM_PerfuratedStrip1(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeI(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeII(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_4)) { mI = new BEM_PerfuratedStrip4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_1)) { mI = new BEM_RectangularStrip1(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) { mI = new BEM_RectangularStrip4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) { mI = new BEM_PressurizedCylinder4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_STRIP_MULTIPLE_HOLES_4)) {	mI = new BEM_StripMultipleHoles4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_VNOTCHED_STRIP_2)) { mI = new BEM_VNotchedStrip2(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_MODELVI)) { mI = new BEM_ModelVI(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_MODELIX)) { mI = new BEM_ModelIX(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) { mI = new BEM_TensionTestSpecimen4(); }
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_I_TUNNEL1)) { mI = new BEM_ITunnel1(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL)) { mI = new BEM_ICircularTunnel(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_4)) { mI = new BEM_ICircularTunnel4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING)) { mI = new BEM_ICircularTunnelRegionSwelling(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) { mI = new BEM_ITunnel1(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL)) { mI = new BEM_ICircularTunnel(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_4)) { mI = new BEM_ICircularTunnel4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_I_CIRCULAR_TUNNEL_REGIONSWELLING)) { mI = new BEM_ICircularTunnelRegionSwelling(); }
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) { mI = new BEM_3D_RectangularStrip8(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_PERFORATED_STRIP_8)) { mI = new BEM_3D_PerforatedStrip8(); }
-		if (Solver.PROBLEM.equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) { mI = new BEM_3D_PressurizedCylinder4(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_3D_RECTANGULAR_STRIP_8)) { mI = new BEM_3D_RectangularStrip8(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_3D_PERFORATED_STRIP_8)) { mI = new BEM_3D_PerforatedStrip8(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_3D_PRESSURIZED_CYLINDER_4)) { mI = new BEM_3D_PressurizedCylinder4(); }
 
 		// ----------------------------------------------------------------
 
@@ -100,21 +100,21 @@ public class BEMModelCreator {
 
 
 
-		pd.setFirstBIE(Solver.FIRST_BIE.toString(), Solver.FIRST_BIE_BOUNDARY_FORMULATION.toString(), Solver.FIRST_BIE_DOMAIN_FORMULATION.toString());
-		pd.setSecondBIE(Solver.SECOND_BIE.toString(), Solver.SECOND_BIE_BOUNDARY_FORMULATION.toString(), Solver.SECOND_BIE_DOMAIN_FORMULATION.toString());
-		pd.setInitialFieldLabel(Solver.NON_LINEAR_INITIAL_FIELD);
+		pd.setFirstBIE(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(), Solver.getFirstBieDomainFormulation().toString());
+		pd.setSecondBIE(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(), Solver.getSecondBieDomainFormulation().toString());
+		pd.setInitialFieldLabel(Solver.getNonLinearInitialField());
 
 		String pdLabel = BemProblemDriver.class.getSimpleName()
 				+ "." + pd.getFundamentalSolution().getClass().getSimpleName()
-				+ "." + Solver.FIRST_BIE
-				+ "." + Solver.FIRST_BIE_BOUNDARY_FORMULATION
-				+ "." + Solver.FIRST_BIE_DOMAIN_FORMULATION;
+				+ "." + Solver.getFirstBie()
+				+ "." + Solver.getFirstBieBoundaryFormulation()
+				+ "." + Solver.getFirstBieDomainFormulation();
 
-		if (!Solver.SECOND_BIE.equals(BemProblemDriver.NONE)) {
-			pdLabel += "." + Solver.SECOND_BIE
-					+ "." + Solver.SECOND_BIE_BOUNDARY_FORMULATION
-					+ "." + Solver.SECOND_BIE_DOMAIN_FORMULATION
-					+ "." + Solver.NON_LINEAR_INITIAL_FIELD;
+		if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
+			pdLabel += "." + Solver.getSecondBie()
+					+ "." + Solver.getSecondBieBoundaryFormulation()
+					+ "." + Solver.getSecondBieDomainFormulation()
+					+ "." + Solver.getNonLinearInitialField();
 		}
 
 		pd.setLabel(pdLabel);
@@ -123,7 +123,7 @@ public class BEMModelCreator {
 
 		long endTime = System.currentTimeMillis();
 		float seconds = (endTime - startTime) / 1000F;
-		if (Solver.PRINT) { System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n"); }
+		if (Solver.getPrint()) { System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n"); }
 
 		return model;
 

@@ -64,447 +64,447 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** */
 public class BEMLoadings {
 
-    /**@param dU A double[].
-     * @param g A GeometryElement.
-     * @param model A BemModel.*/
-    public static void dDisp(double[] dU, GeometryEdge g, BemModel model) {
+	/**@param dU A double[].
+	 * @param g A GeometryElement.
+	 * @param model A BemModel.*/
+	public static void dDisp(double[] dU, GeometryEdge g, BemModel model) {
 
-        BooleanPointValues bpv = g.displacementPrescribed();
+		BooleanPointValues bpv = g.displacementPrescribed();
 
-        if (bpv == Mesh.BPV_F | bpv == Mesh.BPV_FF || bpv == Mesh.BPV_FFF) {
+		if (bpv == Mesh.BPV_F | bpv == Mesh.BPV_FF || bpv == Mesh.BPV_FFF) {
 
-            System.out.print("\nCheck model's boundary conditions definitions. \n"
-                    + "Currently trying to prescribe displacement values and tractions at the same \n"
-                    + "geometric element at the same time. \n\n");
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
 
-            throw new UnsupportedOperationException();
-        }
+			throw new UnsupportedOperationException();
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        DoublePointValues dpv = new DoublePointValues();
-        for (int i = 0; i < dU.length; i++) { dpv.addPointValue(dU[i]); }
+		DoublePointValues dpv = new DoublePointValues();
+		for (int i = 0; i < dU.length; i++) { dpv.addPointValue(dU[i]); }
 
-        for (int i = 0; i < g.getNodesList().size(); i++) {
+		for (int i = 0; i < g.getNodesList().size(); i++) {
 
-            Node n = g.getNodesList().get(i);
-            DoublePointValues nodalDPV = new DoublePointValues();
+			Node n = g.getNodesList().get(i);
+			DoublePointValues nodalDPV = new DoublePointValues();
 
-            for (int j = 0; j < n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); j++) {
-                if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-                    nodalDPV.addPointValue(dpv.getDoublePointValue(j));
-                } else {
-                    nodalDPV.addPointValue(0.0);
-                }
-            }
+			for (int j = 0; j < n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); j++) {
+				if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+					nodalDPV.addPointValue(dpv.getDoublePointValue(j));
+				} else {
+					nodalDPV.addPointValue(0.0);
+				}
+			}
 
-            n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDPV);
+			n.setNodeValues(Node.PRE_STATE_VARIABLE, nodalDPV);
 
-        }
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dU.length > 0) { s += "u" + (int) dU[0]; }
-        if (dU.length > 1) { s += "u" + (int) dU[1]; }
-        if (dU.length > 2) { s += "u" + (int) dU[2]; }
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dU.length > 0) { s += "u" + (int) dU[0]; }
+		if (dU.length > 1) { s += "u" + (int) dU[1]; }
+		if (dU.length > 2) { s += "u" + (int) dU[2]; }
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param load A double [].
-     * @param model A BemModel.
-     * @param fieldLabel A String.*/
-    public static void intConstLoad(double [] load, BemModel model, String fieldLabel) {
+	/**@param load A double [].
+	 * @param model A BemModel.
+	 * @param fieldLabel A String.*/
+	public static void intConstLoad(double [] load, BemModel model, String fieldLabel) {
 
-        boolean consitency = false;
+		boolean consitency = false;
 
-        for (int i = 0; i < model.getElementsList().size(); i++) {
-            BemElement c = ((BemElement) model.getElementsList().get(i));
-            if (c.isInternal()) {
+		for (int i = 0; i < model.getElementsList().size(); i++) {
+			BemElement c = ((BemElement) model.getElementsList().get(i));
+			if (c.isInternal()) {
 
-                double [][] loads = new double [ c.getIncidence().size()][];
-                for (int j = 0; j < c.getIncidence().size(); j++) { loads[j] = load; }
+				double [][] loads = new double [ c.getIncidence().size()][];
+				for (int j = 0; j < c.getIncidence().size(); j++) { loads[j] = load; }
 
-                intLoad(loads, c, model, fieldLabel);
+				intLoad(loads, c, model, fieldLabel);
 
-                consitency = true;
+				consitency = true;
 
-            }
-        }
+			}
+		}
 
-        if (!consitency) {
-            System.out.print("\nNo internal element to apply prescribed internal load. \n\n");
-            throw new UnsupportedOperationException();
-        }
-
-        // ------------------------------------
-
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (load.length > 0) { s += "p" + (int) load[0]; }
-        if (load.length > 1) { s += "p" + (int) load[1]; }
-        if (load.length > 2) { s += "p" + (int) load[2]; }
-        addToModelLabel(model, s);
-
-    }
-
-    /**@param loads A double [][].
-     * @param coords A IPoint3d[].
-     * @param model A BemModel.
-     * @param fieldLabel A String.
-     * @param active A boolean.*/
-    public static void intLoad(double [][] loads, IPoint3d[] coords, BemModel model, String fieldLabel, boolean active) {
-
-        if (coords.length != loads.length) {
-            System.out.print("\nCheck model defined internal load. Size mismatch.\n"
-                    + "Number of prescribed nodal loads is different from the defined number of nodes of the current internal element. \n\n");
-            throw new UnsupportedOperationException();
-        }
-
-        // ------------------------------------
-
-        Shape shape = getLoadCellShape(model, coords.length);
-
-        BemElement c = new BemElement();
-        c.setLabel("C" + model.getNumberOfActiveAndInactiveInternalElements());
-        c.setProblemDriver(model.getProblemDriver());
-        c.setAnalysisModel(model.getGlobalAnalysisModel());
-        c.setShape(shape);
-        c.setInternal(true);
-        model.add(c);
-
-        int count = model.getNumberOfActiveAndInactiveInternalNodes();
-        for (int i = 0; i < coords.length; i++) {
-            count++;
-            BemNode n = new BemNode(coords[i]);
-            n.setLabel("L" + count);
-            n.setInternal(true);
-            n.setActive(active);
-            c.addNode(n);
-            model.add(n);
-        }
-
-        intLoad(loads, c, model, fieldLabel);
-
-    }
-
-    /**@param loads A double [][].
-     * @param c A BemElement.
-     * @param model A BemModel.
-     * @param fieldLabel A String.*/
-    private static void intLoad(double [][] loads, BemElement c, BemModel model, String fieldLabel) {
-
-        c.setFieldLabel(fieldLabel);
-        c.setActive(true);
-
-        ElementLoad elmLoad = new ElementLineLoad();
-
-        for (int i = 0; i < loads.length; i++) {
-            DoublePointValues dpv = new DoublePointValues();
-            for (int j = 0; j < loads[i].length; j++) {
-                dpv.addPointValue(loads[i][j]);
-            }
-            PointLoad ptLoad = new PointLoad();
-            ptLoad.setLoad(dpv);
-            elmLoad.add(ptLoad);
-        }
-
-        elmLoad.initShape();
-        model.getLoadingList().get(0).addLineLoad(c, elmLoad);
-
-        // ------------------------------------
-
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        s += c.getShape().getClass().getSimpleName();
-        addToModelLabel(model, s);
-
-    }
-
-    /**@param model A BemModel.
-     * @param i An int.
-     * @return A shape. */
-    private static Shape getLoadCellShape(BemModel model, int i) {
-
-        Shape shape = null;
-        switch (i) {
-        case 1:
-            shape = model.getShape(BU1.class.getSimpleName());
-            if (shape == null) { shape = new BU1(); model.add(shape); }
-            return shape;
-        case 2:
-            shape = model.getShape(BL2.class.getSimpleName());
-            if (shape == null) { shape = new BL2(); model.add(shape); }
-            return shape;
-        case 3:
-            shape = model.getShape(BL3.class.getSimpleName());
-            if (shape == null) { shape = new BL3(); model.add(shape); }
-            return shape;
-        case 4:
-            shape = model.getShape(BQ4.class.getSimpleName());
-            if (shape == null) { shape = new BQ4(); model.add(shape); }
-            return shape;
-        case 8:
-            shape = model.getShape(BQ8.class.getSimpleName());
-            if (shape == null) { shape = new BQ8(); model.add(shape); }
-            return shape;
-        default:
-            System.out.print("\nUndefined load shape. \n\n");
-            throw new UnsupportedOperationException();
-        }
+		if (!consitency) {
+			System.out.print("\nNo internal element to apply prescribed internal load. \n\n");
+			throw new UnsupportedOperationException();
+		}
+
+		// ------------------------------------
+
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (load.length > 0) { s += "p" + (int) load[0]; }
+		if (load.length > 1) { s += "p" + (int) load[1]; }
+		if (load.length > 2) { s += "p" + (int) load[2]; }
+		addToModelLabel(model, s);
+
+	}
+
+	/**@param loads A double [][].
+	 * @param coords A IPoint3d[].
+	 * @param model A BemModel.
+	 * @param fieldLabel A String.
+	 * @param active A boolean.*/
+	public static void intLoad(double [][] loads, IPoint3d[] coords, BemModel model, String fieldLabel, boolean active) {
+
+		if (coords.length != loads.length) {
+			System.out.print("\nCheck model defined internal load. Size mismatch.\n"
+					+ "Number of prescribed nodal loads is different from the defined number of nodes of the current internal element. \n\n");
+			throw new UnsupportedOperationException();
+		}
+
+		// ------------------------------------
+
+		Shape shape = getLoadCellShape(model, coords.length);
+
+		BemElement c = new BemElement();
+		c.setLabel("C" + model.getNumberOfActiveAndInactiveInternalElements());
+		c.setProblemDriver(model.getProblemDriver());
+		c.setAnalysisModel(model.getGlobalAnalysisModel());
+		c.setShape(shape);
+		c.setInternal(true);
+		model.add(c);
+
+		int count = model.getNumberOfActiveAndInactiveInternalNodes();
+		for (int i = 0; i < coords.length; i++) {
+			count++;
+			BemNode n = new BemNode(coords[i]);
+			n.setLabel("L" + count);
+			n.setInternal(true);
+			n.setActive(active);
+			c.addNode(n);
+			model.add(n);
+		}
+
+		intLoad(loads, c, model, fieldLabel);
+
+	}
+
+	/**@param loads A double [][].
+	 * @param c A BemElement.
+	 * @param model A BemModel.
+	 * @param fieldLabel A String.*/
+	private static void intLoad(double [][] loads, BemElement c, BemModel model, String fieldLabel) {
+
+		c.setFieldLabel(fieldLabel);
+		c.setActive(true);
+
+		ElementLoad elmLoad = new ElementLineLoad();
+
+		for (int i = 0; i < loads.length; i++) {
+			DoublePointValues dpv = new DoublePointValues();
+			for (int j = 0; j < loads[i].length; j++) {
+				dpv.addPointValue(loads[i][j]);
+			}
+			PointLoad ptLoad = new PointLoad();
+			ptLoad.setLoad(dpv);
+			elmLoad.add(ptLoad);
+		}
+
+		elmLoad.initShape();
+		model.getLoadingList().get(0).addLineLoad(c, elmLoad);
+
+		// ------------------------------------
+
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		s += c.getShape().getClass().getSimpleName();
+		addToModelLabel(model, s);
+
+	}
+
+	/**@param model A BemModel.
+	 * @param i An int.
+	 * @return A shape. */
+	private static Shape getLoadCellShape(BemModel model, int i) {
+
+		Shape shape = null;
+		switch (i) {
+		case 1:
+			shape = model.getShape(BU1.class.getSimpleName());
+			if (shape == null) { shape = new BU1(); model.add(shape); }
+			return shape;
+		case 2:
+			shape = model.getShape(BL2.class.getSimpleName());
+			if (shape == null) { shape = new BL2(); model.add(shape); }
+			return shape;
+		case 3:
+			shape = model.getShape(BL3.class.getSimpleName());
+			if (shape == null) { shape = new BL3(); model.add(shape); }
+			return shape;
+		case 4:
+			shape = model.getShape(BQ4.class.getSimpleName());
+			if (shape == null) { shape = new BQ4(); model.add(shape); }
+			return shape;
+		case 8:
+			shape = model.getShape(BQ8.class.getSimpleName());
+			if (shape == null) { shape = new BQ8(); model.add(shape); }
+			return shape;
+		default:
+			System.out.print("\nUndefined load shape. \n\n");
+			throw new UnsupportedOperationException();
+		}
 
-    }
+	}
 
-    /**@param dT A double[].
-     * @param g A GeometryElement.
-     * @param model A BemModel.*/
-    public static void dLoad(double[] dT, Geometry g, BemModel model) {
+	/**@param dT A double[].
+	 * @param g A GeometryElement.
+	 * @param model A BemModel.*/
+	public static void dLoad(double[] dT, Geometry g, BemModel model) {
 
-        BooleanPointValues bpv = g.displacementPrescribed();
+		BooleanPointValues bpv = g.displacementPrescribed();
 
-        if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-            System.out.print("\nCheck model's boundary conditions definitions. \n"
-                    + "Currently trying to prescribe displacement values and tractions at the same \n"
-                    + "geometric element at the same time. \n\n");
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
 
-            throw new UnsupportedOperationException();
-        }
+			throw new UnsupportedOperationException();
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        ElementLoad elmLoad = new ElementLineLoad();
+		ElementLoad elmLoad = new ElementLineLoad();
 
-        DoublePointValues dpv = new DoublePointValues();
-        for (int i = 0; i < dT.length; i++) { dpv.addPointValue(dT[i]); }
+		DoublePointValues dpv = new DoublePointValues();
+		for (int i = 0; i < dT.length; i++) { dpv.addPointValue(dT[i]); }
 
-        int numberOfNodesPerElement = g.getElementsList().get(0).getIncidence().size();
-        for (int i = 0; i < numberOfNodesPerElement; i++) {
-            PointLoad ptLoadn = new PointLoad();
-            ptLoadn.setLoad(dpv);
-            elmLoad.add(ptLoadn);
-        }
+		int numberOfNodesPerElement = g.getElementsList().get(0).getIncidence().size();
+		for (int i = 0; i < numberOfNodesPerElement; i++) {
+			PointLoad ptLoadn = new PointLoad();
+			ptLoadn.setLoad(dpv);
+			elmLoad.add(ptLoadn);
+		}
 
-        for (int j = 0; j < g.getElementsList().size(); j++) {
-            model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
-        }
+		for (int j = 0; j < g.getElementsList().size(); j++) {
+			model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dT.length > 0) { s += "p" + (int) dT[0]; }
-        if (dT.length > 1) { s += "p" + (int) dT[1]; }
-        if (dT.length > 2) { s += "p" + (int) dT[2]; }
-        s += "at" + g.getLabel();
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dT.length > 0) { s += "p" + (int) dT[0]; }
+		if (dT.length > 1) { s += "p" + (int) dT[1]; }
+		if (dT.length > 2) { s += "p" + (int) dT[2]; }
+		s += "at" + g.getLabel();
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param dT A double[].
-     * @param elmGeo A String.
-     * @param boundaryGeometry A ArrayList of GeometryElements.
-     * @param model A BemModel.*/
-    public static void dLoadLocal(double[] dT, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
+	/**@param dT A double[].
+	 * @param elmGeo A String.
+	 * @param boundaryGeometry A ArrayList of GeometryElements.
+	 * @param model A BemModel.*/
+	public static void dLoadLocal(double[] dT, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
-        Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
-        BooleanPointValues bpv = g.displacementPrescribed();
+		Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
+		BooleanPointValues bpv = g.displacementPrescribed();
 
-        if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-            System.out.print("\nCheck model's boundary conditions definitions. \n"
-                    + "Currently trying to prescribe displacement values and tractions at the same \n"
-                    + "geometric element at the same time. \n\n");
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
 
-            throw new UnsupportedOperationException();
-        }
+			throw new UnsupportedOperationException();
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        // (* ATTENTION! Specific for 2D Elasticity. *)
+		// (* ATTENTION! Specific for 2D Elasticity. *)
 
-        IVector local = new IVector(dT.length);
-        for (int i = 0; i < dT.length; i++) { local.setElement(i, dT[i]); }
+		IVector local = new IVector(dT.length);
+		for (int i = 0; i < dT.length; i++) { local.setElement(i, dT[i]); }
 
-        for (int j = 0; j < g.getElementsList().size(); j++) {
+		for (int j = 0; j < g.getElementsList().size(); j++) {
 
-            ElementLoad elmLoad = new ElementLineLoad();
-            Element e = g.getElementsList().get(j);
-            BemAnalysisModel am = (BemAnalysisModel) e.getAnalysisModel();
+			ElementLoad elmLoad = new ElementLineLoad();
+			Element e = g.getElementsList().get(j);
+			BemAnalysisModel am = (BemAnalysisModel) e.getAnalysisModel();
 
 
 
-            for (int k = 0; k < e.getIncidence().size(); k++) {
+			for (int k = 0; k < e.getIncidence().size(); k++) {
 
-                PointLoad ptLoadn = new PointLoad();
-                DoublePointValues nodalDPV = new DoublePointValues();
+				PointLoad ptLoadn = new PointLoad();
+				DoublePointValues nodalDPV = new DoublePointValues();
 
-                BemNode node = (BemNode) e.getIncidence().get(k).getNode();
-                ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
+				BemNode node = (BemNode) e.getIncidence().get(k).getNode();
+				ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
 
-                IVector vNormal = new IVector(local.getSize());
+				IVector vNormal = new IVector(local.getSize());
 
-                if (!Solver.SHAPE_TYPE_1D.equals(ShapeTypeSelector.CONSTANT)) {
+				if (!Solver.getShapeType1D().equals(ShapeTypeSelector.CONSTANT)) {
 
-                    if (g.getElementsList().contains(nodeElements.get(0))) {
-                        vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
-                    }
+					if (g.getElementsList().contains(nodeElements.get(0))) {
+						vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
+					}
 
-                }
+				}
 
-                if (nodeElements.size() == 2) {
-                    if (g.getElementsList().contains(nodeElements.get(1))) {
-                        vNormal = vNormal.add2(nodeElements.get(1).getNodeNormal(node));
-                    }
-                }
+				if (nodeElements.size() == 2) {
+					if (g.getElementsList().contains(nodeElements.get(1))) {
+						vNormal = vNormal.add2(nodeElements.get(1).getNodeNormal(node));
+					}
+				}
 
-                vNormal.scale(1.0 / vNormal.norm());
-                IMatrix mL = am.getLocalSystemRotationLMatrix(null, null, vNormal);
-                IVector global = mL.mul(local);
+				vNormal.scale(1.0 / vNormal.norm());
+				IMatrix mL = am.getLocalSystemRotationLMatrix(null, null, vNormal);
+				IVector global = mL.mul(local);
 
-                for (int i = 0; i < global.getSize(); i++) { nodalDPV.addPointValue(global.getElement(i)); }
+				for (int i = 0; i < global.getSize(); i++) { nodalDPV.addPointValue(global.getElement(i)); }
 
-                ptLoadn.setLoad(nodalDPV);
-                elmLoad.add(ptLoadn);
+				ptLoadn.setLoad(nodalDPV);
+				elmLoad.add(ptLoadn);
 
-            }
+			}
 
-            model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
-        }
+			model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dT.length > 0) { s += "p" + (int) dT[0]; }
-        if (dT.length > 1) { s += "p" + (int) dT[1]; }
-        s += "at" + elmGeo;
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dT.length > 0) { s += "p" + (int) dT[0]; }
+		if (dT.length > 1) { s += "p" + (int) dT[1]; }
+		s += "at" + elmGeo;
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param dS A IMatrix.
-     * @param elmGeo A String.
-     * @param boundaryGeometry A ArrayList of GeometryElements.
-     * @param model A BemModel.*/
-    public static void dTractionStress(IMatrix dS, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
+	/**@param dS A IMatrix.
+	 * @param elmGeo A String.
+	 * @param boundaryGeometry A ArrayList of GeometryElements.
+	 * @param model A BemModel.*/
+	public static void dTractionStress(IMatrix dS, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
-        Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
-        BooleanPointValues bpv = g.displacementPrescribed();
+		Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
+		BooleanPointValues bpv = g.displacementPrescribed();
 
-        if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-            System.out.print("\nCheck model's boundary conditions definitions. \n"
-                    + "Currently trying to prescribe displacement values and tractions at the same \n"
-                    + "geometric element at the same time. \n\n");
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
 
-            throw new UnsupportedOperationException();
-        }
+			throw new UnsupportedOperationException();
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        // (* ATTENTION! Specific for 2D Elasticity. *)
+		// (* ATTENTION! Specific for 2D Elasticity. *)
 
-        for (int j = 0; j < g.getElementsList().size(); j++) {
+		for (int j = 0; j < g.getElementsList().size(); j++) {
 
-            ElementLoad elmLoad = new ElementLineLoad();
-            Element e = g.getElementsList().get(j);
+			ElementLoad elmLoad = new ElementLineLoad();
+			Element e = g.getElementsList().get(j);
 
-            for (int k = 0; k < e.getIncidence().size(); k++) {
+			for (int k = 0; k < e.getIncidence().size(); k++) {
 
-                PointLoad ptLoadn = new PointLoad();
-                DoublePointValues nodalDPV = new DoublePointValues();
+				PointLoad ptLoadn = new PointLoad();
+				DoublePointValues nodalDPV = new DoublePointValues();
 
-                BemNode node = (BemNode) e.getIncidence().get(k).getNode();
-                ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
+				BemNode node = (BemNode) e.getIncidence().get(k).getNode();
+				ArrayList<BemElement> nodeElements = model.getNodeBoundaryElements(node);
 
-                IVector vNormal = new IVector(2);
+				IVector vNormal = new IVector(2);
 
-                if (g.getElementsList().contains(nodeElements.get(0))) {
-                    vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
-                }
+				if (g.getElementsList().contains(nodeElements.get(0))) {
+					vNormal = vNormal.add2(nodeElements.get(0).getNodeNormal(node));
+				}
 
-                if (nodeElements.size() == 2) {
-                    if (g.getElementsList().contains(nodeElements.get(1))) {
-                        vNormal = vNormal.add2(nodeElements.get(1).getNodeNormal(node));
-                    }
-                }
+				if (nodeElements.size() == 2) {
+					if (g.getElementsList().contains(nodeElements.get(1))) {
+						vNormal = vNormal.add2(nodeElements.get(1).getNodeNormal(node));
+					}
+				}
 
-                vNormal.scale(1.0 / vNormal.norm());
-                IVector traction = dS.mul(vNormal);
+				vNormal.scale(1.0 / vNormal.norm());
+				IVector traction = dS.mul(vNormal);
 
-                for (int i = 0; i < traction.getSize(); i++) { nodalDPV.addPointValue(traction.getElement(i)); }
+				for (int i = 0; i < traction.getSize(); i++) { nodalDPV.addPointValue(traction.getElement(i)); }
 
-                ptLoadn.setLoad(nodalDPV);
-                elmLoad.add(ptLoadn);
+				ptLoadn.setLoad(nodalDPV);
+				elmLoad.add(ptLoadn);
 
-            }
+			}
 
-            model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
-        }
+			model.getLoadingList().get(0).addLineLoad(g.getElementsList().get(j), elmLoad);
+		}
 
-        // ------------------------------------
+		// ------------------------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dS.getElement(0, 0) != 0) { s += "xx" + (int) dS.getElement(0, 0); }
-        if (dS.getElement(1, 1) != 0) { s += "yy" + (int) dS.getElement(1, 1); }
-        if (dS.getElement(0, 1) != 0) { s += "xy" + (int) dS.getElement(0, 1); }
-        s += "at" + elmGeo;
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dS.getElement(0, 0) != 0) { s += "xx" + (int) dS.getElement(0, 0); }
+		if (dS.getElement(1, 1) != 0) { s += "yy" + (int) dS.getElement(1, 1); }
+		if (dS.getElement(0, 1) != 0) { s += "xy" + (int) dS.getElement(0, 1); }
+		s += "at" + elmGeo;
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param dS A IMatrix.
-     * @param boundaryGeometry A ArrayList of GeometryElements.
-     * @param model A BemModel.*/
-    public static void dTractionStress(IMatrix dS, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
+	/**@param dS A IMatrix.
+	 * @param boundaryGeometry A ArrayList of GeometryElements.
+	 * @param model A BemModel.*/
+	public static void dTractionStress(IMatrix dS, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
 
 
-        for (int i = 0; i < boundaryGeometry.size(); i++) {
-            BEMLoadings.dTractionStress(dS, boundaryGeometry.get(i).getLabel(), boundaryGeometry, model);
-        }
+		for (int i = 0; i < boundaryGeometry.size(); i++) {
+			BEMLoadings.dTractionStress(dS, boundaryGeometry.get(i).getLabel(), boundaryGeometry, model);
+		}
 
-        // -----------------------
+		// -----------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dS.getElement(0, 0) != 0) { s += "xx" + (int) dS.getElement(0, 0); }
-        if (dS.getElement(1, 1) != 0) { s += "yy" + (int) dS.getElement(1, 1); }
-        if (dS.getElement(0, 1) != 0) { s += "xy" + (int) dS.getElement(0, 1); }
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dS.getElement(0, 0) != 0) { s += "xx" + (int) dS.getElement(0, 0); }
+		if (dS.getElement(1, 1) != 0) { s += "yy" + (int) dS.getElement(1, 1); }
+		if (dS.getElement(0, 1) != 0) { s += "xy" + (int) dS.getElement(0, 1); }
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param model A BemModel. */
-    public static void setUpLoadingObjects(BemModel model) {
+	/**@param model A BemModel. */
+	public static void setUpLoadingObjects(BemModel model) {
 
-        ScalarFunction scalarFunction = new ConstantFunction();
-        scalarFunction.setLabel("Constant");
-        scalarFunction.setAmplitude(1.0);
-        model.add(scalarFunction);
+		ScalarFunction scalarFunction = new ConstantFunction();
+		scalarFunction.setLabel("Constant");
+		scalarFunction.setAmplitude(1.0);
+		model.add(scalarFunction);
 
-        LoadCase loadCase = new LoadCase();
-        loadCase.setLabel("L1");
-        loadCase.setIsIncremental(false);
-        loadCase.setScalarFunction(scalarFunction);
+		LoadCase loadCase = new LoadCase();
+		loadCase.setLabel("L1");
+		loadCase.setIsIncremental(false);
+		loadCase.setScalarFunction(scalarFunction);
 
-        LoadCombination loadComb = new LoadCombination();
-        loadComb.setLabel("LComb1");
-        loadComb.add(loadCase);
-        model.add(loadComb);
+		LoadCombination loadComb = new LoadCombination();
+		loadComb.setLabel("LComb1");
+		loadComb.add(loadCase);
+		model.add(loadComb);
 
-        FEMLoading load = new FEMLoading();
-        load.setLabel("L1");
-        model.add(load);
+		FEMLoading load = new FEMLoading();
+		load.setLabel("L1");
+		model.add(load);
 
-    }
+	}
 
-    /**@param model A BemModel.
-     * @param s A String. */
-    private static void addToModelLabel(BemModel model, String s) {
+	/**@param model A BemModel.
+	 * @param s A String. */
+	private static void addToModelLabel(BemModel model, String s) {
 
-        if (Solver.FOLDER_WITH_LOAD_PARAMETERS) {
-            String l = model.getLabel();
-            model.setLabel(l + "_" + s);
-        }
+		if (Solver.getFolderWithLoadParameters()) {
+			String l = model.getLabel();
+			model.setLabel(l + "_" + s);
+		}
 
-    }
+	}
 
 }

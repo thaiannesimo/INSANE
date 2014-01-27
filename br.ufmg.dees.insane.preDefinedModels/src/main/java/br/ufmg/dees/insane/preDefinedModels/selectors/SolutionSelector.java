@@ -47,31 +47,31 @@ public abstract class SolutionSelector {
 	 * @return A Solution. */
 	public static Solution create(int currentNumberOfSteps) {
 
-		if (Solver.ANALYSIS.equals(STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(STEADY_STATE)) {
 
-			if (Solver.METHOD.equals(MethodSelector.FEM)) {
+			if (Solver.getMethod().equals(MethodSelector.FEM)) {
 				SteadyState solution = new SteadyState();
 				return solution;
 			}
 
-			if (Solver.METHOD.equals(MethodSelector.BEM)) {
+			if (Solver.getMethod().equals(MethodSelector.BEM)) {
 				BemSteadyState solution = new BemSteadyState();
 				return solution;
 			}
 
 		}
 
-		if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 
 			StaticEquilibriumPath solution = new StaticEquilibriumPath();
 			StandardNewtonRaphson step = new StandardNewtonRaphson();
 
-			step.setTolerance(Solver.CONVERGENCE_TOLERANCE);
-			step.setConvType((byte) Solver.CONVERGENCE_TYPE);
+			step.setTolerance(Solver.getConvergenceTolerance());
+			step.setConvType((byte) Solver.getConvergenceType());
 			step.setNumMaxIterations(100);
 
-			if (Solver.METHOD.equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
-			if (Solver.METHOD.equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
+			if (Solver.getMethod().equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
+			if (Solver.getMethod().equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
 
 			solution.setStep(step);
 			solution.setNumMaxSteps(currentNumberOfSteps);
@@ -88,7 +88,7 @@ public abstract class SolutionSelector {
 	/**@param model A BemModel. */
 	public static void changeModelDueToChosenSolution(BemModel model) {
 
-		if (Solver.ANALYSIS.equals(STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(STEADY_STATE)) {
 
 			// (* Deactivating all automatic generated internal elements.
 			// They are still used to interpolate nodal evaluated
@@ -97,7 +97,7 @@ public abstract class SolutionSelector {
 
 		}
 
-		if (Solver.ANALYSIS.equals(STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 		}
 
 	}

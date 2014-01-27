@@ -54,145 +54,145 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class BEM_Reissner_RectangularPlate  extends BEMModelInstance {
 
-    private static double a = 100.0;
+	private static double a = 100.0;
 
-    private static double dE = 25000000.0;
-    private static double dNu = 0.25;
-    private static double thickness = 0.1 * a;
+	private static double dE = 25000000.0;
+	private static double dNu = 0.25;
+	private static double thickness = 0.1 * a;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static Double length = 4.0 * a;
-    private static Double height = 2.0 * a;
+	private static Double length = 4.0 * a;
+	private static Double height = 2.0 * a;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static int nunFactorlessElementsLength = 2;
-    private static int nunFactorlessElementsHeight = 1;
+	private static int nunFactorlessElementsLength = 2;
+	private static int nunFactorlessElementsHeight = 1;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    @Override
-    public void setModelIdentification(BemModel model) {
+	@Override
+	public void setModelIdentification(BemModel model) {
 
-        model.setLabel(model.getLabel() + "_"
-                + "b" + length.intValue()
-                + "h" + height.intValue());
+		model.setLabel(model.getLabel() + "_"
+				+ "b" + length.intValue()
+				+ "h" + height.intValue());
 
-        setFactorLessCode("" + nunFactorlessElementsLength + nunFactorlessElementsHeight);
+		setFactorLessCode("" + nunFactorlessElementsLength + nunFactorlessElementsHeight);
 
-    }
+	}
 
-    @Override
-    public void setUpModelParameters(BemModel model) {
+	@Override
+	public void setUpModelParameters(BemModel model) {
 
-        BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-        pd.setFundamentalSolution(new ReissnerMindlinPlate());
-        model.setGlobalAnalysisModel(new BemPlateReissnerMindlin());
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		pd.setFundamentalSolution(new ReissnerMindlinPlate());
+		model.setGlobalAnalysisModel(new BemPlateReissnerMindlin());
 
-        model.setLabel(this.getClass().getSimpleName());
+		model.setLabel(this.getClass().getSimpleName());
 
-    }
+	}
 
-    @Override
-    public boolean setUpMaterialParameters(BemModel model) {
+	@Override
+	public boolean setUpMaterialParameters(BemModel model) {
 
-        if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-            model.getMaterialsList().get(0).setMaterialValues("THICKNESS", thickness);
-            return true;
-        }
+		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+			model.getMaterialsList().get(0).setMaterialValues("THICKNESS", thickness);
+			return true;
+		}
 
-        return false;
+		return false;
 
-    }
+	}
 
-    @Override
-    public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+	@Override
+	public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
-        // ------------------------------------
+		// ------------------------------------
 
-        ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-        GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TTT, new IPoint3d(0.0, 0.0));
-        GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FFF, new IPoint3d(length, 0.0));
-        GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FFF, new IPoint3d(length, height));
-        GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TTT, new IPoint3d(0.0, height));
+		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TTT, new IPoint3d(0.0, 0.0));
+		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FFF, new IPoint3d(length, 0.0));
+		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FFF, new IPoint3d(length, height));
+		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TTT, new IPoint3d(0.0, height));
 
-        cornersGeometryI.add(a);
-        cornersGeometryI.add(b);
-        cornersGeometryI.add(c);
-        cornersGeometryI.add(d);
+		cornersGeometryI.add(a);
+		cornersGeometryI.add(b);
+		cornersGeometryI.add(c);
+		cornersGeometryI.add(d);
 
-        ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-        edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_TTT, d, a, nunFactorlessElementsHeight, Shapes.QUADRATIC));
-        edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FFF, a, b, nunFactorlessElementsLength, Shapes.QUADRATIC));
-        edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FFF, b, c, nunFactorlessElementsHeight, Shapes.QUADRATIC));
-        edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FFF, c, d, nunFactorlessElementsLength, Shapes.QUADRATIC));
+		edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_TTT, d, a, nunFactorlessElementsHeight, Shapes.QUADRATIC));
+		edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FFF, a, b, nunFactorlessElementsLength, Shapes.QUADRATIC));
+		edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FFF, b, c, nunFactorlessElementsHeight, Shapes.QUADRATIC));
+		edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FFF, c, d, nunFactorlessElementsLength, Shapes.QUADRATIC));
 
-        BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
+		BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
-        // ------------------------------------
+		// ------------------------------------
 
-        bemMesh.add(boundaryI);
+		bemMesh.add(boundaryI);
 
-    }
+	}
 
-    @Override
-    public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+	@Override
+	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
-        BemModel model = bemMesh.get(0).getModel();
-        //ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		BemModel model = bemMesh.get(0).getModel();
+		//ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
-        // ------------------------------------
+		// ------------------------------------
 
-        //double[] dLoad1 = new double[] {0.0, 0.0, -a};
-        //Loadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		//double[] dLoad1 = new double[] {0.0, 0.0, -a};
+		//Loadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
-        // ------------------------------------
+		// ------------------------------------
 
-        double [] qLoad = new double[] { 0.0, 0.0, -a};
-        BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+		double [] qLoad = new double[] { 0.0, 0.0, -a};
+		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
-    }
+	}
 
-    @Override
-    public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
+	@Override
+	public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
 
-        ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-        ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
 
-        // ------------------------------------
+		// ------------------------------------
 
-        GeometryEdge rA = Geometry.getGeometryEdge("A", edgesGeometryI);
-        GeometryEdge rB = Geometry.getGeometryEdge("B", edgesGeometryI);
-        GeometryEdge rC = Geometry.getGeometryEdge("C", edgesGeometryI);
-        GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
+		GeometryEdge rA = Geometry.getGeometryEdge("A", edgesGeometryI);
+		GeometryEdge rB = Geometry.getGeometryEdge("B", edgesGeometryI);
+		GeometryEdge rC = Geometry.getGeometryEdge("C", edgesGeometryI);
+		GeometryEdge rD = Geometry.getGeometryEdge("D", edgesGeometryI);
 
-        AreaMeshingLayer initialLayer = new AreaMeshingLayer(rD.getElementsList());
-        AreaMeshingLayer rightLayer = new AreaMeshingLayer(rA.getElementsList());
-        AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
-        AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
+		AreaMeshingLayer initialLayer = new AreaMeshingLayer(rD.getElementsList());
+		AreaMeshingLayer rightLayer = new AreaMeshingLayer(rA.getElementsList());
+		AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
+		AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
 
-        GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
+		GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
 
-        surfacesGeometryI.add(faceA);
+		surfacesGeometryI.add(faceA);
 
-        // ------------------------------------
+		// ------------------------------------
 
-    }
+	}
 
-    @Override
-    public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
+	@Override
+	public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
 
-        ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
 
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA);
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
-        LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA, 1.0);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.0);
 
-    }
+	}
 
 }

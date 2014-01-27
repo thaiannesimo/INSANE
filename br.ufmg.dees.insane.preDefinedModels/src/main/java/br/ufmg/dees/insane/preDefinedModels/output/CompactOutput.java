@@ -68,7 +68,7 @@ public class CompactOutput {
 	 * @param seconds Execution time. */
 	public static void writeTestSolution(BemModel model, Solution solution, String subPath, float seconds) {
 
-		if (Solver.WRITE) {
+		if (Solver.getWrite()) {
 
 			String name = model.getLabel();
 
@@ -84,27 +84,27 @@ public class CompactOutput {
 				BufferedWriter out = new BufferedWriter(fstream);
 
 				out.write("------------------------------------------------------------------------------------------------\n\n");
-				out.write(printModelInfo(model, subPath, Solver.WRITE));
-				out.write(printSolutionInfo(solution, Solver.WRITE));
+				out.write(printModelInfo(model, subPath, Solver.getWrite()));
+				out.write(printSolutionInfo(solution, Solver.getWrite()));
 				out.write("\n\n------------------------------------------------------------------------------------------------");
-				out.write(printCoordinates(model, Solver.WRITE));
-				out.write(printElementsNodesNumbers(model, Solver.WRITE));
+				out.write(printCoordinates(model, Solver.getWrite()));
+				out.write(printElementsNodesNumbers(model, Solver.getWrite()));
 
-				if (Solver.SOLVE) {
+				if (Solver.getSolve()) {
 
-					out.write(printStateVariables(model, Solver.WRITE));
-					out.write(printPreviousVariable(model, Degeneration.IVAR, Solver.WRITE));
-					out.write(printPreviousVariable(model, Degeneration.DIVAR, Solver.WRITE));
+					out.write(printStateVariables(model, Solver.getWrite()));
+					out.write(printPreviousVariable(model, Degeneration.IVAR, Solver.getWrite()));
+					out.write(printPreviousVariable(model, Degeneration.DIVAR, Solver.getWrite()));
 
 					if (model.getConstitutiveModelsList().get(0) instanceof UCMSingleLoadingFunction) {
 						if (((UCMSingleLoadingFunction) model.getConstitutiveModelsList().get(0)).getFilter() instanceof SLFEPCMVonMises) {
-							out.write(printPreviousVariable(model, SLFEPCMVonMises.PLASTIC_STRAIN, Solver.WRITE));
+							out.write(printPreviousVariable(model, SLFEPCMVonMises.PLASTIC_STRAIN, Solver.getWrite()));
 						}
 					}
 
 				}
 
-				out.write(printDateAndExectutionTime(seconds, Solver.WRITE));
+				out.write(printDateAndExectutionTime(seconds, Solver.getWrite()));
 
 				out.close();
 
@@ -234,7 +234,7 @@ public class CompactOutput {
 
 		String s = "";
 
-		if (print && (Solver.SECOND_BIE.equals(SecondBIESelector.DIVBIE) || Solver.SECOND_BIE.equals(SecondBIESelector.IVBIE))) {
+		if (print && (Solver.getSecondBie().equals(SecondBIESelector.DIVBIE) || Solver.getSecondBie().equals(SecondBIESelector.IVBIE))) {
 
 			s += "\n\n" + key + "\n";
 			ListIterator<Node> list = model.getNodesList().listIterator();

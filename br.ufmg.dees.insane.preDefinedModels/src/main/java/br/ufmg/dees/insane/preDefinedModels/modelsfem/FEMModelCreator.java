@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
-import br.ufmg.dees.insane.preDefinedModels.selectors.ModelSelector;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /** */
@@ -47,11 +47,11 @@ public class FEMModelCreator {
 
 		// ----------------------------------------------------------------
 
-		if (Solver.PROBLEM.equals(ModelSelector.FEM_PERFORATED_STRIP_4)) { mI = new FEM_PerfuratedStrip4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) { mI = new FEM_CircularNotchedStrip4(); }
-		if (Solver.PROBLEM.equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) { mI = new FEM_ThreePointBending2(); }
-		if (Solver.PROBLEM.equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) { mI = new FEM_FourPointBendingType1(); }
-		if (Solver.PROBLEM.equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) { mI = new FEM_TensionTestSpecimen4(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_PERFORATED_STRIP_4)) { mI = new FEM_PerfuratedStrip4(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_CIRCULAR_NOTCHED_STRIP_4)) { mI = new FEM_CircularNotchedStrip4(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) { mI = new FEM_ThreePointBending2(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) { mI = new FEM_FourPointBendingType1(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) { mI = new FEM_TensionTestSpecimen4(); }
 
 		// ----------------------------------------------------------------
 
@@ -63,7 +63,7 @@ public class FEMModelCreator {
 
 		long endTime = System.currentTimeMillis();
 		float seconds = (endTime - startTime) / 1000F;
-		if (Solver.PRINT) { System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n"); }
+		if (Solver.getPrint()) { System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n"); }
 
 		return model;
 

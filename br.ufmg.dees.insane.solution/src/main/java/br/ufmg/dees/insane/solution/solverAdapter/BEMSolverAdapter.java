@@ -59,7 +59,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 	private IVector duq;
 
 	/** Temporary. For timing tests.*/
-	private boolean print = true;
+	private boolean print = false;
 
 	/**
 	 * @return The ep vector. */

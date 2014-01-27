@@ -48,101 +48,101 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** */
 public class FEMLoadings {
 
-    /**@param dT A double[].
-     * @param g A GeometryElement.
-     * @param model A BemModel.*/
-    public static void dConstantLoad(double[] dT, Geometry g, Model model) {
+	/**@param dT A double[].
+	 * @param g A GeometryElement.
+	 * @param model A BemModel.*/
+	public static void dConstantLoad(double[] dT, Geometry g, Model model) {
 
-        double d = ((GeometryEdge) g).getPi().getPoint().distance(((GeometryEdge) g).getPf().getPoint());
+		double d = ((GeometryEdge) g).getPi().getPoint().distance(((GeometryEdge) g).getPf().getPoint());
 
-        for (int i = 0; i < dT.length; i++) { dT[i] = dT[i] * d; }
+		for (int i = 0; i < dT.length; i++) { dT[i] = dT[i] * d; }
 
-        BooleanPointValues bpv = g.displacementPrescribed();
+		BooleanPointValues bpv = g.displacementPrescribed();
 
-        if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
 
-            System.out.print("\nCheck model's boundary conditions definitions. \n"
-                    + "Currently trying to prescribe displacement values and tractions at the same \n"
-                    + "geometric element at the same time. \n\n");
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
 
-            throw new UnsupportedOperationException();
-        }
+			throw new UnsupportedOperationException();
+		}
 
-        // ------------------------------------
-        // Extremely particular case. Attention.
+		// ------------------------------------
+		// Extremely particular case. Attention.
 
-        Integer nNodes = g.getNodesList().size() - 1;
-        HashMap<Node, PointValues> pointValues = new HashMap<Node, PointValues>();
+		Integer nNodes = g.getNodesList().size() - 1;
+		HashMap<Node, PointValues> pointValues = new HashMap<Node, PointValues>();
 
-        for (int i = 0; i < g.getElementsList().size(); i++) {
-            for (int k = 0; k < g.getElementsList().get(i).getIncidence().size(); k++) {
-                Node n = g.getElementsList().get(i).getIncidence().get(k).getNode();
-                if (pointValues.containsKey(n)) {
-                    PointValues pv = pointValues.get(n);
-                    for (int j = 0; j < pv.getSize(); j++) {
-                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
-                    }
-                } else {
-                    PointValues pv = new DoublePointValues();
-                    for (int j = 0; j < dT.length; j++) {
-                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.addPointValue(dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-                        if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
-                            if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
-                            if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0) / nNodes.doubleValue())); }
-                        }
-                    }
-                    pointValues.put(n, pv);
-                }
-            }
-        }
+		for (int i = 0; i < g.getElementsList().size(); i++) {
+			for (int k = 0; k < g.getElementsList().get(i).getIncidence().size(); k++) {
+				Node n = g.getElementsList().get(i).getIncidence().get(k).getNode();
+				if (pointValues.containsKey(n)) {
+					PointValues pv = pointValues.get(n);
+					for (int j = 0; j < pv.getSize(); j++) {
+						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
+						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
+					}
+				} else {
+					PointValues pv = new DoublePointValues();
+					for (int j = 0; j < dT.length; j++) {
+						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.addPointValue(dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
+						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+							if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
+							if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0) / nNodes.doubleValue())); }
+						}
+					}
+					pointValues.put(n, pv);
+				}
+			}
+		}
 
-        model.getLoadingList().get(0).setNodalValues(pointValues);
+		model.getLoadingList().get(0).setNodalValues(pointValues);
 
-        // ------------------------------------
+		// ------------------------------------
 
-        String s = Thread.currentThread().getStackTrace()[1].getMethodName();
-        if (dT.length > 0) { s += "p" + (int) dT[0]; }
-        if (dT.length > 1) { s += "p" + (int) dT[1]; }
-        if (dT.length > 2) { s += "p" + (int) dT[2]; }
-        s += "at" + g.getLabel();
-        addToModelLabel(model, s);
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dT.length > 0) { s += "p" + (int) dT[0]; }
+		if (dT.length > 1) { s += "p" + (int) dT[1]; }
+		if (dT.length > 2) { s += "p" + (int) dT[2]; }
+		s += "at" + g.getLabel();
+		addToModelLabel(model, s);
 
-    }
+	}
 
-    /**@param model A BemModel. */
-    public static void setUpLoadingObjects(Model model) {
+	/**@param model A BemModel. */
+	public static void setUpLoadingObjects(Model model) {
 
-        ScalarFunction scalarFunction = new ConstantFunction();
-        scalarFunction.setLabel("Constant");
-        scalarFunction.setAmplitude(1.0);
-        model.add(scalarFunction);
+		ScalarFunction scalarFunction = new ConstantFunction();
+		scalarFunction.setLabel("Constant");
+		scalarFunction.setAmplitude(1.0);
+		model.add(scalarFunction);
 
-        LoadCase loadCase = new LoadCase();
-        loadCase.setLabel("L1");
-        loadCase.setIsIncremental(true);
-        loadCase.setScalarFunction(scalarFunction);
+		LoadCase loadCase = new LoadCase();
+		loadCase.setLabel("L1");
+		loadCase.setIsIncremental(true);
+		loadCase.setScalarFunction(scalarFunction);
 
-        LoadCombination loadComb = new LoadCombination();
-        loadComb.setLabel("LComb1");
-        loadComb.add(loadCase);
-        model.add(loadComb);
+		LoadCombination loadComb = new LoadCombination();
+		loadComb.setLabel("LComb1");
+		loadComb.add(loadCase);
+		model.add(loadComb);
 
-        FEMLoading load = new FEMLoading();
-        load.setLabel("L1");
-        model.add(load);
+		FEMLoading load = new FEMLoading();
+		load.setLabel("L1");
+		model.add(load);
 
-    }
+	}
 
-    /**@param model A BemModel.
-     * @param s A String. */
-    private static void addToModelLabel(Model model, String s) {
+	/**@param model A BemModel.
+	 * @param s A String. */
+	private static void addToModelLabel(Model model, String s) {
 
-        if (Solver.FOLDER_WITH_LOAD_PARAMETERS) {
-            String l = model.getLabel();
-            model.setLabel(l + "_" + s);
-        }
+		if (Solver.getFolderWithLoadParameters()) {
+			String l = model.getLabel();
+			model.setLabel(l + "_" + s);
+		}
 
-    }
+	}
 
 }

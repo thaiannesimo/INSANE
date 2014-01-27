@@ -50,101 +50,101 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**  */
 public class BEM_ICircularTunnel4  extends BEMModelInstance {
 
-    private static double dE = 10000000.0;
-    private static double dNu = 0.0;
+	private static double dE = 10000000.0;
+	private static double dNu = 0.0;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static Double radius = 1000.0;
+	private static Double radius = 1000.0;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    private static int numberElementsRadius = 1;
+	private static int numberElementsRadius = 1;
 
-    // ----------------------------------------------
+	// ----------------------------------------------
 
-    @Override
-    public void setModelIdentification(BemModel model) {
+	@Override
+	public void setModelIdentification(BemModel model) {
 
-        model.setLabel(model.getLabel() + "_"
-                + "r" + radius.intValue());
+		model.setLabel(model.getLabel() + "_"
+				+ "r" + radius.intValue());
 
-        setFactorLessCode("" + numberElementsRadius);
+		setFactorLessCode("" + numberElementsRadius);
 
-    }
+	}
 
-    @Override
-    public void setUpModelParameters(BemModel model) {
+	@Override
+	public void setUpModelParameters(BemModel model) {
 
-        BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-        pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
-        model.setGlobalAnalysisModel(new BemPlaneStrain());
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
+		model.setGlobalAnalysisModel(new BemPlaneStrain());
 
-        model.setInfiniteDomain(true);
+		model.setInfiniteDomain(true);
 
-        model.setLabel(this.getClass().getSimpleName());
+		model.setLabel(this.getClass().getSimpleName());
 
-    }
+	}
 
-    @Override
-    public boolean setUpMaterialParameters(BemModel model) {
+	@Override
+	public boolean setUpMaterialParameters(BemModel model) {
 
-        if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-            model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-            model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-            return true;
-        }
+		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+			return true;
+		}
 
-        return false;
+		return false;
 
-    }
+	}
 
-    @Override
-    public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+	@Override
+	public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
-        // ------------------------------------
+		// ------------------------------------
 
-        ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-        double cIx = 0.0;
-        double cIy = 0.0;
+		double cIx = 0.0;
+		double cIy = 0.0;
 
-        IPoint3d centerI = new IPoint3d(cIx, cIy);
+		IPoint3d centerI = new IPoint3d(cIx, cIy);
 
-        GeometryCorner cn = new GeometryCorner("cn", Mesh.BPV_FF, new IPoint3d(cIx, cIy + radius));
-        GeometryCorner ce = new GeometryCorner("ce", Mesh.BPV_FF, new IPoint3d(cIx + radius, cIy));
+		GeometryCorner cn = new GeometryCorner("cn", Mesh.BPV_FF, new IPoint3d(cIx, cIy + radius));
+		GeometryCorner ce = new GeometryCorner("ce", Mesh.BPV_FF, new IPoint3d(cIx + radius, cIy));
 
-        cornersGeometryI.add(cn);
-        cornersGeometryI.add(ce);
+		cornersGeometryI.add(cn);
+		cornersGeometryI.add(ce);
 
-        ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-        edgesGeometryI.add(new GeometryCircle("NE", Mesh.BPV_FF, cn, ce, radius, centerI, +Math.PI / 2.0, 0.0, numberElementsRadius, Shapes.QUADRATIC));
+		edgesGeometryI.add(new GeometryCircle("NE", Mesh.BPV_FF, cn, ce, radius, centerI, +Math.PI / 2.0, 0.0, numberElementsRadius, Shapes.QUADRATIC));
 
-        BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
+		BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
-        // ------------------------------------
+		// ------------------------------------
 
-        bemMesh.add(boundaryI);
+		bemMesh.add(boundaryI);
 
-    }
+	}
 
-    @Override
-    public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+	@Override
+	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
-        BemModel model = bemMesh.get(0).getModel();
-        ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
+		BemModel model = bemMesh.get(0).getModel();
+		ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
 
-        // ------------------------------------
+		// ------------------------------------
 
-        IMatrix dStress1 = new IMatrix(2, 2);
+		IMatrix dStress1 = new IMatrix(2, 2);
 
-        dStress1.setElement(1, 1, 3.0);
+		dStress1.setElement(1, 1, 3.0);
 
-        BEMLoadings.dTractionStress(dStress1, boundaryGeometry, model);
+		BEMLoadings.dTractionStress(dStress1, boundaryGeometry, model);
 
-        // ------------------------------------
+		// ------------------------------------
 
-    }
+	}
 
 }

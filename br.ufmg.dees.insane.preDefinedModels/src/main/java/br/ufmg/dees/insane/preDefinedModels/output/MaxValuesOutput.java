@@ -50,276 +50,276 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**  */
 public class MaxValuesOutput {
 
-    private static ArrayList<String> outputFilesFilesInformation = new ArrayList<String>();
+	private static ArrayList<String> outputFilesFilesInformation = new ArrayList<String>();
 
-    public static final String BY_NUMBER_OF_NODES = "byNumNodes";
-    public static final String BY_NUMBER_OF_NONLINEAR_STEPS = "byNumSteps";
-    public static final String BY_SIZE_FACTOR = "bySizeFactor";
+	public static final String BY_NUMBER_OF_NODES = "byNumNodes";
+	public static final String BY_NUMBER_OF_NONLINEAR_STEPS = "byNumSteps";
+	public static final String BY_SIZE_FACTOR = "bySizeFactor";
 
-    /** @param model A BemModel.
-     * @return A ArrayList of Strings. */
-    public static ArrayList<String> getSequences(Model model) {
+	/** @param model A BemModel.
+	 * @return A ArrayList of Strings. */
+	public static ArrayList<String> getSequences(Model model) {
 
-        ArrayList<String> sequencesList = new ArrayList<String>();
+		ArrayList<String> sequencesList = new ArrayList<String>();
 
-        for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-            sequencesList.add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-            sequencesList.add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-        }
+		for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+			sequencesList.add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+			sequencesList.add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+		}
 
-        if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE) || model.getProblemDriver() instanceof Parametric) {
+		if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE) || model.getProblemDriver() instanceof Parametric) {
 
-            for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
-                sequencesList.add("Max." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
-                sequencesList.add("Min." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
-            }
-            for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
-                sequencesList.add("Max." + model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
-                sequencesList.add("Min." + model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
-            }
+			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+				sequencesList.add("Max." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
+				sequencesList.add("Min." + model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i]);
+			}
+			for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
+				sequencesList.add("Max." + model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
+				sequencesList.add("Min." + model.getGlobalAnalysisModel().getInternalVariablesLabels()[i]);
+			}
 
-        }
+		}
 
-        return sequencesList;
-    }
+		return sequencesList;
+	}
 
-    /**@param model A BemModel.
-     * @param subPath A String.
-     * @param iAbs A int.
-     * @param abs A String. */
-    public static void printMaxValues(Model model, String subPath, int iAbs, String abs) {
+	/**@param model A BemModel.
+	 * @param subPath A String.
+	 * @param iAbs A int.
+	 * @param abs A String. */
+	public static void printMaxValues(Model model, String subPath, int iAbs, String abs) {
 
-        if (Solver.WRITE) {
+		if (Solver.getWrite()) {
 
-            //outputFilesStatus.clear();
-            //outputCompletePath.clear();
+			//outputFilesStatus.clear();
+			//outputCompletePath.clear();
 
-            ArrayList<String> sequencesList = getSequences(model);
-            for (Iterator<String> sl = sequencesList.iterator(); sl.hasNext();) {
-                String s = sl.next();
-                String delims = "[.]+";
-                String[] sTokens = s.split(delims);
+			ArrayList<String> sequencesList = getSequences(model);
+			for (Iterator<String> sl = sequencesList.iterator(); sl.hasNext();) {
+				String s = sl.next();
+				String delims = "[.]+";
+				String[] sTokens = s.split(delims);
 
-                try {
+				try {
 
-                    (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
-                    File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\",  s + ".txtm");
+					(new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
+					File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\",  s + ".txtm");
 
-                    boolean preExistingModelSequence = false;
-                    boolean fileFound = file.exists();
-                    boolean pointAdded = false;
-                    boolean pointChanged = false;
+					boolean preExistingModelSequence = false;
+					boolean fileFound = file.exists();
+					boolean pointAdded = false;
+					boolean pointChanged = false;
 
-                    //------------------------------------------------------
+					//------------------------------------------------------
 
-                    if (!fileFound) {
+					if (!fileFound) {
 
-                        FileWriter fstreamWriter;
-                        fstreamWriter = new FileWriter(file, true);
-                        BufferedWriter out = new BufferedWriter(fstreamWriter);
+						FileWriter fstreamWriter;
+						fstreamWriter = new FileWriter(file, true);
+						BufferedWriter out = new BufferedWriter(fstreamWriter);
 
-                        out.write("\n" + model.getLabel() + "\n");
-                        out.write(iAbs + "\t");
-                        out.write(writeValues(sTokens[0], sTokens[1], model));
-                        out.write("\n");
+						out.write("\n" + model.getLabel() + "\n");
+						out.write(iAbs + "\t");
+						out.write(writeValues(sTokens[0], sTokens[1], model));
+						out.write("\n");
 
-                        out.close();
+						out.close();
 
-                    } else {
+					} else {
 
-                        FileInputStream fstream = new FileInputStream(file);
-                        DataInputStream in = new DataInputStream(fstream);
-                        @SuppressWarnings("resource")
-                        BufferedReader br = new BufferedReader(new InputStreamReader(in));
-                        String strLine;
-                        StringBuffer fileContent = new StringBuffer();
+						FileInputStream fstream = new FileInputStream(file);
+						DataInputStream in = new DataInputStream(fstream);
+						@SuppressWarnings("resource")
+						BufferedReader br = new BufferedReader(new InputStreamReader(in));
+						String strLine;
+						StringBuffer fileContent = new StringBuffer();
 
-                        while ((strLine = br.readLine()) != null) {
+						while ((strLine = br.readLine()) != null) {
 
-                            String[] tokens = strLine.split("\t");
+							String[] tokens = strLine.split("\t");
 
-                            if (tokens[0].equals(model.getLabel())) {
+							if (tokens[0].equals(model.getLabel())) {
 
-                                fileContent.append(strLine);
-                                fileContent.append("\n");
+								fileContent.append(strLine);
+								fileContent.append("\n");
 
-                                preExistingModelSequence = true;
+								preExistingModelSequence = true;
 
-                                boolean notEnd = true;
-                                while (notEnd) {
+								boolean notEnd = true;
+								while (notEnd) {
 
-                                    strLine = br.readLine();
+									strLine = br.readLine();
 
-                                    if (strLine == null || strLine.isEmpty()) {
-                                        if (!pointAdded && !pointChanged) {
-                                            String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
-                                            fileContent.append(newLine);
-                                            fileContent.append("\n");
-                                            pointAdded = true;
-                                        }
-                                        if (strLine != null) { fileContent.append("\n"); }
-                                        notEnd = false;
-                                        break;
-                                    }
+									if (strLine == null || strLine.isEmpty()) {
+										if (!pointAdded && !pointChanged) {
+											String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
+											fileContent.append(newLine);
+											fileContent.append("\n");
+											pointAdded = true;
+										}
+										if (strLine != null) { fileContent.append("\n"); }
+										notEnd = false;
+										break;
+									}
 
-                                    String[] lineTokens = strLine.split("\t");
+									String[] lineTokens = strLine.split("\t");
 
-                                    Integer perNodes = Integer.parseInt(lineTokens[0]);
+									Integer perNodes = Integer.parseInt(lineTokens[0]);
 
-                                    if ((perNodes.equals(iAbs))) {
+									if ((perNodes.equals(iAbs))) {
 
-                                        String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
-                                        fileContent.append(newLine);
-                                        fileContent.append("\n");
-                                        pointChanged = true;
+										String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
+										fileContent.append(newLine);
+										fileContent.append("\n");
+										pointChanged = true;
 
-                                    } else if (perNodes > iAbs && !pointAdded && !pointChanged) {
+									} else if (perNodes > iAbs && !pointAdded && !pointChanged) {
 
-                                        String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
-                                        fileContent.append(newLine);
-                                        fileContent.append("\n");
-                                        fileContent.append(strLine);
-                                        fileContent.append("\n");
-                                        pointAdded = true;
-
-                                    } else {
-
-                                        fileContent.append(strLine);
-                                        fileContent.append("\n");
+										String newLine = iAbs + "\t" + writeValues(sTokens[0], sTokens[1], model);
+										fileContent.append(newLine);
+										fileContent.append("\n");
+										fileContent.append(strLine);
+										fileContent.append("\n");
+										pointAdded = true;
+
+									} else {
+
+										fileContent.append(strLine);
+										fileContent.append("\n");
 
-                                    }
+									}
 
-                                }
+								}
 
-                            } else {
+							} else {
 
-                                fileContent.append(strLine);
-                                fileContent.append("\n");
+								fileContent.append(strLine);
+								fileContent.append("\n");
 
-                            }
-                        }
+							}
+						}
 
 
-                        FileWriter fstreamWriter = new FileWriter(file);
-                        BufferedWriter out = new BufferedWriter(fstreamWriter);
-                        out.write(fileContent.toString());
+						FileWriter fstreamWriter = new FileWriter(file);
+						BufferedWriter out = new BufferedWriter(fstreamWriter);
+						out.write(fileContent.toString());
 
-                        if (!preExistingModelSequence) {
+						if (!preExistingModelSequence) {
 
-                            out.write("\n" + model.getLabel() + "\n");
-                            out.write(iAbs + "\t");
-                            out.write(writeValues(sTokens[0], sTokens[1], model));
-                            out.write("\n");
-                            pointAdded = true;
+							out.write("\n" + model.getLabel() + "\n");
+							out.write(iAbs + "\t");
+							out.write(writeValues(sTokens[0], sTokens[1], model));
+							out.write("\n");
+							pointAdded = true;
 
-                        }
+						}
 
-                        out.close();
-
-                    }
-
-                    setFileStatus(file, subPath, fileFound, pointAdded, pointChanged);
-
-                } catch (IOException e) {
-                    throw new UnsupportedOperationException("Exception.");
-                }
-            }
-        }
-    }
-
-    /**@param s0 A String.
-     * @param s1 A String.
-     * @param model A BemModel.
-     * @return A String. */
-    public static String writeValues(String s0, String s1, Model model) {
-
-        String s = "";
-
-        double v = 0.0; String vL = ""; boolean first = true;
-
-        for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-
-            if (s1.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
-                ListIterator<Node> list = model.getNodesList().listIterator();
-                while (list.hasNext()) {
-                    Node n = list.next();
-                    if ((n instanceof BemNode && ((BemNode) n).isActive()) || !(n instanceof BemNode)) {
-                        double du = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i);
-                        if (s0.equals("Max")) {
-                            if (v <= du || first) { v = du; vL = n.getLabel(); }
-                        }
-                        if (s0.equals("Min")) {
-                            if (v >= du || first) { v = du; vL = n.getLabel(); }
-                        }
-                        first = false;
-                    }
-                }
-            }
-
-        }
-
-        if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
-
-            for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
-
-                String var = "";
-                if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) { var =  Degeneration.DIVAR; }
-                if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) { var =  Degeneration.IVAR; }
-
-                if (!var.equals("")) {
-                    ListIterator<Node> list = model.getNodesList().listIterator();
-                    while (list.hasNext()) {
-                        BemNode n = (BemNode) list.next();
-                        if (n.isActive()) {
-                            double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var)).getElement(i);
-                            if (s0.equals("Max")) {
-                                if (v <= ds || first) { v = ds; vL = n.getLabel(); }
-                            }
-                            if (s0.equals("Min")) {
-                                if (v >= ds || first) { v = ds; vL = n.getLabel(); }
-                            }
-                            first = false;
-                        }
-                    }
-                }
-
-            }
-
-
-
-        }
-        s +=  v + "\t" + vL;
-        return s;
-    }
-
-
-    /**@param file A File.
-     * @param subPath A String.
-     * @param fileFound A boolean.
-     * @param valueAdded A boolean.
-     * @param valueChanged A boolean. */
-    private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded, boolean valueChanged) {
-
-        if (!fileFound) {
-            outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
-        } else if (valueChanged) {
-            outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
-        } else if (valueAdded) {
-            outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
-        }
-
-    }
-
-    /** @param print A boolean. */
-    public static void printFileOperationsInformation(boolean print) {
-        if (print) {
-            System.out.print("\n-------- AUXILIARY FILES OPERATIONS LOG --------------------------------------------------------------------------\n\n");
-            for (int i = 0; i < outputFilesFilesInformation.size(); i++) {
-                System.out.print(outputFilesFilesInformation.get(i) + "\n");
-            }
-            System.out.print("\n------------------------------------------------------------------------------------------------------------------");
-        }
-    }
+						out.close();
+
+					}
+
+					setFileStatus(file, subPath, fileFound, pointAdded, pointChanged);
+
+				} catch (IOException e) {
+					throw new UnsupportedOperationException("Exception.");
+				}
+			}
+		}
+	}
+
+	/**@param s0 A String.
+	 * @param s1 A String.
+	 * @param model A BemModel.
+	 * @return A String. */
+	public static String writeValues(String s0, String s1, Model model) {
+
+		String s = "";
+
+		double v = 0.0; String vL = ""; boolean first = true;
+
+		for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+
+			if (s1.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+				ListIterator<Node> list = model.getNodesList().listIterator();
+				while (list.hasNext()) {
+					Node n = list.next();
+					if ((n instanceof BemNode && ((BemNode) n).isActive()) || !(n instanceof BemNode)) {
+						double du = n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i);
+						if (s0.equals("Max")) {
+							if (v <= du || first) { v = du; vL = n.getLabel(); }
+						}
+						if (s0.equals("Min")) {
+							if (v >= du || first) { v = du; vL = n.getLabel(); }
+						}
+						first = false;
+					}
+				}
+			}
+
+		}
+
+		if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
+
+			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+
+				String var = "";
+				if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) { var =  Degeneration.DIVAR; }
+				if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) { var =  Degeneration.IVAR; }
+
+				if (!var.equals("")) {
+					ListIterator<Node> list = model.getNodesList().listIterator();
+					while (list.hasNext()) {
+						BemNode n = (BemNode) list.next();
+						if (n.isActive()) {
+							double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var)).getElement(i);
+							if (s0.equals("Max")) {
+								if (v <= ds || first) { v = ds; vL = n.getLabel(); }
+							}
+							if (s0.equals("Min")) {
+								if (v >= ds || first) { v = ds; vL = n.getLabel(); }
+							}
+							first = false;
+						}
+					}
+				}
+
+			}
+
+
+
+		}
+		s +=  v + "\t" + vL;
+		return s;
+	}
+
+
+	/**@param file A File.
+	 * @param subPath A String.
+	 * @param fileFound A boolean.
+	 * @param valueAdded A boolean.
+	 * @param valueChanged A boolean. */
+	private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded, boolean valueChanged) {
+
+		if (!fileFound) {
+			outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+		} else if (valueChanged) {
+			outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+		} else if (valueAdded) {
+			outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+		}
+
+	}
+
+	/** @param print A boolean. */
+	public static void printFileOperationsInformation(boolean print) {
+		if (print) {
+			System.out.print("\n-------- AUXILIARY FILES OPERATIONS LOG --------------------------------------------------------------------------\n\n");
+			for (int i = 0; i < outputFilesFilesInformation.size(); i++) {
+				System.out.print(outputFilesFilesInformation.get(i) + "\n");
+			}
+			System.out.print("\n------------------------------------------------------------------------------------------------------------------");
+		}
+	}
 
 
 }

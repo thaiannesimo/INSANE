@@ -106,13 +106,13 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	@Override
 	public boolean setUpMaterialParameters(BemModel model) {
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			return true;
 		}
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
@@ -237,7 +237,7 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
 			double dispTotalFactor = 0.051 * a;
 			String nodeControl = "5";
 			int directionControl = 2;
@@ -252,7 +252,7 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	@Override
 	public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
 
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.LOAD_CONTROL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
 			double elasticLoadFactor = 0.45;
 			IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
 			return true;

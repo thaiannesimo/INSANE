@@ -32,12 +32,12 @@ import java.util.Observer;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.AssemblerSelector;
 import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEMModelCreator;
 import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEMModelInstance;
 import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
-import br.ufmg.dees.insane.preDefinedModels.selectors.AssemblerSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -45,184 +45,189 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 /** */
 public class BEMAnalysis implements Observer {
 
-    private BemModel model;
-    private BemAssembler assembler;
-    private Solution solution;
-    private PersistenceAsXML persistence;
+	private BemModel model;
+	private BemAssembler assembler;
+	private Solution solution;
+	private PersistenceAsXML persistence;
 
-    private long currentStartingTime;
-    private Integer currentDiscretizationFactor;
-    private Integer currentParameterFactor;
-    private Integer currentNumberOfSteps;
+	private long currentStartingTime;
+	private Integer currentDiscretizationFactor;
+	private Integer currentParameterFactor;
+	private Integer currentNumberOfSteps;
 
-    private String subPath;
-    private String modelId1;
-    private String modelId2;
+	private String subPath;
+	private String modelId1;
+	private String modelId2;
 
-    /** */
-    public void execute() {
+	/** */
+	public void execute() {
 
-        long overall = System.currentTimeMillis();
+		long overall = System.currentTimeMillis();
 
-        for (int s = Solver.INITIAL_SIZE_FACTOR; s <= Solver.FINAL_SIZE_FACTOR; s += Solver.SIZE_FACTOR_STEP) {
-            for (int i = Solver.INITIAL_DISCRETIZATION_FACTOR; i <= Solver.FINAL_DISCRETIZATION_FACTOR; i += Solver.DISCRETIZATION_FACTOR_STEP) {
-                for (int j = Solver.INITIAL_NUMBER_OF_STEPS; j <= Solver.FINAL_NUMBER_OF_STEPS; j += Solver.NUMBER_OF_STEPS_STEP) {
+		for (int s = Solver.getSizeFactorInitial(); s <= Solver.getSizeFactorFinal(); s += Solver.getSizeFactorStep()) {
+			for (int i = Solver.getDiscretizationFactorInitial(); i <= Solver.getDiscretizationFactorFinal(); i += Solver.getDiscretizationFactorStep()) {
+				for (int j = Solver.getNumberOfStepsInitial(); j <= Solver.getNumberOfStepsFinal(); j += Solver.getNumberOfStepsStep()) {
 
-                    currentParameterFactor = s;
-                    currentDiscretizationFactor = i;
-                    currentNumberOfSteps = j;
+					currentParameterFactor = s;
+					currentDiscretizationFactor = i;
+					currentNumberOfSteps = j;
 
-                    currentStartingTime = System.currentTimeMillis();
+					currentStartingTime = System.currentTimeMillis();
 
-                    assembler = AssemblerSelector.create();
-                    solution = SolutionSelector.create(currentNumberOfSteps);
-                    model = BEMModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
+					assembler = AssemblerSelector.create();
+					solution = SolutionSelector.create(currentNumberOfSteps);
+					model = BEMModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
-                    if (Solver.solveConsistencyChecks(model)) {
+					if (Solver.solveConsistencyChecks(model)) {
 
-                        setUpPersistence();
+						setUpPersistence();
 
-                        if (Solver.SOLVE) {
+						if (Solver.getSolve()) {
 
-                            setUpAssembler();
-                            try { solution.execute(); } catch (Exception e) { System.err.print("\n\n" + e.getMessage() + "\n\n"); }
-                            writeAdditionalResults();
+							setUpAssembler();
+							try { solution.execute(); } catch (Exception e) { System.err.print("\n\n" + e.getMessage() + "\n\n"); }
+							writeAdditionalResults();
 
-                        } else {
+						} else {
 
-                            model.init();
-                            printInputFile();
-                            persistence.update(model, this);
-                            update(model, this);
+							model.init();
+							printInputFile();
+							persistence.update(model, this);
+							update(model, this);
 
-                        }
-                    }
-                }
-            }
-        }
+						}
+					}
+				}
+			}
+		}
 
-        writeFileAndTimeInformation(overall);
+		writeFileAndTimeInformation(overall);
 
-    }
+		return;
 
-    /** {@inheritDoc} */
-    public void update(Observable arg0, Object arg1) {
+	}
 
-        String label = modelId2;
-        String path = subPath;
+	/** {@inheritDoc} */
+	public void update(Observable arg0, Object arg1) {
 
-        if (solution instanceof StaticEquilibriumPath) {
-            if (((StaticEquilibriumPath) solution).getCurrentStep() != ((StaticEquilibriumPath) solution).getNumMaxSteps()) {
-                label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_" + ((StaticEquilibriumPath) solution).getCurrentStep();
-                path = subPath + "\\" + modelId2 + "\\compactOutputPerStep";
-            }
-        }
+		String label = modelId2;
+		String path = subPath;
 
-        //print("-------------------------------------Printing compact output.\n");
-        model.setLabel(label);
-        float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
-        CompactOutput.writeTestSolution(model, solution, path, seconds);
+		if (solution instanceof StaticEquilibriumPath) {
+			if (((StaticEquilibriumPath) solution).getCurrentStep() != ((StaticEquilibriumPath) solution).getNumMaxSteps()) {
+				label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_" + ((StaticEquilibriumPath) solution).getCurrentStep();
+				path = subPath + "\\" + modelId2 + "\\compactOutputPerStep";
+			}
+		}
 
-    }
+		//print("-------------------------------------Printing compact output.\n");
+		model.setLabel(label);
+		float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
+		CompactOutput.writeTestSolution(model, solution, path, seconds);
 
-    /** */
-    private void setUpPersistence() {
+	}
 
-        persistence = new PersistenceAsXML();
+	/** */
+	private void setUpPersistence() {
 
-        subPath = model.getLabel();
-        if (!Solver.SOLVE) { subPath += "_ONLY_MESH"; }
+		persistence = new PersistenceAsXML();
 
-        String path = subPath;
+		subPath = model.getLabel();
+		if (!Solver.getSolve()) { subPath += "_ONLY_MESH"; }
 
-        modelId1 = BEMModelInstance.getModelLabel(model);
+		String path = subPath;
 
-        modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N" + model.getNumberOfActiveBoundaryNodes();
+		modelId1 = BEMModelInstance.getModelLabel(model);
 
-        if (solution instanceof StaticEquilibriumPath) {
-            modelId2 += "_" + currentNumberOfSteps + "steps";
-            path = subPath + "\\" + modelId2;
-        }
+		modelId2 = modelId1 + "_S" + currentParameterFactor + "_F" + currentDiscretizationFactor + "_N" + model.getNumberOfActiveBoundaryNodes();
 
-        persistence.init();
+		if (solution instanceof StaticEquilibriumPath) {
+			modelId2 += "_" + currentNumberOfSteps + "steps";
+			path = subPath + "\\" + modelId2;
+		}
 
-        persistence.setModel(model);
-        persistence.setSolution(solution);
-        persistence.setPath(Solver.MAIN_FOLDER);
-        persistence.setFileName(modelId2);
-        persistence.setSubPath(path);
+		persistence.init();
 
-        model.addObserver(persistence);
-        model.addObserver(this);
+		persistence.setModel(model);
+		persistence.setSolution(solution);
+		persistence.setPath(Solver.MAIN_FOLDER);
+		persistence.setFileName(modelId2);
+		persistence.setSubPath(path);
 
-    }
+		model.addObserver(persistence);
+		model.addObserver(this);
 
-    /** */
-    private void setUpAssembler() {
+	}
 
-        assembler.setPrint(Solver.PRINT);
-        assembler.setNumberOfThreads(Solver.THREADS_ASSEMBLY);
-        assembler.setModel(model);
+	/** */
+	private void setUpAssembler() {
 
-        solution.setAssembler(assembler);
-        solution.setLoadCombination(model.getLoadCombinationsList().get(0));
+		assembler.setPrint(Solver.getPrint());
+		assembler.setNumberOfThreads(Solver.getThreadsToAssembly());
+		assembler.setModel(model);
 
-        assembler.setLoading(model.getLoadCombinationsList().get(0).getLoadCasesList().get(0));
+		solution.setAssembler(assembler);
+		solution.setLoadCombination(model.getLoadCombinationsList().get(0));
 
-        printInputFile();
+		assembler.setLoading(model.getLoadCombinationsList().get(0).getLoadCasesList().get(0));
 
-    }
+		printInputFile();
 
-    /** */
-    private void printInputFile() {
+	}
 
-//        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
-//        persistence.fillFileFromModelInputData();
-//        persistence.serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
+	/** */
+	private void printInputFile() {
 
-    }
+		//        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
+		//        persistence.fillFileFromModelInputData();
+		//        persistence.serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
 
-    /** */
-    private void writeAdditionalResults() {
+	}
 
-        model.setLabel(modelId1);
+	/** */
+	private void writeAdditionalResults() {
 
-        print("\nPrinting maximum values by number of nodes.\n");
-        MaxValuesOutput.printMaxValues(model, subPath, model.getNumberOfActiveBoundaryNodes(), MaxValuesOutput.BY_NUMBER_OF_NODES);
+		model.setLabel(modelId1);
 
-        if (Solver.INITIAL_SIZE_FACTOR != Solver.FINAL_SIZE_FACTOR) {
-            print("Printing maximum values by size factor.\n");
-            MaxValuesOutput.printMaxValues(model, subPath, currentParameterFactor, MaxValuesOutput.BY_SIZE_FACTOR);
-        }
+		print("\nPrinting maximum values by number of nodes.\n");
+		MaxValuesOutput.printMaxValues(model, subPath, model.getNumberOfActiveBoundaryNodes(), MaxValuesOutput.BY_NUMBER_OF_NODES);
 
-        if (Solver.INITIAL_NUMBER_OF_STEPS != Solver.FINAL_NUMBER_OF_STEPS) {
-            print("Printing maximum values by number of steps.\n");
-            MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps, MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
-        }
+		if (Solver.getSizeFactorInitial() != Solver.getSizeFactorFinal()) {
+			print("Printing maximum values by size factor.\n");
+			MaxValuesOutput.printMaxValues(model, subPath, currentParameterFactor, MaxValuesOutput.BY_SIZE_FACTOR);
+		}
 
-        print("Printing boundary values sequences.\n");
-        model.setLabel(modelId2);
-        BEMModelInstance.locateAllNodesOnPerimeter();
-        SequenceOutput.printBoundarySequences(model, subPath);
+		if (Solver.getNumberOfStepsInitial() != Solver.getNumberOfStepsFinal()) {
+			print("Printing maximum values by number of steps.\n");
+			MaxValuesOutput.printMaxValues(model, subPath, currentNumberOfSteps, MaxValuesOutput.BY_NUMBER_OF_NONLINEAR_STEPS);
+		}
 
-    }
+		print("Printing boundary values sequences.\n");
+		model.setLabel(modelId2);
+		BEMModelInstance.locateAllNodesOnPerimeter();
+		SequenceOutput.printBoundarySequences(model, subPath);
 
-    /**@param overall A long */
-    private void writeFileAndTimeInformation(long overall) {
+	}
 
-        float seconds = (System.currentTimeMillis() - overall) / 1000F;
+	/**@param overall A long */
+	private void writeFileAndTimeInformation(long overall) {
 
-        MaxValuesOutput.printFileOperationsInformation(Solver.PRINT);
-        SequenceOutput.printFileOperationsInformation(Solver.PRINT);
-        CompactOutput.printFileOperationsInformation(Solver.PRINT);
+		float seconds = (System.currentTimeMillis() - overall) / 1000F;
 
-        System.out.print(CompactOutput.printDateAndExectutionTime(seconds, Solver.PRINT));
+		MaxValuesOutput.printFileOperationsInformation(Solver.getPrint());
+		SequenceOutput.printFileOperationsInformation(Solver.getPrint());
+		CompactOutput.printFileOperationsInformation(Solver.getPrint());
 
-    }
+		System.out.print(CompactOutput.printDateAndExectutionTime(seconds, Solver.getPrint()));
 
-    /**@param s A String */
-    private void print(String s) {
-        if (Solver.PRINT) { System.out.print(s); }
-    }
+	}
+
+	/**@param s A String */
+	private void print(String s) {
+		if (Solver.getPrint()) { System.out.print(s); }
+	}
+
+	/**@return The model. */
+	public BemModel getBemModel() { return model; }
 
 }

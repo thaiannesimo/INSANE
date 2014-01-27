@@ -47,29 +47,29 @@ public class MaterialSelector {
 	 * @param solution A Solution. */
 	public static void set(Model model, Solution solution) {
 
-		if (Solver.ANALYSIS.equals(SolutionSelector.STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(SolutionSelector.STEADY_STATE)) {
 
-			if (Solver.MATERIAL.equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
+			if (Solver.getMaterial().equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
 				model.add(new LinearElasticIsotropic());
 				return;
 			}
 
 		}
 
-		if (Solver.ANALYSIS.equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-			if (Solver.MATERIAL.equals(M_ELASTOPLASTIC_VON_MISES)) {
+			if (Solver.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
 				model.add(new VonMises());
 				model.add(new VonMises());
 				return;
 			}
 
-			if (Solver.MATERIAL.equals(M_MAZARS)) {
+			if (Solver.getMaterial().equals(M_MAZARS)) {
 				model.add(new MazarsDamage());
 				return;
 			}
 
-			if (Solver.MATERIAL.equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+			if (Solver.getMaterial().equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
 				model.add(new FMBMCarreiraIngraffea());
 				return;
 			}

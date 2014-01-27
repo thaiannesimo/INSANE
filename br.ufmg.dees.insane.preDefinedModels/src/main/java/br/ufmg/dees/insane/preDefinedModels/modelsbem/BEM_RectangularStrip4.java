@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
@@ -61,22 +62,87 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**  */
 public class BEM_RectangularStrip4  extends BEMModelInstance {
 
+	// ----------------------------------------------
+
 	private static double a = 1.0;
 
 	private static double dE = 20000.0 * a;
 	private static double dNu = 0.2;
 
-	// ----------------------------------------------
-
 	private static Double length = 1.0 * a;
 	private static Double height = 1.0 * a;
 
-	private static Double q = 1.0 * a;
+	private static int nunFactorlessElementsL = 1;
+	private static int nunFactorlessElementsH = 1;
+
+	private static double q = 1.0 * a;
+
+	private static double[] matvonParameters = new double[] { 2. * a, -0.1 * dE };
+
+	private static String[] dispCtrlParameters = new String[] { "2", "1", "0.001" };
 
 	// ----------------------------------------------
 
-	private static int nunFactorlessElementsL = 1;
-	private static int nunFactorlessElementsH = 1;
+	private static BEM_RectangularStrip4Loads load = BEM_RectangularStrip4Loads.UNIFORM_DOMAIN_STRESS_I;
+
+	// ----------------------------------------------
+
+	/**  */
+	public enum BEM_RectangularStrip4Loads {
+		UNIFORM_TRACTION_I, UNIFORM_DOMAIN_STRESS_I, CUSTOMIZED;
+	}
+
+	/**@param pdE A double.
+	 * @param pdNu A double.
+	 * @param pmatvonParameters A double. */
+	public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters) {
+
+		a = 1.0;
+		dE = pdE;
+		dNu = pdNu;
+		matvonParameters = pmatvonParameters;
+
+	}
+
+	/**@param plength A double.
+	 * @param pheight A double. */
+	public static void setModelDimensionsParameters(double plength, double pheight) {
+
+		a = 1.0;
+		length = plength;
+		height = pheight;
+
+	}
+
+
+	/**@param pload A Load.
+	 * @param pq A double. */
+	public static void setModelLoadParameters(BEM_RectangularStrip4Loads pload, double pq) {
+
+		a = 1.0;
+		load = pload;
+		q = pq;
+
+	}
+
+	/** @param pnunFactorlessElementsL A int.
+	 * @param pnunFactorlessElementsH A int. */
+	public static void setModelDircretizationParameters(int pnunFactorlessElementsL, int pnunFactorlessElementsH) {
+
+		a = 1.0;
+		nunFactorlessElementsL = pnunFactorlessElementsL;
+		nunFactorlessElementsH = pnunFactorlessElementsH;
+
+	}
+
+	/**@param node A double.
+	 * @param direction A double.
+	 * @param value A double. */
+	public static void setModelDispCtrlParameters(String node, String direction, String value) {
+
+		dispCtrlParameters = new String[] {node, direction, value};
+
+	}
 
 	// ----------------------------------------------
 
@@ -105,20 +171,20 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	@Override
 	public boolean setUpMaterialParameters(BemModel model) {
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			return true;
 		}
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
 
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 2.0 * a);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, matvonParameters[0]);
 
 			HardeningLawLinear vlinear1 = new HardeningLawLinear();
-			vlinear1.setInelaticModulus(-0.1 * dE);
+			vlinear1.setInelaticModulus(matvonParameters[1]);
 			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear1);
 
 			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
@@ -133,7 +199,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		}
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_MAZARS)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			model.getMaterialsList().get(0).setMaterialValues(MazarsDamage.E0, dE);
@@ -145,7 +211,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 			return true;
 		}
 
-		if (Solver.MATERIAL.equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+		if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			model.getMaterialsList().get(0).setMaterialValues(FMBMCarreiraIngraffea.E0, dE);
@@ -201,84 +267,103 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 		BemModel model = bemMesh.get(0).getModel();
 		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
-		// -----------------------------------------------------------------------------------
+		switch (load) {
 
-		double[] dLoad1 = new double[] {q, 0.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		case CUSTOMIZED:
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//double[] dLoad2 = new double[] {0.0, -175.0};
-		//Loadings.dLoad(dLoad2, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+			double[] dLoad1 = new double[] {q, 0.0};
+			BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//double[] dDisp1 = new double[] {2.0, 0.0};
-		//Loadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+			//double[] dLoad2 = new double[] {0.0, -175.0};
+			//Loadings.dLoad(dLoad2, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//double[] qLoad = new double[] { q, 2 * q, 0.0 };
-		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+			//double[] dDisp1 = new double[] {2.0, 0.0};
+			//Loadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//double [] qLoad = new double[] { 1.0, -0.2, 0.0};
-		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+			//double[] qLoad = new double[] { q, 2 * q, 0.0 };
+			//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//double [] qLoad = new double[] { 1E1 * q, 0.0};
-		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+			//double [] qLoad = new double[] { 1.0, -0.2, 0.0};
+			//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 
-		// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
 
-		//		double xCenterCoord = 0.50 * length;
-		//		double yCenterCoord = 0.50 * height;
-		//
-		//		Integer sizeFactor = this.getSizeFactor();
-		//
-		//		double qp = 5.0e5;
+			//double [] qLoad = new double[] { 1E1 * q, 0.0};
+			//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
-		// (* Changing size 4Q internal cell. *)
+			// -----------------------------------------------------------------------------------
 
-		//		double hql = 0.50 * length / sizeFactor.doubleValue();
-		//		double lql = 0.50 * height / sizeFactor.doubleValue();
-		//		double qql = qp / (lql * hql);
-		//
-		//		double [] qlLoad = new double[] { +qql, 0.0 };
-		//		double [][] qlLoads = new double [][] { qlLoad, qlLoad, qlLoad, qlLoad };
-		//
-		//		IPoint3d qlp1 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord - hql / 2.0);
-		//		IPoint3d qlp2 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord - hql / 2.0);
-		//		IPoint3d qlp3 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord + hql / 2.0);
-		//		IPoint3d qlp4 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord + hql / 2.0);
-		//		IPoint3d[] qlCoords = new IPoint3d[] {qlp1, qlp2, qlp3, qlp4};
-		//
-		//		Loadings.intLoad(qlLoads, qlCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+			//		double xCenterCoord = 0.50 * length;
+			//		double yCenterCoord = 0.50 * height;
+			//
+			//		Integer sizeFactor = this.getSizeFactor();
+			//
+			//		double qp = 5.0e5;
 
-		// (* Equivalent limiting state: BU1 internal cell. *)
+			// (* Changing size 4Q internal cell. *)
 
-		//		double [] pLoad = new double[] { qp, 0.0 };
-		//		double [][] pLoads = new double [][] {pLoad};
-		//
-		//		IPoint3d p = new IPoint3d(xCenterCoord, yCenterCoord);
-		//		IPoint3d[] pCoords = new IPoint3d[] {p};
-		//		Loadings.intLoad(pLoads, pCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+			//		double hql = 0.50 * length / sizeFactor.doubleValue();
+			//		double lql = 0.50 * height / sizeFactor.doubleValue();
+			//		double qql = qp / (lql * hql);
+			//
+			//		double [] qlLoad = new double[] { +qql, 0.0 };
+			//		double [][] qlLoads = new double [][] { qlLoad, qlLoad, qlLoad, qlLoad };
+			//
+			//		IPoint3d qlp1 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord - hql / 2.0);
+			//		IPoint3d qlp2 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord - hql / 2.0);
+			//		IPoint3d qlp3 = new IPoint3d(xCenterCoord + lql / 2.0, yCenterCoord + hql / 2.0);
+			//		IPoint3d qlp4 = new IPoint3d(xCenterCoord - lql / 2.0, yCenterCoord + hql / 2.0);
+			//		IPoint3d[] qlCoords = new IPoint3d[] {qlp1, qlp2, qlp3, qlp4};
+			//
+			//		Loadings.intLoad(qlLoads, qlCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
-		// -----------------------------------------------------------------------------------
+			// (* Equivalent limiting state: BU1 internal cell. *)
+
+			//		double [] pLoad = new double[] { qp, 0.0 };
+			//		double [][] pLoads = new double [][] {pLoad};
+			//
+			//		IPoint3d p = new IPoint3d(xCenterCoord, yCenterCoord);
+			//		IPoint3d[] pCoords = new IPoint3d[] {p};
+			//		Loadings.intLoad(pLoads, pCoords, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+
+			// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
+
+			//model.setConstantDomainLoad(true);
+			//model.setConstantDomainLoadValue(new IVector(new double[] { 1E1 * q, 0.0}));
+
+			// -----------------------------------------------------------------------------------
 
 
+			break;
 
-		// -----------------------------------------------------------------------------------
+		case UNIFORM_TRACTION_I:  // Must not be altered.
 
-		//model.setConstantDomainLoad(true);
-		//model.setConstantDomainLoadValue(new IVector(new double[] { 1E1 * q, 0.0}));
+			double[] dLoad = new double[] {q, 0.0};
+			BEMLoadings.dLoad(dLoad, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
-		// -----------------------------------------------------------------------------------
+			break;
 
+		case UNIFORM_DOMAIN_STRESS_I: // Must not be altered.
 
+			double[] qLoad = new double[] { q, 2 * q, 0.0 };
+			BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
+			break;
+
+		default:
+			break;
+		}
 
 	}
 
@@ -336,10 +421,10 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA, 1.0);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.BOUNDARY_LAMBDA, Solver.BOUNDARY_LAMBDA);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.BOUNDARY_LAMBDA);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("A", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.0);
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.getBoundaryLambda());
 
 	}
 
@@ -390,15 +475,15 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-			double dispTotalFactor = 0.001 * a;
-			String nodeControl = "2";
-			int directionControl = 1;
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+			String nodeControl = dispCtrlParameters[0];
+			int directionControl = Integer.parseInt(dispCtrlParameters[1]);
+			double dispTotalFactor = Double.parseDouble(dispCtrlParameters[2]) * a;
 			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 			return true;
 		}
 
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.STRAIN_CONTROL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
 			double strainTotalFactor = -0.1;
 			String nodeControl = "2";
 			IVector mC = new IVector(3);
@@ -407,17 +492,17 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 			return true;
 		}
 
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL)) {
 			double loadFactor = 19.1 * a; //19.13425
 			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
 			return true;
 		}
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
 			double loadFactor = 0.0217 * a;
 			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
 			return true;
 		}
-		if (Solver.ITERATIVE_STRATEGY.equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
 			double loadFactor = 0.0188 * a;
 			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
 			return true;
