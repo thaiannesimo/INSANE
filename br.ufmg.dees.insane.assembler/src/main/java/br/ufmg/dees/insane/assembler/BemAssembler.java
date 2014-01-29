@@ -33,11 +33,11 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.ClassicalDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsElasticity;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsPlates;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsClassical;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsIndirectCPVElasticity;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsIndirectCPVPlates;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTermsSelfRegular;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
@@ -507,27 +507,27 @@ public abstract class BemAssembler implements Assembler {
 		BemProblemDriver pd = (BemProblemDriver) bemModel.getProblemDriver();
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-			firstBIEformulationBoundary = new ClassicalDiagonalTerms();
+			firstBIEformulationBoundary = new DiagonalTermsClassical();
 		}
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-			firstBIEformulationBoundary = new SelfRegularDiagonalTerms();
+			firstBIEformulationBoundary = new DiagonalTermsSelfRegular();
 		}
 
 		if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
 			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
-				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsPlates();
+				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVPlates();
 			} else {
-				firstBIEformulationBoundary = new IndirectCPVDiagonalTermsElasticity();
+				firstBIEformulationBoundary = new DiagonalTermsIndirectCPVElasticity();
 			}
 		}
 
 		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
-			firstBIEformulationDomain = new ClassicalDiagonalTerms();
+			firstBIEformulationDomain = new DiagonalTermsClassical();
 		}
 
 		if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
-			firstBIEformulationDomain = new SelfRegularDiagonalTerms();
+			firstBIEformulationDomain = new DiagonalTermsSelfRegular();
 		}
 
 	}

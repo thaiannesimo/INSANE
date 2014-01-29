@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Adimar Maia.
  * @since August 2012. */
-public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
+public class DiagonalTermsIndirectCPVPlates extends DiagonalTermsIndirectCPV {
 
 	@Override
 	public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {

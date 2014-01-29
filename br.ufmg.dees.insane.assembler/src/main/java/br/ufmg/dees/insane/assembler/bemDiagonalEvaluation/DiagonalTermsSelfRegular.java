@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the self-regular formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class SelfRegularDiagonalTerms extends DiagonalTerms {
+public class DiagonalTermsSelfRegular extends DiagonalTerms {
 
 	@Override
 	public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,

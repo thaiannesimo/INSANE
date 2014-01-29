@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapterMukherjee;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -52,19 +54,19 @@ public class Solver {
 
 	private static boolean solve = true;
 	private static MethodSelector method = MethodSelector.BEM;
-	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+	private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
-	private static int threadsToAssembly = 1;
+	private static AssemblerSelector assembler = AssemblerSelector.IMPLICITR;
+	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
-	private static String constitutiveModel = ConstitutiveModelSelector.CM_LINEAR_ELASTIC;
+	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+	private static String constitutiveModel = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
 
-	private static String analysis = SolutionSelector.STEADY_STATE;
+	private static String analysis = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
 
 	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	private static double convergenceTolerance = 1E-4;
@@ -75,12 +77,12 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static FirstBIESelector firstBie = FirstBIESelector.SBIE;
-	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.SR;
-	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.SR;
+	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
+	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
-	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
-	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.SR;
-	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.SR;
+	private static SecondBIESelector secondBie = SecondBIESelector.IVBIE;
+	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
+	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
 
 	private static String nonLinearInitialField = Degeneration.DIVAR;
 
@@ -88,8 +90,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 1;
-	private static Integer discretizationFactorFinal = 1;
+	private static Integer discretizationFactorInitial = 3;
+	private static Integer discretizationFactorFinal = 3;
 	private static Integer discretizationFactorStep = 1;
 
 	private static Integer numberOfStepsInitial = 30;
@@ -109,8 +111,8 @@ public class Solver {
 	// For it to work properly, in some cases it is needed to set the
 	// same approximation.
 
-	private static String shapeType1D = ShapeTypeSelector.LINEAR;
-	private static String shapeType2D = ShapeTypeSelector.LINEAR;
+	private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
+	private static String shapeType2D = ShapeTypeSelector.QUADRATIC;
 	private static String shapeType3D = ShapeTypeSelector.NONE;
 
 	private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -802,8 +804,9 @@ public class Solver {
 		public static BemAssembler create() {
 
 			if (Solver.getBemAssembler().equals(EXPLICIT)) { return new BemExplicit(); }
-			if (Solver.getBemAssembler().equals(IMPLICIT)) { return new BemImplicit(); }
-			if (Solver.getBemAssembler().equals(IMPLICITR)) { return new BemImplicit(); }
+			if (Solver.getBemAssembler().equals(IMPLICIT)) { return new BemImplicit(new BemImplicitAdapterStandard()); }
+			if (Solver.getBemAssembler().equals(IMPLICITR)) { return new BemImplicit(new BemImplicitAdapterMukherjee()); }
+
 			System.out.print("\n\nUndefined BemAssembler. \n\n");
 			throw new UnsupportedOperationException();
 

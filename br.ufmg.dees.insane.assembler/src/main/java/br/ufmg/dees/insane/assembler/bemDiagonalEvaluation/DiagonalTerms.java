@@ -37,8 +37,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** An interface for the auxiliary classes to assemble the diagonal terms of the first BIE using different formulations.
- * @author Filipe Emanuel.
+/** An abstract class which contains the signatures for auxiliary classes to assemble the diagonal terms of the first BIE using different formulations.
  * @since July 2012. */
 public abstract class DiagonalTerms {
 

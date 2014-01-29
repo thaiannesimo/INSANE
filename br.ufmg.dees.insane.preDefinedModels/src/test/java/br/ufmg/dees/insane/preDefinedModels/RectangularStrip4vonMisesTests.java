@@ -151,12 +151,18 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 	/**  */
 	private static void auxUniformTractionVariations() {
 
-		Solver.setBemAssembler(AssemblerSelector.IMPLICIT, 4);
+		for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
+			if (pAssembler != AssemblerSelector.EXPLICIT) {
 
-		Solver.setFirstBIEFormulations(FirstBIESelector.SBIE, FirstBIEFormulation.C, FirstBIEFormulation.C);
-		Solver.setSecondBIEFormulations(SecondBIESelector.IVBIE, SecondBIEFormulation.BR, SecondBIEFormulation.C);
+				Solver.setBemAssembler(pAssembler, 4);
 
-		executeAndCheckNodesSolutions();
+				Solver.setFirstBIEFormulations(FirstBIESelector.SBIE, FirstBIEFormulation.C, FirstBIEFormulation.C);
+				Solver.setSecondBIEFormulations(SecondBIESelector.IVBIE, SecondBIEFormulation.BR, SecondBIEFormulation.C);
+
+				executeAndCheckNodesSolutions();
+
+			}
+		}
 
 	}
 

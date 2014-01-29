@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
+public abstract class DiagonalTermsIndirectCPV extends DiagonalTerms {
 
 	@Override
 	public void contributionForDiagonalTermsBoundaryNodes(BemModel model, IMatrix mAdisp, IMatrix mBdisp,

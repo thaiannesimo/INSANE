@@ -32,6 +32,8 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapter;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -82,6 +84,19 @@ public class BemImplicit extends BemAssembler {
 
 	/** Represents the matrix Ms in the equation: {S} = [Ns]{y} + [Ms]{So}, derived from second boundary integral equation used for implicit formulation. */
 	private IMatrix mMs;
+
+	private BemImplicitAdapter iAdapter;
+
+	/** The standard BemImplicit constructor. */
+	public BemImplicit() {
+		iAdapter =  new BemImplicitAdapterMukherjee();
+	}
+
+	/** A BemImplicit constructor which defines the BemImplicitAdapter to be used.
+	 * @param a The BemImplicitAdapter to be used. */
+	public BemImplicit(BemImplicitAdapter a) {
+		iAdapter = a;
+	}
 
 	/** @return The sizeOfS.*/
 	public int getSizeOfS() { return sizeOfS; }
@@ -204,6 +219,16 @@ public class BemImplicit extends BemAssembler {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+
+	/**@param a A BemImplicitAdapter. */
+	public void setBemImplicitAdapter(BemImplicitAdapter a) {
+		iAdapter = a;
+	}
+
+	/**@return A BemImplicitAdapter. */
+	public BemImplicitAdapter getBemImplicitAdapter() {
+		return iAdapter;
+	}
 
 	/**@param x A IVector. */
 	public void setBoundarySolutionOnNodes(IVector x) {
@@ -481,185 +506,6 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/**
-	 * This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to elastic nodes.
-	 * @return eqNumE An array with DIVEQUATIONS numbers of elastic nodes.
-	 */
-	public int[] getElasticDIVEqNum() {
-
-		BemModel model = ((BemModel) getModel());
-
-		int[] equations = new int[getSizeOfS()];
-
-		int size = 0;
-
-		try {
-
-			for (Node n : getModel().getNodesList()) {
-				BemNode bn = (BemNode) n;
-				if (model.nodeActiveInitialField(bn)) {
-
-					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-					IMatrix nodaldSde = bn.getDgn().mountCt();
-					int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
-					if (initialElastic.equals(nodaldSde)) {
-						size = size + divSize;
-						for (int i = 0; i < divSize; i++) {
-							equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
-						}
-					}
-				}
-			}
-
-			int[] eqNumE = new int[size];
-
-			for (int i = 0; i < size; i++) {
-				eqNumE[i] = equations [i];
-			}
-
-			return eqNumE;
-
-		} catch (Exception e) { e.printStackTrace(); }
-
-		return null;
-
-	}
-
-	/**
-	 * This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to non-elastic nodes.
-	 * @return eqNumI An array with DIVEQUATIONS numbers of elastic nodes.
-	 */
-	public int[] getInelasticDIVEqNum() {
-
-		BemModel model = ((BemModel) getModel());
-
-		int[] equations = new int[getSizeOfS()];
-
-		int size = 0;
-
-		try {
-
-			for (Node n : model.getNodesList()) {
-				BemNode bn = (BemNode) n;
-				if (model.nodeActiveInitialField(bn)) {
-
-					IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
-					IMatrix nodaldSde = bn.getDgn().mountCt();
-					int divSize = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().size();
-					if (!initialElastic.equals(nodaldSde)) {
-						size = size + divSize;
-						for (int i = 0; i < divSize; i++) {
-							equations[size - divSize + i] = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(i);
-						}
-					}
-
-				}
-			}
-
-			int[] eqNumI = new int[size];
-
-			for (int i = 0; i < size; i++) {
-				eqNumI[i] = equations [i];
-			}
-
-			return eqNumI;
-
-		} catch (Exception e) { e.printStackTrace(); }
-
-		return null;
-
-	}
-
-	/**
-	 * This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to the same set nodes.
-	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-	 * @param eqNum An array of integers with DIV-equation numbers of the set of nodes, e.g., elastic nodes or non-elastic nodes.
-	 * @return mDxx The sub-matrix.
-	 */
-	public IMatrix getD(IMatrix iCuu, int[] eqNum) {
-
-		IMatrix mDxx = new IMatrix(eqNum.length, eqNum.length);
-
-		for (int i = 0; i < eqNum.length; i++) {
-			for (int j = 0; j < eqNum.length; j++) {
-				mDxx.setElement(i, j, iCuu.getElement(eqNum[i] - 1, eqNum[j] - 1));
-			}
-		}
-
-		return mDxx;
-
-	}
-
-	/**
-	 * This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to different set nodes.
-	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-	 * @param eqNumE An array of integers with DIV-equation numbers of the row's set of nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of the columns's set of nodes.
-	 * @return mDei The sub-matrix.
-	 */
-	public IMatrix getDei(IMatrix iCuu, int[] eqNumE, int[] eqNumI) {
-
-		IMatrix mDei = new IMatrix(eqNumE.length, eqNumI.length);
-
-		for (int i = 0; i < eqNumE.length; i++) {
-			for (int j = 0; j < eqNumI.length; j++) {
-				mDei.setElement(i, j, iCuu.getElement(eqNumE[i] - 1, eqNumI[j] - 1));
-			}
-		}
-
-		return mDei;
-
-	}
-
-
-	/**
-	 * This method returns an array of two vectors which represents the elastic and the non-elastic parts of a DIV-based vector.
-	 * @param div An IVector with complete set of Dual Internal Variables.
-	 * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
-	 * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1], parts of div. */
-	public IVector[] getInelasticAndElasticVectorsOfDIV(IVector div, int[] eqNumE, int[] eqNumI) {
-
-		IVector[] p = new IVector[2];
-
-		p[0] = new IVector(eqNumI.length);
-		p[1] = new IVector(eqNumE.length);
-
-		for (int i = 0; i < eqNumI.length; i++) {
-			p[0].setElement(i, div.getElement(eqNumI[i] - 1));
-		}
-
-		for (int j = 0; j < eqNumE.length; j++) {
-			p[1].setElement(j, div.getElement(eqNumE[j] - 1));
-		}
-
-		return p;
-
-	}
-
-	/**
-	 * This method returns a complete DIV vector from its elastic and non-elastic parts.
-	 * @param pi An IVector with the non-elastic part of DIV vector.
-	 * @param pe An IVector with the elastic part of DIV vector.
-	 * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
-	 * @return div The complete DIV vector. */
-	public IVector getDIVFromElasticAndInelasticParts(IVector pi, IVector pe, int[] eqNumE, int[] eqNumI) {
-
-		IVector div = new IVector(getSizeOfS());
-
-		for (int i = 0; i < pi.getSize(); i++) {
-			div.setElement(eqNumI[i] - 1, pi.getElement(i));
-		}
-
-		for (int j = 0; j < pe.getSize(); j++) {
-			div.setElement(eqNumE[j] - 1, pe.getElement(j));
-		}
-
-		return div;
-
-	}
-
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -681,6 +527,13 @@ public class BemImplicit extends BemAssembler {
 	/**@param iCuu A IMatrix.
 	 * @param ep A IVector.
 	 * @return A IVector. */
+	public IVector evaluateStrainSolutionVectorDueToP(IMatrix iCuu, IVector ep) {
+		return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
+	}
+
+	/**@param iCuu A IMatrix.
+	 * @param ep A IVector.
+	 * @return A IVector. */
 	public IVector evaluateBoundarySolutionVectorDueToP(IMatrix iCuu, IVector ep) {
 		return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
 	}
@@ -696,46 +549,7 @@ public class BemImplicit extends BemAssembler {
 	 * @param ep A IVector.
 	 * @return A IVector. */
 	public IVector getInitalStressDueToP(IMatrix iCuu, IVector ep) {
-
-		BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
-
-		IMatrix c = getmC();
-
-		if (pd.getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
-
-			//print("         - DIVAR Evaluating [c] matrix. \n");
-			c.sub(iCuu);
-
-		} else if (pd.getSecondBieKey().equals(BemProblemDriver.INTERNAL_VARIABLE)) {
-
-			//print("         - IVAR Evaluating [c] matrix. \n");
-			int[] eqNumE = this.getElasticDIVEqNum();
-			int[] eqNumI = this.getInelasticDIVEqNum();
-			if (eqNumE.length == 0 || eqNumI.length == 0) {
-				IMatrix mI = new IMatrix(getSizeOfS(), getSizeOfS());
-				mI.setIdentity();
-				c.mulInMultipleThreads(mI.sub2(iCuu));
-			} else {
-				IVector[] decomposedEp = this.getInelasticAndElasticVectorsOfDIV(ep, eqNumE, eqNumI);
-				IMatrix mDii = this.getD(iCuu, eqNumI);
-				IMatrix mDei = this.getDei(iCuu, eqNumE, eqNumI);
-				IMatrix ci = this.getD(c, eqNumI);
-				IMatrix ce = this.getD(c, eqNumE);
-				IMatrix mI = new IMatrix(eqNumI.length, eqNumI.length);
-				mI.setIdentity();
-				ci.mulInMultipleThreads(mI.sub2(mDii));
-				IVector spi = ci.mul(decomposedEp[0]);
-				ce.scale(-1.0);
-				ce.mul(mDei);
-				IVector spe = ce.mul(decomposedEp[0]);
-				return this.getDIVFromElasticAndInelasticParts(spi, spe, eqNumE, eqNumI);
-			}
-
-		}
-
-		//print("         - IVAR Evaluating [vSo] vector. \n");
-		return c.mul(ep);
-
+		return iAdapter.getInitalStressDueToP(this, iCuu, ep);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------

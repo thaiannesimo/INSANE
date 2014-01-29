@@ -26,13 +26,11 @@
 package br.ufmg.dees.insane.solution.solverAdapter;
 
 import br.ufmg.dees.insane.assembler.BemImplicit;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
@@ -77,42 +75,25 @@ public class BEMSolverAdapter extends SolverAdapter {
 	@Override
 	public IVector getXP(IMatrix c, IVector p) {
 
-		//System.out.print("  - Due to P \n");
+		//if (print) { System.out.print("  - Due to P \n"); }
 
-		//print("     - Evaluating strain {ep}. \n");
-		if (print) { System.out.print("      Start evaluation of {ep} ... \n"); }
-		int[] eqNumE = ((BemImplicit) getAssembler()).getElasticDIVEqNum();
-		int[] eqNumI = ((BemImplicit) getAssembler()).getInelasticDIVEqNum();
-		if (eqNumE.length == 0 || eqNumI.length == 0) {
-			ep = (new LinearEquationSystems()).croutSolver(c, p);
-		} else {
-			IMatrix mDii = ((BemImplicit) getAssembler()).getD(c, eqNumI);
-			IMatrix mDei = ((BemImplicit) getAssembler()).getDei(c, eqNumE, eqNumI);
-			IVector[] decomposedP = ((BemImplicit) getAssembler()).getInelasticAndElasticVectorsOfDIV(p, eqNumE, eqNumI);
-			IVector epi = (new LinearEquationSystems()).croutSolver(mDii, decomposedP[0]);
-			IVector vDeiEpi = mDei.mul(epi);
-			IVector epe = decomposedP[1].sub2(vDeiEpi);
-			if (((BemProblemDriver) getAssembler().getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
-				IMatrix mDee = ((BemImplicit) getAssembler()).getD(c, eqNumE);
-				IVector aux = (new LinearEquationSystems()).croutSolver(mDee, epe);
-				epe.set(aux);
-			}
-			ep = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(epi, epe, eqNumE, eqNumI);
-		}
+		//if (print) { System.out.print("     - Evaluating strain {ep}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {ep} ... \n"); }
+		ep = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, p);
 		if (print) { System.out.print("            ... {ep} done! \n"); }
 
-		//print("     - Evaluating boundary solution {bp}. \n");
-		//		if (print) {System.out.print("      Start evaluation of {bp} ... \n");}
+		//if (print) { System.out.print("     - Evaluating boundary solution {bp}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {bp} ... \n"); }
 		bp = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToP(c, ep);
 		if (print) { System.out.print("            ... {bp} done! \n"); }
 
-		//print("     - Evaluating internal displacements solution {up}. \n");
-		//		if (print) {System.out.print("      Start evaluation of {up} ... \n");}
+		//if (print) { System.out.print("     - Evaluating internal displacements solution {up}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {up} ... \n"); }
 		up = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToP(c, ep);
 		if (print) { System.out.print("            ... {up} done! \n"); }
 
-		//print("     - Collecting boundary displacement solution {xp}. \n");
-		//		if (print) {System.out.print("      Start construction of {xp} ... \n");}
+		//if (print) { System.out.print("     - Collecting boundary displacement solution {xp}. \n"); }
+		//if (print) { System.out.print("       Start assembly of {xp} ... \n"); }
 		IVector xp = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(bp);
 		if (print) { System.out.print("            ... {xp} done! \n"); }
 
@@ -123,42 +104,25 @@ public class BEMSolverAdapter extends SolverAdapter {
 	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
 
-		//System.out.print("  - Due to Q \n");
+		//if (print) { System.out.print("  - Due to Q \n"); }
 
-		//print("     - Evaluating strain increment {deq}. \n");
-		if (print) { System.out.print("      Start evaluation of {deq} ... \n"); }
-		int[] eqNumE = ((BemImplicit) getAssembler()).getElasticDIVEqNum();
-		int[] eqNumI = ((BemImplicit) getAssembler()).getInelasticDIVEqNum();
-		if (eqNumE.length == 0 || eqNumI.length == 0) {
-			deq = (new LinearEquationSystems()).croutSolver(c, q);
-		} else {
-			IMatrix mDii = ((BemImplicit) getAssembler()).getD(c, eqNumI);
-			IMatrix mDei = ((BemImplicit) getAssembler()).getDei(c, eqNumE, eqNumI);
-			IVector[] decomposedQ = ((BemImplicit) getAssembler()).getInelasticAndElasticVectorsOfDIV(q, eqNumE, eqNumI);
-			IVector deqi = (new LinearEquationSystems()).croutSolver(mDii, decomposedQ[0]);
-			IVector vDeidEqi = mDei.mul(deqi);
-			IVector deqe = decomposedQ[1].sub2(vDeidEqi);
-			if (((BemProblemDriver) getAssembler().getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
-				IMatrix mDee = ((BemImplicit) getAssembler()).getD(c, eqNumE);
-				IVector aux = (new LinearEquationSystems()).croutSolver(mDee, deqe);
-				deqe.set(aux);
-			}
-			deq = ((BemImplicit) getAssembler()).getDIVFromElasticAndInelasticParts(deqi, deqe, eqNumE, eqNumI);
-		}
+		//if (print) { System.out.print("     - Evaluating strain increment {deq}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {deq} ... \n"); }
+		deq = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, q);
 		if (print) { System.out.print("            ... {deq} done! \n"); }
 
-		//print("     - Evaluating boundary solution increment {dbq}. \n");
-		//		if (print) {System.out.print("      Start evaluation of {dbq} ... \n");}
+		//if (print) { System.out.print("     - Evaluating boundary solution increment {dbq}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {dbq} ... \n"); }
 		dbq = ((BemImplicit) getAssembler()).evaluateBoundarySolutionVectorDueToQ(deq);
 		if (print) { System.out.print("            ... {dbq} done! \n"); }
 
-		//print("     - Evaluating internal displacements solution increment {duq}. \n");
-		//		if (print) {System.out.print("      Start evaluation of {duq} ... \n");}
+		//if (print) { System.out.print("     - Evaluating internal displacements solution increment {duq}. \n"); }
+		//if (print) { System.out.print("       Start evaluation of {duq} ... \n"); }
 		duq = ((BemImplicit) getAssembler()).evaluateInternalDisplacementSolutionVectorDueToQ(deq);
 		if (print) { System.out.print("            ... {duq} done! \n"); }
 
-		//print("     - Collecting boundary displacement solution increment {dxq}. \n");
-		//		if (print) {System.out.print("      Start construction of {dxq} ... \n");}
+		//if (print) { System.out.print("     - Collecting boundary displacement solution increment {dxq}. \n"); }
+		//if (print) { System.out.print("       Start assembly of {dxq} ... \n"); }
 		IVector dxq = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(dbq);
 		if (print) { System.out.print("            ... {dxq} done! \n"); }
 
@@ -192,17 +156,17 @@ public class BEMSolverAdapter extends SolverAdapter {
 
 		//System.out.print(lambda + " \n");
 
-		// print("     - for the boundary solution increment {db}. \n");
+		//if (print) { System.out.print("     - for the boundary solution increment {db}. \n"); }
 		db.add(bp.scale2(lambda), dbq);
 		b.add(db);
 		((BemImplicit) getAssembler()).setBoundarySolutionOnNodes(b);
 
-		// print("     - for the internal displacements increment {du}. \n");
+		//if (print) { System.out.print("     - for the internal displacements increment {du}. \n"); }
 		du.add(up.scale2(lambda), duq);
 		u.add(du);
 		((BemImplicit) getAssembler()).setInternalDisplacementSolutionOnNodes(u);
 
-		// print("     - for the strain increment {de}. \n");
+		//if (print) { System.out.print("     - for the strain increment {de}. \n"); }
 		de.add(ep.scale2(lambda), deq);
 		e.add(de);
 		((BemImplicit) getAssembler()).setStrainSolutionOnNodes(e);

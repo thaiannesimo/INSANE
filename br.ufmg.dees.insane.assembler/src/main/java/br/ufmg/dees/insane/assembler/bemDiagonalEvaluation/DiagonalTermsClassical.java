@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the classical formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class ClassicalDiagonalTerms extends DiagonalTerms {
+public class DiagonalTermsClassical extends DiagonalTerms {
 
 	@Override
 	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
