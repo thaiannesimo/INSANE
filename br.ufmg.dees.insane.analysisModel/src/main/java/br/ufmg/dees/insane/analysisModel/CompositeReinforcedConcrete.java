@@ -248,7 +248,7 @@ public class CompositeReinforcedConcrete extends CompositAnalysisModel {
 			t.setElement(0, 2, n * n);
 			t.setElement(0, 3, l * m);
 			t.setElement(0, 4, l * n);
-			t.setElement(0, 4, m * n);
+			t.setElement(0, 5, n * m);
 
 		} else {
 			t.setElement(0, 2, l * m);

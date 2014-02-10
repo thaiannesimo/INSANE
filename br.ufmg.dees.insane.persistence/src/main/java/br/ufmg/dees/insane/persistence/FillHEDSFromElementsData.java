@@ -540,7 +540,7 @@ public class FillHEDSFromElementsData {
 							vList.add(verticesMap.get(incidence.get(4)));
 							createFace(heModel, vList, label, solid);
 
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H20") ||elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CompositeElement.ReinforcedElement.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							solid.setValue("Shape", "H20");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));

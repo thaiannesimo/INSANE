@@ -1,5 +1,4 @@
-/*
- * INSANE - Interactive Structural Analysis Environment
+/* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -107,7 +106,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		cv.put(ContactConstitutiveModel.SLIP_CURRENT, e);
-		AnalysisModel contact = am;
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
 		this.unLoadLaw(cv, previous, mat);
 		IMatrix cs = this.mountCs(contact, mat, cv);
 		IVector stress = cs.mul(e);
@@ -152,7 +151,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		AnalysisModel contact =  am;
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
 
 		BondMaterial bondMat = (BondMaterial) mat;
 		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
@@ -170,7 +169,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		AnalysisModel contact = am;
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
 		BondMaterial bondMat = (BondMaterial) mat;
 		IMatrix c = contact.getDualInternalVariablesOperator(bondMat.getPs());
 
@@ -181,7 +180,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		AnalysisModel contact =  am;
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
 		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModel.ELASTIC_MODULUS);
 		IMatrix k = new IMatrix(elasticModulus.getSize(), elasticModulus.getSize());
 		for (int i = 0; i < elasticModulus.getSize(); i++) {

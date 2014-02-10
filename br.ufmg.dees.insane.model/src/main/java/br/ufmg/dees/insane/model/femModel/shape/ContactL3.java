@@ -57,9 +57,9 @@ public class ContactL3 extends L3 implements Serializable  {
 		n.setElement(2, n2);
 		
 		//Alinhamento j
-		n.setElement(3, n0);
+		n.setElement(3, n2);
 		n.setElement(4, n1);
-		n.setElement(5, n2);
+		n.setElement(5, n0);
 
 		return (n);
 	}
@@ -82,9 +82,9 @@ public class ContactL3 extends L3 implements Serializable  {
 		dl.setElement(0, 2, dl2);
 		
 		//Alinhamento j
-		dl.setElement(0, 3, dl0);
+		dl.setElement(0, 3, dl2);
 		dl.setElement(0, 4, dl1);
-		dl.setElement(0, 5, dl2);
+		dl.setElement(0, 5, dl0);
 
 		return (dl);
 	}
@@ -92,7 +92,7 @@ public class ContactL3 extends L3 implements Serializable  {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(1, 3);
+		IMatrix natCoords = new IMatrix(1, 6);
 
 		//Alinhamento i
 		natCoords.setElement(0, 0, -1);

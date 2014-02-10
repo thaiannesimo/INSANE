@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -105,31 +104,58 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-		t.setZero();
+		
+		
+		IMatrix dL = new IMatrix(1, (int) (dl.getNumCol() * 0.5));
+		for (int i = 0; i < dL.getNumCol(); i++) {
 
-		double x1 = cN.getElement(0, 0);
-		double x2 = cN.getElement((int) (cN.getNumRow() * 0.5), 0);
-		double y1 = cN.getElement(0, 1);
-		double y2 = cN.getElement((int) (cN.getNumRow() * 0.5), 1);
-		double l = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
-
-		double cos = (x2 - x1) / l;
-		double sen = (y2 - y1) / l;
-		IMatrix tn = new IMatrix(2, 2);
-
-		tn.setElement(0, 0, cos);
-		tn.setElement(0, 1, sen);
-		tn.setElement(1, 0, -sen);
-		tn.setElement(1, 1, cos);
-
-		int index = 0;
-		for (int i = 0; i < cN.getNumRow(); i++) {
-			t.add(tn, index, index);
-			index = index + 2;
+			dL.setElement(0, i, dl.getElement(0, i));
 		}
 
+		IMatrix cNodais = new IMatrix((int) (cN.getNumRow() * 0.5), 2);
+		
+		for (int i = 0; i < cNodais.getNumRow(); i++) {
+			cNodais.setElement(i, 0, cN.getElement(i, 0));
+			cNodais.setElement(i, 1, cN.getElement(i, 1));
+		}
+		
+	
+		IMatrix t = new IMatrix(2 * cN.getNumRow(), 2 * cN.getNumRow());
+
+		IVector cosines = new IVector(this.getDominion());
+		IVector layerCoor = cNodais.toVectorByColumn();
+		IMatrix aux = dL;
+
+		IMatrix derivedShape = new IMatrix(this.getDominion(), layerCoor.getSize());
+		derivedShape.add(aux, 0, 0);
+		derivedShape.add(aux, 1, cNodais.getNumRow());
+		if (this.getDominion() > 2) {
+			derivedShape.add(aux, 2, cNodais.getNumRow() * 2);
+		}
+		cosines = derivedShape.mul(layerCoor);
+
+		double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
+
+		cosines.scale(1 / scale);
+
+		double sin = cosines.getElement(1);
+		double cos = cosines.getElement(0);
+
+		// One node transformation matrix
+		IMatrix r = new IMatrix(2, 2);
+		r.setElement(0, 0, cos);
+		r.setElement(0, 1, sin);
+		r.setElement(1, 0, -sin);
+		r.setElement(1, 1, cos);
+		
+	
+		for (int i = 0; i < cN.getNumRow(); i++) {
+			r.copySubMatrix(0, 0, 2, 2, 2 * i, 2 * i, t);
+		}
+
+	
 		return t;
+
 	}
 
 	/** {@inheritDoc} */
@@ -153,15 +179,32 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+		
+		IMatrix dL = new IMatrix(1, (int) (dl.getNumCol() * 0.5));
+		for (int i = 0; i < dL.getNumCol(); i++) {
 
-		int aux = (int) (cN.getNumRow() * 0.5);
-		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1));
-		IPoint3d point2 = new IPoint3d(cN.getElement(aux, 0), cN.getElement(aux, 1));
+			dL.setElement(0, i, dl.getElement(0, i));
+		}
 
-		double l = point1.distance(point2);
+		IMatrix cNodais = new IMatrix((int) (cN.getNumRow() * 0.5), 2);
+		
+		for (int i = 0; i < cNodais.getNumRow(); i++) {
+			cNodais.setElement(i, 0, cN.getElement(i, 0));
+			cNodais.setElement(i, 1, cN.getElement(i, 1));
+		}
+		
+		
 
-		double j = 0.5 * l;
-		return j;
+		IMatrix jacobian = new IMatrix(dL.getNumRow(), cNodais.getNumCol()); 
+		jacobian.mul(dL, cNodais);
+		double j = 0;
+		for (int i = 0; i < jacobian.getNumCol(); i++) {
+			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+		}
+
+		
+		return Math.sqrt(j);
+		
 	}
 
 	/** {@inheritDoc} */
