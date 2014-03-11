@@ -37,61 +37,61 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class StrayNodes {
 
-    /**@param takes A integer.
-     * @param numberPerTake A integer.
-     * @param model A BemModel.
-     * @param internalNodesGeometricElements A ArrayList with GeometryElements. */
-    public static void meshGeometricElementsForInternalControlPoints(int takes, int numberPerTake, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
+	/**@param takes A integer.
+	 * @param numberPerTake A integer.
+	 * @param model A BemModel.
+	 * @param internalNodesGeometricElements A ArrayList with GeometryElements. */
+	public static void meshGeometricElementsForInternalControlPoints(int takes, int numberPerTake, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
 
-        int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
+		int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
 
-        for (int c = 0; c < internalNodesGeometricElements.size(); c++) {
-            GeometryEdge g = internalNodesGeometricElements.get(c);
+		for (int c = 0; c < internalNodesGeometricElements.size(); c++) {
+			GeometryEdge g = internalNodesGeometricElements.get(c);
 
-            boolean first = true;
+			boolean first = true;
 
-            for (int i = takes; i > 0; i--) {
-                Integer f = (int) Math.pow(numberPerTake, i);
-                Integer k = 0;
-                if (!first) { k = 2; }
+			for (int i = takes; i > 0; i--) {
+				Integer f = (int) Math.pow(numberPerTake, i);
+				Integer k = 0;
+				if (!first) { k = 2; }
 
-                while (k <= numberPerTake) {
+				while (k <= numberPerTake) {
 
-                    double x = g.getXCoordAt((k.doubleValue() / f.doubleValue()));
-                    double y = g.getYCoordAt((k.doubleValue() / f.doubleValue()));
-                    BemNode n = new BemNode(new IPoint3d(x, y)); n.setLabel("N" + g.getLabel() + nodesCount); n.setInternal(true);
-                    model.add(n);
-                    nodesCount++;
-                    k++;
+					double x = g.getXCoordAt((k.doubleValue() / f.doubleValue()));
+					double y = g.getYCoordAt((k.doubleValue() / f.doubleValue()));
+					BemNode n = new BemNode(new IPoint3d(x, y)); n.setLabel("N" + g.getLabel() + nodesCount); n.setInternal(true); n.setDetached(true);
+					model.add(n);
+					nodesCount++;
+					k++;
 
-                }
-                first = false;
-            }
-        }
-    }
+				}
+				first = false;
+			}
+		}
+	}
 
-    /**@param number A integer.
-     * @param model A BemModel.
-     * @param internalNodesGeometricElements A ArrayList with GeometryElements. */
-    public static void meshGeometricElementsForInternalControlPointsEvenly(int number, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
+	/**@param number A integer.
+	 * @param model A BemModel.
+	 * @param internalNodesGeometricElements A ArrayList with GeometryElements. */
+	public static void meshGeometricElementsForInternalControlPointsEvenly(int number, BemModel model, ArrayList<GeometryEdge> internalNodesGeometricElements) {
 
-        int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
+		int nodesCount = model.getNumberOfActiveAndInactiveInternalNodes();
 
-        for (int c = 0; c < internalNodesGeometricElements.size(); c++) {
-            GeometryEdge g = internalNodesGeometricElements.get(c);
+		for (int c = 0; c < internalNodesGeometricElements.size(); c++) {
+			GeometryEdge g = internalNodesGeometricElements.get(c);
 
-            Integer f = number;
-            Integer k = 0;
-            while (k <= number) {
+			Integer f = number;
+			Integer k = 0;
+			while (k <= number) {
 
-                double x = g.getXCoordAt((k.doubleValue() / f.doubleValue()));
-                double y = g.getYCoordAt((k.doubleValue() / f.doubleValue()));
-                BemNode n = new BemNode(new IPoint3d(x, y)); n.setLabel("N" + g.getLabel() + nodesCount); n.setInternal(true);
-                model.add(n);
-                nodesCount++;
-                k++;
-            }
-        }
-    }
+				double x = g.getXCoordAt((k.doubleValue() / f.doubleValue()));
+				double y = g.getYCoordAt((k.doubleValue() / f.doubleValue()));
+				BemNode n = new BemNode(new IPoint3d(x, y)); n.setLabel("N" + g.getLabel() + nodesCount); n.setInternal(true); n.setDetached(true);
+				model.add(n);
+				nodesCount++;
+				k++;
+			}
+		}
+	}
 
 }

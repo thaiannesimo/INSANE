@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
@@ -46,6 +45,7 @@ import br.ufmg.dees.insane.preDefinedModels.meshing.AreaMeshingLayer;
 import br.ufmg.dees.insane.preDefinedModels.meshing.LineMeshing;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
+import br.ufmg.dees.insane.preDefinedModels.meshing.StrayNodes;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
@@ -144,17 +144,17 @@ public class BEM_Reissner_RectangularPlate  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		//ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// ------------------------------------
 
-		//double[] dLoad1 = new double[] {0.0, 0.0, -a};
-		//Loadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		double[] dLoad1 = new double[] {0.0, 0.0, -a};
+		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// ------------------------------------
 
-		double [] qLoad = new double[] { 0.0, 0.0, -a};
-		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+		//double [] qLoad = new double[] { 0.0, 0.0, -a};
+		//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
 	}
 
@@ -181,6 +181,22 @@ public class BEM_Reissner_RectangularPlate  extends BEMModelInstance {
 		surfacesGeometryI.add(faceA);
 
 		// ------------------------------------
+
+	}
+
+	@Override
+	public void setUpInternalControlNodesForTests(BemModel model) {
+
+		ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
+
+		IPoint3d a = new IPoint3d(length / 2, height * 0.999999);
+		IPoint3d b = new IPoint3d(length / 2, height / 2);
+		IPoint3d c = new IPoint3d(length / 2, height * 0.000001);
+
+		internalNodesGeometricElements.add(new GeometryLine("Vu", a, b));
+		internalNodesGeometricElements.add(new GeometryLine("Vb", c, b));
+
+		StrayNodes.meshGeometricElementsForInternalControlPoints(6, 8, model, internalNodesGeometricElements);
 
 	}
 

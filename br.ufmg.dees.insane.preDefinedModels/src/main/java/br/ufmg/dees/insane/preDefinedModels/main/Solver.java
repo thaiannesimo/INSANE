@@ -54,19 +54,19 @@ public class Solver {
 
 	private static boolean solve = true;
 	private static MethodSelector method = MethodSelector.BEM;
-	private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
+	private static ModelSelector problem = ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.IMPLICITR;
+	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
-	private static String constitutiveModel = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
+	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+	private static String constitutiveModel = ConstitutiveModelSelector.CM_LINEAR_ELASTIC;
 
-	private static String analysis = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
+	private static String analysis = SolutionSelector.STEADY_STATE;
 
 	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	private static double convergenceTolerance = 1E-4;
@@ -77,10 +77,10 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static FirstBIESelector firstBie = FirstBIESelector.SBIE;
-	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
+	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.ICPV;
 	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
-	private static SecondBIESelector secondBie = SecondBIESelector.IVBIE;
+	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
 	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
 	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
 
@@ -120,9 +120,9 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static boolean domainDiscretization = true;
+	private static boolean domainDiscretization = false;
 
-	private static boolean allowStrayNodes = false;
+	private static boolean allowStrayNodes = true;
 
 	//-------------------------------------------------------------------------------
 
@@ -261,7 +261,7 @@ public class Solver {
 		}
 
 
-		if (getBemAssembler().equals(AssemblerSelector.IMPLICIT) && getSecondBie().equals(BemProblemDriver.NONE)) {
+		if (getBemAssembler().equals(AssemblerSelector.IMPLICIT) && getSecondBie().equals(SecondBIEFormulation.NONE)) {
 			System.out.print("\n\nA second BIE is needed for implicit assembly. \n\n");
 			throw new UnsupportedOperationException();
 		}
@@ -363,23 +363,28 @@ public class Solver {
 				throw new UnsupportedOperationException();
 			}
 
-			if (!getSecondBie().equals(SecondBIESelector.NONE) && !getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE)) {
+			if (!getSecondBie().equals(SecondBIESelector.NONE) && !(getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.NONE) || getSecondBieBoundaryFormulation().equals(SecondBIEFormulation.BR))) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should have NONE as second BIE boundary formulation. \n\n");
 				throw new UnsupportedOperationException();
 			}
 
-			if (!getSecondBie().equals(SecondBIESelector.NONE) && !getSecondBieDomainFormulation().equals(SecondBIEFormulation.C)) {
+			if (!getSecondBie().equals(SecondBIESelector.NONE) && !(getSecondBieDomainFormulation().equals(SecondBIEFormulation.NONE) || getSecondBieDomainFormulation().equals(SecondBIEFormulation.C))) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should have CLASSICAL as second BIE domain formulation. \n\n");
 				throw new UnsupportedOperationException();
 			}
 
-			if (!getFirstBieBoundaryFormulation().equals(BemProblemDriver.INDIRECTCPV)) {
+			if (!getFirstBieBoundaryFormulation().equals(FirstBIEFormulation.ICPV)) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should be solved only with INDIRECTCPV as first BIE formulation for boundary evaluation. \n\n");
 				throw new UnsupportedOperationException();
 			}
 
-			if (!getFirstBieDomainFormulation().equals(BemProblemDriver.CLASSICAL)) {
+			if (!getFirstBieDomainFormulation().equals(FirstBIEFormulation.C)) {
 				System.out.print("\n BemPlateReissnerMindlin, for now, should be solved only with CLASSICAL as first BIE formulation for domain evaluation. \n\n");
+				throw new UnsupportedOperationException();
+			}
+
+			if (!getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
+				System.out.print("\n BemPlateReissnerMindlin, for now, should be solved only with QUADRILATERAL as elements geometry 2D. \n\n");
 				throw new UnsupportedOperationException();
 			}
 		}
