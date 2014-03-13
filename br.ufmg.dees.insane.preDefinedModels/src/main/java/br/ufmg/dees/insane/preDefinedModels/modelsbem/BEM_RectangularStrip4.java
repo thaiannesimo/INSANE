@@ -28,17 +28,23 @@ package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
@@ -181,6 +187,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 0.5 * a);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, matvonParameters[0]);
 
 			HardeningLawLinear vlinear1 = new HardeningLawLinear();
@@ -189,7 +196,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.YIELDING, 1.9 * a);
+			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.YIELDING, 0.5 * a);
 
 			HardeningLawLinear vlinear2 = new HardeningLawLinear();
 			vlinear2.setInelaticModulus(-0.09 * dE);
@@ -265,7 +272,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		 ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		switch (load) {
 
@@ -291,7 +298,12 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 			//double[] qLoad = new double[] { q, 2 * q, 0.0 };
 			//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
+
+//		double [] qLoad = new double[] { q, 2*q, 0.0};
+//		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+
 			// -----------------------------------------------------------------------------------
+
 
 			//double [] qLoad = new double[] { 1.0, -0.2, 0.0};
 			//BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
@@ -428,48 +440,48 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 	}
 
-	//	@Override
-	//	public void setDifferentMaterialOnNodesDgn(BemModel model) {
-	//
-	//
-	//		IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-	//		double radius = 0.5 * height;
-	//
-	//
-	//
-	//		ListIterator<Node> nodesList = model.getNodesList().listIterator();
-	//		while (nodesList.hasNext()) {
-	//
-	//			BemNode node = (BemNode) nodesList.next();
-	//
-	//
-	//			if (node.getPoint().distance(c) < radius) {
-	//
-	//				if(model.getMaterialsList().get(1) != null) {
-	//
-	//					AnalysisModel am = model.getGlobalAnalysisModel();
-	//					Material mat = model.getMaterialsList().get(1);
-	//
-	//					PrescribedDegeneration dgn = new PrescribedDegeneration();
-	//					dgn.setOriginalLabel("PrescribedDegeneration");
-	//					dgn.setMaterial(mat);
-	//					Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
-	//					rep.init();
-	//					rep.setCartesianCoords(node.getPoint());
-	//					rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
-	//					dgn.setRepresentation(rep);
-	//
-	//					node.setDgn(dgn);
-	//
-	//				}
-	//
-	//
-	//			}
-	//
-	//
-	//		}
-	//
-	//	}
+		@Override
+		public void setDifferentMaterialOnNodesDgn(BemModel model) {
+	
+	
+			IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
+			double radius = 0.25 * height;
+	
+	
+	
+			ListIterator<Node> nodesList = model.getNodesList().listIterator();
+			while (nodesList.hasNext()) {
+	
+				BemNode node = (BemNode) nodesList.next();
+	
+	
+				if (node.getPoint().distance(c) < radius) {
+	
+					if(model.getMaterialsList().get(1) != null) {
+	
+						AnalysisModel am = model.getGlobalAnalysisModel();
+						Material mat = model.getMaterialsList().get(1);
+	
+						PrescribedDegeneration dgn = new PrescribedDegeneration();
+						dgn.setOriginalLabel("PrescribedDegeneration");
+						dgn.setMaterial(mat);
+						Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+						rep.init();
+						rep.setCartesianCoords(node.getPoint());
+						rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+						dgn.setRepresentation(rep);
+	
+						node.setDgn(dgn);
+	
+					}
+	
+	
+				}
+	
+	
+			}
+	
+		}
 
 
 	@Override
@@ -479,6 +491,7 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 			String nodeControl = dispCtrlParameters[0];
 			int directionControl = Integer.parseInt(dispCtrlParameters[1]);
 			double dispTotalFactor = Double.parseDouble(dispCtrlParameters[2]) * a;
+
 			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 			return true;
 		}

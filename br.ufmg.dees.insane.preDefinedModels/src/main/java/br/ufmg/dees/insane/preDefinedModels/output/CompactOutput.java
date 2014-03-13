@@ -376,5 +376,92 @@ public class CompactOutput {
 		return s;
 	}
 
+	/**@param model A BemModel.
+	 * @param solution A Solution.
+	 * @param subPath A String. */
+	public static void writeNodalResults(BemModel model, Solution solution, String path, int currentStep) {
+		
+		ListIterator<Node> list = model.getNodesList().listIterator();
+		while (list.hasNext()) {
+			
+			BemNode n = (BemNode) list.next();
+					
+			String stateVar = "";
+			String ivar = "";
+			String divar = "";
+			
+			for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
+				stateVar += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
+			}
+			
+			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
+
+				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof IVector) {
+					IVector v = (IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+					for (int i = 0; i < v.getSize(); i++) { ivar += v.getElement(i) + "\t"; }
+				}
+
+				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof Tensor) {
+					IMatrix m = ((Tensor) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR)).getTensor();
+					for (int i = 0; i < m.getNumRow(); i++) {
+						for (int j = 0; j < m.getNumCol(); j++) {
+							ivar += m.getElement(i, j) + "\t";
+						}
+					}
+				}
+
+			}
+			
+			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
+
+				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
+					IVector v = (IVector) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+					for (int i = 0; i < v.getSize(); i++) { divar += v.getElement(i) + "\t"; }
+				}
+
+				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof Tensor) {
+					IMatrix m = ((Tensor) n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR)).getTensor();
+					for (int i = 0; i < m.getNumRow(); i++) {
+						for (int j = 0; j < m.getNumCol(); j++) {
+							divar += m.getElement(i, j) + "\t";
+						}
+					}
+				}
+
+			}
+			
+			try {
+					
+				(new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\")).mkdirs();
+				File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\", n.getLabel() + ".txt");
+				
+				if (file.exists() && currentStep == 0) { file.delete(); }
+				
+				if (currentStep == 0) {
+					
+					FileWriter fstream = new FileWriter(file);
+					BufferedWriter out = new BufferedWriter(fstream);
+					out.write("NODE: " + n.getLabel() + "\n\n");
+					out.write("Step - State Variables - Internal Variables - Dual Internal Variables" + "\n\n");
+					out.close();
+					
+				}
+					
+				FileWriter fstream = new FileWriter(file, true);
+				BufferedWriter out = new BufferedWriter(fstream);
+					
+				String s = currentStep + "\t" + stateVar + ivar + divar;
+					
+				out.write(s + "\n");
+					
+				out.close();				
+			
+			} catch (IOException e) {
+				throw new UnsupportedOperationException("Exception.");
+			}	
+						
+		}
+		
+	}
 
 }

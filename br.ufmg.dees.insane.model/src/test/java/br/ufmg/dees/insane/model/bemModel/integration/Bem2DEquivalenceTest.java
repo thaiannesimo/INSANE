@@ -1353,7 +1353,7 @@ public class Bem2DEquivalenceTest extends TestCase {
 		printMatrix(eTL, false);
 		printMatrix(eTC, false);
 
-		compareTwoMatrices(eTL, eTC, 1e-12, print);
+		compareTwoMatrices(eTL, eTC, 1e-8, print);
 
 	}
 

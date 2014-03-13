@@ -253,7 +253,7 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
-			double elasticLoadFactor = 0.45;
+			double elasticLoadFactor = 0.47;
 			IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
 			return true;
 		}

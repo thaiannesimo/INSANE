@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
+import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
@@ -42,6 +43,7 @@ public class MaterialSelector {
 	public static final String M_ELASTOPLASTIC_VON_MISES = "VON_MISES";
 	public static final String M_MAZARS = "MAZARS";
 	public static final String M_CARREIRA_CHU_BOONE_INGRAFFEA = "CARREIRA_CHU_BOONE_INGRAFFEA";
+	public static final String M_MAZARS_LEMAITRE = "MAZARS_LEMAITRE";
 
 	/**@param model A BemModel.
 	 * @param solution A Solution. */
@@ -71,6 +73,12 @@ public class MaterialSelector {
 
 			if (Solver.getMaterial().equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
 				model.add(new FMBMCarreiraIngraffea());
+				return;
+			}
+			
+			if (Solver.getMaterial().equals(M_MAZARS_LEMAITRE)) {
+				model.add(new MazarsLemaitreMaterial());
+				model.add(new MazarsLemaitreMaterial());
 				return;
 			}
 

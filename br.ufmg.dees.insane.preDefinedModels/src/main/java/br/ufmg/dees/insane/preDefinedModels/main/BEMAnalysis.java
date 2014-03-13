@@ -124,6 +124,11 @@ public class BEMAnalysis implements Observer {
 		model.setLabel(label);
 		float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
 		CompactOutput.writeTestSolution(model, solution, path, seconds);
+        
+        //Nodes results prints:    
+        if (solution instanceof StaticEquilibriumPath) {
+        	CompactOutput.writeNodalResults(model, solution, subPath, ((StaticEquilibriumPath) solution).getCurrentStep());
+        }
 
 	}
 
