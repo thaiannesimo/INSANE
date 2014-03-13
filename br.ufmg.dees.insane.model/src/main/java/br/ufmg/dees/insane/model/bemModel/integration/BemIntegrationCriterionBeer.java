@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.femModel.shape.BT3;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -101,10 +102,10 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 		double dR = be.getMinDistance(cp);
 
 		if (dR < 1.000) {
-			if  (be.getShape() instanceof T3) { return 13; }
+			if  (be.getShape() instanceof BT3) { return 13; }
 			return veryclose;
 		} else if (dR < 4.000) {
-			if  (be.getShape() instanceof T3) { return 13; }
+			if  (be.getShape() instanceof BT3) { return 13; }
 			return close;
 		} else {
 			return distant;

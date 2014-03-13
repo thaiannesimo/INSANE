@@ -56,7 +56,7 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-		IntegrationPoint.fillArrayWithIntegrationPoints(1, 25, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		IntegrationPoint.fillArrayWithIntegrationPoints(1, 64, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 		Shape shape = e.getShape();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
