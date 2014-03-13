@@ -195,6 +195,24 @@ public class BemModel extends Model implements java.io.Serializable {
 							newIncidences[i].setInternal(be.isInternal());
 
 						}
+						
+						// Associating different material to new incidences / nodes:
+						
+						boolean differentMaterial = true;
+						
+						for (int i = 0; i < oldIncidenceNaturalCoords.length; i++) {
+
+							if (((BemNode) be.getIncidence().get(i).getNode()).getDgn() == null) { differentMaterial = false; }
+							
+						}
+						
+						if (differentMaterial) {
+							
+							for (int i = 0; i < oldIncidenceNaturalCoords.length; i++) {							
+								newIncidences[i].setDgn(((BemNode) be.getIncidence().get(i).getNode()).getDgn());								
+							}
+							
+						}
 
 						// Updating element possible new incidences and adding possible new nodes to model:
 
