@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.BT3;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** A class defining the Beer BEM integration criterion.

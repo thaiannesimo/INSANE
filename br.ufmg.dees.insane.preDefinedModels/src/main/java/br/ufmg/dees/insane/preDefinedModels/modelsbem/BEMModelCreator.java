@@ -65,7 +65,6 @@ public class BEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeI(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II)) { mI = new BEM_PerfuratedStrip2AreaMeshingTypeII(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_4)) { mI = new BEM_PerfuratedStrip4(); }
-		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_0)) { mI = new BEM_RectangularStrip0(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_1)) { mI = new BEM_RectangularStrip1(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) { mI = new BEM_RectangularStrip4(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) { mI = new BEM_PressurizedCylinder4(); }

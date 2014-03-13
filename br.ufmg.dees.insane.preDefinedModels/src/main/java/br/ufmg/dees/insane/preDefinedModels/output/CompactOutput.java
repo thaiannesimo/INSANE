@@ -378,22 +378,23 @@ public class CompactOutput {
 
 	/**@param model A BemModel.
 	 * @param solution A Solution.
-	 * @param subPath A String. */
+	 * @param path A String.
+	 * @param currentStep A int.*/
 	public static void writeNodalResults(BemModel model, Solution solution, String path, int currentStep) {
-		
+
 		ListIterator<Node> list = model.getNodesList().listIterator();
 		while (list.hasNext()) {
-			
+
 			BemNode n = (BemNode) list.next();
-					
+
 			String stateVar = "";
 			String ivar = "";
 			String divar = "";
-			
+
 			for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
 				stateVar += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
 			}
-			
+
 			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
 
 				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR) instanceof IVector) {
@@ -411,7 +412,7 @@ public class CompactOutput {
 				}
 
 			}
-			
+
 			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
 
 				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
@@ -429,39 +430,39 @@ public class CompactOutput {
 				}
 
 			}
-			
+
 			try {
-					
+
 				(new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\")).mkdirs();
 				File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\", n.getLabel() + ".txt");
-				
+
 				if (file.exists() && currentStep == 0) { file.delete(); }
-				
+
 				if (currentStep == 0) {
-					
+
 					FileWriter fstream = new FileWriter(file);
 					BufferedWriter out = new BufferedWriter(fstream);
 					out.write("NODE: " + n.getLabel() + "\n\n");
 					out.write("Step - State Variables - Internal Variables - Dual Internal Variables" + "\n\n");
 					out.close();
-					
+
 				}
-					
+
 				FileWriter fstream = new FileWriter(file, true);
 				BufferedWriter out = new BufferedWriter(fstream);
-					
+
 				String s = currentStep + "\t" + stateVar + ivar + divar;
-					
+
 				out.write(s + "\n");
-					
-				out.close();				
-			
+
+				out.close();
+
 			} catch (IOException e) {
 				throw new UnsupportedOperationException("Exception.");
-			}	
-						
+			}
+
 		}
-		
+
 	}
 
 }
