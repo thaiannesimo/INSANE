@@ -111,7 +111,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
 	public IMatrix getPt(IMatrix e) {
 		IMatrix pt = new IMatrix(6, 6);
 		if (this.getLawEA() != null) {
-			pt.setElement(0, 0, this.getLawEA().getSecantModulus(e.getElement(0, 0)));
+			pt.setElement(0, 0, this.getLawEA().getTangentModulus(e.getElement(0, 0)));
 		}
 		if (this.getLawEIy() != null) {
 			pt.setElement(1, 1, this.getLawEIy().getTangentModulus(e.getElement(4, 4)));
