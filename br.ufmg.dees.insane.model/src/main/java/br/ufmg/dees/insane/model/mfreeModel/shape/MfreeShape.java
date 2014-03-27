@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a Mesh Free nodal shape.
@@ -84,53 +85,65 @@ public abstract class MfreeShape {
 	 */
 	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, Element elem);
 
-//	/** 
-//	 * Returns the IMatrix containing the values of shape function and their first derivatives
-//	 * evaluated at xq. Storage is like this:
-//	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
-//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
-//	 * @param elements A list of coupling finite elements.
-//	 * @return The IMatrix containing the values of shape function and their first derivatives
-//	 * evaluated at xq.
-//	 */
-//	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> elements);
-//	
-//	/** 
-//	 * Returns the IVector containing the values of shape function evaluated at xq. 
-//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
-//	 * @param couplingElement A coupling finite element.
-//	 * @return The IVector containing the values of shape function evaluated at xq.
-//	 */
-//	public abstract IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element couplingElement);
-//
-//	/** 
-//	 * Returns the IVector containing the values of shape function evaluated at xq. 
-//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
-//	 * @param couplingElements A list of coupling finite elements.
-//	 * @return The IVector containing the values of shape function evaluated at xq.
-//	 */
-//	public abstract IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> couplingElements);
-//	
-//	/** 
-//	 * Returns the IMatrix containing the values of shape function and their first derivatives
-//	 * evaluated at xq. Storage is like this:
-//	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
-//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in a TreeSet.
-//	 * @return The IMatrix containing the values of shape function and their first derivatives
-//	 * evaluated at xq.
-//	 */
-//	public abstract IMatrix getShapeFunction(IPoint3d xq, TreeSet<MfreeNode> nodes);
-//	
-//	/** 
-//	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
-//	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.
-//	 * @param nodes The array containing all nodes in the MfreeModel.
-//	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
-//	 */
-//	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
+	/** 
+	 * Returns only the shape function of the node availed at point xq using the node
+	 * support domain.
+	 * This method does not calculate the derivatives and does not 
+	 * uses coupling elements.  So it is not valid when the coupling method is adopted.
+	 * @param xq The IPoint3d containing the Cartesian coordinates of the point of interest xq.
+	 * @param node The MfreeNode in question
+	 * @return The shape function of the node availed at xq using the node support domain
+	 */
+	public abstract double getShapeFunctionOnly(IPoint3d xq, MfreeNode node);
+	
+	//	/** 
+	//	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	//	 * evaluated at xq. Storage is like this:
+	//	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
+	//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	//	 * @param elements A list of coupling finite elements.
+	//	 * @return The IMatrix containing the values of shape function and their first derivatives
+	//	 * evaluated at xq.
+	//	 */
+	//	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> elements);
+
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated at xq. 
+	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	 * @param couplingElement A coupling finite element.
+	 * @return The IVector containing the values of shape function evaluated at xq.
+	 */
+	public abstract IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element couplingElement);
+	
+	//
+	//	/** 
+	//	 * Returns the IVector containing the values of shape function evaluated at xq. 
+	//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	//	 * @param couplingElements A list of coupling finite elements.
+	//	 * @return The IVector containing the values of shape function evaluated at xq.
+	//	 */
+	//	public abstract IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> couplingElements);
+	//	
+	//	/** 
+	//	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	//	 * evaluated at xq. Storage is like this:
+	//	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
+	//	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	//	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in a TreeSet.
+	//	 * @return The IMatrix containing the values of shape function and their first derivatives
+	//	 * evaluated at xq.
+	//	 */
+	//	public abstract IMatrix getShapeFunction(IPoint3d xq, TreeSet<MfreeNode> nodes);
+	//	
+	//	/** 
+	//	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
+	//	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.
+	//	 * @param nodes The array containing all nodes in the MfreeModel.
+	//	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
+	//	 */
+	//	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
 }

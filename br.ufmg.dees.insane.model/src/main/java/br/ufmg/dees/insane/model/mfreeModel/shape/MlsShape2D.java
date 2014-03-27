@@ -733,6 +733,58 @@ public class MlsShape2D extends MfreeShape {
 	}
 
 	/** {@inheritDoc} */
+	public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
+		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
+		MfreeNode mfNode;
+		ArrayList<MfreeNode> nodes = node.getSupportDomain();
+		
+		IMatrix a = new IMatrix(m, m); // moment matrix
+		a.setZero();
+
+		IMatrix aux = new IMatrix(m, m); // holds the inverse of the moment matrix
+		aux.setZero();
+		
+		IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
+		
+		IVector p = new IVector(m); // basis functions
+		
+		IMatrix pp = new IMatrix(m, m); // [p]^T . [p]
+		pp.setZero();
+
+		IVector bI = new IVector(m); // B_I = B_I = w . [p]
+		double w; // node weight
+		
+		ListIterator<MfreeNode> nodeIter = nodes.listIterator();
+		while (nodeIter.hasNext()) {
+			mfNode = nodeIter.next();
+			p = ((Polynomial) getBf()).computeBasis(mfNode.getPoint());
+			w = mfNode.getNodeWeight(xq);
+
+			// compute the moment matrix A
+			pp.mul(p, p); // [p]^T . [p]
+			aux.scale(w, pp); // w . [p]^T . [p]
+			a.add(aux); // A_I
+		}
+
+		p = ((Polynomial) getBf()).computeBasis(node.getPoint());
+		w = node.getNodeWeight(xq);
+		// compute the matrix B
+		bI.scale(w, p); // B_I = w . [p]
+		
+		double phi;
+
+		IVector perm = new IVector(a.getNumRow());
+		aux.setZero();
+		a.lud(aux, perm); // aux stores the LU decomposition of A
+
+		p = ((Polynomial) getBf()).computeBasis(xq);
+		gamma.ludBackSolve(aux, p, perm); // [gamma] = [A]^-1 . [p_aux]^T
+		phi = IVector.mul(bI, gamma); // [phi]^T = [B_I] . [gamma]
+		
+		return phi;
+	}
+	
+	/** {@inheritDoc} */
 	public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, ArrayList<Element> elements) {
 		// get the system environment variables
 		Map<String, String> envMap = System.getenv();

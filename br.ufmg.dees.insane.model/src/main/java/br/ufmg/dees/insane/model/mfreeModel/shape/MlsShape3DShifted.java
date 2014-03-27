@@ -439,5 +439,18 @@ public class MlsShape3DShifted extends MfreeShape {
 		dphiT.transpose(dphi);
 
 		return dphiT;
+	}
+
+	@Override
+	public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IVector getShapeFunctionOnly(IPoint3d xq,
+			ArrayList<MfreeNode> nodes, Element couplingElement) {
+		// TODO Auto-generated method stub
+		return null;
 	}		
 }
