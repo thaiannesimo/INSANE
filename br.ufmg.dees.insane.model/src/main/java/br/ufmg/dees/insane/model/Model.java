@@ -102,8 +102,10 @@ public abstract class Model extends Observable {
 
 	/** This Model's ConstitutiveModel list.*/
 	private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
-	
-	/** This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method . */
+
+	/** This Model's constraint imposition method, such Penalty Method and Lagrange Multipliers Method.
+	 * Empty for Standard FEM (Shape Functions with Kronecker Delta property).
+	 */
 	private String constraintImpositionMethod = "";
 	
 	/** A Model's possible constraint imposition method. */
@@ -112,8 +114,49 @@ public abstract class Model extends Observable {
 	/** A Model's possible constraint imposition method. */
 	public static final String LAGRANGE_MULTIPLIERS = "LAGRANGE_MULTIPLIERS";
 	
+	/** A Model's possible integration scheme. */
+	public static final String SCNI = "SCNI";
+
 	/** The Penalty Parameter to enforce boundary conditions by this method. */
 	private double penaltyParameter = 0.0;
+
+	/** The Integration Scheme adopted. Empty for Gauss Quadrature.*/
+	private String integrationScheme = "";
+
+	/** This Model's Elements list for Triangulation. */
+	private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
+	
+	/**
+	 * Returns the integration scheme.
+	 * @return the integration scheme.
+	 */
+	public String getIntegrationScheme() {
+		return integrationScheme;
+	}
+
+	/**
+	 * Sets the integration scheme.
+	 * @param integrationScheme The integration scheme to set.
+	 */
+	public void setIntegrationScheme(String integrationScheme) {
+		this.integrationScheme = integrationScheme;
+	}
+	
+	/**
+	 * 
+	 * @param e the triangular element to set
+	 */
+	public void setElementsToTriangulation(Element e) {
+		this.elementsToTriangulation.add(e);
+	}
+	
+	/**
+	 * 
+	 * @return The list of triangular elements
+	 */
+	public ArrayList<Element> getElementsToTriangulation() {
+		return this.elementsToTriangulation;
+	}
 	
 	/**
 	 * Returns the label.
