@@ -177,6 +177,14 @@ public abstract class Shape {
 	 * @return The element instance associated with this shape
 	 */
 	public  abstract Element getElement();
+	
+	/**
+	 * @param l the length of this element
+	 * @return a list of node weiths to be used in a nodal integration scheme
+	 */
+	public ArrayList<Double> getNodeIntegrationWeigths(double l) {
+		return null;
+	}
 
 	/** 
 	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).

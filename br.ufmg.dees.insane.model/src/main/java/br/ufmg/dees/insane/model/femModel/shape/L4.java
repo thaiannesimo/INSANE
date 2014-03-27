@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -143,6 +144,17 @@ public class L4 extends NCSUnidimensional implements Serializable  {
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 1;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<Double> getNodeIntegrationWeigths(double l) {
+		ArrayList<Double> weigths = new ArrayList<Double>();
+		weigths.add(1.0 / 8.0 * l);
+		weigths.add(3.0 / 8.0 * l);
+		weigths.add(3.0 / 8.0 * l);
+		weigths.add(1.0 / 8.0 * l);
+		return weigths;
 	}
 	
 }

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since Jully 2004, last modified September 2007
  */
 public class L3 extends NCSUnidimensional implements Serializable  {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
@@ -132,10 +133,20 @@ public class L3 extends NCSUnidimensional implements Serializable  {
 	public int getNumberOfNodes() {
 		return 3;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 1;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<Double> getNodeIntegrationWeigths(double l) {
+		ArrayList<Double> weigths = new ArrayList<Double>();
+		weigths.add(1.0 / 6.0 * l);
+		weigths.add(2.0 / 3.0 * l);
+		weigths.add(1.0 / 6.0 * l);
+		return weigths;
+	}
+
 }
