@@ -50,21 +50,21 @@ public class Vertex implements Serializable {
 	private boolean isCtrlVertex = false;
 	private boolean isNotMovable = false;
 	private ArrayList<String> facesID;
-	private boolean isNonConvexVertex = false;
-	
+	//private boolean isNonConvexVertex = false;
+
 	/**
 	 * @return the isNonConvexVertex
 	 */
-	public boolean isNonConvexVertex() {
-		return isNonConvexVertex;
-	}
+	//public boolean isNonConvexVertex() {
+	//	return isNonConvexVertex;
+	//}
 
 	/**
 	 * @param isNonConvexVertex the isNonConvexVertex to set
 	 */
-	public void setNonConvexVertex(boolean isNonConvexVertex) {
-		this.isNonConvexVertex = isNonConvexVertex;
-	}
+	//public void setNonConvexVertex(boolean isNonConvexVertex) {
+	//	this.isNonConvexVertex = isNonConvexVertex;
+	//}
 
 	/**
 	 * Default Constructor.
@@ -86,7 +86,7 @@ public class Vertex implements Serializable {
 		this.keys = new ArrayList<String>();
 		this.coords = (IPoint3d) coords;
 	}
-	
+
 	/** 
 	 * Returns a value of this vertex.
 	 * @param key The key of the value.
@@ -236,4 +236,61 @@ public class Vertex implements Serializable {
 		this.facesID = facesID;
 	}
 
+	/**
+	 * Analyzes if two edges (connected by a common vertex) form a convex or a non convex corner, 
+	 * following the counterclockwise definition (Node A, Node B then Node C).  If the counterclockwise deflection is positive, 
+	 * the corner is convex.  Otherwise, it is non convex.
+	 * @param edgeI The first edge following the counterclockwise definition
+	 * @param edgeF The second edge following the counterclockwise definition
+	 * @return True if the corner is non convex.  False otherwise.
+	 */
+	public static boolean isNonConvexCorner(Edge edgeI, Edge edgeF) {
+		boolean result = false;
+		Vertex verticeA = new Vertex();
+		Vertex verticeB = new Vertex(); 
+		Vertex verticeC = new Vertex();
+		double angle = 0.0;
+		double dx = 0.0;
+		double dy = 0.0;
+
+		if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
+			verticeA = edgeI.getVEnd();
+			verticeB = edgeF.getVStart();
+			verticeC = edgeF.getVEnd();
+		}
+		if (edgeF.getVStart().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
+			verticeA = edgeI.getVStart();
+			verticeB = edgeF.getVStart();
+			verticeC = edgeF.getVEnd();
+		}
+		if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVEnd().getId())) {
+			verticeA = edgeI.getVStart();
+			verticeB = edgeF.getVEnd();
+			verticeC = edgeF.getVStart();
+		}
+		if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
+			verticeA = edgeI.getVEnd();
+			verticeB = edgeF.getVEnd();
+			verticeC = edgeF.getVStart();
+		}
+
+		dx = (verticeB.getCoords().getX() - verticeA.getCoords().getX());
+		dy = (verticeB.getCoords().getY() - verticeA.getCoords().getY());
+
+		angle = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
+
+		if (dy < 0) {
+			angle = 2 * Math.PI - angle;
+		}
+
+		dx = (verticeC.getCoords().getX() - verticeB.getCoords().getX());
+		dy = (verticeC.getCoords().getY() - verticeB.getCoords().getY());
+
+		dy = -1 * Math.sin(angle) * dx + Math.cos(angle) * dy;
+
+		if (dy < 0.0) { 
+			result = true;
+		}
+		return result;
+	}
 }

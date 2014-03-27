@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
-public class Edge implements Serializable {
+public class Edge implements Serializable, Comparable<Edge> {
 
 	private static final long serialVersionUID = 1L;
 
@@ -51,7 +51,6 @@ public class Edge implements Serializable {
 	private Curve shapeCurve = null;
 	private HashMap<String, Object> values;
 	private boolean isOuterEdge = false;
-	private boolean isPartOfNonConvex = false;
 
 	/**
 	 * @return the isOuterEdge
@@ -65,20 +64,6 @@ public class Edge implements Serializable {
 	 */
 	public void setOuterEdge(boolean isOuterEdge) {
 		this.isOuterEdge = isOuterEdge;
-	}
-
-	/**
-	 * @return the partOfNonConvex
-	 */
-	public boolean isPartOfNonConvex() {
-		return isPartOfNonConvex;
-	}
-
-	/**
-	 * @param partOfNonConvex the partOfNonConvex to set
-	 */
-	public void setPartOfNonConvex(boolean partOfNonConvex) {
-		this.isPartOfNonConvex = partOfNonConvex;
 	}
 
 	/**
@@ -299,6 +284,19 @@ public class Edge implements Serializable {
 		double dy = this.getVStart().getCoords().getY() - this.getVEnd().getCoords().getY();
 		double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
 		return Math.sqrt(dx * dx + dy * dy + dz * dz);
+	}
+
+	/**
+	 * A method to turn the Edges comparable, just to be
+	 * possible a TreeSet of Edges.
+	 * @param edge The Edge to be compared with this.
+	 * @return 1
+	 */
+	public int compareTo(Edge edge) {
+		if (this.getId().equals(edge.getId())) {
+			return 0;
+		}
+		return 1;
 	}
 
 }
