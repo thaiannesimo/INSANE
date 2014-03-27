@@ -81,6 +81,8 @@ public abstract class Degeneration implements Serializable {
 	public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
 
 	public static final String SHAPE_FUNCTIONS = "SHAPE_FUNCTIONS";
+	
+	public static final String INTERNAL_VAR_OPERATOR = "INTERNAL_VAR_OPERATOR";
 
 	public static final String COUPLING_ELEMENT = "COUPLING_ELEMENT";
 
