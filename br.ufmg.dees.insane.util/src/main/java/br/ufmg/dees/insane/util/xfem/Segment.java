@@ -191,15 +191,15 @@ public class Segment implements java.io.Serializable {
 			m.lud(cho, perm);
 			IVector fac = new IVector(2);
 			fac.ludBackSolve(cho, v, perm);
-//			IVector fac = m.inverse().mul(v);
-			
+			//			IVector fac = m.inverse().mul(v);
+
 			boolean res = false;
 			if (((fac.getElement(0) < 1 && fac.getElement(0) > 0) && (fac.getElement(1) < 1 && fac.getElement(1) > 0))) {
 				res = true;
 			} else {
 				res = false;
 			}
-			
+
 			return res;
 		}
 	}
@@ -250,7 +250,7 @@ public class Segment implements java.io.Serializable {
 		m.lud(cho, perm);
 		IVector fac = new IVector(2);
 		fac.ludBackSolve(cho, v, perm);
-//		IVector fac = (m.inverse()).mul(v);
+		//		IVector fac = (m.inverse()).mul(v);
 
 		double x = this.getFirstPoint().getX() + this.getVector().getX() * fac.getElement(0);
 		double y = this.getFirstPoint().getY() + this.getVector().getY() * fac.getElement(0);
@@ -283,7 +283,7 @@ public class Segment implements java.io.Serializable {
 			m.lud(cho, perm);
 			IVector fac = new IVector(2);
 			fac.ludBackSolve(cho, v, perm);
-//			IVector fac = m.inverse().mul(v);
+			//			IVector fac = m.inverse().mul(v);
 
 			double x = this.getFirstPoint().getX() + fac.getElement(0) * this.getVector().getX();
 			double y = this.getFirstPoint().getY() + fac.getElement(0) * this.getVector().getY();
@@ -325,7 +325,7 @@ public class Segment implements java.io.Serializable {
 		result = result && isAligned(s.getSecondPoint(), this.getFirstPoint(), this.getSecondPoint());
 		return result;
 	}
-	
+
 	/**
 	 * Returns true if this Segment is coincidental with provided Segment s and false if it isn't.
 	 * @param s The provided Segment for coincidence test with this Segment.
@@ -340,7 +340,7 @@ public class Segment implements java.io.Serializable {
 		double sFY = s.getFirstPoint().getY();
 		double sSX = s.getSecondPoint().getX();
 		double sSY = s.getSecondPoint().getY();
-		
+
 		boolean res = false;
 		if (((((tFX == sFX && tFY == sFY) && (tSX == sSX && tSY == sSY)) || ((tFX == sSX && tFY == sSY) && (tSX == sFX && tSY == sFY))))) {
 			res = true;
@@ -360,6 +360,34 @@ public class Segment implements java.io.Serializable {
 		IPoint3d uVector = new IPoint3d(this.vector.getX() / norm, this.vector.getY() / norm, this.vector.getZ() / norm);
 		IVector unitaryVector = uVector.toVector();
 		return unitaryVector;
+	}
+
+	/**
+	 * Gets the perpendicular unitary vector to this Segment, pointing to the right, 
+	 * taking the first point to the second point convention.
+	 * @return The perpendicular unitary vector to this Segment, pointing to the right.
+	 */
+	public IVector getPerpendicularRightUnitaryVector() {
+		IVector perpendicularUnitaryVector = new IVector(2);
+		double teta = 0.0;
+		double dx = this.getVector().getX();
+		double dy = this.getVector().getY();
+		if (dy == 0.0) {
+			if (dx < 0.0) {
+				teta = Math.PI / 2;
+			} else {
+				teta = -Math.PI / 2;	
+			}
+		} else {
+			if (dx == 0 && dy < 0) {
+				teta = Math.PI;
+			} else {
+				teta = Math.atan(-dx / dy);
+			}
+		}
+		perpendicularUnitaryVector.setElement(0, Math.cos(teta));
+		perpendicularUnitaryVector.setElement(1, Math.sin(teta));
+		return perpendicularUnitaryVector;
 	}
 
 	/**
@@ -424,7 +452,7 @@ public class Segment implements java.io.Serializable {
 	public boolean leftOn(Segment ab, IPoint3d c) {
 		return this.leftOn(ab.getFirstPoint(), ab.getSecondPoint(), c);
 	}
-	
+
 	/**
 	 * Boolean test whether this segment and point c form a counter-clockwise (CCW) circuit.
 	 * Alternatively, check whether point c is to left of the line defined by (a,b).
@@ -436,7 +464,7 @@ public class Segment implements java.io.Serializable {
 	public boolean leftOn(IPoint3d c) {
 		return this.leftOn(this, c);
 	}
-	
+
 	/**
 	 * Boolean test whether three points a, b, c are collinear.
 	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
@@ -489,7 +517,7 @@ public class Segment implements java.io.Serializable {
 		det += b.getX() * c.getY() - c.getX() * b.getY();
 		return det;
 	}
-	
+
 	/**
 	 * Returns the segment length.
 	 * @return length
@@ -500,9 +528,9 @@ public class Segment implements java.io.Serializable {
 		double x2 = this.getSecondPoint().getX();
 		double y1 = this.getFirstPoint().getY();
 		double y2 = this.getSecondPoint().getY();
-		
+
 		length = Math.sqrt(Math.pow((x1 - x2), 2) + Math.pow((y1 - y2), 2));
-		
+
 		return length;
 	}	
 
@@ -550,7 +578,7 @@ public class Segment implements java.io.Serializable {
 			return (xor(left(a, b, c), left(a, b, d)) && xor(left(c, d, a), left(c, d, b)));
 		}
 	}
-	
+
 	/**
 	 * Returns true iff ab properly intesects cd: they share a point interior 
 	 * to both segments. The so called properness of the intersection is
@@ -587,7 +615,7 @@ public class Segment implements java.io.Serializable {
 	public boolean xor(boolean x, boolean y) {
 		return (!x ^ !y);
 	}
-	
+
 	/**
 	 * Returns true iff (a,b,c) are collinear and point c lies on
 	 * the closed segment (ab).
@@ -601,7 +629,7 @@ public class Segment implements java.io.Serializable {
 		if (!collinear(a, b, c)) {
 			return false;
 		}
-		
+
 		if (a.getX() != b.getX()) {
 			return ((a.getX() <= c.getX()) && (c.getX() <= b.getX()) || (a.getX() >= c.getX()) && (c.getX() >= b.getX()));
 		} else {
@@ -609,7 +637,7 @@ public class Segment implements java.io.Serializable {
 		}
 		// if ab is not vrtical, check betweenness
 	}
-	
+
 	/**
 	 * Returns true iff (ab,c) are collinear and point c lies on
 	 * the closed segment (ab).
@@ -621,7 +649,7 @@ public class Segment implements java.io.Serializable {
 	public boolean between(Segment ab, IPoint3d c) {
 		return between(ab.getFirstPoint(), ab.getSecondPoint(), c);
 	}
-	
+
 	/**
 	 * Returns true iff (ab,c) are collinear and point c lies on
 	 * this closed segment (ab).
@@ -632,7 +660,7 @@ public class Segment implements java.io.Serializable {
 	public boolean between(IPoint3d c) {
 		return between(this, c);
 	}
-	
+
 	/**
 	 * Returns true iff segments ab and cd intersect, properly or improperly.
 	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
@@ -652,7 +680,7 @@ public class Segment implements java.io.Serializable {
 		if (between(a, b, c) || between(a, b, d) || between(c, d, a) || between(c, d, b)) {
 			return true;
 		}
-		
+
 		return false;
 	}
 
@@ -667,7 +695,7 @@ public class Segment implements java.io.Serializable {
 	public boolean intersect(Segment ab, IPoint3d c, IPoint3d d) {
 		return	intersect(ab.getFirstPoint(), ab.getSecondPoint(), c, d);
 	}
-	
+
 	/**
 	 * Returns true iff segments ab and cd intersect, properly or improperly.
 	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
@@ -678,7 +706,7 @@ public class Segment implements java.io.Serializable {
 	public boolean intersect(Segment ab, Segment cd) {
 		return	intersect(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
 	}
-	
+
 	/**
 	 * Returns true iff this segment and segment cd intersect, properly or improperly.
 	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
