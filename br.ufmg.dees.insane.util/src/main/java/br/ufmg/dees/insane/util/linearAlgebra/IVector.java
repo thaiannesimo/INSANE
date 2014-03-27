@@ -395,6 +395,24 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
+	 * The inner multiplication between Vector v1 and Vector v2,
+	 * resulting in a scalar.
+	 * @param v1 The first vector, a row vector.
+	 * @param v2 The second vector, a column vector.
+	 * @return The scalar resulting from this inner multiplication.
+	 */
+	public static final double mul(IVector v1, IVector v2) {
+		if (v1.getSize() != v2.getSize()) {
+			throw (new MismatchedSizeException());
+		}
+		double sum = 0.0;
+		for (int i = 0; i < v1.getSize(); i++) {
+			sum = sum + v1.getElement(i) * v2.getElement(i);
+		}
+		return sum;
+	}
+
+	/**
 	 * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with respect to the multiplication) times matrix m1 and places the result into this vector (this = transpose(v1)*m1).
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is temporarily transposed
