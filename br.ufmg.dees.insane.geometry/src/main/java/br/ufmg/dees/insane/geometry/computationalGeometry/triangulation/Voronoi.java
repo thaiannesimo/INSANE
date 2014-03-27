@@ -28,13 +28,17 @@ package br.ufmg.dees.insane.geometry.computationalGeometry.triangulation;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.TreeSet;
+import java.util.Vector;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * 
@@ -44,15 +48,17 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class Voronoi extends Delaunay {
 
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-	private LinkedList<Edge> edges = new LinkedList<Edge>();
+	private List<Edge> edges = new ArrayList<Edge>();
 	private List<Vertex> outerVertices = new ArrayList<Vertex>();
+	private HalfEdgeDataStructure he = new HalfEdgeDataStructure();
+	private final double tolerance = 0.000000000000001;
 
 	/**
 	 * The constructor of this class.
 	 * @param vertices The vertices to Delaunay Triangulation. The vertices should have the same ID than 
 	 * the nodes.
 	 * @param outerVertices The vertices which define the external limits of the domain.  
-	 * Must be in anti counter clock way.  The last and first item must not be the same.  
+	 * Must be in counterclockwise direction.  The last and first item must not be the same.  
 	 * The outerVertices must be inside vertices.  
 	 */
 	public Voronoi(LinkedList<Vertex> vertices, List<Vertex> outerVertices) {
@@ -66,41 +72,66 @@ public class Voronoi extends Delaunay {
 	}
 
 	/**
+	 * Fills the List of Edges from the Half Edge Data Structure.
+	 */
+	private synchronized void fillEdges() {
+		super.compute();
+		this.he = fillHalfEdge();
+		LinkedList<Edge> edgesList = he.getEdgesList();
+		Iterator<Edge> edgesListIter = edgesList.iterator();
+		TreeSet<Edge> outerEdges = new TreeSet<Edge>();
+		while (edgesListIter.hasNext()) {
+			outerEdges.add(edgesListIter.next());
+		}
+		Iterator<Edge> outerEdgesIter = outerEdges.iterator();
+		while (outerEdgesIter.hasNext()) {
+			this.edges.add(outerEdgesIter.next());
+		}
+	}
+
+	/**
 	 * The method compute the Voronoi diagram for this Vertex array and 
 	 * domain outer edges. 
 	 */
 	@SuppressWarnings("unchecked")
 	public void compute() {
-		Vertex vertex;
-		LinkedList<Edge> vertexEdges = new LinkedList<Edge>();
-
-		super.compute();
-		HalfEdgeDataStructure he = fillHalfEdge();
-		this.edges = he.getEdgesList();
+		fillEdges();
 		fillOuterEdges();
-
-		//Identificando os vértices do diagrama de Voronoi
+		Vertex vertex;
+		List<Edge> outerEdges = new ArrayList<Edge>();
+		Iterator<Edge> outEdges = this.edges.iterator();
+		while (outEdges.hasNext()) {
+			Edge ed = outEdges.next();
+			if (ed.isOuterEdge()) {
+				outerEdges.add(ed);
+			}
+		}
 
 		for (int i = 0; i < vertices.size(); i++) {
 			List<Edge> ordenatedEdges = new ArrayList<Edge>();
 			List<Double> ordenatedAngles = new ArrayList<Double>();
 			vertex = vertices.get(i);
-			vertexEdges = he.getEdges(vertex);
+			LinkedList<Edge> vertexEdges = he.getEdges(vertex);
 			List<Double> angles = new ArrayList<Double>();
+			Edge edgeI = new Edge();
+			Edge edgeF = new Edge();
+			int k = 0;
+			List<Integer> externalVertices = new ArrayList<Integer>();
+			List<Vertex> voronoiVertices = new ArrayList<Vertex>();
+			List<Vertex> finalVoronoiVertices = new ArrayList<Vertex>();
 
 			for (int j = 0; j < vertexEdges.size(); j++) {
 				Edge edge = vertexEdges.get(j);
 				Vertex vStart = edge.getVStart();
 				Vertex vEnd = edge.getVEnd();
-				//Todas bordas começando no nó atual
+
 				if (vEnd.getId().trim().equals(vertex.getId().trim())) {
 					vStart = edge.getVEnd();
 					vEnd = edge.getVStart();
 				}
-				//Lendo as componentes da borda atual:
+
 				double dx = (vEnd.getCoords().getX() - vStart.getCoords().getX());
 				double dy = (vEnd.getCoords().getY() - vStart.getCoords().getY());
-				//Lendo os ângulos da borda atual em relação à horizontal no sentido anti-horário:
 				double teta = Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
 				if (dy < 0) {
 					teta = 2 * Math.PI - teta;
@@ -108,7 +139,6 @@ public class Voronoi extends Delaunay {
 				angles.add(teta);
 			}
 
-			//Ordenando as bordas pelo ângulo com a horizontal no sentido anti-horário
 			Edge edge = new Edge();
 			Edge edge2 = new Edge();
 			double angle, angle2;
@@ -117,15 +147,15 @@ public class Voronoi extends Delaunay {
 			for (int j = 0; j < vertexEdges.size(); j++) {
 				edge = vertexEdges.get(j);
 				angle = angles.get(j);
-				for (int k = j + 1; k < vertexEdges.size(); k++) {
-					if (angle > angles.get(k)) {
+				for (int n = j + 1; n < vertexEdges.size(); n++) {
+					if (angle > angles.get(n)) {
 						edge2 = edge;
-						edge = vertexEdges.get(k);
-						vertexEdges.set(k, edge2);
+						edge = vertexEdges.get(n);
+						vertexEdges.set(n, edge2);
 						angle2 = angle;
-						angle = angles.get(k);
-						angles.set(k, angle2);
-					} else if (angle == angles.get(k)) {
+						angle = angles.get(n);
+						angles.set(n, angle2);
+					} else if (angle == angles.get(n)) {
 						repeted = true;
 						break;
 					}
@@ -138,17 +168,6 @@ public class Voronoi extends Delaunay {
 				}
 			}
 
-			//System.out.println("Vertice " + vertices.get(i).getId());
-			//for (int j = 0; j < ordenatedEdges.size(); ++j) {
-			//System.out.println("Edge " + j + ": " + ordenatedEdges.get(j).getId());
-			//System.out.println("Angle " + j + ": " + ordenatedAngles.get(j));
-			//System.out.println();
-			//}
-
-			Edge edgeI = new Edge();
-			Edge edgeF = new Edge();
-			List<IPoint3d> voronoiVertices = new ArrayList<IPoint3d>();
-
 			for (int j = 0; j < ordenatedEdges.size(); ++j) {
 				if (j + 1 < ordenatedEdges.size()) {
 					edgeI = ordenatedEdges.get(j);
@@ -160,10 +179,11 @@ public class Voronoi extends Delaunay {
 					angle = 2 * Math.PI + ordenatedAngles.get(0) - ordenatedAngles.get(j);
 				}
 
-				// Preenchendo o array que guarda os pontos que comporão a célula de Voronoi.
-
 				List<Vertex> points = new ArrayList<Vertex>();
-				if (angle < Math.PI && (!edgeI.isPartOfNonConvex() || !edgeF.isPartOfNonConvex() || !vertex.isNonConvexVertex())) {
+
+				if ((ordenatedEdges.size() == 2 && angle >= Math.PI) || (edgeI.isOuterEdge() && edgeF.isOuterEdge() && angle >= Math.PI && !Vertex.isNonConvexCorner(edgeI, edgeF))) {
+
+				} else {
 					points.add(edgeI.getVEnd());
 					points.add(edgeI.getVStart());
 					if (edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVEnd().getId()) || edgeF.getVEnd().getId().equalsIgnoreCase(edgeI.getVStart().getId())) {
@@ -173,17 +193,6 @@ public class Voronoi extends Delaunay {
 					}
 
 					double x, y, x1, x2, x3, y1, y2, y3;
-
-					if (edgeI.isOuterEdge()) {
-
-						x = vertex.getCoords().getX();
-						y = vertex.getCoords().getY();
-						voronoiVertices.add(new IPoint3d(x, y, 0.0));
-
-						x = (edgeI.getVStart().getCoords().getX() + edgeI.getVEnd().getCoords().getX()) / 2;
-						y = (edgeI.getVStart().getCoords().getY() + edgeI.getVEnd().getCoords().getY()) / 2;
-						voronoiVertices.add(new IPoint3d(x, y, 0.0));
-					}
 
 					x1 = points.get(0).getCoords().getX();
 					x2 = points.get(1).getCoords().getX();
@@ -195,30 +204,168 @@ public class Voronoi extends Delaunay {
 					y = ((x2 - x1) * y3 * y3 + (x1 - x3) * y2 * y2 + (x3 - x2) * y1 * y1 + (x2 - x1) * x3 * x3 + (x1 * x1 - x2 * x2) * x3 + x1 * x2 * x2 - x1 * x1 * x2) / ((2 * x2 - 2 * x1) * y3 + (2 * x1 - 2 * x3) * y2 + (2 * x3 - 2 * x2) * y1);
 					x = -((y2 - y1) * y3 * y3 + (-y2 * y2 + y1 * y1 - x2 * x2 + x1 * x1) * y3 + y1 * y2 * y2 + (-y1 * y1 + x3 * x3 - x1 * x1) * y2 + (x2 * x2 - x3 * x3) * y1) / ((2 * x2 - 2 * x1) * y3 + (2 * x1 - 2 * x3) * y2 + (2 * x3 - 2 * x2) * y1);
 
-					IPoint3d p1 = voronoiVertices.get(voronoiVertices.size() - 1);
 					IPoint3d p2 = new IPoint3d(x, y, 0.0);
 
-					if (!(p1.getX() == p2.getX() && p1.getY() == p2.getY())) {
-						voronoiVertices.add(p2);
+					double angleC = 0.0;
+					if (angle >= Math.PI) { 
+						angleC = angle - Math.PI;
+					} else {
+						angleC = angle;
+					}
+					double a = edgeI.getLength();
+					double b = edgeF.getLength();
+					double c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(angleC));
+
+					double angleB = Math.acos((b * b - a * a - c * c) / (-2 * a * c));
+					double angleA = Math.PI - angleB - angleC;
+
+					if (edgeI.isOuterEdge()) {
+						x = vertex.getCoords().getX();
+						y = vertex.getCoords().getY();
+						voronoiVertices.add(new Vertex("" + k, new IPoint3d(x, y, 0.0)));
+						++k;
+						if (angleA < 0.5 * Math.PI) {
+							x = (edgeI.getVStart().getCoords().getX() + edgeI.getVEnd().getCoords().getX()) / 2;
+							y = (edgeI.getVStart().getCoords().getY() + edgeI.getVEnd().getCoords().getY()) / 2;
+							voronoiVertices.add(new Vertex("" + k, new IPoint3d(x, y, 0.0)));
+							++k;
+						}
+					}
+					if (angleA - 0.5 * Math.PI < tolerance && angleA - 0.5 * Math.PI > 0) {
+						angleA = 0.5 * Math.PI;
+					}
+					if (angleB - 0.5 * Math.PI < tolerance && angleB - 0.5 * Math.PI > 0) {
+						angleB = 0.5 * Math.PI;
+					}
+					if (angleC - 0.5 * Math.PI < tolerance && angleC - 0.5 * Math.PI > 0) {
+						angleC = 0.5 * Math.PI;
+					}
+					if (angleA > 0.5 * Math.PI || angleB > 0.5 * Math.PI || angleC > 0.5 * Math.PI) {
+						if (!voronoiVertices.isEmpty()) {
+							Vertex lastVertex = voronoiVertices.get(voronoiVertices.size() - 1);
+							if (!(lastVertex.getCoords().getX() == p2.getX() && lastVertex.getCoords().getY() == p2.getY())) {
+								voronoiVertices.add(new Vertex("" + k, p2));
+								externalVertices.add(k);
+								k++;
+							}
+						} else {
+							voronoiVertices.add(new Vertex("" + k, p2));
+							externalVertices.add(k);
+							k++;
+						}
+					} else {
+						if (!voronoiVertices.isEmpty()) {
+							Vertex lastVertex = voronoiVertices.get(voronoiVertices.size() - 1);
+							if (!(lastVertex.getCoords().getX() == p2.getX() && lastVertex.getCoords().getY() == p2.getY())) {
+								voronoiVertices.add(new Vertex("" + k, p2));
+								k++;
+							}
+						} else {
+							voronoiVertices.add(new Vertex("" + k, p2));
+							k++;
+						}
+					}
+					if (edgeF.isOuterEdge()) {
+						if (angleB < 0.5 * Math.PI) {
+							x = (edgeF.getVStart().getCoords().getX() + edgeF.getVEnd().getCoords().getX()) / 2;
+							y = (edgeF.getVStart().getCoords().getY() + edgeF.getVEnd().getCoords().getY()) / 2;
+							voronoiVertices.add(new Vertex("" + k, new IPoint3d(x, y, 0.0)));
+							++k;
+						}
+					}
+				}
+			}
+
+			IPoint3d pol1 = new IPoint3d();
+			IPoint3d pol2 = new IPoint3d();
+			IPoint3d intersection1 = null;
+			IPoint3d intersection2 = null;
+			Vertex extVertice = new Vertex();
+			Vertex preVertice = new Vertex();
+			Vertex posVertice = new Vertex();
+
+			for (int nVor = 0; nVor < voronoiVertices.size(); ++nVor) {
+				boolean extern = false;
+				for (int n = 0; n < externalVertices.size(); ++n) {
+					if (nVor == externalVertices.get(n)) {
+						extern = true;
+						break;
+					}
+				}
+
+				if (extern) {
+					if (nVor == 0) {
+						extVertice = voronoiVertices.get(nVor);
+						preVertice = voronoiVertices.get(voronoiVertices.size() - 1);
+						posVertice = voronoiVertices.get(nVor + 1);
+					} else if (nVor == voronoiVertices.size() - 1) {
+						extVertice = voronoiVertices.get(nVor);
+						preVertice = voronoiVertices.get(nVor - 1);
+						posVertice = voronoiVertices.get(0);
+					} else {
+						extVertice = voronoiVertices.get(nVor);
+						preVertice = voronoiVertices.get(nVor - 1);
+						posVertice = voronoiVertices.get(nVor + 1);
 					}
 
-					if (edgeF.isOuterEdge()) {
-						x = (edgeF.getVStart().getCoords().getX() + edgeF.getVEnd().getCoords().getX()) / 2;
-						y = (edgeF.getVStart().getCoords().getY() + edgeF.getVEnd().getCoords().getY()) / 2;
-						p1 = voronoiVertices.get(voronoiVertices.size() - 1);
-						p2 = new IPoint3d(x, y, 0.0);
-						if (!(p1.getX() == p2.getX() && p1.getY() == p2.getY())) {
-							voronoiVertices.add(p2);
+					List<Vertex> intersections = new ArrayList<Vertex>();
+					Segment vorSeg1 = new Segment(preVertice.getCoords(), extVertice.getCoords());
+					Segment vorSeg2 = new Segment(extVertice.getCoords(), posVertice.getCoords());
+
+					for (int nPol = 0; nPol < outerEdges.size(); ++nPol) {
+						Edge ed = outerEdges.get(nPol);
+						pol1 = ed.getVStart().getCoords();
+						pol2 = ed.getVEnd().getCoords();
+						Segment polSeg = new Segment(pol1, pol2);
+
+						intersection1 = polSeg.intersection(vorSeg1);
+						intersection2 = polSeg.intersection(vorSeg2);
+						if (intersection1 != null) {
+							if (intersection1.getX() == preVertice.getCoords().getX() && intersection1.getY() == preVertice.getCoords().getY()) {
+								intersection1 = null;
+							}
+						}
+						if (intersection2 != null) {
+							if (intersection2.getX() == posVertice.getCoords().getX() && intersection2.getY() == posVertice.getCoords().getY()) {
+								intersection2 = null;
+							}
+						}
+
+						if (!(intersection1 == null)) {
+							intersections.add(new Vertex("", intersection1));
+						}
+						if (!(intersection2 == null)) {
+							intersections.add(new Vertex("", intersection2));
 						}
 					}
 
-					vertex.setValue("VoronoiPoints", voronoiVertices);
-
+					if (!intersections.isEmpty()) {
+						finalVoronoiVertices.addAll(intersections);
+					} else {
+						boolean b = false;
+						for (int n = 0; n < externalVertices.size(); ++n) {
+							if (Integer.parseInt(preVertice.getId()) == externalVertices.get(n) || Integer.parseInt(posVertice.getId()) == externalVertices.get(n)) {
+								b = true;
+							}
+						}
+						if (!b) {
+							finalVoronoiVertices.add(voronoiVertices.get(nVor));
+						}
+					}
+				} else {
+					finalVoronoiVertices.add(voronoiVertices.get(nVor));
 				}
 			}
+
+			Iterator<Vertex> vor = finalVoronoiVertices.iterator();
+			List<IPoint3d> vorCellList = new ArrayList<IPoint3d>(); 
+			while (vor.hasNext()) {
+				vorCellList.add(vor.next().getCoords());
+			}
+
+			vertex.setValue("VoronoiPoints",  vorCellList);
+
 		}
-
-
 
 		for (int i = 0; i < vertices.size(); i++) {
 			vertex = vertices.get(i);
@@ -236,78 +383,9 @@ public class Voronoi extends Delaunay {
 	}
 
 	/**
-	 * This method identify and puts a mark on the outer edges, non-convex edges pairs
-	 * and non-convex vertex.
+	 * This method identify and puts a mark on the outer edges.
 	 */
 	private void fillOuterEdges() {
-
-		//Marcando os pares de bordas que são côncavos.
-		IPoint3d pB = new IPoint3d();
-		IPoint3d pA = new IPoint3d();
-		IPoint3d pC = new IPoint3d();
-
-		double dxBA, dxBC, dyBA, dyBC, tetaBA, tetaBC, teta;
-		String pAId, pBId, pCId;
-
-		for (int i = 0; i < outerVertices.size(); ++i) {
-			if (i + 2 < outerVertices.size()) {
-				pB = outerVertices.get(i + 1).getCoords();
-				pA = outerVertices.get(i).getCoords();
-				pC = outerVertices.get(i + 2).getCoords();
-				pBId = outerVertices.get(i + 1).getId();
-				pAId = outerVertices.get(i).getId();
-				pCId = outerVertices.get(i + 2).getId();
-			} else if (i + 2 == outerVertices.size()) {
-				pB = outerVertices.get(i + 1).getCoords();
-				pA = outerVertices.get(i).getCoords();
-				pC = outerVertices.get(0).getCoords();
-				pBId = outerVertices.get(i + 1).getId();
-				pAId = outerVertices.get(i).getId();
-				pCId = outerVertices.get(0).getId();	
-			} else {
-				pB = outerVertices.get(0).getCoords();
-				pA = outerVertices.get(i).getCoords();
-				pC = outerVertices.get(1).getCoords();
-				pBId = outerVertices.get(0).getId();
-				pAId = outerVertices.get(i).getId();
-				pCId = outerVertices.get(1).getId();	
-			}
-
-			dxBA = pA.getX() - pB.getX();
-			dyBA = pA.getY() - pB.getY();
-			dxBC = pC.getX() - pB.getX();
-			dyBC = pC.getY() - pB.getY();
-
-			tetaBA = Math.acos(dxBA / Math.sqrt(dxBA * dxBA + dyBA * dyBA));
-			tetaBC = Math.acos(dxBC / Math.sqrt(dxBC * dxBC + dyBC * dyBC));
-
-			if (dyBA < 0) {
-				tetaBA = 2 * Math.PI - tetaBA;
-			}
-			if (dyBC < 0) {
-				tetaBC = 2 * Math.PI - tetaBC;
-			}
-
-			teta = tetaBA - tetaBC;
-
-			if (teta < 0) {
-				for (int j = 0; j < edges.size(); ++j) {
-					String vStart = edges.get(j).getVStart().getId();
-					String vEnd = edges.get(j).getVEnd().getId();
-					if ((pAId.equals(vStart) && pBId.equals(vEnd)) || (pBId.equals(vStart) && pAId.equals(vEnd))) {
-						edges.get(j).setPartOfNonConvex(true);
-					} else if ((pCId.equals(vStart) && pBId.equals(vEnd)) || (pBId.equals(vStart) && pCId.equals(vEnd))) {
-						edges.get(j).setPartOfNonConvex(true);
-					}
-				}
-				for (int j = 0; j < vertices.size(); ++j) {
-					if (vertices.get(j).getId().equals(pBId)) {
-						vertices.get(j).setNonConvexVertex(true);
-					}
-				}
-			}
-		}
-
 
 		// Marcando as bordas que são externas.
 		for (int j = 0; j < outerVertices.size(); ++j) {
@@ -320,11 +398,12 @@ public class Voronoi extends Delaunay {
 				p2 = outerVertices.get(0).getId();
 			}
 
-			for (int k = 0; k < edges.size(); ++k) {
-				String vStart = edges.get(k).getVStart().getId();
-				String vEnd = edges.get(k).getVEnd().getId();
+			Object[] outerEdges = edges.toArray();
+			for (int k = 0; k < outerEdges.length; ++k) {
+				String vStart = ((Edge) outerEdges[k]).getVStart().getId();
+				String vEnd = ((Edge) outerEdges[k]).getVEnd().getId();
 				if ((p1.equals(vStart) && p2.equals(vEnd)) || (p2.equals(vStart) && p1.equals(vEnd))) {
-					edges.get(k).setOuterEdge(true);
+					((Edge) outerEdges[k]).setOuterEdge(true);
 				}
 			}
 		}
@@ -358,12 +437,49 @@ public class Voronoi extends Delaunay {
 		String id;
 		List<IPoint3d> v = new ArrayList<IPoint3d>();
 		HashMap<String, List<IPoint3d>> voronoiVertices = new HashMap<String, List<IPoint3d>>();
-		
+
 		for (int i = 0; i < vertices.size(); i++) {
 			id = vertices.get(i).getId();
 			v = (List<IPoint3d>) vertices.get(i).getValue("VoronoiPoints");	
 			voronoiVertices.put(id, v);
 		}
 		return voronoiVertices;
+	}
+
+	/**
+	 * 
+	 * @return the list of triangles of this triangulation
+	 */
+	public HashMap<Integer, List<IPoint3d>> getT3List() {
+
+		Vector<TriangleD> tri = getTris();
+		
+		HashMap<Integer, List<IPoint3d>> triangles = new HashMap<Integer, List<IPoint3d>>();
+
+		for (int i = 0; i < tri.size(); ++i) {
+			TriangleD t = tri.elementAt(i);
+			EdgeD e = t.getEdge();
+			NodeD n1 = e.getP1();
+			NodeD n2 = e.getP2();
+			NodeD nA = e.getNextE().getP1();
+			NodeD nB = e.getNextE().getP2();
+			NodeD n3 = null;
+
+			if (nA.getLabel().equals(n1.getLabel()) || nA.getLabel().equals(n2.getLabel())) {
+				n3 = nB;
+			} else if (nB.getLabel().equals(n1.getLabel()) || nB.getLabel().equals(n2.getLabel())) {
+				n3 = nA;
+			}
+
+			ArrayList<IPoint3d> triangle = new ArrayList<IPoint3d>();
+			
+			triangle.add(new IPoint3d(n1.getX(), n1.getY()));
+			triangle.add(new IPoint3d(n2.getX(), n2.getY()));
+			triangle.add(new IPoint3d(n3.getX(), n3.getY()));
+			
+			triangles.put(i, triangle);
+		}
+		
+		return triangles;
 	}
 }
