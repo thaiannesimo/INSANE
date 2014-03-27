@@ -199,6 +199,7 @@
                 		<xs:element ref="DegenerationList"/>
                 		<xs:element minOccurs="0" ref="EnrichmentList"/>
                 		<xs:element minOccurs="0" ref="PenaltyParameter"/>
+                		<xs:element minOccurs="0" ref="IntegrationScheme"/>
 		        	<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
                 		<xs:element minOccurs="0" ref="KappaParameter"/>
                			<xs:element minOccurs="0" ref="NodeList"/>
@@ -255,6 +256,10 @@
 <!-- XML Schema for PENALTY_PARAMETER -->
 
 	<xs:element name="PenaltyParameter" type="xs:string"/>
+
+<!-- XML Schema for INTEGRATION_SCHEME -->
+
+	<xs:element name="IntegrationScheme" type="xs:string"/>
 
 <!-- XML Schema for CONSTRAINT_IMPOSITION_METHOD -->
 
@@ -1140,6 +1145,8 @@
             			<xs:element minOccurs="0" ref="ThermalFlux"/>
             			<xs:element minOccurs="0" ref="EnrichmentType"/>
             			<xs:element minOccurs="0" ref="ScalingFactor"/>
+            			<xs:element minOccurs="0" ref="Strain"/>
+            			<xs:element minOccurs="0" ref="Stress"/>
         		</xs:all>
     		</xs:complexType>
 	</xs:element>
@@ -1165,6 +1172,8 @@
 	<xs:element name="ThermalFlux" type="xs:string"/>
 	<xs:element name="EnrichmentType" type="xs:string"/>
 	<xs:element name="ScalingFactor" type="xs:string"/>
+	<xs:element name="Strain" type="xs:string"/>
+	<xs:element name="Stress" type="xs:string"/>
 	
 <!-- XML Schema for ELEMENT_LIST -->
 	
@@ -1196,6 +1205,7 @@
 				<xs:element minOccurs="0" ref="ProblemDriver"/>
 				<xs:element minOccurs="0" ref="LayerList"/>
 				<xs:element minOccurs="0" ref="Angle"/>
+				<xs:element minOccurs="0" ref="VoronoiVertices"/>
         		    	<!-- BEM begin -->
             			<xs:element minOccurs="0" ref="TractionPrescribed"/>
 				<!-- BEM end -->
@@ -1207,6 +1217,26 @@
 	</xs:element>
 
 	<xs:element name="Incidence" type="xs:string"/>
+
+	<xs:element name="VoronoiVertices">
+    		<xs:complexType>
+        		<xs:sequence>
+            			<xs:element maxOccurs="unbounded" minOccurs="0" ref="VoronoiVertice"/>
+        		</xs:sequence>
+    		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="VoronoiVertice">
+    		<xs:complexType>
+			<xs:all>
+            			<xs:element ref="VCoord"/>
+			</xs:all>
+			<xs:attribute name="label" type="xs:string" use="required"/>
+    		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="VCoord" type="xs:string"/>
+
 	<xs:element name="AnalysisModel" type="xs:NCName"/>
 	<xs:element name="IntegrationOrder" type="xs:string"/>
 	<xs:element name="ConstitutiveModel" type="xs:NCName"/>
