@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
+import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -284,7 +285,7 @@ public class MfreeAssembler extends FemAssembler {
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
 		// If Element is a cell, loop over element's support domain.
 		// Otherwise, loop over element's incidence.
-		if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell || e instanceof TriangularCell) {
+		if (e instanceof QuadrilateralCell || e instanceof HexahedralCell || e instanceof BarCell || e instanceof TriangularCell || e instanceof NodalIntegrationCell) {
 			MfreeNode node;
 			Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
 			int i = 0;
@@ -707,6 +708,23 @@ public class MfreeAssembler extends FemAssembler {
 					//					node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
 				}
 			}
+
+			if (this.getModel().getIntegrationScheme().equals(Model.SCNI)) {
+				IMatrix strains = node.getNodalIntegrationCell().getNodalPointInternalVariables();
+				IMatrix stresses = null;
+				try {
+					stresses = node.getNodalIntegrationCell().getNodalPointDualInternalVariables();
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+				for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfInternalVariables(); ++i) {
+					node.getNodeValues(MfreeNode.MFREE_NODAL_STRAINS).setPointValueAsDouble(i, strains.getElement(i, 0));
+				}
+				for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfDualInternalVariables(); ++i) {
+					node.getNodeValues(MfreeNode.MFREE_NODAL_STRESSES).setPointValueAsDouble(i, stresses.getElement(i, 0));
+				}
+			}
+
 		}
 
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
