@@ -341,7 +341,7 @@ public class BarCell extends Bar {
 			}
 			node.setGlobalDOFIndexes(indexes);
 		}
-		
+
 		Iterator<ElementNode> elmNodes = getIncidence().iterator();
 		while (elmNodes.hasNext()) {
 			node = elmNodes.next().getMfreeNode();
@@ -932,5 +932,27 @@ public class BarCell extends Bar {
 			}
 		}
 		return elem;
+	}
+
+	/**
+	 * 
+	 * @return the length of this colinear nodes element
+	 */
+	public double getLength() {
+		double l = 0.0;
+		double aux = 0.0;
+		double dx = 0.0;
+		double dy = 0.0;
+		IPoint3d n1 = this.getIncidence().get(0);
+		for (int i = 1; i < this.getIncidence().size(); ++i) {
+			IPoint3d n2 = this.getIncidence().get(i);
+			dx = n1.getX() - n2.getX();
+			dy = n1.getY() - n2.getY();
+			aux = Math.sqrt(dx * dx + dy * dy);
+			if (aux > l) {
+				l = aux;
+			}
+		}
+		return l;
 	}
 }

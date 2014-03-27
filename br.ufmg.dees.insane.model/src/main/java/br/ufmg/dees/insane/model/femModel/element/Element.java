@@ -1428,6 +1428,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			return new XFEMElementT6();
 		}
 
+		if (s.equals("ParametricElement.NodalIntegrationCell")) {
+			return new NodalIntegrationCell();
+		}
+		
 		return null;
 	}
 
