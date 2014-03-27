@@ -76,6 +76,15 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	/** Nodes MLS solution parameters.  */
 	public static final String MLS_PARAMETERS = "MLS_PARAMETERS";
 	
+	/** Nodes MLS solution parameters.  */
+	public static final String VORONOIVERTICES = "VORONOI_VERTICES";
+	
+	/** The integration domain of this free node. */
+	private Element nodalIntegrationCell;
+	
+	/** The matrixes B of the support domain of this node availed at this node.  */
+	private IMatrix matrixesB;
+	
 	/**
 	 * Constructs a free node.
 	 */
@@ -542,7 +551,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 			equations.addPointValue(0);
 			statePar.addPointValue(0.0);
 		}
-		
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
 		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
@@ -597,5 +605,36 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	 */
 	public void setCrackTreatment(int crackTreatment) {
 		this.crackTreatment = crackTreatment;
+	}
+
+	/**
+	 * The integration domain of this node.
+	 * @param nodalIntegrationCell The integration cell to set.
+	 */
+	public void setNodalIntegrationCell(Element nodalIntegrationCell) {
+		this.nodalIntegrationCell = nodalIntegrationCell;
+	}
+	
+	/**
+	 * @return The integration domain of this node.
+	 */
+	public Element getNodalIntegrationCell() {
+		return this.nodalIntegrationCell;
+	}
+	/**
+	 * 
+	 * @param b The set of matrixes b of this node availed at this node.
+	 * The matrixes are in support domain order.
+	 */
+	public void setMatrixesB(IMatrix b) {
+		this.matrixesB = b;
+	}
+	
+	/**
+	 * @return The matrixes B of this node availed at this node.
+	 * The matrixes are in support domain order.
+	 */
+	public IMatrix getMatrixesB() {
+		return matrixesB;
 	}
 }
