@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
+import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
@@ -47,7 +48,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -280,9 +280,10 @@ public class MfreeModel extends FemModel {
 
 		int[] io = new int[3];
 		for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
+			//io[i] = 5;
 			io[i] = a.getShape().getIntegrationOrder();
 		}
-
+		
 		elm = Element.createInstance(boundaryElemetType);
 		elm.setShape(a.getShape());
 		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
@@ -526,7 +527,10 @@ public class MfreeModel extends FemModel {
 		MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
 		MfreeNode.setNodeLabels(MfreeNode.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
 		MfreeNode.setNodeLabels(MfreeNode.ACTIVE, "ACTIVE");
-		MfreeNode.setNodeLabels(MfreeNode.MLS_PARAMETERS, this.getProblemDriver().getStateVariableLabel() + " Parameters");	
+		MfreeNode.setNodeLabels(MfreeNode.MLS_PARAMETERS, this.getProblemDriver().getStateVariableLabel() + " Parameters");
+		MfreeNode.setNodeLabels(MfreeNode.VORONOIVERTICES, "VORONOI_VERTICES");
+		MfreeNode.setNodeLabels(MfreeNode.MFREE_NODAL_STRAINS, "MFREE_NODAL_STRAINS");
+		MfreeNode.setNodeLabels(MfreeNode.MFREE_NODAL_STRESSES, "MFREE_NODAL_STRESSES");
 	}
 
 	/** {@inheritDoc} */
@@ -552,7 +556,7 @@ public class MfreeModel extends FemModel {
 		//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
 		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
 				//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
-		this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
+		//this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
 																									// one should do the trick
 
 				
@@ -616,6 +620,8 @@ public class MfreeModel extends FemModel {
 					((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
 				} else if (cell instanceof TriangularCell) {
 					((TriangularCell) cell).setListOfSegments(listOfSegments);	
+				} else if (cell instanceof NodalIntegrationCell) {
+					((NodalIntegrationCell) cell).setListOfSegments(listOfSegments);
 				}
 			} else {
 				((HexahedralCell) cell).setListOfSegments(listOfSegments);
