@@ -265,7 +265,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 	 * @param cellSupport The target list on which the index is to be returned. 
 	 * @return The index of a node with label 'key'.
 	 */
-	private int lookup(String key, ArrayList<MfreeNode> cellSupport) {
+	public int lookup(String key, ArrayList<MfreeNode> cellSupport) {
 		Iterator<MfreeNode> nodeIterator = cellSupport.iterator();
 		int i = 0;
 		while (nodeIterator.hasNext()) {

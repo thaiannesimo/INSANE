@@ -324,6 +324,9 @@ public abstract class ProblemDriver implements Serializable {
 	 * @return A instance of ProblemDriver according with its label
 	 */
 	public static ProblemDriver createInstance(String s) {
+		if (s.equals("MfreeParametricSCNI")) {
+			return new MfreeParametricSCNI();
+		}
 		if (s.equals("FluidFlow")) {
 			return new FluidFlow();
 		}
