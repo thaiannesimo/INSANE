@@ -333,7 +333,7 @@ public class MfreeParametric extends SolidMech {
 	 * @param cellSupport The target list on which the index is to be returned.
 	 * @return The index of a node with label 'key'.
 	 */
-	private int lookup(String key, ArrayList<MfreeNode> cellSupport) {
+	protected int lookup(String key, ArrayList<MfreeNode> cellSupport) {
 		Iterator<MfreeNode> nodeIterator = cellSupport.iterator();
 		int i = 0;
 		while (nodeIterator.hasNext()) {
@@ -958,7 +958,7 @@ public class MfreeParametric extends SolidMech {
 	 * @return The complement of matrix Cpm from Penalty Method.
 	 */
 	@SuppressWarnings("unchecked")
-	private IMatrix getComplementaryCpm(Element e) {
+	protected IMatrix getComplementaryCpm(Element e) {
 		int mfDOF = e.getNumberOfDegreesOfFreedom();
 		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
 		AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
@@ -1180,7 +1180,7 @@ public class MfreeParametric extends SolidMech {
 	 * @param e The Boundary Element.
 	 * @return The complement of matrix Glm from Lagrange Multipliers Method.
 	 */
-	public IMatrix getComplementaryGlm(Element e) {
+	protected IMatrix getComplementaryGlm(Element e) {
 		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
 		AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
 		Shape shapeFEM = e.getShape();
@@ -1411,6 +1411,115 @@ public class MfreeParametric extends SolidMech {
 	 * @param e The Boundary Element at the Natural Boundaries.
 	 * @return The force vector N for this Boundary Element.
 	 */
+	/**
+	@SuppressWarnings("unchecked")
+	protected IVector getN(Element e) {
+		AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+		Shape shapeFEM = e.getShape();
+		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();	
+		AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		ArrayList<MfreeNode> sd = e.getSupportDomain();
+
+		int nod = e.getShape().getNumberOfNodes();
+		int d = globalAnalysisModel.getDominion();
+		IMatrix prescribedT = new IMatrix(nod, d);
+		for (int dir = 0; dir < d; ++dir) {
+			for (int node = 0; node < nod; ++node) {
+				Node n = e.getNode(node).getNode();
+				prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
+			}
+		}
+
+		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+		Iterator<MfreeNode> sdNodes = sd.iterator();
+		IVector cellN = new IVector(numberOfDegreesOfFreedom);
+		IVector finalN = new IVector(numberOfDegreesOfFreedom);
+		ArrayList<IntPointValues> cellEq = new ArrayList<IntPointValues>(sd.size());		
+		int eqn = 0;		
+		int k = 0;	
+
+		while (sdNodes.hasNext()) {
+			MfreeNode node = sdNodes.next();	
+			int nDOF = node.getNumberOfDegreesOfFreedom();	
+			IntPointValues nodeEq = new IntPointValues();	
+			for (int j = 0; j < nDOF; j++) {
+				nodeEq.addPointValue(eqn);
+				eqn++;
+			}
+			cellEq.add(k, nodeEq);	
+			k++;	
+		}
+
+		ArrayList<ElementNode> elementIncidence = e.getIncidence();
+
+		while (gns.hasNext()) {
+			Degeneration degeneration = gns.next();
+			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+			IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
+			prescribedForces.mult(shapeFunction, prescribedT);
+			IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
+			IVector phi = new IVector(shapeFEM.getNumberOfNodes());
+			ArrayList<MfreeNode> sdDeg = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			ArrayList<MfreeNode> degsd = new ArrayList<MfreeNode>();
+			int nn = 0;
+			for (int n = 0; n < sdDeg.size(); ++n) {
+				MfreeNode mfNode = sdDeg.get(n);
+				for (int i = 0; i < elementIncidence.size(); ++i) {
+					MfreeNode incidence = elementIncidence.get(i).getMfreeNode();
+					if (mfNode.getX() == incidence.getX() && mfNode.getY() == incidence.getY()) {
+						degsd.add(sdDeg.get(n));
+						phi.setElement(nn, aux.getElement(0, n));
+						++nn;
+					}
+				}
+			}
+
+			IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(null, phi, cartesianNodalCoordsMatrix);
+			stateVariableOperator.transpose();
+			IVector prescribedN = new IVector(stateVariableOperator.getNumRow());
+
+			prescribedN.mul(stateVariableOperator, prescribedForces);
+
+			double weight = degeneration.getRepresentation().getWeight();
+			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double coeff = e.getElmCoefficient();
+			prescribedN.scale(weight * jac * coeff);
+
+			Iterator<MfreeNode> dgNodes = degsd.iterator();
+			int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+			int[] degLocalEqn = new int[dgDOF];
+			k = 0;
+			int n = 0;
+
+			while (dgNodes.hasNext()) {
+				MfreeNode node = dgNodes.next();		
+				n = lookup(node.getLabel(), sd);		
+				int nDOF = node.getNumberOfDegreesOfFreedom();		
+				for (int i = 0; i < nDOF; i++) {		
+					degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);	
+					k++;	
+				}		
+			}		
+
+			for (int i = 0; i < dgDOF; i++) {				
+				cellN.setElement(degLocalEqn[i], prescribedN.getElement(i));			
+			}	
+
+			finalN.add(cellN);
+			cellN.zero();
+		}
+		return (finalN);
+	}
+**/
+
+	/**
+	 * Calculates the force vector N due to prescribed points forces.
+	 * @param e The Boundary Element at the Natural Boundaries.
+	 * @return The force vector N for this Boundary Element.
+	 */
 	@SuppressWarnings("unchecked")
 	protected IVector getN(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -1468,7 +1577,7 @@ public class MfreeParametric extends SolidMech {
 			IVector prescribedN = new IVector(stateVariableOperator.getNumRow());
 
 			prescribedN.mul(stateVariableOperator, prescribedForces);
-
+			
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double coeff = e.getElmCoefficient();
