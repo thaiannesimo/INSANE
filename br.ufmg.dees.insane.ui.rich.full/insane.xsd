@@ -1695,6 +1695,7 @@
             		<xs:element maxOccurs="unbounded" minOccurs="0" ref="PointLoad"/>
         		</xs:sequence>
         			<xs:attribute name="elm" type="xs:string" use="required"/>
+				<xs:attribute name="intOrder" type="xs:integer" use="optional"/>
     		</xs:complexType>
 	</xs:element>
     
@@ -1788,6 +1789,7 @@
             	<xs:element maxOccurs="unbounded" minOccurs="0" ref="PointRestraint"/>
         	</xs:sequence>
         		<xs:attribute name="elm" type="xs:string" use="required"/>
+			<xs:attribute name="intOrder" type="xs:integer" use="optional"/>
     	</xs:complexType>
 	</xs:element>
     

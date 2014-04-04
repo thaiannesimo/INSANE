@@ -464,8 +464,19 @@ public class BarCell extends Bar {
 			(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
 			k++;
 		}
+		initNodalIntegrationWeight();
 	}
 
+	/**
+	 * Initializes the nodal integration weights for line integration.
+	 */
+	public void initNodalIntegrationWeight() {
+		ArrayList<Double> weights = this.getShape().getNodeIntegrationWeigths(this.getLength());
+		for (int i = 0; i < this.getIncidence().size(); ++i) {
+			this.getIncidence().get(i).getMfreeNode().setNodalIntegrationWeight(weights.get(i));
+		}
+	}
+	
 	/**
 	 * Return the IMatrix containing the Internal Variables in all element
 	 * nodes. This method places all Internal Variables at each node in one

@@ -50,21 +50,6 @@ public class Vertex implements Serializable {
 	private boolean isCtrlVertex = false;
 	private boolean isNotMovable = false;
 	private ArrayList<String> facesID;
-	//private boolean isNonConvexVertex = false;
-
-	/**
-	 * @return the isNonConvexVertex
-	 */
-	//public boolean isNonConvexVertex() {
-	//	return isNonConvexVertex;
-	//}
-
-	/**
-	 * @param isNonConvexVertex the isNonConvexVertex to set
-	 */
-	//public void setNonConvexVertex(boolean isNonConvexVertex) {
-	//	this.isNonConvexVertex = isNonConvexVertex;
-	//}
 
 	/**
 	 * Default Constructor.

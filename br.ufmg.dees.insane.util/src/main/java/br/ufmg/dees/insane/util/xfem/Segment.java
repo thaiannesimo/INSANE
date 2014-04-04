@@ -369,24 +369,42 @@ public class Segment implements java.io.Serializable {
 	 */
 	public IVector getPerpendicularRightUnitaryVector() {
 		IVector perpendicularUnitaryVector = new IVector(2);
+		double zero = 1.0e-10;
 		double teta = 0.0;
 		double dx = this.getVector().getX();
 		double dy = this.getVector().getY();
 		if (dy == 0.0) {
 			if (dx < 0.0) {
-				teta = Math.PI / 2;
+				teta = Math.PI / 2.0;
 			} else {
-				teta = -Math.PI / 2;	
+				teta = -Math.PI / 2.0;	
 			}
 		} else {
 			if (dx == 0 && dy < 0) {
 				teta = Math.PI;
 			} else {
-				teta = Math.atan(-dx / dy);
+				if (dx < 0 && dy < 0) {
+					teta = Math.PI - Math.atan(dx / dy);
+				} else if (dx > 0 && dy < 0) {
+					teta = Math.PI + Math.atan(-dx / dy);
+				} else {
+					teta = Math.atan(-dx / dy);
+				}
 			}
 		}
-		perpendicularUnitaryVector.setElement(0, Math.cos(teta));
-		perpendicularUnitaryVector.setElement(1, Math.sin(teta));
+		
+		double x =  Math.cos(teta);
+		double y = Math.sin(teta);
+		
+		if (Math.abs(x) < zero) {
+			x = 0.0;
+		}
+		if (Math.abs(y) < zero) {
+			y = 0.0;
+		}
+		
+		perpendicularUnitaryVector.setElement(0, x);
+		perpendicularUnitaryVector.setElement(1, y);
 		return perpendicularUnitaryVector;
 	}
 

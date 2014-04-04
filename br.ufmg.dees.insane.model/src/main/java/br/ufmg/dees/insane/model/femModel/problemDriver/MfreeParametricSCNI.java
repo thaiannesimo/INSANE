@@ -98,23 +98,22 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
 		ArrayList<ElementNode> boundaryIncidence = e.getIncidence();
 		ArrayList<Double> weights = new ArrayList<Double>();
-		ArrayList<Double> w = e.getShape().getNodeIntegrationWeigths(((BarCell) e).getLength());
 		IMatrix natCoords = e.getShape().getNaturalNodalCoords();
-		
+
 		for (int n = 0; n < sd.size(); ++n) {
 			MfreeNode mfNode = sd.get(n);
 			for (int i = 0; i < boundaryIncidence.size(); ++i) {
 				MfreeNode incidence = boundaryIncidence.get(i).getMfreeNode();
 				if (mfNode.getX() == incidence.getX() && mfNode.getY() == incidence.getY()) {
 					nodes.add(mfNode);
-					weights.add(w.get(i));
+					weights.add(incidence.getNodalIntegrationWeight());
 					naturalCoords.add(new IPoint3d(natCoords.getElement(0, i)));
 				}
 			}
 		}
 
 		HashMap<String, ArrayList<?>> aux = new  HashMap<String, ArrayList<?>>();
-		
+
 		aux.put("Nodes", nodes);
 		aux.put("NaturalCoords", naturalCoords);
 		aux.put("Weights", weights);
@@ -174,7 +173,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		return (finalQLM.scale2(-1));
 	}
 
-	
+
 	/** {@inheritDoc} */
 	@Override
 	@SuppressWarnings("unchecked")
@@ -471,7 +470,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		}
 		return (finalG.sub2(getComplementaryGlm(e).transpose3()));
 	}
-	
+
 	/** {@inheritDoc} */
 	/**
 	@Override
@@ -681,7 +680,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		}
 		return (finalRPM);
 	}
-	
+
 	/** {@inheritDoc} */
 	/**
 	@SuppressWarnings("unchecked")
@@ -743,11 +742,9 @@ public class MfreeParametricSCNI extends MfreeParametric {
 			IVector prescribedN = new IVector(stateVariableOperator.getNumRow());
 
 			prescribedN.mul(stateVariableOperator, prescribedForces);
-			
-			//double weight = deg.getRepresentation().getWeight();
+
 			double weight = weights.get(i);
 			double jac = 1.0;
-			//double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double coeff = e.getElmCoefficient();
 			prescribedN.scale(weight * jac * coeff);
 
@@ -776,7 +773,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		}
 		return (finalN);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getE(Element e) {
@@ -793,7 +790,8 @@ public class MfreeParametricSCNI extends MfreeParametric {
 	public IVector getF(Element e) throws Exception {
 		return null;
 	}
-	
+
+
 	/**
 	 * This method computes the matrixes B (Internal Variable Operators) related only to 
 	 * plane (stress or strain) analysis model type. 
@@ -816,6 +814,78 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		List<Degeneration> degs = new ArrayList<Degeneration>();
 		List<Segment> boundaries = nodalIntegrationCell.getListOfBoundaries();
 		degs = nodalIntegrationCell.getBoundariesIntegrationPoints();
+
+		int cont = 1;
+		int i = 0;
+		ListIterator<Degeneration> gns = degs.listIterator();
+		IVector bx1 = new IVector(nNos);
+		IVector by1 = new IVector(nNos);
+		IVector bx2 = new IVector(nNos);
+		IVector by2 = new IVector(nNos);
+
+		while (gns.hasNext()) {
+			Degeneration boundaryIntegrationPoint = gns.next();
+			IVector phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd, null);
+			if (cont > ip) {
+				cont = 1;
+				++i;
+			}
+			Segment boundary = boundaries.get(i);
+			IVector n = boundary.getPerpendicularRightUnitaryVector();
+
+			double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
+			double jac = boundary.getLength() / 2;
+			double integrationFactor = 1.0;
+			double coeff = integrationFactor;
+
+			IVector bx = phi.scale2(weight);
+			IVector by = phi.scale2(weight);
+
+			bx1.add(bx);
+			by1.add(by);
+
+			if (cont == ip) {
+				bx2.add(bx1.scale2((n.getElement(0)) * (jac * coeff)));
+				by2.add(by1.scale2((n.getElement(1)) * (jac * coeff)));
+				bx1.zero();
+				by1.zero();
+			}
+			++cont;
+		}
+
+		for (int nNode = 0; nNode < nNos; ++nNode) {
+			b.setElement(0, 2 * nNode, bx2.getElement(nNode));
+			b.setElement(2, 2 * nNode + 1, bx2.getElement(nNode)); 
+			b.setElement(1, 2 * nNode + 1, by2.getElement(nNode));
+			b.setElement(2, 2 * nNode, by2.getElement(nNode));
+		}
+
+		return (b.scale2(1 / area));
+	}
+
+	/**
+	 * This method computes the matrixes B (Internal Variable Operators) related only to 
+	 * plane (stress or strain) analysis model type. 
+	 * The matrixes B correspond to the Cell's support domain. This Cell has a single node. 
+	 * The list of matrixes B are availed at the node.
+	 * The order of matrixes B is the same order of the node support domain.
+	 * 
+	 * @param nodalIntegrationCell A cell which is the representative domain of a node.
+	 * @return The list of matrixes B of the node's support domain availed at this node.
+	 */
+	/**
+	public IMatrix getInternalVariablesOperator(NodalIntegrationCell nodalIntegrationCell) {
+		ArrayList<MfreeNode> sd = nodalIntegrationCell.getSupportDomain();
+		int nNos = sd.size();
+		int ip = nodalIntegrationCell.getIntegrationOrder()[0];
+		double area = nodalIntegrationCell.getArea();
+
+		IMatrix b = new IMatrix(3, (2 * nNos));
+
+		MfreeShape mfShape = nodalIntegrationCell.getMfreeShape();
+		List<Degeneration> degs = new ArrayList<Degeneration>();
+		List<Segment> boundaries = nodalIntegrationCell.getListOfBoundaries();
+		degs = nodalIntegrationCell.getBoundariesIntegrationPoints();
 		int nNode = 0;
 
 		ListIterator<MfreeNode> nodes = sd.listIterator();
@@ -824,6 +894,8 @@ public class MfreeParametricSCNI extends MfreeParametric {
 			int i = 0;
 			MfreeNode node = nodes.next();
 			ListIterator<Degeneration> gns = degs.listIterator();
+			double bx1 = 0.0;
+			double by1 = 0.0;
 			double bx2 = 0.0;
 			double by2 = 0.0;
 
@@ -842,14 +914,22 @@ public class MfreeParametricSCNI extends MfreeParametric {
 				double integrationFactor = 1.0;
 				double coeff = integrationFactor;
 
-				double bx = phi * (n.getElement(0)) * (weight * jac * coeff);
-				double by = phi * (n.getElement(1)) * (weight * jac * coeff);
+				double bx = phi * weight;
+				double by = phi * weight;
+
+				bx1 = bx1 + bx;
+				by1 = by1 + by;
+
+				if (cont == ip) {
+					bx = bx1 * (n.getElement(0)) * (jac * coeff);
+					by = by1 * (n.getElement(1)) * (jac * coeff);
+					bx1 = 0.0;
+					by1 = 0.0;
+					bx2 = bx2 + bx;
+					by2 = by2 + by;
+				}
 
 				++cont;
-				bx2 = bx2 + bx;
-				by2 = by2 + by;
-				bx = 0.0;
-				by = 0.0;
 			}
 
 			b.setElement(0, 2 * nNode, bx2);
@@ -861,4 +941,5 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		}
 		return (b.scale2(1 / area));
 	}
+	 **/
 }

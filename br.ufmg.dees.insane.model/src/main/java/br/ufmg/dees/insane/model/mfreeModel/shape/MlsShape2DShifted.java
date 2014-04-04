@@ -389,16 +389,70 @@ public class MlsShape2DShifted extends MfreeShape {
 		return dphiT;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
-		// TODO Auto-generated method stub
-		return 0;
+		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
+		MfreeNode mfNode;
+		ArrayList<MfreeNode> nodes = node.getSupportDomain();
+		
+		IMatrix a = new IMatrix(m, m); // moment matrix
+		a.setZero();
+
+		IMatrix aux = new IMatrix(m, m); // holds the inverse of the moment matrix
+		aux.setZero();
+		
+		IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
+		
+		IVector p = new IVector(m); // basis functions
+		
+		IMatrix pp = new IMatrix(m, m); // [p]^T . [p]
+		pp.setZero();
+
+		IVector bI = new IVector(m); // B_I = B_I = w . [p]
+		double w; // node weight
+		
+		IPoint3d xqShift = new IPoint3d();
+		
+		ListIterator<MfreeNode> nodeIter = nodes.listIterator();
+		while (nodeIter.hasNext()) {
+			mfNode = nodeIter.next();
+			xqShift = node.getShift(mfNode.getPoint());
+			p = ((Polynomial) getBf()).computeBasis(xqShift);
+			w = mfNode.getNodeWeight(xq);
+
+			// compute the moment matrix A
+			pp.mul(p, p); // [p]^T . [p]
+			aux.scale(w, pp); // w . [p]^T . [p]
+			a.add(aux); // A_I
+		}
+
+		xqShift.setX(0);
+		xqShift.setY(0);
+		xqShift.setZ(0);
+		p = ((Polynomial) getBf()).computeBasis(xqShift);
+		w = node.getNodeWeight(xq);
+		// compute the matrix B
+		bI.scale(w, p); // B_I = w . [p]
+		
+		double phi;
+
+		IVector perm = new IVector(a.getNumRow());
+		aux.setZero();
+		a.lud(aux, perm); // aux stores the LU decomposition of A
+
+		xqShift = node.getShift(xq);
+		p = ((Polynomial) getBf()).computeBasis(xqShift);
+		gamma.ludBackSolve(aux, p, perm); // [gamma] = [A]^-1 . [p_aux]^T
+		phi = IVector.mul(bI, gamma); // [phi]^T = [B_I] . [gamma]
+		
+		return phi;
 	}
 
 	@Override
-	public IVector getShapeFunctionOnly(IPoint3d xq,
-			ArrayList<MfreeNode> nodes, Element couplingElement) {
-		// TODO Auto-generated method stub
-		return null;
+	public IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element couplingElement) {
+		IMatrix aux = this.getShapeFunction(xq, nodes, couplingElement);
+		IVector phi = new IVector(aux.getNumCol());
+		aux.getRow(0, phi);
+		return phi;
 	}		
 }

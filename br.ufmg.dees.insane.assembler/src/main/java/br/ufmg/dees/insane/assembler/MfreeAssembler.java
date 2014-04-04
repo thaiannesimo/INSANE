@@ -474,6 +474,10 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
+		//efv.zero();
+		//efv.setElement(124, 2.92);
+		//efv.setElement(122, 4.16);
+		//efv.setElement(120, 2.92);
 		return (efv);
 	}
 
@@ -708,23 +712,26 @@ public class MfreeAssembler extends FemAssembler {
 					//					node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
 				}
 			}
+		}
 
+		Iterator<MfreeNode> nodes2 = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
+		while (nodes2.hasNext()) {
+			node = nodes2.next();
 			if (this.getModel().getIntegrationScheme().equals(Model.SCNI)) {
-				IMatrix strains = node.getNodalIntegrationCell().getNodalPointInternalVariables();
+				IMatrix strains = ((NodalIntegrationCell) node.getNodalIntegrationCell()).getNodalPointInternalVariables();
 				IMatrix stresses = null;
 				try {
 					stresses = node.getNodalIntegrationCell().getNodalPointDualInternalVariables();
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
-				for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfInternalVariables(); ++i) {
+				for (int i = 0; i < ((NodalIntegrationCell) node.getNodalIntegrationCell()).getAnalysisModel().getNumberOfInternalVariables(); ++i) {
 					node.getNodeValues(MfreeNode.MFREE_NODAL_STRAINS).setPointValueAsDouble(i, strains.getElement(i, 0));
 				}
 				for (int i = 0; i < node.getNodalIntegrationCell().getAnalysisModel().getNumberOfDualInternalVariables(); ++i) {
 					node.getNodeValues(MfreeNode.MFREE_NODAL_STRESSES).setPointValueAsDouble(i, stresses.getElement(i, 0));
 				}
 			}
-
 		}
 
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {

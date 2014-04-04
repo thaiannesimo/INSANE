@@ -222,7 +222,8 @@ public class Voronoi extends Delaunay {
 					if (edgeI.isOuterEdge()) {
 						x = vertex.getCoords().getX();
 						y = vertex.getCoords().getY();
-						voronoiVertices.add(new Vertex("" + k, new IPoint3d(x, y, 0.0)));
+						Vertex v = new Vertex("" + k, new IPoint3d(x, y, 0.0));
+						voronoiVertices.add(v);
 						++k;
 						if (angleA < 0.5 * Math.PI) {
 							x = (edgeI.getVStart().getCoords().getX() + edgeI.getVEnd().getCoords().getX()) / 2;
@@ -367,6 +368,8 @@ public class Voronoi extends Delaunay {
 
 		}
 
+		analyseCollinearVetex();
+
 		for (int i = 0; i < vertices.size(); i++) {
 			vertex = vertices.get(i);
 			List<IPoint3d> v = new ArrayList<IPoint3d>();
@@ -404,6 +407,55 @@ public class Voronoi extends Delaunay {
 				String vEnd = ((Edge) outerEdges[k]).getVEnd().getId();
 				if ((p1.equals(vStart) && p2.equals(vEnd)) || (p2.equals(vStart) && p1.equals(vEnd))) {
 					((Edge) outerEdges[k]).setOuterEdge(true);
+				}
+			}
+		}
+	}
+
+	/**
+	 * 
+	 * @param id the label of the requested vertex.
+	 * @return the vertex which the specified id
+	 */
+	public Vertex getVoronoiVertice(String id) {
+		for (int i = 0; i < vertices.size(); ++i) {
+			if (vertices.get(i).getId().equals(id)) {
+				return vertices.get(i);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Analyses if three vertexes forms a collinear set of vertexes.  If do, removes the
+	 * vertex which corresponds to the node.
+	 */
+	@SuppressWarnings("unchecked")
+	private void analyseCollinearVetex() {
+		for (int i = 0; i < outerVertices.size(); ++i) {
+			Vertex v = getVoronoiVertice(outerVertices.get(i).getId());
+			List<IPoint3d> vertexList = (List<IPoint3d>) v.getValue("VoronoiPoints");
+			for (int j = 0; j < vertexList.size(); ++j) {
+				IPoint3d firstP = new IPoint3d();
+				IPoint3d secondP = new IPoint3d();
+				IPoint3d lastP = new IPoint3d();
+				if (j == 0) {
+					firstP = vertexList.get(0);
+					secondP = vertexList.get(1);
+					lastP = vertexList.get(vertexList.size() - 1);
+				} else if (j == vertexList.size() - 1) {
+					firstP = vertexList.get(j);
+					secondP = vertexList.get(0);
+					lastP = vertexList.get(j - 1);
+				} else {
+					firstP = vertexList.get(j);
+					secondP = vertexList.get(j + 1);
+					lastP = vertexList.get(j - 1);
+				}
+
+				Segment s1 = new Segment(firstP, secondP);
+				if (s1.collinear(s1, lastP)) {
+					vertexList.remove(j);
 				}
 			}
 		}
@@ -453,7 +505,7 @@ public class Voronoi extends Delaunay {
 	public HashMap<Integer, List<IPoint3d>> getT3List() {
 
 		Vector<TriangleD> tri = getTris();
-		
+
 		HashMap<Integer, List<IPoint3d>> triangles = new HashMap<Integer, List<IPoint3d>>();
 
 		for (int i = 0; i < tri.size(); ++i) {
@@ -472,14 +524,14 @@ public class Voronoi extends Delaunay {
 			}
 
 			ArrayList<IPoint3d> triangle = new ArrayList<IPoint3d>();
-			
+
 			triangle.add(new IPoint3d(n1.getX(), n1.getY()));
 			triangle.add(new IPoint3d(n2.getX(), n2.getY()));
 			triangle.add(new IPoint3d(n3.getX(), n3.getY()));
-			
+
 			triangles.put(i, triangle);
 		}
-		
+
 		return triangles;
 	}
 }

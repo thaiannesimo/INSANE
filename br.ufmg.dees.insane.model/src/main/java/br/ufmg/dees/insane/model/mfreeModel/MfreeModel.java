@@ -85,7 +85,7 @@ public class MfreeModel extends FemModel {
 
 	/** This MfreeModel's shape. */
 	private MfreeShape mfShape;
-	
+
 	/** This MfreeModel's crack treatment. */
 	private int mfCrack;
 
@@ -265,14 +265,17 @@ public class MfreeModel extends FemModel {
 	/** 
 	 * Creates an MfreeElement with the ElementValue parameter and adds
 	 * this new MfreeElement to the MfreeBoundaryElements list with
-	 * the adequate Boundary Condition type.
+	 * the adequate Boundary Condition type and integration order.
+	 * If the integration order is not specified, the integration
+	 * order of the element shape is used (not always good).
 	 * @param a The MfreeElement to be added to the MfreeBoundary list.
 	 * @param label The title for this new MfreeElement.
 	 * @param type The type of boundary condition.  True if essential 
+	 * @param intOrder The order of integration of this boundary element
 	 * condition, false if not.
 	 * @return The Boundary Element just created.
 	 */
-	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type) {
+	public Element addMfreeBoundaryElement(ElementValue a, String label, boolean type, int intOrder) {
 		Element elm;
 		String boundaryConditionType = "";
 		String boundaryElemetType = a.getBoundaryElementType(MfreeModel.class.getSimpleName());
@@ -280,10 +283,13 @@ public class MfreeModel extends FemModel {
 
 		int[] io = new int[3];
 		for (int i = 0; i < a.getShape().getNumberOfNaturalCoords(); ++i) {
-			//io[i] = 5;
-			io[i] = a.getShape().getIntegrationOrder();
+			if (intOrder == 0) {
+				io[i] = a.getShape().getIntegrationOrder();
+			} else {
+				io[i] = intOrder;
+			}
 		}
-		
+
 		elm = Element.createInstance(boundaryElemetType);
 		elm.setShape(a.getShape());
 		AnalysisModel boundaryElementAnalysisModel = AnalysisModel.createInstance(boundaryElementAnalysisModelLabel);
@@ -555,11 +561,11 @@ public class MfreeModel extends FemModel {
 		// Begin Test
 		//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
 		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
-				//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
+		//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
 		//this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
-																									// one should do the trick
+		// one should do the trick
 
-				
+
 		// End
 
 		// List of mesh free nodes.
@@ -626,6 +632,9 @@ public class MfreeModel extends FemModel {
 			} else {
 				((HexahedralCell) cell).setListOfSegments(listOfSegments);
 			}
+			if (cell instanceof NodalIntegrationCell) {
+				((NodalIntegrationCell) cell).initBoundariesIntegrationPoints();
+			}
 			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes, this.listOfSegments));
 
 			//			cell.init();
@@ -674,6 +683,7 @@ public class MfreeModel extends FemModel {
 					} // endif
 				} while (j.hasNext() && !foundElement);
 			}
+
 			cell.init();
 
 			//			System.out.println();

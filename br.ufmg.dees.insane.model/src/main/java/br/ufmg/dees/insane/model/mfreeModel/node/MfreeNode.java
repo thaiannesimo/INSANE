@@ -85,6 +85,25 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	/** The matrixes B of the support domain of this node availed at this node.  */
 	private IMatrix matrixesB;
 	
+	/** The nodal integration weight for line integration. */
+	private double nodalIntegrationWeight = 0.0;
+	
+	/**
+	 *  The nodal integration weight to set.
+	 *  @param nodalIntegrationWeight the weight
+	 */
+	public void setNodalIntegrationWeight(double nodalIntegrationWeight) {
+		this.nodalIntegrationWeight = nodalIntegrationWeight;
+	}
+	
+	/**
+	 * 
+	 * @return The nodal integration weight
+	 */
+	public double getNodalIntegrationWeight() {
+		return nodalIntegrationWeight;
+	}
+	
 	/**
 	 * Constructs a free node.
 	 */

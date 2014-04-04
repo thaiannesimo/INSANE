@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MfreeParametricSCNI;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -276,14 +275,15 @@ public class NodalIntegrationCell extends ParametricElement {
 
 	/** {@inheritDoc} */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence();		
+		//ArrayList<ElementNode> incidence = getIncidence();
+		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator();
 
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-				if (node.isInside(incidence.get(i).getPoint())) {
+				if (node.isInside(incidence.get(i).getRepresentation().getCartesianCoords())) {
 					sn.add(node);
 				}
 			}
@@ -301,16 +301,17 @@ public class NodalIntegrationCell extends ParametricElement {
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-		ArrayList<ElementNode> incidence = getIncidence(); 
+		//ArrayList<ElementNode> incidence = getIncidence();
+		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator();
 
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
+				IPoint3d mfNode = incidence.get(i).getRepresentation().getCartesianCoords();
 				if (node.isInside(mfNode)) {
-					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
+					Segment sAB = new Segment(node.getPoint(), mfNode);
 					ListIterator<Segment> segments = listOfSegments.listIterator();
 					boolean intersects = false;
 					while (segments.hasNext() && !intersects) {
@@ -339,15 +340,16 @@ public class NodalIntegrationCell extends ParametricElement {
 	/** {@inheritDoc} */
 	@Override
 	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence();
+		//ArrayList<ElementNode> incidence = getIncidence();
+		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); 
 		Iterator<MfreeNode> nodes = domainNodes.iterator(); 
 
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
-				if (mfNode.isInside(node)) {
+				IPoint3d mfNode = (MfreeNode) incidence.get(i).getRepresentation().getCartesianCoords();
+				if (node.isInside(mfNode)) {
 					sn.add(node);
 				}
 			}
@@ -358,76 +360,24 @@ public class NodalIntegrationCell extends ParametricElement {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
-		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator();
-
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-			if (node.isInside(x)) {
-				sn.add(node);
-			}
-		}
-
-		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		Iterator<MfreeNode> nodeIterator = sn.iterator();
-		while (nodeIterator.hasNext()) {
-			MfreeNode node = nodeIterator.next();
-			dn.add(node);
-		}
-		return dn;
+	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> domainNodes) {
+		 return findCellSupportDomain(domainNodes);
 	}
 
 	/**
 	 * @param x point 3d
-	 * @param cellSupportNodes support cells
+	 * @param domainNodes domain nodes
 	 * @param listOfSegments segments
 	 * @return mf nodes.
 	 */
-	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes, List<Segment> listOfSegments) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
-		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator();
-
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-			if (node.isInside(x)) {
-				Segment sAB = new Segment(node.getPoint(), x);
-				ListIterator<Segment> segments = listOfSegments.listIterator();
-				boolean intersects = false;
-				while (segments.hasNext() && !intersects) {
-					Segment seg = segments.next();
-					if (sAB.properIntersection(seg)) {
-						intersects = true;
-					}
-				}
-				if (!intersects) {
-					sn.add(node);
-				}
-			}
-		}
-		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		Iterator<MfreeNode> nodeIterator = sn.iterator();
-		while (nodeIterator.hasNext()) {
-			MfreeNode node = nodeIterator.next();
-			dn.add(node);
-		}
-		return dn;
+	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+		return findCellSupportDomain(domainNodes, listOfSegments);
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
-		Iterator<MfreeNode> nodes = cellSupportNodes.iterator();
-
-		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
-			if (node.isInside(x)) {
-				sn.add(node);
-			}
-		}
-
-		return sn;
+	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> domainNodes) {
+		return findCellSupportDomain(domainNodes);
 	}
 
 	/** {@inheritDoc} */
@@ -592,14 +542,6 @@ public class NodalIntegrationCell extends ParametricElement {
 	/** {@inheritDoc} */
 	@Override
 	public void init() {
-		initBoundaries();
-		int dgNumber = this.getIntegrationOrder()[0];
-		for (int j = 0; j < this.getListOfBoundaries().size(); ++j) {
-			for (int i = 0; i < dgNumber; i++) {
-				this.addBoundaryIntegrationPoint(this.getDegenerations().get(0));
-			}
-		}
-		this.initBoundariesIntegrationPoints();
 		ListIterator<Degeneration> boudariesDgs = this.getBoundariesIntegrationPoints().listIterator();
 		while (boudariesDgs.hasNext()) {
 			Degeneration dgn = boudariesDgs.next();
@@ -691,6 +633,14 @@ public class NodalIntegrationCell extends ParametricElement {
 	 * Inits the boundaries integration points of this cell.
 	 */
 	public void initBoundariesIntegrationPoints() {
+		initBoundaries();
+		int dgNumber = this.getIntegrationOrder()[0];
+		for (int j = 0; j < this.getListOfBoundaries().size(); ++j) {
+			for (int i = 0; i < dgNumber; i++) {
+				this.addBoundaryIntegrationPoint(this.getDegenerations().get(0));
+			}
+		}
+		
 		IPoint3d p1 = new IPoint3d();
 		IPoint3d p2 = new IPoint3d();
 		IntegrationPoint ip = new GaussPoint();
@@ -878,7 +828,7 @@ public class NodalIntegrationCell extends ParametricElement {
 					//elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
 				} else {
-				//	elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
+					//elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE).getDoublePointValue(i);
 				}
 				k++;
@@ -896,6 +846,23 @@ public class NodalIntegrationCell extends ParametricElement {
 	 * @return The IVector containing the constant Internal Variables in the element.
 	 */
 	public IVector getPointInternalVariables(double[] a) {
+		/**
+		IPoint3d xq = new IPoint3d(this.getIncidence().get(0).getNode().getCoords());
+		ArrayList<MfreeNode> sd = this.getSupportDomain();
+		IVector displ = new IVector(this.getStateVariables());
+		AnalysisModel am = getAnalysisModel();
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, null);
+		IVector phi = new IVector(aux.getNumCol());
+		aux.getRow(0, phi);
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
+		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+		IMatrix matrixB = am.getInternalVariablesOperator(dphi, null, phi, null);
+		matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+		IVector intVarMls = matrixB.mul(displ);
+
+		return intVarMls;
+		**/
+		
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix matrixB;
 		matrixB = (IMatrix) this.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.INTERNAL_VAR_OPERATOR);
@@ -903,6 +870,7 @@ public class NodalIntegrationCell extends ParametricElement {
 		IVector intVarMls = matrixB.mul(displ);
 
 		return intVarMls;
+		
 	}
 
 	/**
