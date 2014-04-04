@@ -573,6 +573,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elm.setLabel("T" + i);
 			elm.setShape(Shape.createInstance("T3"));
 			elm.setAnalysisModel(model.getGlobalAnalysisModel());
+			List<MfreeNode> nodes = new ArrayList<MfreeNode>();
 
 			for (int j = 0; j < 3; ++j) {
 				IPoint3d ip = elements.get(i).get(j);
@@ -582,12 +583,30 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					double cX = mfNode.getX();
 					double cY = mfNode.getY();
 					if (ip.getX() == cX && ip.getY() == cY) {
-						elm.addNode(mfNode);
+						nodes.add(mfNode);
 						break;
 					}
 				}
-
 			}
+
+			IPoint3d a = nodes.get(0).getPoint();
+			IPoint3d b = nodes.get(1).getPoint();
+			IPoint3d c = nodes.get(2).getPoint();
+
+			double det = a.getX() * b.getY() - a.getY() * b.getX();
+			det += a.getY() * c.getX() - a.getX() * c.getY();
+			det += b.getX() * c.getY() - c.getX() * b.getY();
+
+			if (det > 0) {
+				elm.addNode(nodes.get(0));
+				elm.addNode(nodes.get(1));
+				elm.addNode(nodes.get(2));
+			} else if (det < 0) {
+				elm.addNode(nodes.get(0));
+				elm.addNode(nodes.get(2));
+				elm.addNode(nodes.get(1));
+			}
+
 			model.setElementsToTriangulation(elm);
 		}
 	}
@@ -4791,9 +4810,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
 								String boundaryElem = "";
 								text = xmlElement.getText().trim();
+								int io = 0;
 								elm = null;
 								if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
 									boundaryElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+									if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
+										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
+									}
+									
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								}
@@ -4829,7 +4853,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								}
 								elmLoad.initShape();
 								if (model instanceof MfreeModel && !(model.getConstraintImpositionMethod().equals(""))) {
-									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmLoad.toElementValue(), boundaryElem, false, io);
 								}
 								load.addLineLoad(elm, elmLoad);
 							} // end of Read each "<LineLoad ...>"
@@ -5288,9 +5312,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineRestraint"))) {
 								String restElem = "";
 								text = xmlElement.getText().trim();
+								int io = 0;
 								elm = null;
 								if (model instanceof MfreeModel) {
 									restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+									if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
+										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
+									}
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								}
@@ -5337,7 +5365,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								}
 								elmRestraint.initShape();
 								if (this.model instanceof MfreeModel) {
-									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true);
+									elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io);
 								}
 								restraint.addLineValue(elm, elmRestraint);
 							} // end of Read each "<LineRestraint ...>"
@@ -8559,7 +8587,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 
 				// Creating elements "Restraints"
-				if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+				if (node.nodeValuesContainsKey(Node.RESTRAINTS) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
 					OMElement elmRestraints = fac.createOMElement("Restraints", "http://www.dees.ufmg.br", null);
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
@@ -8649,7 +8677,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 
 				// Creating elements "Velocities"
-				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
 					OMElement elmVelocities = fac.createOMElement(this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000000000E00"); // rps
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -8662,7 +8690,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 
 				// Creating elements "Accelerations"
-				if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+				if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
 					OMElement elmAccelerations = fac.createOMElement(this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000000000E00"); // rps
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -8675,7 +8703,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmNodeValues.addChild(elmAccelerations);
 				}
 
-				if (!(solution instanceof ModalVibration)) {
+				if (!(solution instanceof ModalVibration) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
 					// Creating elements "Reactions"
 					if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
 						OMElement elmReactions = fac.createOMElement(this.getModel().getProblemDriver().getUnknownDualVariableLabel(), "http://www.dees.ufmg.br", null);
