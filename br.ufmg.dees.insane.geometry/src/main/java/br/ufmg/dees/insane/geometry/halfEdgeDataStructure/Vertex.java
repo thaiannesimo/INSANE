@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -277,5 +278,45 @@ public class Vertex implements Serializable {
 			result = true;
 		}
 		return result;
+	}
+
+	/**
+	 * Analyzes if this vertex is inside a closed polygonal.  
+	 * It doesn't matter if the polygonal is counter or clockwise, 
+	 * but the vertices of the polygonal must be in sequence and 
+	 * forming a closed polygonal.  It doesn't matter if the polygonal
+	 * is convex or non convex, but if there is a hole into the 
+	 * polygonal this method must be reviewed. 
+	 * This method adopts an inner tolerance to handle numerical flutuations.
+	 * This tolerance was initially set to 1e-12.
+	 * By Breno Faria.
+	 * @param polygonal The sequenced closed polygonal.
+	 * @return true if the vertex is inside the polygonal.  False otherwise.
+	 */
+	public boolean isInside(List<Edge> polygonal) {
+		boolean isInside = true;
+		double totalAngle = 0.0;
+		double teta = 0.0;
+		double tolerance = 0.000000000001;
+		for (int i = 0; i < polygonal.size(); ++i) {			
+			double x1 = polygonal.get(i).getVStart().getCoords().getX() - this.getCoords().getX();
+			double y1 = polygonal.get(i).getVStart().getCoords().getY() - this.getCoords().getY();
+			double x2 = polygonal.get(i).getVEnd().getCoords().getX() - this.getCoords().getX();
+			double y2 = polygonal.get(i).getVEnd().getCoords().getY() - this.getCoords().getY();
+
+			if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
+				teta = 0.0;
+			} else {
+				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+			}
+
+			totalAngle = totalAngle + teta;
+		}
+
+		if (Math.abs(totalAngle - 2 * Math.PI) > tolerance) {
+			isInside = false;
+		}
+
+		return isInside;
 	}
 }

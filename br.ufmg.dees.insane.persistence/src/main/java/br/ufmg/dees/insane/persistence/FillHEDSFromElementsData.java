@@ -116,7 +116,37 @@ public class FillHEDSFromElementsData {
 								v.getFacesID().add(label);
 								vList.add(v);
 							}
+							createFace(heModel, vList, label, solid);			
+							
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.NodalIntegrationCell.L2")) {
+							solid.setValue("Shape", "SCNIcell");
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							//for (int i = 0; i < incidence.size(); i++) {
+								//Vertex v = verticesMap.get(incidence.get(i));
+								//v.getFacesID().add(label);
+								//vList.add(v);
+							//}
+						
+							// Read "<VoronoiVertices ...>"
+							ArrayList<String> voronoiVertices = new ArrayList<String>();
+							xmlElement = elementNode.getFirstChildWithName(new QName(ns, "VoronoiVertices"));
+							Iterator<OMElement> xmlElements = xmlElement.getChildElements();
+							
+							while (xmlElements.hasNext()) {
+								OMElement v = xmlElements.next();
+								voronoiVertices.add(v.getAttributeValue(new QName(null, "label")).trim());
+							}
+							
+							//solid.setValue("Shape", "SCNIcell");
+							//LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							
+							for (int i = 0; i < voronoiVertices.size(); i++) {
+								Vertex v = verticesMap.get(voronoiVertices.get(i));
+								v.getFacesID().add(label);
+								vList.add(v);
+							}
 							createFace(heModel, vList, label, solid);
+				
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.ContactQ4")) {
 							solid.setValue("Shape", "ContactQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();

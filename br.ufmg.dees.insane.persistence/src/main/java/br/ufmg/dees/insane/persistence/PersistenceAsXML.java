@@ -493,6 +493,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			fillRestraintsFromFile(fileName);
 			fillIntegrationSchemeFromFile(fileName);
 			fillVoronoiFromFile(fileName);
+			fillVoronoiCellPostProcessorFromFile(fileName);
 		}
 	}
 
@@ -4817,7 +4818,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
 										io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
 									}
-									
+
 								} else {
 									elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								}
@@ -5768,6 +5769,32 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 		} catch (Exception e) {
 			System.out.println("Error fill EnrichmentItemList!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+
+	/**
+	 * This method fills the Voronoi Cell Post Processor Type.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillVoronoiCellPostProcessorFromFile(String fileName) throws Exception {
+		String str = "";
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "VoronoiCellPostProcessor"));
+			if (!(xmlElement == null)) {
+				str = xmlElement.getText().trim();
+				((MfreeModel) model).setVoronoiPostProcessor(Boolean.parseBoolean(str));
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Voronoi Cell Post Processor From File!");
 			System.out.println(e.getLocalizedMessage());
 			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
@@ -9151,8 +9178,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			// Mesh free elements list is the list of integration cells.
 			if (model instanceof MfreeModel) {
 				if (model.getIntegrationScheme().equals(Model.SCNI)) {
-					ArrayList<Element> trianglesList = model.getElementsToTriangulation();
-					elms = trianglesList.listIterator();
+					ArrayList<Element> mfreeList = new ArrayList<Element>();
+					if (((MfreeModel) model).getVoronoiPostProcessor()) {
+						mfreeList = ((MfreeModel) model).getMfreeElementsList();
+					} else {
+						mfreeList = model.getElementsToTriangulation();
+					}
+					elms = mfreeList.listIterator();
 				} else {
 					ArrayList<Element> cellList = ((MfreeModel) model).getMfreeElementsList();
 					elms = cellList.listIterator();
@@ -9207,30 +9239,32 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 
 				// Creating element "Voronoi Vertices"
-				//OMElement elmVoronoiVertices = fac.createOMElement("VoronoiVertices", "http://www.dees.ufmg.br", null);
-				//ListIterator<IPoint3d> cellVertices;
-				//cellVertices = ((NodalIntegrationCell) elm).getListOfBoundariesVertices().listIterator();
-				//int j = 0;
-				//while (cellVertices.hasNext()) {
-				//OMElement elmVoronoiVertice = fac.createOMElement("VoronoiVertice", "http://www.dees.ufmg.br", null);
-				//++j;
-				//elmVoronoiVertice.addAttribute("label", elm.getLabel() + "_" + String.valueOf(j), null);
-				//IPoint3d vertice = cellVertices.next();
-				//OMElement verticesCoords = fac.createOMElement("VCoord", "http://www.dees.ufmg.br", null);
-				//fmt.applyPattern("###0.000000");
-				//verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getX()))));
-				//verticesCoords.addChild(fac.createOMText(" "));
-				//verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getY()))));
-				//verticesCoords.addChild(fac.createOMText(" "));
-				//verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getZ()))));
-				//elmVoronoiVertice.addChild(verticesCoords);
+				if (((MfreeModel) model).getVoronoiPostProcessor()) {
+					OMElement elmVoronoiVertices = fac.createOMElement("VoronoiVertices", "http://www.dees.ufmg.br", null);
+					ListIterator<IPoint3d> cellVertices;
+					cellVertices = ((NodalIntegrationCell) elm).getListOfBoundariesVertices().listIterator();
+					int j = 0;
+					while (cellVertices.hasNext()) {
+						OMElement elmVoronoiVertice = fac.createOMElement("VoronoiVertice", "http://www.dees.ufmg.br", null);
+						++j;
+						elmVoronoiVertice.addAttribute("label", elm.getLabel() + "_" + String.valueOf(j), null);
+						IPoint3d vertice = cellVertices.next();
+						OMElement verticesCoords = fac.createOMElement("VCoord", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getX()))));
+						verticesCoords.addChild(fac.createOMText(" "));
+						verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getY()))));
+						verticesCoords.addChild(fac.createOMText(" "));
+						verticesCoords.addChild(fac.createOMText(String.valueOf(fmt.format(vertice.getZ()))));
+						elmVoronoiVertice.addChild(verticesCoords);
 
-				//if (cellVertices.hasNext()) {
-				//	elmVoronoiVertices.addChild(fac.createOMText(" "));
-				//}
-				//elmVoronoiVertices.addChild(elmVoronoiVertice);
-				//}
-				//elmElement.addChild(elmVoronoiVertices);
+						if (cellVertices.hasNext()) {
+							elmVoronoiVertices.addChild(fac.createOMText(" "));
+						}
+						elmVoronoiVertices.addChild(elmVoronoiVertice);
+					}
+					elmElement.addChild(elmVoronoiVertices);
+				}
 
 				if (!(model.getIntegrationScheme().equals(Model.SCNI))) {
 					//Creatin element "MyProblemDrive"

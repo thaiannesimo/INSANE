@@ -200,6 +200,7 @@
                 		<xs:element minOccurs="0" ref="EnrichmentList"/>
                 		<xs:element minOccurs="0" ref="PenaltyParameter"/>
                 		<xs:element minOccurs="0" ref="IntegrationScheme"/>
+				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
 		        	<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
                 		<xs:element minOccurs="0" ref="KappaParameter"/>
                			<xs:element minOccurs="0" ref="NodeList"/>
@@ -260,6 +261,10 @@
 <!-- XML Schema for INTEGRATION_SCHEME -->
 
 	<xs:element name="IntegrationScheme" type="xs:string"/>
+
+<!-- XML Schema for VORONOI_CELL_POST_PROCESSOR -->
+
+	<xs:element name="VoronoiCellPostProcessor" type="xs:boolean"/>
 
 <!-- XML Schema for CONSTRAINT_IMPOSITION_METHOD -->
 

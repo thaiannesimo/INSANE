@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -38,6 +39,7 @@ import org.apache.axiom.om.OMElement;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -63,13 +65,22 @@ public class FillHEDSFromNodesData {
 			// Read "<NodesList ...>"
 			OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
 			fillFEMNodesListFromFile(heModel, verticesMap, nodesListElement, ns);
+
+			if (modelElement.getFirstChildWithName(new QName(ns, "IntegrationScheme")) != null) {
+				if (modelElement.getFirstChildWithName(new QName(ns, "IntegrationScheme")).getText().equals(Model.SCNI)) {
+					// Read "<voronoiVerticesList ...>"
+					OMElement cellsList = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
+					fillVoronoiVerticesListFromFile(heModel, verticesMap, cellsList, ns);
+				}
+			}
+
 		} else {
 			// Read "<NodesList ...>"
 			OMElement bemNodesListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
 			fillBemNodesListFromFile(heModel, verticesMap, bemNodesListElement, ns);
 		}
 	}
-	
+
 	/**
 	 * This method fill the nodes list.
 	 * 
@@ -232,6 +243,20 @@ public class FillHEDSFromNodesData {
 										vertex.setValue(key, Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Displacements ...>"
+
+								//Tentativa de ler valores nodais para o método sem malha com integração nodal SCNI.  Código incompleto.
+								// Read "<Strain ...>"
+								//xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getMPInternalVariableLabel()));
+								//if (!(xmlElement == null)) {
+								//text = xmlElement.getText().trim();
+								//StringTokenizer stk = new StringTokenizer(text, " ");
+								//int cont = stk.countTokens();
+								//for (int i = 0; i < cont; i++) {
+
+								//String key = prbDriver.getMPInternalVariableLabel() + "-" + dofLabels.getStringPointValue(i);
+								//vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+								//}
+								//} // end of Read "<Strain ...>"
 
 								// Read "<Velocities ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
@@ -495,6 +520,156 @@ public class FillHEDSFromNodesData {
 			System.out.println("Error fill node list");
 		}
 
+	}
+
+	/**
+	 * This method fill the Voronoi Vertices list.
+	 * 
+	 * @throws Exception The exception.
+	 * @param cellsList tag.
+	 * @param ns namespace.
+	 * @param heModel data structure.
+	 * @param verticesMap auxiliar map.
+	 */
+	/**
+	@SuppressWarnings("unchecked")
+	public static void fillVoronoiVerticesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement cellsList, String ns) throws Exception {
+		LinkedList<Vertex> vertices = heModel.getVerticesList();
+		Vertex vertex;
+		IPoint3d coord;
+
+		try {
+			Iterator<OMElement> cellsListIter = cellsList.getChildElements();
+			while (cellsListIter.hasNext()) {
+				OMElement cellIter = cellsListIter.next();
+				OMElement voronoiVerticesList = cellIter.getFirstChildWithName(new QName(ns, "VoronoiVertices"));
+				String text;
+				OMElement xmlElement;
+				// Read "<VoronoiVerticesList ...>"
+				if (!(voronoiVerticesList == null)) {
+					Iterator<OMElement> verticeListIter = voronoiVerticesList.getChildElements();
+					while (verticeListIter.hasNext()) {
+						OMElement vertice = (OMElement) verticeListIter.next();
+						// read each voronoi vertice
+						if (!(vertice == null)) {
+							vertex = new Vertex();
+							vertex.setId(vertice.getAttributeValue(new QName(null, "label")).trim());
+							// Read "<Coord ...>"
+							xmlElement = vertice.getFirstChildWithName(new QName(ns, "VCoord"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								vertex.setCoords(coord);
+							} // end of Read "<Coord ...>"
+							verticesMap.put(vertex.getId(), vertex);
+							vertices.add(vertex);
+						} // end of each node
+					} // end of node list
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Voronoi vertices list");
+		}
+	}
+	 **/
+
+	/**
+	 * This method fill the Voronoi Vertices list.
+	 * 
+	 * @throws Exception The exception.
+	 * @param cellsList tag.
+	 * @param ns namespace.
+	 * @param heModel data structure.
+	 * @param verticesMap auxiliar map.
+	 */
+	@SuppressWarnings("unchecked")
+	public static void fillVoronoiVerticesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement cellsList, String ns) throws Exception {
+		LinkedList<Vertex> vertices = heModel.getVerticesList();
+		Vertex vertex;
+		Vertex vertex1;
+		IPoint3d coord;
+		ArrayList<String> incidence;
+		OMElement xmlIncidence;
+		String nodeLabel = "";
+
+		try {
+			Iterator<OMElement> cellsListIter = cellsList.getChildElements();
+			while (cellsListIter.hasNext()) {
+				OMElement cellIter = cellsListIter.next();
+
+				incidence = new ArrayList<String>();
+				xmlIncidence = cellIter.getFirstChildWithName(new QName(ns, "Incidence"));
+				if (!(xmlIncidence == null)) {
+					nodeLabel = xmlIncidence.getText().trim();
+					StringTokenizer stk = new StringTokenizer(nodeLabel, " \t\n\r");
+					while (stk.hasMoreTokens()) {
+						incidence.add(stk.nextToken().trim());
+					}
+				}	
+
+				OMElement voronoiVerticesList = cellIter.getFirstChildWithName(new QName(ns, "VoronoiVertices"));
+				String text;
+				OMElement xmlElement;
+				// Read "<VoronoiVerticesList ...>"
+				if (!(voronoiVerticesList == null)) {
+					Iterator<OMElement> verticeListIter = voronoiVerticesList.getChildElements();
+					while (verticeListIter.hasNext()) {
+						OMElement vertice = (OMElement) verticeListIter.next();
+						// read each voronoi vertice
+						if (!(vertice == null)) {
+
+							vertex1 = new Vertex();
+							vertex1 = verticesMap.get(nodeLabel);	
+
+							ArrayList<String> facesID = new ArrayList<String>();
+							for (int i = 0; i < vertex1.getFacesID().size(); ++i) {
+								facesID.add(vertex1.getFacesID().get(i));
+							}
+
+							ArrayList<String> keys = new ArrayList<String>();
+							for (int i = 0; i < vertex1.getKeys().size(); ++i) {
+								keys.add(vertex1.getKeys().get(i));
+							}
+
+							HashMap<String, Object> values = new HashMap<String, Object>();
+							for (int i = 0; i < vertex1.getValues().size(); ++i) {
+								values.put(keys.get(i), vertex1.getValue(keys.get(i)));
+							}
+
+							vertex = new Vertex();
+							vertex.setFacesID(facesID);
+							vertex.setKeys(keys);
+							vertex.setValues(values);
+
+							vertex.setId(vertice.getAttributeValue(new QName(null, "label")).trim());
+							// Read "<Coord ...>"
+							xmlElement = vertice.getFirstChildWithName(new QName(ns, "VCoord"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								vertex.setCoords(coord);
+							} // end of Read "<Coord ...>"
+							verticesMap.put(vertex.getId(), vertex);
+							vertices.add(vertex);
+						} // end of each node
+					} // end of node list
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Voronoi vertices list");
+		}
 	}
 
 }

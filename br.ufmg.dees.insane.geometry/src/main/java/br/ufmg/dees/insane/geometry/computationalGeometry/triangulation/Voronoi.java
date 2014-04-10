@@ -59,7 +59,7 @@ public class Voronoi extends Delaunay {
 	 * the nodes.
 	 * @param outerVertices The vertices which define the external limits of the domain.  
 	 * Must be in counterclockwise direction.  The last and first item must not be the same.  
-	 * The outerVertices must be inside vertices.  
+	 * The outerVertices must be contained in vertices.  
 	 */
 	public Voronoi(LinkedList<Vertex> vertices, List<Vertex> outerVertices) {
 		super(vertices);
@@ -99,12 +99,16 @@ public class Voronoi extends Delaunay {
 		fillOuterEdges();
 		Vertex vertex;
 		List<Edge> outerEdges = new ArrayList<Edge>();
-		Iterator<Edge> outEdges = this.edges.iterator();
-		while (outEdges.hasNext()) {
-			Edge ed = outEdges.next();
-			if (ed.isOuterEdge()) {
-				outerEdges.add(ed);
+
+		for (int i = 0; i < this.outerVertices.size(); ++i) {
+			Vertex v1 = this.outerVertices.get(i);
+			Vertex v2;
+			if (i == this.outerVertices.size() - 1) {
+				v2 = this.outerVertices.get(0);
+			} else {
+				v2 = this.outerVertices.get(i + 1);
 			}
+			outerEdges.add(new Edge(v1, v2));
 		}
 
 		for (int i = 0; i < vertices.size(); i++) {
@@ -244,7 +248,7 @@ public class Voronoi extends Delaunay {
 					if (angleA > 0.5 * Math.PI || angleB > 0.5 * Math.PI || angleC > 0.5 * Math.PI) {
 						if (!voronoiVertices.isEmpty()) {
 							Vertex lastVertex = voronoiVertices.get(voronoiVertices.size() - 1);
-							if (!(lastVertex.getCoords().getX() == p2.getX() && lastVertex.getCoords().getY() == p2.getY())) {
+							if (!(Math.abs(lastVertex.getCoords().getX() - p2.getX()) <= tolerance && Math.abs(lastVertex.getCoords().getY() - p2.getY()) <= tolerance)) {
 								voronoiVertices.add(new Vertex("" + k, p2));
 								externalVertices.add(k);
 								k++;
@@ -257,7 +261,7 @@ public class Voronoi extends Delaunay {
 					} else {
 						if (!voronoiVertices.isEmpty()) {
 							Vertex lastVertex = voronoiVertices.get(voronoiVertices.size() - 1);
-							if (!(lastVertex.getCoords().getX() == p2.getX() && lastVertex.getCoords().getY() == p2.getY())) {
+							if (!(Math.abs(lastVertex.getCoords().getX() - p2.getX()) <= tolerance && Math.abs(lastVertex.getCoords().getY() - p2.getY()) <= tolerance)) {
 								voronoiVertices.add(new Vertex("" + k, p2));
 								k++;
 							}
@@ -294,17 +298,15 @@ public class Voronoi extends Delaunay {
 					}
 				}
 
-				if (extern) {
+				if (extern && !(voronoiVertices.get(nVor).isInside(outerEdges))) {
+					extVertice = voronoiVertices.get(nVor);
 					if (nVor == 0) {
-						extVertice = voronoiVertices.get(nVor);
 						preVertice = voronoiVertices.get(voronoiVertices.size() - 1);
 						posVertice = voronoiVertices.get(nVor + 1);
 					} else if (nVor == voronoiVertices.size() - 1) {
-						extVertice = voronoiVertices.get(nVor);
 						preVertice = voronoiVertices.get(nVor - 1);
 						posVertice = voronoiVertices.get(0);
 					} else {
-						extVertice = voronoiVertices.get(nVor);
 						preVertice = voronoiVertices.get(nVor - 1);
 						posVertice = voronoiVertices.get(nVor + 1);
 					}
@@ -322,18 +324,19 @@ public class Voronoi extends Delaunay {
 						intersection1 = polSeg.intersection(vorSeg1);
 						intersection2 = polSeg.intersection(vorSeg2);
 						if (intersection1 != null) {
-							if (intersection1.getX() == preVertice.getCoords().getX() && intersection1.getY() == preVertice.getCoords().getY()) {
+							if (Math.abs(intersection1.getX() - preVertice.getCoords().getX()) <= tolerance && Math.abs(intersection1.getY() - preVertice.getCoords().getY()) <= tolerance) {
 								intersection1 = null;
 							}
 						}
 						if (intersection2 != null) {
-							if (intersection2.getX() == posVertice.getCoords().getX() && intersection2.getY() == posVertice.getCoords().getY()) {
+							if (Math.abs(intersection2.getX() - posVertice.getCoords().getX()) <= tolerance && Math.abs(intersection2.getY() - posVertice.getCoords().getY()) <= tolerance) {
 								intersection2 = null;
 							}
 						}
 
 						if (!(intersection1 == null)) {
 							intersections.add(new Vertex("", intersection1));
+
 						}
 						if (!(intersection2 == null)) {
 							intersections.add(new Vertex("", intersection2));
@@ -341,7 +344,8 @@ public class Voronoi extends Delaunay {
 					}
 
 					if (!intersections.isEmpty()) {
-						finalVoronoiVertices.addAll(intersections);
+						List<Vertex> interVertexes = reOrdenate(intersections, vorSeg1, vorSeg2);
+						finalVoronoiVertices.addAll(interVertexes);
 					} else {
 						boolean b = false;
 						for (int n = 0; n < externalVertices.size(); ++n) {
@@ -386,11 +390,67 @@ public class Voronoi extends Delaunay {
 	}
 
 	/**
+	 * This method avails if there are two or more intersection point at the same segment.
+	 * This is necessary because this must not happen.
+	 * If there is more than one point over the segment only the point which is nearest
+	 * of the external vertex is chosen.
+	 * @param intersections a list of the pre-calculated intersections points
+	 * @param seg1 the first segment, which one has the external vertex as second point
+	 * @param seg2 the second segment, which one has the external vertex as first point
+	 * @return a list of the corrected intersection vertexes
+	 */
+	private List<Vertex> reOrdenate(List<Vertex> intersections, Segment seg1, Segment seg2) {
+
+		double dist1 = -1.0;
+		double dist2 = -1.0;
+
+		Vertex interSeg1 = new Vertex();
+		Vertex interSeg2 = new Vertex();
+
+		for (int i = 0; i < intersections.size(); ++i) {
+
+			IPoint3d v = intersections.get(i).getCoords();
+
+			if (seg1.between(v)) {
+				double x1 = seg1.getSecondPoint().getX() - v.getX();
+				double y1 = seg1.getSecondPoint().getY() - v.getY();
+				double distSeg1 = Math.sqrt(x1 * x1 + y1 * y1);
+				if (dist1 == -1.0) {
+					dist1 = distSeg1;
+					interSeg1 = intersections.get(i);
+				} else if (distSeg1 < dist1) {
+					dist1 = distSeg1;
+					interSeg1 = intersections.get(i);
+				}
+			} else if (seg2.between(v)) {
+				double x2 = seg2.getFirstPoint().getX() - v.getX();
+				double y2 = seg2.getFirstPoint().getY() - v.getY();
+				double distSeg2 = Math.sqrt(x2 * x2 + y2 * y2);
+				if (dist2 == -1.0) {
+					dist2 = distSeg2;
+					interSeg2 = intersections.get(i);
+				} else if (distSeg2 < dist2) {
+					dist2 = distSeg2;
+					interSeg2 = intersections.get(i);
+
+				}
+			}
+		}
+
+		List<Vertex> inter = new ArrayList<Vertex>();
+		if (interSeg1.getCoords() != null) {
+			inter.add(interSeg1);
+		}
+		if (interSeg2.getCoords() != null) {
+			inter.add(interSeg2);
+		}
+		return inter;
+	}
+
+	/**
 	 * This method identify and puts a mark on the outer edges.
 	 */
 	private void fillOuterEdges() {
-
-		// Marcando as bordas que são externas.
 		for (int j = 0; j < outerVertices.size(); ++j) {
 			String p1, p2;
 			if (j + 1 < outerVertices.size()) {

@@ -35,6 +35,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
@@ -111,6 +112,13 @@ public class MfreeModel extends FemModel {
 	 */
 	public static final String NATURAL_BOUNDARIES = "NATURAL_BOUNDARIES";
 
+	/**
+	 * The tag that defines which elements list will be shown 
+	 * by the INSANE post processor.  False: it shows triangular
+	 * elements.  True: it shows the Voronoi cells.
+	 */
+	private boolean voronoiPostProcessor = false;
+	
 	/**
 	 * 
 	 * @return A list of inner boundaries.
@@ -707,6 +715,7 @@ public class MfreeModel extends FemModel {
 			boundaryCell.setMfreeShape(this.getMfreeShape());
 			boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 			boundaryCell.setListOfSegments(listOfSegments);
+			((BarCell) boundaryCell).preInitDegenerations();
 			boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));	
 			boundaryCell.init();
 		}
@@ -716,6 +725,7 @@ public class MfreeModel extends FemModel {
 			boundaryCell.setMfreeShape(this.getMfreeShape());
 			boundaryCell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 			boundaryCell.setListOfSegments(listOfSegments);
+			((BarCell) boundaryCell).preInitDegenerations();
 			boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));	
 			boundaryCell.init();
 		}
@@ -799,6 +809,23 @@ public class MfreeModel extends FemModel {
 	 */
 	public void setMfCrack(int crack) {
 		this.mfCrack = crack;
+	}
+
+	/**
+	 * The voronoi post processor to set.
+	 * @param b true to show voronoi cells.
+	 * False to show triangular elements.
+	 */
+	public void setVoronoiPostProcessor(boolean b) {
+		this.voronoiPostProcessor = b;
+	}
+
+	/**
+	 * @return true to show voronoi cells.
+	 * False to show triangular elements.
+	 */
+	public boolean getVoronoiPostProcessor() {
+		return voronoiPostProcessor;
 	}
 
 }

@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class Segment implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
+	private static final double tolerance = 0.000000000001;
 
 	/**
 	 * The first point of this segment.
@@ -493,7 +494,7 @@ public class Segment implements java.io.Serializable {
 	 * @return true if c is on ab.
 	 */
 	public boolean collinear(IPoint3d a, IPoint3d b, IPoint3d c) {
-		return this.area2(a, b, c) == 0;
+		return Math.abs(this.area2(a, b, c)) < tolerance;
 	}
 
 	/**

@@ -85,7 +85,8 @@ public class BarCell extends Bar {
 
 	/** {@inheritDoc} */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence();		
+		ArrayList<ElementNode> incidence = getIncidence();	
+		ArrayList<Degeneration> deg = this.getDegenerations();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); 											
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); 
 
@@ -93,6 +94,11 @@ public class BarCell extends Bar {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				if (node.isInside(incidence.get(i).getPoint())) {
+					sn.add(node);
+				}
+			}
+			for (int i = 0; i < deg.size(); i++) {
+				if (node.isInside(deg.get(i).getRepresentation().getCartesianCoords())) {
 					sn.add(node);
 				}
 			}
@@ -112,6 +118,7 @@ public class BarCell extends Bar {
 	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
 		ArrayList<ElementNode> incidence = getIncidence();
+		ArrayList<Degeneration> deg = this.getDegenerations();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator();
 
@@ -119,6 +126,24 @@ public class BarCell extends Bar {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				MfreeNode mfNode = new MfreeNode(incidence.get(i).getNode());
+				if (node.isInside(mfNode)) {
+					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
+					ListIterator<Segment> segments = listOfSegments.listIterator();
+					boolean intersects = false;
+					while (segments.hasNext() && !intersects) {
+						Segment seg = segments.next();
+						if (sAB.properIntersection(seg)) {
+							intersects = true;
+						}
+					}
+					if (!intersects) {
+						sn.add(node);
+					}
+				}
+			}
+			
+			for (int i = 0; i < deg.size(); i++) {
+				MfreeNode mfNode = new MfreeNode(deg.get(i).getRepresentation().getCartesianCoords());
 				if (node.isInside(mfNode)) {
 					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
 					ListIterator<Segment> segments = listOfSegments.listIterator();
@@ -149,6 +174,7 @@ public class BarCell extends Bar {
 	@Override
 	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
 		ArrayList<ElementNode> incidence = getIncidence();
+		ArrayList<Degeneration> deg = this.getDegenerations();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		Iterator<MfreeNode> nodes = domainNodes.iterator();
 
@@ -156,6 +182,13 @@ public class BarCell extends Bar {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				MfreeNode mfNode = new MfreeNode(incidence.get(i).getNode());
+				if (mfNode.isInside(node)) {
+					sn.add(node);
+				}
+			}
+			
+			for (int i = 0; i < deg.size(); i++) {
+				MfreeNode mfNode = new MfreeNode(deg.get(i).getRepresentation().getCartesianCoords());
 				if (mfNode.isInside(node)) {
 					sn.add(node);
 				}
@@ -437,6 +470,53 @@ public class BarCell extends Bar {
 	public void initDegenerations() {
 		MfreeShape mfShape = this.getMfreeShape();
 		int k = 1;
+		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
+			Degeneration deg = (this.getDegenerations().get(k - 1));
+			INaturalCoords nc = deg.getRepresentation().getNaturalcoords();
+			HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
+			meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
+			IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
+			ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
+			meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
+			meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
+			if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1))) {
+				meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+			} else {
+				meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
+			}
+			deg.setMeshFreeValues(meshFreeValues);
+			k++;
+		}
+		initNodalIntegrationWeight();
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void init() {
+		this.initDegenerations();
+		ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+		while (dgs.hasNext()) {
+			Degeneration dgn = dgs.next();
+			dgn.init();
+		}
+		this.setDOFLabels();
+		this.setElementGlobalIndexes();
+		this.setProblemDriver();
+	}
+	
+	/**
+	 * Pre Initializes the BarCell degenerations.  This method
+	 * is necessary because the way the domain support of a long
+	 * bar must be set, not by the nodes domain support, but by
+	 * the degenerations AND nodes domain supports.
+	 * Must be called before BarCell.init().
+	 */
+	public void preInitDegenerations() {
+		int dgNumber = this.getIntegrationOrder()[0];
+		for (int i = 1; i < dgNumber; i++) {
+			this.addDegeneration(this.getDegenerations().get(0));
+		}
+		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
 		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
 			Representation representation = new Representation();
@@ -446,25 +526,12 @@ public class BarCell extends Bar {
 			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
+			IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
 			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
 			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-
-			HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
-			meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
-			IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
-			ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
-
-			meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
-			meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
-			if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1))) {
-				meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
-			} else {
-				meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
-			}
-			(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
+			(this.getDegenerations().get(k - 1)).getRepresentation().setCartesianCoords(xq);
 			k++;
 		}
-		initNodalIntegrationWeight();
 	}
 
 	/**

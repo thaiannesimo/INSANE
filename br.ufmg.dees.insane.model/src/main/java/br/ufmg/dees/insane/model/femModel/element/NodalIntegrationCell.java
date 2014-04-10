@@ -275,7 +275,6 @@ public class NodalIntegrationCell extends ParametricElement {
 
 	/** {@inheritDoc} */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		//ArrayList<ElementNode> incidence = getIncidence();
 		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator();
@@ -301,7 +300,6 @@ public class NodalIntegrationCell extends ParametricElement {
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-		//ArrayList<ElementNode> incidence = getIncidence();
 		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();
 		ListIterator<MfreeNode> nodes = domainNodes.listIterator();
@@ -340,7 +338,6 @@ public class NodalIntegrationCell extends ParametricElement {
 	/** {@inheritDoc} */
 	@Override
 	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
-		//ArrayList<ElementNode> incidence = getIncidence();
 		List<Degeneration> incidence = this.getBoundariesIntegrationPoints();
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); 
 		Iterator<MfreeNode> nodes = domainNodes.iterator(); 
