@@ -127,7 +127,7 @@ public class BEMAnalysis implements Observer {
         
         //Nodes results prints:    
         if (solution instanceof StaticEquilibriumPath) {
-        	CompactOutput.writeNodalResults(model, solution, subPath, ((StaticEquilibriumPath) solution).getCurrentStep());
+        	CompactOutput.writeNodalResults(model, solution, subPath, ((StaticEquilibriumPath) solution).getCurrentStep(), ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
         }
 
 	}

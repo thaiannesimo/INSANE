@@ -61,9 +61,9 @@ public class FEM_PerfuratedStrip4  extends FEMModelInstance {
 
 	// ----------------------------------------------
 
-	private static Double halfbase = 9.0 * a;
-	private static Double halfheight = 20.0 * a;
-	private static Double radius = 4.0 * a;
+	private static Double halfbase = 10.0 * a;
+	private static Double halfheight = 18.0 * a;
+	private static Double radius = 5.0 * a;
 
 	// ----------------------------------------------
 

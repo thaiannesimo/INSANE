@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMise
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -380,7 +381,7 @@ public class CompactOutput {
 	 * @param solution A Solution.
 	 * @param path A String.
 	 * @param currentStep A int.*/
-	public static void writeNodalResults(BemModel model, Solution solution, String path, int currentStep) {
+	public static void writeNodalResults(BemModel model, Solution solution, String path, int currentStep, double loadFactorTotal) {
 
 		ListIterator<Node> list = model.getNodesList().listIterator();
 		while (list.hasNext()) {
@@ -390,6 +391,7 @@ public class CompactOutput {
 			String stateVar = "";
 			String ivar = "";
 			String divar = "";
+			String aux = "";
 
 			for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
 				stateVar += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
@@ -412,7 +414,7 @@ public class CompactOutput {
 				}
 
 			}
-
+			
 			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
 
 				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
@@ -430,6 +432,12 @@ public class CompactOutput {
 				}
 
 			}
+			
+
+			
+			if(n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES)) {				
+				aux += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables().get(SLFEPCMVonMises.INTERNAL_VARIABLES)).getElement(0) + "\t";
+			}
 
 			try {
 
@@ -443,7 +451,7 @@ public class CompactOutput {
 					FileWriter fstream = new FileWriter(file);
 					BufferedWriter out = new BufferedWriter(fstream);
 					out.write("NODE: " + n.getLabel() + "\n\n");
-					out.write("Step - State Variables - Internal Variables - Dual Internal Variables" + "\n\n");
+					out.write("Step" + "\t" + "Load Factor" + "\t" + "State Variables" + "\t" + "Internal Variables" + "\t" + "Dual Internal Variables" + "\t" + "aux" + "\n\n");
 					out.close();
 
 				}
@@ -451,7 +459,7 @@ public class CompactOutput {
 				FileWriter fstream = new FileWriter(file, true);
 				BufferedWriter out = new BufferedWriter(fstream);
 
-				String s = currentStep + "\t" + stateVar + ivar + divar;
+				String s = currentStep + "\t" + loadFactorTotal + "\t" + stateVar + ivar + divar + aux;
 
 				out.write(s + "\n");
 

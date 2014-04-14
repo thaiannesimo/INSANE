@@ -132,8 +132,6 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	@Override
 	public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
-		// ------------------------------------
-
 		if (halfheight > halfbase && numberElementsSemiCircle >= 2 && numberElementsSemiCircle % 2 == 0) {
 
 			IPoint3d center = new IPoint3d(0.0, 0.0);

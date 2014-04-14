@@ -91,6 +91,10 @@ public abstract class FEMModelInstance {
 		setUpLoadings(femMesh);
 
 		// ---------------------------------------------------------------
+		
+		setDifferentMaterial(model);
+		
+		// ---------------------------------------------------------------
 
 		if (!Solver.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) { setIterativeStrategy(solution); }
 
@@ -113,6 +117,10 @@ public abstract class FEMModelInstance {
 	/**@param model A BemModel.
 	 * @return A boolean. */
 	public abstract boolean setUpMaterialParameters(Model model);
+	
+	/**@param model A Model.*/
+	public void setDifferentMaterial(Model model) {
+	}
 
 	/**@param model A BemModel.
 	 * @param femMesh An ArrayList<FemMesh>.

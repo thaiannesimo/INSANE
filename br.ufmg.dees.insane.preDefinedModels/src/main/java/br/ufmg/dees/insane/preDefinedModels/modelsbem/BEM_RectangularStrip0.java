@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -60,6 +61,7 @@ import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.preDefinedModels.meshing.StrayNodes;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -76,14 +78,14 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 	// ----------------------------------------------
 
-	private static Double length = 6.0 * a;
+	private static Double length = 12.0 * a;
 	private static Double height = 1.0 * a;
 
 	private static Double q = 1.0;
 
 	// ----------------------------------------------
 
-	private static int nunFactorlessElementsL = 6;
+	private static int nunFactorlessElementsL = 4;
 	private static int nunFactorlessElementsH = 1;
 
 	// ----------------------------------------------
@@ -200,8 +202,8 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TT, new IPoint3d(0.0, 0.0));
-		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FT, new IPoint3d(length, 0.0));
+		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TF, new IPoint3d(0.0, 0.0));
+		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(length, 0.0));
 		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(length, height));
 		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TF, new IPoint3d(0.0, height));
 
@@ -213,7 +215,7 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
 		edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_TF, d, a, nunFactorlessElementsH, Shapes.LINEAR));
-		edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FT, a, b, nunFactorlessElementsL, Shapes.LINEAR));
+		edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR));
 		edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR));
 		edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FF, c, d, nunFactorlessElementsL, Shapes.LINEAR));
 
@@ -243,8 +245,8 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-		//double[] dDisp1 = new double[] {2.0, 0.0};
-		//Loadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+//		double[] dDisp1 = new double[] {6.0, 0.0};
+//		BEMLoadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 
@@ -376,22 +378,19 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 		@Override
 		public void setDifferentMaterialOnNodesDgn(BemModel model) {
 			
-			double dx = 0.167;
-			double dy = 0.51;
+			double dx = 0.0626;
 			
 			double xi = (length / 2.0) - (length * dx);
 			double xf = (length / 2.0) + (length * dx);
-			
-			double yf = height * dy;
-		
+
 			ListIterator<Node> nodesList = model.getNodesList().listIterator();
 			while (nodesList.hasNext()) {
 	
 				BemNode node = (BemNode) nodesList.next();
 		
-				if (node.getPoint().getX() > xi && node.getPoint().getX() < xf && node.getPoint().getY() < yf) {
+				if (node.getPoint().getX() > xi && node.getPoint().getX() < xf) {
 	
-					if(model.getMaterialsList().get(1) != null) {
+					if (model.getMaterialsList().get(1) != null) {
 	
 						AnalysisModel am = model.getGlobalAnalysisModel();
 						Material mat = model.getMaterialsList().get(1);
@@ -452,6 +451,17 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 		}
 
 		return false;
+	}
+	
+	@Override
+	public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
+
+		BemMesh meshI = bemMesh.get(0);
+		BemModel model = meshI.getModel();
+
+		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, height / 2), Mesh.BPV_TT);
+		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(length, height / 2), Mesh.BPV_FT);
+
 	}
 
 }
