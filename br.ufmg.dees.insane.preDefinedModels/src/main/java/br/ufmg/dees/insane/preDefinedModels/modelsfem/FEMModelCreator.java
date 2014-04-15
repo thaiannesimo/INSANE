@@ -52,8 +52,8 @@ public class FEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.FEM_THREE_POINT_BENDING_2)) { mI = new FEM_ThreePointBending2(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_FOUR_POINT_BENDING_TYPE1)) { mI = new FEM_FourPointBendingType1(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) { mI = new FEM_TensionTestSpecimen4(); }
-		if (Solver.getProblem().equals(ModelSelector.FEM_DANIFIED_BEAM)) { mI = new FEM_DanifiedBeam(); }
-		if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_0)) { mI = new FEM_RectangularStrip0(); }
+		//if (Solver.getProblem().equals(ModelSelector.FEM_DANIFIED_BEAM)) { mI = new FEM_DanifiedBeam(); }
+		//if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_0)) { mI = new FEM_RectangularStrip0(); }
 
 		// ----------------------------------------------------------------
 

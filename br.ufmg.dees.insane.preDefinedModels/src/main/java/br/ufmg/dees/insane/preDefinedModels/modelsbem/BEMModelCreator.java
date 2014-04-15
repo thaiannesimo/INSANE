@@ -74,7 +74,7 @@ public class BEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.BEM_MODELVI)) { mI = new BEM_ModelVI(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_MODELIX)) { mI = new BEM_ModelIX(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) { mI = new BEM_TensionTestSpecimen4(); }
-		if (Solver.getProblem().equals(ModelSelector.BEM_DANIFIED_BEAM)) { mI = new BEM_DanifiedBeam(); }
+		//if (Solver.getProblem().equals(ModelSelector.BEM_DANIFIED_BEAM)) { mI = new BEM_DanifiedBeam(); }
 
 
 		// ----------------------------------------------------------------

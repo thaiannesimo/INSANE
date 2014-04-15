@@ -26,13 +26,11 @@
 
 package br.ufmg.dees.insane.preDefinedModels.meshingfem;
 
-
 import java.util.ArrayList;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -149,7 +147,7 @@ public abstract class FemMesh {
 		if (d1 + d2 == d) { return true; }
 		return false;
 	}
-	
+
 	/** @param node A Node
 	 * @return The elements which share the given node. */
 	public static ArrayList<Element> getNodeElements(Model model, Node node) {
@@ -158,13 +156,13 @@ public abstract class FemMesh {
 
 		for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
 			Element e = el.next();
-			
+
 			for (int i = 0; i < e.getIncidence().size(); i++) {
-				
+
 				if (e.getIncidence().get(i).getNode().equals(node)) {
 					ne.add(e);
 				}
-				
+
 			}
 
 		}

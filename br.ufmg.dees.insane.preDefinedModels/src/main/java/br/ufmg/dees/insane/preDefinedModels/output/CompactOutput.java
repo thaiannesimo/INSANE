@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.preDefinedModels.output;
 
-
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -43,7 +42,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMise
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -414,7 +412,7 @@ public class CompactOutput {
 				}
 
 			}
-			
+
 			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
 
 				if (n.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR) instanceof IVector) {
@@ -432,10 +430,10 @@ public class CompactOutput {
 				}
 
 			}
-			
 
-			
-			if(n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES)) {				
+
+
+			if(n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES)) {
 				aux += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables().get(SLFEPCMVonMises.INTERNAL_VARIABLES)).getElement(0) + "\t";
 			}
 

@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
-
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -42,7 +41,6 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -61,7 +59,6 @@ import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.preDefinedModels.meshing.StrayNodes;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
-import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -142,26 +139,26 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 			return true;
 
 		}
-		
+
 		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw1 = new DamageLawExponential();
 			dLaw1.setKappa(0.00011);
 			dLaw1.setAlpha(0.99);
 			dLaw1.setBetha(1500.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(0)).setDamageLaw(dLaw1);
-			
+
 			model.getMaterialsList().get(1).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(1).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw2 = new DamageLawExponential();
 			dLaw2.setKappa(0.00008);
 			dLaw2.setAlpha(0.99);
 			dLaw2.setBetha(1500.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(1)).setDamageLaw(dLaw2);
-			
+
 			return true;
 		}
 
@@ -231,7 +228,7 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		 ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// -----------------------------------------------------------------------------------
 
@@ -245,13 +242,13 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 		// -----------------------------------------------------------------------------------
 
-//		double[] dDisp1 = new double[] {6.0, 0.0};
-//		BEMLoadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		//		double[] dDisp1 = new double[] {6.0, 0.0};
+		//		BEMLoadings.dDisp(dDisp1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 
-//		double [] qLoad = new double[] { q, 2*q, 0.0};
-//		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+		//		double [] qLoad = new double[] { q, 2*q, 0.0};
+		//		BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
 		// -----------------------------------------------------------------------------------
 
@@ -375,44 +372,44 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 	}
 
-		@Override
-		public void setDifferentMaterialOnNodesDgn(BemModel model) {
-			
-			double dx = 0.0626;
-			
-			double xi = (length / 2.0) - (length * dx);
-			double xf = (length / 2.0) + (length * dx);
+	@Override
+	public void setDifferentMaterialOnNodesDgn(BemModel model) {
 
-			ListIterator<Node> nodesList = model.getNodesList().listIterator();
-			while (nodesList.hasNext()) {
-	
-				BemNode node = (BemNode) nodesList.next();
-		
-				if (node.getPoint().getX() > xi && node.getPoint().getX() < xf) {
-	
-					if (model.getMaterialsList().get(1) != null) {
-	
-						AnalysisModel am = model.getGlobalAnalysisModel();
-						Material mat = model.getMaterialsList().get(1);
-	
-						PrescribedDegeneration dgn = new PrescribedDegeneration();
-						dgn.setOriginalLabel("PrescribedDegeneration");
-						dgn.setMaterial(mat);
-						Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
-						rep.init();
-						rep.setCartesianCoords(node.getPoint());
-						rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
-						dgn.setRepresentation(rep);
-	
-						node.setDgn(dgn);
-						
-					}
-		
+		double dx = 0.0626;
+
+		double xi = (length / 2.0) - (length * dx);
+		double xf = (length / 2.0) + (length * dx);
+
+		ListIterator<Node> nodesList = model.getNodesList().listIterator();
+		while (nodesList.hasNext()) {
+
+			BemNode node = (BemNode) nodesList.next();
+
+			if (node.getPoint().getX() > xi && node.getPoint().getX() < xf) {
+
+				if (model.getMaterialsList().get(1) != null) {
+
+					AnalysisModel am = model.getGlobalAnalysisModel();
+					Material mat = model.getMaterialsList().get(1);
+
+					PrescribedDegeneration dgn = new PrescribedDegeneration();
+					dgn.setOriginalLabel("PrescribedDegeneration");
+					dgn.setMaterial(mat);
+					Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+					rep.init();
+					rep.setCartesianCoords(node.getPoint());
+					rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+					dgn.setRepresentation(rep);
+
+					node.setDgn(dgn);
+
 				}
-		
+
 			}
-	
+
 		}
+
+	}
 
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
@@ -452,7 +449,7 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 
 		return false;
 	}
-	
+
 	@Override
 	public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
 
