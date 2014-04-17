@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */
-public class FEM_DanifiedBeam  extends FEMModelInstance {
+public class FEM_DamagedBeam  extends FEMModelInstance {
 
 	private static double dE = 20000.0;
 	private static double dNu = 0.2;

@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
@@ -46,10 +45,8 @@ import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryLine;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.preDefinedModels.loadings.FEMLoadings;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
-import br.ufmg.dees.insane.preDefinedModels.meshing.LineMeshing;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
-import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh2D;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
@@ -104,26 +101,26 @@ public class FEM_RectangularStrip0 extends FEMModelInstance {
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			return true;
 		}
-		
+
 		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw1 = new DamageLawExponential();
 			dLaw1.setKappa(0.00011);
 			dLaw1.setAlpha(0.99);
 			dLaw1.setBetha(1500.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(0)).setDamageLaw(dLaw1);
-			
+
 			model.getMaterialsList().get(1).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(1).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw2 = new DamageLawExponential();
 			dLaw2.setKappa(0.00008);
 			dLaw2.setAlpha(0.99);
 			dLaw2.setBetha(1500.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(1)).setDamageLaw(dLaw2);
-			
+
 			return true;
 		}
 
@@ -147,7 +144,7 @@ public class FEM_RectangularStrip0 extends FEMModelInstance {
 		cornersGeometryI.add(d);
 
 		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-		
+
 		GeometryEdge edgeA = new GeometryLine("A", Mesh.BPV_TF, d, a, nunFactorlessElementsH, Shapes.LINEAR);
 		GeometryEdge edgeB = new GeometryLine("B", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR);
 		GeometryEdge edgeC = new GeometryLine("C", Mesh.BPV_FF, b, c, nunFactorlessElementsH, Shapes.LINEAR);
@@ -184,44 +181,44 @@ public class FEM_RectangularStrip0 extends FEMModelInstance {
 
 	}
 
-	
+
 	@Override
 	public void setDifferentMaterial(Model model) {
-		
+
 		double dx = 0.0323;
-		
+
 		double xi = (length / 2.0) - (length * dx);
 		double xf = (length / 2.0) + (length * dx);
-	
+
 		ListIterator<Node> nodesList = model.getNodesList().listIterator();
 		while (nodesList.hasNext()) {
 
 			Node node = nodesList.next();
-			
+
 			if (node.getPoint().getX() > xi && node.getPoint().getX() < xf) {
-			
+
 				ArrayList<Element> ne = FemMesh.getNodeElements(model, node);
-			
+
 				for (Element e : ne) {
 
-				if (model.getMaterialsList().get(1) != null) {
+					if (model.getMaterialsList().get(1) != null) {
 
-					PrescribedDegeneration dgn = new PrescribedDegeneration();
-					dgn.setOriginalLabel("PrescribedDegeneration");
-					dgn.setMaterial(model.getMaterialsList().get(1));
-					e.getDegenerations().clear();
-					e.addDegeneration(dgn);
-					
+						PrescribedDegeneration dgn = new PrescribedDegeneration();
+						dgn.setOriginalLabel("PrescribedDegeneration");
+						dgn.setMaterial(model.getMaterialsList().get(1));
+						e.getDegenerations().clear();
+						e.addDegeneration(dgn);
+
+					}
+
 				}
-	
+
 			}
-			
-			}
-	
+
 		}
 
 	}
-	
+
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
@@ -235,7 +232,7 @@ public class FEM_RectangularStrip0 extends FEMModelInstance {
 
 		return false;
 	}
-	
+
 	@Override
 	public void setParticularBoundaryConditions(ArrayList<FemMesh> femMesh) {
 

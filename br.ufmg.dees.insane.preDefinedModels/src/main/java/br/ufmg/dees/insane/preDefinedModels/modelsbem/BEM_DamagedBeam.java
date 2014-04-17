@@ -28,20 +28,14 @@ package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
@@ -62,7 +56,7 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */
-public class BEM_DanifiedBeam  extends BEMModelInstance {
+public class BEM_DamagedBeam  extends BEMModelInstance {
 
 	private static double dE = 20000.0;
 	private static double dNu = 0.2;
@@ -111,26 +105,26 @@ public class BEM_DanifiedBeam  extends BEMModelInstance {
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
 			return true;
 		}
-		
+
 		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
 			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw1 = new DamageLawExponential();
 			dLaw1.setKappa(0.0001);
 			dLaw1.setAlpha(1.0);
 			dLaw1.setBetha(1790.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(0)).setDamageLaw(dLaw1);
-			
+
 			model.getMaterialsList().get(1).setMaterialValues(Material.ELASTICITY, dE);
 			model.getMaterialsList().get(1).setMaterialValues(Material.POISSON, dNu);
-			
+
 			DamageLawExponential dLaw2 = new DamageLawExponential();
 			dLaw2.setKappa(0.00008);
 			dLaw2.setAlpha(1.0);
 			dLaw2.setBetha(1790.0);
 			((MazarsLemaitreMaterial) model.getMaterialsList().get(1)).setDamageLaw(dLaw2);
-			
+
 			return true;
 		}
 
@@ -174,7 +168,7 @@ public class BEM_DanifiedBeam  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		 ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// -----------------------------------------------------------------------------------
 
@@ -210,17 +204,17 @@ public class BEM_DanifiedBeam  extends BEMModelInstance {
 		// ------------------------------------
 
 	}
-	
-//	@Override
-//	public void setParticularBoundaryConditions(ArrayList<BemMesh> boundaryMesh) {
-//
-//		BemMesh boundaryI = boundaryMesh.get(0);
-//		BemModel model = boundaryI.getModel();
-//
-//		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(length, 0.5 * height), Mesh.BPV_TT);
-//		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * height), Mesh.BPV_FT);
-//
-//	}
+
+	//	@Override
+	//	public void setParticularBoundaryConditions(ArrayList<BemMesh> boundaryMesh) {
+	//
+	//		BemMesh boundaryI = boundaryMesh.get(0);
+	//		BemModel model = boundaryI.getModel();
+	//
+	//		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(length, 0.5 * height), Mesh.BPV_TT);
+	//		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0, 0.5 * height), Mesh.BPV_FT);
+	//
+	//	}
 
 	@Override
 	public void setUpInternalControlNodesForTests(BemModel model) {
@@ -257,47 +251,47 @@ public class BEM_DanifiedBeam  extends BEMModelInstance {
 
 	}
 
-//		@Override
-//		public void setDifferentMaterialOnNodesDgn(BemModel model) {
-//			
-//			double dx = 0.08334;
-//			
-//			double xi = (length / 2.0) - (length * dx);
-//			double xf = (length / 2.0) + (length * dx);
-//			
-//			double yi = -1.00000 * height;
-//			double yf = +0.50001 * height;
-//		
-//			ListIterator<Node> nodesList = model.getNodesList().listIterator();
-//			while (nodesList.hasNext()) {
-//	
-//				BemNode node = (BemNode) nodesList.next();
-//		
-//				if (node.getPoint().getX() > xi && node.getPoint().getX() < xf && node.getPoint().getY() > yi && node.getPoint().getY() < yf) {
-//	
-//					if (model.getMaterialsList().get(1) != null) {
-//	
-//						AnalysisModel am = model.getGlobalAnalysisModel();
-//						Material mat = model.getMaterialsList().get(1);
-//	
-//						PrescribedDegeneration dgn = new PrescribedDegeneration();
-//						dgn.setOriginalLabel("PrescribedDegeneration");
-//						dgn.setMaterial(mat);
-//						Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
-//						rep.init();
-//						rep.setCartesianCoords(node.getPoint());
-//						rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
-//						dgn.setRepresentation(rep);
-//	
-//						node.setDgn(dgn);
-//						
-//					}
-//		
-//				}
-//		
-//			}
-//	
-//		}
+	//		@Override
+	//		public void setDifferentMaterialOnNodesDgn(BemModel model) {
+	//
+	//			double dx = 0.08334;
+	//
+	//			double xi = (length / 2.0) - (length * dx);
+	//			double xf = (length / 2.0) + (length * dx);
+	//
+	//			double yi = -1.00000 * height;
+	//			double yf = +0.50001 * height;
+	//
+	//			ListIterator<Node> nodesList = model.getNodesList().listIterator();
+	//			while (nodesList.hasNext()) {
+	//
+	//				BemNode node = (BemNode) nodesList.next();
+	//
+	//				if (node.getPoint().getX() > xi && node.getPoint().getX() < xf && node.getPoint().getY() > yi && node.getPoint().getY() < yf) {
+	//
+	//					if (model.getMaterialsList().get(1) != null) {
+	//
+	//						AnalysisModel am = model.getGlobalAnalysisModel();
+	//						Material mat = model.getMaterialsList().get(1);
+	//
+	//						PrescribedDegeneration dgn = new PrescribedDegeneration();
+	//						dgn.setOriginalLabel("PrescribedDegeneration");
+	//						dgn.setMaterial(mat);
+	//						Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+	//						rep.init();
+	//						rep.setCartesianCoords(node.getPoint());
+	//						rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+	//						dgn.setRepresentation(rep);
+	//
+	//						node.setDgn(dgn);
+	//
+	//					}
+	//
+	//				}
+	//
+	//			}
+	//
+	//		}
 
 	@Override
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
@@ -309,33 +303,33 @@ public class BEM_DanifiedBeam  extends BEMModelInstance {
 			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 			return true;
 		}
-		
-//		THE NEXT CONTROL METHODS NEED REVISION:
 
-//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
-//			double strainTotalFactor = 0.001;
-//			String nodeControl = "8E16";
-//			IVector mC = new IVector(3);
-//			mC.setElement(0, 1.0);
-//			IterativeStrategySelector.setUpStrainControlIterativeStrategy(strainTotalFactor, nodeControl, mC, solution);
-//			return true;
-//		}
-//
-//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL)) {
-//			double loadFactor = 19.1; //19.13425
-//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
-//			return true;
-//		}
-//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
-//			double loadFactor = 0.0217;
-//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
-//			return true;
-//		}
-//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
-//			double loadFactor = 0.0188;
-//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
-//			return true;
-//		}
+		//		THE NEXT CONTROL METHODS NEED REVISION:
+
+		//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
+		//			double strainTotalFactor = 0.001;
+		//			String nodeControl = "8E16";
+		//			IVector mC = new IVector(3);
+		//			mC.setElement(0, 1.0);
+		//			IterativeStrategySelector.setUpStrainControlIterativeStrategy(strainTotalFactor, nodeControl, mC, solution);
+		//			return true;
+		//		}
+		//
+		//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_GENERALIZED_CONTROL)) {
+		//			double loadFactor = 19.1; //19.13425
+		//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+		//			return true;
+		//		}
+		//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
+		//			double loadFactor = 0.0217;
+		//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+		//			return true;
+		//		}
+		//		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+		//			double loadFactor = 0.0188;
+		//			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+		//			return true;
+		//		}
 
 		return false;
 	}
