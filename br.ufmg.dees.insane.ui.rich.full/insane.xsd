@@ -7,7 +7,6 @@
             	<xs:element minOccurs="1" ref="Solution"/>
             	<xs:element minOccurs="1" ref="Model"/>
             	<xs:element minOccurs="0" ref="LoadingList"/>
-            	<xs:element minOccurs="0" ref="DomainLimitsList"/>
             	<xs:element minOccurs="0" ref="RestraintsList"/>
             	<xs:element minOccurs="0" ref="ScalarFunctions"/>
             	<xs:element minOccurs="0" ref="LoadCombinations"/>
@@ -201,7 +200,9 @@
                 		<xs:element minOccurs="0" ref="PenaltyParameter"/>
                 		<xs:element minOccurs="0" ref="IntegrationScheme"/>
 				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
+				<xs:element minOccurs="0" ref="AutomaticNodalDistribution"/>
 		        	<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
+				<xs:element minOccurs="0" ref="DomainLimitsCoords"/>
                 		<xs:element minOccurs="0" ref="KappaParameter"/>
                			<xs:element minOccurs="0" ref="NodeList"/>
   			        <xs:element minOccurs="0" ref="ElementList"/>
@@ -213,11 +214,9 @@
                 		<xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
                 		<xs:element minOccurs="0" ref="CrackPropagation"/>
                 		<xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
-				<!-- Meshfree begin -->
                 		<xs:element minOccurs="0" ref="MfreeNodeList"/>
                 		<xs:element minOccurs="0" ref="InfluenceDomainList"/>
                 		<xs:element minOccurs="0" ref="MeshFree"/>
-				<!-- Meshfree end -->
 				<!-- BEM begin -->
                 		<xs:element minOccurs="0" ref="BemNodeList"/>
 				<!-- BEM end -->
@@ -225,6 +224,36 @@
             		<xs:attribute name="class" type="xs:NCName" use="required"/>
         	</xs:complexType>
 	</xs:element>
+
+
+<!-- XML Schema for AUTOMATIC_NODAL_DISTRIBUTION -->
+	
+	<xs:element name="AutomaticNodalDistribution">
+    		<xs:complexType>
+        		<xs:sequence>
+            			<xs:element maxOccurs="1" ref="NodalDistributionType"/>
+        		</xs:sequence>
+			<xs:attribute name="class" type="xs:string" use="required"/>
+    		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="NodalDistributionType">
+		<xs:complexType>
+        		<xs:choice minOccurs="1" maxOccurs="unbounded">
+            			<xs:element maxOccurs="1" minOccurs="0" ref="dx"/>
+            			<xs:element maxOccurs="1" minOccurs="0" ref="dy"/>
+				<xs:element maxOccurs="1" minOccurs="1" ref="NumberOfNodesAtBorder"/> 
+        		</xs:choice>
+        		<xs:attribute name="class" type="xs:NCName" use="required"/>
+        		<xs:attribute name="label" type="xs:string" use="required"/>
+    		</xs:complexType>
+	</xs:element>
+    
+	<xs:element name="dx" type="xs:double"/>
+	<xs:element name="dy" type="xs:double"/>
+	<xs:element name="NumberOfNodesAtBorder" type="xs:string"/>
+
+
 
 <!-- XML Schema for NONLOCAL_PARAMETERS -->
 
@@ -1728,17 +1757,19 @@
     		</xs:complexType>
 	</xs:element>
 
-<!-- XML Schema for DOMAIN_LIMITS_LIST -->
+
+<!-- XML Schema for DOMAIN_LIMITS_COORDS-->
 	
-	<xs:element name="DomainLimitsList">
-    	<xs:complexType>
-        	<xs:sequence>
-            	<xs:element maxOccurs="unbounded" minOccurs="0" ref="Nodes"/>
-        	</xs:sequence>
-    	</xs:complexType>
+	<xs:element name="DomainLimitsCoords">
+    		<xs:complexType>
+        		<xs:sequence>
+            			<xs:element minOccurs="3" maxOccurs="unbounded" ref="Points"/>
+        		</xs:sequence>
+    		</xs:complexType>
 	</xs:element>
-	<xs:element name="Nodes" type="xs:string"/>
+	<xs:element name="Points" type="xs:string"/>
     
+
 <!-- XML Schema for RESTRAINTS_LIST -->
 	
 	<xs:element name="RestraintsList">

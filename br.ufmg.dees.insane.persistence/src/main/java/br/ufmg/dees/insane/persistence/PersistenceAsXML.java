@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
+import br.ufmg.dees.insane.geometry.automaticNodalDistribution.AutomaticNodalDistribution;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -329,6 +330,7 @@ import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
@@ -457,6 +459,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
 		fillConstraintImpositionMethodFromFile(fileName);
+		fillNodalDistributionType(fileName);
 
 		if (model instanceof BemModel) {
 			fillBemNodesListFromFile(fileName);
@@ -490,6 +493,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		}
 
 		if (model instanceof MfreeModel || model instanceof GFemModel) {
+			fillDomainLimitsVertices(fileName);
+			fillAutomaticNodalDistribution(fileName);
 			fillRestraintsFromFile(fileName);
 			fillIntegrationSchemeFromFile(fileName);
 			fillVoronoiFromFile(fileName);
@@ -498,7 +503,268 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	}
 
 	/**
-	 * This method calculates the Voronoi vertices for each node.
+<<<<<<< .mine
+	 * Fills the nodal distribution mode:
+	 * True: Automatic Nodal Distribution;
+	 * False: Manual Nodal Distribution.
+	 * 
+	 * @param fileName the with data.
+	 */
+	public void fillNodalDistributionType(String fileName) {
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement autoNodeDistElement = modelElement.getFirstChildWithName(new QName(ns, "AutomaticNodalDistribution"));
+
+			if (!(autoNodeDistElement == null)) {
+				String s = autoNodeDistElement.getAttributeValue(new QName(null, "class")).trim();
+				((MfreeModel) model).setAutomaticNodalDistribution(Boolean.parseBoolean(s));
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Nodal Distribution Type");
+		}
+	}
+
+	/**
+	 * Fills the external domain limits vertices.
+	 * If nodal distribution type is manual, also
+	 * identifies and fills the external nodes, which is
+	 * necessary when creating the Voronoi cells.
+	 * 
+	 * @param fileName the with data.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillDomainLimitsVertices(String fileName) {
+		IPoint3d coord = new IPoint3d();
+		List<Node> outerNodes = new ArrayList<Node>();
+		List<IPoint3d> domainVertices = new ArrayList<IPoint3d>();
+		List<Node> domainNodes = new ArrayList<Node>();
+
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement domainLimitsListElement = modelElement.getFirstChildWithName(new QName(ns, "DomainLimitsCoords"));
+
+			if (!(domainLimitsListElement == null)) {
+				Iterator<OMElement> coordsListIter = domainLimitsListElement.getChildElements();
+				while (coordsListIter.hasNext()) {
+					OMElement actualCoord = coordsListIter.next();
+					text = actualCoord.getText().trim();
+					coord = new IPoint3d();
+					StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+					coord.setX(Double.parseDouble(stk.nextToken()));
+					coord.setY(Double.parseDouble(stk.nextToken()));
+					if (stk.hasMoreTokens()) {
+						coord.setZ(Double.parseDouble(stk.nextToken()));
+					}
+					domainVertices.add(coord);
+				}
+				((MfreeModel) model).setOuterVertices(domainVertices);
+
+				if (!((MfreeModel) model).getAutomaticNodalDistribution()) {
+					domainNodes = model.getNodesList();
+					IPoint3d point1 = new IPoint3d();
+					IPoint3d point2 = new IPoint3d();
+					Segment s;
+
+					for (int i = 0; i < domainVertices.size(); ++i) {
+						List<Node> borderNodes = new ArrayList<Node>();
+						point1 = domainVertices.get(i);
+						if (i == domainVertices.size() - 1) {
+							point2 = domainVertices.get(0);
+						} else {
+							point2 = domainVertices.get(i + 1);
+						}
+						s = new Segment(point1, point2);
+
+						for (int j = 0; j < domainNodes.size(); ++j) {
+							Node node = domainNodes.get(j);
+							if (s.between(node)) {
+								borderNodes.add(node);
+							}
+						}
+
+						double dist = 0.0;
+						List<Double> distances = new ArrayList<Double>();
+						List<Node> ordenatedNodes = new ArrayList<Node>();
+
+						for (int k = 0; k < borderNodes.size(); ++k) {
+							Node node = borderNodes.get(k);				
+							dist = borderNodes.get(k).getPoint().distance(point1);
+							if (!(distances.size() == 0)) {
+								for (int l = 0; l < distances.size(); ++l) {
+									if (dist < distances.get(l)) {
+										distances.add(l, dist);
+										ordenatedNodes.add(l, node);
+										break;
+									} else if (l == distances.size() - 1) {
+										distances.add(dist);
+										ordenatedNodes.add(node);
+										break;
+									}
+								}
+							} else {
+								distances.add(dist);
+								ordenatedNodes.add(node);
+							}
+						}
+
+						for (int n = 0; n < ordenatedNodes.size() - 1; ++n) {
+							outerNodes.add(ordenatedNodes.get(n));
+						}
+					}
+					((MfreeModel) model).setOuterNodes(outerNodes);
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill domain limits vertices");
+		}
+	}
+
+	/**
+	 * Fills the necessary information to create the
+	 * automatic node distribution.
+	 * Finally creates instances of the first Node, first
+	 * mFreeNode and first Element at its respectively lists.
+	 * So the original lists are cleaned and filled with the 
+	 * new created objects.
+	 * 
+	 * @param fileName the with data.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillAutomaticNodalDistribution(String fileName) {
+		AutomaticNodalDistribution aut;
+		List<Integer> borderNodes = new ArrayList<Integer>();
+		List<Node> domainNodes = new ArrayList<Node>();
+		List<Node> outNodes = new ArrayList<Node>();
+		List<Node> innNodes = new ArrayList<Node>();
+
+		if (((MfreeModel) model).getAutomaticNodalDistribution()) {
+			try {
+				OMElement root = readXmlFile(fileName);
+				String ns = root.getNamespace().getNamespaceURI();
+				OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+				OMElement automaticNodalDist = modelElement.getFirstChildWithName(new QName(ns, "AutomaticNodalDistribution"));
+
+				if (!(automaticNodalDist == null)) {
+					Iterator<OMElement> autoNodeDistIter = automaticNodalDist.getChildElements();
+					while (autoNodeDistIter.hasNext()) {
+						OMElement autoNodeDist = autoNodeDistIter.next();
+						if (!(autoNodeDist == null) && (autoNodeDist.getLocalName().trim().equals("NodalDistributionType"))) {
+							String s = autoNodeDist.getAttributeValue(new QName(null, "class")).trim();
+							aut = AutomaticNodalDistribution.createInstance(s);
+							aut.setLabel(autoNodeDist.getAttributeValue(new QName(null, "label")).trim());
+							Iterator<OMElement> autoNodeDistIter2 = autoNodeDist.getChildElements();
+							while (autoNodeDistIter2.hasNext()) {
+								OMElement autoNodeDist2 = (OMElement) autoNodeDistIter2.next();
+
+								if (!(autoNodeDist2 == null) && (autoNodeDist2.getLocalName().trim().equals("NumberOfNodesAtBorder"))) {
+									String c = autoNodeDist2.getText().trim();
+									StringTokenizer stk = new StringTokenizer(c, " \t\n\r");	
+									while (stk.hasMoreTokens()) {
+										Integer a = Integer.parseInt(stk.nextToken());
+										borderNodes.add(a);
+									}
+									aut.setBorderNodesNumber(borderNodes);
+								}
+
+								if (!(autoNodeDist2 == null) && (autoNodeDist2.getLocalName().trim().equals("dx"))) {
+									String c = autoNodeDist2.getText().trim();
+									double a = Double.parseDouble(c);
+									aut.setDx(a);
+								}
+
+								if (!(autoNodeDist2 == null) && (autoNodeDist2.getLocalName().trim().equals("dy"))) {
+									String c = autoNodeDist2.getText().trim();
+									double a = Double.parseDouble(c);
+									aut.setDy(a);
+								}
+
+							}
+							aut.setDomainVertices(((MfreeModel) model).getOuterVertices());
+							aut.compute();
+							outNodes = aut.getOuterNodes();
+							innNodes = aut.getInnerNodes();
+						}
+					}
+
+					Node n = model.getNodesList().get(0);
+					model.getNodesList().clear();
+					for (int i = 0; i < outNodes.size(); ++i) {
+						Node node = new Node();
+						node.setPoint(outNodes.get(i).getPoint());
+						node.setLabel(i + "");
+						if (n.getNodeValues().containsKey("RESTRAINTS")) {
+							node.setNodeValues("RESTRAINTS", new BooleanPointValues((BooleanPointValues) n.getNodeValues("RESTRAINTS")));
+						}
+						if (n.getNodeValues().containsKey("ACTIVE")) {
+							node.setNodeValues("ACTIVE", new BooleanPointValues((BooleanPointValues) n.getNodeValues("ACTIVE")));
+						}
+						model.add(node);
+					}
+
+					List<Node> outerNodes = new ArrayList<Node>();
+
+					for (int i = 0; i < model.getNodesList().size(); ++i) {
+						outerNodes.add(model.getNodesList().get(i));
+					}
+					((MfreeModel) model).setOuterNodes(outerNodes);
+
+					for (int i = 0; i < innNodes.size(); ++i) {
+						Node node = new Node();
+						node.setPoint(innNodes.get(i).getPoint());
+						node.setLabel(outerNodes.size() + i + "");
+						if (n.getNodeValues().containsKey("RESTRAINTS")) {
+							node.setNodeValues("RESTRAINTS", new BooleanPointValues((BooleanPointValues) n.getNodeValues("RESTRAINTS")));
+						}
+						if (n.getNodeValues().containsKey("ACTIVE")) {
+							node.setNodeValues("ACTIVE", new BooleanPointValues((BooleanPointValues) n.getNodeValues("ACTIVE")));
+						}
+						model.add(node);
+					}
+
+					((MfreeModel) model).reorganizeNodesList();
+					domainNodes = model.getNodesList();
+
+					MfreeNode mfNode = ((MfreeModel) model).getMfreeNodesList().get(0);
+					((MfreeModel) model).getMfreeNodesList().clear();
+					for (int i = 0; i < domainNodes.size(); ++i) {
+						MfreeNode mfreeNode = new MfreeNode(domainNodes.get(i));
+						mfreeNode.setCrackTreatment(mfNode.getCrackTreatment());
+						mfreeNode.setInfluenceDomain(mfNode.getInfluenceDomain());
+						mfNode.setWeightFunction(mfNode.getWeightFunction());
+						((MfreeModel) model).add(mfreeNode);
+					}
+
+					Element mfElement = ((MfreeModel) model).getMfreeElementsList().get(0);
+					((MfreeModel) model).getMfreeElementsList().clear();
+					List<MfreeNode> domainMfNodes = ((MfreeModel) model).getMfreeNodesList();
+					for (int i = 0; i < domainNodes.size(); ++i) {
+						Node node = model.getNodesList().get(i);
+						NodalIntegrationCell mfreeElement = new NodalIntegrationCell();
+						mfreeElement.setLabel(node.getLabel());
+						mfreeElement.addNode(domainMfNodes.get(i));
+						mfreeElement.setShape(mfElement.getShape());
+						mfreeElement.setAnalysisModel(mfElement.getAnalysisModel());
+						mfreeElement.setProblemDriver(mfElement.getMyProblemDriver());
+						mfreeElement.setConstitutiveModel(mfElement.getConstitutiveModel());
+						mfreeElement.setIntegrationOrder(((ParametricElement) mfElement).getIntegrationOrder());
+						mfreeElement.addDegeneration(mfElement.getDegenerations().get(0));
+						((MfreeModel) model).addMfreeElement(mfreeElement);
+					}
+				}
+
+			} catch (Exception e) {
+				System.out.println("Error fill Automatic Nodal Distribution");
+			}
+		}
+	}
+
+	/**
+	 * This method calculates the Voronoi vertices for each node. 
 	 * This method is originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
 	 * Nodal Integration) by Breno Faria, 2013.
 	 * 
@@ -508,51 +774,35 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	public void fillVoronoiFromFile(String fileName) throws Exception {
 		try {
 			if (model.getIntegrationScheme().equals(Model.SCNI)) {
-				OMElement root = readXmlFile(fileName);
-				String ns = root.getNamespace().getNamespaceURI();
-				String c;
 				List<Vertex> outerVertices = new ArrayList<Vertex>();
 				Vertex vertex;
 				List<MfreeNode> mfNodes;
 				mfNodes = ((MfreeModel) this.getModel()).getMfreeNodesList();
 				LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-				OMElement modelElement = root.getFirstChildWithName(new QName(ns, "DomainLimitsList"));
-				OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "Nodes"));
 
-				if (!(xmlElement == null)) {
-					c = xmlElement.getText().trim();
-					StringTokenizer stk = new StringTokenizer(c, " \t\n\r");
-
-					for (int i = 0; i < mfNodes.size(); i++) {
-						vertex = new Vertex(mfNodes.get(i).getLabel(), mfNodes.get(i));
-						vertices.add(i, vertex);
-					}
-
-					Vertex v = new Vertex();
-					while (stk.hasMoreTokens()) {
-						String s = stk.nextToken();
-						for (int i = 0; i < vertices.size(); ++i) {
-							if (vertices.get(i).getId().equals(s)) {
-								v = vertices.get(i);
-								break;
-							}
-						}
-						outerVertices.add(v);
-					}
-
-					Voronoi voronoi = new Voronoi(vertices, outerVertices);
-					voronoi.compute();
-
-					fillElementsToTriangulation(voronoi.getT3List());
-
-					List<IPoint3d> voronoiNodalVertices = new ArrayList<IPoint3d>();
-
-					for (int i = 0; i < mfNodes.size(); ++i) {
-						String id = mfNodes.get(i).getLabel();
-						voronoiNodalVertices = voronoi.getVoronoiVertices(id);
-						mfNodes.get(i).setNodeValues(MfreeNode.VORONOIVERTICES, voronoiNodalVertices);
-					}
+				for (int i = 0; i < mfNodes.size(); i++) {
+					vertex = new Vertex(mfNodes.get(i).getLabel(), mfNodes.get(i));
+					vertices.add(i, vertex);
 				}
+
+				List<Node> nodes = ((MfreeModel) model).getOuterNodes();
+				for (int i = 0; i < nodes.size(); ++i) {
+					outerVertices.add(new Vertex(nodes.get(i).getLabel(), nodes.get(i).getPoint()));
+				}
+
+				Voronoi voronoi = new Voronoi(vertices, outerVertices);
+				voronoi.compute();
+
+				fillElementsToTriangulation(voronoi.getT3List());
+
+				List<IPoint3d> voronoiNodalVertices = new ArrayList<IPoint3d>();
+
+				for (int i = 0; i < mfNodes.size(); ++i) {
+					String id = mfNodes.get(i).getLabel();
+					voronoiNodalVertices = voronoi.getVoronoiVertices(id);
+					mfNodes.get(i).setNodeValues(MfreeNode.VORONOIVERTICES, voronoiNodalVertices);
+				}
+
 			}
 		} catch (Exception e) {
 			System.out.println("Error fill Voronoi!");
@@ -562,6 +812,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	}
 
 	/**
+	 * This method computes and fills a list of T3 triangle elements based
+	 * on a set of nodes.  This method is only necessary when using MFree
+	 * with SCNI scheme.  So it is possible to the INSANE Post Processor
+	 * drawing the smoothed results. 
 	 * 
 	 * @param elements the list to create the list of triangles elements
 	 */

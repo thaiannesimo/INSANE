@@ -175,6 +175,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 
 
 	/** {@inheritDoc} */
+	/**
 	@Override
 	@SuppressWarnings("unchecked")
 	public IMatrix getCpm(Element e) throws Exception {
@@ -251,6 +252,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 	}
 
 	/** {@inheritDoc} */
+	/**
 	@Override
 	@SuppressWarnings("unchecked")
 	protected IMatrix getComplementaryCpm(Element e) {
@@ -586,6 +588,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
+	/**
 	@Override
 	public IVector getRpm(Element e) {
 		ArrayList<MfreeNode> incidence = (ArrayList<MfreeNode>) getBoundaryIncidenceFromDomain(e).get("Nodes");

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util.geometry;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
+import java.util.List;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -307,4 +308,52 @@ public class IPoint3d implements Serializable, Cloneable {
 		return dR;
 	}
 
+	/**
+	 * Analyzes if this vertex is inside a closed polygonal.  
+	 * It doesn't matter if the polygonal is counter or clockwise, 
+	 * but the vertices of the polygonal must be in sequence and 
+	 * forming a closed polygonal.  It doesn't matter if the polygonal
+	 * is convex or non convex, but if there is a hole into the 
+	 * polygonal this method must be reviewed. 
+	 * This method adopts an inner tolerance to handle numerical flutuations.
+	 * This tolerance was initially set to 1e-12.
+	 * By Breno Faria.
+	 * @param vertices The sequenced vertices which form a closed polygonal. 
+	 * The first and the last points must not be the same.
+	 * @return true if the vertex is inside the polygonal.  False otherwise.
+	 */
+	public boolean isInside(List<IPoint3d> vertices) {
+		boolean isInside = true;
+		double totalAngle = 0.0;
+		double teta = 0.0;
+		double tolerance = 0.000000000001;
+		for (int i = 0; i < vertices.size(); ++i) {
+			IPoint3d p1 = vertices.get(i);
+			IPoint3d p2 = new IPoint3d();
+			if (i == vertices.size() - 1) {
+				p2 = vertices.get(0);
+			} else {
+				p2 = vertices.get(i + 1);
+			}
+			double x1 = p1.getX() - this.getX();
+			double y1 = p1.getY() - this.getY();
+			double x2 = p2.getX() - this.getX();
+			double y2 = p2.getY() - this.getY();
+
+			if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
+				teta = 0.0;
+			} else {
+				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+			}
+
+			totalAngle = totalAngle + teta;
+		}
+
+		if (Math.abs(totalAngle - 2 * Math.PI) > tolerance) {
+			isInside = false;
+		}
+
+		return isInside;
+	}
+	
 }

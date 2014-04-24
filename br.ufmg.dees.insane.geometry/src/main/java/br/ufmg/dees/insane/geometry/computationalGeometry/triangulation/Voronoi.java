@@ -463,10 +463,13 @@ public class Voronoi extends Delaunay {
 
 			Object[] outerEdges = edges.toArray();
 			for (int k = 0; k < outerEdges.length; ++k) {
-				String vStart = ((Edge) outerEdges[k]).getVStart().getId();
-				String vEnd = ((Edge) outerEdges[k]).getVEnd().getId();
-				if ((p1.equals(vStart) && p2.equals(vEnd)) || (p2.equals(vStart) && p1.equals(vEnd))) {
-					((Edge) outerEdges[k]).setOuterEdge(true);
+				if (!(((Edge) outerEdges[k]).isOuterEdge())) {
+					String vStart = ((Edge) outerEdges[k]).getVStart().getId();
+					String vEnd = ((Edge) outerEdges[k]).getVEnd().getId();
+					if ((p1.equals(vStart) && p2.equals(vEnd)) || (p2.equals(vStart) && p1.equals(vEnd))) {
+						((Edge) outerEdges[k]).setOuterEdge(true);
+						break;
+					}
 				}
 			}
 		}

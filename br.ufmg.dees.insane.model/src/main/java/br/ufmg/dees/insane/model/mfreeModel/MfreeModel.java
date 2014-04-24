@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -118,6 +119,25 @@ public class MfreeModel extends FemModel {
 	 * elements.  True: it shows the Voronoi cells.
 	 */
 	private boolean voronoiPostProcessor = false;
+	
+	/**
+	 * An auxiliary list which holds the domain limits nodes.
+	 * Filled when automatic distribution nodes is used.
+	 */
+	private List<Node> outerNodes;
+	
+	/**
+	 * An auxiliary list which holds the domain limits vertices.
+	 * Filled when automatic distribution nodes is used.
+	 */
+	private List<IPoint3d> outerVertices;
+	
+	/**
+	 * The tag that defines if the nodal distribution domain
+	 * is going to be done by automatic way (true) or 
+	 * manually (false).
+	 */
+	private boolean automaticNodalDistribution = false;
 	
 	/**
 	 * 
@@ -828,4 +848,84 @@ public class MfreeModel extends FemModel {
 		return voronoiPostProcessor;
 	}
 
+	/**
+	 * @return the outerNodes
+	 */
+	public List<Node> getOuterNodes() {
+		return outerNodes;
+	}
+
+	/**
+	 * @param outerNodes the outerNodes to set
+	 */
+	public void setOuterNodes(List<Node> outerNodes) {
+		this.outerNodes = outerNodes;
+	}
+	
+	/**
+	 * The nodal distribution way to set.
+	 * @param b true to automatic nodal distribution.
+	 * False to manually nodal distribution.
+	 */
+	public void setAutomaticNodalDistribution(boolean b) {
+		this.automaticNodalDistribution = b;
+	}
+
+	/**
+	 * @return true to automatic nodal distribution.
+	 * False to manually nodal distribution.
+	 */
+	public boolean getAutomaticNodalDistribution() {
+		return automaticNodalDistribution;
+	}
+
+	/**
+	 * @return the outerVertices
+	 */
+	public List<IPoint3d> getOuterVertices() {
+		return outerVertices;
+	}
+
+	/**
+	 * @param outerVertices the outerVertices to set
+	 */
+	public void setOuterVertices(List<IPoint3d> outerVertices) {
+		this.outerVertices = outerVertices;
+	}
+
+	public void reorganizeNodesList() {
+	List<Node> nodes = this.getNodesList();
+	double dist = 0.0;
+	List<Double> distances = new ArrayList<Double>();
+	List<Node> ordenatedNodes = new ArrayList<Node>();
+	
+	for (int k = 0; k < nodes.size(); ++k) {
+		Node node = nodes.get(k);				
+		dist = nodes.get(k).getPoint().distance(nodes.get(0).getPoint());
+		if (!(distances.size() == 0)) {
+			for (int l = 0; l < distances.size(); ++l) {
+				if (dist <= distances.get(l)) {
+					distances.add(l, dist);
+					ordenatedNodes.add(l, node);
+					break;
+				} else if (l == distances.size() - 1) {
+					distances.add(dist);
+					ordenatedNodes.add(node);
+					break;
+				}
+			}
+		} else {
+			distances.add(dist);
+			ordenatedNodes.add(node);
+		}
+	}
+	
+	this.getNodesList().clear();
+	for (int i = 0; i < ordenatedNodes.size(); ++i) {
+		this.add(ordenatedNodes.get(i));
+	}
+	
+		
+	}
+	
 }
