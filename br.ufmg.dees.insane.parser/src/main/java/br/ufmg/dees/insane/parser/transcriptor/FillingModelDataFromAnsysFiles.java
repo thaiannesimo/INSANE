@@ -487,6 +487,8 @@ public class FillingModelDataFromAnsysFiles {
 								classeE = "ParametricElement.Triangular.T3";
 							} else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE42") && incNos.length == 4) {
 								classeE = "ParametricElement.Quadrilateral.Q4";
+							} else if (md.getElementType(qV[2]).getTypeET().equalsIgnoreCase("PLANE182") && incNos.length == 4) {
+								classeE = "ParametricElement.Quadrilateral.Q4";
 							}
 
 							String nome = "E" + qV[0].trim();
@@ -666,7 +668,10 @@ public class FillingModelDataFromAnsysFiles {
 					} else if (tipo.equalsIgnoreCase("PLANE183")) {
 						gL = 2;
 						ref = 5;
-					}
+					} else if (tipo.equalsIgnoreCase("PLANE182")) {
+						gL = 2;
+						ref = 4;
+					} 
 				} else if (line.startsWith("  KEYOPT( 1- 6)")) {
 					StringTokenizer st = new StringTokenizer(line);
 
