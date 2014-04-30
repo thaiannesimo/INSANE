@@ -355,6 +355,9 @@ public class GFemAssembler extends FemAssembler {
 				int[] redEquations = this.getElementEquations(element);
 				IVector rpm = ((GFemElement) element).getRpm();
 				
+				
+				
+				
 				rpm.scale(penaltyFactor);
 				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
