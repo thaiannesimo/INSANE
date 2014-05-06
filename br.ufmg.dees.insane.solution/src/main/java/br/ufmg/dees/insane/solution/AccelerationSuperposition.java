@@ -29,16 +29,20 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a modal solution by acceleration superposition.
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
- * @since January 2005, last modified October 2007
+ * @since January 2005, last modified April 2014
  */
 public class AccelerationSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** A LinearEquationSystems instance to enable kinematicSolver() to use different methods. */
+	private final LinearEquationSystems sel = new LinearEquationSystems();
 
 	/**
 	 * Initializes the solution from a map.
@@ -73,11 +77,34 @@ public class AccelerationSuperposition extends ModeSuperposition {
 
 		// Elastic Body Motion
 		this.duhamel();
-		// The pseudostatic calculation that follows should be removed in the final program
-		// (Leibnitz)
-		this.getCuu().lud(l, vec);
-		pseudoStatic.ludBackSolve(l, this.getEndForces(), vec);
-		this.getX().set(pseudoStatic);
+		
+		// Calculating the pseudo-static response
+		sel.setAMatrix(this.getCuu());
+		sel.setBVector(this.getEndForces());
+		// Choice of the solver:
+		if (this.getSolverType() == 1) { // Cholesky method
+			sel.choleskySolver(this.getCuu(), this.getEndForces());
+			this.getX().set(sel.getXVector());
+			
+		} else if (this.getSolverType() == 2) { // Crout method
+			sel.croutSolver(this.getCuu(), this.getEndForces());
+			this.getX().set(sel.getXVector());
+			
+		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+			sel.preconditionedConjugateGradientsSolver(this.getCuu(), this.getEndForces());
+			this.getX().set(sel.getXVector());
+			
+		} else if (this.getSolverType() == 4) { // Babuska Method
+			sel.babuskaSolverWithPCCGDiag(this.getCuu(), this.getEndForces());
+			this.getX().set(sel.getXVector());
+			
+		} else {
+			this.getCuu().lud(l, vec);
+			pseudoStatic.ludBackSolve(l, this.getEndForces(), vec);
+			this.getX().set(pseudoStatic);
+			}
+		
+		// Calculating the dynamic response
 		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
 			disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
 			disp.scale(-this.getPrincipalVelocities().getElement(i) * 2 * this.getXi().getElement(i) / this.getOmega().getElement(i) - 1 / Math.pow(this.getOmega().getElement(i), 2) * this.getPrincipalAccelerations().getElement(i));
@@ -100,5 +127,14 @@ public class AccelerationSuperposition extends ModeSuperposition {
 		// TODO Auto-generated method stub
 		
 	}
+
+	/**
+	 * @return the sel
+	 */
+	public LinearEquationSystems getSel() {
+		return sel;
+	}
+	
+	
 
 }

@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * A class defining a Newmark-Beta Dynamic Solution.
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
- * @since January 2005, last modified February 2008
+ * @since January 2005, last modified April 2014
  */
 public class NewmarkBeta extends DirectIntegration {
 
@@ -63,8 +63,6 @@ public class NewmarkBeta extends DirectIntegration {
 	
 	/** A LinearEquationSystems instance to enable kinematicSolver() to use different methods. */
 	private final LinearEquationSystems sel = new LinearEquationSystems();
-	
-	private int solverType;	
 
 	/**
 	 * Initializes the solution from a map.
@@ -216,19 +214,19 @@ public class NewmarkBeta extends DirectIntegration {
 		
 		// Calculating displacements
 		// Choice of the solver:
-		if (solverType == 1) { // Cholesky method
+		if (this.getSolverType() == 1) { // Cholesky method
 			sel.choleskySolver(kTilde, deltaFTilde);
 			deltaX = sel.getXVector();
 			
-		} else if (solverType == 2) { // Crout method
+		} else if (this.getSolverType() == 2) { // Crout method
 			sel.croutSolver(kTilde, deltaFTilde);
 			deltaX = sel.getXVector();
 			
-		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 			sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
 			deltaX = sel.getXVector();
 			
-		} else if (solverType == 4) { // Babuska Method
+		} else if (this.getSolverType() == 4) { // Babuska Method
 			sel.babuskaSolverWithPCCGDiag(kTilde, deltaFTilde);
 			deltaX = sel.getXVector();
 			
@@ -330,19 +328,19 @@ public class NewmarkBeta extends DirectIntegration {
 		aux.mul(this.getAssembler().getCuu(), this.getX());
 		f.sub(aux);
 		
-		if (solverType == 1) { // Cholesky method
+		if (this.getSolverType() == 1) { // Cholesky method
 			sel.choleskySolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 2) { // Crout method
+		} else if (this.getSolverType() == 2) { // Crout method
 			sel.croutSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 			sel.preconditionedConjugateGradientsSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 4) { // Babuska Method
+		} else if (this.getSolverType() == 4) { // Babuska Method
 //			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
 			sel.babuskaSolverWithPCCGDiag(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
@@ -463,20 +461,6 @@ public class NewmarkBeta extends DirectIntegration {
 	public void setRestraintCombination(ValueCombination rc) {
 		// TODO Auto-generated method stub
 		
-	}
-	
-	/**
-	 * @return int.
-	 */
-	public int getSolverType() {
-		return solverType;
-	}
-
-	/**
-	 * @param solverType int
-	 */
-	public void setSolverType(int solverType) {
-		this.solverType = solverType;
 	}
 
 	/**

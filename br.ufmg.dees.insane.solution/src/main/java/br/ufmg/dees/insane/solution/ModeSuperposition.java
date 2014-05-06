@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /**
  * A class representing a modal solution.
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
- * @since January 2005, last modified October 2007
+ * @since January 2005, last modified April 2014
  */
 public abstract class ModeSuperposition extends DynamicEquilibriumPath implements ModalSolution {
 
@@ -87,7 +87,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	private boolean solveModalProblem = true;
 
 	/**The number of integration points.*/
-	private int numOfIntegrationPoints;
+	private int numOfIntegrationPoints;	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -170,7 +170,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 		} else {
 			Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				//TODO
+			//TODO
 			}
 		}
 
@@ -187,6 +187,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	 */
 	protected void modalSolver() {
 		myModal.setModalProblem(this.getCuu(), this.getAuu());
+		myModal.setSolverType(this.getSolverType());
 		myModal.modalSolver();
 		omega = new IVector(myModal.getEigenValues());
 		omegad = new IVector(myModal.getEigenValues());

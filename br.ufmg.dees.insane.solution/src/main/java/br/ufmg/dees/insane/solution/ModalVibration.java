@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007, last modified October 2007
+ * @since September 2007, last modified April 2014
  */
 public class ModalVibration extends Solution implements ModalSolution, Observer, Serializable {
 
@@ -92,6 +92,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 	public static final String NUMBER_OF_MODES = "NUMBER_OF_MODES";
 	public static final String PRECISION = "PRECISION";
 	public static final String MODAL_SOLVER = "MODAL_SOLVER";
+	public static final String SOLVER_TYPE = "SOLVER_TYPE";
 
 	/**
 	 * Initializes the solution from a map.
@@ -101,6 +102,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 		this.numberOfModes = (Integer) map.get(ModalVibration.NUMBER_OF_MODES);
 		this.precision = (Double) map.get(ModalVibration.PRECISION);
 		this.modalSolver = (EigenvalueSolver) map.get(ModalVibration.MODAL_SOLVER);
+		this.setSolverType((Integer) map.get(ModalVibration.SOLVER_TYPE));
 	}
 
 	/**
@@ -110,6 +112,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 		String[] keys = new String[4];
 		keys[0] = ModalVibration.NUMBER_OF_MODES;
 		keys[1] = ModalVibration.PRECISION;
+		keys[2] = ModalVibration.SOLVER_TYPE;
 		return keys;
 	}
 
@@ -122,6 +125,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 		modalSolver.setModalProblem(cuu, auu);
 		modalSolver.setNumOfModes(numberOfModes);
 		modalSolver.setPrecision(precision);
+		modalSolver.setSolverType(this.getSolverType());
 		modalSolver.modalSolver();
 		naturalFrequencies = new IVector(modalSolver.getEigenValues());
 		for (int i = 0; i < numberOfModes; i++) {

@@ -32,7 +32,7 @@ import java.util.ArrayList;
  * A class representing a linear equation system.
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes
- * @since September 2003, last modified September 2007
+ * @since September 2003, last modified April 2014
  */
 public class LinearEquationSystems implements Serializable {
 
@@ -543,6 +543,7 @@ public class LinearEquationSystems implements Serializable {
 	 */
 	public IVector babuskaSolverWithPCCGDiag(IMatrix k, IVector f) { // ---------------------
 
+		IMatrix km = (IMatrix) k.clone();
 		IVector t = new IVector(k.getNumRow());
 		t.setAllElements(1);
 
@@ -557,16 +558,16 @@ public class LinearEquationSystems implements Serializable {
 		f1 = t.vecDotVec(f);
 
 		// 3
-		k.normPrincDiag(t, k);
-		k1.set(k);
+		km.normPrincDiag(t, km);
+		k1.set(km);
 
 		// 4
 		babuskaPerturb = 1e-12;
-		k.addPerturbDiag(babuskaPerturb);
+		km.addPerturbDiag(babuskaPerturb);
 
 		// 5
 
-		IVector u0 = preconditionedConjugateGradientsSolver(k, f1);
+		IVector u0 = preconditionedConjugateGradientsSolver(km, f1);
 
 		// 6
 		IVector r0 = (IVector) f1.clone();
@@ -574,7 +575,7 @@ public class LinearEquationSystems implements Serializable {
 		r0.sub(temp1);
 
 		// 7
-		IVector e0 = preconditionedConjugateGradientsSolver(k, r0);
+		IVector e0 = preconditionedConjugateGradientsSolver(km, r0);
 
 		// ---------------------------------------
 		int i = 1;
@@ -599,7 +600,7 @@ public class LinearEquationSystems implements Serializable {
 			ri = (IVector) r0.clone();
 			ri.sub(keTemp);
 			// 9
-			err.add(preconditionedConjugateGradientsSolver(k, ri));
+			err.add(preconditionedConjugateGradientsSolver(km, ri));
 
 			// 10
 			IVector ejTemp = new IVector(e0);

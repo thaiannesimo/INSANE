@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * A class defining a Central Difference Dynamic Solution.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since February 2008
+ * @since February 2008, last modified April 2014
  */
 public class CentralDifference extends DirectIntegration {
 
@@ -54,8 +54,6 @@ public class CentralDifference extends DirectIntegration {
 	
 	/** A LinearEquationSystems instance to enable kinematicSolver() to use different methods. */
 	private final LinearEquationSystems sel = new LinearEquationSystems();
-	
-	private int solverType;
 
 	/**
 	 * Initializes the solution from a map.
@@ -196,19 +194,19 @@ public class CentralDifference extends DirectIntegration {
 
 		// Calculating displacements
 		// Choice of the solver:
-		if (solverType == 1) { // Cholesky method
+		if (this.getSolverType() == 1) { // Cholesky method
 			sel.choleskySolver(kTilde, fTilde);
 			nextX = sel.getXVector();
 			
-		} else if (solverType == 2) { // Crout method
+		} else if (this.getSolverType() == 2) { // Crout method
 			sel.croutSolver(kTilde, fTilde);
 			nextX = sel.getXVector();
 			
-		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 			sel.preconditionedConjugateGradientsSolver(kTilde, fTilde);
 			nextX = sel.getXVector();
 			
-		} else if (solverType == 4) { // Babuska Method
+		} else if (this.getSolverType() == 4) { // Babuska Method
 			sel.babuskaSolverWithPCCGDiag(kTilde, fTilde);
 			nextX = sel.getXVector();
 			
@@ -303,19 +301,19 @@ public class CentralDifference extends DirectIntegration {
 		aux.mul(this.getCuu(), this.getActualX());
 		f.sub(aux);
 		
-		if (solverType == 1) { // Cholesky method
+		if (this.getSolverType() == 1) { // Cholesky method
 			sel.choleskySolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 2) { // Crout method
+		} else if (this.getSolverType() == 2) { // Crout method
 			sel.croutSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+		} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 			sel.preconditionedConjugateGradientsSolver(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
 			
-		} else if (solverType == 4) { // Babuska Method
+		} else if (this.getSolverType() == 4) { // Babuska Method
 //			sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
 			sel.babuskaSolverWithPCCGDiag(mm, f);
 			this.setSecondDerivedX(sel.getXVector());
@@ -403,20 +401,6 @@ public class CentralDifference extends DirectIntegration {
 	public void setRestraintCombination(ValueCombination rc) {
 		// TODO Auto-generated method stub
 		
-	}
-	
-	/**
-	 * @return int.
-	 */
-	public int getSolverType() {
-		return solverType;
-	}
-
-	/**
-	 * @param solverType int
-	 */
-	public void setSolverType(int solverType) {
-		this.solverType = solverType;
 	}
 
 	/**

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class for inverse iteration modal analysis.
  * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
- * @since February 2005, last modified September 2007
+ * @since February 2005, last modified April 2014
  */
 public class InverseIteration extends EigenvalueSolver implements java.io.Serializable {
 
@@ -51,15 +51,38 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
 		IVector psl = new IVector(this.getA().getNumRow()); // Pseudo Static Load
 		IVector phii = new IVector(this.getPhi().getNumRow()); // phi(i) vector
 		IVector phisa = new IVector(this.getA().getNumRow()); // phi(i) vector one step ahead
-
+		
 		for (int i = 0; i < this.getPhi().getNumCol(); i++) {
 			phii.set(this.getPhi().getColumn(i));
 			while (Math.abs((dv2 - dv1) / dv2) > this.getPrecision()) {
 				psl.mul(this.getDynamicMatrix(), phii);
+				
+				// Calculating phisa
+				// Choice of the solver:
+				if (this.getSolverType() == 1) { // Cholesky method
+					this.getSel().choleskySolver(this.getA(), psl);
+					phisa = this.getSel().getXVector();
+					
+				} else if (this.getSolverType() == 2) { // Crout method
+					this.getSel().croutSolver(this.getA(), psl);
+					phisa = this.getSel().getXVector();
+					
+				} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+					this.getSel().preconditionedConjugateGradientsSolver(this.getA(), psl);
+					phisa = this.getSel().getXVector();
+					
+				} else if (this.getSolverType() == 4) { // Babuska Method
+					this.getSel().babuskaSolverWithPCCGDiag(this.getA(), psl);
+					phisa = this.getSel().getXVector();
+					
+				} else {				
 				phisa.ludBackSolve(lu, psl, p);
+				}				
+				
 				dv1 = dv2;
 				dv2 = rayleighRatio(phisa, phii);
 				phii.scale(1 / this.getRayleighNorm(), phisa);
+
 			}
 
 			this.getLambda().setElement(i, dv2 + this.getSpectralShift());
@@ -71,6 +94,7 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
 			}
 
 		}
+		
 	}
 
 }

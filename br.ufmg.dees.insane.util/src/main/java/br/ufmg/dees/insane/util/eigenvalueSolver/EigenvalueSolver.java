@@ -29,11 +29,12 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /**
  * A class for modal analysis.
  * @author Leibnitz Germanio, Roque Pitangueira
- * @since February 2005
+ * @since February 2005, last modified April 2014
  */
 public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	
@@ -71,6 +72,16 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 
 	/** The Rayleigh norm to eigenvectors normalization. */
 	private double rayleighNorm;
+	
+	/** The linear equations system solver type.<br>
+	 * 1: Cholesky method<br>
+	 * 2: Crout method<br>
+	 * 3: Pre-Conditioned Conjugated Gradients method<br>
+	 * 4: Babuska method */	
+	private int solverType;
+	
+	/** A LinearEquationSystems instance. */
+	private final LinearEquationSystems sel = new LinearEquationSystems();	
 
 	/**
 	 * Obtains the solution of this modal problem.
@@ -316,5 +327,26 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	public void setNumOfNullEigenValues(int numOfNullEigenValues) {
 		this.numOfNullEigenValues = numOfNullEigenValues;
 	}
+
+	/**
+	 * @return the solverType
+	 */
+	public int getSolverType() {
+		return solverType;
+	}
+
+	/**
+	 * @param solverType the int related to the solver type
+	 */
+	public void setSolverType(int solverType) {
+		this.solverType = solverType;
+	}
+	
+	/**
+	 * @return the sel
+	 */
+	public LinearEquationSystems getSel() {
+		return sel;
+	}		
 
 }

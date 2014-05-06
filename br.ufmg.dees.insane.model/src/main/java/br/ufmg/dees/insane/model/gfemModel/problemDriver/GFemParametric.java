@@ -793,10 +793,9 @@ public class GFemParametric extends SolidMech {
 		return internalForce;	
 	}
 	
-	/** MODIFIED FOR DYNAMIC ANALYSIS */
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	@Override
+	@SuppressWarnings("unchecked")
 	public IMatrix getA(Element e) {		
 		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();			
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();		
@@ -875,10 +874,9 @@ public class GFemParametric extends SolidMech {
 //		return (finalMassMatrix);
 //	}
 	
-	/** MODIFIED FOR DYNAMIC ANALYSIS */
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	@Override
+	@SuppressWarnings("unchecked")
 	public IMatrix getB(Element e) {		
 		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();			
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();		
