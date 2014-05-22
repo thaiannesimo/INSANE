@@ -893,6 +893,9 @@ public class MfreeModel extends FemModel {
 		this.outerVertices = outerVertices;
 	}
 
+	/**
+	 * reorganizeNodesList.
+	 */
 	public void reorganizeNodesList() {
 	List<Node> nodes = this.getNodesList();
 	double dist = 0.0;

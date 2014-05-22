@@ -148,8 +148,11 @@ public abstract class FemMesh {
 		return false;
 	}
 
-	/** @param node A Node
-	 * @return The elements which share the given node. */
+	/** 
+	 * @param model model
+	 * @param node node
+	 * @return The elements which share the given node.
+	 */
 	public static ArrayList<Element> getNodeElements(Model model, Node node) {
 
 		ArrayList<Element> ne = new ArrayList<Element>();

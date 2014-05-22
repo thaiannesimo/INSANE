@@ -62,6 +62,9 @@ public abstract class AutomaticNodalDistribution {
 		this.domainVertices = domainVertices;
 	}
 	
+	/**
+	 * Compute!
+	 */
 	public void compute() {
 		this.setInnerNodes(computeInnerNodes());
 		this.setOuterNodes(computeOuterNodes());
@@ -82,8 +85,14 @@ public abstract class AutomaticNodalDistribution {
 		return null;
 	}
 
+	/**
+	 * @return outer nodes
+	 */
 	protected abstract List<Node> computeOuterNodes();
 
+	/**
+	 * @return inner nodes
+	 */
 	protected abstract List<Node> computeInnerNodes();
 
 	/**

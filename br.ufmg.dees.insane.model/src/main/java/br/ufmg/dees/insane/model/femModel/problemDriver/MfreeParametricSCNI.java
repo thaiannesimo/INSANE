@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -37,14 +36,11 @@ import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
@@ -92,7 +88,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 	 * @param e the boundary element bar
 	 * @return the boundary element nodes and these natural coordinates
 	 */
-	private  HashMap<String, ArrayList<?>> getBoundaryIncidenceFromDomain(Element e) {
+	protected  HashMap<String, ArrayList<?>> getBoundaryIncidenceFromDomain(Element e) {
 		ArrayList<MfreeNode> nodes = new ArrayList<MfreeNode>();
 		ArrayList<IPoint3d> naturalCoords = new ArrayList<IPoint3d>();
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
@@ -587,7 +583,6 @@ public class MfreeParametricSCNI extends MfreeParametric {
 	}
 
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
 	/**
 	@Override
 	public IVector getRpm(Element e) {

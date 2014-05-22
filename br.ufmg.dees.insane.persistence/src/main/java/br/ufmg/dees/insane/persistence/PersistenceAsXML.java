@@ -492,7 +492,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			fillInfluenceLineLoadingsFromFile(fileName);
 		}
 
-		if (model instanceof MfreeModel || model instanceof GFemModel) {
+		if (model instanceof MfreeModel) {
 			fillDomainLimitsVertices(fileName);
 			fillAutomaticNodalDistribution(fileName);
 			fillRestraintsFromFile(fileName);
@@ -503,7 +503,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	}
 
 	/**
-<<<<<<< .mine
 	 * Fills the nodal distribution mode:
 	 * True: Automatic Nodal Distribution;
 	 * False: Manual Nodal Distribution.
@@ -9633,9 +9632,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 
 
-				// - Pegar, em cada T3, a degeneração de cada um de seus 3 nós
-				// - Persistir esssa degeneração com seus valores inernos
-				// - retirar a persistência dos valores internos para os nós, retirar do arquivo XSD também
+				// - Pegar, em cada T3, a degeneraï¿½ï¿½o de cada um de seus 3 nï¿½s
+				// - Persistir esssa degeneraï¿½ï¿½o com seus valores inernos
+				// - retirar a persistï¿½ncia dos valores internos para os nï¿½s, retirar do arquivo XSD tambï¿½m
 				//
 
 

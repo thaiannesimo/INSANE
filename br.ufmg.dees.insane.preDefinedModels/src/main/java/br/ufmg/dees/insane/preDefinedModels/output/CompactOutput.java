@@ -378,7 +378,9 @@ public class CompactOutput {
 	/**@param model A BemModel.
 	 * @param solution A Solution.
 	 * @param path A String.
-	 * @param currentStep A int.*/
+	 * @param currentStep A int.
+	 * @param loadFactorTotal loadFactorTotal.
+	 * */
 	public static void writeNodalResults(BemModel model, Solution solution, String path, int currentStep, double loadFactorTotal) {
 
 		ListIterator<Node> list = model.getNodesList().listIterator();
@@ -433,7 +435,7 @@ public class CompactOutput {
 
 
 
-			if(n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES)) {
+			if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(SLFEPCMVonMises.INTERNAL_VARIABLES)) {
 				aux += ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables().get(SLFEPCMVonMises.INTERNAL_VARIABLES)).getElement(0) + "\t";
 			}
 
