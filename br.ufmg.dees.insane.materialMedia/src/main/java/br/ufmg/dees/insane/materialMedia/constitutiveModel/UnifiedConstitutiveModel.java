@@ -403,6 +403,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;
+		} else if (constModel.equals("SLFEPCM_MP_VonMises")) {
+			filter = new SLFEPCMMaterialPointVonMises();
+			return filter;
 		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();
 			return filter;

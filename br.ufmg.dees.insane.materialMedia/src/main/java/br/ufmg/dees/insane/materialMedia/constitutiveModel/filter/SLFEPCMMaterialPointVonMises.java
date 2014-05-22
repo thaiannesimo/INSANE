@@ -40,13 +40,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a ElastoPlastic VonMises constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 13/09/2010
  */
 public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/** The tolerance used to verify plastification. */
 	private final double tol = 0.00000001;
 	/** The number maximum of iteractions. */
@@ -84,16 +85,18 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		return this.getElasticTensor(cpm, mat, cv);
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = this.getInelasticGrad(cpm, mat, cv); // m = stress based
-		Tensor mb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(m); // mb = strain based
+		Tensor mb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(m); // mb =
+																		// strain
+																		// based
 		mb.scale(-1.0);
 		return mb;
 	}
@@ -101,12 +104,15 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = this.getInelasticGrad(cpm, mat, cv); // n = stress based
-		Tensor nb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(n); // nb = strain based
+		Tensor nb = this.getElasticTensor(cpm, mat, cv).ijklDOTkl(n); // nb =
+																		// strain
+																		// based
 		return nb;
 	}
 
 	/**
 	 * Associated plasticity the inelastic gradient n=m.
+	 * 
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -174,8 +180,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return fi.getElement(0, 0);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -190,9 +200,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return phi;
 	}
 
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getInternalVariables(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -208,8 +221,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return q;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -220,7 +237,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		double dGamma = (Double) cv.get(SLFEPCMMaterialPointVonMises.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(cpm, mat, cv, previous);
 		fYG.scale(dGamma);
-		
+
 		IVector pPS = cpm.getActiveInternalVariablesVector(((Tensor) previous.get(SLFEPCMMaterialPointVonMises.PLASTIC_STRAIN)).getTensor());
 		IVector cPS = cpm.getActiveInternalVariablesVector(((Tensor) cv.get(SLFEPCMMaterialPointVonMises.PLASTIC_STRAIN)).getTensor());
 		cPS = cPS.scale2(-1.0);
@@ -254,8 +271,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return r;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -276,8 +297,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return fYG;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -289,7 +314,8 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		IVector r = cpm.getActiveInternalVariablesVector(t.getTensor());
 		// o metodo getYieldGradStress(...) tem que ser reduzido pelo
 		// getActiveInternalVariablesVector(...)
-		// para se coerente com o algoritmo de retorno em relacao as componentes de
+		// para se coerente com o algoritmo de retorno em relacao as componentes
+		// de
 		// deformacao.
 		// Sigma12 = G*Epsilon12
 		// Tau12 = G*Gamma12
@@ -298,8 +324,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return r;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -307,15 +337,20 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	 * @return vector
 	 */
 	private IVector getYieldGradInternalVar(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// df/dq = 1.0 -> see book "Computational Methods for Plasticity: Theory and Applications" -
+		// df/dq = 1.0 -> see book
+		// "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen page 204
 		IVector fYGIV = new IVector(1);
 		fYGIV.setElement(0, 1.0);
 		return fYGIV;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -323,7 +358,8 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	 * @return vector
 	 */
 	protected IMatrix getD2FDS2(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] * norm[s[n+1]ij]
+		// qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] *
+		// norm[s[n+1]ij]
 		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 		// m = [(3/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
 		Tensor m = this.getInelasticGrad(cpm, mat, cv);
@@ -346,18 +382,18 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		// aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
 
 		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-		//		if (am instanceof PlaneStress) {
-		//			Tensor p = new Tensor(4);
-		//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-		//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-		//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-		//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-		//			p.setValue(3, 3, 3, 3, 2.0);
-		//			aux1 = p;
-		//		}
+		// if (am instanceof PlaneStress) {
+		// Tensor p = new Tensor(4);
+		// p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+		// p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+		// p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+		// p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+		// p.setValue(3, 3, 3, 3, 2.0);
+		// aux1 = p;
+		// }
 
 		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+		// -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
 		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
 		Tensor d2fds2 = new Tensor(4);
 		// ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
@@ -366,8 +402,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return cpm.reduceToMatrix(d2fds2);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -379,8 +419,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return cpm.reduceToMatrix(d2fdq2);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -392,8 +436,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return cpm.reduceToMatrix(d2fdsdq);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -405,8 +453,12 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return cpm.reduceToMatrix(d2fdqds);
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param cpm cpm
 	 * @param mat mat
 	 * @param cv cv
@@ -423,8 +475,13 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return d;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix,
+	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param d matrix
 	 * @param cpm cpm
 	 * @param mat mat
@@ -433,12 +490,13 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	 * @return matrix
 	 */
 	protected IMatrix getHeissianMatrix(IMatrix d, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// compliance is the matrix that applied to the stress vector, returns the strain vector
+		// compliance is the matrix that applied to the stress vector, returns
+		// the strain vector
 		// for plane stress:
 		//
-		// |     Exx    |   | (1/E)   -(Nu/E)   0  | |Sxx|
-		// |     Eyy    | = |-(Nu/E)   (1/E)    0  |*|Syy|
-		// |Gamxy = 2Exy|   |   0        0    (1/G)| |Sxy|
+		// | Exx | | (1/E) -(Nu/E) 0 | |Sxx|
+		// | Eyy | = |-(Nu/E) (1/E) 0 |*|Syy|
+		// |Gamxy = 2Exy| | 0 0 (1/G)| |Sxy|
 		//
 		IMatrix compliance = cpm.getCompliance(mat.getPs());
 		// size = 4, for 2D problems and, size = 7, for 3D problems
@@ -447,7 +505,7 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		double dGamma = (Double) cv.get(SLFEPCMMaterialPointVonMises.PLASTIC_MULTIPLIER);
 		// d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
 		// where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-		//               -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+		// -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
 		IMatrix d2fds2 = this.getD2FDS2(cpm, mat, cv, previous);
 
 		IMatrix heissian = new IMatrix(size, size);
@@ -474,8 +532,13 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		return heissian;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix,
+	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param d matrix
 	 * @param cpm cpm
 	 * @param mat mat
@@ -525,22 +588,25 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 
 	/**
 	 * {@inheritDoc}
+	 * 
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
 	}
-	
+
 	/**
 	 * {@inheritDoc}
+	 * 
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-	this.closestPointProjection(e, cpm, mat, cv, previous);
+		this.closestPointProjection(e, cpm, mat, cv, previous);
 	}
 
 	/**
 	 * The method computes the unload law.
+	 * 
 	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
@@ -654,8 +720,10 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
-	/** Closest point projection algorithm.
+
+	/**
+	 * Closest point projection algorithm.
+	 * 
 	 * @param e strain vector
 	 * @param cpm cpm
 	 * @param mat mat
@@ -675,7 +743,8 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		double dGamma = 0.0;
 		IVector q = null;
 		do {
-			// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
+			// 2. - Checking the yielding condition and evaluating the residuals
+			// flow rule and the
 			// hardening law
 			// computing the elastic stresses
 			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
@@ -707,8 +776,9 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 			} else {
 				conv = false;
 			}
-			
-			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of
+
+			// 3. Computing the elastic moduli and the tangent consistent moduli
+			// and the inverse of
 			// [A] matrix
 			IMatrix d = this.getModuliTangentConsistent(cpm, mat, cv, previous);
 			IMatrix invA = this.getHeissianMatrix(d, cpm, mat, cv, previous);
@@ -753,7 +823,6 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		IVector aux = new IVector(intvar);
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
-
 	} // end of "closest point" method
-	
+
 }

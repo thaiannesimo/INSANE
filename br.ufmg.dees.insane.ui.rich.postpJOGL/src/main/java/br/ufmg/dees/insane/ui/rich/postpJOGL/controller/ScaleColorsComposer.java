@@ -93,48 +93,50 @@ public class ScaleColorsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (((PostpViewStateJOGL) this.view.getViewStateJOGL()).getNodalsPlotContoursViewState().isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
-			dr.getGL().glPushMatrix();
-			dr.getGL().glLoadIdentity();
+		if (((PostpViewStateJOGL) this.view.getViewStateJOGL()).getNodalsPlotContoursViewState().isContourOnOff() || ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
+			if (!this.view.getViewStateJOGL().isInAction()) {
 
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 1000000, auxView.y + 1000000);
-			IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-			deltaY = 35.0 * aux2.distance(aux) / 100000.0;
-			deltaX = 1.2 * deltaY / 35.0;
+				dr.getGL().glPushMatrix();
+				dr.getGL().glLoadIdentity();
 
-			// getting delta value
-			aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
-			auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-			auxView2 = new Point(0, 0);
-			aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-			width = aux2.getX();
+				IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+				Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+				Point auxView2 = new Point(auxView.x + 1000000, auxView.y + 1000000);
+				IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+				deltaY = 35.0 * aux2.distance(aux) / 100000.0;
+				deltaX = 1.2 * deltaY / 35.0;
 
-			// getting delta value
-			aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
-			auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-			auxView2 = new Point(0, 0);
-			aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-			heigth = aux2.getY();
-			
-			
-			dr.getGL().glLineWidth(1.0f);
-			if (this.scaleColorsVisualizable.getScalePosition().equals("Bottom")) {
-				drawScaleBotton(dr);
-			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Top")) {
-				drawScaleTop(dr);
-			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Left")) {
-				drawScaleLeft(dr);
-			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Right")) {
-				drawScaleLeft(dr);
-			} else {
-				drawScaleLeft(dr);
+				// getting delta value
+				aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
+				auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+				auxView2 = new Point(0, 0);
+				aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+				width = aux2.getX();
+
+				// getting delta value
+				aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
+				auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+				auxView2 = new Point(0, 0);
+				aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+				heigth = aux2.getY();
+
+				dr.getGL().glLineWidth(1.0f);
+				if (this.scaleColorsVisualizable.getScalePosition().equals("Bottom")) {
+					drawScaleBotton(dr);
+				} else if (this.scaleColorsVisualizable.getScalePosition().equals("Top")) {
+					drawScaleTop(dr);
+				} else if (this.scaleColorsVisualizable.getScalePosition().equals("Left")) {
+					drawScaleLeft(dr);
+				} else if (this.scaleColorsVisualizable.getScalePosition().equals("Right")) {
+					drawScaleLeft(dr);
+				} else {
+					drawScaleLeft(dr);
+				}
+
+				drawDescription(dr);
+
+				dr.getGL().glPopMatrix();
 			}
-
-			drawDescription(dr);
-
-			dr.getGL().glPopMatrix();
 		}
 	}
 	

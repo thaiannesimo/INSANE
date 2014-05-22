@@ -105,7 +105,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double g12 = matPs.getElement(3, 3);
 
-		double coef = 1 / (1 - ((e1 * e2 * v * v) / (e0 * e0)));
+		double coef = 1.0 / (1.0 - ((e1 * e2 * v * v) / (e0 * e0)));
 
 		d.setElement(0, 0, e1);
 		d.setElement(0, 1, (v * e1 * e2) / e0);
@@ -115,7 +115,7 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		d.setElement(1, 2, 0.0);
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+		d.setElement(2, 2, (1.0 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
 
 		d.scale(coef);
 

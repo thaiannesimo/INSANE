@@ -125,16 +125,6 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 			IVector natCoordsInGlobCoords = e.getCartesianPointCoords(naturalCoords);
 
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, natCoordsInGlobCoords, cartesianNodalCoordsMatrix, incidence); // pouco
-																																			// otimizado
-																																			// nao
-																																			// preciso
-																																			// passar
-																																			// cartesianNodalCoordsMatrix
-																																			// pq
-																																			// os
-																																			// n�s
-																																			// j�
-																																			// tem
 																																			// isso
 			IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 

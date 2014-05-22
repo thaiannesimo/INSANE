@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStrainSmearedCracking;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
@@ -524,7 +525,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {
+		if (am instanceof PlaneStrainSmearedCracking || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric) {
 			return true;
 		}
 		return false;
