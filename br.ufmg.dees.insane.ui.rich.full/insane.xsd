@@ -1119,6 +1119,7 @@
             			<xs:element minOccurs="0" ref="Lambda"/>
             			<xs:element minOccurs="0" ref="Q"/>
             			<xs:element minOccurs="0" ref="Theta"/>
+            			<xs:element minOccurs="0" ref="AssociateFrequency"/>
         		</xs:all>
         		<xs:attribute name="class" type="xs:NCName" use="required"/>
         		<xs:attribute name="label" type="xs:string" use="required"/>
@@ -1132,6 +1133,7 @@
 	<xs:element name="Lambda" type="xs:string"/>
 	<xs:element name="Q" type="xs:string"/>
 	<xs:element name="Theta" type="xs:string"/>
+	<xs:element name="AssociateFrequency" type="xs:string"/>
     
 <!-- XML Schema for NODE_LIST -->
 	

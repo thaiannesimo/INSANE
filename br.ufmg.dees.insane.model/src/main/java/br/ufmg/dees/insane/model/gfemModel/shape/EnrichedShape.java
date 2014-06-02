@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -48,7 +49,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a general enriched shape.
  * 
  * @author Fel�cio Barros, Phillipe Alves, Roque Pitangueira
- * @since October 2010
+ * @since October 2010, last modified May 2014
  */
 public class EnrichedShape extends Shape implements Serializable {
 
@@ -215,6 +216,8 @@ public class EnrichedShape extends Shape implements Serializable {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 				} else {
 					// nodalParcialMultipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
@@ -941,7 +944,7 @@ public class EnrichedShape extends Shape implements Serializable {
 		int problemDimension = cN.getNumCol();
 		ArrayList<ElementNode> incidence = e.getIncidence();
 
-		// calculing jacobian
+		// calculating jacobian
 		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
 		int jacobianNumCol = cN.getNumCol();
 		IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
@@ -984,7 +987,7 @@ public class EnrichedShape extends Shape implements Serializable {
 		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
 		puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
 
-		// creating news ArrayList (final DerivedShapeFunction)
+		// creating new ArrayLists (final DerivedShapeFunction)
 		ArrayList<Double> newXDerivedShapeFunction0 = new ArrayList<Double>();
 		ArrayList<Double> newXDerivedShapeFunction1 = new ArrayList<Double>();
 		ArrayList<Double> newXDerivedShapeFunction2 = new ArrayList<Double>();
@@ -1065,6 +1068,11 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 				} else {
 					// multipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
@@ -1186,7 +1194,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			//
 			//
 
-			// 5 - Multiplica a parti��o da unidade pelos multiplicadores
+			// 5 - Multiplica a particao da unidade pelos multiplicadores
 			if (problemDimension == 1 && nodalTotalXDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
 					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));

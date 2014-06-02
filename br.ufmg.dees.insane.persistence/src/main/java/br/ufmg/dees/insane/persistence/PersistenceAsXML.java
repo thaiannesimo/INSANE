@@ -215,6 +215,7 @@ import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
@@ -339,7 +340,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * 
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
- * @version 14/11/2012, last modified December 2012
+ * @version 14/11/2012, last modified May 2014
  */
 public class PersistenceAsXML extends Observable implements Persistence, Observer, Serializable {
 
@@ -6253,6 +6254,21 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									theta.add(Double.parseDouble(stk.nextToken()));
 								}
 								((CrackEnrichment) enrich).setTheta0(theta.get(0));
+							}
+						}
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
+							enrich = new TrigonometricEnrichment();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "AssociateFrequency"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> freq = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									freq.add(Double.parseDouble(stk.nextToken()));
+								}
+								((TrigonometricEnrichment) enrich).setAssossiateFrequency(freq);
 							}
 						}
 						((GFemModel) model).add(enrich);

@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing a general enriched.
  * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since October 2010
+ * @since October 2010, last modified May 2014
  */
 public abstract class EnrichmentType {
 
@@ -137,6 +137,8 @@ public abstract class EnrichmentType {
 	public static EnrichmentType createInstance(String s) {
 		if (s.equals("PolynomialEnrichment")) {
 			return new PolynomialEnrichment();
+		} else if (s.equals("TrigonometricEnrichment")) {
+			return new TrigonometricEnrichment();
 		}
 		return null;
 	}
