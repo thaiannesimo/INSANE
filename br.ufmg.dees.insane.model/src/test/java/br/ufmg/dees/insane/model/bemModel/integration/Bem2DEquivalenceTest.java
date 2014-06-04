@@ -1103,6 +1103,8 @@ public class Bem2DEquivalenceTest extends TestCase {
 		BemIntegrator regularT = new BemRegularTriangularElementsIntegrator();
 		BemIntegrator weaklyQ = new Weakly2D3DLachatWatson();
 
+		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(64);
+
 		IMatrix eT = new IMatrix(2, 4);
 		IMatrix eQ = new IMatrix(2, 4);
 
@@ -1171,6 +1173,9 @@ public class Bem2DEquivalenceTest extends TestCase {
 		BemIntegrator stronglyT = new Strongly2DTriangularElements();
 		BemIntegrator regularT = new BemRegularTriangularElementsIntegrator();
 		BemIntegrator stronglyQ = new Strongly2D3DGaoDavies();
+
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(64);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsStronglySingPart(64);
 
 		IMatrix eT = new IMatrix(4, 4);
 		IMatrix eQ = new IMatrix(4, 4);
