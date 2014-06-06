@@ -53,9 +53,9 @@ public class GFEMSolverAdapter extends SolverAdapter {
 		LinearEquationSystems sel = new LinearEquationSystems();
 		//IVector res = sel.croutSolver(c, q);
 		// IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
-		// IVector res = sel.babuskaSolverWithCholesky(c, p);
+		// IVector res = sel.babuskaSolverWithCholesky(c, q);
 		 IVector res = sel.babuskaSolverWithCrout(c, q);
-		// IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
+		// IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
 		return res;
 	}
 

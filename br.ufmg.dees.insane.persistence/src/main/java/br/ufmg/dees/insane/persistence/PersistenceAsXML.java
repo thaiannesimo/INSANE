@@ -1028,12 +1028,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 
 				// setting the solver adapter
-				if (this.model instanceof FemModel) {
-					step.setSolverAdapter(new FEMSolverAdapter());
-				} else if (this.model instanceof GFemModel) {
+			    if (this.model instanceof GFemModel) {
 					step.setSolverAdapter(new GFEMSolverAdapter());
 				} else if (this.model instanceof BemModel) {
 					step.setSolverAdapter(new BEMSolverAdapter());
+				} else if (this.model instanceof FemModel) {
+					step.setSolverAdapter(new FEMSolverAdapter());
 				}
 
 				// Read "<NumMaxIterations ...>"

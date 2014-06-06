@@ -712,7 +712,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The total form of matrix A of this Element in the global coords.
 	 */
 	public IMatrix getTotalA() {
-		return this.elm.getTotalA();
+		return this.elm.getProblemDriver().getTotalA(this);
 	}
 
 	/**
@@ -721,7 +721,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The total form of matrix B of this Element in the global coords.
 	 */
 	public IMatrix getTotalB() {
-		return this.elm.getTotalB();
+		return this.elm.getProblemDriver().getTotalB(this);
 	}
 
 	/**
@@ -731,7 +731,7 @@ public class GFemElement extends ParametricElement {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getTotalC() throws Exception {
-		return this.elm.getTotalC();
+		return this.elm.getProblemDriver().getTotalC(this);
 	}
 
 	/**
