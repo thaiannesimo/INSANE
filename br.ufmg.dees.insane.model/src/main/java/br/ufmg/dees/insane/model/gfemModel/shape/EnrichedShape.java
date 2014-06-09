@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing a general enriched shape.
  * 
- * @author Fel�cio Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010, last modified May 2014
  */
 public class EnrichedShape extends Shape implements Serializable {
@@ -125,8 +125,7 @@ public class EnrichedShape extends Shape implements Serializable {
 	/**
 	 * Returns the GFEM shape function (classic GFEM and GFEMgl).
 	 * 
-	 * @param g natural coordinate --> gauss point where will be calculated
-	 *        discrete values
+	 * @param g natural coordinate --> gauss point where will be calculated discrete values
 	 * @param e element
 	 * @return GFEM shape function
 	 **/
@@ -167,12 +166,7 @@ public class EnrichedShape extends Shape implements Serializable {
 		// looping nodes and storing multipliers --> multipliers will multiply
 		// the PU
 		int numberOfNodes = incidence.size();
-		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop
-																		// number
-																		// of
-																		// nodes
-																		// -->
-																		// contNode=currentNode
+		for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop number of nodes --> contNode=currentNode
 
 			// 1 - Storing the partition of unity from the current node
 			if (problemDimension == 1) {
@@ -190,10 +184,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			//
 
 			// 2 - Getting the enrichment associates with the current node
-			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // storing
-																										// the
-																										// enrichment
-																										// matrix
+			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
 			int numberOfEnrichmentTypes = enrichmentArray.size();
 			//
 
@@ -203,11 +194,7 @@ public class EnrichedShape extends Shape implements Serializable {
 			//
 
 			// 4 - Looping in different types of enrichment
-			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop
-																							// in
-																							// types
-																							// of
-																							// enrichment
+			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop in types of enrichment
 
 				// 4.1 - Get partial multipliers associated with current
 				// enrichment

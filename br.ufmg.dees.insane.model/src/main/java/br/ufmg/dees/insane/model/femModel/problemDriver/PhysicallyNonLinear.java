@@ -75,7 +75,6 @@ public class PhysicallyNonLinear extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-		
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
 				double angle = ((Bar) e).getOrietation();
@@ -83,7 +82,6 @@ public class PhysicallyNonLinear extends Parametric {
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			}
-			
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.mul(matrixT);
@@ -117,7 +115,6 @@ public class PhysicallyNonLinear extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
 				double angle = ((Bar) e).getOrietation();
@@ -125,7 +122,6 @@ public class PhysicallyNonLinear extends Parametric {
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			}
-			
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.mul(matrixT);
@@ -157,6 +153,5 @@ public class PhysicallyNonLinear extends Parametric {
 			return true;
 		}
 		return false;
-	} 
-	
+	} 	
 }

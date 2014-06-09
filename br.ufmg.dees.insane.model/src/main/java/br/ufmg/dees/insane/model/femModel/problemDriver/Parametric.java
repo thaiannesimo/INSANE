@@ -86,7 +86,6 @@ public class Parametric extends SolidMech {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-						
 			IMatrix matrixT;
 			if (analysisModel instanceof ContactPointPlane) {
 				double angle = ((Bar) e).getOrietation();
@@ -94,7 +93,6 @@ public class Parametric extends SolidMech {
 			} else {
 				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			}
-			
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.mul(matrixT);
@@ -126,9 +124,8 @@ public class Parametric extends SolidMech {
 				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
-		}
-		
-		//add Line Equivalent Node Values
+		}	
+		// add Line Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
@@ -138,8 +135,7 @@ public class Parametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
-
-		//add Area Equivalent Node Values
+		// add Area Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
@@ -149,8 +145,7 @@ public class Parametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
-
-		//add Volume Equivalent Node Values
+		// add Volume Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();

@@ -57,26 +57,24 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCase;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-
 /**
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
- *
+ * @since May 2005, last modified 05 May 2014
  */
 
 public class GFemAssembler extends FemAssembler {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * 
+	 * Constructs a GFemAssembler.
 	 */
 	public GFemAssembler() {
-		
 	}
 
 	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.assembler.FemAssembler#update()
-	 */
+	 * 
+	 * @see br.ufmg.dees.insane.assembler.FemAssembler#update() */
 	@Override
 	public void update() throws Exception {
 		super.update();
@@ -84,14 +82,14 @@ public class GFemAssembler extends FemAssembler {
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getXp() {
 		IVector pdv = new IVector(this.getSizeOfXp());
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
-			//Storing nodes' equivalent DualVariable vector to model's prescribed X vector
-			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
+			// Storing nodes' equivalent DualVariable vector to model's
+			// prescribed X vector
+			for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
 				int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 				if (a < 0) {
 					if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
@@ -104,13 +102,14 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (pdv);
 	}
-	
-	/** 
-	 * Numbers the equations of an Element.<p>
-	 * <b><i>Method numberNodeEquations() must have been previously called.</i></b><p>
-	 * Positive numbers are related to possible displacements.<br>
+
+	/**
+	 * Numbers the equations of an Element.
+	 * 
+	 * Method numberNodeEquations() must have been previously called. Positive numbers are related to possible displacements.<br>
 	 * Negative numbers are related to restraints to that displacement.<br>
 	 * Zero is related to invalid displacement to that type of AnalysisModel.
+	 * 
 	 * @see #numberNodeEquations
 	 * @param e The element
 	 * @return The element's equations
@@ -129,13 +128,12 @@ public class GFemAssembler extends FemAssembler {
 				} else {
 					equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
 				}
-
 			}
 			i += nDOF;
 		}
 		return equations;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -144,7 +142,7 @@ public class GFemAssembler extends FemAssembler {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getC();
-			//Adding elements' stiffness matrix to model's stiffness matrix
+			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int a = redEquations[i];
@@ -155,13 +153,11 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-
-		//Adding nodal stiffness to model's stiffness matrix
+		// Adding nodal stiffness to model's stiffness matrix
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				//int a = node.getNumberOfEnrichedDOF();
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {
@@ -170,22 +166,16 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
-		//System.out.println(kr);
-		
-		//Adding stiffness related with penalty method
-		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		// Adding stiffness related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
 		if (penaltyFactor != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
 				IMatrix cpm = ((GFemElement) element).getCpm();
-				
-				//System.out.println(cpm);
-				
 				cpm.scale(penaltyFactor);
-				//Adding elements' stiffness matrix to model's stiffness matrix
+				// Adding elements' stiffness matrix to model's stiffness matrix
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 						int a = redEquations[i];
@@ -196,8 +186,8 @@ public class GFemAssembler extends FemAssembler {
 					}
 				}
 			}
-		}	
-		double kappa = ((GFemModel) this.getModel()).getKappaParameter(); //taking kappa - cauchy boundary condition
+		}
+		double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
 		if (kappa != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
@@ -205,7 +195,7 @@ public class GFemAssembler extends FemAssembler {
 				int[] redEquations = this.getElementEquations(element);
 				IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
 				cpmCauchy.scale(kappa);
-				//Adding elements' stiffness matrix to model's stiffness matrix
+				// Adding elements' stiffness matrix to model's stiffness matrix
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 						int a = redEquations[i];
@@ -217,10 +207,9 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
 		return (kr);
 	}
-		
+
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
@@ -229,7 +218,7 @@ public class GFemAssembler extends FemAssembler {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getIncrementalC();
-			//Adding elements' stiffness matrix to model's stiffness matrix
+			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int a = redEquations[i];
@@ -240,13 +229,12 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-
-		//Adding nodal stiffness to model's stiffness matrix
+		// Adding nodal stiffness to model's stiffness matrix
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
+				for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {
 						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
@@ -254,9 +242,8 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
-		//Adding stiffness related with penalty method
-		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		// Adding stiffness related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
 		if (penaltyFactor != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
@@ -264,7 +251,7 @@ public class GFemAssembler extends FemAssembler {
 				int[] redEquations = this.getElementEquations(element);
 				IMatrix cpm = ((GFemElement) element).getCpm();
 				cpm.scale(penaltyFactor);
-				//Adding elements' stiffness matrix to model's stiffness matrix
+				// Adding elements' stiffness matrix to model's stiffness matrix
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 						int a = redEquations[i];
@@ -275,7 +262,7 @@ public class GFemAssembler extends FemAssembler {
 					}
 				}
 			}
-		}	
+		}
 		return (kr);
 	}
 	
@@ -287,7 +274,7 @@ public class GFemAssembler extends FemAssembler {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getTotalC();
-			//Adding elements' stiffness matrix to model's stiffness matrix
+			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int a = redEquations[i];
@@ -298,13 +285,12 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-
-		//Adding nodal stiffness to model's stiffness matrix
+		// Adding nodal stiffness to model's stiffness matrix
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
+				for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {
 						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
@@ -312,9 +298,8 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
-		//Adding stiffness related with penalty method
-		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		// Adding stiffness related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
 		if (penaltyFactor != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
@@ -322,7 +307,7 @@ public class GFemAssembler extends FemAssembler {
 				int[] redEquations = this.getElementEquations(element);
 				IMatrix cpm = ((GFemElement) element).getCpm();
 				cpm.scale(penaltyFactor);
-				//Adding elements' stiffness matrix to model's stiffness matrix
+				// Adding elements' stiffness matrix to model's stiffness matrix
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 						int a = redEquations[i];
@@ -333,10 +318,10 @@ public class GFemAssembler extends FemAssembler {
 					}
 				}
 			}
-		}	
+		}
 		return (kr);
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getFp() throws Exception {
 		IVector efv = new IVector(this.getSizeOfXu());
@@ -345,7 +330,7 @@ public class GFemAssembler extends FemAssembler {
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
-			//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+			// Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
 			IVector efvLocal = element.getF();
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				int a = redEquations[i];
@@ -356,14 +341,13 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (efv);
 	}
-	
-/** {@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public IVector getNp() {
 		IVector pr = new IVector(this.getSizeOfXu());
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
-			
 			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -371,9 +355,8 @@ public class GFemAssembler extends FemAssembler {
 					}
 				}
 			}
-			
-			//Adding concentrated "restraints" related with penalty method
-			double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+			// Adding concentrated "restraints" related with penalty method
+			double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
 			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE_RESTRAINT)) {
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -385,7 +368,7 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (pr);
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getEp() {
 		IVector efv = new IVector(this.getSizeOfXu());
@@ -395,7 +378,8 @@ public class GFemAssembler extends FemAssembler {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
 			IVector e = element.getE();
-			//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+			// Adding elements' equivalent DualVariable vector to model's
+			// equivalent DualVariable vector
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				int a = redEquations[i];
 				if (a > 0) {
@@ -403,21 +387,17 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
-		//Adding forces related with penalty method
-		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		// Adding forces related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
 		if (penaltyFactor != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
 				IVector rpm = ((GFemElement) element).getRpm();
-				
-				
-				
-				
 				rpm.scale(penaltyFactor);
-				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+				// Adding elements' equivalent DualVariable vector to model's
+				// equivalent DualVariable vector
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					int a = redEquations[i];
 					if (a > 0) {
@@ -426,17 +406,21 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
-		
-		//Adding forces related with cauchy
-		double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); //taking penalty factor from model
+		// Adding forces related with cauchy
+		double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+																				// penalty
+																				// factor
+																				// from
+																				// model
 		if (kappaFactor != 0) {
 			elements = this.getModel().getElementsList().listIterator();
 			while (elements.hasNext()) {
 				Element element = elements.next();
 				int[] redEquations = this.getElementEquations(element);
 				IVector rpm = ((GFemElement) element).getRpmCauchy();
-				//rpm.scale(kappaFactor);
-				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+				// rpm.scale(kappaFactor);
+				// Adding elements' equivalent DualVariable vector to model's
+				// equivalent DualVariable vector
 				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					int a = redEquations[i];
 					if (a > 0) {
@@ -447,12 +431,12 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (efv);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void addRestraints(ValueCombination vc) {
 		this.addRestraints(vc, 0.0);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void addRestraints(ValueCombination vc, double time) {
 		this.initRestraints();
@@ -461,7 +445,7 @@ public class GFemAssembler extends FemAssembler {
 		while (iterator.hasNext()) {
 			ValueCase vcase = iterator.next();
 
-			//Setting nodal restraints
+			// Setting nodal restraints
 			HashMap<Node, PointValues> vmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getNodalValues();
 			Set<Node> keys = vmap.keySet();
 			Iterator<Node> iter = keys.iterator();
@@ -472,7 +456,7 @@ public class GFemAssembler extends FemAssembler {
 				node.addNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dpv);
 			}
 
-			//Setting initial equivalent nodal restraints
+			// Setting initial equivalent nodal restraints
 			ArrayList<InitialEquivalentNodalValue> iniEqList = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getIniEqNodalValue();
 			Iterator<InitialEquivalentNodalValue> iniEqIter = iniEqList.iterator();
 			while (iniEqIter.hasNext()) {
@@ -484,7 +468,7 @@ public class GFemAssembler extends FemAssembler {
 				elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT, dpv);
 			}
 
-			//Setting element point restraints
+			// Setting element point restraints
 			HashMap<Element, ArrayList<PointValue>> pvmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmPointValues();
 			Set<Element> elmKeys = pvmap.keySet();
 			Iterator<Element> elmIter = elmKeys.iterator();
@@ -499,7 +483,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE_RESTRAINT, pvList);
 			}
 
-			//Setting element line restraints
+			// Setting element line restraints
 			HashMap<Element, ArrayList<ElementValue>> elmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmLineValues();
 			Set<Element> elmLineKeys = elmap.keySet();
 			Iterator<Element> elmLineIter = elmLineKeys.iterator();
@@ -516,7 +500,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE_RESTRAINT, evLineList);
 			}
 
-			//Setting element area restraints
+			// Setting element area restraints
 			HashMap<Element, ArrayList<ElementValue>> eamap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmAreaValues();
 			Set<Element> elmAreaKeys = eamap.keySet();
 			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
@@ -533,7 +517,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE_RESTRAINT, elAreaList);
 			}
 
-			//Setting element volume loads
+			// Setting element volume loads
 			HashMap<Element, ArrayList<ElementValue>> evmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmVolumeValues();
 			Set<Element> elmVolumeKeys = evmap.keySet();
 			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
@@ -551,8 +535,8 @@ public class GFemAssembler extends FemAssembler {
 			}
 		}
 	}
-	
-/** {@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public void initRestraints() {
 		Iterator<Node> iterator = this.getModel().getNodesList().iterator();
 		while (iterator.hasNext()) {
@@ -578,7 +562,7 @@ public class GFemAssembler extends FemAssembler {
 			}
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getEu() {
 		IVector refv = new IVector(this.getSizeOfXp());
@@ -588,8 +572,8 @@ public class GFemAssembler extends FemAssembler {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
 			IVector e = element.getE();
-			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getE().getSize(); i++) {
+			// Adding elements' stiffness matrix to model's stiffness matrix
+			for (int i = 0; i < e.getSize(); i++) {
 				int a = redEquations[i];
 				if (a < 0) {
 					refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
@@ -598,15 +582,15 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (refv);
 	}
-	
-/** {@inheritDoc} */
-	
+
+	/** {@inheritDoc} */
+
 	public IVector setProportionalLoad() throws Exception {
 		return this.setProportionalLoad(0.0);
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public IVector setProportionalLoad(double time) throws Exception {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
@@ -626,13 +610,13 @@ public class GFemAssembler extends FemAssembler {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public IVector setConstantLoad() throws Exception {
 		return this.setConstantLoad(0.0);
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public IVector setConstantLoad(double time) throws Exception {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
@@ -650,9 +634,10 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return efv;
 	}
-	
-	/** 
-	 * The difference to the normal FemAssembler: Global step 3 model xu vector receives more information than global step 1 (more dof information).   
+
+	/**
+	 * The difference to the normal FemAssembler: Global step 3 model xu vector receives more information than global step 1 (more dof information).
+	 * 
 	 * @param xu the answer from solution
 	 */
 	public void setXu(IVector xu) {
@@ -671,9 +656,10 @@ public class GFemAssembler extends FemAssembler {
 			node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(tempStateVariable);
 		}
 	}
-	
-	/** 
-	 * The difference to the normal FemAssembler: Global step 3 model ru vector receives more information than global step 1 (more dof information).   
+
+	/**
+	 * The difference to the normal FemAssembler: Global step 3 model ru vector receives more information than global step 1 (more dof information).
+	 * 
 	 * @param ru the answer from solution
 	 */
 	public void setNu(IVector ru) {
@@ -695,7 +681,7 @@ public class GFemAssembler extends FemAssembler {
 			}
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public void addLoading(LoadCombination lc) {
 		this.addLoading(lc, 0.0);
@@ -708,27 +694,28 @@ public class GFemAssembler extends FemAssembler {
 		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 		while (iterator.hasNext()) {
 			LoadCase lcase = iterator.next();
-			
-			//Setting nodal loads
+
+			// Setting nodal loads
 			HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 			Set<Node> keys = lmap.keySet();
 			Iterator<Node> iter = keys.iterator();
 			while (iter.hasNext()) {
 				Node node = iter.next();
-//				int dof = node.getNumberOfDegreesOfFreedom();
+				// int dof = node.getNumberOfDegreesOfFreedom();
 				DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
 				dpv.scale(lcase.getValue(time));
-//				DoublePointValues dpvEnrich = new DoublePointValues();
-//				for (int j = 0; j < dpv.getSize(); j++) {
-//					dpvEnrich.setPointValueAsDouble(j, dpv.getDoublePointValue(j));
-//				}
-//				for (int i = dpv.getSize(); i < dof; i++) {
-//					dpvEnrich.setPointValueAsDouble(i, 0.0);
-//				}
+				// DoublePointValues dpvEnrich = new DoublePointValues();
+				// for (int j = 0; j < dpv.getSize(); j++) {
+				// dpvEnrich.setPointValueAsDouble(j,
+				// dpv.getDoublePointValue(j));
+				// }
+				// for (int i = dpv.getSize(); i < dof; i++) {
+				// dpvEnrich.setPointValueAsDouble(i, 0.0);
+				// }
 				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
 			}
 
-			//Setting initial equivalent nodal loads
+			// Setting initial equivalent nodal loads
 			ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
 			Iterator<InitialEquivalentNodalLoad> iniEqIter = iniEqList.iterator();
 			while (iniEqIter.hasNext()) {
@@ -740,7 +727,7 @@ public class GFemAssembler extends FemAssembler {
 				elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
 			}
 
-			//Setting element point loads
+			// Setting element point loads
 			HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
 			Set<Element> elmKeys = plmap.keySet();
 			Iterator<Element> elmIter = elmKeys.iterator();
@@ -755,7 +742,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
 			}
 
-			//Setting element line loads
+			// Setting element line loads
 			HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
 			Set<Element> elmLineKeys = elmap.keySet();
 			Iterator<Element> elmLineIter = elmLineKeys.iterator();
@@ -772,7 +759,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 			}
 
-			//Setting element area loads
+			// Setting element area loads
 			HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
 			Set<Element> elmAreaKeys = eamap.keySet();
 			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
@@ -789,7 +776,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
 			}
 
-			//Setting element volume loads
+			// Setting element volume loads
 			HashMap<Element, ArrayList<ElementLoad>> evmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeLoads();
 			Set<Element> elmVolumeKeys = evmap.keySet();
 			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
@@ -806,7 +793,7 @@ public class GFemAssembler extends FemAssembler {
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 			}
 
-			//Setting thermal loads
+			// Setting thermal loads
 			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 			Set<Element> tlKeys = tlmap.keySet();
 			Iterator<Element> tlIter = tlKeys.iterator();
@@ -819,436 +806,471 @@ public class GFemAssembler extends FemAssembler {
 
 		}
 	}
-	
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.assembler.FemAssembler#numberEquations()
-//	 */
-//	@Override
-//	public void numberEquations() {
-//		// TODO Auto-generated method stub
-//		this.setSizeOfXu(0);
-//		this.setSizeOfXp(0);
-////		int nbOfStandardDOFs = 0;
-////		int nbOfEnrichedDOFs = 0;
-//		Node node;
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		while (nodes.hasNext()) {
-//			node = (Node)nodes.next();
-//			
-////			if(node.nodeValuesContainsKey("ENRICHMENT_TYPE")){
-////				nbOfEnrichedDOFs = node.getNumberOfEnrichedDOF();
-////			}	
-////			else{
-////				nbOfEnrichedDOFs = 0;
-////			}	
-////			nbOfStandardDOFs = node.getNumberOfDegreesOfFreedom();
-////			int totalDOFs = nbOfStandardDOFs+nbOfEnrichedDOFs;
-//			int totalDOFs = node.getNumberOfDegreesOfFreedom();
-//			ArrayList<Integer> totEquations = new ArrayList<Integer>(totalDOFs);
-//			for(int i=0; i<totalDOFs; i++){
-//				totEquations.add(i, 0);
-//			}	
-//			IntPointValues totalEquations = new IntPointValues();
-//			totalEquations.setPointValueAsInt(totEquations);
-//			node.setNodeValues(Node.EQUATIONS, totalEquations);
-//		
-//			for (int i=0; i<totalDOFs; i++){
-//				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
-//					this.setSizeOfXu(this.getSizeOfXu()+1);
-//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
-//				}
-//				else {
-//					this.setSizeOfXp(this.getSizeOfXp()+1);
-//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,-this.getSizeOfXp());
-//				}
-//				this.setSizeOfX(this.getSizeOfX() + 1);
-//			}
-//		}
-//	}
-	
-//	public IMatrix getCuu() throws Exception {
-//		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-//		kr.setZero();
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getC();
-//			//Adding elements' stiffness matrix to model's stiffness matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a > 0 && b > 0) {
-//						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
 
-//		//Adding nodal stiffness to model's stiffness matrix
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		while (nodes.hasNext()) {
-//			Node node = nodes.next();
-//			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-//				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-//					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-//					if (pos > 0) {
-//						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
-//					}
-//				}
-//			}
-//		}
-//		return (kr);
-//	}
-//	
-//	/** 
-//	 * Numbers the equations of an Element.<p>
-//	 * <b><i>Method numberNodeEquations() must have been previously called.</i></b><p>
-//	 * Positive numbers are related to possible displacements.<br>
-//	 * Negative numbers are related to restraints to that displacement.<br>
-//	 * Zero is related to invalid displacement to that type of AnalysisModel.
-//	 * @see #numberNodeEquations
-//	 * @param e The element
-//	 * @return The element's equations
-//	 */
-//	public int[] getElementEquations(Element e) {
-//		int[] equations = new int[e.getNumberOfDegreesOfFreedom()+e.getNumberOfEnrichedDOF()];
-//		ElementNode node;
-//		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
-//		int i = 0;
-//		while (nodes.hasNext()) {
-//			node = nodes.next();
-//			int nDOF = node.getNode().getNumberOfDegreesOfFreedom()+node.getNode().getNumberOfEnrichedDOF();
-//			for (int j = 0; j < nDOF; j++) {
-//				if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
-//					equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
-//				} else {
-//					equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-//				}
-//
-//			}
-//			i += nDOF;
-//		}
-//		return equations;
-//	}
-//		
-//	/*	
-//	/* (non-Javadoc)
-//	 * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCuu()
-//	 */
-//	public IMatrix getIncrementalCuu() throws Exception{
-//		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-//		kr.setZero();
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			XFEMElement element = (XFEMElement) elements.next();
-//			int[] redStdEquations = this.getStandardElementEquations(element);
-//			int[] redEnrEquations = this.getEnrichedElementEquations(element);
-//            IMatrix c = element.getIncrementalC();
-//			//Adding elements' stiffness matrix to model's stiffness matrix
-//			for (int i=0; i<element.getNumberOfStandardDOFs(); i++){
-//				for (int j=0; j<element.getNumberOfStandardDOFs(); j++){
-//					int a = redStdEquations[i];
-//					int b = redStdEquations[j];
-//					if (a>0 && b>0){
-//						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
-//					};
-//				};
-//			};
-//			
-//			for (int i=0; i<element.getNumberOfStandardDOFs(); i++){
-//				for (int j=0; j<element.getNumberOfEnrichedDOFs(); j++){
-//					int a = redStdEquations[i];
-//					int b = redEnrEquations[j];
-//					if (a>0 && b>0){
-//						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j+element.getNumberOfStandardDOFs()));
-//					};
-//				};
-//			};
-//			
-//			for (int i=0; i<element.getNumberOfEnrichedDOFs(); i++){
-//				for (int j=0; j<element.getNumberOfStandardDOFs(); j++){
-//					int a = redEnrEquations[i];
-//					int b = redStdEquations[j];
-//					if (a>0 && b>0){
-//						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i+element.getNumberOfStandardDOFs(), j));
-//					};
-//				};
-//			};
-//			
-//			//Adding element's stiffness matrix relative to enriched nodes to model's stiffness matrix
-//			for (int i=0; i<element.getNumberOfEnrichedDOFs(); i++){
-//				for (int j=0; j<element.getNumberOfEnrichedDOFs(); j++){
-//					int a = redEnrEquations[i];
-//					int b = redEnrEquations[j];
-//					if (a>0 && b>0){
-//						kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i+element.getNumberOfStandardDOFs(), j+element.getNumberOfStandardDOFs()));
-//					};
-//				};
-//			};
-//		};
-//
-//		return(kr);
-//	};
-	
-	
+	// /* (non-Javadoc)
+	// * @see br.ufmg.dees.insane.assembler.FemAssembler#numberEquations()
+	// */
+	// @Override
+	// public void numberEquations() {
+	// // TODO Auto-generated method stub
+	// this.setSizeOfXu(0);
+	// this.setSizeOfXp(0);
+	// // int nbOfStandardDOFs = 0;
+	// // int nbOfEnrichedDOFs = 0;
+	// Node node;
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// while (nodes.hasNext()) {
+	// node = (Node)nodes.next();
+	//
+	// // if(node.nodeValuesContainsKey("ENRICHMENT_TYPE")){
+	// // nbOfEnrichedDOFs = node.getNumberOfEnrichedDOF();
+	// // }
+	// // else{
+	// // nbOfEnrichedDOFs = 0;
+	// // }
+	// // nbOfStandardDOFs = node.getNumberOfDegreesOfFreedom();
+	// // int totalDOFs = nbOfStandardDOFs+nbOfEnrichedDOFs;
+	// int totalDOFs = node.getNumberOfDegreesOfFreedom();
+	// ArrayList<Integer> totEquations = new ArrayList<Integer>(totalDOFs);
+	// for(int i=0; i<totalDOFs; i++){
+	// totEquations.add(i, 0);
+	// }
+	// IntPointValues totalEquations = new IntPointValues();
+	// totalEquations.setPointValueAsInt(totEquations);
+	// node.setNodeValues(Node.EQUATIONS, totalEquations);
+	//
+	// for (int i=0; i<totalDOFs; i++){
+	// if (!node.nodeValuesContainsKey(Node.RESTRAINTS) ||
+	// !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)){
+	// this.setSizeOfXu(this.getSizeOfXu()+1);
+	// node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,this.getSizeOfXu());
+	// }
+	// else {
+	// this.setSizeOfXp(this.getSizeOfXp()+1);
+	// node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i,-this.getSizeOfXp());
+	// }
+	// this.setSizeOfX(this.getSizeOfX() + 1);
+	// }
+	// }
+	// }
 
-	
-	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getAuu() throws Exception {
-//		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getA();
-//			// Adding elements' mass matrix to model's mass matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a > 0 && b > 0) {
-//						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//
-//		// Adding nodal mass to model's mass matrix
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		while (nodes.hasNext()) {
-//			Node node = nodes.next();
-//			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-/////				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
-//					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {					
-//					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-//					if (pos > 0) {
-//						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
-//					}
-//				}
-//			}
-//		}
-//		return (kr);
-//	}
-//
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getAup() throws Exception {
-//		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getA();
-//			// Adding elements' mass matrix to model's mass matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a > 0 && b < 0) {
-//						k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//		return (k);
-//	}
-//	
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getApu() throws Exception {
-//		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getA();
-//			// Adding elements' mass matrix to model's mass matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a < 0 && b > 0) {
-//						k.setElement((-a) - 1, b - 1, k.getElement((-a) - 1, b - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//		return (k);
-//	}
-//	
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getApp() throws Exception {
-//		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix elmA = element.getA();
-//			// Adding elements' mass matrix to model's mass matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a < 0 && b < 0) {
-//						mat.setElement((-a) - 1, (-b) - 1, mat.getElement((-a) - 1, (-b) - 1) + elmA.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//
-//		// Adding nodal mass to model's damping matrix
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		int pos = 0;
-//		while (nodes.hasNext()) {
-//			Node node = nodes.next();
-//			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-/////			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
-//				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {				
-//					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
-//						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
-//						pos++;
-//					}
-//				}
-//			}
-//		}
-//
-//		return (mat);
-//	}	
-//	
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getBuu() throws Exception {
-//		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getB();
-//			// Adding elements' damping matrix to model's damping matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a > 0 && b > 0) {
-//						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//
-//		// Adding nodal damping to model's damping matrix
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		while (nodes.hasNext()) {
-//			Node node = nodes.next();
-//			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-/////			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
-//				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {				
-//					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-//					if (pos > 0) {
-//						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
-//					}
-//				}
-//			}
-//		}
-//		return (kr);
-//	}
-//	
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getBup() throws Exception {
-//		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getB();
-//			// Adding elements' damping matrix to model's damping matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a > 0 && b < 0) {
-//						k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//		return (k);
-//	}
-//	
-//	
-//	/** {@inheritDoc} */
-//
-//	public IMatrix getBpu() throws Exception {
-//		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix c = element.getB();
-//			// Adding elements' damping matrix to model's damping matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a < 0 && b > 0) {
-//						k.setElement((-a) - 1, b - 1, k.getElement((-a) - 1, b - 1) + c.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//		return (k);
-//	}
-//	
-//	
-//	/** {@inheritDoc} */
-//	
-//	public IMatrix getBpp() throws Exception {
-//		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-//		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-//		while (elements.hasNext()) {
-//			Element element = elements.next();
-//			int[] redEquations = this.getElementEquations(element);
-//			IMatrix elmB = element.getB();
-//			// Adding elements' damping matrix to model's damping matrix
-//			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-//				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-//					int a = redEquations[i];
-//					int b = redEquations[j];
-//					if (a < 0 && b < 0) {
-//						mat.setElement((-a) - 1, (-b) - 1, mat.getElement((-a) - 1, (-b) - 1) + elmB.getElement(i, j));
-//					}
-//				}
-//			}
-//		}
-//
-//		// Adding nodal damping to model's damping matrix
-//		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-//		int pos = 0;
-//		while (nodes.hasNext()) {
-//			Node node = nodes.next();
-//			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-/////			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
-//				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {				
-//					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
-//						mat.setElement(pos, pos, mat.getElement(pos, pos) + node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
-//						pos++;
-//					}
-//				}
-//			}
-//		}
-//
-//		return (mat);
-//	}	
-	
+	// public IMatrix getCuu() throws Exception {
+	// IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+	// kr.setZero();
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getC();
+	// //Adding elements' stiffness matrix to model's stiffness matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a > 0 && b > 0) {
+	// kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i,
+	// j));
+	// }
+	// }
+	// }
+	// }
+
+	// //Adding nodal stiffness to model's stiffness matrix
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// while (nodes.hasNext()) {
+	// Node node = nodes.next();
+	// if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+	// for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+	// int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+	// if (pos > 0) {
+	// kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) +
+	// node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+	// }
+	// }
+	// }
+	// }
+	// return (kr);
+	// }
+	//
+	// /**
+	// * Numbers the equations of an Element.<p>
+	// * <b><i>Method numberNodeEquations() must have been previously
+	// called.</i></b><p>
+	// * Positive numbers are related to possible displacements.<br>
+	// * Negative numbers are related to restraints to that displacement.<br>
+	// * Zero is related to invalid displacement to that type of AnalysisModel.
+	// * @see #numberNodeEquations
+	// * @param e The element
+	// * @return The element's equations
+	// */
+	// public int[] getElementEquations(Element e) {
+	// int[] equations = new
+	// int[e.getNumberOfDegreesOfFreedom()+e.getNumberOfEnrichedDOF()];
+	// ElementNode node;
+	// ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+	// int i = 0;
+	// while (nodes.hasNext()) {
+	// node = nodes.next();
+	// int nDOF =
+	// node.getNode().getNumberOfDegreesOfFreedom()+node.getNode().getNumberOfEnrichedDOF();
+	// for (int j = 0; j < nDOF; j++) {
+	// if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
+	// equations[j + i] =
+	// node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
+	// } else {
+	// equations[j + i] =
+	// node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+	// }
+	//
+	// }
+	// i += nDOF;
+	// }
+	// return equations;
+	// }
+	//
+	// /*
+	// /* (non-Javadoc)
+	// * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCuu()
+	// */
+	// public IMatrix getIncrementalCuu() throws Exception{
+	// IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+	// kr.setZero();
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// XFEMElement element = (XFEMElement) elements.next();
+	// int[] redStdEquations = this.getStandardElementEquations(element);
+	// int[] redEnrEquations = this.getEnrichedElementEquations(element);
+	// IMatrix c = element.getIncrementalC();
+	// //Adding elements' stiffness matrix to model's stiffness matrix
+	// for (int i=0; i<element.getNumberOfStandardDOFs(); i++){
+	// for (int j=0; j<element.getNumberOfStandardDOFs(); j++){
+	// int a = redStdEquations[i];
+	// int b = redStdEquations[j];
+	// if (a>0 && b>0){
+	// kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i, j));
+	// };
+	// };
+	// };
+	//
+	// for (int i=0; i<element.getNumberOfStandardDOFs(); i++){
+	// for (int j=0; j<element.getNumberOfEnrichedDOFs(); j++){
+	// int a = redStdEquations[i];
+	// int b = redEnrEquations[j];
+	// if (a>0 && b>0){
+	// kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) + c.getElement(i,
+	// j+element.getNumberOfStandardDOFs()));
+	// };
+	// };
+	// };
+	//
+	// for (int i=0; i<element.getNumberOfEnrichedDOFs(); i++){
+	// for (int j=0; j<element.getNumberOfStandardDOFs(); j++){
+	// int a = redEnrEquations[i];
+	// int b = redStdEquations[j];
+	// if (a>0 && b>0){
+	// kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) +
+	// c.getElement(i+element.getNumberOfStandardDOFs(), j));
+	// };
+	// };
+	// };
+	//
+	// //Adding element's stiffness matrix relative to enriched nodes to model's
+	// stiffness matrix
+	// for (int i=0; i<element.getNumberOfEnrichedDOFs(); i++){
+	// for (int j=0; j<element.getNumberOfEnrichedDOFs(); j++){
+	// int a = redEnrEquations[i];
+	// int b = redEnrEquations[j];
+	// if (a>0 && b>0){
+	// kr.setElement(a-1, b-1, kr.getElement(a-1, b-1) +
+	// c.getElement(i+element.getNumberOfStandardDOFs(),
+	// j+element.getNumberOfStandardDOFs()));
+	// };
+	// };
+	// };
+	// };
+	//
+	// return(kr);
+	// };
+
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getAuu() throws Exception {
+	// IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getA();
+	// // Adding elements' mass matrix to model's mass matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a > 0 && b > 0) {
+	// kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i,
+	// j));
+	// }
+	// }
+	// }
+	// }
+	//
+	// // Adding nodal mass to model's mass matrix
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// while (nodes.hasNext()) {
+	// Node node = nodes.next();
+	// if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+	// /// for (int i = 0; i < node.getNumberOfDegreesOfFreedom() -
+	// node.getNumberOfEnrichedDOF(); i++) {
+	// for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+	// int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+	// if (pos > 0) {
+	// kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) +
+	// node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+	// }
+	// }
+	// }
+	// }
+	// return (kr);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getAup() throws Exception {
+	// IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getA();
+	// // Adding elements' mass matrix to model's mass matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a > 0 && b < 0) {
+	// k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) +
+	// c.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	// return (k);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getApu() throws Exception {
+	// IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getA();
+	// // Adding elements' mass matrix to model's mass matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a < 0 && b > 0) {
+	// k.setElement((-a) - 1, b - 1, k.getElement((-a) - 1, b - 1) +
+	// c.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	// return (k);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getApp() throws Exception {
+	// IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix elmA = element.getA();
+	// // Adding elements' mass matrix to model's mass matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a < 0 && b < 0) {
+	// mat.setElement((-a) - 1, (-b) - 1, mat.getElement((-a) - 1, (-b) - 1) +
+	// elmA.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	//
+	// // Adding nodal mass to model's damping matrix
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// int pos = 0;
+	// while (nodes.hasNext()) {
+	// Node node = nodes.next();
+	// if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+	// /// for (int i = 0; i < node.getNumberOfDegreesOfFreedom() -
+	// node.getNumberOfEnrichedDOF(); i++) {
+	// for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+	// if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+	// mat.setElement(pos, pos, mat.getElement(pos, pos) +
+	// node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i));
+	// pos++;
+	// }
+	// }
+	// }
+	// }
+	//
+	// return (mat);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getBuu() throws Exception {
+	// IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getB();
+	// // Adding elements' damping matrix to model's damping matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a > 0 && b > 0) {
+	// kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i,
+	// j));
+	// }
+	// }
+	// }
+	// }
+	//
+	// // Adding nodal damping to model's damping matrix
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// while (nodes.hasNext()) {
+	// Node node = nodes.next();
+	// if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+	// /// for (int i = 0; i < node.getNumberOfDegreesOfFreedom() -
+	// node.getNumberOfEnrichedDOF(); i++) {
+	// for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+	// int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+	// if (pos > 0) {
+	// kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) +
+	// node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+	// }
+	// }
+	// }
+	// }
+	// return (kr);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getBup() throws Exception {
+	// IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getB();
+	// // Adding elements' damping matrix to model's damping matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a > 0 && b < 0) {
+	// k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) +
+	// c.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	// return (k);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getBpu() throws Exception {
+	// IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix c = element.getB();
+	// // Adding elements' damping matrix to model's damping matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a < 0 && b > 0) {
+	// k.setElement((-a) - 1, b - 1, k.getElement((-a) - 1, b - 1) +
+	// c.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	// return (k);
+	// }
+	//
+	//
+	// /** {@inheritDoc} */
+	//
+	// public IMatrix getBpp() throws Exception {
+	// IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+	// ListIterator<Element> elements =
+	// this.getModel().getElementsList().listIterator();
+	// while (elements.hasNext()) {
+	// Element element = elements.next();
+	// int[] redEquations = this.getElementEquations(element);
+	// IMatrix elmB = element.getB();
+	// // Adding elements' damping matrix to model's damping matrix
+	// for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+	// for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+	// int a = redEquations[i];
+	// int b = redEquations[j];
+	// if (a < 0 && b < 0) {
+	// mat.setElement((-a) - 1, (-b) - 1, mat.getElement((-a) - 1, (-b) - 1) +
+	// elmB.getElement(i, j));
+	// }
+	// }
+	// }
+	// }
+	//
+	// // Adding nodal damping to model's damping matrix
+	// ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+	// int pos = 0;
+	// while (nodes.hasNext()) {
+	// Node node = nodes.next();
+	// if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+	// /// for (int i = 0; i < node.getNumberOfDegreesOfFreedom() -
+	// node.getNumberOfEnrichedDOF(); i++) {
+	// for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+	// if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+	// mat.setElement(pos, pos, mat.getElement(pos, pos) +
+	// node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i));
+	// pos++;
+	// }
+	// }
+	// }
+	// }
+	//
+	// return (mat);
+	// }
+
 }
