@@ -742,7 +742,7 @@ public class BemElement extends ParametricElement {
 	/** Get the value of the outward normal of the boundary of the corresponding BemNode considering this element.
 	 * @param n A BemNode
 	 * @return A IVector containing the values of the outward normal. */
-	public IVector getNodeNormal(BemNode n) {
+	public IVector getNodeNormal(Node n) {
 
 		int loc = coincidesWithWhichIncidence(n);
 
@@ -1358,12 +1358,24 @@ public class BemElement extends ParametricElement {
 	}
 
 	/** Get the incidence position of the given node.
-	 * @param n A node.
+	 * @param n A BemNode.
 	 * @return An int. */
 	public int coincidesWithWhichIncidence(BemNode n) {
 
 		for (int i = 0; i < this.getIncidence().size(); i++) {
 			if (n.coincides((BemNode) this.getIncidence().get(i).getNode())) { return i; }
+		}
+		throw new UnsupportedOperationException();
+
+	}
+
+	/** Get the incidence position of the given node.
+	 * @param n A Node.
+	 * @return An int. */
+	public int coincidesWithWhichIncidence(Node n) {
+
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			if (BemNode.coincides(n, this.getIncidence().get(i).getNode())) { return i; }
 		}
 		throw new UnsupportedOperationException();
 

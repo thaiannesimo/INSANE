@@ -54,19 +54,19 @@ public class Solver {
 
 	private static boolean solve = true;
 	private static MethodSelector method = MethodSelector.BEM;
-	private static ModelSelector problem = ModelSelector.BEM_REISSNER_RECTANGULAR_PLATE;
+	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_1;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+	private static AssemblerSelector assembler = AssemblerSelector.IMPLICITR;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
-	private static String constitutiveModel = ConstitutiveModelSelector.CM_LINEAR_ELASTIC;
+	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+	private static String constitutiveModel = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
 
-	private static String analysis = SolutionSelector.STEADY_STATE;
+	private static String analysis = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
 
 	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	private static double convergenceTolerance = 1E-4;
@@ -77,7 +77,7 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static FirstBIESelector firstBie = FirstBIESelector.SBIE;
-	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.ICPV;
+	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
 	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
 	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
@@ -90,8 +90,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 3;
-	private static Integer discretizationFactorFinal = 3;
+	private static Integer discretizationFactorInitial = 2;
+	private static Integer discretizationFactorFinal = 2;
 	private static Integer discretizationFactorStep = 1;
 
 	private static Integer numberOfStepsInitial = 30;
@@ -120,9 +120,9 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static boolean domainDiscretization = false;
+	private static boolean domainDiscretization = true;
 
-	private static boolean allowStrayNodes = true;
+	private static boolean allowStrayNodes = false;
 
 	//-------------------------------------------------------------------------------
 
@@ -835,8 +835,11 @@ public class Solver {
 		FEM_THREE_POINT_BENDING_TYPE2,
 		FEM_THREE_POINT_BENDING_TYPE3,
 		FEM_FOUR_POINT_BENDING_TYPE1,
+		FEM_PRESSURIZED_CYLINDER_4,
 		FEM_TENSION_TEST_SPECIMEN_4,
 		FEM_RECTANGULAR_STRIP_0,
+		FEM_RECTANGULAR_STRIP_1,
+		FEM_RECTANGULAR_STRIP_4,
 		FEM_DAMAGED_BEAM,
 
 		// ---------------

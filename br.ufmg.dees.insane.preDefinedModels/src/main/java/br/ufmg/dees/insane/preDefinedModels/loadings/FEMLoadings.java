@@ -29,14 +29,19 @@ package br.ufmg.dees.insane.preDefinedModels.loadings;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
@@ -50,50 +55,46 @@ public class FEMLoadings {
 
 	/**@param dT A double[].
 	 * @param g A GeometryElement.
-	 * @param model A BemModel.*/
-	public static void dConstantLoad(double[] dT, Geometry g, Model model) {
+	 * @param model A Model.*/
+	public static void applyConstantLoadOnEdge(double[] dT, GeometryEdge g, Model model) {
 
-		double d = ((GeometryEdge) g).getPi().getPoint().distance(((GeometryEdge) g).getPf().getPoint());
-
-		for (int i = 0; i < dT.length; i++) { dT[i] = dT[i] * d; }
-
-		BooleanPointValues bpv = g.displacementPrescribed();
-
-		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
-
-			System.out.print("\nCheck model's boundary conditions definitions. \n"
-					+ "Currently trying to prescribe displacement values and tractions at the same \n"
-					+ "geometric element at the same time. \n\n");
-
-			throw new UnsupportedOperationException();
-		}
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
 
 		// ------------------------------------
-		// Extremely particular case. Attention.
 
-		Integer nNodes = g.getNodesList().size() - 1;
-		HashMap<Node, PointValues> pointValues = new HashMap<Node, PointValues>();
+		double[] resultantLoadPerElement = new double[dT.length];
 
-		for (int i = 0; i < g.getElementsList().size(); i++) {
-			for (int k = 0; k < g.getElementsList().get(i).getIncidence().size(); k++) {
-				Node n = g.getElementsList().get(i).getIncidence().get(k).getNode();
-				if (pointValues.containsKey(n)) {
-					PointValues pv = pointValues.get(n);
-					for (int j = 0; j < pv.getSize(); j++) {
-						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
-					}
-				} else {
-					PointValues pv = new DoublePointValues();
-					for (int j = 0; j < dT.length; j++) {
-						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) { pv.addPointValue(dT[j] * ((1.0 / 2.0) / nNodes.doubleValue())); }
-						if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
-							if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0) / nNodes.doubleValue())); }
-							if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0) / nNodes.doubleValue())); }
-						}
-					}
-					pointValues.put(n, pv);
+		for (int i = 0; i < dT.length; i++) { resultantLoadPerElement[i] = dT[i] * (g.getPerimeterPart() / g.getElementsList().size()); }
+
+		HashMap<Node, PointValues> pointValues = model.getLoadingList().get(0).getNodalValues();
+		if (pointValues == null) { pointValues = new HashMap<Node, PointValues>(); }
+
+		for (Element e : g.getElementsList()) {
+			for (int k = 0; k < e.getIncidence().size(); k++) {
+				Node n = e.getIncidence().get(k).getNode();
+
+				PointValues pv = pointValues.get(n);
+
+				if (pv == null) {
+					pv = new DoublePointValues();
+					for (int j = 0; j < resultantLoadPerElement.length; j++) { pv.addPointValue(0.); }
 				}
+
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
+					for (int j = 0; j < pv.getSize(); j++) {
+						pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + resultantLoadPerElement[j] * (1. / 2.));
+					}
+				}
+
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+					for (int j = 0; j < pv.getSize(); j++) {
+						if (k == 0 || k == 1) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + resultantLoadPerElement[j] * (1. / 6.)); }
+						if (k == 2) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + resultantLoadPerElement[j] * (2. / 3.)); }
+					}
+				}
+
+				pointValues.put(n, pv);
+
 			}
 		}
 
@@ -107,6 +108,167 @@ public class FEMLoadings {
 		if (dT.length > 2) { s += "p" + (int) dT[2]; }
 		s += "at" + g.getLabel();
 		addToModelLabel(model, s);
+
+	}
+
+
+	/**@param dT A double[].
+	 * @param g A GeometryElement.
+	 * @param model A Model.*/
+	public static void applyConstantLoadOnEdgeLocalSystem(double[] dT, GeometryEdge g, Model model) {
+
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
+
+		// ------------------------------------
+		// Particular case. Attention.
+		// Specific for 2D Elasticity.
+
+		HashMap<Node, PointValues> pointValues = model.getLoadingList().get(0).getNodalValues();
+		if (pointValues == null) { pointValues = new HashMap<Node, PointValues>(); }
+
+		double elementsLentgh = g.getPerimeterPart() / g.getElementsList().size();
+
+		if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
+
+			IVector localResultant = new IVector(dT.length);
+			for (int k = 0; k < dT.length; k++) { localResultant.setElement(k, dT[k] * elementsLentgh); }
+
+			for (Element e : g.getElementsList()) {
+				for (ElementNode en : e.getIncidence()) {
+
+					IVector vNormal = ((BemElement) e).getNodeNormal(en.getNode());
+					IMatrix mL = (new BemPlaneStress()).getLocalSystemRotationLMatrix(null, null, vNormal);
+					IVector globalResultant = mL.mul(localResultant);
+
+					PointValues pv = pointValues.get(en.getNode());
+
+					if (pv == null) {
+						pv = new DoublePointValues();
+						for (int j = 0; j < globalResultant.getSize(); j++) { pv.addPointValue(0.); }
+					}
+
+					for (int j = 0; j < pv.getSize(); j++) {
+						pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + globalResultant.getElement(j) * (1. / 2.));
+					}
+
+					pointValues.put(en.getNode(), pv);
+
+				}
+			}
+		}
+
+		if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+
+			//TODO
+
+			//			for (Element e : g.getElementsList()) {
+			//				for (int k = 0; k < e.getIncidence().size(); k++) {
+			//					Node n = e.getIncidence().get(k).getNode();
+			//					if (pointValues.containsKey(n)) {
+			//						PointValues pv = pointValues.get(n);
+			//						for (int j = 0; j < pv.getSize(); j++) {
+			//							pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0)));
+			//						}
+			//					} else {
+			//						PointValues pv = new DoublePointValues();
+			//						for (int j = 0; j < dT.length; j++) {
+			//							if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0))); }
+			//							if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0))); }
+			//						}
+			//						pointValues.put(n, pv);
+			//					}
+			//				}
+			//			}
+
+		}
+
+
+		model.getLoadingList().get(0).setNodalValues(pointValues);
+
+		// ------------------------------------
+
+		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
+		if (dT.length > 0) { s += "p" + (int) dT[0]; }
+		if (dT.length > 1) { s += "p" + (int) dT[1]; }
+		s += "at" + g.getLabel();
+		addToModelLabel(model, s);
+
+	}
+
+	/**@param dTi A double[].
+	 * @param dTf A double[].
+	 * @param g A GeometryElement.
+	 * @param model A Model.*/
+	public static void applyLinearVaryingLoadOnEdge(double[] dTi, double[] dTf, GeometryEdge g, Model model) {
+
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
+
+		// ------------------------------------
+
+		HashMap<Node, PointValues> pointValues = model.getLoadingList().get(0).getNodalValues();
+		if (pointValues == null) { pointValues = new HashMap<Node, PointValues>(); }
+
+		double edgeLentgh = g.getPerimeterPart();
+		double elementsLentgh = edgeLentgh / g.getElementsList().size();
+
+		for (Element e : g.getElementsList()) {
+
+			double etai = g.getPointLocation(e.getIncidence().get(0)) / edgeLentgh;
+			double etaf = g.getPointLocation(e.getIncidence().get(1)) / edgeLentgh;
+
+			double[] eTi = new double[dTi.length];
+			double[] eTf = new double[dTf.length];
+
+			for (int k = 0; k < dTi.length; k++) { eTi[k] = (dTi[k] + (dTf[k] - dTi[k]) * (etai)); }
+			for (int k = 0; k < dTf.length; k++) { eTf[k] = (dTi[k] + (dTf[k] - dTi[k]) * (etaf)); }
+
+			for (int k = 0; k < e.getIncidence().size(); k++) {
+				Node n = e.getIncidence().get(k).getNode();
+
+				PointValues pv = pointValues.get(n);
+
+				if (pv == null) {
+					pv = new DoublePointValues();
+					for (int j = 0; j < dTi.length; j++) { pv.addPointValue(0.); }
+				}
+
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
+					for (int j = 0; j < pv.getSize(); j++) {
+						if (k == 0) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTf[j] + 2. * eTi[j]) * (1. / 6.) * elementsLentgh); }
+						if (k == 1) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (2. * eTf[j] + eTi[j]) * (1. / 6.) * elementsLentgh); }
+					}
+				}
+
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+					for (int j = 0; j < pv.getSize(); j++) {
+						if (k == 0) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTi[j]) * (1. / 6.) * elementsLentgh); }
+						if (k == 1) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTf[j]) * (1. / 6.) * elementsLentgh); }
+						if (k == 2) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + (eTf[j] + eTi[j]) * (1. / 3.) * elementsLentgh); }
+					}
+				}
+
+				pointValues.put(n, pv);
+
+			}
+
+		}
+
+		model.getLoadingList().get(0).setNodalValues(pointValues);
+
+	}
+
+	/**@param bpv A BooleanPointValues.
+	 */
+	private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
+
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
+
+			throw new UnsupportedOperationException();
+		}
 
 	}
 

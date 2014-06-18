@@ -226,7 +226,7 @@ public class BEM_StripMultipleHoles4  extends BEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, 10.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("D", boundaryGeometry), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("D", boundaryGeometry), model);
 
 		// ------------------------------------
 

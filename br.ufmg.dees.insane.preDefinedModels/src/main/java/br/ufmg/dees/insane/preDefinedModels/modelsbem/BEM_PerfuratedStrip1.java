@@ -189,10 +189,10 @@ public class BEM_PerfuratedStrip1  extends BEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, -120.00};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("A", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("A", edgesGeometryI), model);
 
 		double[] dLoad2 = new double[] {0.0, 120.00};
-		BEMLoadings.dLoad(dLoad2, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad2, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// ------------------------------------
 

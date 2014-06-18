@@ -248,9 +248,9 @@ public class FEM_ThreePointBending2  extends FEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad = new double[] {0.0, -0.02};
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("edgeHI", femMesh.get(0).getEdgesGeometry()), model);
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("edgeIJ", femMesh.get(0).getEdgesGeometry()), model);
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("edgeJK", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeHI", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeIJ", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeJK", femMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

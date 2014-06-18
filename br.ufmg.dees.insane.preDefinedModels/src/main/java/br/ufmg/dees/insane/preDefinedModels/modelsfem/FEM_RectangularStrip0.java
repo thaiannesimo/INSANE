@@ -175,7 +175,7 @@ public class FEM_RectangularStrip0 extends FEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad = new double[] {q, 0.0};
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("C", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("C", femMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

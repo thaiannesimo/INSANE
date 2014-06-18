@@ -156,12 +156,11 @@ public class BEM_PressurizedCylinder4  extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
 
 		BemModel model = bemMesh.get(0).getModel();
-		ArrayList<GeometryEdge> boundaryGeometryI = bemMesh.get(0).getEdgesGeometry();
 
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, -181.5};
-		BEMLoadings.dLoadLocal(dLoad1, "D", boundaryGeometryI, model);
+		BEMLoadings.applyConstantLoadOnEdgeLocalSystem(dLoad1, GeometryEdge.getGeometryEdge("D", bemMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

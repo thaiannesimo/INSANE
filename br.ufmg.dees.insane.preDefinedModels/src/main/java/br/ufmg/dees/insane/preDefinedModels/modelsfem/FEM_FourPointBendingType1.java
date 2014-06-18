@@ -181,7 +181,7 @@ public class FEM_FourPointBendingType1  extends FEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad = new double[] {0.0, -200};
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("edgeDiD", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeDiD", femMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

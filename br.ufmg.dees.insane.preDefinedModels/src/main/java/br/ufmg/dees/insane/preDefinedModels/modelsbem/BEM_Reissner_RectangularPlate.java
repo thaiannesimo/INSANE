@@ -149,7 +149,7 @@ public class BEM_Reissner_RectangularPlate  extends BEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, 0.0, -a};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// ------------------------------------
 

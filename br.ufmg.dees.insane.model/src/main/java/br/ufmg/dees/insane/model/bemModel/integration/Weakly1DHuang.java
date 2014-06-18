@@ -43,6 +43,9 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Weakly1DHuang extends BemIntegrator {
 
+	private static int rio = 25;
+	private static int lio = 12;
+
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
@@ -73,7 +76,7 @@ public class Weakly1DHuang extends BemIntegrator {
 			if ((region == 0 && (iSingularNode != 0 || d1 < 1.0)) || (region == 1 && (iSingularNode != 1 || d2 < 1.0))) {
 
 				IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-				int iIntegrationOrderReg = 25;
+				int iIntegrationOrderReg = rio;
 
 				for (int k = 0; k < iIntegrationOrderReg; k++) {
 
@@ -161,7 +164,7 @@ public class Weakly1DHuang extends BemIntegrator {
 				if (region == 0) { logRSign = -1; }
 
 				IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
-				int iIntegrationOrderLog = 12;
+				int iIntegrationOrderLog = lio;
 
 				for (int k = 0; k < iIntegrationOrderLog; k++) {
 
@@ -239,5 +242,13 @@ public class Weakly1DHuang extends BemIntegrator {
 		return coefficients;
 
 	}
+
+	/** Set the number of gauss points for the regular part integration. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsRegularPart(int n) { rio = n; }
+
+	/** Set the number of gauss points for the logarithmic part integration. See criterion for details.
+	 * @param n A int. */
+	public static void setNumberOfGaussPointsLogarithmicPart(int n) { lio = n; }
 
 }

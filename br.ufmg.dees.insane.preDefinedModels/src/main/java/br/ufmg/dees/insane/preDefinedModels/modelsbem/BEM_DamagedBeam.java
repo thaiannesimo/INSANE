@@ -173,7 +173,7 @@ public class BEM_DamagedBeam  extends BEMModelInstance {
 		// -----------------------------------------------------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, -q};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("D", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("D", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 

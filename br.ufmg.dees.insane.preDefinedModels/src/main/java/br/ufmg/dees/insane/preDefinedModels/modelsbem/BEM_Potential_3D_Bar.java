@@ -179,10 +179,10 @@ public class BEM_Potential_3D_Bar  extends BEMModelInstance {
 		// -----------------------------------------------------------------------------------
 
 		double[] dLoad1 = new double[] {q};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometrySurface("faceA", surfaceGeometry), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometrySurface("faceA", surfaceGeometry), model);
 
 		double[] dLoad2 = new double[] {-q};
-		BEMLoadings.dLoad(dLoad2, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
+		BEMLoadings.applyConstantLoad(dLoad2, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
 
 		// -----------------------------------------------------------------------------------
 

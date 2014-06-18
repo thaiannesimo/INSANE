@@ -216,6 +216,26 @@ public class BemNode extends Node {
 
 	}
 
+	/** Check if a node coincides with another.
+	 * @param n1 A node.
+	 * @param n2 A node.
+	 * @return A boolean. */
+	public static boolean coincides(Node n1, Node n2) {
+
+		if (n1 == null || n2 == null || (n1.getClass() != n2.getClass())) {
+			return false;
+		}
+
+		double tol = 1e-8;
+
+		for (int i = 0; i < n1.getCoords().length; i++) {
+			if (Math.abs(n1.getCoords()[i] - n2.getCoords()[i]) > tol) { return false; }
+		}
+
+		return true;
+
+	}
+
 	@Override
 	public String toString() {
 		String s = "\n";

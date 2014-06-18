@@ -245,7 +245,7 @@ public class BEM_3D_PerforatedStrip8  extends BEMModelInstance {
 		// -----------------------------------------------------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, q, 0.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometrySurface("faceD", surfaceGeometry), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometrySurface("faceD", surfaceGeometry), model);
 
 		// -----------------------------------------------------------------------------------
 

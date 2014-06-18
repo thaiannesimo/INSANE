@@ -233,7 +233,7 @@ public class BEM_RectangularStrip0  extends BEMModelInstance {
 		// -----------------------------------------------------------------------------------
 
 		double[] dLoad1 = new double[] {q, 0.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
 
 		// -----------------------------------------------------------------------------------
 

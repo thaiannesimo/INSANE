@@ -28,13 +28,9 @@ package br.ufmg.dees.insane.preDefinedModels.modelsbem;
 
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -42,9 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
@@ -89,8 +83,9 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 	// ----------------------------------------------
 
-	private static BEM_RectangularStrip4Loads load = BEM_RectangularStrip4Loads.UNIFORM_DOMAIN_STRESS_I;
+	private static BEM_RectangularStrip4Loads load = BEM_RectangularStrip4Loads.UNIFORM_TRACTION_I;
 
+	// ----------------------------------------------
 	// ----------------------------------------------
 
 	/**  */
@@ -187,12 +182,13 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 0.5 * a);
 			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, matvonParameters[0]);
 
 			HardeningLawLinear vlinear1 = new HardeningLawLinear();
 			vlinear1.setInelaticModulus(matvonParameters[1]);
 			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear1);
+
+			//-------------------------------------------------
 
 			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
 			model.getMaterialsList().get(1).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
@@ -269,19 +265,18 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	}
 
 	@Override
-	public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+	public void setUpLoadings(ArrayList<BemMesh> mesh) {
 
-		BemModel model = bemMesh.get(0).getModel();
-		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
+		BemModel model = mesh.get(0).getModel();
 
 		switch (load) {
 
-		case CUSTOMIZED:
+		case CUSTOMIZED: // Do all changes and tests in loading conditions here:
 
 			// -----------------------------------------------------------------------------------
 
 			double[] dLoad1 = new double[] {q, 0.0};
-			BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+			BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("C", mesh.get(0).getEdgesGeometry()), model);
 
 			// -----------------------------------------------------------------------------------
 
@@ -359,14 +354,14 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 
 			break;
 
-		case UNIFORM_TRACTION_I:  // Must not be altered.
+		case UNIFORM_TRACTION_I:  // ATTENTION: Should not be altered.
 
 			double[] dLoad = new double[] {q, 0.0};
-			BEMLoadings.dLoad(dLoad, Geometry.getGeometryEdge("C", edgesGeometryI), model);
+			BEMLoadings.applyConstantLoad(dLoad, Geometry.getGeometryEdge("C", mesh.get(0).getEdgesGeometry()), model);
 
 			break;
 
-		case UNIFORM_DOMAIN_STRESS_I: // Must not be altered.
+		case UNIFORM_DOMAIN_STRESS_I: // ATTENTION: Should not be altered.
 
 			double[] qLoad = new double[] { q, 2 * q, 0.0 };
 			BEMLoadings.intConstLoad(qLoad, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
@@ -444,42 +439,42 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public void setDifferentMaterialOnNodesDgn(BemModel model) {
 
 
-		IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
-		double radius = 0.25 * height;
-
-
-
-		ListIterator<Node> nodesList = model.getNodesList().listIterator();
-		while (nodesList.hasNext()) {
-
-			BemNode node = (BemNode) nodesList.next();
-
-
-			if (node.getPoint().distance(c) < radius) {
-
-				if (model.getMaterialsList().get(1) != null) {
-
-					AnalysisModel am = model.getGlobalAnalysisModel();
-					Material mat = model.getMaterialsList().get(1);
-
-					PrescribedDegeneration dgn = new PrescribedDegeneration();
-					dgn.setOriginalLabel("PrescribedDegeneration");
-					dgn.setMaterial(mat);
-					Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
-					rep.init();
-					rep.setCartesianCoords(node.getPoint());
-					rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
-					dgn.setRepresentation(rep);
-
-					node.setDgn(dgn);
-
-				}
-
-
-			}
-
-
-		}
+		//		IPoint3d c = new IPoint3d(0.5 * length, 0.5 * height);
+		//		double radius = 0.25 * height;
+		//
+		//
+		//
+		//		ListIterator<Node> nodesList = model.getNodesList().listIterator();
+		//		while (nodesList.hasNext()) {
+		//
+		//			BemNode node = (BemNode) nodesList.next();
+		//
+		//
+		//			if (node.getPoint().distance(c) < radius) {
+		//
+		//				if (model.getMaterialsList().get(1) != null) {
+		//
+		//					AnalysisModel am = model.getGlobalAnalysisModel();
+		//					Material mat = model.getMaterialsList().get(1);
+		//
+		//					PrescribedDegeneration dgn = new PrescribedDegeneration();
+		//					dgn.setOriginalLabel("PrescribedDegeneration");
+		//					dgn.setMaterial(mat);
+		//					Representation rep = new Representation(model.getConstitutiveModelsList().get(0), am);
+		//					rep.init();
+		//					rep.setCartesianCoords(node.getPoint());
+		//					rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
+		//					dgn.setRepresentation(rep);
+		//
+		//					node.setDgn(dgn);
+		//
+		//				}
+		//
+		//
+		//			}
+		//
+		//
+		//		}
 
 	}
 
@@ -488,12 +483,14 @@ public class BEM_RectangularStrip4  extends BEMModelInstance {
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+
 			String nodeControl = dispCtrlParameters[0];
 			int directionControl = Integer.parseInt(dispCtrlParameters[1]);
 			double dispTotalFactor = Double.parseDouble(dispCtrlParameters[2]) * a;
 
 			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 			return true;
+
 		}
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {

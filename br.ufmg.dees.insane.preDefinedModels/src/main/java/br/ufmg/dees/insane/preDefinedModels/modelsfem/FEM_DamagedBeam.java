@@ -169,7 +169,7 @@ public class FEM_DamagedBeam  extends FEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad = new double[] {0.0, -q};
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("D", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("D", femMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

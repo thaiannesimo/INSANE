@@ -188,12 +188,12 @@ public class BEM_3D_Bar  extends BEMModelInstance {
 
 		if (tensionLoad) {
 			double[] dLoad1 = new double[] {0.0, f1, 0.0};
-			BEMLoadings.dLoad(dLoad1, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
+			BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
 		}
 
 		if (shearLoad) {
 			double[] dLoad2 = new double[] {0.0, 0.0, f2};
-			BEMLoadings.dLoad(dLoad2, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
+			BEMLoadings.applyConstantLoad(dLoad2, Geometry.getGeometrySurface("faceC", surfaceGeometry), model);
 		}
 
 		// -----------------------------------------------------------------------------------

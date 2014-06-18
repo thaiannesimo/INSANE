@@ -180,7 +180,7 @@ public class BEM_ModelIX  extends BEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] { +1E1, 0.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("F", edgesGeometryI), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("F", edgesGeometryI), model);
 
 	}
 

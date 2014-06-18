@@ -164,7 +164,7 @@ public class BEM_TensionTestSpecimen4  extends BEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad1 = new double[] {0.0, 20.0};
-		BEMLoadings.dLoad(dLoad1, Geometry.getGeometryEdge("edgeDE", bemMesh.get(0).getEdgesGeometry()), model);
+		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("edgeDE", bemMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

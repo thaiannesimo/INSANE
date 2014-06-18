@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -61,7 +62,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /** A test for some BemAssembler classes.
  * @author Adimar Fernandes Maia.
- * @since September 2012. */ 
+ * @since September 2012. */
 public class BEMReissnerMindlinTest24N extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -212,8 +213,12 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		eAssembler.setModel(model);
 		eAssembler.setPrint(print);
 
-		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(4);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
+
+		Weakly1DHuang.setNumberOfGaussPointsRegularPart(25);
+		Weakly1DHuang.setNumberOfGaussPointsLogarithmicPart(12);
 
 	}
 

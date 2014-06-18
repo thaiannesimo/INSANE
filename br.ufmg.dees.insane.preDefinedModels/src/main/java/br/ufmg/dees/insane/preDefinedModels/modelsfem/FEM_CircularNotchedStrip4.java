@@ -200,7 +200,7 @@ public class FEM_CircularNotchedStrip4  extends FEMModelInstance {
 		// ------------------------------------
 
 		double[] dLoad = new double[] {0.0, 0.47 * 243.0};
-		FEMLoadings.dConstantLoad(dLoad, Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
+		FEMLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
 
 		// ------------------------------------
 

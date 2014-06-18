@@ -515,6 +515,7 @@ public class BemImplicit extends BemAssembler {
 	public IVector evaluateBoundarySolutionVectorDueToQ(IVector deq) {
 		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMx, getmC().mul(deq));
+		//return this.evaluateSolutionVector(mMx.mul2(getmCdSde()), deq);
 	}
 
 	/**@param deq A IVector.
@@ -522,13 +523,7 @@ public class BemImplicit extends BemAssembler {
 	public IVector evaluateInternalDisplacementSolutionVectorDueToQ(IVector deq) {
 		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMui, getmC().mul(deq));
-	}
-
-	/**@param iCuu A IMatrix.
-	 * @param ep A IVector.
-	 * @return A IVector. */
-	public IVector evaluateStrainSolutionVectorDueToP(IMatrix iCuu, IVector ep) {
-		return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
+		//return this.evaluateSolutionVector(mMui.mul2(getmCdSde()), deq);
 	}
 
 	/**@param iCuu A IMatrix.
@@ -536,6 +531,7 @@ public class BemImplicit extends BemAssembler {
 	 * @return A IVector. */
 	public IVector evaluateBoundarySolutionVectorDueToP(IMatrix iCuu, IVector ep) {
 		return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
+		//return this.evaluateSolutionVector(mNx, getXp(), mMx.mul2(getmCdSde()), ep);
 	}
 
 	/**@param iCuu A IMatrix.
@@ -543,6 +539,7 @@ public class BemImplicit extends BemAssembler {
 	 * @return A IVector. */
 	public IVector evaluateInternalDisplacementSolutionVectorDueToP(IMatrix iCuu, IVector ep) {
 		return this.evaluateSolutionVector(mNui, getXp(), mMui, getInitalStressDueToP(iCuu, ep));
+		//return this.evaluateSolutionVector(mNui, getXp(), mMui.mul2(getmCdSde()), ep);
 	}
 
 	/**@param iCuu A IMatrix.

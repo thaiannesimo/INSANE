@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
@@ -69,16 +70,7 @@ public class BEMLoadings {
 	 * @param model A BemModel.*/
 	public static void dDisp(double[] dU, GeometryEdge g, BemModel model) {
 
-		BooleanPointValues bpv = g.displacementPrescribed();
-
-		if (bpv == Mesh.BPV_F | bpv == Mesh.BPV_FF || bpv == Mesh.BPV_FFF) {
-
-			System.out.print("\nCheck model's boundary conditions definitions. \n"
-					+ "Currently trying to prescribe displacement values and tractions at the same \n"
-					+ "geometric element at the same time. \n\n");
-
-			throw new UnsupportedOperationException();
-		}
+		consistencyTestForDefiningDisplacementLoad(g.displacementPrescribed());
 
 		// ------------------------------------
 
@@ -254,21 +246,16 @@ public class BEMLoadings {
 
 	}
 
+	// ------------------------------------------------------------------------------------------------------------
+	// ------------------------------------------------------------------------------------------------------------
+	// ------------------------------------------------------------------------------------------------------------
+
 	/**@param dT A double[].
 	 * @param g A GeometryElement.
 	 * @param model A BemModel.*/
-	public static void dLoad(double[] dT, Geometry g, BemModel model) {
+	public static void applyConstantLoad(double[] dT, Geometry g, BemModel model) {
 
-		BooleanPointValues bpv = g.displacementPrescribed();
-
-		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
-
-			System.out.print("\nCheck model's boundary conditions definitions. \n"
-					+ "Currently trying to prescribe displacement values and tractions at the same \n"
-					+ "geometric element at the same time. \n\n");
-
-			throw new UnsupportedOperationException();
-		}
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
 
 		// ------------------------------------
 
@@ -300,26 +287,15 @@ public class BEMLoadings {
 	}
 
 	/**@param dT A double[].
-	 * @param elmGeo A String.
-	 * @param boundaryGeometry A ArrayList of GeometryElements.
+	 * @param g A GeometryElement.
 	 * @param model A BemModel.*/
-	public static void dLoadLocal(double[] dT, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
+	public static void applyConstantLoadOnEdgeLocalSystem(double[] dT, GeometryEdge g, BemModel model) {
 
-		Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
-		BooleanPointValues bpv = g.displacementPrescribed();
-
-		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
-
-			System.out.print("\nCheck model's boundary conditions definitions. \n"
-					+ "Currently trying to prescribe displacement values and tractions at the same \n"
-					+ "geometric element at the same time. \n\n");
-
-			throw new UnsupportedOperationException();
-		}
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
 
 		// ------------------------------------
-
-		// (* ATTENTION! Specific for 2D Elasticity. *)
+		// Particular case. Attention.
+		// Specific for 2D Elasticity.
 
 		IVector local = new IVector(dT.length);
 		for (int i = 0; i < dT.length; i++) { local.setElement(i, dT[i]); }
@@ -329,8 +305,6 @@ public class BEMLoadings {
 			ElementLoad elmLoad = new ElementLineLoad();
 			Element e = g.getElementsList().get(j);
 			BemAnalysisModel am = (BemAnalysisModel) e.getAnalysisModel();
-
-
 
 			for (int k = 0; k < e.getIncidence().size(); k++) {
 
@@ -375,8 +349,44 @@ public class BEMLoadings {
 		String s = Thread.currentThread().getStackTrace()[1].getMethodName();
 		if (dT.length > 0) { s += "p" + (int) dT[0]; }
 		if (dT.length > 1) { s += "p" + (int) dT[1]; }
-		s += "at" + elmGeo;
+		s += "at" + g.getLabel();
 		addToModelLabel(model, s);
+
+	}
+
+	/**@param dTi A double[].
+	 * @param dTf A double[].
+	 * @param g A GeometryElement.
+	 * @param model A BemModel.*/
+	public static void applyLinearVaryingLoadOnEdge(double[] dTi, double[] dTf, GeometryEdge g, BemModel model) {
+
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
+
+		// ------------------------------------
+
+		double edgeLentgh = g.getPerimeterPart();
+
+		for (Element e : g.getElementsList()) {
+
+			ElementLoad elmLoad = new ElementLineLoad();
+
+			for (ElementNode en : e.getIncidence()) {
+
+				double eta = g.getPointLocation(en.getNode().getPoint());
+
+				DoublePointValues dpv = new DoublePointValues();
+
+				for (int k = 0; k < dTi.length; k++) { dpv.addPointValue(dTi[k] + (dTf[k] - dTi[k]) * (eta / edgeLentgh)); }
+
+				PointLoad ptLoadn = new PointLoad(); ptLoadn.setLoad(dpv);
+
+				elmLoad.add(ptLoadn);
+
+			}
+
+			model.getLoadingList().get(0).addLineLoad(e, elmLoad);
+
+		}
 
 	}
 
@@ -387,20 +397,11 @@ public class BEMLoadings {
 	public static void dTractionStress(IMatrix dS, String elmGeo, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
 		Geometry g = GeometryEdge.getGeometryEdge(elmGeo, boundaryGeometry);
-		BooleanPointValues bpv = g.displacementPrescribed();
-
-		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
-
-			System.out.print("\nCheck model's boundary conditions definitions. \n"
-					+ "Currently trying to prescribe displacement values and tractions at the same \n"
-					+ "geometric element at the same time. \n\n");
-
-			throw new UnsupportedOperationException();
-		}
+		consistencyTestForDefiningTractionLoad(g.displacementPrescribed());
 
 		// ------------------------------------
-
-		// (* ATTENTION! Specific for 2D Elasticity. *)
+		// Particular case. Attention.
+		// Specific for 2D Elasticity.
 
 		for (int j = 0; j < g.getElementsList().size(); j++) {
 
@@ -456,8 +457,6 @@ public class BEMLoadings {
 	 * @param model A BemModel.*/
 	public static void dTractionStress(IMatrix dS, ArrayList<GeometryEdge> boundaryGeometry, BemModel model) {
 
-
-
 		for (int i = 0; i < boundaryGeometry.size(); i++) {
 			BEMLoadings.dTractionStress(dS, boundaryGeometry.get(i).getLabel(), boundaryGeometry, model);
 		}
@@ -469,6 +468,36 @@ public class BEMLoadings {
 		if (dS.getElement(1, 1) != 0) { s += "yy" + (int) dS.getElement(1, 1); }
 		if (dS.getElement(0, 1) != 0) { s += "xy" + (int) dS.getElement(0, 1); }
 		addToModelLabel(model, s);
+
+	}
+
+	/**@param bpv A BooleanPointValues.
+	 */
+	private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
+
+		if (bpv == Mesh.BPV_T | bpv == Mesh.BPV_TT || bpv == Mesh.BPV_TTT) {
+
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
+
+			throw new UnsupportedOperationException();
+		}
+
+	}
+
+	/**@param bpv A BooleanPointValues.
+	 */
+	private static void consistencyTestForDefiningDisplacementLoad(BooleanPointValues bpv) {
+
+		if (bpv == Mesh.BPV_F | bpv == Mesh.BPV_FF || bpv == Mesh.BPV_FFF) {
+
+			System.out.print("\nCheck model's boundary conditions definitions. \n"
+					+ "Currently trying to prescribe displacement values and tractions at the same \n"
+					+ "geometric element at the same time. \n\n");
+
+			throw new UnsupportedOperationException();
+		}
 
 	}
 
