@@ -37,11 +37,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 
 /** */
 public class Solver {
@@ -53,20 +53,19 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static MethodSelector method = MethodSelector.BEM;
-	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_1;
+	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.IMPLICITR;
+	private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
 	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
-	private static String constitutiveModel = ConstitutiveModelSelector.CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES;
-
-	private static String analysis = SolutionSelector.STATIC_EQUILIBRIUM_PATH;
+	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
+	private static String analysis = AnalysisSelector.AUTO;
 
 	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 	private static double convergenceTolerance = 1E-4;
@@ -201,6 +200,11 @@ public class Solver {
 	/**@return A boolean. */
 	private static boolean startUpConsistencyChecks() {
 
+		AnalysisSelector.checkMethodType();
+		AnalysisSelector.checkAnalysisType();
+		ConstitutiveModelSelector.checkConstitutiveModelType();
+
+
 		if (!getFirstBieDomainFormulation().equals(FirstBIEFormulation.C) && !getFirstBieDomainFormulation().equals(FirstBIEFormulation.SR) && getDomainDiscretization()) {
 			System.out.print("\nSelect an adequate first BIE formulation for domain evaluation (CLASSICAL or SELFREGULAR). \n\n");
 			throw new UnsupportedOperationException();
@@ -230,7 +234,7 @@ public class Solver {
 			throw new UnsupportedOperationException();
 		}
 
-		if (getNumberOfStepsInitial() != getNumberOfStepsFinal() && getAnalysis().equals(SolutionSelector.STEADY_STATE)) {
+		if (getNumberOfStepsInitial() != getNumberOfStepsFinal() && getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 			System.out.print("\nSet equal number of initial and final steps when performing a linear analysis. \n\n");
 			throw new UnsupportedOperationException();
 		}
@@ -312,7 +316,7 @@ public class Solver {
 
 
 
-		if (getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH) && getMethod().equals(MethodSelector.BEM)) {
+		if (getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH) && getMethod().equals(MethodSelector.BEM)) {
 
 			if (!getDomainDiscretization()) {
 				System.out.print("\nYou should allow domain discretization for non-linear analysis. \n\n");
@@ -409,6 +413,13 @@ public class Solver {
 
 	}
 
+	/** @param pConstitutiveModel A String. */
+	public static void setConstitutiveModelType(String pConstitutiveModel) {
+
+		constitutiveModel = pConstitutiveModel;
+
+	}
+
 
 	/**@param pAnalysis A String.
 	 * @param pIterativeStrategy A String.
@@ -424,6 +435,13 @@ public class Solver {
 		convergenceType = pConvergenceType;
 
 		jumpStartLoad = pJumpStartLoad;
+
+	}
+
+	/**@param pAnalysis A String.*/
+	public static void setAnalysisType(String pAnalysis) {
+
+		analysis = pAnalysis;
 
 	}
 
@@ -479,6 +497,13 @@ public class Solver {
 		solve = pSolve;
 		method = pMethod;
 		problem = pProblem;
+
+	}
+
+	/**@param pMethod A MethodSelector.*/
+	public static void setMethod(MethodSelector pMethod) {
+
+		method = pMethod;
 
 	}
 
@@ -736,6 +761,7 @@ public class Solver {
 
 	/** */
 	public enum MethodSelector {
+		AUTO,
 		BEM,
 		FEM;
 	}
@@ -837,8 +863,8 @@ public class Solver {
 		FEM_FOUR_POINT_BENDING_TYPE1,
 		FEM_PRESSURIZED_CYLINDER_4,
 		FEM_TENSION_TEST_SPECIMEN_4,
-		FEM_RECTANGULAR_STRIP_0,
 		FEM_RECTANGULAR_STRIP_1,
+		FEM_RECTANGULAR_STRIP_2,
 		FEM_RECTANGULAR_STRIP_4,
 		FEM_DAMAGED_BEAM,
 
@@ -868,8 +894,8 @@ public class Solver {
 		BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I,
 		BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II,
 		BEM_PERFORATED_STRIP_4,
-		BEM_RECTANGULAR_STRIP_0,
 		BEM_RECTANGULAR_STRIP_1,
+		BEM_RECTANGULAR_STRIP_2,
 		BEM_RECTANGULAR_STRIP_4,
 		BEM_DAMAGED_BEAM,
 		BEM_PRESSURIZED_CYLINDER_4,

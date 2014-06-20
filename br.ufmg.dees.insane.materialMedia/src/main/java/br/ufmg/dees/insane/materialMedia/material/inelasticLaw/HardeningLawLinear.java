@@ -46,13 +46,22 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 		this.setLabel("HSELinear");
 	}
 
+	/**
+	 * Constructs a HSELinear.
+	 * @param inelaticModulus the hardening/softening to set.
+	 */
+	public HardeningLawLinear(double inelaticModulus) {
+		this.setLabel("HSELinear");
+		this.setInelaticModulus(inelaticModulus);
+	}
+
 	/** {@inheritDoc} */
 	public double getInelasticModulus(double e) {
 		double hsm = InelasticLaw.ZERO;
 		double eps = this.getKappa0() + e;
 		if (eps >= this.getKappa0()) {
 			hsm = hardeningModulus;
-		} 
+		}
 		return hsm;
 	}
 
@@ -60,7 +69,7 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 	public double getDamage(double eps) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the hardening/softening modulus.
 	 */

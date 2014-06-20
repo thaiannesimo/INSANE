@@ -38,8 +38,9 @@ import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 
 /** */
-public abstract class SolutionSelector {
+public abstract class AnalysisSelector {
 
+	public static final String AUTO = "AUTO";
 	public static final String STEADY_STATE = "SS";
 	public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
 
@@ -98,6 +99,32 @@ public abstract class SolutionSelector {
 		}
 
 		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+		}
+
+	}
+
+	/** */
+	public static void checkAnalysisType() {
+
+		if (Solver.getAnalysis().equals(AnalysisSelector.AUTO)) {
+			if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { Solver.setAnalysisType(STEADY_STATE);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
+			throw new UnsupportedOperationException();
+		}
+
+	}
+
+	/** */
+	public static void checkMethodType() {
+
+		if (Solver.getMethod().equals(MethodSelector.AUTO)) {
+			if (Solver.getProblem().toString().split("_")[0].equals("BEM")) { Solver.setMethod(MethodSelector.BEM); return; }
+			if (Solver.getProblem().toString().split("_")[0].equals("FEM")) { Solver.setMethod(MethodSelector.FEM); return; }
+			System.out.print("\n\nCould not defined method by using problem name. \n\n");
+			throw new UnsupportedOperationException();
 		}
 
 	}

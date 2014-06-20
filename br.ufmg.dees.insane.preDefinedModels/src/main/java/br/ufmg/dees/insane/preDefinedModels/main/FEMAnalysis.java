@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.preDefinedModels.modelsfem.FEMModelInstance;
 import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -50,6 +50,7 @@ public class FEMAnalysis implements Observer {
 	private Solution solution;
 	private PersistenceAsXML persistence;
 
+	private long currentStartingTime;
 	private Integer currentDiscretizationFactor;
 	private Integer currentParameterFactor;
 	private Integer currentNumberOfSteps;
@@ -71,8 +72,10 @@ public class FEMAnalysis implements Observer {
 					currentDiscretizationFactor = i;
 					currentNumberOfSteps = j;
 
+					currentStartingTime = System.currentTimeMillis();
+
 					assembler = new FemAssembler();
-					solution = SolutionSelector.create(currentNumberOfSteps);
+					solution = AnalysisSelector.create(currentNumberOfSteps);
 					model = FEMModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
 					if (Solver.solveConsistencyChecks(model)) {
@@ -106,6 +109,21 @@ public class FEMAnalysis implements Observer {
 
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
+
+		String label = modelId2;
+		String path = subPath;
+
+		if (solution instanceof StaticEquilibriumPath) {
+			if (((StaticEquilibriumPath) solution).getCurrentStep() != ((StaticEquilibriumPath) solution).getNumMaxSteps()) {
+				label = ((StaticEquilibriumPath) solution).getNumMaxSteps() + "_" + ((StaticEquilibriumPath) solution).getCurrentStep();
+				path = subPath + "\\" + modelId2 + "\\compactOutputPerStep";
+			}
+		}
+
+		//print("-------------------------------------Printing compact output.\n");
+		model.setLabel(label);
+		float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
+		CompactOutput.writeTestSolution(model, solution, path, seconds);
 
 	}
 

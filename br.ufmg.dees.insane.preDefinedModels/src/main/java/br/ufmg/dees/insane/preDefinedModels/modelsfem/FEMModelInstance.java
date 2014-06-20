@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -60,8 +60,8 @@ public abstract class FEMModelInstance {
 
 		femMesh = new ArrayList<FemMesh>();
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STEADY_STATE)) { model.setProblemDriver(new Parametric()); }
-		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) { model.setProblemDriver(new PhysicallyNonLinear()); }
+		if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) { model.setProblemDriver(new Parametric()); }
+		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) { model.setProblemDriver(new PhysicallyNonLinear()); }
 
 		// ---------------------------------------------------------------
 
@@ -201,7 +201,7 @@ public abstract class FEMModelInstance {
 			s += Solver.getShapeType3D();
 		}
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 			s += "_" + Solver.getIterativeStrategy();
 		}
 

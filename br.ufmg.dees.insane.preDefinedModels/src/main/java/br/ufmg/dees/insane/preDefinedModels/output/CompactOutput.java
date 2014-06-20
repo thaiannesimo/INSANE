@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMise
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -50,11 +51,14 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /** */
 public class CompactOutput {
@@ -65,7 +69,7 @@ public class CompactOutput {
 	 * @param solution A Solution.
 	 * @param subPath A String.
 	 * @param seconds Execution time. */
-	public static void writeTestSolution(BemModel model, Solution solution, String subPath, float seconds) {
+	public static void writeTestSolution(Model model, Solution solution, String subPath, float seconds) {
 
 		if (Solver.getWrite()) {
 
@@ -87,6 +91,7 @@ public class CompactOutput {
 				out.write(printSolutionInfo(solution, Solver.getWrite()));
 				out.write("\n\n------------------------------------------------------------------------------------------------");
 				out.write(printCoordinates(model, Solver.getWrite()));
+				out.write(printNodalLoads(model, Solver.getWrite()));
 				out.write(printElementsNodesNumbers(model, Solver.getWrite()));
 
 				if (Solver.getSolve()) {
@@ -134,7 +139,7 @@ public class CompactOutput {
 	 * @param subPath A String.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printModelInfo(BemModel model, String subPath, boolean print) {
+	public static String printModelInfo(Model model, String subPath, boolean print) {
 		String s = "";
 
 		if (print) {
@@ -171,18 +176,11 @@ public class CompactOutput {
 	/**@param model A BemModel.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printCoordinates(BemModel model, boolean print) {
+	public static String printCoordinates(Model model, boolean print) {
 		String s = "";
 		if (print) {
 			s += "\n\nNODE INFORMATION\n";
-			ListIterator<Node> list = model.getNodesList().listIterator();
-			while (list.hasNext()) {
-				BemNode n = (BemNode) list.next();
-				s += printCompactNodeInfo(n, print);
-				if (n.getNodeValues().containsKey(GeometryEdge.ETA)) {
-					s += "\t" + n.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
-				}
-			}
+			for (Node n : model.getNodesList()) { s += printCompactNodeInfo(n, print); }
 			s += "\n\n------------------------------------------------------------------------------------------------";
 		}
 		return s;
@@ -191,15 +189,11 @@ public class CompactOutput {
 	/**@param model A BemModel.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printElementsNodesNumbers(BemModel model, boolean print) {
+	public static String printElementsNodesNumbers(Model model, boolean print) {
 		String s = "";
 		if (print) {
 			s += "\n\nELEMENT INFORMATION";
-			ListIterator<Element> list = model.getElementsList().listIterator();
-			while (list.hasNext()) {
-				BemElement e = (BemElement) list.next();
-				s += printCompactElementInfo(e, print);
-			}
+			for (Element e : model.getElementsList()) { s += printCompactElementInfo(e, print); }
 			s += "\n\n------------------------------------------------------------------------------------------------";
 		}
 		return s;
@@ -208,13 +202,32 @@ public class CompactOutput {
 	/**@param model A BemModel.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printStateVariables(BemModel model, boolean print) {
+	public static String printNodalLoads(Model model, boolean print) {
+		String s = "";
+		if (Solver.getMethod().equals(MethodSelector.FEM)) {
+			if (print) {
+				s += "\n\nNODAL LOADS INFORMATION";
+				for (Node n : model.getNodesList()) {
+					if (model.getLoadingList().get(0).getNodalValues().containsKey(n)) {
+						s += "\n" + n.getLabel() + "\t";
+						PointValues pv = model.getLoadingList().get(0).getNodalValues().get(n);
+						for (int j = 0; j < pv.getSize(); j++) { s += pv.getDoublePointValue(j) + "\t"; }
+					}
+				}
+				s += "\n\n------------------------------------------------------------------------------------------------";
+			}
+		}
+		return s;
+	}
+
+	/**@param model A BemModel.
+	 * @param print A boolean.
+	 * @return A string to be printed. */
+	public static String printStateVariables(Model model, boolean print) {
 		String s = "";
 		if (print) {
 			s += "\n\nNODAL STATE VARIABLE\n";
-			ListIterator<Node> list = model.getNodesList().listIterator();
-			while (list.hasNext()) {
-				BemNode n = (BemNode) list.next();
+			for (Node n : model.getNodesList()) {
 				s += "\n" + n.getLabel() + "\t";
 				for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
 					s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
@@ -229,45 +242,82 @@ public class CompactOutput {
 	 * @param key A string.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printPreviousVariable(BemModel model, String key, boolean print) {
+	public static String printPreviousVariable(Model model, String key, boolean print) {
 
 		String s = "";
 
-		if (print && (Solver.getSecondBie().equals(SecondBIESelector.DIVBIE) || Solver.getSecondBie().equals(SecondBIESelector.IVBIE))) {
+		if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
-			s += "\n\n" + key + "\n";
-			ListIterator<Node> list = model.getNodesList().listIterator();
-			while (list.hasNext()) {
-
-				BemNode n = (BemNode) list.next();
-
-				if (n.getDgn().getRepresentation().getConstitutiveVariables().containsKey(key)) {
-
-					if (n.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof IVector) {
-
-						IVector v = (IVector) n.getDgn().getRepresentation().getConstitutiveVariables(key);
-						s += "\n" + n.getLabel() + "\t"; for (int i = 0; i < v.getSize(); i++) { s += v.getElement(i) + "\t"; }
-
-					}
-
-					if (n.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof Tensor) {
-
-						IMatrix m = ((Tensor) n.getDgn().getRepresentation().getConstitutiveVariables(key)).getTensor();
-						s += "\n" + n.getLabel() + "\t";
-						for (int i = 0; i < m.getNumRow(); i++) {
-							for (int j = 0; j < m.getNumCol(); j++) {
-								s += m.getElement(i, j) + "\t";
+			if (print && (Solver.getSecondBie().equals(SecondBIESelector.DIVBIE) || Solver.getSecondBie().equals(SecondBIESelector.IVBIE))) {
+				s += "\n\n" + key + "\n";
+				for (Node n : model.getNodesList()) {
+					BemNode bn = (BemNode) n;
+					if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(key)) {
+						if (bn.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof IVector) {
+							IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(key);
+							s += "\n" + bn.getLabel() + "\t"; for (int i = 0; i < v.getSize(); i++) { s += v.getElement(i) + "\t"; }
+						}
+						if (bn.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof Tensor) {
+							IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(key)).getTensor();
+							s += "\n" + bn.getLabel() + "\t";
+							for (int i = 0; i < m.getNumRow(); i++) {
+								for (int j = 0; j < m.getNumCol(); j++) {
+									s += m.getElement(i, j) + "\t";
+								}
 							}
 						}
-
 					}
-
-
 				}
 			}
-			s += "\n\n------------------------------------------------------------------------------------------------";
+
+		} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+
+			s += "\n\n" + key;
+			if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+				for (Element e : model.getElementsList()) {
+					s += "\n\n" + e.getLabel();
+					try {
+						if (key.equals(Degeneration.IVAR)) {
+							IMatrix mIVars = e.getNodalPointInternalVariables();
+							for (int j = 0; j < mIVars.getNumCol(); j++) {
+								s += "\n" + e.getIncidence().get(j).getNode().getLabel() + "\t"; for (int i = 0; i < mIVars.getNumRow(); i++) { s += mIVars.getElement(i, j) + "\t"; }
+							}
+						}
+						if (key.equals(Degeneration.DIVAR)) {
+							IMatrix mDIVars = e.getNodalPointDualInternalVariables();
+							for (int j = 0; j < mDIVars.getNumCol(); j++) {
+								s += "\n" + e.getIncidence().get(j).getNode().getLabel() + "\t"; for (int i = 0; i < mDIVars.getNumRow(); i++) { s += mDIVars.getElement(i, j) + "\t"; }
+							}
+						}
+					} catch (Exception e1) { throw new UnsupportedOperationException(); }
+				}
+			} else if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+				for (Element e : model.getElementsList()) {
+					s += "\n\n" + e.getLabel();
+					for (Degeneration dg : e.getDegenerations()) {
+						if (dg.getRepresentation().getConstitutiveVariables().containsKey(key)) {
+							if (dg.getRepresentation().getConstitutiveVariables(key) instanceof IVector) {
+								IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables(key);
+								s += "\n" + dg.getLabel() + "\t"; for (int i = 0; i < v.getSize(); i++) { s += v.getElement(i) + "\t"; }
+							}
+							if (dg.getRepresentation().getConstitutiveVariables(key) instanceof Tensor) {
+								IMatrix m = ((Tensor) dg.getRepresentation().getConstitutiveVariables(key)).getTensor();
+								s += "\n" + dg.getLabel() + "\t";
+								for (int i = 0; i < m.getNumRow(); i++) {
+									for (int j = 0; j < m.getNumCol(); j++) {
+										s += m.getElement(i, j) + "\t";
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+
 
 		}
+		s += "\n\n------------------------------------------------------------------------------------------------";
 		return s;
 	}
 
@@ -305,30 +355,40 @@ public class CompactOutput {
 	/**@param node A BemNode.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printCompactNodeInfo(BemNode node, boolean print) {
+	public static String printCompactNodeInfo(Node node, boolean print) {
 		String s = "";
 		if (print) {
 			s += "\n";
 			s += node.getLabel();
-			if (!node.isInternal()) {
+			if (Solver.getMethod().equals(MethodSelector.BEM)) {
+
+				BemNode bn = ((BemNode) node);
+				if (!bn.isInternal()) {
+					if (node.getNodeValues().containsKey(Node.RESTRAINTS)) {
+						ArrayList<Boolean> bpv = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+						for (int i = 0; i < bpv.size(); i++) { s += "\t" + bpv.get(i); }
+					}
+				} else {
+					if (node.getNodeValues().containsKey(Node.DOF_LABELS)) {
+						int size = node.getNodeValues(Node.DOF_LABELS).getSize();
+						for (int i = 0; i < size; i++) { s += "\t" + "(int)"; }
+					}
+				}
+
+			} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+
 				if (node.getNodeValues().containsKey(Node.RESTRAINTS)) {
 					ArrayList<Boolean> bpv = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
-					for (int i = 0; i < bpv.size(); i++) {
-						s += "\t" + bpv.get(i);
-					}
+					for (int i = 0; i < bpv.size(); i++) { s += "\t" + bpv.get(i); }
 				}
-			}
-			if (node.isInternal()) {
-				if (node.getNodeValues().containsKey(Node.DOF_LABELS)) {
-					int size = node.getNodeValues(Node.DOF_LABELS).getSize();
-					for (int i = 0; i < size; i++) {
-						s += "\t" + "(int)";
-					}
-				}
+
 			}
 			for (int i = 0; i < node.getCoords().length; i++) {
 				s += "\t" + node.getCoords()[i];
 			}
+		}
+		if (node.getNodeValues().containsKey(GeometryEdge.ETA)) {
+			s += "\t" + node.getNodeValues(GeometryEdge.ETA).getDoublePointValue(0);
 		}
 		return s;
 	}
@@ -336,40 +396,51 @@ public class CompactOutput {
 	/**@param element A BemElement.
 	 * @param print A boolean.
 	 * @return A string to be printed. */
-	public static String printCompactElementInfo(BemElement element, boolean print) {
+	public static String printCompactElementInfo(Element element, boolean print) {
 		String s = "";
 		if (print) {
 			s += "\n\n";
 			s += element.getLabel();
-			if (element.isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
-			s += " >> " + element.getShape().getClass().getSimpleName();
-			if (element.getElementValues().containsKey(Element.LAMBDA) && element.getElementValues(Element.LAMBDA) != null) {
-				s += " >>";
-				double[] lb = (double[]) element.getElementValues(Element.LAMBDA);
-				for (int j = 0; j < lb.length; j++) {
-					s += " " + lb[j];
-				}
-			}
-			if (element.isInternal()) { s += " >> Internal"; }
-			if (element.getFieldLabel() != null) { s += " >> Field label: " + element.getFieldLabel(); }
-			if (!element.isInternal()) {
-				for (int i = 0; i < element.getIncidence().size(); i++) {
-					s += "\n" + element.getIncidence().get(i).getNode().getLabel();
-					if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
-						ArrayList<Boolean> bpv = element.getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
-						for (int j = 0; j < bpv.size(); j++) {
-							s += "\t" + bpv.get(j);
-						}
-					}
-					if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-						ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
-						for (int j = 0; j < array.size(); j++) {
-							s +=  "\t" + array.get(j);
-						}
+
+			if (Solver.getMethod().equals(MethodSelector.BEM)) {
+
+				BemElement be = ((BemElement) element);
+				if (be.isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
+				s += " >> " + element.getShape().getClass().getSimpleName();
+				if (element.getElementValues().containsKey(Element.LAMBDA) && element.getElementValues(Element.LAMBDA) != null) {
+					s += " >>";
+					double[] lb = (double[]) element.getElementValues(Element.LAMBDA);
+					for (int j = 0; j < lb.length; j++) {
+						s += " " + lb[j];
 					}
 				}
-			} else {
-				s += "\n"; for (int i = 0; i < element.getIncidence().size(); i++) {	s += element.getIncidence().get(i).getNode().getLabel() + " "; }
+				if (be.isInternal()) { s += " >> Internal"; }
+				if (be.getFieldLabel() != null) { s += " >> Field label: " + be.getFieldLabel(); }
+				if (!be.isInternal()) {
+					for (int i = 0; i < element.getIncidence().size(); i++) {
+						s += "\n" + element.getIncidence().get(i).getNode().getLabel();
+						if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.TRACTION_PRESCRIBED)) {
+							ArrayList<Boolean> bpv = element.getIncidence().get(i).getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue();
+							for (int j = 0; j < bpv.size(); j++) {
+								s += "\t" + bpv.get(j);
+							}
+						}
+						if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+							ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
+							for (int j = 0; j < array.size(); j++) {
+								s +=  "\t" + array.get(j);
+							}
+						}
+					}
+				} else {
+					s += "\n"; for (int i = 0; i < element.getIncidence().size(); i++) {	s += element.getIncidence().get(i).getNode().getLabel() + " "; }
+				}
+
+			} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+
+				s += " >> " + element.getShape().getClass().getSimpleName() + " >> ";
+				for (ElementNode en : element.getIncidence()) { s += en.getNode().getLabel() + " "; }
+
 			}
 		}
 		return s;
@@ -441,8 +512,8 @@ public class CompactOutput {
 
 			try {
 
-				(new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\")).mkdirs();
-				File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\" + "NODAL_RESULTS\\", n.getLabel() + ".txt");
+				(new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+				File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + ".txt");
 
 				if (file.exists() && currentStep == 0) { file.delete(); }
 

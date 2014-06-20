@@ -26,13 +26,9 @@
 
 package br.ufmg.dees.insane.preDefinedModels.modelsfem;
 
-
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
@@ -45,13 +41,14 @@ import br.ufmg.dees.insane.preDefinedModels.meshing.Mesh;
 import br.ufmg.dees.insane.preDefinedModels.meshing.Shapes;
 import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**  */
-public class FEM_RectangularStrip1  extends FEMModelInstance {
+public class FEM_RectangularStrip1 extends FEMModelInstance {
 
 	// ----------------------------------------------
 
@@ -68,120 +65,25 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 
 	private static double q = 1.0 * a;
 
-	private static double[] matvonParameters = new double[] { 0.5 * a, 0.1 * dE };
+	private static double[] matVonParams0 = new double[] { 0.5 * a, +0.10 * dE };
+	private static double[] matVonParams1 = new double[] { 0.5 * a, -0.09 * dE };
 
-	private static String[] dispCtrlParameters = new String[] { "2", "2", "-0.0022" };
+	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
+	private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
 
-	// ----------------------------------------------
+	private static Double[] dispCtrlParameters = new Double[] { 2., 2., -0.0022 * a };
 
-	private static FEM_RectangularStrip1Loads load = FEM_RectangularStrip1Loads.PURE_BENDING_I;
+	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
-	// ----------------------------------------------
-	// ----------------------------------------------
-
-	/**  */
-	public enum FEM_RectangularStrip1Loads {
-		CUSTOMIZED, UNIFORM_TRACTION_I, PURE_BENDING_I;
-	}
-
-	/**@param pdE A double.
-	 * @param pdNu A double.
-	 * @param pmatvonParameters A double. */
-	public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters) {
-
-		a = 1.0;
-		dE = pdE;
-		dNu = pdNu;
-		matvonParameters = pmatvonParameters;
-
-	}
-
-	/**@param plength A double.
-	 * @param pheight A double. */
-	public static void setModelDimensionsParameters(double plength, double pheight) {
-
-		a = 1.0;
-		length = plength;
-		height = pheight;
-
-	}
-
-	/** @param pnunFactorlessElementsL A int.
-	 * @param pnunFactorlessElementsH A int. */
-	public static void setModelDircretizationParameters(int pnunFactorlessElementsL, int pnunFactorlessElementsH) {
-
-		a = 1.0;
-		nunFactorlessElementsL = pnunFactorlessElementsL;
-		nunFactorlessElementsH = pnunFactorlessElementsH;
-
-	}
-
-	/**@param node A double.
-	 * @param direction A double.
-	 * @param value A double. */
-	public static void setModelDispCtrlParameters(String node, String direction, String value) {
-
-		dispCtrlParameters = new String[] {node, direction, value};
-
-	}
-
-	// ----------------------------------------------
-	// ----------------------------------------------
-
-	@Override
-	public void setModelIdentification(Model model) {
-
-		model.setLabel(model.getLabel() + "_"
-				+ "b" + length.intValue()
-				+ "h" + height.intValue());
-
-		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
-
-	}
-
-	@Override
-	public void setUpModelParameters(Model model) {
-
-		model.setGlobalAnalysisModel(new PlaneStress());
-		model.setLabel(this.getClass().getSimpleName());
-
-	}
-
-	@Override
-	public boolean setUpMaterialParameters(Model model) {
-
-		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-
-			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
-
-			return true;
-
-		}
-
-		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, matvonParameters[0]);
-
-			HardeningLawLinear vlinear1 = new HardeningLawLinear();
-			vlinear1.setInelaticModulus(matvonParameters[1]);
-			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear1);
-
-			return true;
-
-		}
-
-		return false;
-
-	}
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
 
 	@Override
 	public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
 		// ---------------------------------------------------------------------------------------------------------------
-		// ATTENTION: The essential boundary conditions should not be changed here.
+		// The essential boundary conditions should not be changed here.
 		// If there is an interest in running a similar problem with different essential boundary conditions
 		// it is recommended to duplicate this class and change the copy only.
 		// ---------------------------------------------------------------------------------------------------------------
@@ -190,27 +92,27 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 
 		ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 		GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FF, new IPoint3d(0.0 * length, 0.0 * height)); cornersGeometryI.add(a);
-		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_TF, new IPoint3d(0.5 * length, 0.0 * height)); cornersGeometryI.add(b);
+		GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(0.5 * length, 0.0 * height)); cornersGeometryI.add(b);
 		GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(1.0 * length, 0.0 * height)); cornersGeometryI.add(c);
-		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FT, new IPoint3d(1.0 * length, 0.5 * height)); cornersGeometryI.add(d);
+		GeometryCorner d = new GeometryCorner("d", Mesh.BPV_FF, new IPoint3d(1.0 * length, 0.5 * height)); cornersGeometryI.add(d);
 		GeometryCorner e = new GeometryCorner("e", Mesh.BPV_FF, new IPoint3d(1.0 * length, 1.0 * height)); cornersGeometryI.add(e);
-		GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(0.5 * length, 1.0 * height)); cornersGeometryI.add(f);
+		GeometryCorner f = new GeometryCorner("f", Mesh.BPV_FF, new IPoint3d(0.5 * length, 1.0 * height)); cornersGeometryI.add(f);
 		GeometryCorner g = new GeometryCorner("g", Mesh.BPV_FF, new IPoint3d(0.0 * length, 1.0 * height)); cornersGeometryI.add(g);
-		GeometryCorner h = new GeometryCorner("h", Mesh.BPV_FT, new IPoint3d(0.0 * length, 0.5 * height)); cornersGeometryI.add(h);
+		GeometryCorner h = new GeometryCorner("h", Mesh.BPV_FF, new IPoint3d(0.0 * length, 0.5 * height)); cornersGeometryI.add(h);
 
 		GeometryCorner i = new GeometryCorner("i", Mesh.BPV_FF, new IPoint3d(0.5 * length, 0.5 * height)); cornersGeometryI.add(i);
 
 		// Instantiating geometry edges:
 
 		ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+		GeometryEdge edgeGH = new GeometryLine("edgeGH", Mesh.BPV_FF, g, h, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeGH);
+		GeometryEdge edgeHA = new GeometryLine("edgeHA", Mesh.BPV_FF, h, a, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeHA);
 		GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FF, a, b, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeAB);
 		GeometryEdge edgeBC = new GeometryLine("edgeBC", Mesh.BPV_FF, b, c, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeBC);
 		GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeCD);
 		GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeDE);
 		GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_FF, e, f, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeEF);
 		GeometryEdge edgeFG = new GeometryLine("edgeFG", Mesh.BPV_FF, f, g, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(edgeFG);
-		GeometryEdge edgeGH = new GeometryLine("edgeGH", Mesh.BPV_FF, g, h, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeGH);
-		GeometryEdge edgeHA = new GeometryLine("edgeHA", Mesh.BPV_FF, h, a, nunFactorlessElementsH, Shapes.LINEAR); edgesGeometryI.add(edgeHA);
 
 		GeometryEdge iEdgeHI = new GeometryLine("iEdgeHI", Mesh.BPV_FF, h, i, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(iEdgeHI);
 		GeometryEdge iEdgeID = new GeometryLine("iEdgeID", Mesh.BPV_FF, i, d, nunFactorlessElementsL, Shapes.LINEAR); edgesGeometryI.add(iEdgeID);
@@ -233,16 +135,9 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 	}
 
 	@Override
-	public void setParticularBoundaryConditions(ArrayList<FemMesh> boundaryMesh) {
+	public void setParticularBoundaryConditions(ArrayList<FemMesh> mesh) {
 
-		// ---------------------------------------------------------------------------------------------------------------
-		// ATTENTION: The essential boundary conditions should not be changed here.
-		// If there is an interest in running a similar problem with different essential boundary conditions
-		// it is recommended to duplicate this class and change the copy only.
-		// ---------------------------------------------------------------------------------------------------------------
-
-		Model model = boundaryMesh.get(0).getModel();
-
+		Model model = mesh.get(0).getModel();
 		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.5 * length, 0.0 * height), Mesh.BPV_TF);
 		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
 		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.5 * length, 1.0 * height), Mesh.BPV_TF);
@@ -257,14 +152,7 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 
 		switch (load) {
 
-		case CUSTOMIZED: // Do all changes and tests in loading conditions here:
-
-			// -----------------------------------------------------------------------------------
-			// -----------------------------------------------------------------------------------
-
-			break;
-
-		case UNIFORM_TRACTION_I:  // ATTENTION: The following code should not be altered. New loads should be implemented above in the CUSTOMIZED case.
+		case UNIFORM_TRACTION_I:  // Should not be altered.
 
 			double[] dLoadUTp = new double[] {+q, 0.0};
 			double[] dLoadUTm = new double[] {-q, 0.0};
@@ -276,7 +164,7 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 
 			break;
 
-		case PURE_BENDING_I:  // ATTENTION: Should not be altered.
+		case PURE_BENDING_I:  // Should not be altered.
 
 			double[] pbILoadPBp = new double[] {+q, 0.};
 			double[] pbILoadPBn = new double[] {0., 0.};
@@ -289,9 +177,59 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 
 			break;
 
-		default:
+		case CUSTOMIZED: // Do all changes and tests in loading conditions here:
+
+			// -----------------------------------------------------------------------------------
+			// -----------------------------------------------------------------------------------
+
 			break;
+
+		default:
+			System.out.print("\n Could not apply load. \n\n");
+			throw new UnsupportedOperationException();
 		}
+
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+
+	@Override
+	public void setModelIdentification(Model model) {
+
+		model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue());
+		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
+
+	}
+
+	@Override
+	public void setUpModelParameters(Model model) {
+
+		model.setGlobalAnalysisModel(new PlaneStress());
+		model.setLabel(this.getClass().getSimpleName());
+
+	}
+
+	@Override
+	public boolean setUpMaterialParameters(Model model) {
+
+		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+			MaterialSelector.setLinearElastic(model, 0, dE, dNu);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+			MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+			MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+			MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
+			MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
+			return true;
+		}
+
+		return false;
 
 	}
 
@@ -299,17 +237,12 @@ public class FEM_RectangularStrip1  extends FEMModelInstance {
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-
-			String nodeControl = dispCtrlParameters[0];
-			int directionControl = Integer.parseInt(dispCtrlParameters[1]);
-			double dispTotalFactor = Double.parseDouble(dispCtrlParameters[2]) * a;
-
-			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
 			return true;
-
 		}
 
 		return false;
+
 	}
 
 }

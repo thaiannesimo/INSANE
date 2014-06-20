@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -91,7 +91,7 @@ public abstract class BEMModelInstance {
 			for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createDomainNodesAndElements(); }
 		}
 
-		SolutionSelector.changeModelDueToChosenSolution(model);
+		AnalysisSelector.changeModelDueToChosenSolution(model);
 
 		// ---------------------------------------------------------------
 
@@ -310,7 +310,7 @@ public abstract class BEMModelInstance {
 			s += "_[" + Solver.getSecondBie() + "-" + Solver.getSecondBieBoundaryFormulation() + "-" + Solver.getSecondBieDomainFormulation() + "]";
 		}
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
 			s += "_" + Solver.getNonLinearInitialField();
 

@@ -26,11 +26,15 @@
 
 package br.ufmg.dees.insane.preDefinedModels.selectors;
 
+import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;
@@ -49,7 +53,7 @@ public class MaterialSelector {
 	 * @param solution A Solution. */
 	public static void set(Model model, Solution solution) {
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 
 			if (Solver.getMaterial().equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
 				model.add(new LinearElasticIsotropic());
@@ -58,7 +62,7 @@ public class MaterialSelector {
 
 		}
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
 			if (Solver.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
 				model.add(new VonMises());
@@ -75,7 +79,7 @@ public class MaterialSelector {
 				model.add(new FMBMCarreiraIngraffea());
 				return;
 			}
-			
+
 			if (Solver.getMaterial().equals(M_MAZARS_LEMAITRE)) {
 				model.add(new MazarsLemaitreMaterial());
 				model.add(new MazarsLemaitreMaterial());
@@ -90,5 +94,80 @@ public class MaterialSelector {
 
 	}
 
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double. */
+	public static void setLinearElastic(Model model, int i, double dE, double dNu) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setLinearVonMises(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
+		((ElastoPlasticMaterial) model.getMaterialsList().get(i)).setInelasticLaw(new HardeningLawLinear(params[1]));
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setExponentialMazarsLemaitre(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		((MazarsLemaitreMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setMazars(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.E0, dE);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.KAPPA_0, params[0]);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.ALPHA_T, params[1]);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.BETHA_T, params[2]);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.ALPHA_C, params[3]);
+		model.getMaterialsList().get(i).setMaterialValues(MazarsDamage.BETHA_C, params[4]);
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setCarreiaIngraffea(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.E0, dE);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.GF, params[0]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.H,  params[1]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.BTH, params[2]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.F_C, params[3]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.F_T, params[4]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.E_T, params[5]);
+		model.getMaterialsList().get(i).setMaterialValues(FMBMCarreiraIngraffea.E_C, params[6]);
+
+	}
 
 }

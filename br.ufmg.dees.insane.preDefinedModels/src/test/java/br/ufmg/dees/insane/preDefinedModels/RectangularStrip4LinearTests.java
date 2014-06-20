@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.AssemblerSelector;
@@ -47,13 +48,13 @@ import br.ufmg.dees.insane.preDefinedModels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.SecondBIEFormulation;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip4;
-import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip4.BEM_RectangularStrip4Loads;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test for the preDefinedModels.
@@ -81,14 +82,14 @@ public class RectangularStrip4LinearTests extends TestCase {
 		Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI / 0.5, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
 
 		Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-		Solver.setAnalysisTypeAndParameters(SolutionSelector.STEADY_STATE, IterativeStrategySelector.NONE, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 1E-4, 1, false);
 
 		Solver.setDomainDiscretization(true, false);
 
 		Solver.setSolveMethodProblem(true, MethodSelector.BEM, ModelSelector.BEM_RECTANGULAR_STRIP_4);
 
 		BEM_RectangularStrip4.setModelMaterialParameters(20000.0, 0.2, null);
-		BEM_RectangularStrip4.setModelDispCtrlParameters(null, null, null);
+		BEM_RectangularStrip4.setModelDispCtrlParameters(0, 0, 0);
 
 		BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
 		BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
@@ -96,6 +97,9 @@ public class RectangularStrip4LinearTests extends TestCase {
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(64);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(16);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(6);
+
+		Weakly1DHuang.setNumberOfGaussPointsRegularPart(25);
+		Weakly1DHuang.setNumberOfGaussPointsLogarithmicPart(12);
 
 		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(16);
 		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(16);
@@ -110,7 +114,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_TRACTION_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -131,7 +135,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_TRACTION_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -150,7 +154,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_TRACTION_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 
@@ -218,7 +222,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -239,7 +243,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -258,7 +262,7 @@ public class RectangularStrip4LinearTests extends TestCase {
 
 		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 

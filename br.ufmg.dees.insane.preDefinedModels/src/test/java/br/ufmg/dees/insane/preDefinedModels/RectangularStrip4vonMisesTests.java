@@ -44,13 +44,13 @@ import br.ufmg.dees.insane.preDefinedModels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.SecondBIEFormulation;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.SecondBIESelector;
+import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
 import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip4;
-import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEM_RectangularStrip4.BEM_RectangularStrip4Loads;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test for the preDefinedModels.
@@ -78,7 +78,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
 		Solver.setSizeFactors(1, 1, 1);
 
-		BEM_RectangularStrip4.setModelLoadParameters(BEM_RectangularStrip4Loads.UNIFORM_TRACTION_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
 		BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
 		BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
 
@@ -102,9 +102,9 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., -2000. });
-		BEM_RectangularStrip4.setModelDispCtrlParameters("2", "1", "0.0008");
+		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.0008);
 
-		Solver.setAnalysisTypeAndParameters(SolutionSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);
@@ -129,9 +129,9 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., 2000. });
-		BEM_RectangularStrip4.setModelDispCtrlParameters("2", "1", "0.005");
+		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.005);
 
-		Solver.setAnalysisTypeAndParameters(SolutionSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);

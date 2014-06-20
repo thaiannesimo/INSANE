@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.preDefinedModels.modelsbem.BEMModelInstance;
 import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
-import br.ufmg.dees.insane.preDefinedModels.selectors.SolutionSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -75,7 +75,7 @@ public class BEMAnalysis implements Observer {
 					currentStartingTime = System.currentTimeMillis();
 
 					assembler = AssemblerSelector.create();
-					solution = SolutionSelector.create(currentNumberOfSteps);
+					solution = AnalysisSelector.create(currentNumberOfSteps);
 					model = BEMModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 
 					if (Solver.solveConsistencyChecks(model)) {
@@ -124,11 +124,11 @@ public class BEMAnalysis implements Observer {
 		model.setLabel(label);
 		float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
 		CompactOutput.writeTestSolution(model, solution, path, seconds);
-        
-        //Nodes results prints:    
-        if (solution instanceof StaticEquilibriumPath) {
-        	CompactOutput.writeNodalResults(model, solution, subPath, ((StaticEquilibriumPath) solution).getCurrentStep(), ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
-        }
+
+		//Nodes results prints:
+		if (solution instanceof StaticEquilibriumPath) {
+			CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults" , ((StaticEquilibriumPath) solution).getCurrentStep(), ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
+		}
 
 	}
 

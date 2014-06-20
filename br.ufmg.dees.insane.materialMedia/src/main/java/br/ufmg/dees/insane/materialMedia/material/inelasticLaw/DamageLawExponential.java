@@ -49,6 +49,19 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 		this.setLabel("DamageLawExponential");
 	}
 
+	/**
+	 * Constructs a DamageLaw Exponential.
+	 * @param kappa the kappa to set
+	 * @param alpha the alpha to set
+	 * @param betha the betha to set
+	 */
+	public DamageLawExponential(double kappa, double alpha, double betha) {
+		this.setLabel("DamageLawExponential");
+		this.setKappa(kappa);
+		this.setAlpha(alpha);
+		this.setBetha(betha);
+	}
+
 	/** {@inheritDoc} */
 	public double getDamage(double eps) {
 		double w = 0.0;
@@ -84,8 +97,8 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 				dw = 0.0;
 			}
 			if (eps > kappa) {
-//				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
-				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 + alpha * ((1 + eps * betha) * Math.exp((-betha * (eps - kappa))) - 1)); // Forma mais simplificada para função dw.	
+				//				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
+				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 + alpha * ((1 + eps * betha) * Math.exp((-betha * (eps - kappa))) - 1)); // Forma mais simplificada para função dw.
 			}
 		}
 		if (eps < 0.0) {

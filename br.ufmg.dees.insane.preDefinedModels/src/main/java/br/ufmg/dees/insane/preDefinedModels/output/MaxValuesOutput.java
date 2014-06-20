@@ -42,9 +42,12 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.MethodSelector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**  */
@@ -258,36 +261,78 @@ public class MaxValuesOutput {
 
 		}
 
-		if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
+		if (Solver.getMethod().equals(MethodSelector.BEM)) {
 
-			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+			if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
 
-				String var = "";
-				if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) { var =  Degeneration.DIVAR; }
-				if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) { var =  Degeneration.IVAR; }
+				for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
 
-				if (!var.equals("")) {
-					ListIterator<Node> list = model.getNodesList().listIterator();
-					while (list.hasNext()) {
-						BemNode n = (BemNode) list.next();
-						if (n.isActive()) {
-							double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var)).getElement(i);
-							if (s0.equals("Max")) {
-								if (v <= ds || first) { v = ds; vL = n.getLabel(); }
+					String var = "";
+					if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) { var =  Degeneration.DIVAR; }
+					if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) { var =  Degeneration.IVAR; }
+
+					if (!var.equals("")) {
+						ListIterator<Node> list = model.getNodesList().listIterator();
+						while (list.hasNext()) {
+							BemNode n = (BemNode) list.next();
+							if (n.isActive()) {
+								double ds = ((IVector) n.getDgn().getRepresentation().getConstitutiveVariables(var)).getElement(i);
+								if (s0.equals("Max")) {
+									if (v <= ds || first) { v = ds; vL = n.getLabel(); }
+								}
+								if (s0.equals("Min")) {
+									if (v >= ds || first) { v = ds; vL = n.getLabel(); }
+								}
+								first = false;
 							}
-							if (s0.equals("Min")) {
-								if (v >= ds || first) { v = ds; vL = n.getLabel(); }
-							}
-							first = false;
 						}
 					}
 				}
-
 			}
 
+		} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
 
+			for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
+				if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) {
+					for (Element e : model.getElementsList()) {
+						try {
+							IMatrix mIVars = e.getNodalPointInternalVariables();
+							for (int j = 0; j < mIVars.getNumCol(); j++) {
+								double ds = mIVars.getElement(i, j);
+								if (s0.equals("Max")) {
+									if (v <= ds || first) { v = ds; vL = e.getIncidence().get(j).getNode().getLabel(); }
+								}
+								if (s0.equals("Min")) {
+									if (v >= ds || first) { v = ds; vL = e.getIncidence().get(j).getNode().getLabel(); }
+								}
+								first = false;
+							}
+						} catch (Exception e1) { throw new UnsupportedOperationException(); }
+					}
+				}
+			}
+			for (int i = 0; i < model.getGlobalAnalysisModel().getDualInternalVariablesLabels().length; i++) {
+				if (s1.equals(model.getGlobalAnalysisModel().getDualInternalVariablesLabels()[i])) {
+					for (Element e : model.getElementsList()) {
+						try {
+							IMatrix mDIVars = e.getNodalPointDualInternalVariables();
+							for (int j = 0; j < mDIVars.getNumCol(); j++) {
+								double ds = mDIVars.getElement(i, j);
+								if (s0.equals("Max")) {
+									if (v <= ds || first) { v = ds; vL = e.getIncidence().get(j).getNode().getLabel(); }
+								}
+								if (s0.equals("Min")) {
+									if (v >= ds || first) { v = ds; vL = e.getIncidence().get(j).getNode().getLabel(); }
+								}
+								first = false;
+							}
+						} catch (Exception e1) { throw new UnsupportedOperationException(); }
+					}
+				}
+			}
 
 		}
+
 		s +=  v + "\t" + vL;
 		return s;
 	}

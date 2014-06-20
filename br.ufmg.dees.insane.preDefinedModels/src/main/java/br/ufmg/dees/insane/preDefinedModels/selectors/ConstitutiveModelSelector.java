@@ -37,18 +37,18 @@ import br.ufmg.dees.insane.solution.Solution;
 /** */
 public class ConstitutiveModelSelector {
 
-
-    public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
-    public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
-    public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
-    public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
-    public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
+	public static final String AUTO = "AUTO";
+	public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
+	public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+	public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
+	public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
+	public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
 
 	/**@param model A BemModel.
 	 * @param solution A Solution. */
 	public static void set(Model model, Solution solution) {
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STEADY_STATE)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 
 			if (Solver.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
 				model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
@@ -57,7 +57,7 @@ public class ConstitutiveModelSelector {
 
 		}
 
-		if (Solver.getAnalysis().equals(SolutionSelector.STATIC_EQUILIBRIUM_PATH)) {
+		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
 			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
 				model.add(ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", ""));
@@ -68,11 +68,11 @@ public class ConstitutiveModelSelector {
 				model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
 				return;
 			}
-            
-            if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
-                model.add(ConstitutiveModel.createInstance("SLFICM_MazarsLemaitre", ""));
-                return;
-            }
+
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_MazarsLemaitre", ""));
+				return;
+			}
 
 			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
 				if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
@@ -88,5 +88,21 @@ public class ConstitutiveModelSelector {
 		throw new UnsupportedOperationException();
 
 	}
+
+	/** */
+	public static void checkConstitutiveModelType() {
+
+		if (Solver.getConstitutiveModel().equals(ConstitutiveModelSelector.AUTO)) {
+			if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);  return; }
+			System.out.print("\n\nCould not defined constitutive model by using the problem materials. \n\n");
+			throw new UnsupportedOperationException();
+		}
+
+	}
+
+
 
 }

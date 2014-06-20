@@ -54,8 +54,8 @@ public class FEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.FEM_PRESSURIZED_CYLINDER_4)) { mI = new FEM_PressurizedCylinder4(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_TENSION_TEST_SPECIMEN_4)) { mI = new FEM_TensionTestSpecimen4(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_DAMAGED_BEAM)) { mI = new FEM_DamagedBeam(); }
-		if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_0)) { mI = new FEM_RectangularStrip0(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_1)) { mI = new FEM_RectangularStrip1(); }
+		if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_2)) { mI = new FEM_RectangularStrip2(); }
 		if (Solver.getProblem().equals(ModelSelector.FEM_RECTANGULAR_STRIP_4)) { mI = new FEM_RectangularStrip4(); }
 
 		// ----------------------------------------------------------------
