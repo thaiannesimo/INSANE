@@ -46,7 +46,9 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	private static final long serialVersionUID = 1L;
 
 	/** The tolerance used to verify plastification. */
-	private final double tol = 0.00000001;
+	
+	private final double tol1 = 0.00001;
+	private final double tol2 = 0.00000001;
 	/** The number maximum of iteractions. */
 	private final int maxIte = 1000;
 	private boolean conv = false;
@@ -131,7 +133,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 			IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
 
 			// checking the convergence of the process
-			if (k == 0 && f <= tol) {
+			if (k == 0 && f <= tol1) {
 				conv = true;
 				break;
 			} else {
@@ -141,7 +143,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 				conv = false;
 				throw new ReturnNotAchieved(" Closest Point ");
 			}
-			if (Math.abs(f) <= tol && r.norm() <= tol) {
+			if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
 				conv = true;
 				break;
 			} else {
