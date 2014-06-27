@@ -47,6 +47,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
+	private boolean isBackgroundDefault = true;
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = false;
 	private boolean isGaussSelected = false;
@@ -442,6 +443,20 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	public void setInfluenceLineViewState(
 			InfluenceLineVisualizable influenceLineViewState) {
 		this.influenceLineViewState = influenceLineViewState;
+	}
+
+	/**
+	 * @return true or false
+	 */
+	public boolean isBackgroundDefault() {
+		return isBackgroundDefault;
+	}
+
+	/**
+	 * @param isBackgroundDefault true or false
+	 */
+	public void setBackgroundDefault(boolean isBackgroundDefault) {
+		this.isBackgroundDefault = isBackgroundDefault;
 	}
 
 }

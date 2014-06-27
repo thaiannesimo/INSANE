@@ -94,6 +94,7 @@ public class FillHEDSFromLoadingsData {
 						if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
 							loading = new Loading(loadingNode.getAttributeValue(new QName(null, "label")).trim());
 							// read all Loads
+							HashMap<String, DoublePointValues> nodalLoads = new HashMap<String, DoublePointValues>();
 							Iterator<OMElement> loadIter = loadingNode.getChildElements();
 							while (loadIter.hasNext()) {
 								// Read each "<NodeLoad ...>"
@@ -107,11 +108,11 @@ public class FillHEDSFromLoadingsData {
 									for (int i = 0; i < cont; i++) {
 										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 									}
-									HashMap<String, DoublePointValues> nodalLoads = new HashMap<String, DoublePointValues>();
 									nodalLoads.put(nodeLabel, dpv);
-									loading.setNodalLoads(nodalLoads);
 								} // end of Read each "<NodeLoad ...>"
-
+								loading.setNodalLoads(nodalLoads);
+								
+								
 								// Read <InitialEquivalentNodalLoad>
 								if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
 									text = xmlElement.getText().trim();

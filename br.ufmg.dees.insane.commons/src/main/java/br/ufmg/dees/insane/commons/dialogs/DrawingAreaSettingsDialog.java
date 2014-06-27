@@ -379,10 +379,12 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 	}
 
 	/** Apply the colors. */
-	private void applyColors() {					InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
-					state.setGridColor(txtfGridColor.getBackground());					state.setBgcolor(txtfBackground.getBackground());
-					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display(
-);
+	private void applyColors() {
+		InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
+		state.setGridColor(txtfGridColor.getBackground());
+		state.setBgcolor(txtfBackground.getBackground());
+		((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** Apply the limits. */

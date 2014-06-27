@@ -79,7 +79,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(0.5f);
+			gl.glLineWidth(2.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {
@@ -205,7 +205,7 @@ public abstract class NodalLoadDraw extends Draw {
 				gl.glEnable(GL.GL_DEPTH_TEST);
 			}
 
-			gl.glLineWidth(0.5f);
+			gl.glLineWidth(2.5f);
 			gl.glBegin(GL.GL_LINES);
 
 			if (isBlend()) {

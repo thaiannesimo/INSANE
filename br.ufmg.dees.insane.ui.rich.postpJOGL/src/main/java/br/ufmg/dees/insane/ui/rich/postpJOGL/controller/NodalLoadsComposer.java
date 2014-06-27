@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -44,6 +45,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * The class compose the edges.
@@ -58,6 +61,7 @@ public class NodalLoadsComposer implements Composable {
 	private LinkedList<Vertex> vertices;
 	private PostpViewStateJOGL postpViewState;
 	private NodalLoadVisualizable nodalLoadsVisualizable;
+	private HalfEdgeDataStructure model;
 
 	/**
 	 * The Constructor method for this class.
@@ -75,16 +79,105 @@ public class NodalLoadsComposer implements Composable {
 		this.view = view;
 		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
 		this.nodalLoadsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalLoadVisualizable();
+		this.model = model;
 		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
 		if (this.nodalLoadsVisualizable.isOn() && !this.postpViewState.isInAction()) {
-				nodalLoadsCompose();
+				//nodalLoadsCompose();
+				compose1();
 		}
 	}
 
+	/**
+	 * The method compose the restraints.
+	 */
+	private void compose1() {
+		nodalLoadsDraw = new ArrayList<Draw>();
+		ArrayList<Loading> loadingList = new ArrayList<Loading>();
+		loadingList = (ArrayList<Loading>) this.model.getValue("LoadingList");
+		//for (int i = 0; i < loadingList.size(); i++) {
+			Loading loading = loadingList.get(0);
+			HashMap<String, DoublePointValues> nodalLoads = loading.getNodalLoads();
+					
+		//}
+		
+			boolean nLFx = false;
+			boolean nLFy = false;
+			boolean nLFz = false;
+			boolean nLMx = false;
+			boolean nLMy = false;
+			boolean nLMz = false;
+		
+		for (int i = 0; i < nodalLoads.keySet().size(); i++) {
+			String nodeLabel = (String) nodalLoads.keySet().toArray()[i];
+			DoublePointValues dpv = nodalLoads.get(nodeLabel);
+			if (dpv.getDoublePointValue(0) != 0.0) {
+				nLFx = true;
+			}
+			if (dpv.getDoublePointValue(1) != 0.0) {
+				nLFy = true;
+			}
+//			if (dpv.getDoublePointValue(2) != 0.0) {
+//				nLFz = true;
+//			}
+//			if (dpv.getDoublePointValue(3) != 0.0) {
+//				nLMx = true;
+//			}
+//			if (dpv.getDoublePointValue(4) != 0.0) {
+//				nLMy = true;
+//			}
+//			if (dpv.getDoublePointValue(5) != 0.0) {
+//				nLMz = true;
+//			}
+			
+			
+			// Nodal Load DX
+			if (nLFx) {
+				Draw draw = new NodalLoadDraw.DX(this.model.getVertex(nodeLabel).getCoords(), this.view, vertices);
+				draw.setRepresents(vertices);
+				if (dpv.getDoublePointValue(0) > 0) {
+					draw.setOrientation(1);
+					draw.setLabelOn(false);
+					draw.setLabel("Force-Dx");
+
+				} else if (dpv.getDoublePointValue(0) < 0) {
+					draw.setOrientation(-1);
+					draw.setLabelOn(false);
+					draw.setLabel("Force-Dx");
+				}
+				nodalLoadsDraw.add(draw);
+			}
+			
+			// Nodal Load DY
+			if (nLFy) {
+				Draw draw = new NodalLoadDraw.DY(this.model.getVertex(nodeLabel).getCoords(), this.view, vertices);
+				draw.setRepresents(vertices);
+				if (dpv.getDoublePointValue(0) > 0) {
+					draw.setOrientation(1);
+					draw.setLabelOn(false);
+					draw.setLabel("Force-Dy");
+				} else if (dpv.getDoublePointValue(0) < 0) {
+					draw.setOrientation(-1);
+					draw.setLabelOn(false);
+					draw.setLabel("Force-Dy");
+				}
+				nodalLoadsDraw.add(draw);
+			}
+			
+		}
+			
+		
+		
+
+			
+			
+		
+	}
+	
+	
 	/**
 	 * The method compose the restraints.
 	 */

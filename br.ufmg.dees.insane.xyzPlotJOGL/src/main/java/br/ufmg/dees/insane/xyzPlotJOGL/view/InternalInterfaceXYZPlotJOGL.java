@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.xyzPlotJOGL.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -171,6 +172,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.view.getViewStateJOGL().setBgcolor(Color.BLACK);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.setInitialInterface();
 		((XYZPlotControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL()).init();

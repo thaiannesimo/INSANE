@@ -99,7 +99,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
+			
 		gl.glNewList(1, GL.GL_COMPILE); 
 		drawBackground(dr);
 		drawSecondaryGrid(dr);
@@ -110,7 +110,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		drawSeondaryMarks(dr);
 		drawData(dr);
 		gl.glEndList();
-		
+			
 		gl.glCallList(1);
 	}
 
@@ -228,8 +228,10 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		IPoint3d pMin = toView(new IPoint3d(xMin, yMin, zMin));
 		IPoint3d pMax = toView(new IPoint3d(xMax, yMax, zMax));
 
+		Color color = new Color(31, 31, 31);
+		
 		float[] colors = new float[3];
-		(new Color(31, 31, 31)).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
 
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
@@ -407,6 +409,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(1.0f);
 
+		Color color = new Color(30, 30, 30);
+		color = Color.lightGray;
+		
 		double xGridInc = Math.abs(xMax - xMin) / 20.0;
 		double yGridInc = Math.abs(yMax - yMin) / 20.0;
 		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
@@ -418,7 +423,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
 		float[] colors = new float[3];
-		(Color.lightGray).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		int cont = 1;
 		for (double xmn = this.xMin + xGridInc; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
@@ -483,6 +488,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(0.1f);
 
+		Color color = new Color(205, 0, 0);
+		color = Color.lightGray;
+		
 		double xGridInc = Math.abs(xMax - xMin) / 20.0;
 		double yGridInc = Math.abs(yMax - yMin) / 20.0;
 		// double zGridInc = Math.abs(zMax - zMin) / 20.0;
@@ -494,7 +502,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
 		float[] colors = new float[3];
-		(Color.lightGray).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		int cont = 0;
 		for (double xmn = this.xMin + xGridInc; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
@@ -515,9 +523,10 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glEnd();
 
 		// Desenhando o grid Y
+		
 		gl.glBegin(GL.GL_LINES);
 		colors = new float[3];
-		(Color.lightGray).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		cont = 0;
 		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc * cont) < this.yMax; ymn = ymn + yGridInc) {
@@ -618,6 +627,13 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	public void drawData(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
+		
+		Color color = new Color(0, 0, 0);
+		color = Color.lightGray;
+		float[] colors = new float[3];
+		color.getRGBColorComponents(colors);
+		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+		
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');

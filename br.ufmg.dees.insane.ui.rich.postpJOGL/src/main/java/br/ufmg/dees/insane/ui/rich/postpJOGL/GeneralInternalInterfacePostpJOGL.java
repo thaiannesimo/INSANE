@@ -94,6 +94,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.AnimationStartStepCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.AnimationStopStepCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.BackgroundCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiagramSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DisplayCommand;
@@ -197,6 +198,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	private final Command modelSelectionCmd = new ModelSelectionCommand(this);
 	private final Command displayCmd = new DisplayCommand(this);
+	private final Command backgroundCmd = new BackgroundCommand(this);
 	private final Command moveCmd = new MoveCommand(this);
 	private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
 	private final Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
@@ -265,6 +267,8 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private static JMenu menuView = new JMenu("View");
 	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
+	private static CmdCheckBoxMenu itemBackgroundDefault = new CmdCheckBoxMenu("Background 1");
+	private static CmdCheckBoxMenu itemBackground = new CmdCheckBoxMenu("Background 2");
 	private static JMenu menuZoom = new JMenu("Zoom");
 	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
@@ -562,6 +566,8 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getScaleColorsViewState().setIsOn(false);
 		
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getMaterialsVisualizable().setIsOn(false);
+		
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(true);
 	}
 
 	/**
@@ -833,6 +839,16 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		itemDisplay.setMnemonic(KeyEvent.VK_S);
 		itemDisplay.removeListeners();
 		itemDisplay.addActionListener(this);
+		
+		menuView.add(itemBackgroundDefault);
+		itemBackgroundDefault.setCommand(backgroundCmd);
+		itemBackgroundDefault.removeListeners();
+		itemBackgroundDefault.addActionListener(this);
+		
+		menuView.add(itemBackground);
+		itemBackground.setCommand(backgroundCmd);
+		itemBackground.removeListeners();
+		itemBackground.addActionListener(this);
 
 		menuView.addSeparator();
 
@@ -1939,6 +1955,12 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		itemViewLocalAxis.setSelected(((PostpViewStateJOGL) ((PostpJOGLView) view).getViewStateJOGL()).isLocalAxisOn());
 	}
 
+	/** Sets the AxisCheckBoxes of this Interface. */
+	public void setBackgroundBoxes() {
+		itemBackgroundDefault.setSelected(((PostpViewStateJOGL) ((PostpJOGLView) view).getViewStateJOGL()).isBackgroundDefault());
+		itemBackground.setSelected(!((PostpViewStateJOGL) ((PostpJOGLView) view).getViewStateJOGL()).isBackgroundDefault());
+	}
+	
 	/**
 	 * The method set the dimensions of a button.
 	 * @param btn The button.
@@ -2000,6 +2022,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 */
 	public void setInternalFrame() {
 		intFrame.setAxisCheckBoxes();
+		intFrame.setBackgroundBoxes();
 		Color c = new Color(238, 238, 238);
 
 		if (((PostpViewStateJOGL) ((PostpJOGLView) view).getViewStateJOGL()).getVertexVisualizable().isOn()) {
@@ -2463,6 +2486,34 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 */
 	public HalfEdgeDataStructure getModel() {
 		return model;
+	}
+
+	/**
+	 * @return itemBackgroundDefault
+	 */
+	public static CmdCheckBoxMenu getItemBackgroundDefault() {
+		return itemBackgroundDefault;
+	}
+
+	/**
+	 * @param itemBackgroundDefault BackgroundDefault
+	 */
+	public static void setItemBackgroundDefault(CmdCheckBoxMenu itemBackgroundDefault) {
+		GeneralInternalInterfacePostpJOGL.itemBackgroundDefault = itemBackgroundDefault;
+	}
+
+	/**
+	 * @return itemBackground
+	 */
+	public static CmdCheckBoxMenu getItemBackground() {
+		return itemBackground;
+	}
+
+	/**
+	 * @param itemBackground itemBackground
+	 */
+	public static void setItemBackground(CmdCheckBoxMenu itemBackground) {
+		GeneralInternalInterfacePostpJOGL.itemBackground = itemBackground;
 	}
 
 } // end of this class

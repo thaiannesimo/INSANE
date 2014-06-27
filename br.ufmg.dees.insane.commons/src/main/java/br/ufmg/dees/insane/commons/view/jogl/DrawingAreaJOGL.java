@@ -1008,7 +1008,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glDisable(GL.GL_DEPTH_TEST);
 			gl.glBegin(GL.GL_LINE_LOOP);
 			for (int i = 0; i < this.getZoomBox().length; i++) {
-				gl.glColor3d(155, 155, 155);
+				if (this.view.getViewStateJOGL().getBgcolor() == Color.BLACK) {
+					gl.glColor3d(155, 155, 155);
+				} else {
+					gl.glColor3d(0, 0, 0);
+				}
 				gl.glVertex3d(this.getZoomBox()[i].getX(), this.getZoomBox()[i].getY(), this.getZoomBox()[i].getZ());
 			}
 			gl.glEnd();
@@ -1412,10 +1416,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflect���ncia do material
+			// Define a reflectanncia do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentra������o do brilho
+			// Define a concentracaoo do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
