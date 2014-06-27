@@ -34,9 +34,11 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileInputStream;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.Properties;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -49,6 +51,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.SetPathCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
@@ -97,6 +100,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	private int finStep = 0;
 	private LoadXMLFileDialog thisDialog;
 	private Combinable combinable;
+	private SetPathCommand setPath;
 
 
 	/**
@@ -107,6 +111,7 @@ public final class LoadXMLFileDialog extends JDialog {
 		this.owner = parent;
 		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
+		setPath = new SetPathCommand(owner);
 		this.init();
 	}
 
@@ -232,7 +237,7 @@ public final class LoadXMLFileDialog extends JDialog {
 				int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 7 / 10;
 				int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 7 / 10;
 				fileChooser.setPreferredSize(new Dimension(width, height));
-
+				fileChooser.setCurrentDirectory(new File(getPath()));
 				int retVal = fileChooser.showDialog(thisDialog, "Load");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
@@ -252,13 +257,13 @@ public final class LoadXMLFileDialog extends JDialog {
 					}
 				}
 
-				if (path == null && name == null) {
+				//if (path == null && name == null) {
 					if (fileChooser.getSelectedFile() != null) {
 						path = fileChooser.getSelectedFile().getParent();
 						name = fileChooser.getSelectedFile().getName();
 						pathFileField.setText(fileChooser.getSelectedFile().getParent());
 					}
-				}
+			//	}
 
 			}
 		});
@@ -303,6 +308,8 @@ public final class LoadXMLFileDialog extends JDialog {
 						JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 						close();
 					}
+					setPath.setLastFolderPath(path);
+					setPath.execute();
 				}
 			}
 		});
@@ -343,6 +350,33 @@ public final class LoadXMLFileDialog extends JDialog {
 		return contains;
 	}
 
+	/**
+	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
+	 * reading the file, returns the system default Locale.
+	 * @return The Locale specified in the properties file.
+	 */
+	public String getPath() {
+		String aux = "";
+		try {
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists()) {
+				insanePath.mkdir();
+			}
+			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.path"));
+			Properties p = new Properties();
+			p.load(in);
+			aux = p.getProperty("LoadingPath");
+			if (aux.equals("default") || aux == null) {
+				aux = "user.home";
+			} 
+			
+		} catch (Exception e) {
+			aux = "user.home";
+		}
+		return aux;
+	}
+	
 	/**
 	 * Close the dialog.
 	 */

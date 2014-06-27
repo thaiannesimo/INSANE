@@ -26,12 +26,15 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.util.Properties;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SetPathCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
@@ -53,6 +56,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
 	// private PostpModel postpModelMesh;
 	private boolean validFile;
+	private SetPathCommand setPath;
 
 	/**
 	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
@@ -62,6 +66,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	public ImportPostpXMLCommandJOGL(InsaneInterface parent) {
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
+		setPath = new SetPathCommand(owner);
 	}
 
 	/**
@@ -73,6 +78,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	public ImportPostpXMLCommandJOGL(InsaneInterface parent, String path, String modelName) {
 		this.owner = parent;
 		this.fileChooser.setFileFilter(filter);
+		setPath = new SetPathCommand(owner);
 	}
 
 	/**
@@ -83,6 +89,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	public void execute() {
 		validFile = false;
 		while (!validFile) {
+			fileChooser.setCurrentDirectory(new File(getPath()));
 			int retVal = fileChooser.showOpenDialog(owner);
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
@@ -99,17 +106,18 @@ public class ImportPostpXMLCommandJOGL implements Command {
 
 		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
+		String pathFile = "";
 		try {
-			String pathFile = "";
 			pathFile = fileChooser.getSelectedFile().getAbsolutePath();
-
 			p.fillInsaneFromFile(pathFile);
 			hemodel = p.getHeModel();
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
+		setPath.setLastFolderPath(pathFile);
+		setPath.execute();
+		
 		GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 		intFrame.setPath(fileChooser.getSelectedFile().getPath());
 		intFrame.setModelName(fileChooser.getSelectedFile().getName());
@@ -128,6 +136,33 @@ public class ImportPostpXMLCommandJOGL implements Command {
 		intFrame.toFront();
 	}
 
+	/**
+	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
+	 * reading the file, returns the system default Locale.
+	 * @return The Locale specified in the properties file.
+	 */
+	public String getPath() {
+		String aux = "";
+		try {
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists()) {
+				insanePath.mkdir();
+			}
+			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.path"));
+			Properties p = new Properties();
+			p.load(in);
+			aux = p.getProperty("LoadingPath");
+			if (aux.equals("default") || aux == null) {
+				aux = "user.home";
+			} 
+			
+		} catch (Exception e) {
+			aux = "user.home";
+		}
+		return aux;
+	}
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */

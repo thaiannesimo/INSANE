@@ -30,12 +30,14 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
+import java.util.Properties;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SetPathCommand;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
@@ -57,6 +59,7 @@ public class AddSequencesCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
+	private SetPathCommand setPath;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
@@ -65,6 +68,7 @@ public class AddSequencesCommand implements Command {
 	public AddSequencesCommand(InternalInterfaceXYZPlotJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
+		setPath = new SetPathCommand(this.parent.getOwner());
 	}
 
 	/**
@@ -74,6 +78,7 @@ public class AddSequencesCommand implements Command {
 	public void execute() {
 		validFile = false;
 		while (!validFile) {
+			fileChooser.setCurrentDirectory(new File(getPath()));
 			int retVal = fileChooser.showOpenDialog(parent);
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
@@ -87,6 +92,7 @@ public class AddSequencesCommand implements Command {
 				return;
 			}
 		}
+		String pathFile = fileChooser.getSelectedFile().getPath();
 		Object objAux = new Object();
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
@@ -97,6 +103,9 @@ public class AddSequencesCommand implements Command {
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
+		setPath.setLastFolderPath(pathFile);
+		setPath.execute();
+		
 		if (parent.getModel() != null) {
 			ArrayList<ISequence> currentSeqList = parent.getModel().getSequencesList();
 
@@ -139,6 +148,33 @@ public class AddSequencesCommand implements Command {
 
 	}
 
+	/**
+	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
+	 * reading the file, returns the system default Locale.
+	 * @return The Locale specified in the properties file.
+	 */
+	public String getPath() {
+		String aux = "";
+		try {
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists()) {
+				insanePath.mkdir();
+			}
+			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.path"));
+			Properties p = new Properties();
+			p.load(in);
+			aux = p.getProperty("LoadingPath");
+			if (aux.equals("default") || aux == null) {
+				aux = "user.home";
+			} 
+			
+		} catch (Exception e) {
+			aux = "user.home";
+		}
+		return aux;
+	}
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */
