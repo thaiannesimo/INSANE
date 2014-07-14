@@ -1177,8 +1177,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
 			tangent.mul(cn);
 			double detOfTangent = tangent.determinantLU();
+			if (Math.abs(detOfTangent) < 1.0e-8) {
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+			}
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
-			if (detOfTangent == 0.0) {
+
+			if (Math.abs(detOfTangent) <= tol) {
 				rstInc.zero();
 			} else {
 				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
