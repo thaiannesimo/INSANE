@@ -114,9 +114,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	@Override
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu() != 0) {
-			// System.out.println("Solving for Load Combination " +
-			// loadCombination.getLabel());
-
 			sel.setBVector(new IVector(assembler.getSizeOfXu()));
 			assembler.addLoading(loadCombination);
 			if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null))  {
@@ -135,14 +132,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 					} else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 						f = ((MfreeAssembler) this.assembler).getRpm();
 					}
-
 					sel.addToBVector(f);
 				}
 			}
 
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-
 
 			// Choice of the solver:
 			if (this.getSolverType() == 1) { // Cholesky method
@@ -155,7 +150,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (this.getSolverType() == 4) { // Babuska Method
-
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
 			} else {
@@ -181,9 +175,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
-				//				for (int i = 0; i < desl.getSize(); i++) {
-				//					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
-				//				}
 				System.out.println(" Strain Energy = " + strainEnergy);
 			}
 
@@ -206,7 +197,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				assembler.update();
 			}
 		}
-
 	}
 
 	/**
