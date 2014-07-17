@@ -67,6 +67,7 @@ public class ModelSelectionDialog extends JDialog {
 	private final JPanel modelPane = new JPanel();
 	private final JPanel buttonPane = new JPanel();
 	private final JPanel okButtonPane = new JPanel();
+	private final ModelSelectionDialog thisDialog = this;
 	private JList<String> panelList;
 	private JButton viewButton;
 	private JButton closeButton;
@@ -95,6 +96,7 @@ public class ModelSelectionDialog extends JDialog {
 	 * Initializes the dialog.
 	 */
 	public void init() {
+		
 		this.setTitle(bundle.getString("dlgModelSelectionTitle"));
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -219,8 +221,9 @@ public class ModelSelectionDialog extends JDialog {
 					panelList.setListData(keysList);
 					panelList.repaint();
 				} else {
-					String message = bundle.getString("dlgError4");
-					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
+//					String message = bundle.getString("dlgError4");
+//					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(thisDialog, "Selecionar um modelo", "Erro", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -234,7 +237,7 @@ public class ModelSelectionDialog extends JDialog {
 		this.setSize(new Dimension(300, 370));
 		this.setLocationRelativeTo(this.owner);
 		this.setResizable(false);
-		this.setAlwaysOnTop(true);
+	//	this.setAlwaysOnTop(true);
 		this.setVisible(true);
 
 	}
