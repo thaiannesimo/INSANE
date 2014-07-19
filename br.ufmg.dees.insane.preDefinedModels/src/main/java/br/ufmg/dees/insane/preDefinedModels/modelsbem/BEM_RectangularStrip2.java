@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -59,13 +59,13 @@ public class BEM_RectangularStrip2 extends BEMModelInstance {
 
 	private static double a = 1000.0;
 
-	private static double dE = 1000.0 * a;
+	private static double dE = 10.0 * a;
 	private static double dNu = 0.2;
 
-	private static Double length = 12.0 * a;
+	private static Double length = 2.0 * a;
 	private static Double height = 1.0 * a;
 
-	private static int nunFactorlessElementsL = 4;
+	private static int nunFactorlessElementsL = 2;
 	private static int nunFactorlessElementsH = 1;
 
 	private static double q = 1.0 * a;
@@ -78,7 +78,7 @@ public class BEM_RectangularStrip2 extends BEMModelInstance {
 
 	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.006 * a };
 
-	private static RectangularStripLoads load = RectangularStripLoads.PURE_BENDING_I;
+	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
 	// ---------------------------------------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------------

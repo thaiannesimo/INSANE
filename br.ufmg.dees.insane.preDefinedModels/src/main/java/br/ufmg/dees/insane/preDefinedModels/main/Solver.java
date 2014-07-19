@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -53,7 +53,7 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+	private static ModelSelector problem = ModelSelector.FEM_RECTANGULAR_STRIP_1;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
@@ -67,7 +67,7 @@ public class Solver {
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
-	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+	private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
 	private static double convergenceTolerance = 1E-4;
 	private static int convergenceType = 1;
 
@@ -76,8 +76,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static FirstBIESelector firstBie = FirstBIESelector.SBIE;
-	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
-	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
+	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.SR;
+	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.SR;
 
 	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
 	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
@@ -89,8 +89,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 2;
-	private static Integer discretizationFactorFinal = 2;
+	private static Integer discretizationFactorInitial = 3;
+	private static Integer discretizationFactorFinal = 3;
 	private static Integer discretizationFactorStep = 1;
 
 	private static Integer numberOfStepsInitial = 30;

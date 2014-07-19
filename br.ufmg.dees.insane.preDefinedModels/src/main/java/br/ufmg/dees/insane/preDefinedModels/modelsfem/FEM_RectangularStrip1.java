@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -65,15 +65,15 @@ public class FEM_RectangularStrip1 extends FEMModelInstance {
 
 	private static double q = 1.0 * a;
 
-	private static double[] matVonParams0 = new double[] { 0.5 * a, +0.10 * dE };
-	private static double[] matVonParams1 = new double[] { 0.5 * a, -0.09 * dE };
+	private static double[] matVonParams0 = new double[] { 0.75 * a, +0.10 * dE };
+	private static double[] matVonParams1 = new double[] { 0.75 * a, -0.09 * dE };
 
 	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 	private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
 
 	private static Double[] dispCtrlParameters = new Double[] { 2., 2., -0.0022 * a };
 
-	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
+	private static RectangularStripLoads load = RectangularStripLoads.PURE_BENDING_I;
 
 	// ---------------------------------------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------------
@@ -138,10 +138,8 @@ public class FEM_RectangularStrip1 extends FEMModelInstance {
 	public void setParticularBoundaryConditions(ArrayList<FemMesh> mesh) {
 
 		Model model = mesh.get(0).getModel();
-		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.5 * length, 0.0 * height), Mesh.BPV_TF);
 		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
-		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.5 * length, 1.0 * height), Mesh.BPV_TF);
-		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_FT);
+		FemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
 
 	}
 

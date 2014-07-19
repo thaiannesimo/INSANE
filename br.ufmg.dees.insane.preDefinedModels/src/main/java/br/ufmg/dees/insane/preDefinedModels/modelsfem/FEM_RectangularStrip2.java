@@ -54,13 +54,13 @@ public class FEM_RectangularStrip2 extends FEMModelInstance {
 
 	private static double a = 1000.0;
 
-	private static double dE = 1000.0 * a;
+	private static double dE = 10.0 * a;
 	private static double dNu = 0.2;
 
-	private static Double length = 12.0 * a;
+	private static Double length = 2.0 * a;
 	private static Double height = 1.0 * a;
 
-	private static int nunFactorlessElementsL = 4;
+	private static int nunFactorlessElementsL = 2;
 	private static int nunFactorlessElementsH = 1;
 
 	private static double q = 1.0 * a;
@@ -73,7 +73,7 @@ public class FEM_RectangularStrip2 extends FEMModelInstance {
 
 	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.006 * a };
 
-	private static RectangularStripLoads load = RectangularStripLoads.PURE_BENDING_I;
+	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
 	// ---------------------------------------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------------

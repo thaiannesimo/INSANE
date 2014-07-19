@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -58,9 +58,10 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test for the preDefinedModels.
+ * This class tests the usage of of multiple formulations and elements types to the solution of a steady state analysis.
  * @since January 2014 */
 @Ignore
-public class RectangularStrip4LinearTests extends TestCase {
+public class RectangularStrip4T1Tests extends TestCase {
 
 	private static IVector boundarySolRef = null;
 	private static IVector stressSolRef = null;

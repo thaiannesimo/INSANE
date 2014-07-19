@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -272,49 +272,58 @@ public class CompactOutput {
 
 		} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
 
-			s += "\n\n" + key;
-			if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
-				for (Element e : model.getElementsList()) {
-					s += "\n\n" + e.getLabel();
-					try {
-						if (key.equals(Degeneration.IVAR)) {
-							IMatrix mIVars = e.getNodalPointInternalVariables();
-							for (int j = 0; j < mIVars.getNumCol(); j++) {
-								s += "\n" + e.getIncidence().get(j).getNode().getLabel() + "\t"; for (int i = 0; i < mIVars.getNumRow(); i++) { s += mIVars.getElement(i, j) + "\t"; }
-							}
-						}
-						if (key.equals(Degeneration.DIVAR)) {
-							IMatrix mDIVars = e.getNodalPointDualInternalVariables();
-							for (int j = 0; j < mDIVars.getNumCol(); j++) {
-								s += "\n" + e.getIncidence().get(j).getNode().getLabel() + "\t"; for (int i = 0; i < mDIVars.getNumRow(); i++) { s += mDIVars.getElement(i, j) + "\t"; }
-							}
-						}
-					} catch (Exception e1) { throw new UnsupportedOperationException(); }
-				}
-			} else if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
-				for (Element e : model.getElementsList()) {
-					s += "\n\n" + e.getLabel();
-					for (Degeneration dg : e.getDegenerations()) {
-						if (dg.getRepresentation().getConstitutiveVariables().containsKey(key)) {
-							if (dg.getRepresentation().getConstitutiveVariables(key) instanceof IVector) {
-								IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables(key);
-								s += "\n" + dg.getLabel() + "\t"; for (int i = 0; i < v.getSize(); i++) { s += v.getElement(i) + "\t"; }
-							}
-							if (dg.getRepresentation().getConstitutiveVariables(key) instanceof Tensor) {
-								IMatrix m = ((Tensor) dg.getRepresentation().getConstitutiveVariables(key)).getTensor();
-								s += "\n" + dg.getLabel() + "\t";
-								for (int i = 0; i < m.getNumRow(); i++) {
-									for (int j = 0; j < m.getNumCol(); j++) {
-										s += m.getElement(i, j) + "\t";
-									}
-								}
+			s += "\n\n" + key + "\n";
+			if (key.equals(Degeneration.IVAR)) {
+
+				for (Node n : model.getNodesList()) {
+
+					int k = 0;
+					IVector nodeValues = new IVector(model.getGlobalAnalysisModel().getNumberOfInternalVariables());
+
+					for (Element e : model.getElementsList()) {
+						for (int i = 0; i < e.getIncidence().size(); i++) {
+							if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
+								IMatrix mIVars = null; k++;
+								if(Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) mIVars = e.getNodalPointInternalVariables();
+								if(Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) mIVars = e.getExtrapolatedValues(Degeneration.IVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+								for (int j = 0; j < mIVars.getNumRow(); j++) { nodeValues.addElement(j, mIVars.getElement(j, i)); }
 							}
 						}
 					}
+
+					nodeValues.scale(1. / k);
+					s += "\n" + n.getLabel() + "\t";
+					for (int i = 0; i < nodeValues.getSize(); i++) { s += nodeValues.getElement(i) + "\t"; }
+
 				}
+
+			} else if (key.equals(Degeneration.DIVAR)) {
+
+				try {
+
+					for (Node n : model.getNodesList()) {
+
+						int k = 0;
+						IVector nodeValues = new IVector(model.getGlobalAnalysisModel().getNumberOfDualInternalVariables());
+
+						for (Element e : model.getElementsList()) {
+							for (int i = 0; i < e.getIncidence().size(); i++) {
+								if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
+									IMatrix mDIVars = null; k++;
+									if(Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) mDIVars = e.getNodalPointDualInternalVariables();
+									if(Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) mDIVars = e.getExtrapolatedValues(Degeneration.DIVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+									for (int j = 0; j < mDIVars.getNumRow(); j++) { nodeValues.addElement(j, mDIVars.getElement(j, i)); }
+								}
+							}
+						}
+
+						nodeValues.scale(1. / k);
+						s += "\n" + n.getLabel() + "\t";
+						for (int i = 0; i < nodeValues.getSize(); i++) { s += nodeValues.getElement(i) + "\t"; }
+
+					}
+				} catch (Exception e1) { e1.printStackTrace(); }
 			}
-
-
 
 		}
 		s += "\n\n------------------------------------------------------------------------------------------------";
