@@ -155,7 +155,7 @@ public class Insane {
 	 * @param args The arguments
 	 */
 	public static void main(String[] args) {
-		// settingLibraryPath();
+		//settingLibraryPath();
 		Locale currentLocale = getLocale();
 		try {
 			splash = SplashScreen.getInstance();
@@ -342,8 +342,8 @@ public class Insane {
 			try {
 				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
 
-				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
-				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre6");
+				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre7" + File.separator + "bin");
+				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre7");
 
 				// System.out.println (System.getProperty ("java.library.path"));
 				System.out.println(System.getProperty("java.class.path"));

@@ -169,8 +169,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		degenerationComposer = new DegenerationComposer(this.view, this.model);
 		this.addComposer(degenerationComposer);
 
-		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.model);
-		this.addComposer(nodalLoadsComposer);
+//		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.model);
+//		this.addComposer(nodalLoadsComposer);
 
 //		 elementValuesComposer = new ElementValuesComposer(this.view,
 //		 this.modelFemMesh);
