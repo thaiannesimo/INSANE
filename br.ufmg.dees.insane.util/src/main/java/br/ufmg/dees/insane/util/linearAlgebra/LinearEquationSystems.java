@@ -37,7 +37,7 @@ import java.util.ArrayList;
 public class LinearEquationSystems implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	/** The IVector X of <i>A*X=B</i>. */
 	private IVector x;
 
@@ -358,7 +358,6 @@ public class LinearEquationSystems implements Serializable {
 				z1 = vDiag.vecDotVec(r);
 			}
 			k += 1;
-			// System.out.println("Iteracao "+ k);
 			if (k == 1) {
 				p = (IVector) z0.clone();
 				r1 = (IVector) r.clone();
@@ -372,23 +371,20 @@ public class LinearEquationSystems implements Serializable {
 			r.sub(r1, a.mul(p).scaleVector(alpha));
 
 			// cTest = x.isZero(gradTol, x1);
-
 			x1 = (IVector) x.clone();
 			r2 = (IVector) r1.clone();
 			r1 = (IVector) r.clone();
 			p1 = (IVector) p.clone();
 			z2 = (IVector) z1.clone();
-			// System.out.println("It " + k );
 		}
-//		System.out.println("Iterações no Gradientes CONJUGADOS: " + k);
 		iterations = k;
-
 		this.x = (IVector) x.clone();
 		return this.x;
 	}
 
 	/**
-	 * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. The preconditioner used is the Incomplete Cholesky Preconditioner (here called ICP) Ax = b The A matrix must be symmetric
+	 * This method solves a linear system by the Pre-Conditioned Conjugate Gradients.
+	 * The preconditioner used is the Incomplete Cholesky Preconditioner (here called ICP) Ax = b The A matrix must be symmetric
 	 * 
 	 * @param a The A matrix of the system Ax = b;
 	 * @param b The b vector of the system Ax = b;
@@ -524,15 +520,14 @@ public class LinearEquationSystems implements Serializable {
 	public IVector babuskaSolverWithPCCGDiag(IMatrix k, IVector f) {
 
 		IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
-		IMatrix kn = new IMatrix(k.getNumRow(), k.getNumCol());
 		IVector tij = new IVector(k.getNumRow());
 		tij.setAllElements(1);
 
-		IMatrix kij = (IMatrix) k.clone();
-		kij.sqrt();
+		IMatrix kn = (IMatrix) k.clone();
+		kn.sqrt();
 
 		// 1
-		tij.divideBy(kij);
+		tij.divideBy(kn);
 
 		// 2
 		IVector fn = new IVector(tij.getSize());
@@ -543,8 +538,8 @@ public class LinearEquationSystems implements Serializable {
 		kn.set(ke);
 
 		// 4
-		babuskaPerturb = 1e-10;
-		ke.addPerturbDiag(babuskaPerturb);
+		double babuskaPert = 1e-10;
+		ke.addPerturbDiag(babuskaPert);
 
 		// 5
 		IVector u0 = preconditionedConjugateGradientsSolver(ke, fn);
@@ -561,10 +556,11 @@ public class LinearEquationSystems implements Serializable {
 		IVector ui = (IVector) u0.clone();
 		babuskaTol = 1e-10;
 		ArrayList<IVector> err = new ArrayList<IVector>();
+		int i = 1;
 		err.add(e0);
 
-		int i = 1;
-		double var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(u0).dot(u0));
+		double var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+		System.out.println("Tolerance fora do While: " + var);
 
 		while (Math.abs(var) > babuskaTol) {
 			// 8
@@ -576,93 +572,7 @@ public class LinearEquationSystems implements Serializable {
 			ri.sub(keTemp);
 			
 			// 9
-			IVector ei = new IVector(e0.getSize());
-			ei.add(preconditionedConjugateGradientsSolver(ke, ri));
-			err.set(i - 1, ei);
-
-			// 10
-			IVector ejTemp = new IVector(e0.getSize());
-			for (int c = 0; c < i; c++) {
-				ejTemp.add(err.get(c));
-			}
-			ui = (IVector) u0.clone();
-			ui.add(ejTemp);
-
-			var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
-			i += 1;
-		}
-		x = (IVector) tij.vecDotVec(ui);
-		return x;
-	}
-
-	/**
-	 * @param k k.
-	 * @param f f.
-	 * @return vector.
-	 */
-	public IVector babuskaSolverWithPCCGCholInc(IMatrix k, IVector f) {
-		// ------------------------------------
-		// Criando matriz de precondicionamento:
-		IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
-		m = k.incompleteCholeskyPreconditioner();
-		m.inverse();
-		// ------------------------------------
-
-		IVector t = new IVector(k.getNumRow());
-		t.setAllElements(1);
-
-		IMatrix k1 = (IMatrix) k.clone();
-		k1.sqrt();
-
-		// 1
-		t.divideBy(k1);
-
-		// 2
-		IVector f1 = (IVector) f.clone();
-		f1 = t.vecDotVec(f);
-
-		// 3
-		k.normPrincDiag(t, k);
-		k1.set(k);
-
-		// 4
-		babuskaPerturb = 1e-10;
-		k.addPerturbDiag(babuskaPerturb);
-
-		// 5
-		IVector u0 = preconditionedConjugateGradientsSolverICP(k, f1, m);
-
-		// 6
-		IVector r0 = (IVector) f1.clone();
-		IVector temp1 = k1.mul(u0);
-		r0.sub(temp1);
-
-		// 7
-		IVector e0 = preconditionedConjugateGradientsSolverICP(k, r0, m);
-		int i = 1;
-		ArrayList<IVector> err = new ArrayList<IVector>();
-		err.add(e0);
-		IVector ri = (IVector) r0.clone();
-		IVector ui = (IVector) u0.clone();
-		babuskaTol = 2e-20;
-		double tol = babuskaTol;
-		IMatrix k2 = (IMatrix) k1.clone();
-		// double TOL = (k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui));
-		// System.out.println("NORMA ANTES " + TOL);
-
-		while ((k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui)) > tol) {
-			// while (TOL > tol) {
-
-			// 8
-			IVector keTemp = new IVector(r0.getSize());
-			for (int c = 0; c < i; c++) {
-				keTemp.add(k1.mul(err.get(c)));
-			}
-			ri = (IVector) r0.clone();
-			ri.sub(keTemp);
-			
-			// 9
-			err.add(preconditionedConjugateGradientsSolverICP(k, ri, m));
+			err.add(preconditionedConjugateGradientsSolver(ke, ri));
 
 			// 10
 			IVector ejTemp = new IVector(e0);
@@ -672,15 +582,98 @@ public class LinearEquationSystems implements Serializable {
 			ui = (IVector) u0.clone();
 			ui.add(ejTemp);
 
+			var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+			System.out.println("Tolerance dentro do While: " + var);
 			i += 1;
-			// TOL = Math.abs((k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui)));
-			// TOL = (k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui));
-			// System.out.println("Iteração " + (i - 1));
-			// System.out.println("NORMA " + TOL);
 		}
-//		System.out.println("Iterations no Babuska com GRADIENTES: " + (i - 1)); // -------------------------
-//		System.out.println("Perturbação no BABUSKA: " + (babuskaPerturb) + " Tolerância: " + babuskaTol); // -------------------------
-		x = (IVector) t.vecDotVec(ui).clone();
+		x = (IVector) tij.vecDotVec(ui);
+		return x;
+	}
+
+	
+	/**
+	 * This method solves a linear system by the Babuska procedure KU = F.
+	 * The internal linear systems are solved by the Pre-Conditioned Conjugate Gradients procedure and Matrix Preconditioned.
+	 * 
+	 * @param k Matrix K
+	 * @param f Vector F
+	 * @return Vector U, the result
+	 */
+	public IVector babuskaSolverWithPCCGCholInc(IMatrix k, IVector f) {
+
+		// Matrix Preconditioned
+		IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
+		m = k.incompleteCholeskyPreconditioner();
+		m.inverse();
+		
+		IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+		IVector tij = new IVector(k.getNumRow());
+		tij.setAllElements(1);
+
+		IMatrix kn = (IMatrix) k.clone();
+		kn.sqrt();
+
+		// 1
+		tij.divideBy(kn);
+
+		// 2
+		IVector fn = new IVector(tij.getSize());
+		fn = tij.vecDotVec(f);
+
+		// 3
+		ke.normPrincDiag(tij, k);
+		kn.set(ke);
+		
+		// 4
+		double babuskaPert = 1e-10;
+		ke.addPerturbDiag(babuskaPert);
+		
+		// 5
+		IVector u0 = preconditionedConjugateGradientsSolverICP(ke, fn, m);
+
+		// 6
+		IVector r0 = (IVector) fn.clone();
+		IVector temp1 = kn.mul(u0);
+		r0.sub(temp1);
+		
+		// 7
+		IVector e0 = preconditionedConjugateGradientsSolverICP(ke, r0, m);
+		
+		IVector ri = (IVector) r0.clone();
+		IVector ui = (IVector) u0.clone();
+		babuskaTol = 1e-10;
+		ArrayList<IVector> err = new ArrayList<IVector>();
+		err.add(e0);
+		
+		int i = 1;
+		double var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+		System.out.println("Tolerance fora do While: " + var);
+
+		while (Math.abs(var) > babuskaTol) {
+			// 8
+			IVector keTemp = new IVector(r0.getSize());
+			for (int c = 0; c < i; c++) {
+				keTemp.add(kn.mul(err.get(c)));
+			}
+			ri = (IVector) r0.clone();
+			ri.sub(keTemp);
+			
+			// 9
+			err.add(preconditionedConjugateGradientsSolverICP(ke, ri, m));
+
+			// 10
+			IVector ejTemp = new IVector(e0);
+			for (int c = 0; c < i; c++) {
+				ejTemp.add(err.get(c));
+			}
+			ui = (IVector) u0.clone();
+			ui.add(ejTemp);
+
+			var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+			System.out.println("Tolerance dentro do While: " + var);
+			i += 1;
+		}
+		x = (IVector) tij.vecDotVec(ui);
 		return x;
 	}
 
@@ -692,90 +685,64 @@ public class LinearEquationSystems implements Serializable {
 	 * @return Vector U, the result
 	 */
 	public IVector babuskaSolverWithCholesky(IMatrix k, IVector f) {
-		double t1 = 0;
-		double start = 0;
-		double end = 0;
+		
+		IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+		IVector tij = new IVector(k.getNumRow());
+		tij.setAllElements(1);
 
-		IVector t = new IVector(k.getNumRow());
-		t.setAllElements(1);
-
-		IMatrix k1 = (IMatrix) k.clone();
-		k1.sqrt();
+		IMatrix kn = (IMatrix) k.clone();
+		kn.sqrt();
 
 		// 1
-		t.divideBy(k1);
+		tij.divideBy(kn);
 
 		// 2
-		IVector f1 = (IVector) f.clone();
-		f1 = t.vecDotVec(f);
+		IVector fn = (IVector) f.clone();
+		fn = tij.vecDotVec(f);
 
 		// 3
-		start = System.currentTimeMillis();
-		k.normPrincDiag(t, k);
-		k1.set(k);
-		end = System.currentTimeMillis();
-		t1 = end - start;
-//		System.out.println("tempo do TKT Otimizado = " + (t1) + " ms.");
+		ke.normPrincDiag(tij, k);
+		kn.set(ke);
 
 		// 4
 		babuskaPerturb = 1e-10;
-		k.addPerturbDiag(babuskaPerturb);
+		ke.addPerturbDiag(babuskaPerturb);
 
-		start = System.currentTimeMillis();
-		// final IMatrix lu = (IMatrix)k1.clone();
 		IMatrix lu = new IMatrix(k.getNumRow(), k.getNumCol());
-		k.choleskyD(lu);
-		end = System.currentTimeMillis();
-		t1 = end - start;
-//		System.out.println("Tempo da decomposição LU = " + (t1) + " ms.");
+		ke.choleskyD(lu);
 
 		// 5
-		start = System.currentTimeMillis(); // -----------------------
-		IVector u0 = choleskySolver(k, f1, lu);
-		end = System.currentTimeMillis(); // -----------------------
-		t1 = end - start; // -----------------------
-//		System.out.println("Tempo do primeiro gradientes = " + (t1) + " ms."); // -----------------------
+		IVector u0 = choleskySolver(ke, fn, lu);
 
 		// 6
-		IVector r0 = (IVector) f1.clone();
-		IVector temp1 = k1.mul(u0);
+		IVector r0 = (IVector) fn.clone();
+		IVector temp1 = kn.mul(u0);
 		r0.sub(temp1);
 
 		// 7
-		start = System.currentTimeMillis(); // -----------------------
-		IVector e0 = choleskySolver(k, r0, lu);
-		end = System.currentTimeMillis(); // -----------------------
-		t1 = end - start; // -----------------------
-//		System.out.println("Tempo do segundo gradientes = " + (t1) + " ms."); // -----------------------
+		IVector e0 = choleskySolver(ke, r0, lu);
 
-		// ---------------------------------------
 		int i = 1;
 		ArrayList<IVector> err = new ArrayList<IVector>();
 		err.add(e0);
 		IVector ri = (IVector) r0.clone();
 		IVector ui = (IVector) u0.clone();
-		babuskaTol = 2e-20;
-		double tol = babuskaTol;
-		IMatrix k2 = (IMatrix) k1.clone(); // -----------------------
-		double tol1 = (k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui));
-//		System.out.println("NORMA ANTES " + tol1);
+		babuskaTol = 1e-10;
 
-		// while ((k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui)) > tol) {
-		while (tol1 > tol) {
+		double var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+		System.out.println("Tolerance fora do While: " + var);
 
+		while (Math.abs(var) > babuskaTol) {
 			// 8
 			IVector keTemp = new IVector(r0.getSize());
 			for (int c = 0; c < i; c++) {
-				keTemp.add(k1.mul(err.get(c)));
+				keTemp.add(kn.mul(err.get(c)));
 			}
 			ri = (IVector) r0.clone();
 			ri.sub(keTemp);
+			
 			// 9
-			start = System.currentTimeMillis(); // -----------------------
-			err.add(choleskySolver(k, ri, lu));
-			end = System.currentTimeMillis(); // -----------------------
-			t1 = end - start; // -----------------------
-//			System.out.println("Tempo do Cholesky do laço = " + (t1) + " ms."); // -----------------------
+			err.add(choleskySolver(ke, ri, lu));
 
 			// 10
 			IVector ejTemp = new IVector(e0);
@@ -785,15 +752,11 @@ public class LinearEquationSystems implements Serializable {
 			ui = (IVector) u0.clone();
 			ui.add(ejTemp);
 
+			var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+			System.out.println("Tolerance dentro do While: " + var);
 			i += 1;
-			// TOL = Math.abs((k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui)));
-			tol1 = (k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui));
-//			System.out.println("Iteração " + (i - 1));
-//			System.out.println("NORMA " + tol1);
 		}
-//		System.out.println("Iterations no Babuska com GRADIENTES: " + (i - 1)); // -------------------------
-//		System.out.println("Perturbação no BABUSKA: " + (babuskaPerturb) + " Tolerância: " + babuskaTol); // -------------------------
-		x = (IVector) t.vecDotVec(ui).clone();
+		x = (IVector) tij.vecDotVec(ui);
 		return x;
 	}
 
@@ -805,94 +768,67 @@ public class LinearEquationSystems implements Serializable {
 	 * @return Vector U, the result
 	 */
 	public IVector babuskaSolverWithCrout(IMatrix k, IVector f) {
-		double t1 = 0;
-		double start = 0;
-		double end = 0;
 
-		IVector t = new IVector(k.getNumRow());
-		t.setAllElements(1);
+		IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+		IVector tij = new IVector(k.getNumRow());
+		tij.setAllElements(1);
 
-		IMatrix k1 = (IMatrix) k.clone();
-		k1.sqrt();
+		IMatrix kn = (IMatrix) k.clone();
+		kn.sqrt();
 
 		// 1
-		t.divideBy(k1);
+		tij.divideBy(kn);
 
 		// 2
-		IVector f1 = (IVector) f.clone();
-		f1 = t.vecDotVec(f);
+		IVector fn = new IVector(tij.getSize());
+		fn = tij.vecDotVec(f);
 
 		// 3
-		// start = System.currentTimeMillis();
-		k.normPrincDiag(t, k);
-		k1.set(k);
-		// end = System.currentTimeMillis();
-		// t1 = end - start;
-		// System.out.println("tempo do TKT Otimizado = " + (t1)+" ms.");
+		ke.normPrincDiag(tij, k);
+		kn.set(ke);
 
 		// 4
 		babuskaPerturb = 1e-10;
-		k.addPerturbDiag(babuskaPerturb);
+		ke.addPerturbDiag(babuskaPerturb);
 
-		// -----------------------------------------
-		start = System.currentTimeMillis();
-		IMatrix lu = (IMatrix) k1.clone();
-		// IMatrix lu = new IMatrix(k.getNumRow(), k.getNumCol());
+		IMatrix lu = (IMatrix) k.clone();
 		IVector permutation = new IVector(k.getNumRow());
-		k.lud(lu, permutation);
-		end = System.currentTimeMillis();
-		t1 = end - start;
-//		System.out.println("Tempo da decomposição LU = " + (t1) + " ms.");
+		ke.lud(lu, permutation);
 
 		// 5
-		// start = System.currentTimeMillis();
 		IVector u0 = new IVector(f.getSize());
-		u0 = croutSolver(k, f1, lu, permutation);
-		// end = System.currentTimeMillis();
-		// t1 = end - start;
-		// System.out.println("Tempo do primeiro gradientes = " + (t1)+" ms.");
+		u0 = croutSolver(ke, fn, lu, permutation);
 
 		// 6
-		IVector r0 = (IVector) f1.clone();
-		IVector temp1 = k1.mul(u0);
+		IVector r0 = (IVector) fn.clone();
+		IVector temp1 = kn.mul(u0);
 		r0.sub(temp1);
 
 		// 7
-		// IVector e0 = solverPCCG(ke, r0);
-		// start = System.currentTimeMillis();
 		IVector e0 = new IVector(f.getSize());
-		e0 = croutSolver(k, r0, lu, permutation);
-		// end = System.currentTimeMillis();
-		// t1 = end - start;
-		// System.out.println("Tempo do segundo gradientes = " + (t1)+" ms.");
+		e0 = croutSolver(ke, r0, lu, permutation);
 
-		int i = 1;
+		IVector ri = (IVector) r0.clone();
+		IVector ui = (IVector) u0.clone();
+		babuskaTol = 1e-10;
 		ArrayList<IVector> err = new ArrayList<IVector>();
 		err.add(e0);
-		IVector ri = new IVector(r0);
-		IVector ui = new IVector(u0);
-		babuskaTol = 1e-10;
-		double tol = babuskaTol;
-		IMatrix k2 = (IMatrix) k1.clone();
-		double var = k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui);
 
-		while (var > tol) {
+		int i = 1;
+		double var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+		System.out.println("Tolerance fora do While: " + var);
+
+		while (Math.abs(var) > babuskaTol) {
 			// 8
 			IVector keTemp = new IVector(r0.getSize());
 			for (int c = 0; c < i; c++) {
-				keTemp.add(k1.mul(err.get(c)));
+				keTemp.add(kn.mul(err.get(c)));
 			}
 			ri = (IVector) r0.clone();
 			ri.sub(keTemp);
+			
 			// 9
-			start = System.currentTimeMillis();		
-			IVector ei = new IVector(e0.getSize());
-			ei.add(croutSolver(k, ri, lu, permutation));
-			err.set(i - 1, ei);
-
-			end = System.currentTimeMillis();
-			t1 = end - start; // -----------------------
-//			System.out.println("Tempo do Crout do laço = " + (t1) + " ms.");
+			err.add(croutSolver(ke, ri, lu, permutation));
 
 			// 10
 			IVector ejTemp = new IVector(e0);
@@ -901,13 +837,12 @@ public class LinearEquationSystems implements Serializable {
 			}
 			ui = (IVector) u0.clone();
 			ui.add(ejTemp);
-			
-			var = k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui);
+
+			var = (kn.mul(err.get(i - 1)).dot(err.get(i - 1)) / kn.mul(ui).dot(ui));
+			System.out.println("Tolerance dentro do While: " + var);
 			i += 1;
 		}
-//		System.out.println("Iterations Babuska with CROUT: " + (i - 1));
-//		System.out.println("Perturb BABUSKA: " + (babuskaPerturb) + " Tolerance: " + babuskaTol);
-		x = (IVector) t.vecDotVec(ui).clone();
+		x = (IVector) tij.vecDotVec(ui);
 		return x;
 	}
 
@@ -920,14 +855,14 @@ public class LinearEquationSystems implements Serializable {
 		return preconditionedConjugateGradientsSolver(this.getAMatrix(), this.getBVector());
 	}
 
-	/**
-	 * This method solves a linear system by the Babuska procedure KU = F.
-	 * 
-	 * @return Vector U, the result
-	 */
-	public IVector babuskaSolver() {
-		return babuskaSolverWithPCCGDiag(this.getAMatrix(), this.getBVector());
-	}
+//	/**
+//	 * This method solves a linear system by the Babuska procedure KU = F.
+//	 * 
+//	 * @return Vector U, the result
+//	 */
+//	public IVector babuskaSolver() {
+//		return babuskaSolverWithPCCGDiag(this.getAMatrix(), this.getBVector());
+//	}
 
 	/**
 	 * @param a The degree second term coefficient of the degree third equation to be resolved.

@@ -138,22 +138,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-
+			
 			// Choice of the solver:
-			if (this.getSolverType() == 1) { // Cholesky method
-				sel.choleskySolver(cuu, sel.getBVector());
-
-			} else if (this.getSolverType() == 2) { // Crout method
-				sel.croutSolver(cuu, sel.getBVector());
-
-			} else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-
-			} else if (this.getSolverType() == 4) { // Babuska Method
+			if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
+			} else if (this.getSolverType() == 2) { // Babuska Method with Crout
+				sel.babuskaSolverWithCrout(cuu, sel.getBVector());
+
+			} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
+				sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+
+			} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+				sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+
+			} else if (this.getSolverType() == 5) { // Cholesky Method
+				sel.choleskySolver(cuu, sel.getBVector());
+
+			} else if (this.getSolverType() == 6) { // Crout Method
+				sel.croutSolver(cuu, sel.getBVector());
+
+			} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
+				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+
 			} else {
-				sel.croutSolver();
+				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector()); // Babuska Method with Pre-Conditioned Conjugate Gradients
 			}
 
 			assembler.setXu(sel.getXVector());
@@ -170,7 +179,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setXp();
 			assembler.update();
 
-			if (this.getSolverType() == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
+			if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
 				IVector desl = assembler.getX();
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
