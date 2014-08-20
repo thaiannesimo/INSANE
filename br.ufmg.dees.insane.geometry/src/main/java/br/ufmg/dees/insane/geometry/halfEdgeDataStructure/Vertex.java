@@ -51,7 +51,8 @@ public class Vertex implements Serializable {
 	private boolean isCtrlVertex = false;
 	private boolean isNotMovable = false;
 	private ArrayList<String> facesID;
-
+	private static final double TOLERANCE = 0.000000000001;
+	
 	/**
 	 * Default Constructor.
 	 */
@@ -274,6 +275,10 @@ public class Vertex implements Serializable {
 
 		dy = -1 * Math.sin(angle) * dx + Math.cos(angle) * dy;
 
+		if (Math.abs(dy) <= TOLERANCE) {
+			dy = 0.0;
+		}
+		
 		if (dy < 0.0) { 
 			result = true;
 		}
@@ -287,8 +292,6 @@ public class Vertex implements Serializable {
 	 * forming a closed polygonal.  It doesn't matter if the polygonal
 	 * is convex or non convex, but if there is a hole into the 
 	 * polygonal this method must be reviewed. 
-	 * This method adopts an inner tolerance to handle numerical flutuations.
-	 * This tolerance was initially set to 1e-12.
 	 * By Breno Faria.
 	 * @param polygonal The sequenced closed polygonal.
 	 * @return true if the vertex is inside the polygonal.  False otherwise.
@@ -297,7 +300,6 @@ public class Vertex implements Serializable {
 		boolean isInside = true;
 		double totalAngle = 0.0;
 		double teta = 0.0;
-		double tolerance = 0.000000000001;
 		for (int i = 0; i < polygonal.size(); ++i) {			
 			double x1 = polygonal.get(i).getVStart().getCoords().getX() - this.getCoords().getX();
 			double y1 = polygonal.get(i).getVStart().getCoords().getY() - this.getCoords().getY();
@@ -313,7 +315,7 @@ public class Vertex implements Serializable {
 			totalAngle = totalAngle + teta;
 		}
 
-		if (Math.abs(totalAngle - 2 * Math.PI) > tolerance) {
+		if (Math.abs(totalAngle - 2 * Math.PI) > TOLERANCE) {
 			isInside = false;
 		}
 

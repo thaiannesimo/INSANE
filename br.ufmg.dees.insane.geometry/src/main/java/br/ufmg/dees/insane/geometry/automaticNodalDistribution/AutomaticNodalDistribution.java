@@ -66,6 +66,7 @@ public abstract class AutomaticNodalDistribution {
 	 * Compute!
 	 */
 	public void compute() {
+		computeDomainLimits();
 		this.setInnerNodes(computeInnerNodes());
 		this.setOuterNodes(computeOuterNodes());
 		domainNodes.addAll(innerNodes);
@@ -81,6 +82,10 @@ public abstract class AutomaticNodalDistribution {
 	public static AutomaticNodalDistribution createInstance(String s) {
 		if (s.equals("RegularCartesianNodalDistribution")) {
 			return new RegularCartesianNodalDistribution();
+		} else if (s.equals("IrregularCartesianNodalDistribution")) {
+			return new IrregularCartesianNodalDistribution();
+		} else if (s.equals("RegularPolarNodalDistribution")) {
+			return new RegularPolarNodalDistribution();
 		}
 		return null;
 	}
@@ -96,6 +101,30 @@ public abstract class AutomaticNodalDistribution {
 	protected abstract List<Node> computeInnerNodes();
 
 	/**
+	 * @return the domain limits.
+	 */
+	public List<Double> getDomainLimits() {
+		return domainLimits;
+	}
+	
+	/**
+	 * Computes the domain limits vertices.
+	 */
+	protected abstract void computeDomainLimits();
+	
+	/**
+	 * 
+	 * @return true if domainLimits is empty.  False if otherwise.
+	 */
+	public boolean isDomainLimitsEmpty() {
+		boolean emptyDomainLimits = true;
+		if (!(this.domainLimits.isEmpty())) {
+			emptyDomainLimits = false;
+		}
+		return emptyDomainLimits;
+	}
+	
+	/**
 	 * @return the domainVertices
 	 */
 	public List<IPoint3d> getDomainVertices() {
@@ -107,41 +136,6 @@ public abstract class AutomaticNodalDistribution {
 	 */
 	public void setDomainVertices(List<IPoint3d> domainVertices) {
 		this.domainVertices = domainVertices;
-	}
-
-	/**
-	 * @return the domainLimits, stored like (xMin, xMax, yMin, yMax)
-	 */
-	public List<Double> getDomainLimits() {
-		if (domainLimits.isEmpty()) {
-
-			double xMin = domainVertices.get(0).getX();
-			double xMax = domainVertices.get(0).getX();
-			double yMin = domainVertices.get(0).getY();
-			double yMax = domainVertices.get(0).getY();
-
-			for (int i = 1; i < domainVertices.size(); ++i) {
-				IPoint3d v = domainVertices.get(i);
-				if (v.getX() < xMin) {
-					xMin = v.getX();
-				}
-				if (v.getX() > xMax) {
-					xMax = v.getX();
-				}
-				if (v.getY() < yMin) {
-					yMin = v.getY();
-				}
-				if (v.getY() > yMax) {
-					yMax = v.getY();
-				}
-			}
-			
-			domainLimits.add(xMin);
-			domainLimits.add(xMax);
-			domainLimits.add(yMin);
-			domainLimits.add(yMax);
-		}
-		return domainLimits;
 	}
 
 	/**

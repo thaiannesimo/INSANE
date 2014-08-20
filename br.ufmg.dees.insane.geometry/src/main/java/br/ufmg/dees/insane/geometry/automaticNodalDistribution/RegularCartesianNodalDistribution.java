@@ -40,6 +40,40 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 public class RegularCartesianNodalDistribution extends AutomaticNodalDistribution {
 	
 	@Override
+	public void computeDomainLimits() {
+		List<Double> domainLimits = this.getDomainLimits();
+		List<IPoint3d> domainVertices = this.getDomainVertices();
+		
+		if (domainLimits.isEmpty()) {
+			double xMin = domainVertices.get(0).getX();
+			double xMax = domainVertices.get(0).getX();
+			double yMin = domainVertices.get(0).getY();
+			double yMax = domainVertices.get(0).getY();
+
+			for (int i = 1; i < domainVertices.size(); ++i) {
+				IPoint3d v = domainVertices.get(i);
+				if (v.getX() < xMin) {
+					xMin = v.getX();
+				}
+				if (v.getX() > xMax) {
+					xMax = v.getX();
+				}
+				if (v.getY() < yMin) {
+					yMin = v.getY();
+				}
+				if (v.getY() > yMax) {
+					yMax = v.getY();
+				}
+			}
+			
+			domainLimits.add(xMin);
+			domainLimits.add(xMax);
+			domainLimits.add(yMin);
+			domainLimits.add(yMax);
+		}
+	}
+	
+	@Override
 	protected List<Node> computeOuterNodes() {
 		IPoint3d point1 = new IPoint3d();
 		IPoint3d point2 = new IPoint3d();

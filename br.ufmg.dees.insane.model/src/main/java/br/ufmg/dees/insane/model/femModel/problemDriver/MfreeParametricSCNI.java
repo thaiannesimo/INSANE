@@ -65,7 +65,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Degeneration deg = e.getDegenerations().get(0);
 		IMatrix stiffnessMatrix = new IMatrix(b.getNumCol(), b.getNumCol());
-		b = deg.internalVariableOperatorModifier(b);
+		//b = deg.internalVariableOperatorModifier(b);
 		IMatrix matrixC = deg.mountC();
 		IMatrix k1 = new IMatrix(b.getNumCol(), matrixC.getNumCol());
 		k1.mulTransposeLeft(b, matrixC);
@@ -833,18 +833,18 @@ public class MfreeParametricSCNI extends MfreeParametric {
 
 			double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
 			double jac = boundary.getLength() / 2;
-			double integrationFactor = 1.0;
+			double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null, boundaryIntegrationPoint.getGeometricProperties());
 			double coeff = integrationFactor;
 
-			IVector bx = phi.scale2(weight);
-			IVector by = phi.scale2(weight);
+			IVector bx = phi.scale2(weight * coeff);
+			IVector by = phi.scale2(weight * coeff);
 
 			bx1.add(bx);
 			by1.add(by);
 
 			if (cont == ip) {
-				bx2.add(bx1.scale2((n.getElement(0)) * (jac * coeff)));
-				by2.add(by1.scale2((n.getElement(1)) * (jac * coeff)));
+				bx2.add(bx1.scale2((n.getElement(0)) * jac));
+				by2.add(by1.scale2((n.getElement(1)) * jac));
 				bx1.zero();
 				by1.zero();
 			}
@@ -858,7 +858,7 @@ public class MfreeParametricSCNI extends MfreeParametric {
 			b.setElement(2, 2 * nNode, by2.getElement(nNode));
 		}
 
-		return (b.scale2(1 / area));
+		return (b.scale2(1.0 / area));
 	}
 
 	/**

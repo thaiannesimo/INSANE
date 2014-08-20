@@ -758,6 +758,8 @@ class EdgeD extends Object {
 	private TriangleD inT = null;
 	// line equation parameters. aX+bY+c=0   
 	private double a, b, c;
+	// numerical point float tolerance.
+	private final double tolerance = 0.000000000001;
 
 	/**
 	 * The constructor of this class.
@@ -870,6 +872,9 @@ class EdgeD extends Object {
 	 */
 	public int onSide(NodeD nd) {
 		double s = a * nd.getX() + b * nd.getY() + c;
+		if (Math.abs(s) <= tolerance) {
+			s = 0.0;
+		}
 		if (s > 0.0) {
 			return 1;
 		}

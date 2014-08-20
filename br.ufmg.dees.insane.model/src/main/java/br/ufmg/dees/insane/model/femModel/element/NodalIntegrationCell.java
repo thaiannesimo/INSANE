@@ -836,11 +836,12 @@ public class NodalIntegrationCell extends ParametricElement {
 	}
 
 	/**
-	 * Return the constant Internal Variables in the element.
+	 * Return the Internal Variables at the node point.  
+	 * This Internal Variables is NOT availed using the shape functions derivatives.  
+	 * This is the standard procedure at SCNI.
 	 * 
-	 * @param a The array containing the tree cartesian coordinates of the point.  
-	 * This array should be null because it is unnecessary at this class.
-	 * @return The IVector containing the constant Internal Variables in the element.
+	 * @param a A null array.
+	 * @return The IVector containing the Internal Variables at the node point.
 	 */
 	public IVector getPointInternalVariables(double[] a) {
 		/**
@@ -870,6 +871,47 @@ public class NodalIntegrationCell extends ParametricElement {
 		
 	}
 
+	/**
+	 * Return the Internal Variables at the node point.  
+	 * This Internal Variables is availed using the shape functions derivatives.  
+	 * This procedure is just additional to the SCNI, not required.
+	 * 
+	 * @return The IVector containing the Internal Variables at the node point.
+	 */
+	public IVector getPointInternalVariablesB() {
+		IPoint3d xq = new IPoint3d(this.getIncidence().get(0).getNode().getCoords());
+		ArrayList<MfreeNode> sd = this.getSupportDomain();
+		IVector displ = new IVector(this.getStateVariables());
+		AnalysisModel am = getAnalysisModel();
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, null);
+		IVector phi = new IVector(aux.getNumCol());
+		aux.getRow(0, phi);
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
+		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+		IMatrix matrixB = am.getInternalVariablesOperator(dphi, null, phi, null);
+		matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+		IVector intVarMls = matrixB.mul(displ);
+
+		return intVarMls;
+	}
+	
+	/**
+	 * Return the IVector containing the Dual Internal Variables at the node point.
+	 * This IVector is computed using shape functions derivatives.
+	 * This procedure is just additional to the SCNI, not required.
+	 * 
+	 * @return p The Dual Internal Variables at the node point.
+	 */
+	public IVector getPointDualInternalVariablesB() {
+		IVector p = null;
+		try {
+			p = this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariablesB());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return p;
+	}
+	
 	/**
 	 * Return the constant Internal Variables in the element.
 	 * 

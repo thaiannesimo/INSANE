@@ -51,7 +51,7 @@ public class Voronoi extends Delaunay {
 	private List<Edge> edges = new ArrayList<Edge>();
 	private List<Vertex> outerVertices = new ArrayList<Vertex>();
 	private HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-	private final double tolerance = 0.000000000000001;
+	private final double tolerance = 0.000000000001;
 
 	/**
 	 * The constructor of this class.
@@ -185,7 +185,7 @@ public class Voronoi extends Delaunay {
 
 				List<Vertex> points = new ArrayList<Vertex>();
 
-				if ((ordenatedEdges.size() == 2 && angle >= Math.PI) || (edgeI.isOuterEdge() && edgeF.isOuterEdge() && angle >= Math.PI && !Vertex.isNonConvexCorner(edgeI, edgeF))) {
+				if ((ordenatedEdges.size() == 2 && angle - Math.PI >= -tolerance) || (edgeI.isOuterEdge() && edgeF.isOuterEdge() && angle - Math.PI >= -tolerance && !Vertex.isNonConvexCorner(edgeI, edgeF))) {
 
 				} else {
 					points.add(edgeI.getVEnd());
@@ -211,7 +211,7 @@ public class Voronoi extends Delaunay {
 					IPoint3d p2 = new IPoint3d(x, y, 0.0);
 
 					double angleC = 0.0;
-					if (angle >= Math.PI) { 
+					if (angle >= Math.PI) {
 						angleC = angle - Math.PI;
 					} else {
 						angleC = angle;

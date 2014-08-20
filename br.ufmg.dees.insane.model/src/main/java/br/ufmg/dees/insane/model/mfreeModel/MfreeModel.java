@@ -44,12 +44,19 @@ import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
@@ -119,26 +126,26 @@ public class MfreeModel extends FemModel {
 	 * elements.  True: it shows the Voronoi cells.
 	 */
 	private boolean voronoiPostProcessor = false;
-	
+
 	/**
 	 * An auxiliary list which holds the domain limits nodes.
 	 * Filled when automatic distribution nodes is used.
 	 */
 	private List<Node> outerNodes;
-	
+
 	/**
 	 * An auxiliary list which holds the domain limits vertices.
 	 * Filled when automatic distribution nodes is used.
 	 */
 	private List<IPoint3d> outerVertices;
-	
+
 	/**
 	 * The tag that defines if the nodal distribution domain
 	 * is going to be done by automatic way (true) or 
 	 * manually (false).
 	 */
 	private boolean automaticNodalDistribution = false;
-	
+
 	/**
 	 * 
 	 * @return A list of inner boundaries.
@@ -861,7 +868,7 @@ public class MfreeModel extends FemModel {
 	public void setOuterNodes(List<Node> outerNodes) {
 		this.outerNodes = outerNodes;
 	}
-	
+
 	/**
 	 * The nodal distribution way to set.
 	 * @param b true to automatic nodal distribution.
@@ -894,41 +901,188 @@ public class MfreeModel extends FemModel {
 	}
 
 	/**
-	 * reorganizeNodesList.
+	 * This method takes the list of nodes and reorganizes it in 
+	 * order to be possible a automatic triangulation by Delaunay. 
 	 */
 	public void reorganizeNodesList() {
-	List<Node> nodes = this.getNodesList();
-	double dist = 0.0;
-	List<Double> distances = new ArrayList<Double>();
-	List<Node> ordenatedNodes = new ArrayList<Node>();
-	
-	for (int k = 0; k < nodes.size(); ++k) {
-		Node node = nodes.get(k);				
-		dist = nodes.get(k).getPoint().distance(nodes.get(0).getPoint());
-		if (!(distances.size() == 0)) {
-			for (int l = 0; l < distances.size(); ++l) {
-				if (dist <= distances.get(l)) {
-					distances.add(l, dist);
-					ordenatedNodes.add(l, node);
-					break;
-				} else if (l == distances.size() - 1) {
-					distances.add(dist);
-					ordenatedNodes.add(node);
-					break;
+		List<Node> nodes = this.getNodesList();
+		double dist = 0.0;
+		List<Double> distances = new ArrayList<Double>();
+		List<Node> ordenatedNodes = new ArrayList<Node>();
+		List<Node> collinearNodes = new ArrayList<Node>();
+
+		for (int k = 0; k < nodes.size(); ++k) {
+			Node node = nodes.get(k);				
+			dist = nodes.get(k).getPoint().distance(nodes.get(0).getPoint());
+			if (!(distances.size() == 0)) {
+				for (int l = 0; l < distances.size(); ++l) {
+					if (dist <= distances.get(l)) {
+						distances.add(l, dist);
+						ordenatedNodes.add(l, node);
+						break;
+					} else if (l == distances.size() - 1) {
+						distances.add(dist);
+						ordenatedNodes.add(node);
+						break;
+					}
 				}
+			} else {
+				distances.add(dist);
+				ordenatedNodes.add(node);
 			}
-		} else {
-			distances.add(dist);
-			ordenatedNodes.add(node);
+		}
+
+		Segment seg = new Segment();
+		for (int i = 2; i < ordenatedNodes.size(); ++i) {
+			if (seg.collinear(ordenatedNodes.get(0), ordenatedNodes.get(1), ordenatedNodes.get(i))) {
+				collinearNodes.add(ordenatedNodes.get(i));
+			} else if (collinearNodes.isEmpty()) {
+				break;
+			} else {
+				for (int j = 0; j < collinearNodes.size(); ++j) {
+					ordenatedNodes.add(i + 1 + j, collinearNodes.get(j));
+				}
+				for (int j = 0; j < collinearNodes.size(); ++j) {
+					ordenatedNodes.remove(collinearNodes.get(j));
+				}
+				break;
+			}
+		}
+
+		this.getNodesList().clear();
+		for (int i = 0; i < ordenatedNodes.size(); ++i) {
+			this.add(ordenatedNodes.get(i));
 		}
 	}
-	
-	this.getNodesList().clear();
-	for (int i = 0; i < ordenatedNodes.size(); ++i) {
-		this.add(ordenatedNodes.get(i));
-	}
-	
+
+	/**
+	 *This method gets the natural borders defined at the XML file and
+	 *redefine then in order to have more accurate results when using SCNI.
+	 *This is necessary because the SCNI scheme assumes only constant strain 
+	 *into the Voronoi cell.  So the traction (stress at the natural borders)
+	 *also must be constant.
+	 *
+	 *Attention: this method has some blind points, which can be fixed whith a 
+	 *best algorithm (I don't have the time right now):
+	 *1 - It doesn't recognizes when the line load is just tangent to 
+	 *the Voronoi cell or it cuts it;
+	 *2 - It ignores when there is just one Voronoi vertice into a BarCell line load. In 
+	 *other words, this method only works when there is two Voronoi vertices over
+	 *a line load. 
+	 */
+	@SuppressWarnings("unchecked")
+	public void improveSCNInaturalBorder() {
+		ArrayList<Element> natElm = this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES);
+		ArrayList<MfreeNode> mfNodes = this.getMfreeNodesList();
+		ArrayList<ElementLineLoad> elementLoads = new ArrayList<ElementLineLoad>();
+		ArrayList<Integer> intOrders = new ArrayList<Integer>();
+		FEMLoading load = this.getLoadingList().get(0);
+
+		for (int j = 0; j < mfNodes.size(); ++j) {
+			for (int i = 0; i < natElm.size(); ++i) {
+				BarCell elm = (BarCell) natElm.get(i);
+				ElementNode n1 = elm.getIncidence().get(0);
+				ElementNode n2 = elm.getIncidence().get(elm.getIncidence().size() - 1);
+				Segment seg = new Segment(n1, n2);
+
+				Shape shapeFEM = elm.getShape();
+				double length = elm.getLength();
+				double jac = 2.0 / length;
+
+				int nod = elm.getShape().getNumberOfNodes();
+				int d = elm.getGlobalAnalysisModel().getDominion();
+				IMatrix prescribedT = new IMatrix(nod, d);
+				for (int dir = 0; dir < d; ++dir) {
+					for (int node = 0; node < nod; ++node) {
+						Node n = elm.getNode(node).getNode();
+						prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
+					}
+				}
+
+				List<IPoint3d> vorVertices = (List<IPoint3d>) mfNodes.get(j).getNodeValues().get(MfreeNode.VORONOIVERTICES);
+				ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
+				IPoint3d v = new IPoint3d();
+				for (int k = 0; k < vorVertices.size(); ++k) {
+					v = vorVertices.get(k);
+					if (seg.between(v)) {
+						vertices.add(v);
+					}
+				}
+
+				if (vertices.size() == 2) {
+					ElementLineLoad elmLoad = new ElementLineLoad();
+					DoublePointValues dpv1 = new DoublePointValues();
+					DoublePointValues dpv2 = new DoublePointValues();
+					PointLoad ptLoad1 = new PointLoad();
+					PointLoad ptLoad2 = new PointLoad();
+					double[] naturalCoords1 = new double[1];
+					double[] naturalCoords2 = new double[1];
+					double[] naturalCoords3 = new double[1];
+					IVector force1 = new IVector(d);
+					IVector force2 = new IVector(d);
+					IVector force3 = new IVector(d);
+					IVector force = new IVector(d);
+					//double vorLength = 0.0;
+
+					intOrders.add(elm.getIntegrationOrder()[0]);
+
+					IPoint3d v1 = vertices.get(0);
+					IPoint3d v2 = vertices.get(1);
+
+					naturalCoords1[0] = (v1.distance(n1.getNode().getPoint()) - length * 0.5) * jac;
+					naturalCoords2[0] = (v2.distance(n1.getNode().getPoint()) - length * 0.5) * jac; 
+					
+					naturalCoords3[0] = (naturalCoords1[0] + naturalCoords2[0]) * 0.5;
+
+					//vorLength = v1.distance(v2);
+					
+					IVector shapeFunction1 = shapeFEM.getShapeFunction(naturalCoords1, null);
+					IVector shapeFunction2 = shapeFEM.getShapeFunction(naturalCoords2, null);
+					
+					IVector shapeFunction3 = shapeFEM.getShapeFunction(naturalCoords3, null);
+
+					force1.mult(shapeFunction1, prescribedT);
+					force2.mult(shapeFunction2, prescribedT);
+					
+					force3.mult(shapeFunction3, prescribedT);
+
+					force.setElement(0, (force1.getElement(0) + force2.getElement(0)) * 0.5);
+					force.setElement(1, (force1.getElement(1) + force2.getElement(1)) * 0.5);
+					
+					//force.setElement(0, (force1.getElement(0) / 3.0 + force2.getElement(0) / 3.0 + force3.getElement(0) * 4.0 / 3.0) / 2);
+					//force.setElement(1, (force1.getElement(1) / 3.0 + force2.getElement(1) / 3.0 + force3.getElement(1) * 4.0 / 3.0) / 2);
+					
+					ptLoad1.setCoord(v1);
+					ptLoad2.setCoord(v2);
+
+					dpv1.addPointValue(force.getElement(0));
+					dpv1.addPointValue(force.getElement(1));
+
+					dpv2.addPointValue(force.getElement(0));
+					dpv2.addPointValue(force.getElement(1));
+
+					ptLoad1.setLoad(dpv1);
+					ptLoad2.setLoad(dpv2);
+
+					elmLoad.add(ptLoad1);
+					elmLoad.add(ptLoad2);
+
+					elementLoads.add(elmLoad);
+				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
+					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
+				}
+			}
+		}
+
+		this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES).clear();
+		this.getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).clear();
+		load.getElmLineLoads().clear();
 		
+		for (int i = 0; i < elementLoads.size(); ++i) {
+			ElementLineLoad elmLoad = elementLoads.get(i);
+			elmLoad.initShape();
+			Element elm = addMfreeBoundaryElement(elmLoad.toElementValue(), "Nat " + i, false, intOrders.get(i));
+			load.addLineLoad(elm, elmLoad);
+		}
 	}
-	
 }

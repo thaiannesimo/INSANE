@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
+import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
@@ -1622,7 +1623,6 @@ public class MfreeParametric extends SolidMech {
 		}
 		return (finalN);
 	}
-	**/
 	
 	/**
 	 * Calculates the force vector N due to prescribed points forces.
@@ -1689,7 +1689,8 @@ public class MfreeParametric extends SolidMech {
 			
 			double weight = degeneration.getRepresentation().getWeight();
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			double coeff = e.getElmCoefficient();
+			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double coeff = e.getElmCoefficient() * integrationFactor;
 			prescribedN.scale(weight * jac * coeff);
 
 			Iterator<MfreeNode> dgNodes = degsd.iterator();

@@ -323,8 +323,10 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCase;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 import br.ufmg.dees.insane.util.weightFunction.Bell;
+import br.ufmg.dees.insane.util.weightFunction.Constant;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.Gauss;
+import br.ufmg.dees.insane.util.weightFunction.Linear;
 import br.ufmg.dees.insane.util.weightFunction.ModifiedCubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.ModifiedQuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
@@ -802,6 +804,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					voronoiNodalVertices = voronoi.getVoronoiVertices(id);
 					mfNodes.get(i).setNodeValues(MfreeNode.VORONOIVERTICES, voronoiNodalVertices);
 				}
+
+				((MfreeModel) model).improveSCNInaturalBorder();
 
 			}
 		} catch (Exception e) {
@@ -2228,6 +2232,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								wf = new Wendland();
 							} else if (text.equalsIgnoreCase("TruncatedGauss")) {
 								wf = new TruncatedGauss(betaR);
+							} else if (text.equalsIgnoreCase("Linear")) {
+								wf = new Linear();
+							} else if (text.equalsIgnoreCase("Constant")) {
+								wf = new Constant();
 							} else {
 								throw new Exception("Invalid Weight Function");
 							}
