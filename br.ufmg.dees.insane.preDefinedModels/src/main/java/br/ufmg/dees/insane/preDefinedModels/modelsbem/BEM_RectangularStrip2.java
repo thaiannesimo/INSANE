@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
+ * 
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- *
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -188,7 +188,14 @@ public class BEM_RectangularStrip2 extends BEMModelInstance {
 
 			break;
 
-		case PURE_BENDING_I:  // Should not be altered.
+		case UNIFORM_TRACTION_III: // Should not be altered.
+
+			double[] qLoadUDS = new double[] {q, 2. * q, 0.};
+			BEMLoadings.applyConstantLoadOnDomain(qLoadUDS, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+
+			break;
+
+		case PURE_BENDING_I:  // Should not be altered.  ( Prescribed linear varying horizontal TRACTION along vertical boundaries. )
 
 			double[] pbILoadPBp = new double[] {+q, 0.};
 			double[] pbILoadPBn = new double[] {0., 0.};
@@ -196,13 +203,6 @@ public class BEM_RectangularStrip2 extends BEMModelInstance {
 
 			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBp, pbILoadPBn, Geometry.getGeometryEdge("edgeBC", mesh.get(0).getEdgesGeometry()), model);
 			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBn, pbILoadPBm, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
-
-			break;
-
-		case UNIFORM_DOMAIN_STRESS_I: // Should not be altered.
-
-			double[] qLoadUDS = new double[] {q, 2. * q, 0.};
-			BEMLoadings.intConstLoad(qLoadUDS, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 
 			break;
 

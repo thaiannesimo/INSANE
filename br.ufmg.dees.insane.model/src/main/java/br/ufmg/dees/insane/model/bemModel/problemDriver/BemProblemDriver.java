@@ -158,6 +158,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @param singularIntegrators A HashMap<String, BemSingularIntegrator> with the singular integration techniques to use when the collocation point belongs to the element. */
 	public void getC(BemElement e, BemNode cp, HashMap<String, IMatrix> coefficients, HashMap<String, int[]> bieKernelsToIntegrate, HashMap<String, BemIntegrator> singularIntegrators) {
 
+		//if (e.containNodeAsIncidence(cp)) {
 		if (e.coincidesWithAnElementIncidenceOrBoundaryPoint(cp)) {
 
 			for (Iterator<String> kernels = singularIntegrators.keySet().iterator(); kernels.hasNext();) {
@@ -174,7 +175,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 			int io = getIntegrationCriteria().getNumberOfGaussPoints(e, cp, fundamentalSolution);
 
-			if (e.getShape() instanceof BT3) { 
+			if (e.getShape() instanceof BT3) {
 
 				BemRegularTriangularElementsIntegrator.integrate(coefficients, bieKernelsToIntegrate, e, cp, io, fundamentalSolution);
 

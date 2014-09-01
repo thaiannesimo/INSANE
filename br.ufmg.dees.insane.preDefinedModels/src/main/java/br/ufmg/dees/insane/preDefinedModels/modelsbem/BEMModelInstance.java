@@ -40,12 +40,13 @@ import br.ufmg.dees.insane.preDefinedModels.loadings.BEMLoadings;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.BoundaryContinuity;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.DomainContinuity;
+import br.ufmg.dees.insane.preDefinedModels.main.Solver.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.preDefinedModels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -54,6 +55,7 @@ public abstract class BEMModelInstance {
 
 	private static Integer sizeFactor = 1;
 	private static String factorLessCode = "";
+	private static String loadCode = "";
 	private static ArrayList<BemMesh> bemMesh;
 
 	/**@param model A BemModel.
@@ -196,6 +198,9 @@ public abstract class BEMModelInstance {
 	/**@param s A string */
 	public void setFactorLessCode(String s) { factorLessCode = s; }
 
+	/**@param s A string */
+	public void setLoadCode(String s) { loadCode = s; }
+
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -256,17 +261,15 @@ public abstract class BEMModelInstance {
 
 		String s = "";
 
-		if (Solver.getFolderWithModelParameters()) {
-			s += factorLessCode + "_";
-		}
+		if (!loadCode.equals("")) { s += loadCode + "_"; }
+
+		if (Solver.getFolderWithModelParameters()) { s += factorLessCode + "_"; }
 
 		if (Solver.getDomainDiscretization()) {
 			s += "D_";
 			if (model.getGlobalAnalysisModel().getDominion() == 2) {
-				s += Solver.getShapeType2D() + "_" + Solver.getElementsGeometry2D() + "Cells_";
-			}
-			if (model.getGlobalAnalysisModel().getDominion() == 3) {
-				s += Solver.getShapeType3D() + "_" + Solver.getElementsGeometry3D() + "Cells_";
+				if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) { s += "QuaCe_"; }
+				if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) { s += "TriCe_"; }
 			}
 		}
 

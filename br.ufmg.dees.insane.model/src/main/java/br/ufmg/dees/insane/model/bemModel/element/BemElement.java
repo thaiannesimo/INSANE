@@ -694,12 +694,12 @@ public class BemElement extends ParametricElement {
 	/** Get the less distance from a given point to the element's incidences and element's boundary poins.
 	 * @param p An IPoint3d p.
 	 * @return A double dR. */
-	public double getLessDistanceToAnIncidenceOrBoundaryPoint(IPoint3d p) {
+	public double getMinDistanceToAnIncidenceOrBoundaryPoint(IPoint3d p) {
 
-		double dR = p.distance(this.getIncidence().get(0));
+		double dR = p.distance(this.getIncidence().get(0).getPoint());
 		for (int i = 1; i < this.getIncidence().size(); i++) {
-			if (dR > p.distance(this.getIncidence().get(i))) {
-				dR = p.distance(this.getIncidence().get(i));
+			if (dR > p.distance(this.getIncidence().get(i).getPoint())) {
+				dR = p.distance(this.getIncidence().get(i).getPoint());
 			}
 		}
 

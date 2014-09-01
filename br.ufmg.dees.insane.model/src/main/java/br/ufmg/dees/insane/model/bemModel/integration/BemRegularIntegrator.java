@@ -299,7 +299,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 	private static int getNumberOfSubElements(BemElement e, BemNode cp) {
 
 		double dL = e.getElementMeanLengthOfSides();
-		double dR = e.getLessDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
+		double dR = e.getMinDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
 
 		if (subdivisionFactor == 0) { return 1; }
 

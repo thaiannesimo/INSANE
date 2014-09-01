@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver.AssemblerSelector;
@@ -79,14 +80,19 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		Solver.setSizeFactors(1, 1, 1);
 
 		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
-		BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
+		BEM_RectangularStrip4.setModelDimensionsParameters(1., 1.);
 		BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
 
 		Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI / 0.5, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
 
+		BemRegularIntegrator.setSubdivisionFactor(1);
+
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(64);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(16);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(6);
+
+		Weakly1DHuang.setNumberOfGaussPointsRegularPart(25);
+		Weakly1DHuang.setNumberOfGaussPointsLogarithmicPart(12);
 
 		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(16);
 		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(16);
@@ -104,7 +110,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., -2000. });
 		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.0008);
 
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-5, 1, false);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);
@@ -115,7 +121,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		stressSolRef = assembleUniformVector(uniformTractionSofteningTestsStressNodalSolution, 9);
 		strainSolRef = assembleUniformVector(uniformTractionSofteningTestsStrainNodalSolution, 9);
 
-		tol = 1E-6;
+		tol = 1E-4;
 
 		auxUniformTractionVariations();
 
@@ -131,7 +137,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., 2000. });
 		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.005);
 
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-5, 1, false);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);
@@ -142,7 +148,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		stressSolRef = assembleUniformVector(uniformTractionHardeningTestsStressNodalSolution, 9);
 		strainSolRef = assembleUniformVector(uniformTractionHardeningTestsStrainNodalSolution, 9);
 
-		tol = 1E-6;
+		tol = 1E-4;
 
 		auxUniformTractionVariations();
 

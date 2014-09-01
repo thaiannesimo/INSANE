@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
+ * 
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- *
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -94,6 +94,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 		BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
 		BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
+
+		BemRegularIntegrator.setSubdivisionFactor(1);
 
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(64);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(16);
@@ -223,7 +225,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -244,7 +246,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
-		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
@@ -263,7 +265,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
 
-		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_DOMAIN_STRESS_I, 1.0);
+		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 

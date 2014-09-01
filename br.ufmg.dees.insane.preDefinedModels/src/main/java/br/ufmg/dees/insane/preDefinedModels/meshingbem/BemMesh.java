@@ -34,8 +34,10 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometrySurface;
@@ -178,6 +180,24 @@ public abstract class BemMesh {
 		double d = a.distance(b);
 		if (d1 + d2 == d) { return true; }
 		return false;
+	}
+
+	/**@param g A Geometry.
+	 * @param bpv A BooleanPointValues. */
+	public static void setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry g, BooleanPointValues bpv) {
+
+		for (Node n : g.getNodesList()) {
+			n.setNodeValues(Node.RESTRAINTS, bpv);
+		}
+
+		for (Element e : g.getElementsList()) {
+			for (int j = 0; j < e.getIncidence().size(); j++) {
+				HashMap<String, Object> hash = new HashMap<String, Object>();
+				hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(bpv));
+				e.getIncidence().get(j).setElementNodeValues(hash);
+			}
+		}
+
 	}
 
 

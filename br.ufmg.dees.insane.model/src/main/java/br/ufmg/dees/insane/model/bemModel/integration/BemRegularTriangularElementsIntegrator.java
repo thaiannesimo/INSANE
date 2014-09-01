@@ -148,7 +148,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 		double dL = be.getElementMeanLengthOfSides();
 		//		IPoint3d elementCentroid = be.getElementCentroid();
 		//		double dR = cp.getPoint().distance(elementCentroid);
-		double dR = be.getLessDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
+		double dR = be.getMinDistanceToAnIncidenceOrBoundaryPoint(cp.getPoint());
 
 		if (dR <= 0.1 * dL) {
 			// 100 Subelements

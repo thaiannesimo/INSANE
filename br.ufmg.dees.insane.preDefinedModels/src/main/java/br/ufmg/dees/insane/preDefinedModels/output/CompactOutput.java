@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
+ * 
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- *
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -284,8 +284,8 @@ public class CompactOutput {
 						for (int i = 0; i < e.getIncidence().size(); i++) {
 							if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
 								IMatrix mIVars = null; k++;
-								if(Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) mIVars = e.getNodalPointInternalVariables();
-								if(Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) mIVars = e.getExtrapolatedValues(Degeneration.IVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+								if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) { mIVars = e.getNodalPointInternalVariables(); }
+								if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) { mIVars = e.getExtrapolatedValues(Degeneration.IVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0); }
 								for (int j = 0; j < mIVars.getNumRow(); j++) { nodeValues.addElement(j, mIVars.getElement(j, i)); }
 							}
 						}
@@ -310,8 +310,8 @@ public class CompactOutput {
 							for (int i = 0; i < e.getIncidence().size(); i++) {
 								if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
 									IMatrix mDIVars = null; k++;
-									if(Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) mDIVars = e.getNodalPointDualInternalVariables();
-									if(Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) mDIVars = e.getExtrapolatedValues(Degeneration.DIVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0);
+									if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) { mDIVars = e.getNodalPointDualInternalVariables(); }
+									if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) { mDIVars = e.getExtrapolatedValues(Degeneration.DIVAR, e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0, 0.0); }
 									for (int j = 0; j < mDIVars.getNumRow(); j++) { nodeValues.addElement(j, mDIVars.getElement(j, i)); }
 								}
 							}

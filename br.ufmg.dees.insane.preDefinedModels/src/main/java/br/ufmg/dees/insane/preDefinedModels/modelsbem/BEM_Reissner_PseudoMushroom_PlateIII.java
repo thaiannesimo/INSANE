@@ -251,7 +251,7 @@ public class BEM_Reissner_PseudoMushroom_PlateIII  extends BEMModelInstance {
 		// ------------------------------------
 
 		double [] pLoad = new double[] { 0.0, 0.0, -1E-2 };
-		BEMLoadings.intConstLoad(pLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
+		BEMLoadings.applyConstantLoadOnDomain(pLoad, model, BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 
 		// ------------------------------------
 

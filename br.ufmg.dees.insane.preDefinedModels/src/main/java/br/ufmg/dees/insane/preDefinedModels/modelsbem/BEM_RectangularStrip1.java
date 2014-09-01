@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
+ * 
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- *
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -87,9 +87,8 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 	public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
 		// ---------------------------------------------------------------------------------------------------------------
-		// The essential boundary conditions should not be changed here.
-		// If there is an interest in running a similar problem with different essential boundary conditions
-		// it is recommended to duplicate this class and change the copy only.
+		// The geometry defined here should not be changed.
+		// If needed, it is recommended to duplicate this class and change the copy only.
 		// ---------------------------------------------------------------------------------------------------------------
 
 		// Instantiating geometry corners:
@@ -139,15 +138,6 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 	}
 
 	@Override
-	public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
-
-		BemModel model = mesh.get(0).getModel();
-		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
-		BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
-
-	}
-
-	@Override
 	public void setUpInternalControlNodesForTests(BemModel model) {
 
 		ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
@@ -165,12 +155,12 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 	public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
 
 		ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), 1., Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeAB", edgesGeometryI), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), Solver.getBoundaryLambda());
 		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
 		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDE", edgesGeometryI), 1., Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
-		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFG", edgesGeometryI), 1., Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeEF", edgesGeometryI), Solver.getBoundaryLambda());
+		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeFG", edgesGeometryI), Solver.getBoundaryLambda());
 		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeGH", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
 		LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeHA", edgesGeometryI), 1., Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
 
@@ -180,38 +170,126 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 	public void setUpLoadings(ArrayList<BemMesh> mesh) {
 
 		BemModel model = mesh.get(0).getModel();
+		setLoadCode("" + load);
 
 		switch (load) {
 
-		case UNIFORM_TRACTION_I:  // Should not be altered.
+		case UNIFORM_TRACTION_I:  // Should not be altered.  ( Prescribed uniform horizontal TRACTION along vertical boundaries. )
 
-			double[] dLoadUTp = new double[] {+q, 0.0};
-			double[] dLoadUTm = new double[] {-q, 0.0};
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
 
-			BEMLoadings.applyConstantLoad(dLoadUTm, Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyConstantLoad(dLoadUTm, Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyConstantLoad(dLoadUTp, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
+			double[] utILoadpt = new double[] {+q, 0.0};
+			double[] utILoadnt = new double[] {-q, 0.0};
 
-			break;
-
-		case PURE_BENDING_I:  // Should not be altered.
-
-			double[] pbILoadPBp = new double[] {+q, 0.};
-			double[] pbILoadPBn = new double[] {0., 0.};
-			double[] pbILoadPBm = new double[] {-q, 0.};
-
-			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBp, pbILoadPBn, Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBn, pbILoadPBm, Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBp, pbILoadPBn, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
-			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadPBn, pbILoadPBm, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyConstantLoad(utILoadnt, Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyConstantLoad(utILoadnt, Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyConstantLoad(utILoadpt, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyConstantLoad(utILoadpt, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
 
 			break;
 
-		case UNIFORM_DOMAIN_STRESS_I: // Should not be altered.
+		case UNIFORM_TRACTION_II: // Should not be altered.  ( Prescribed uniform horizontal DISPLACEMENT along right vertical boundary. )
 
-			double[] qLoadUDS = new double[] {q, 2. * q, 0.};
-			BEMLoadings.intConstLoad(qLoadUDS, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_TT);
+
+			double utIIdx = (length * q) / (dE);
+			double[] utIILoadpd = new double[] {+utIIdx, 0.0};
+
+			BEMLoadings.applyConstantDisp(utIILoadpd, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyConstantDisp(utIILoadpd, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
+
+			break;
+
+		case UNIFORM_TRACTION_III: // Should not be altered. ( Prescribed uniform horizontal STRESS FIELD in the whole domain. )
+
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
+
+			double[] utIIILoads = new double[] {q, 0., 0.};
+
+			BEMLoadings.applyConstantLoadOnDomain(utIIILoads, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+
+			break;
+
+		case UNIFORM_TRACTION_IV:  // Should not be altered.  ( Prescribed uniform horizontal STRAIN FIELD in the whole domain. )
+
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_FT);
+
+			double[] utIVLoads = new double[] {q / dE, -(q * dNu) / dE, 0.};
+
+			BEMLoadings.applyConstantLoadOnDomain(utIVLoads, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
+
+			break;
+
+		case PURE_BENDING_I:  // Should not be altered.  ( Prescribed vertically linear varying TRACTION along vertical boundaries. )
+
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_TT);
+
+			double[] pbILoadpt = new double[] {+q, 0.};
+			double[] pbILoadzt = new double[] {0., 0.};
+			double[] pbILoadnt = new double[] {-q, 0.};
+
+			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadpt, pbILoadzt, Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadzt, pbILoadnt, Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadpt, pbILoadzt, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingLoadOnEdge(pbILoadzt, pbILoadnt, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
+
+			break;
+
+		case PURE_BENDING_II:  // Should not be altered. ( Prescribed vertically linear varying DISPLACEMENT along vertical boundaries. )
+
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), Mesh.BPV_TF);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_TT);
+
+			double pbIIdx = (length * q) / (2 * dE);
+			double[] pbIILoadpd = new double[] {+pbIIdx, 0};
+			double[] pbIILoadzd = new double[] {0., 0.};
+			double[] pbIILoadnd = new double[] {-pbIIdx, 0.};
+
+			BEMLoadings.applyLinearVaryingDisplacementOnEdge(pbIILoadpd, pbIILoadzd, Geometry.getGeometryEdge("edgeGH", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingDisplacementOnEdge(pbIILoadzd, pbIILoadnd, Geometry.getGeometryEdge("edgeHA", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingDisplacementOnEdge(pbIILoadpd, pbIILoadzd, Geometry.getGeometryEdge("edgeCD", mesh.get(0).getEdgesGeometry()), model);
+			BEMLoadings.applyLinearVaryingDisplacementOnEdge(pbIILoadzd, pbIILoadnd, Geometry.getGeometryEdge("edgeDE", mesh.get(0).getEdgesGeometry()), model);
+
+			break;
+
+		case PURE_BENDING_III:  // Should not be altered.  ( Prescribed vertically linear varying STRESS FIELD in the whole domain. )
+
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_TT);
+
+			double[] pbIIILoadsxv = new double[] {0., 0., 0.};
+			double[] pbIIILoadsyv = new double[] {-(2. * q) / height, 0., 0.};
+			double[] pbIIILoadszv = new double[] {0., 0., 0.};
+			double[] pbIIILoadscc = new double[] {q, 0., 0.};
+
+			BEMLoadings.applyLinearVaryingLoadOnDomain(pbIIILoadsxv, pbIIILoadsyv, pbIIILoadszv, pbIIILoadscc, model, BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
+
+			break;
+
+		case PURE_BENDING_IV:  // Should not be altered.  ( Prescribed vertically linear varying STRAIN FIELD in the whole domain. )
+
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(0.0 * length, 0.5 * height), Mesh.BPV_TT);
+			BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(1.0 * length, 0.5 * height), Mesh.BPV_TT);
+
+			double[] pbIVLoadsxv = new double[] {0., 0., 0.};
+			double[] pbIVLoadsyv = new double[] {-(2. * q) / (height * dE), +(2. * q * dNu) / (height * dE), 0.};
+			double[] pbIVLoadszv = new double[] {0., 0., 0.};
+			double[] pbIVLoadscc = new double[] { q / dE, -(q * dNu) / dE, 0.};
+
+			BEMLoadings.applyLinearVaryingLoadOnDomain(pbIVLoadsxv, pbIVLoadsyv, pbIVLoadszv, pbIVLoadscc, model, BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD);
 
 			break;
 
@@ -236,8 +314,8 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 	@Override
 	public void setModelIdentification(BemModel model) {
 
-		model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue());
-		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);
+		model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue() + "_");
+		setFactorLessCode("" + nunFactorlessElementsL + nunFactorlessElementsH);		
 
 	}
 
@@ -290,7 +368,7 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 
 	/***/
 	public static enum RectangularStripLoads {
-		CUSTOMIZED, UNIFORM_TRACTION_I, PURE_BENDING_I, UNIFORM_DOMAIN_STRESS_I;
+		CUSTOMIZED, UNIFORM_TRACTION_I, UNIFORM_TRACTION_II, UNIFORM_TRACTION_III, UNIFORM_TRACTION_IV, PURE_BENDING_I, PURE_BENDING_II, PURE_BENDING_III, PURE_BENDING_IV;
 	}
 
 }

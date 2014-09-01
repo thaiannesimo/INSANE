@@ -147,7 +147,7 @@ public class FEM_RectangularStrip2 extends FEMModelInstance {
 
 			break;
 
-		case PURE_BENDING_I:  // Should not be altered.
+		case PURE_BENDING_I:  // Should not be altered.  ( Prescribed linear varying horizontal TRACTION along vertical boundaries. )
 
 			double[] pbILoadPBp = new double[] {+q, 0.};
 			double[] pbILoadPBn = new double[] {0., 0.};
