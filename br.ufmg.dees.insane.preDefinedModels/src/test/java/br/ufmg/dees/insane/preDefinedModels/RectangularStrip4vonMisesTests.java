@@ -87,15 +87,15 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 
 		BemRegularIntegrator.setSubdivisionFactor(1);
 
-		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(64);
-		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(16);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(24);
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(6);
 
 		Weakly1DHuang.setNumberOfGaussPointsRegularPart(25);
 		Weakly1DHuang.setNumberOfGaussPointsLogarithmicPart(12);
 
-		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(16);
-		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(16);
+		Weakly2D3DLachatWatson.setNumberOfGaussPointsWeaklySingPart(20);
+		Strongly2D3DGaoDavies.setNumberOfGaussPointsWeaklySingPart(20);
 		Strongly2D3DGaoDavies.setNumberOfGaussPointsStronglySingPart(24);
 
 	}
@@ -179,8 +179,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		Solver.execute();
 
 		IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundarySolutionFromNodesAsVector();
-		IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableSolutionFromNodesAsVector(Degeneration.DIVAR);
-		IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableSolutionFromNodesAsVector(Degeneration.IVAR);
+		IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+		IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 
 		if (printComparisons) { System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t"); }
 

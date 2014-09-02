@@ -232,7 +232,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		BEMTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-6, print);
 
 		assembler.evaluateSecondBIE();
-		IVector eSRStressSolution =  model.getSecondVariableSolutionFromNodesAsVector(problemDriver.getSecondBIEVariableLabel());
+		IVector eSRStressSolution =  model.getSecondVariableFromActiveInitialFieldNodes(problemDriver.getSecondBIEVariableLabel());
 		BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-6, print);
 
 	}

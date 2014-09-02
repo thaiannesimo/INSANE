@@ -307,7 +307,7 @@ public class BEM2DElasticTestLoadingIII extends TestCase {
 		IVector eInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 		//if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eInternalDisplacementSolution, print)); }
 
-		IVector eStressSolution = model.getSecondVariableSolutionFromNodesAsVector(Degeneration.DIVAR);
+		IVector eStressSolution = model.getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
 		//if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eStressSolution, print)); }
 
 		//--------------------------------------------------------------------------------------------------

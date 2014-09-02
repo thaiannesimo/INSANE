@@ -79,8 +79,32 @@ public class BEMTestsAuxiliaryClass {
 			TestCase.assertEquals("error", 0.0, d, tol);
 
 		}
+	}
 
 
+	/**@param v A IVector.
+	 * @param n A int.
+	 * @return A vector.  */
+	public static IVector assembleUniformVector(IVector v, int n) {
+
+		int r = v.getSize();
+
+		IVector toReturn = new IVector(r * n);
+
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < r; j++) {
+				toReturn.setElement(r * i + j, v.getElement(j));
+			}
+		}
+
+		return toReturn;
+
+	}
+
+	/**@param print A boolean
+	 * @param test A String */
+	public static void printTestHeader(boolean print, String test) {
+		if (print) { System.out.println("\n--------------------------\n" + test + "\n--------------------------"); }
 	}
 
 }

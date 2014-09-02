@@ -58,12 +58,12 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
@@ -89,8 +89,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 3;
-	private static Integer discretizationFactorFinal = 3;
+	private static Integer discretizationFactorInitial = 1;
+	private static Integer discretizationFactorFinal = 1;
 	private static Integer discretizationFactorStep = 1;
 
 	private static Integer numberOfStepsInitial = 30;
@@ -290,7 +290,7 @@ public class Solver {
 			}
 
 			if (getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)	&& getSecondBieDomainFormulation().equals(SecondBIEFormulation.SR)) {
-				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and select SR as SECOND_BIE_DOMAIN_FORMULATION. \n\n");
+				System.out.print("\n You better not IMPOSE_DOMAIN_DISCONTINUITY_ONLY_AT_BOUNDARIES and select SR as SECOND_BIE_DOMAIN_FORMULATION. Yet to check why. \n\n");
 				throw new UnsupportedOperationException();
 			}
 

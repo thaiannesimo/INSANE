@@ -77,7 +77,7 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 
 	private static Double[] dispCtrlParameters = new Double[] { 2., 2., -0.0022 * a };
 
-	private static RectangularStripLoads load = RectangularStripLoads.PURE_BENDING_I;
+	private static RectangularStripLoads load = RectangularStripLoads.PURE_BENDING_III;
 
 	// ---------------------------------------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------------
@@ -359,6 +359,61 @@ public class BEM_RectangularStrip1 extends BEMModelInstance {
 		}
 
 		return false;
+
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+
+	/**@param pdE A double.
+	 * @param pdNu A double.
+	 * @param pmatvonParameters A double. */
+	public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters) {
+
+		a = 1.0;
+		dE = pdE;
+		dNu = pdNu;
+		matVonParams0 = pmatvonParameters;
+
+	}
+
+	/**@param plength A double.
+	 * @param pheight A double. */
+	public static void setModelDimensionsParameters(double plength, double pheight) {
+
+		a = 1.0;
+		length = plength;
+		height = pheight;
+
+	}
+
+	/** @param pnunFactorlessElementsL A int.
+	 * @param pnunFactorlessElementsH A int. */
+	public static void setModelDircretizationParameters(int pnunFactorlessElementsL, int pnunFactorlessElementsH) {
+
+		a = 1.0;
+		nunFactorlessElementsL = pnunFactorlessElementsL;
+		nunFactorlessElementsH = pnunFactorlessElementsH;
+
+	}
+
+	/**@param node A double.
+	 * @param direction A double.
+	 * @param value A double. */
+	public static void setModelDispCtrlParameters(double node, double direction, double value) {
+
+		dispCtrlParameters = new Double[] {node, direction, value};
+
+	}
+
+	/**@param pload A Load.
+	 * @param pq A double. */
+	public static void setModelLoadParameters(RectangularStripLoads pload, double pq) {
+
+		a = 1.0;
+		load = pload;
+		q = pq;
 
 	}
 

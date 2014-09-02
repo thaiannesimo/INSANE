@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 
 	private static int distant = 6;
-	private static int close = 16;
-	private static int veryclose = 64;
+	private static int close = 12;
+	private static int veryclose = 24;
 
 	/** Integration criterion constructor. */
 	public BemIntegrationCriterionBeer() {

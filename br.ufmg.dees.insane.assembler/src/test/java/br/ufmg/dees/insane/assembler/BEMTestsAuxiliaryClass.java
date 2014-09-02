@@ -134,7 +134,7 @@ public class BEMTestsAuxiliaryClass {
 				problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 				String variable = problemDriver.getSecondBIEVariableLabel();
 				eAssembler.evaluateSecondBIE();
-				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = model.getSecondVariableSolutionFromNodesAsVector(variable);
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = model.getSecondVariableFromActiveInitialFieldNodes(variable);
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
@@ -142,7 +142,7 @@ public class BEMTestsAuxiliaryClass {
 				problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 				String variable = problemDriver.getSecondBIEVariableLabel();
 				eAssembler.evaluateSecondBIE();
-				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = model.getSecondVariableSolutionFromNodesAsVector(variable);
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = model.getSecondVariableFromActiveInitialFieldNodes(variable);
 			}
 
 		}

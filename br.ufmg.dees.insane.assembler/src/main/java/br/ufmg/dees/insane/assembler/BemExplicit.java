@@ -811,36 +811,38 @@ public class BemExplicit extends BemAssembler {
 	/** {@inheritDoc} */
 	public void numberEquations() {
 
+		BemModel model = ((BemModel) getModel());
+
 		int nunEqBoundaryDoF = 0;
-		int nunExpEqElementNodes = 0;
+		int nunExpEqElementNodesDoF = 0;
 
 		int nunEqInternalDoF = 0;
 		int nunBoundaryAndInternalDIV = 0;
 
-		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
+		for (Node n : model.getNodesList()) {
+			BemNode bn = (BemNode) n;
 
-			BemNode node = (BemNode) nodes.next();
+			if (bn.isActive()) {
 
-			if (node.isActive()) {
-
-				if (!node.isInternal()) {
-					for (int i = 0; i < node.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+				if (!bn.isInternal()) {
+					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
 						nunEqBoundaryDoF++;
-						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
+						bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryDoF);
 					}
 				}
 
-				if (node.isInternal()) {
-					for (int i = 0; i < node.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+				if (bn.isInternal()) {
+					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
 						nunEqInternalDoF++;
-						node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
+						bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
 					}
 				}
 
-				for (int j = 0; j < node.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
-					nunBoundaryAndInternalDIV++;
-					node.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+				if (model.nodeActiveInitialField(bn)) {
+					for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
+						nunBoundaryAndInternalDIV++;
+						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+					}
 				}
 
 			}
@@ -859,8 +861,8 @@ public class BemExplicit extends BemAssembler {
 					ElementNode elmnode = element.getIncidence().get(i);
 
 					for (int j = 0; j < elmnode.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
-						nunExpEqElementNodes++;
-						elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodes);
+						nunExpEqElementNodesDoF++;
+						elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
 					}
 				}
 			}
@@ -869,7 +871,7 @@ public class BemExplicit extends BemAssembler {
 		IMatrix mCuu = new IMatrix(nunEqBoundaryDoF, nunEqBoundaryDoF);
 		this.mCuu = mCuu;
 
-		IMatrix mCup = new IMatrix(nunEqBoundaryDoF, nunExpEqElementNodes);
+		IMatrix mCup = new IMatrix(nunEqBoundaryDoF, nunExpEqElementNodesDoF);
 		this.mCup = mCup;
 
 		IVector vXu = new IVector(nunEqBoundaryDoF);
@@ -877,7 +879,7 @@ public class BemExplicit extends BemAssembler {
 
 		setSizeOfXu(nunEqBoundaryDoF);
 
-		setiSizeExpEqElementNodesDoF(nunExpEqElementNodes);
+		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
 
 	}
 

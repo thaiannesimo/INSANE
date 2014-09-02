@@ -113,7 +113,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformTractionQuadrilateralLinear() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
@@ -122,8 +122,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformTractionTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
-		strainSolRef = assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
 
 		tol = 1E-10;
 
@@ -134,7 +134,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformTractionQuadrilateralQuadratic() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
@@ -143,8 +143,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformTractionTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
-		strainSolRef = assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
 
 		tol = 1E-10;
 
@@ -155,15 +155,15 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformTractionTriangularLinear() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformTractionTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
-		strainSolRef = assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
 
 		tol = 1E-10;
 
@@ -221,7 +221,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformDomainStressQuadrilateralLinear() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
@@ -230,8 +230,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformDomainStressTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
-		strainSolRef = assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
 
 		tol = 1E-10;
 
@@ -242,7 +242,7 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformDomainStressQuadrilateralQuadratic() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BemRegularIntegrator.setSubdivisionFactor(0);
 
@@ -251,8 +251,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformDomainStressTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
-		strainSolRef = assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
 
 		tol = 1E-10;
 
@@ -263,15 +263,15 @@ public class RectangularStrip4T1Tests extends TestCase {
 	/**  */
 	public void testUniformDomainStressTriangularLinear() {
 
-		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
 		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
 		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 
 		boundarySolRef = uniformDomainStressTestsBoundarySolution;
-		stressSolRef = assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 41);
-		strainSolRef = assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 41);
+		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 41);
+		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 41);
 
 		tol = 1E-5;
 
@@ -332,8 +332,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.execute();
 
 		IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundarySolutionFromNodesAsVector();
-		IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableSolutionFromNodesAsVector(Degeneration.DIVAR);
-		IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableSolutionFromNodesAsVector(Degeneration.IVAR);
+		IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+		IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 
 		if (printComparisons) { System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t"); }
 
@@ -345,99 +345,23 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 	}
 
-	/**@param v A IVector.
-	 * @param n A int.
-	 * @return A vector.  */
-	private static IVector assembleUniformVector(IVector v, int n) {
-
-		int r = v.getSize();
-
-		IVector toReturn = new IVector(r * n);
-
-		for (int i = 0; i < n; i++) {
-			for (int j = 0; j < r; j++) {
-				toReturn.setElement(r * i + j, v.getElement(j));
-			}
-		}
-
-		return toReturn;
-
-	}
 
 	private static IVector uniformTractionTestsStressNodalSolution = new IVector(new double[] { 1.0, 0.0, 0.0 });
 	private static IVector uniformTractionTestsStrainNodalSolution = new IVector(new double[] { +0.00005, -0.00001, 0.0 });
 
 	private static IVector uniformTractionTestsBoundarySolution = new IVector(new double[] {
-			-1.0000000,
-			+0.0000000,
-			+0.0000500,
-			+0.0000000,
-			+0.0000500,
-			-0.0000100,
-			-1.0000000,
-			-0.0000100,
-			-1.0000000,
-			-0.0000075,
-			-1.0000000,
-			-0.0000050,
-			-1.0000000,
-			-0.0000025,
-			+0.0000125,
-			+0.0000000,
-			+0.0000250,
-			+0.0000000,
-			+0.0000375,
-			+0.0000000,
-			+0.0000500,
-			-0.0000025,
-			+0.0000500,
-			-0.0000050,
-			+0.0000500,
-			-0.0000075,
-			+0.0000375,
-			-0.0000100,
-			+0.0000250,
-			-0.0000100,
-			+0.0000125,
-			-0.0000100
+			-1.0000000, +0.0000000, +0.0000500, +0.0000000, +0.0000500, -0.0000100, -1.0000000, -0.0000100, -1.0000000, -0.0000075, -1.0000000, 
+			-0.0000050, -1.0000000, -0.0000025, +0.0000125, +0.0000000, +0.0000250, +0.0000000, +0.0000375, +0.0000000, +0.0000500, -0.0000025, 
+			+0.0000500, -0.0000050, +0.0000500, -0.0000075, +0.0000375, -0.0000100, +0.0000250, -0.0000100, +0.0000125, -0.0000100
 	});
 
 	private static IVector uniformDomainStressTestsStressNodalSolution = new IVector(new double[] { 1.0, 2.0, 0.0 });
 	private static IVector uniformDomainStressTestsStrainNodalSolution = new IVector(new double[] { +0.00003, +0.00009, 0.0 });
 
 	private static IVector uniformDomainStressTestsBoundarySolution = new IVector(new double[] {
-			0.0000000,
-			0.0000000,
-			0.0000300,
-			0.0000000,
-			0.0000300,
-			0.0000900,
-			0.0000000,
-			0.0000900,
-			0.0000000,
-			0.0000675,
-			0.0000000,
-			0.0000450,
-			0.0000000,
-			0.0000225,
-			0.0000075,
-			0.0000000,
-			0.0000150,
-			0.0000000,
-			0.0000225,
-			0.0000000,
-			0.0000300,
-			0.0000225,
-			0.0000300,
-			0.0000450,
-			0.0000300,
-			0.0000675,
-			0.0000225,
-			0.0000900,
-			0.0000150,
-			0.0000900,
-			0.0000075,
-			0.0000900
+			0.0000000, 0.0000000, 0.0000300, 0.0000000, 0.0000300, 0.0000900, 0.0000000, 0.0000900, 0.0000000, 0.0000675, 0.0000000,
+			0.0000450, 0.0000000, 0.0000225, 0.0000075, 0.0000000, 0.0000150, 0.0000000, 0.0000225, 0.0000000, 0.0000300, 0.0000225,
+			0.0000300, 0.0000450, 0.0000300, 0.0000675, 0.0000225, 0.0000900, 0.0000150, 0.0000900, 0.0000075, 0.0000900
 	});
 
 }

@@ -257,18 +257,18 @@ public class BemImplicit extends BemAssembler {
 
 	/**@return A IVector. */
 	public IVector getBoundaryDisplacementSolutionVector() {
-		return ((BemModel) getModel()).getBoundaryDisplacementSolutionFromNodesAsVector();
+		return ((BemModel) getModel()).getBoundaryDisplacementFromNodes();
 	}
 
 	/**@return A IVector. */
 	public IVector getStrainSolutionVector() {
-		return ((BemModel) getModel()).getSecondVariableSolutionFromNodesAsVector(Degeneration.IVAR);
+		return ((BemModel) getModel()).getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 	}
 
 	/**@param boundarySolution A IVector.
 	 * @return A IVector. */
 	public IVector collectBoundaryDisplacementSolutionVector(IVector boundarySolution) {
-		return ((BemModel) getModel()).collectBoundaryDisplacementSolutionFromNodesAsVector(boundarySolution);
+		return ((BemModel) getModel()).collectBoundaryDisplacementFromVectorAndFromNodes(boundarySolution);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1253,9 +1253,8 @@ public class BemImplicit extends BemAssembler {
 		int nunEqBoundaryDoF = 0;
 		int nunExpEqElementNodesDoF = 0;
 
-		int nunBoundaryAndInternalDIV = 0;
-
 		int nunEqInternalDoF = 0;
+		int nunBoundaryAndInternalDIV = 0;
 
 		for (Node n : model.getNodesList()) {
 			BemNode bn = (BemNode) n;
@@ -1276,14 +1275,13 @@ public class BemImplicit extends BemAssembler {
 					}
 				}
 
-
 				if (model.nodeActiveInitialField(bn)) {
-
 					for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
 						nunBoundaryAndInternalDIV++;
 						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
 					}
 				}
+
 			}
 		}
 

@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Weakly2D3DLachatWatson extends BemIntegrator {
 
-	private static int wn = 16;
+	private static int wn = 20;
 
 	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {

@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Strongly2D3DGaoDavies extends BemIntegrator {
 
-	private static int wn = 16;
+	private static int wn = 20;
 	private static int sn = 24;
 
 	@Override
