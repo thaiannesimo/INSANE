@@ -291,7 +291,7 @@ public class Segment implements java.io.Serializable {
 			IPoint3d iPoint = new IPoint3d(x, y);
 			return iPoint;
 		} else {
-			System.out.println("There is no intersection between segments!!!");
+//	rps		System.out.println("There is no intersection between segments!!!");
 			return null;
 		}
 	}

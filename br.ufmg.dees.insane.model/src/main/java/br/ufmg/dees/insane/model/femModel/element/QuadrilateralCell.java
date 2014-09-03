@@ -297,7 +297,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 			}
 		}
 		
-		System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
+//		System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
@@ -372,7 +372,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 				}
 			}
 		}
-		System.out.println("Point 3D: " + x.getX() + " " + x.getY() + " Domain: " + str);
+//		System.out.println("Point 3D: " + x.getX() + " " + x.getY() + " Domain: " + str);
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
 		// expect such an object

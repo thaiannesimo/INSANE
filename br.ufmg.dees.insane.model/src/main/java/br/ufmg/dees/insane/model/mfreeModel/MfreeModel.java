@@ -1069,7 +1069,7 @@ public class MfreeModel extends FemModel {
 
 					elementLoads.add(elmLoad);
 				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
+					System.out.println("*** ERRO: NÃºmero de vÃ©rtices de Voronoi por elemento de borda natural nÃ£o previsto: " + vertices.size());
 				}
 			}
 		}

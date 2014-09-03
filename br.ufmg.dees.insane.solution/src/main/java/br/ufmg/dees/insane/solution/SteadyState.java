@@ -25,9 +25,13 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -141,7 +145,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-			
+			// begin debug
+			// get the system environment variables    
+			Map<String, String> envMap = System.getenv();
+			boolean debug = false;
+			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+				debug = true;
+			}
+
+			if (debug) {
+				try {
+					FileWriter write = new FileWriter("matriz.txt", false);
+					PrintWriter line = new PrintWriter(write);
+
+					for (int i = 0; i < cuu.getNumRow(); i++) {
+						for (int j = 0; j < cuu.getNumCol(); j++) {
+							line.printf("%4d  %4d  %f%n", i + 1, j + 1, cuu.getElement(i, j));
+						}
+					}
+					line.close();
+				} catch (IOException e) {
+					System.out.println("*** Error exporting matrix to file SteadyState::getCuu() ***");
+				}
+			}
+			// end debug
+
 			// Choice of the solver:
 			if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
@@ -165,7 +193,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else {
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector()); // Babuska Method with Pre-Conditioned Conjugate Gradients
+				//sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector()); // Babuska Method with Pre-Conditioned Conjugate Gradients
+				sel.croutSolver(cuu, sel.getBVector()); // Crout Method
 			}
 
 			assembler.setXu(sel.getXVector());

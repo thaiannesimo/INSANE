@@ -374,19 +374,19 @@ public class Voronoi extends Delaunay {
 
 		analyseCollinearVetex();
 
-		for (int i = 0; i < vertices.size(); i++) {
-			vertex = vertices.get(i);
-			List<IPoint3d> v = new ArrayList<IPoint3d>();
-			v = (List<IPoint3d>) vertex.getValue("VoronoiPoints");
-
-			System.out.println("VORONOI POINTS, VERTICE " + vertex.getId() + ":");
-			for (int j = 0; j < v.size(); ++j) {
-				System.out.println("P " + j + ": " + v.get(j).getX() + ", " + v.get(j).getY());
-			}
-
-			System.out.println("End");
-			System.out.println();
-		}
+// rps		for (int i = 0; i < vertices.size(); i++) {
+//			vertex = vertices.get(i);
+//			List<IPoint3d> v = new ArrayList<IPoint3d>();
+//			v = (List<IPoint3d>) vertex.getValue("VoronoiPoints");
+//
+// 			System.out.println("VORONOI POINTS, VERTICE " + vertex.getId() + ":");
+//			for (int j = 0; j < v.size(); ++j) {
+//				System.out.println("P " + j + ": " + v.get(j).getX() + ", " + v.get(j).getY());
+//			}
+//
+//			System.out.println("End");
+//			System.out.println();
+//		}
 	}
 
 	/**

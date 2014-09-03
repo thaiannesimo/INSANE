@@ -25,9 +25,10 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
-import java.util.Map;
+import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
@@ -115,13 +116,8 @@ public class MfreeAssembler extends FemAssembler {
 					}
 				}
 			}
-			//			}
 		}	
 
-		//		IMatrix krFem = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		//		krFem.setZero();
-
-		//		elements = getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			// TODO Later, change the create a list of "boundary conditions element"
@@ -151,22 +147,6 @@ public class MfreeAssembler extends FemAssembler {
 			}
 		}
 
-		// get the system environment variables    
-		Map<String, String> envMap = System.getenv();
-		boolean debug = false;
-		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
-			debug = true;
-		}
-		if (debug) {
-			System.out.println("Assembler *** FINAL stiffness matrix ***");
-			for (int i = 0; i < this.getSizeOfXu(); i++) {
-				System.out.format("%2d:", (i + 1));
-				for (int j = 0; j < this.getSizeOfXu(); j++) {
-					System.out.format("%10.0f  ", kr.getElement(i, j));
-				}
-				System.out.println();
-			}
-		}
 		//Adding nodal stiffness to model's stiffness matrix
 		//		ListIterator<MfreeNode> nodes = getModel().getMfreeNodesList().listIterator();
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
@@ -190,18 +170,73 @@ public class MfreeAssembler extends FemAssembler {
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 			kr.add(this.getCpm());	
 		}
+
 		return kr;
+	}
+
+	/**
+	 * Returns the nodal incidence to be used by a reordering algorithm.
+	 * @param elementsList The list of elements.
+	 * @return adjacency A list containing the nodal adjacency.
+	 */
+	private int[][] findAdjacency(ArrayList<Element> elementsList) {
+		Iterator<Element> elements = elementsList.iterator();
+		int n = ((MfreeModel) getModel()).getNumberOfNodes(); // number of nodes
+		
+		// For each row in the array, stores the columns of the reduced stiffness matrix as a TreeSet.
+		ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+		// Init each row with a new Tree Set. A tree is a dynamic data structure which avoids inserting repeated elements.
+		for (int i = 0; i < n; i++) {
+			graph.add(i, new TreeSet<Integer>());
+		}
+
+		// Loop over elements' incidence
+		while (elements.hasNext()) {
+			Element e = elements.next();
+			ArrayList<ElementNode> incidence = e.getIncidence();
+			for (int i = 0; i < incidence.size(); i++) {
+				int a = Integer.parseInt(incidence.get(i).getLabel());
+				for (int j = 0; j < incidence.size(); j++) {
+					int b = Integer.parseInt(incidence.get(j).getLabel());
+					if (a > 0 && b > 0) {
+						if (a != b) {
+							graph.get(a - 1).add(b - 1);
+						} // end if
+					} // end if
+				} // end for j
+			} // end for i
+		}
+		
+		// Loop over each row to create the data structure suitable to the renumbering algorithm 
+		int[][] adjacency = new int[n][];
+		for (int i = 0; i < n; i++) {
+			Object[] col = graph.get(i).toArray();
+			adjacency[i] = new int[col.length];
+			for (int j = 0; j < col.length; j++) {
+				adjacency[i][j] = (Integer) col[j];
+			} // end for j
+		} // end for i
+		
+		return adjacency;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void numberEquations() {
 		initEquations();
+		
+		// Addtional steps to renumber the nodes prior to numbering the nodal equations
+		//int[][] adjacency = findAdjacency(((MfreeModel) getModel()).getMfreeElementsList());
+		//SymmRCM rcm = new SymmRCM();
+		//int[] permutation = rcm.reverseCuthillMcKee(adjacency, true);
+		
+		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations
 		MfreeNode node;
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
-		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
-		while (nodes.hasNext()) {
-			node = nodes.next();
+		ArrayList<MfreeNode> listNodes = ((MfreeModel) getModel()).getMfreeNodesList();
+		for (int k = 0; k < listNodes.size(); k++) {
+			//node = listNodes.get(permutation[k]);
+			node = listNodes.get(k);
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
 					this.setSizeOfXu(this.getSizeOfXu() + 1);
@@ -226,8 +261,9 @@ public class MfreeAssembler extends FemAssembler {
 				}
 			}
 		}
-	}
 
+	}
+	
 
 	/** {@inheritDoc} */
 	@Override
