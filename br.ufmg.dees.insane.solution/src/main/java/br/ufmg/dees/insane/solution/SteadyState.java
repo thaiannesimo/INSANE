@@ -145,7 +145,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-			// begin debug
+			
+			// begin debug  -rps
 			// get the system environment variables    
 			Map<String, String> envMap = System.getenv();
 			boolean debug = false;
@@ -160,8 +161,18 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 					for (int i = 0; i < cuu.getNumRow(); i++) {
 						for (int j = 0; j < cuu.getNumCol(); j++) {
-							line.printf("%4d  %4d  %f%n", i + 1, j + 1, cuu.getElement(i, j));
+							//line.printf("%4d  %4d  %f%n", i + 1, j + 1, cuu.getElement(i, j));
+							if (cuu.getElement(i, j) != 0) {
+								if (i == j) {
+									line.printf(" D");
+								} else {
+									line.printf(" X");
+								}
+							} else {
+								line.printf("  ");
+							}
 						}
+						line.printf(" %d%n", (i + 1));
 					}
 					line.close();
 				} catch (IOException e) {
@@ -215,7 +226,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				IVector desl = assembler.getX();
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
-				double strainEnergy = (desl.dot(forc)) / 2;
+//				double strainEnergy = (desl.dot(forc)) / 2;
 
 				//double sCNIstrainEnergy = 0.0;
 				//double analyticalStrainEnergy = 0.0;
@@ -471,7 +482,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 				}
 
-				int nNodes = ((MfreeModel) this.assembler.getModel()).getMfreeNodesList().size();
+//				int nNodes = ((MfreeModel) this.assembler.getModel()).getMfreeNodesList().size();
 
 				//System.out.println(" Strain Energy = " + strainEnergy);
 				//System.out.println(" Analytical Strain Energy = " + analyticalStrainEnergy / 2.0);

@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.SymmRCM;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -741,9 +740,10 @@ public class FemAssembler implements Assembler, Serializable {
 	 * @param elementsList The list of elements.
 	 * @return adjacency A list containing the nodal adjacency.
 	 */
+	@SuppressWarnings("unused")
 	private int[][] findAdjacency(ArrayList<Element> elementsList) {
 		Iterator<Element> elements = elementsList.iterator();
-		int n = femModel.getNumberOfNodes(); // number of nodes
+		int n = femModel.getNumberOfNodes();
 		
 		// For each row in the array, stores the columns of the reduced stiffness matrix as a TreeSet.
 		ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
@@ -788,15 +788,16 @@ public class FemAssembler implements Assembler, Serializable {
 		initEquations();
 		
 		// Addtional steps to renumber the nodes prior to numbering the nodal equations
-		int[][] adjacency = findAdjacency(femModel.getElementsList());
-		SymmRCM rcm = new SymmRCM();
-		int[] permutation = rcm.reverseCuthillMcKee(adjacency, true);
+//		int[][] adjacency = findAdjacency(femModel.getElementsList());
+//		SymmRCM rcm = new SymmRCM();
+//		int[] permutation = rcm.reverseCuthillMcKee(adjacency, true);
 		
 		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations 
 		Node node;
 		ArrayList<Node> listNodes = femModel.getNodesList();
 		for (int k = 0; k < listNodes.size(); k++) {
-			node = listNodes.get(permutation[k]);
+			node = listNodes.get(k);
+//			node = listNodes.get(permutation[k]);
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
 					this.setSizeOfXu(this.getSizeOfXu() + 1);
@@ -808,21 +809,6 @@ public class FemAssembler implements Assembler, Serializable {
 				this.setSizeOfX(this.getSizeOfX() + 1);
 			}
 		}
-		
-//		ListIterator<Node> nodes = listNodes.listIterator();
-//		while (nodes.hasNext()) {
-//			node = nodes.next();
-//			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-//				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-//					this.setSizeOfXu(this.getSizeOfXu() + 1);
-//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-//				} else {
-//					this.setSizeOfXp(this.getSizeOfXp() + 1);
-//					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-//				}
-//				this.setSizeOfX(this.getSizeOfX() + 1);
-//			}
-//		}
 	}
 
 	/** {@inheritDoc} */
