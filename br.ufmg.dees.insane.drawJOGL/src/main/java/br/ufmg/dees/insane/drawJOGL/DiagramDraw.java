@@ -98,22 +98,22 @@ public class DiagramDraw extends Draw {
 			gl.glFlush();
 		}
 
-	
-		for (int i = 0; i < values.size(); i++) {
-			IPoint3d v = toGlobal(values.get(i));
-			
-			float x = (float) (v.getX());
-			float y = (float) (v.getY());
-			float z = (float) (v.getZ());
-
-			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-			numberFormat.setMaximumFractionDigits(3);
-			
-
-			gl.glRasterPos3f((float) x, (float) y, (float) z);
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(values.get(i).getX()) + ", " + numberFormat.format(values.get(i).getY()) + ")");
-		
-		}
+//	
+//		for (int i = 0; i < values.size(); i++) {
+//			IPoint3d v = toGlobal(values.get(i));
+//			
+//			float x = (float) (v.getX());
+//			float y = (float) (v.getY());
+//			float z = (float) (v.getZ());
+//
+//			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//			numberFormat.setMaximumFractionDigits(3);
+//			
+//
+//			gl.glRasterPos3f((float) x, (float) y, (float) z);
+//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(values.get(i).getX()) + ", " + numberFormat.format(values.get(i).getY()) + ")");
+//		
+//		}
 		
 //		for (int i = 0; i < points.size(); i++) {
 //			IPoint3d v = toGlobal(points.get(i));
