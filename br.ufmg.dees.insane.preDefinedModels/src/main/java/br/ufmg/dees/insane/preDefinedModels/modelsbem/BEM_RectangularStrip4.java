@@ -71,13 +71,13 @@ public class BEM_RectangularStrip4 extends BEMModelInstance {
 
 	private static double q = 1.0 * a;
 
-	private static double[] matVonParams0 = new double[] { 2.0 * a, -0.10 * dE };
-	private static double[] matVonParams1 = new double[] { 2.0 * a, -0.09 * dE };
+	private static double[] matVonParams0 = new double[] { 0.5 * a, -0.10 * dE };
+	private static double[] matVonParams1 = new double[] { 0.5 * a, -0.09 * dE };
 
 	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 	private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
 
-	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
+	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.0001 * a };
 
 	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 

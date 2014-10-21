@@ -110,7 +110,9 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., -2000. });
 		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.0008);
 
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-5, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 100, 1E-5, 1, false);
+
+		Solver.setToleranceControlParameters(false, 0, 0, 0);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);
@@ -137,7 +139,8 @@ public class RectangularStrip4vonMisesTests extends TestCase {
 		BEM_RectangularStrip4.setModelMaterialParameters(20000., 0.2, new double[] { 2., 2000. });
 		BEM_RectangularStrip4.setModelDispCtrlParameters(2, 1, +0.005);
 
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 1E-5, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STATIC_EQUILIBRIUM_PATH, IterativeStrategySelector.DISPLACEMENT_CONTROL, 100, 1E-5, 1, false);
+		Solver.setToleranceControlParameters(false, 0, 0, 0);
 
 		Solver.setDiscretizationFactors(1, 1, 1);
 		Solver.setNumberOfSteps(40, 40, 1);

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution.iterativeStrategy;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -103,7 +104,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	/** {@inheritDoc} */
 
 	public double getPredictor() {
-		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+		eqCtrl = this.getDisplacementControlEquation();
 		IVector xp = this.step.getDxp();
 		lambda = loadFactor / xp.getElement(eqCtrl - 1);
 		return lambda;
@@ -112,7 +113,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	/** {@inheritDoc} */
 
 	public double getCorrector() throws Exception {
-		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+		eqCtrl = this.getDisplacementControlEquation();
 		lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
 		return lambda;
 	}
@@ -140,7 +141,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	public void setLambda(double lambda) {
 		this.lambda = lambda;
 	}
-	
+
 	/**
 	 * @return Returns the nodeControl.
 	 */
@@ -181,6 +182,20 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
 	public Step getStep() {
 		return step;
+	}
+
+	/** Returns the displacement control equation number.
+	 *  @return the eqCtrl.  */
+	public int getDisplacementControlEquation() {
+
+		int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+
+		if (this.step.getAssembler().getModel() instanceof BemModel) {
+			return eqNumber - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
+		} else {
+			return eqNumber;
+		}
+
 	}
 
 }

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.preDefinedModels.output.CompactOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.MaxValuesOutput;
 import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
 import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
+import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -128,6 +129,11 @@ public class BEMAnalysis implements Observer {
 		//Nodes results prints:
 		if (solution instanceof StaticEquilibriumPath) {
 			CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults" , ((StaticEquilibriumPath) solution).getCurrentStep(), ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
+		}
+
+		//Summary results for linear elastic analysis:
+		if (solution instanceof BemSteadyState) {
+			CompactOutput.writeMaxMinMeanResults(model, solution, subPath + "\\" + modelId2);
 		}
 
 	}

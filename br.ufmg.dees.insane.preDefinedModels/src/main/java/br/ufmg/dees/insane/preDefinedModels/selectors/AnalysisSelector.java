@@ -44,6 +44,13 @@ public abstract class AnalysisSelector {
 	public static final String STEADY_STATE = "SS";
 	public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
 
+	// Solver types (only for linear elastic analysis - still needs generalization):
+
+	public static final String CROUT = "CROUT";
+	public static final String CHOLESKY = "CHOLESKY";
+	public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
+	public static final String BABUSKA = "BABUSKA";
+
 	/**@param currentNumberOfSteps An int.
 	 * @return A Solution. */
 	public static Solution create(int currentNumberOfSteps) {
@@ -52,11 +59,13 @@ public abstract class AnalysisSelector {
 
 			if (Solver.getMethod().equals(MethodSelector.FEM)) {
 				SteadyState solution = new SteadyState();
+				solution.setSolverType(selectSolver());
 				return solution;
 			}
 
 			if (Solver.getMethod().equals(MethodSelector.BEM)) {
 				BemSteadyState solution = new BemSteadyState();
+				solution.setSolverType(selectSolver());
 				return solution;
 			}
 
@@ -69,7 +78,15 @@ public abstract class AnalysisSelector {
 
 			step.setTolerance(Solver.getConvergenceTolerance());
 			step.setConvType((byte) Solver.getConvergenceType());
-			step.setNumMaxIterations(100);
+			step.setNumMaxIterations(Solver.getMaxNumberOfIterations());
+
+			if (Solver.getToleranceControl()) {
+				step.getToleranceControl().setCurrentTolerance(Solver.getConvergenceTolerance());
+				step.getToleranceControl().setControled(Solver.getToleranceControl());
+				step.getToleranceControl().setIterationControl(Solver.getNumberOfIterationsToChangeTolerance());
+				step.getToleranceControl().setIncFactor(Solver.getToleranceIncrementFactor());
+				step.getToleranceControl().setToleranceLimit(Solver.getToleranceLimit());
+			}
 
 			if (Solver.getMethod().equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
 			if (Solver.getMethod().equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
@@ -83,6 +100,21 @@ public abstract class AnalysisSelector {
 
 		System.out.print("\n\nUndefined type of solution. \n\n");
 		throw new UnsupportedOperationException();
+
+	}
+
+	/** Defines the solver type for evaluation of linear algebraic systems.
+	 * @return An integer. */
+	public static int selectSolver() {
+
+		int sType = 0;
+
+		if (Solver.getSolverType().equals(CROUT)) { sType = 0; }
+		if (Solver.getSolverType().equals(CHOLESKY)) { sType = 1; }
+		if (Solver.getSolverType().equals(PRE_CONDITIONED_CONJUGATE_GRADIENTS)) { sType = 3; }
+		if (Solver.getSolverType().equals(BABUSKA)) { sType = 4; }
+
+		return sType;
 
 	}
 
@@ -111,6 +143,9 @@ public abstract class AnalysisSelector {
 			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
 			throw new UnsupportedOperationException();
 		}

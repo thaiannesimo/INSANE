@@ -83,7 +83,8 @@ public class RectangularStrip4T1Tests extends TestCase {
 		Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI / 0.5, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
 
 		Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 1E-4, 1, false);
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-4, 1, false);
+		Solver.setToleranceControlParameters(false, 0, 0, 0);
 
 		Solver.setDomainDiscretization(true, false);
 
@@ -260,24 +261,24 @@ public class RectangularStrip4T1Tests extends TestCase {
 
 	}
 
-	/**  */
-	public void testUniformDomainStressTriangularLinear() {
-
-		BEMTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
-
-		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
-		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
-		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
-
-		boundarySolRef = uniformDomainStressTestsBoundarySolution;
-		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 41);
-		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 41);
-
-		tol = 1E-5;
-
-		//auxUniformDomainStressVariations();
-
-	}
+	//	/**  */
+	//	public void testUniformDomainStressTriangularLinear() {
+	//
+	//		if (printComparisons) { System.out.println("\n------------------\n" + (Thread.currentThread().getStackTrace())[1].getMethodName() + "\n------------------"); }
+	//
+	//		BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
+	//		Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+	//		Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
+	//
+	//		boundarySolRef = uniformDomainStressTestsBoundarySolution;
+	//		stressSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 41);
+	//		strainSolRef = BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 41);
+	//
+	//		tol = 1E-5;
+	//
+	//		auxUniformDomainStressVariations();
+	//
+	//	}
 
 	/**  */
 	private static void auxUniformDomainStressVariations() {

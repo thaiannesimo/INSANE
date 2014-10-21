@@ -197,7 +197,9 @@ public class BemImplicit extends BemAssembler {
 		//TODO
 		// For now only used for non-linear analysis. (?)
 
-		return getBoundaryDisplacementSolutionVector();
+		//return getBoundaryDisplacementSolutionVector();
+		return getDisplacementSolutionVector();
+
 	}
 
 	/** {@inheritDoc} */
@@ -258,6 +260,11 @@ public class BemImplicit extends BemAssembler {
 	/**@return A IVector. */
 	public IVector getBoundaryDisplacementSolutionVector() {
 		return ((BemModel) getModel()).getBoundaryDisplacementFromNodes();
+	}	
+
+	/**@return A IVector. */
+	public IVector getDisplacementSolutionVector() {
+		return ((BemModel) getModel()).getDisplacementSolutionFromNodesAsVector();
 	}
 
 	/**@return A IVector. */
@@ -269,6 +276,13 @@ public class BemImplicit extends BemAssembler {
 	 * @return A IVector. */
 	public IVector collectBoundaryDisplacementSolutionVector(IVector boundarySolution) {
 		return ((BemModel) getModel()).collectBoundaryDisplacementFromVectorAndFromNodes(boundarySolution);
+	}
+
+	/**@param boundarySolution A IVector.
+	 * @param internalSolution A IVector.
+	 * @return A IVector. */
+	public IVector collectDisplacementSolutionVector(IVector boundarySolution, IVector internalSolution) {
+		return ((BemModel) getModel()).collectDisplacementSolutionFromNodesAsVector(boundarySolution, internalSolution);
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -398,7 +412,7 @@ public class BemImplicit extends BemAssembler {
 
 		// ----------------------
 		// ATTENTION! YET TO CLARIFY NEED FOR THIS. //TODO
-		normalizeSecondVariable(Degeneration.IVAR, 1E-4);
+		//normalizeSecondVariable(Degeneration.IVAR, 1E-4);
 		// ----------------------
 
 		//		print("     - Getting [Enn] vector. \n");

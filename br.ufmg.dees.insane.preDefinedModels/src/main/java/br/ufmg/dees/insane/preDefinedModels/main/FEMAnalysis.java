@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.preDefinedModels.output.SequenceOutput;
 import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 
 /** */
 public class FEMAnalysis implements Observer {
@@ -124,6 +125,16 @@ public class FEMAnalysis implements Observer {
 		model.setLabel(label);
 		float seconds = (System.currentTimeMillis() - currentStartingTime) / 1000F;
 		CompactOutput.writeTestSolution(model, solution, path, seconds);
+
+		//Nodes results prints:
+		if (solution instanceof StaticEquilibriumPath) {
+			CompactOutput.writeNodalResults(model, solution, subPath + "\\" + modelId2 + "\\nodalResults" , ((StaticEquilibriumPath) solution).getCurrentStep(), ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal());
+		}
+
+		//Summary results for linear elastic analysis:
+		if (solution instanceof SteadyState) {
+			CompactOutput.writeMaxMinMeanResults(model, solution, subPath + "\\" + modelId2);
+		}
 
 	}
 

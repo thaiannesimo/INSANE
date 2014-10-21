@@ -81,7 +81,8 @@ public class RectangularStrip1T2Tests extends TestCase {
 		Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI, DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES, 0.6);
 
 		Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 1E-8, 1, false);		
+		Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-8, 1, false);		
+		Solver.setToleranceControlParameters(false, 0, 0, 0);
 
 		Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
 		Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);

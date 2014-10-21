@@ -43,6 +43,9 @@ public class ConstitutiveModelSelector {
 	public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
 	public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
 	public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
+	public static final String CM_UNIFIED_SLF_JU = "CM_UNIFIED_SLF_JU";
+	public static final String CM_UNIFIED_SLF_SIMO_JU = "CM_UNIFIED_SLF_SIMO_JU";
+	public static final String CM_UNIFIED_SLF_LEMAITRE_CHABOCHE = "CM_UNIFIED_SLF_LEMAITRE_CHABOCHE";
 
 	/**@param model A BemModel.
 	 * @param solution A Solution. */
@@ -81,6 +84,21 @@ public class ConstitutiveModelSelector {
 				}
 			}
 
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_JU)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_Ju", ""));
+				return;
+			}
+
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
+				return;
+			}
+
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
+				return;
+			}
+
 		}
 
 		System.out.print("\nUnable to set constitutive model. \n"
@@ -97,6 +115,9 @@ public class ConstitutiveModelSelector {
 			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);  return; }
 			System.out.print("\n\nCould not defined constitutive model by using the problem materials. \n\n");
 			throw new UnsupportedOperationException();
 		}

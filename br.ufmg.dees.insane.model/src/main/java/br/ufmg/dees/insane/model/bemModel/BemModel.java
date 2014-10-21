@@ -764,6 +764,54 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	}
 
+	/**@param boundarySolution A IVector.
+	 * @param internalSolution A IVector.
+	 * @return A vector with the boundary and internal unknowns solution.
+	 * Attention: The order of the internal values follows the NodesList order and they are allocated after all boundary displacements! Not any numbered equation. */
+	public IVector collectDisplacementSolutionFromNodesAsVector(IVector boundarySolution, IVector internalSolution) {
+
+		IVector vDisp = new IVector(getNumberOfActiveNodes() * getGlobalAnalysisModel().getDOFLabels().getSize());
+
+		ListIterator<Node> nodes = getNodesList().listIterator();
+		while (nodes.hasNext()) {
+
+			BemNode node = (BemNode) nodes.next();
+
+			if (!node.isInternal() && node.isActive()) {
+
+				for (int j = 0; j < node.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+
+					double du = 0.0;
+					int row = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+
+					if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+						du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+					} else {
+						du = boundarySolution.getElement(row);
+					}
+
+					vDisp.setElement(row, du);
+
+				}
+			} else if (node.isInternal() && node.isActive()) {
+
+				for (int j = 0; j < node.getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+
+					int row = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					double du = internalSolution.getElement(row);
+					vDisp.setElement(row + boundarySolution.getSize(), du);
+
+				}
+
+			}
+		}
+
+		vDisp.reduceOrder(getRestrictedDoFs());
+
+		return vDisp;
+
+	}
+
 	/**Gets the STATE_VARIABLE from every active boundary node NODEVALUES MAP and arranges them in an vector.
 	 * @return A vector with the boundary displacements. */
 	public IVector getBoundaryDisplacementFromNodes() {
@@ -783,6 +831,46 @@ public class BemModel extends Model implements java.io.Serializable {
 				}
 			}
 		}
+
+		return vDisp;
+
+	}
+
+	/**@return A vector with the boundary unknowns solution. */
+	public IVector getDisplacementSolutionFromNodesAsVector() {
+
+		IVector vDisp = new IVector(getNumberOfActiveNodes() * getGlobalAnalysisModel().getDOFLabels().getSize());
+
+		int firstInternalRow = getNumberOfActiveBoundaryNodes() * getGlobalAnalysisModel().getDOFLabels().getSize();
+
+		ListIterator<Node> nodes = getNodesList().listIterator();
+		while (nodes.hasNext()) {
+
+			BemNode node = (BemNode) nodes.next();
+
+			if (!node.isInternal() && node.isActive()) {
+
+				for (int j = 0; j < node.getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+
+					double du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+					int row = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					vDisp.setElement(row, du);
+
+				}
+			} else if (node.isInternal() && node.isActive()) {
+
+				for (int j = 0; j < node.getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+
+					double du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+					int row = firstInternalRow + node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					vDisp.setElement(row, du);
+
+				}
+
+			}
+		}
+
+		vDisp.reduceOrder(getRestrictedDoFs());
 
 		return vDisp;
 
@@ -1041,6 +1129,59 @@ public class BemModel extends Model implements java.io.Serializable {
 	//		}
 	//		return i;
 	//	}
+
+	/** @return the number of restricted DoFs of active nodes. */
+	public int getNumberOfRestrictedDoFs() {
+		int i = 0;
+		for (Iterator<Node> nl = getNodesList().iterator(); nl.hasNext();) {
+			BemNode n = (BemNode) nl.next();
+			if (n.isActive() && !n.isInternal()) {
+				for (int j = 0; j < n.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+					if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) { i++; }
+				}
+			}
+		}
+		return i;
+	}
+
+	/** @return the number of restricted DoFs of active nodes until a defined DoF (Equation number).
+	 *  @param eqNum the number of a specified DoF. */
+	public int getNumberOfRestrictedDoFsUntilADefinedEqNumber(int eqNum) {
+		int i = 0;
+		for (Iterator<Node> nl = getNodesList().iterator(); nl.hasNext();) {
+			BemNode n = (BemNode) nl.next();
+			if (n.isActive() && !n.isInternal()) {
+				for (int j = 0; j < n.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+					if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j) && n.getNodeValues(Node.EQUATIONS).getIntPointValue(j) < eqNum) { i++; }
+				}
+			}
+		}
+		return i;
+	}
+
+	/** @return the array of integers with restricted equations.
+	 * Attention: the array is mounted with (Equation - 1) integer numbers! */
+	public int[] getRestrictedDoFs() {
+
+		int[] restrictedDoFs = new int[getNumberOfRestrictedDoFs()];
+
+		int k = 0;
+
+		for (Iterator<Node> nl = getNodesList().iterator(); nl.hasNext();) {
+			BemNode n = (BemNode) nl.next();
+
+			if (n.isActive() && !n.isInternal()) {
+				for (int j = 0; j < n.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+					if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+						restrictedDoFs[k] = n.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+						k++;
+					}
+				}
+			}
+
+		}
+		return restrictedDoFs;
+	}
 
 	@Override
 	public String toString() {

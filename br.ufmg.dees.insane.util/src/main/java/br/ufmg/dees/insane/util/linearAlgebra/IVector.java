@@ -692,6 +692,28 @@ public class IVector implements Serializable, Cloneable {
 		}
 	}
 
+	/**
+	 * Reduces the order of vector excluding some component.
+	 * @param pos the array of integers values with components to be excluded (zero as first component)
+	 */
+	public final void reduceOrder(int[] pos) {
+
+		IVector aux = new IVector(this.getSize() - pos.length);
+
+		int k = 0;
+
+		for (int i = 0; i < aux.getSize(); i++) {			
+			for (int j = 0; j < pos.length; j++) {
+				if (k == pos[j]) { k++; }
+			}			
+			aux.setElement(i, this.getElement(k));
+			k++;
+		}
+
+		this.setSize(aux.getSize());		
+		this.set(aux);
+
+	}
 
 
 	/**

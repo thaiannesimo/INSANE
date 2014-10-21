@@ -94,7 +94,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 
 		//if (print) { System.out.print("     - Collecting boundary displacement solution {xp}. \n"); }
 		//if (print) { System.out.print("       Start assembly of {xp} ... \n"); }
-		IVector xp = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(bp);
+		IVector xp = ((BemImplicit) getAssembler()).collectDisplacementSolutionVector(bp, up);
 		if (print) { System.out.print("            ... {xp} done! \n"); }
 
 		return xp;
@@ -123,7 +123,7 @@ public class BEMSolverAdapter extends SolverAdapter {
 
 		//if (print) { System.out.print("     - Collecting boundary displacement solution increment {dxq}. \n"); }
 		//if (print) { System.out.print("       Start assembly of {dxq} ... \n"); }
-		IVector dxq = ((BemImplicit) getAssembler()).collectBoundaryDisplacementSolutionVector(dbq);
+		IVector dxq = ((BemImplicit) getAssembler()).collectDisplacementSolutionVector(dbq, duq);
 		if (print) { System.out.print("            ... {dxq} done! \n"); }
 
 		return dxq;

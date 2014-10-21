@@ -53,23 +53,32 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_1;
+	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+	private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
+	private static String solverType = AnalysisSelector.CROUT;
+
 	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+
+	private static int maxNumberOfIterations = 100;
 	private static double convergenceTolerance = 1E-4;
 	private static int convergenceType = 1;
+
+	private static boolean toleranceControl = false;
+	private static int numberOfIterationsToChangeTolerance = 30;
+	private static double toleranceIncrementFactor = 1.05;
+	private static double toleranceLimit = 5E-3;
 
 	private static boolean jumpStartLoad = false;
 
@@ -80,7 +89,7 @@ public class Solver {
 	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
 	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
-	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.NONE;
+	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
 	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
 
 	private static String nonLinearInitialField = Degeneration.DIVAR;
@@ -90,11 +99,11 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static Integer discretizationFactorInitial = 1;
-	private static Integer discretizationFactorFinal = 1;
+	private static Integer discretizationFactorFinal = 4;
 	private static Integer discretizationFactorStep = 1;
 
-	private static Integer numberOfStepsInitial = 30;
-	private static Integer numberOfStepsFinal = 30;
+	private static Integer numberOfStepsInitial = 20;
+	private static Integer numberOfStepsFinal = 20;
 	private static Integer numberOfStepsStep = 20;
 
 	private static Integer sizeFactorInitial = 1;
@@ -129,7 +138,7 @@ public class Solver {
 	private static Double boundaryLambda = 0.7;
 	private static Double boundaryDeltaTheta = Math.PI / 8.0;
 
-	private static DomainContinuity domainElementsContinuity = DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES;
+	private static DomainContinuity domainElementsContinuity = DomainContinuity.IMPOSE_CONTINUITY;
 	private static Double domainLambda = 0.6;
 
 	//-------------------------------------------------------------------------------
@@ -423,14 +432,16 @@ public class Solver {
 
 	/**@param pAnalysis A String.
 	 * @param pIterativeStrategy A String.
+	 * @param pMaxNumberOfIterations A int.
 	 * @param pConvergenceTolerance A double.
 	 * @param pConvergenceType A int.
 	 * @param pJumpStartLoad A boolean. */
-	public static void setAnalysisTypeAndParameters(String pAnalysis, String pIterativeStrategy, double pConvergenceTolerance, int pConvergenceType, boolean pJumpStartLoad) {
+	public static void setAnalysisTypeAndParameters(String pAnalysis, String pIterativeStrategy, int pMaxNumberOfIterations, double pConvergenceTolerance, int pConvergenceType, boolean pJumpStartLoad) {
 
 		analysis = pAnalysis;
 
 		iterativeStrategy = pIterativeStrategy;
+		maxNumberOfIterations = pMaxNumberOfIterations;
 		convergenceTolerance = pConvergenceTolerance;
 		convergenceType = pConvergenceType;
 
@@ -438,10 +449,30 @@ public class Solver {
 
 	}
 
+	/**@param pToleranceControl A String.
+	 * @param pNumberOfIterationsToChangeTolerance A String.
+	 * @param pToleranceIncrementFactor A double.
+	 * @param pToleranceLimit A int. */
+	public static void setToleranceControlParameters(boolean pToleranceControl, int pNumberOfIterationsToChangeTolerance, double pToleranceIncrementFactor, double pToleranceLimit) {
+
+		toleranceControl = pToleranceControl;
+		numberOfIterationsToChangeTolerance = pNumberOfIterationsToChangeTolerance;
+		toleranceIncrementFactor = pToleranceIncrementFactor;
+		toleranceLimit = pToleranceLimit;
+
+	}
+
 	/**@param pAnalysis A String.*/
 	public static void setAnalysisType(String pAnalysis) {
 
 		analysis = pAnalysis;
+
+	}
+
+	/**@param pSolver A String.*/
+	public static void setSolverType(String pSolver) {
+
+		solverType = pSolver;
 
 	}
 
@@ -454,6 +485,9 @@ public class Solver {
 	/**@return The analysis. */
 	public static String getAnalysis() { return analysis; }
 
+	/**@return The solver type for algebraic systems of equations evaluation. */
+	public static String getSolverType() { return solverType; }
+
 	/**@return The iterativeStrategy. */
 	public static String getIterativeStrategy() { return iterativeStrategy; }
 
@@ -462,6 +496,21 @@ public class Solver {
 
 	/**@return The convergenceType. */
 	public static int getConvergenceType() { return convergenceType; }
+
+	/**@return The maxNumberOfIterations. */
+	public static int getMaxNumberOfIterations() { return maxNumberOfIterations; }
+
+	/**@return The toleranceControl. */
+	public static boolean getToleranceControl() { return toleranceControl; }
+
+	/**@return The toleranceIncrementFactor. */
+	public static double getToleranceIncrementFactor() { return toleranceIncrementFactor; }
+
+	/**@return The toleranceLimit. */
+	public static double getToleranceLimit() { return toleranceLimit; }
+
+	/**@return The numberOfIterationsToChangeTolerance. */
+	public static int getNumberOfIterationsToChangeTolerance() { return numberOfIterationsToChangeTolerance; }
 
 	/**@return The jumpStartLoad. */
 	public static boolean getJumpStartLoad() { return jumpStartLoad; }

@@ -28,10 +28,13 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
+import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
@@ -48,6 +51,10 @@ public class MaterialSelector {
 	public static final String M_MAZARS = "MAZARS";
 	public static final String M_CARREIRA_CHU_BOONE_INGRAFFEA = "CARREIRA_CHU_BOONE_INGRAFFEA";
 	public static final String M_MAZARS_LEMAITRE = "MAZARS_LEMAITRE";
+	public static final String M_JU = "JU";
+	public static final String M_SIMO_JU = "SIMO_JU";
+	public static final String M_LEMAITRE_CHABOCHE = "LEMAITRE_CHABOCHE";
+
 
 	/**@param model A BemModel.
 	 * @param solution A Solution. */
@@ -83,6 +90,24 @@ public class MaterialSelector {
 			if (Solver.getMaterial().equals(M_MAZARS_LEMAITRE)) {
 				model.add(new MazarsLemaitreMaterial());
 				model.add(new MazarsLemaitreMaterial());
+				return;
+			}
+
+			if (Solver.getMaterial().equals(M_JU)) {
+				model.add(new JuMaterial());
+				model.add(new JuMaterial());
+				return;
+			}
+
+			if (Solver.getMaterial().equals(M_SIMO_JU)) {
+				model.add(new SimoJuMaterial());
+				model.add(new SimoJuMaterial());
+				return;
+			}
+
+			if (Solver.getMaterial().equals(M_LEMAITRE_CHABOCHE)) {
+				model.add(new LemaitreChabocheMaterial());
+				model.add(new LemaitreChabocheMaterial());
 				return;
 			}
 
@@ -129,6 +154,45 @@ public class MaterialSelector {
 		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
 		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
 		((MazarsLemaitreMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setExponentialJu(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		((JuMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setExponentialSimoJu(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		((SimoJuMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
+
+	}
+
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setExponentialLemaitreChaboche(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(Material.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(Material.POISSON, dNu);
+		((LemaitreChabocheMaterial) model.getMaterialsList().get(i)).setDamageLaw(new DamageLawExponential(params[0], params[1], params[2]));
 
 	}
 
