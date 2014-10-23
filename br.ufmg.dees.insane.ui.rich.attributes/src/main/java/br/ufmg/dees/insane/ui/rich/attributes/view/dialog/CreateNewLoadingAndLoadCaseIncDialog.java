@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.commons.view.FourPanelsTableLLRR;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.Loading;
@@ -172,7 +173,7 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 					
 					ConstantFunction function = new ConstantFunction();
 					function.setAmplitude(1.0);
-					function.setLabel("Function");
+					function.setLabel("Function-" + function.getAmplitude());	//REVISÃO: "Function-" + function.getAmplitude()
 					
 					loadCase.setScalarFunction(function);
 					
@@ -217,6 +218,9 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 					intFrame.repaint();
 					
 					dispose();
+					
+			    	LoadCaseIncDialog dlg = new LoadCaseIncDialog((InternalInterfaceAttributes) intFrame);
+					dlg.setVisible(true);				
 				} 
 			}
 		});

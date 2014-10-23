@@ -60,6 +60,8 @@ public class InnerSolver extends Thread {
 	public void run() {
 
 		try {
+			pXML.init();
+			pXML.getModel().addObserver(pXML);
 			Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
 				a.assignInitialState();

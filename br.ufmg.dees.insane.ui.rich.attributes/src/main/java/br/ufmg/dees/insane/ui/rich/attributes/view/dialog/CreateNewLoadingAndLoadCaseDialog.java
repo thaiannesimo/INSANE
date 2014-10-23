@@ -172,7 +172,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					
 					ConstantFunction function = new ConstantFunction();
 					function.setAmplitude(1.0);
-					function.setLabel("Function");
+					function.setLabel("Function-" + function.getAmplitude());	//REVISÃO: "Function-" + function.getAmplitude()
 					
 					loadCase.setScalarFunction(function);
 					

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import java.io.File;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -33,10 +34,13 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
 /**
@@ -63,26 +67,38 @@ public class NewProcessorCommandJOGL implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());		
+		
+		String msg = intFrame.getCombinable().verifyDataConsistency(((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel());		
 
-		FemModel femModel = intFrame.getFemModel();
-
-		if (femModel != null) {
-
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+		if (msg.equals("")) {
+			BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
+			cmd.execute();
+			
 			NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
-
+			
 			if (dlg.isOk()) {
-				this.solver(femModel, dlg.getSolution(), dlg.getFemAssembler());
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+				
+				Model femModel = intFrame.getFemModel();
+				Solution solution = intFrame.getSolution();
+				
+				PersistenceAsXML persistence = new PersistenceAsXML();
+				persistence.setModel(femModel);
+				persistence.setSolution(solution);
+				persistence.init();
+				String path = this.intFrame.getPath();
+				String modelName = this.intFrame.getModelName();
+				persistence.setPath(path);
+				path += File.separator + modelName + ".xml";
+				persistence.fillFileFromModelInputData();
+				persistence.serializeTreeIntoXMLDocument(path);
+			
+				this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());					
 			}
-
 		} else {
-			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-			String msg = bundle.getString("dlgProcessor_msg6");
-			frame.getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-		}
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
+		}		
 	}
 
 	/**
@@ -99,8 +115,8 @@ public class NewProcessorCommandJOGL implements Command {
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);
 		pXML.setSolution(solution);
-		pXML.init();
-		pXML.getModel().addObserver(pXML);
+//		pXML.init();
+//		pXML.getModel().addObserver(pXML);
 		String path = this.intFrame.getPath();
 		String modelName = this.intFrame.getModelName();
 		pXML.setPath(path);
@@ -128,7 +144,7 @@ public class NewProcessorCommandJOGL implements Command {
 			@Override
 			public void run() {
 				long startTime = System.currentTimeMillis();
-				String str = "Start solve";
+				String str = "Start solve.";
 				console.getConsole().getTextArea().append(str + "\n\n");
 				while (s.isAlive()) {
 					try {
@@ -140,7 +156,7 @@ public class NewProcessorCommandJOGL implements Command {
 				long endTime = System.currentTimeMillis();
 				double dif = (endTime - startTime) / 1000.0;
 				console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
-				console.getConsole().getTextArea().append("\nEnd solve");
+				console.getConsole().getTextArea().append("\nEnd solve.");	
 				console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 			}
 		};
@@ -166,7 +182,7 @@ public class NewProcessorCommandJOGL implements Command {
 			// intFrame.updateMenuAndToolBarModel();
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	public void undo() {
 	}

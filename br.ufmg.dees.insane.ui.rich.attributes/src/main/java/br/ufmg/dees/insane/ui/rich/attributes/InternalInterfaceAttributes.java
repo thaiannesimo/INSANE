@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinea
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
+import br.ufmg.dees.insane.solution.Solution;
 
 /**
  * @author Samuel Silva Penna
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
 	private FemModel femModel;
+	private Solution solution;
 
 	/**
 	 * The default serial version ID.
@@ -123,4 +125,17 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 		return femModel;
 	}
 
+	/**
+	 * @param solution the solution to set
+	 */
+	public void setSolution(Solution solution) {
+		this.solution = solution;
+	}
+
+	/**
+	 * @return the solution
+	 */
+	public Solution getSolution() {
+		return solution;
+	}
 } // end of this class

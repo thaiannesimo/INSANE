@@ -205,10 +205,9 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				ArrayList<LoadCase> loadCases = combinable.getLoadCases();
 				for (int i = 0; i < loadCases.size(); i++) {
-					loadCases.get(i).setScalarFunction(new ConstantFunction());
-					loadCases.get(i).getScalarFunction().setLabel("ConstantFunction");
+					loadCases.get(i).setScalarFunction(new ConstantFunction());	
 					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
-					
+					loadCases.get(i).getScalarFunction().setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); //REVISÃO: "Function-" + loadCases.get(i).getScalarFunction().getAmplitude()
 				}
 				dispose();
 			}

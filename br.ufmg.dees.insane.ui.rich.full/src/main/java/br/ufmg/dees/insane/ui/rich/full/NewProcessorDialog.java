@@ -120,7 +120,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 355;
 		init();
-		this.setTitle("Processor");
+		this.setTitle("Parameters of solution");
 		this.setDimensionComponent(this, new Dimension(w, 455));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
@@ -376,6 +376,8 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 				solution = intFrame.getCombinable().getSolution();
 				solution.setAssembler(femAssembler);
 
+				intFrame.setSolution(solution);
+				
 				this.ok = true;
 				this.dispose();
 
