@@ -38,9 +38,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 
 /**
  * A command to join edges using a common vertex.
@@ -69,7 +69,7 @@ public class ListElementsCommand implements Command {
 	 * The execute method.<br>
 	 */
 	public void execute() {
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(controller.getDataStructure().getSummary());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(controller.getModel().getSummary());
 		new TextAreaDialog(intFrame.getOwner(), true, ((InsaneInterface) intFrame.getOwner()).getStatusBar().getTextArea().getTextArea());
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		da.setCursor();
@@ -171,8 +171,8 @@ public class ListElementsCommand implements Command {
 
 		if (v1 != null && v2 != null && vDelete != null) {
 			// getting the common faces
-			ArrayList<Face> f1 = controller.getDataStructure().getFacesWithTheEdge(e1);
-			ArrayList<Face> f2 = controller.getDataStructure().getFacesWithTheEdge(e2);
+			ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
+			ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
 			ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
 			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
@@ -196,13 +196,13 @@ public class ListElementsCommand implements Command {
 			}
 
 			// deleting the common vertex
-			RemoveVertex opKV = new RemoveVertex(controller.getDataStructure());
+			RemoveVertex opKV = new RemoveVertex(controller.getModel());
 			opKV.removeVertex(vDelete.getId());
 
 			// creating the new joined edge
-			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
+			ConstructEdge opME = new ConstructEdge(controller.getModel());
 			opME.addEdge(v1, v2);
-			Edge edge = controller.getDataStructure().getEdgesList().getLast();
+			Edge edge = controller.getModel().getEdgesList().getLast();
 
 			// recreating the faces (if they exist)
 			if (commonFacesList.size() != 0) {
@@ -227,10 +227,10 @@ public class ListElementsCommand implements Command {
 
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
+					heList = controller.getModel().getHalfEdgesToFace(eList);
+					ConstructFace opMF = new ConstructFace(controller.getModel());
 					opMF.addFace(heList);
-					controller.getDataStructure().getFacesList().getLast().setIndex(id);
+					controller.getModel().getFacesList().getLast().setIndex(id);
 
 				} // end of "for j"
 			}

@@ -154,7 +154,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.hasFaces = hasFaces;
@@ -1526,7 +1526,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vControl, null, curve);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			if (dataStructure.getFacesList().size() != 0) {
 				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
 					dataStructure.getFacesList().removeFirst();
@@ -1614,7 +1614,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		opMV.addVertex(vControl.getCoords());
 		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
 		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 	}
@@ -1629,7 +1629,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vControl);
 			opME.addEdge(vEnd, vControl);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
@@ -1649,7 +1649,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		if (dataStructure.verifyFaceHE(heList)) {
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFace(heList);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 		} else {

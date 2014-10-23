@@ -54,10 +54,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -106,7 +106,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 	public DivideEdgesDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
@@ -294,7 +294,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 							// getting the id of the edge
 							String idEdge = edge.getId();
-
+							
 							// removing the original edge
 							RemoveEdge opKE = new RemoveEdge(dataStructure);
 							opKE.removeEdge(idEdge);
@@ -306,7 +306,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 								opME.addEdge(vList.get(j), vList.get(j + 1));
 								newEdges.add(opME.getEdge());
 							}
-
+														
 							// recreating the old faces with the new edges
 							for (int j = 0; j < facesList.size(); j++) {
 

@@ -60,10 +60,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -129,7 +129,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.dataStructure = controller.getDataStructure();
+		this.dataStructure = controller.getModel();
 		this.edge = controller.getSelectedEdgesList().get(0);
 		this.vS = edge.getVStart();
 		this.vE = edge.getVEnd();

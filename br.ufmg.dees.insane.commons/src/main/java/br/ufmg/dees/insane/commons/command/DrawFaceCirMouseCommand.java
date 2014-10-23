@@ -73,7 +73,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFCMsg1"));
@@ -123,7 +123,7 @@ public class DrawFaceCirMouseCommand implements Command {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
@@ -142,7 +142,7 @@ public class DrawFaceCirMouseCommand implements Command {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			}
@@ -213,7 +213,7 @@ public class DrawFaceCirMouseCommand implements Command {
 		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addCircularFace(edge);
 
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 

@@ -106,7 +106,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		this.dataStructure = controller.getDataStructure();
+		this.dataStructure = controller.getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		vList = controller.getSelectedVerticesList();
 		initComponents();

@@ -98,7 +98,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 	public DrawVertexDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
@@ -246,7 +246,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 					if (dataStructure.getVerticesList().size() == 0) {
 						InitHEDS opMVFS = new InitHEDS(dataStructure);
 						opMVFS.addVertex(coords);
-						controller.setDataStructure(dataStructure);
+						controller.setModel(dataStructure);
 					} else {
 						if (dataStructure.getFacesList().size() != 0) {
 							if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -255,7 +255,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 						}
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(coords);
-						controller.setDataStructure(dataStructure);
+						controller.setModel(dataStructure);
 					}
 
 					fieldForX.setText("0.0");

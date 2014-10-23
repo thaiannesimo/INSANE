@@ -128,7 +128,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
@@ -601,7 +601,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
 			}
 		}
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 	}

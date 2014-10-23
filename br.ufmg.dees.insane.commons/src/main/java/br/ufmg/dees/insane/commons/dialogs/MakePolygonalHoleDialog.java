@@ -54,10 +54,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -116,7 +116,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -231,7 +231,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 				if (dataStructure.getVerticesList().size() == 0) {
 					InitHEDS opMVFS = new InitHEDS(dataStructure);
 					opMVFS.addVertex(coords);
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					if (dataStructure.getFacesList().size() != 0) {
 						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -242,7 +242,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 					if (dataStructure.verifyVertex(coords)) {
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(coords);
-						controller.setDataStructure(dataStructure);
+						controller.setModel(dataStructure);
 					} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
@@ -365,7 +365,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 				Edge edge = dataStructure.getEdgesList().getLast();
 				eList.add(edge);
 				
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -386,7 +386,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 				Edge edge = dataStructure.getEdgesList().getLast();
 				eList.add(edge);
 				
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 			}
@@ -410,7 +410,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 			CreateHole opKFMH = new CreateHole(dataStructure);
 			opKFMH.makeHole(faceOriginal, faceHole);
 
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			
 			controller.deSelectAll();
 			heList.clear();

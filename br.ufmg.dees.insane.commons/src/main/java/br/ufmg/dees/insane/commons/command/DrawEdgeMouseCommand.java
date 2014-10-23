@@ -67,7 +67,7 @@ public class DrawEdgeMouseCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg1"));
@@ -144,7 +144,7 @@ public class DrawEdgeMouseCommand implements Command {
 					v2 = dataStructure.getVerticesList().getLast();
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
@@ -162,7 +162,7 @@ public class DrawEdgeMouseCommand implements Command {
 					v2 = dataStructure.getVerticesList().getLast();
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			}
@@ -200,7 +200,7 @@ public class DrawEdgeMouseCommand implements Command {
 	private void makeEdge() {
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(v1, v2);
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 

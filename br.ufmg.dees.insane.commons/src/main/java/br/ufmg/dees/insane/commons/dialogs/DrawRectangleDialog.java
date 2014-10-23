@@ -131,7 +131,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
@@ -716,7 +716,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -732,7 +732,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -752,7 +752,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -768,7 +768,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -788,7 +788,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -804,7 +804,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				if (v == null) {
 					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
-					controller.setDataStructure(dataStructure);
+					controller.setModel(dataStructure);
 				} else {
 					vList.add(v);
 				}
@@ -817,7 +817,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		opME.addEdge(vList.get(1), vList.get(2));
 		opME.addEdge(vList.get(2), vList.get(3));
 		opME.addEdge(vList.get(3), vList.get(0));
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 	}
 
 	/**

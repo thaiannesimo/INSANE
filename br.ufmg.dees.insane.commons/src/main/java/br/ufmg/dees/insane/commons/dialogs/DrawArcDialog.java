@@ -165,7 +165,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
@@ -1781,7 +1781,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vEnd, vCenter, curve);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 
 			try {
 				if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -1876,7 +1876,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		opMV.addVertex(vCenter.getCoords());
 		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
 		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 
@@ -1894,7 +1894,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(vStart, vCenter);
 			opME.addEdge(vEnd, vCenter);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
@@ -1914,7 +1914,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		if (dataStructure.verifyFaceHE(heList)) {
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFace(heList);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 		}

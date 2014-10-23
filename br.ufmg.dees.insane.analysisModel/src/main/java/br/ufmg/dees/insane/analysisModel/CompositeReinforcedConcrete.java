@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
+
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;

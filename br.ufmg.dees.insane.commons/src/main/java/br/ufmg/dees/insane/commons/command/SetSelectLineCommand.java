@@ -93,7 +93,7 @@ public class SetSelectLineCommand implements Command {
 			poly.lineTo(shp[3].getX(), shp[3].getY());
 			poly.closePath();
 			
-			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
 			//DrawingAreaJOGL da = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 			//ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
 			

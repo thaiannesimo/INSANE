@@ -206,6 +206,9 @@ public abstract class ControllerJOGL {
 
 		// sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
+		if (limX < 1) {
+			limX = 1;
+		}	
 		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50 * limX;
 		double oX = 0.0;
@@ -388,14 +391,14 @@ public abstract class ControllerJOGL {
 	/**
 	 * @return the dataStructure
 	 */
-	public HalfEdgeDataStructure getDataStructure() {
+	public HalfEdgeDataStructure getModel() {
 		return dataStructure;
 	}
 
 	/**
 	 * @param dataStructure the dataStructure to set
 	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+	public void setModel(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 
 		Iterator<Composable> it = composers.iterator();
@@ -456,8 +459,8 @@ public abstract class ControllerJOGL {
 	public ArrayList<IPoint3d> getAllPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 
-		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
-			Edge edge = this.getDataStructure().getEdgesList().get(i);
+		for (int i = 0; i < this.getModel().getEdgesList().size(); i++) {
+			Edge edge = this.getModel().getEdgesList().get(i);
 
 			if (edge.getShapeCurve() != null) {
 				if (edge.getShapeCurve() instanceof Circle) {
@@ -499,9 +502,9 @@ public abstract class ControllerJOGL {
 					
 			}
 		
-		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+		for (int i = 0; i < this.getModel().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getModel().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());	
 			}
 		}
 					

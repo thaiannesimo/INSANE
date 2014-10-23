@@ -100,7 +100,7 @@ public class SetSelectWindowCommand implements Command {
 			poly.lineTo(shp[3].getX(), shp[3].getY());
 			poly.closePath();
 
-			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
 			System.out.println("SetSelectWindow  VerticesList.size(): " + ds.getVerticesList().size());
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();

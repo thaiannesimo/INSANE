@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -79,7 +79,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1"));
 	}
@@ -120,7 +120,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
@@ -137,7 +137,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 
 				ConstructVertex opMV = new ConstructVertex(dataStructure);
 				opMV.addVertex(point);
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			}
@@ -263,7 +263,7 @@ public class MakeCircularHoleMouseCommand implements Command {
 		CreateHole opKFME = new CreateHole(dataStructure);
 		opKFME.makeCircularHole(faceOriginal, edge);
 
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 

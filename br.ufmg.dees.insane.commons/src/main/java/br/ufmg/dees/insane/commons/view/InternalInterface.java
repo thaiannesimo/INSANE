@@ -43,6 +43,7 @@ import javax.swing.plaf.FontUIResource;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
@@ -208,6 +209,13 @@ public abstract class InternalInterface extends JInternalFrame implements  Actio
 		owner.repaint();
 	}
 
+	
+	/**
+	 * Returns the JMenus to be added to its owner.
+	 * @return The JMenus to be added to its owner
+	 */
+	public abstract HalfEdgeDataStructure getModel();
+	
 	/**
 	 * Returns the JMenus to be added to its owner.
 	 * @return The JMenus to be added to its owner

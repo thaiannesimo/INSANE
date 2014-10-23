@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -269,6 +270,29 @@ public abstract class Plane extends AnalysisModel {
 		r.setIdentity();
 		return r;
 	}
+	
+	/**
+	 * Returns the rotation matrix of an edge in a frame in the space.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The rotation matrix of an edge for the type of AnalysisModel.
+	 */
+	public IMatrix getEdgeRotationMatrix(IMatrix cN) {
+		//Calculating element length, cos and sin
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+		double l = point1.distance(point2);
+		double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
+		double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
+
+		//"Default" transformation matrix
+		IMatrix t = new IMatrix(3, 3);
+		t.setElement(0, 0, cos);
+		t.setElement(0, 1, sin);
+		t.setElement(1, 0, -sin);
+		t.setElement(1, 1, cos);
+		t.setElement(2, 2, 1.0);
+		return t;
+	}	
 
 	/** {@inheritDoc} */
 	@Override

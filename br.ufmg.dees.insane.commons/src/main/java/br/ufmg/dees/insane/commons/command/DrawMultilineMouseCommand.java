@@ -70,10 +70,12 @@ public class DrawMultilineMouseCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg1"));
+		clicks = 0;
+		da.removeAllCommands();
 	}
 
 	/**
@@ -136,7 +138,7 @@ public class DrawMultilineMouseCommand implements Command {
 					newP = dataStructure.getVerticesList().getLast();
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
@@ -155,7 +157,7 @@ public class DrawMultilineMouseCommand implements Command {
 					newP = dataStructure.getVerticesList().getLast();
 				}
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			}
@@ -221,7 +223,7 @@ public class DrawMultilineMouseCommand implements Command {
 				Edge edge = dataStructure.getEdgesList().getLast();
 				eList.add(edge);
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			} else {

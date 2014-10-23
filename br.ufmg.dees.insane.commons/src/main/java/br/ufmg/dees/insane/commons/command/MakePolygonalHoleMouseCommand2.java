@@ -58,7 +58,7 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.vList = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getVList();
 		this.faceOriginal = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getFaceOriginal();
 	}
@@ -80,7 +80,7 @@ public class MakePolygonalHoleMouseCommand2 implements Command {
 		CreateHole opKFMH = new CreateHole(dataStructure);
 		opKFMH.makeHoleByVertices(faceOriginal, vList);
 		
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 		

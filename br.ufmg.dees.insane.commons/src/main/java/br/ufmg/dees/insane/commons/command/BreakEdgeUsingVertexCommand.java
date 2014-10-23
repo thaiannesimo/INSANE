@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 
 /**
  * A command to break edges (at a selected vertex).
@@ -73,12 +73,12 @@ public class BreakEdgeUsingVertexCommand implements Command {
 
 		if (v && e) {
 			// creating the new edges
-			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
+			ConstructEdge opME = new ConstructEdge(controller.getModel());
 			opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
 			opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
 
 			// remove the old edge
-			RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
+			RemoveEdge opKE = new RemoveEdge(controller.getModel());
 			opKE.removeEdge(controller.getSelectedEdgesList().get(0).getId());
 
 			da.recompose();

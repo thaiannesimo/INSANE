@@ -139,7 +139,7 @@ public class InsaneInterface extends Interface {
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
 	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined Model");
-	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
+	private final CmdMenu toolLinearPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
 
@@ -276,6 +276,9 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setDesktopInterface() {
 
+		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
+		desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
+		
 		// Makes the Menu Bar
 		this.getJMenuBar().updateUI();
 		this.getJMenuBar().setBackground(Color.WHITE);
@@ -375,14 +378,14 @@ public class InsaneInterface extends Interface {
 		ico13.setBounds(650, 70, 50, 50);
 		this.getDesktop().add(ico13);
 
-		this.getToolLinearPlateModels().setBounds(705, 80, 90, 30);
-		this.getToolLinearPlateModels().setBackground(backColor);
-		this.getToolLinearPlateModels().setBorderPainted(false);
-		this.getToolLinearPlateModels().setFont(toolFont);
-		this.getToolLinearPlateModels().removeListeners();
-		this.getToolLinearPlateModels().addActionListener(this);
-		this.getToolLinearPlateModels().setEnabled(false);
-		this.getDesktop().add(this.getToolLinearPlateModels());
+		this.getToolLinearPaneModels().setBounds(705, 80, 90, 30);
+		this.getToolLinearPaneModels().setBackground(backColor);
+		this.getToolLinearPaneModels().setBorderPainted(false);
+		this.getToolLinearPaneModels().setFont(toolFont);
+		this.getToolLinearPaneModels().removeListeners();
+		this.getToolLinearPaneModels().addActionListener(this);
+		this.getToolLinearPaneModels().setEnabled(true);
+		this.getDesktop().add(this.getToolLinearPaneModels());
 
 		// Shells
 		ImageIcon img14 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
@@ -1406,8 +1409,8 @@ public class InsaneInterface extends Interface {
 	/**
 	 * @return the toolPlateModels
 	 */
-	public CmdMenu getToolLinearPlateModels() {
-		return toolLinearPlateModels;
+	public CmdMenu getToolLinearPaneModels() {
+		return toolLinearPlaneModels;
 	}
 
 	/**

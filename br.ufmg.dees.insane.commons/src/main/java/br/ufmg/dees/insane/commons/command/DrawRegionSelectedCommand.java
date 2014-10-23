@@ -68,7 +68,7 @@ public class DrawRegionSelectedCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
@@ -123,7 +123,7 @@ public class DrawRegionSelectedCommand implements Command {
 		if (verticesList.size() > 2) {
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFaceByVertices(verticesList);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
@@ -139,7 +139,7 @@ public class DrawRegionSelectedCommand implements Command {
 	private void createCircle(Edge edge) {
 		ConstructFace opMF = new ConstructFace(dataStructure);
 		opMF.addCircularFace(edge);
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 	}
@@ -160,7 +160,7 @@ public class DrawRegionSelectedCommand implements Command {
 
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFace(heList);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 			da.recompose();
 			da.display();
 

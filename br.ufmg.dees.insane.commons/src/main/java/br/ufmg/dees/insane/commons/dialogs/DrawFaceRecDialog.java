@@ -124,7 +124,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
@@ -555,7 +555,7 @@ public class DrawFaceRecDialog extends JDialog implements ActionListener {
 			// creates the edges and the rectangular face
 			ConstructFace opMF = new ConstructFace(dataStructure);
 			opMF.addFaceByVertices(vList);
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 		}
 	}
 

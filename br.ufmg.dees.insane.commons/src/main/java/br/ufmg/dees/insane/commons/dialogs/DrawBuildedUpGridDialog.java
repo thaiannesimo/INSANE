@@ -138,7 +138,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
@@ -156,7 +156,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
 		this.controller = ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		initComponents();
@@ -736,7 +736,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 				Edge edge = dataStructure.getEdgesList().getLast();
 				eList.add(edge);
 
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 			} else {
 				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
 				// "Ooops...", 2);

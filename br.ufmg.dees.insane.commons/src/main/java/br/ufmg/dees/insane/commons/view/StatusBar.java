@@ -315,8 +315,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.mesh.setSelected(true);
 			this.attb.setEnabled(true);
 			this.attb.setSelected(false);
-			this.proc.setEnabled(true);
-			this.proc.setSelected(true);
+			this.proc.setEnabled(false);	// REVISÃO: true --> false	
+			this.proc.setSelected(false);	// REVISÃO: true --> false
 			this.post.setEnabled(false);
 			this.post.setSelected(false);
 		} else if (module == InsaneConstants.MODULE_ATTRIBUTES) {
@@ -350,8 +350,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.attb.setSelected(false);
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
-			this.post.setEnabled(true);
-			this.post.setSelected(true);
+			this.post.setEnabled(false);	// REVISÃO: true --> false
+			this.post.setSelected(false);	// REVISÃO: true --> false
 		}
 
 	}

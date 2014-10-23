@@ -39,10 +39,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -86,31 +86,31 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			// getting the original edges and its faces (if they exist)
 			Edge edge1 = controller.getSelectedEdgesList().get(0);
 			Edge edge2 = controller.getSelectedEdgesList().get(1);
-			ArrayList<Face> facesListE1 = controller.getDataStructure().getFacesWithTheEdge(edge1);
-			ArrayList<Face> facesListE2 = controller.getDataStructure().getFacesWithTheEdge(edge2);
+			ArrayList<Face> facesListE1 = controller.getModel().getFacesWithTheEdge(edge1);
+			ArrayList<Face> facesListE2 = controller.getModel().getFacesWithTheEdge(edge2);
 
 			if (intersects(edge1, edge2)) {
 				// making the intersection point
 				IPoint3d p = getIntersection(edge1, edge2);
-				ConstructVertex opMV = new ConstructVertex(controller.getDataStructure());
+				ConstructVertex opMV = new ConstructVertex(controller.getModel());
 				opMV.addVertex(p);
-				Vertex vertex = controller.getDataStructure().getVerticesList().getLast();
-
+				Vertex vertex = controller.getModel().getVerticesList().getLast();
+								
 				// removing the original edges
-				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
+				RemoveEdge opKE = new RemoveEdge(controller.getModel());
 				opKE.removeEdge(edge1.getId());
 				opKE.removeEdge(edge2.getId());
 
 				// creating the new edges
-				ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
+				ConstructEdge opME = new ConstructEdge(controller.getModel());
 				opME.addEdge(edge1.getVStart(), vertex);
-				Edge e1 = controller.getDataStructure().getEdgesList().getLast();
+				Edge e1 = controller.getModel().getEdgesList().getLast();
 				opME.addEdge(vertex, edge1.getVEnd());
-				Edge e2 = controller.getDataStructure().getEdgesList().getLast();
+				Edge e2 = controller.getModel().getEdgesList().getLast();
 				opME.addEdge(edge2.getVStart(), vertex);
-				Edge e3 = controller.getDataStructure().getEdgesList().getLast();
+				Edge e3 = controller.getModel().getEdgesList().getLast();
 				opME.addEdge(vertex, edge2.getVEnd());
-				Edge e4 = controller.getDataStructure().getEdgesList().getLast();
+				Edge e4 = controller.getModel().getEdgesList().getLast();
 
 				// recreating the faces that use the broken edge 1 (if they exist)
 				for (int j = 0; j < facesListE1.size(); j++) {
@@ -121,9 +121,9 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					for (int k = 0; k < facesListE1.get(j).getLoopList().size(); k++) {
 						for (int l = 0; l < facesListE1.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
 							Edge edgeOld = facesListE1.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-							double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-							double edgeID = Double.parseDouble(edge1.getId().trim());
-							if (edgeOldID != edgeID) {
+							//double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
+							//double edgeID = Double.parseDouble(edge1.getId().trim());
+							if (!edgeOld.isSimilarTo(edge1)) {
 								eList.add(edgeOld);
 							}
 						}
@@ -135,10 +135,10 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
+					heList = controller.getModel().getHalfEdgesToFace(eList);
+					ConstructFace opMF = new ConstructFace(controller.getModel());
 					opMF.addFace(heList);
-					controller.getDataStructure().getFacesList().getLast().setIndex(id);
+					controller.getModel().getFacesList().getLast().setIndex(id);
 
 				} // end of "for j"
 
@@ -151,9 +151,9 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					for (int k = 0; k < facesListE2.get(j).getLoopList().size(); k++) {
 						for (int l = 0; l < facesListE2.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
 							Edge edgeOld = facesListE2.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-							double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-							double edgeID = Double.parseDouble(edge2.getId().trim());
-							if (edgeOldID != edgeID) {
+							//double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
+							//double edgeID = Double.parseDouble(edge2.getId().trim());
+							if (!edgeOld.isSimilarTo(edge2)) {
 								eList.add(edgeOld);
 							}
 						}
@@ -165,10 +165,10 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
+					heList = controller.getModel().getHalfEdgesToFace(eList);
+					ConstructFace opMF = new ConstructFace(controller.getModel());
 					opMF.addFace(heList);
-					controller.getDataStructure().getFacesList().getLast().setIndex(id);
+					controller.getModel().getFacesList().getLast().setIndex(id);
 
 				} // end of "for j"
 
@@ -205,7 +205,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	 */
 	public boolean intersects(Edge e1, Edge e2) {
 		boolean control = false;
-
+		
 		IPoint3d vS1 = e1.getVStart().getCoords();
 		IPoint3d vE1 = e1.getVEnd().getCoords();
 		IPoint3d vS2 = e2.getVStart().getCoords();
@@ -225,10 +225,13 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 		if (Math.abs(vec1.dot(vec2)) != (vec1.norm() * vec2.norm())) {
 			IPoint3d p = getIntersection(e1, e2);
+			
 			if (((p.getX() <= getMax(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) & p.getX() >= getMin(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) & ((p.getY() <= getMax(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY())) & p.getY() >= getMin(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY()))
 					& ((p.getZ() <= getMax(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ())) & p.getZ() >= getMin(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ()))) {
+				System.out.println("OK 2");
 				if (((p.getX() <= getMax(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) & p.getX() >= getMin(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) & ((p.getY() <= getMax(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY())) & p.getY() >= getMin(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY()))
 						& ((p.getZ() <= getMax(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ())) & p.getZ() >= getMin(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ()))) {
+
 					control = true;
 				}
 			}
@@ -342,7 +345,10 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 			x = (((vS1.getY() - vS2.getY()) * r4 * r1) - (vS1.getX() * r2 * r4) + (vS2.getX() * r5 * r1)) / (r5 * r1 - r2 * r4);
 			y = (vS1.getY() - (vS1.getX() * r2 / r1)) + (r2 / r1) * x;
-
+		}
+		
+		if (r1 == 0) {
+			y = vS2.getY();
 		}
 
 		IPoint3d point = new IPoint3d(x, y, z);

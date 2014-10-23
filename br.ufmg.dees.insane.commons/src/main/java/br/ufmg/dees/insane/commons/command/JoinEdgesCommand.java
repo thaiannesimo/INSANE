@@ -39,10 +39,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVertex;
 
 /**
  * A command to join edges using a common vertex.
@@ -199,8 +199,8 @@ public class JoinEdgesCommand implements Command {
 
 		if (v1 != null && v2 != null && vDelete != null) {
 			// getting the common faces
-			ArrayList<Face> f1 = controller.getDataStructure().getFacesWithTheEdge(e1);
-			ArrayList<Face> f2 = controller.getDataStructure().getFacesWithTheEdge(e2);
+			ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
+			ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
 			ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
 			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
@@ -224,19 +224,19 @@ public class JoinEdgesCommand implements Command {
 			}
 
 			// deleting the common vertex
-			RemoveVertex opKV = new RemoveVertex(controller.getDataStructure());
-			if (controller.getDataStructure().getEdgesByVertexId(vDelete.getId()).size() <= 2) {
+			RemoveVertex opKV = new RemoveVertex(controller.getModel());
+			if (controller.getModel().getEdgesByVertexId(vDelete.getId()).size() <= 2) {
 				opKV.removeVertex(vDelete.getId());
 			} else {
-				RemoveEdge opKE = new RemoveEdge(controller.getDataStructure());
+				RemoveEdge opKE = new RemoveEdge(controller.getModel());
 				opKE.removeEdge(e1.getId());
 				opKE.removeEdge(e2.getId());
 			}
 
 			// creating the new joined edge
-			ConstructEdge opME = new ConstructEdge(controller.getDataStructure());
+			ConstructEdge opME = new ConstructEdge(controller.getModel());
 			opME.addEdge(v1, v2);
-			Edge edge = controller.getDataStructure().getEdgesList().getLast();
+			Edge edge = controller.getModel().getEdgesList().getLast();
 
 			// recreating the faces (if they exist)
 			if (commonFacesList.size() != 0) {
@@ -261,10 +261,10 @@ public class JoinEdgesCommand implements Command {
 
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
-					ConstructFace opMF = new ConstructFace(controller.getDataStructure());
+					heList = controller.getModel().getHalfEdgesToFace(eList);
+					ConstructFace opMF = new ConstructFace(controller.getModel());
 					opMF.addFace(heList);
-					controller.getDataStructure().getFacesList().getLast().setIndex(id);
+					controller.getModel().getFacesList().getLast().setIndex(id);
 
 				} // end of "for j"
 			}

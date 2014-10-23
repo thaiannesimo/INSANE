@@ -130,7 +130,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
@@ -148,7 +148,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
 		this.controller = ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		initComponents();
@@ -649,7 +649,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 			if (dataStructure.verifyEdge(v1, v2)) {
 				ConstructEdge opME = new ConstructEdge(dataStructure);
 				opME.addEdge(v1, v2);
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				if (!owner) {
 					da.recompose();
 					da.display();

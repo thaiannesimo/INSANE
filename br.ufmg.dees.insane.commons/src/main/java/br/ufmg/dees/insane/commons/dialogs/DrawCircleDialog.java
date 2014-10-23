@@ -141,7 +141,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		if (hasFaces) {
@@ -1173,7 +1173,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 		ConstructEdge opME = new ConstructEdge(dataStructure);
 		opME.addEdge(vertex, vertex, vCenter, curve);
-		controller.setDataStructure(dataStructure);
+		controller.setModel(dataStructure);
 		da.recompose();
 		da.display();
 		ray = 0;
@@ -1216,7 +1216,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
 			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heList);
 
-			controller.setDataStructure(dataStructure);
+			controller.setModel(dataStructure);
 		}
 	}
 
