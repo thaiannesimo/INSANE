@@ -30,6 +30,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
@@ -41,6 +42,7 @@ public class MeshJOGLViewState extends ViewStateJOGL implements Serializable {
 
 	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
+	private FaceVisualizable faceVisualizable = new FaceVisualizable();
  
 	/**
 	 * Comment for <code>serialVersionUID</code>.
@@ -88,4 +90,18 @@ public class MeshJOGLViewState extends ViewStateJOGL implements Serializable {
 		this.edgeVisualizable = edgeVisualizable;
 	}
 	
+	/**
+	 * @return the faceVisualizable
+	 */
+	public FaceVisualizable getFaceVisualizable() {
+		return faceVisualizable;
+	}
+
+	/**
+	 * @param faceVisualizable the faceVisualizable to set
+	 */
+	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
+		this.faceVisualizable = faceVisualizable;
+	}	
+
 }

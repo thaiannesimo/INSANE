@@ -31,10 +31,6 @@ import javax.swing.event.InternalFrameListener;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 
 /**
  * @author Samuel Silva Penna
@@ -55,18 +51,18 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 	public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
 		InternalInterfaceGeoJOGL in = null;
 		
-		if (combinable instanceof FramedStaticLinearAnalysis) {
-			 in = new FramedStaticLinearInternalInterfaceGeoJOGL();
-		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-
-		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-		
-		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-
-		} else {
-			 in =  new FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
-			 //in =  new GeneralInternalInterfaceGeoJOGL();
-		}
+//		if (combinable instanceof FramedStaticLinearAnalysis) {
+//			 in = new FramedStaticLinearInternalInterfaceGeoJOGL();
+//		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+//
+//		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
+//		
+//		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
+//
+//		} else {
+//			 in =  new FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
+			 in =  new GeneralInternalInterfaceGeoJOGL();
+//		}
 		
 		return in;
 	}

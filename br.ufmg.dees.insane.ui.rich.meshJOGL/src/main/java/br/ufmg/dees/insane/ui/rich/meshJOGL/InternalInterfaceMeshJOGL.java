@@ -67,7 +67,8 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
 		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+			//in =  new InternalInterfaceUnidimensionalMesh();
+			in =  new InternalInterfacePlaneMesh();
 		} 
 		
 		return in;

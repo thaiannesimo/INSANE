@@ -43,6 +43,10 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
+import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -377,9 +381,9 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public ArrayList<IPoint3d> getPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+		for (int i = 0; i < this.getModel().getFacesList().size(); i++) {
 			//gets the first loop's points and adds them to the points list;
-			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i)).get(0);
 			pointsList.addAll(auxPoints);
 			
 		}
@@ -489,14 +493,14 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/**
 	 * @return the Data Structure
 	 */
-	public HalfEdgeDataStructure getDataStructure() {
+	public HalfEdgeDataStructure getModel() {
 		return dataStructure;
 	}
 
 	/**
 	 * @param dataStructure the Data Structure to set
 	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+	public void setModel(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 		
 		Iterator<Composable> it = this.getComposers().iterator();

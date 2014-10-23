@@ -102,7 +102,6 @@ public final class LoadXMLFileDialog extends JDialog {
 	private Combinable combinable;
 	private SetPathCommand setPath;
 
-
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
@@ -125,6 +124,7 @@ public final class LoadXMLFileDialog extends JDialog {
 		this.owner = parent;
 		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
+		setPath = new SetPathCommand(owner);
 		this.path = path;
 		this.name = modelName;
 		this.init();
@@ -141,7 +141,7 @@ public final class LoadXMLFileDialog extends JDialog {
 		setUpFormat();
 		this.setTitle("Load XML");
 		this.setSize(363, 200);
-		this.setVisible(true);
+//		this.setVisible(true);
 		this.setLocationRelativeTo(this.owner);
 
 		container = this.getContentPane();
@@ -321,7 +321,6 @@ public final class LoadXMLFileDialog extends JDialog {
 		});
 
 		container.add(mainPanel);
-
 	}
 
 	/**

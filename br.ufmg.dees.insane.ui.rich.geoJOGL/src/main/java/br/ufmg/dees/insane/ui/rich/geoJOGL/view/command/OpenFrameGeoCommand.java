@@ -120,7 +120,7 @@ public class OpenFrameGeoCommand implements Command {
 					intFrame.setPath(path);
 					intFrame.setModelName(modelName);
 					intFrame.validate();
-					((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+					((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 					//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 					intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 					parent.getOwner().addInternalFrame(intFrame);

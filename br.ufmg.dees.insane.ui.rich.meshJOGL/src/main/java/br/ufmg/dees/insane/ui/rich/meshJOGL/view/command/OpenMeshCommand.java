@@ -39,10 +39,11 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
+//import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
+
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -62,22 +63,31 @@ public class OpenMeshCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenMeshCommand(InternalInterfaceUnidimensionalMesh parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
-	}
+//	public OpenMeshCommand(InternalInterfaceUnidimensionalMesh parent) {
+//		this.parent = parent;
+//		fileChooser.setFileFilter(filter);
+//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
+//	}
 
 	
 	/**
 	 * @param parent parent interface.
 	 */
-	public OpenMeshCommand(InternalInterfaceFramedStaticLinearMesh parent) {
+//	public OpenMeshCommand(InternalInterfaceFramedStaticLinearMesh parent) {
+//		this.parent = parent;
+//		fileChooser.setFileFilter(filter);
+//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
+//	}
+
+	
+	/**
+	 * @param parent parent interface.
+	 */
+	public OpenMeshCommand(InternalInterfaceMeshJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
-	
 	
 	
 	/**
@@ -122,7 +132,7 @@ public class OpenMeshCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
@@ -137,7 +147,7 @@ public class OpenMeshCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());

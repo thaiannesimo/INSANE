@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.ModelMaterialListDialog;
+import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ModelMaterialListDialog;
 
 /**
  * This command is used to create a new material. 

@@ -36,11 +36,11 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

@@ -36,12 +36,12 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.drawJOGL.Draw;
+import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.Draw;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -177,6 +177,7 @@ public class VerticesComposer implements Composable {
 
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+			
 			}
 
 			if (this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -190,10 +191,9 @@ public class VerticesComposer implements Composable {
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId() + "" + "-" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 			}
-
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {

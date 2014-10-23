@@ -55,34 +55,35 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.
- * @author Débora Cordeiro
+ * @author Debora Cordeiro
  * @since 2009
  */
 public class ChooseCombinableDialog extends JDialog {
-		
+
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
 	private ResourceBundle bundle3;
-	
-	//lists
+
+	// lists
 	private JList<String> combinablesList;
-	
-	//scrollPanes
+
+	// scrollPanes
 	private JScrollPane combinablesListScrollPane;
-	
-	//panels
+
+	// panels
 	private JPanel combinablesPanel;
-			
-	//buttons 
+
+	// buttons
 	private JButton cancelButton;
 	private JButton okButton;
-			
+
 	private InternalInterface intFrame;
-	
+
 	private String[] combinablesLabelList;
 	private Combinable combinable;
 
@@ -96,21 +97,26 @@ public class ChooseCombinableDialog extends JDialog {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
-		
-		combinablesLabelList = new String[Combinable.getInstanciables().size()];
-		for (int i = 0; i < combinablesLabelList.length; i++) {
-			combinablesLabelList[i] = Combinable.getInstanciables().get(i);
-		}
-		
+
+		if (intFrame instanceof PlaneInternalInterfaceGeo) {
+			combinablesLabelList = new String[Combinable.getInstanciablesPlane().size()];
+			for (int i = 0; i < combinablesLabelList.length; i++) {
+				combinablesLabelList[i] = Combinable.getInstanciablesPlane().get(i);
+			}			
+		} else {
+			combinablesLabelList = new String[Combinable.getInstanciables().size()];
+			for (int i = 0; i < combinablesLabelList.length; i++) {
+				combinablesLabelList[i] = Combinable.getInstanciables().get(i);
+			}			
+		}	
+
 		initComponents();
 	}
 
 	/**
 	 * This method initializes the dialog. It's called by the constructor.
-	 * 
 	 */
 	private void initComponents() {
-				
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -126,14 +132,14 @@ public class ChooseCombinableDialog extends JDialog {
 
 		getContentPane().setLayout(null);
 
-		//combinablesPanel
+		// combinablesPanel
 		combinablesPanel = new JPanel();
 		combinablesPanel.setLayout(new GridLayout());
 		combinablesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		combinablesPanel.setBounds(25, 10, 350, 300);
 		getContentPane().add(combinablesPanel);
-		
-		//combinablesList
+
+		// combinablesList
 		combinablesList = new JList<String>(combinablesLabelList);
 		combinablesList.setBackground(new Color(0, 0, 0));
 		combinablesList.setForeground(new Color(0, 255, 0));
@@ -142,7 +148,7 @@ public class ChooseCombinableDialog extends JDialog {
 		combinablesList.setSelectionMode(1);
 		combinablesList.setSelectedIndex(0);
 		combinablesPanel.add(combinablesListScrollPane);
-				
+
 		// OK button
 		okButton = new JButton();
 		okButton.setText(bundle.getString("dlgCFMBtnOk"));
@@ -153,78 +159,83 @@ public class ChooseCombinableDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				if ((String) combinablesList.getSelectedValue() != null) {
 					combinable = Combinable.getInstance((String) combinablesList.getSelectedValue());
-				}								
-					if (combinable == null) {
-						JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"), bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
-					} else {						
-							// Makes the Internal Interface Mesh
-							InternalInterfaceMeshJOGL newIntFrame = InternalInterfaceMeshJOGL.createInstance(combinable);
-							
-							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
+				}
+				if (combinable == null) {
+					JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"), bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
+				} else {
+					// Makes the Internal Interface Mesh
+					InternalInterfaceMeshJOGL newIntFrame = InternalInterfaceMeshJOGL.createInstance(combinable);
+					newIntFrame.setCombinable(combinable);
+
+					((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 					((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 
 					String path = ((InsaneInternalInterface) intFrame).getPath();
 					String modelName = ((InsaneInternalInterface) intFrame).getModelName();
 					newIntFrame.setPath(path);
 					newIntFrame.setModelName(modelName);
-							
-							// Getting the geoViewState and setting the mesh visualizables
-							IViewJOGL geoView = ((IViewJOGL) intFrame.getView());
-							IViewJOGL meshView = ((IViewJOGL) newIntFrame.getView());
-							
-							ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
-							ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
-							
-							meshViewState.setBgcolor(geoViewState.getBgcolor());
-							meshViewState.setGridColor(geoViewState.getGridColor());
-							
-							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(geoView.getDrawingAreaJOGL().getBackground());
-							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
-							
-							// Copying the GeoDataStructure
-//						 	ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
-//							meshModel = parser.copyDataStructure(geoModel);
-//							
-//							intFrame.getOwner().addInternalFrame(newIntFrame);
-//							newIntFrame.setCombinable(combinable);
-//							// Setting the copy of GeoDataStructure to the MeshModel
-//							//meshModel.setDataStructure(copyDataStructure);
-//
-//							// Setting another attributes
-//							//meshModel.setIsModified(false);
-//							//meshModel.setHasAttributes(false);
-//							//int nMdl = ModelList.getMeshModelList().size() + 1; //
-//							
-//							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
-//							//meshModel.setPath(geoModel.getPath());
-//							//meshModel.setFileParent(geoModel.getFileParent());
-//							meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
-//							
-//							// Setting the mesh name and path to the frame
-//							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());
-//							//frame.setPath(geoModel.getFileParent());
-//									
-//							newIntFrame.setMeshModel(meshModel);
-//							newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
-//							newIntFrame.setName("v1");
-//							
-//							// setting the IViewJOGL and the ViewStateJOGL
-//							newIntFrame.setView(meshView);
-//							((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(meshViewState);
-//												
-//							((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-//							((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
-												
-							// Clear the undo list.
-							((InsaneInterface) intFrame.getOwner()).getUndoCmd().getUndoList().clear();
-							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().display();
-											
-						close();
-					}
+
+					// Getting the geoViewState and setting the mesh visualizables
+					IViewJOGL geoView = ((IViewJOGL) intFrame.getView());
+					IViewJOGL meshView = ((IViewJOGL) newIntFrame.getView());
+
+					ViewStateJOGL geoViewState = geoView.getViewStateJOGL();
+					ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
+
+					meshViewState.setBgcolor(geoViewState.getBgcolor());
+					meshViewState.setGridColor(geoViewState.getGridColor());
+
+					((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(geoView.getDrawingAreaJOGL().getBackground());
+					((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
+
+					// Copying the GeoDataStructure
+					// ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
+					// meshModel = parser.copyDataStructure(geoModel);
+
+					// Setting the copy of GeoDataStructure to the MeshModel
+					// meshModel.setDataStructure(copyDataStructure);
+
+					// Setting another attributes
+					// meshModel.setIsModified(false);
+					// meshModel.setHasAttributes(false);
+					// int nMdl = ModelList.getMeshModelList().size() + 1; //
+
+					// meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
+					// meshModel.setPath(geoModel.getPath());
+					// meshModel.setFileParent(geoModel.getFileParent());
+					// meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
+
+					// Setting the mesh name and path to the frame
+					// ((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());
+					// frame.setPath(geoModel.getFileParent());
+
+					newIntFrame.getView().getControllerJOGL().setModel(intFrame.getView().getControllerJOGL().getModel().clone());
+					// newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() +
+					// " - v1");
+					newIntFrame.setName("v1");
+
+					// setting the IViewJOGL and the ViewStateJOGL
+					newIntFrame.setView(meshView);
+					((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(meshViewState);
+
+					((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+					// ((InsaneInterface)
+					// intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1")
+					// + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
+
+					// Clear the undo list.
+					((InsaneInterface) intFrame.getOwner()).getUndoCmd().getUndoList().clear();
+					((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().display();
+
+					intFrame.getOwner().addInternalFrame(newIntFrame);
 					
+
+					close();
+				}
+
 			}
 		});
-	
+
 		// cancel button
 		cancelButton = new JButton();
 		cancelButton.setText(bundle.getString("dlgCFMBtnCancel"));
@@ -232,19 +243,15 @@ public class ChooseCombinableDialog extends JDialog {
 		getContentPane().add(cancelButton);
 		cancelButton.setBounds(220, 330, 80, 25);
 		cancelButton.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent event) {
-			
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Cancel");
 				((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
-			
 				close();
-				
 			}
 		});
-				
-	} //end of initComponents
-	
+
+	} // end of initComponents
+
 	/**
 	 * @return the combinable
 	 */
@@ -260,14 +267,14 @@ public class ChooseCombinableDialog extends JDialog {
 	}
 
 	/**
-	 * The method disposes this dialog. 
+	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
-			
+
 	}
 
-} 
+}
 
 /**
  * A class to specialize an abstract list.
@@ -379,5 +386,5 @@ class InnerListModel extends AbstractListModel<String> {
 	public void setStrings(String[] strings) {
 		this.strings = strings;
 	}
-	
+
 }

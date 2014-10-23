@@ -34,10 +34,10 @@ import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;

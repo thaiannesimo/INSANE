@@ -28,6 +28,16 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -134,5 +144,65 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	public IMatrix getPs(IMatrix e) {
 		return this.getPt();
 	}
+	
+	/** {@inheritDoc} */
+	@Override	
+	public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
+		HashMap<String, Double> materialValues = new HashMap<String, Double>();
+		if (am instanceof PlaneFrame) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof PlaneTruss) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof Beam) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof Grid) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.SHEAR_MODULUS, this.getMaterialValues(Material.SHEAR_MODULUS));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof SpaceFrame) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.SHEAR_MODULUS, this.getMaterialValues(Material.SHEAR_MODULUS));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		}  else if (am instanceof SpaceTruss) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof PlaneStress) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof PlaneStrain) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof Axisymmetric) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else {
+			materialValues = this.getMaterialValues();
+		}
+		return materialValues;
+	}	
 	
 }

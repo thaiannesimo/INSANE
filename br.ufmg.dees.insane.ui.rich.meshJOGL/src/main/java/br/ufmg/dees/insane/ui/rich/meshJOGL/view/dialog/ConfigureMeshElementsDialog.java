@@ -121,7 +121,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	public ConfigureMeshElementsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
@@ -389,7 +389,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				
 				// filling
 				
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 			}
@@ -466,7 +466,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				
 				// filling
 				
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 				close();
@@ -544,7 +544,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 				
 				// filling
 				
-				controller.setDataStructure(dataStructure);
+				controller.setModel(dataStructure);
 				da.recompose();
 				da.display();
 				close();

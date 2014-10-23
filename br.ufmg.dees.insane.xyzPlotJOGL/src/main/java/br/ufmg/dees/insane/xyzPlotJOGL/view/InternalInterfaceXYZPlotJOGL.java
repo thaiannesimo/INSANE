@@ -314,7 +314,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public PlotModel getModel() {
+	public PlotModel getPlotModel() {
 		return model;
 	}
 
@@ -584,10 +584,23 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getView().getDrawingAreaJOGL().display();
 	}
 
+
+	
 	@Override
 	public void setModel(HalfEdgeDataStructure model) {
 		// TODO Auto-generated method stub
 		
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
+	 * @return HEDS
+	 */
+	public HalfEdgeDataStructure getModel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
 
 }

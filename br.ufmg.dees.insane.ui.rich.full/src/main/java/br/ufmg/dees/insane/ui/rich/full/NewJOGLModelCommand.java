@@ -122,7 +122,7 @@ public class NewJOGLModelCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
 				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 

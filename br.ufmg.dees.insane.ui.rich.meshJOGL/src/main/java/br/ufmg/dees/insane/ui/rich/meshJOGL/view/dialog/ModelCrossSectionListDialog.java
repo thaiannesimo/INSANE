@@ -479,7 +479,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	@SuppressWarnings("deprecation")
 	private void removeDegeneration() {
-		LinkedList<Edge>  edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure().getEdgesList();
+		LinkedList<Edge>  edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getEdgesList();
 		if (listPanel.getSelectedValues().length != 0) {
 			String matName = degenerationsList.get(matIndex);
 

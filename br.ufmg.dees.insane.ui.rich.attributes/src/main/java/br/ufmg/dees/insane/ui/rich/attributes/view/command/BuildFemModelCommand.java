@@ -50,7 +50,7 @@ public class BuildFemModelCommand implements Command {
 	public void execute() {
 		intFrame.getBtnExportXMLFem().setEnabled(true);
 		intFrame.getItemExportFEM().setEnabled(true);
-		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure()));
+		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel()));		
 	}
 
 	/** Impossible to redo - Not implemented. */

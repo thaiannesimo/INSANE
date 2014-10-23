@@ -45,6 +45,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -238,12 +239,72 @@ public class InformationDialog extends JDialog {
 				 * "+iV.getKeys().get(k)+": "+iV.getValue((String)iV.getKeys().get(k))+"\n"; } }
 				 */
 			}
-
+			
 			textArea.setText(text);
 			scrollTextArea.setViewportView(textArea);
 			panel.setLayout(new BorderLayout(0, 0));
 			panel.add(scrollTextArea, BorderLayout.CENTER);
 			jTabbedPane.addTab("Element " + face.getId(), panel);
+			
+		}
+		if (obj instanceof Edge) {
+			Edge edge = (Edge) obj;
+			
+			textArea = new JTextArea();
+			textArea.setBackground(Color.black);
+			textArea.setForeground(Color.GREEN);
+			textArea.setCaretColor(Color.GREEN);
+			textArea.setSelectedTextColor(Color.YELLOW);
+			textArea.setSelectionColor(Color.LIGHT_GRAY);
+			textArea.setEditable(false);
+			scrollTextArea = new JScrollPane();
+			scrollTextArea.setAutoscrolls(true);
+
+			panel = new JPanel();
+
+			String text = "";
+			text += "  " + "Element: " + edge.getId() + "\n";
+			text += "\n";
+			text += "  " + "Incidence: \n";
+			text += "  " + "Nodes: ";
+
+			HalfEdge heL = edge.getLeftHalfEdge();
+			Vertex vL = heL.getVertex();
+			HalfEdge heR = edge.getRightHalfEdge();
+			Vertex vR = heR.getVertex();
+
+			text += vL.getId() + " " + vR.getId();
+			text += "\n\n";
+
+			text += "  " + "************************************\n";
+			text += "  " + "Node " + vL.getId() + "\n";
+			text += "  " + "Coords: ";
+			text += "X: " + vL.getCoords().getX() + "  ";
+			text += "Y: " + vL.getCoords().getY() + "  ";
+			text += "Z: " + vL.getCoords().getZ() + "  ";
+			text += "  " + "\n";
+			for (int k = 0; k < vL.getKeys().size(); k++) {
+				text += "  " + vL.getKeys().get(k) + ": "
+						+ vL.getValue(vL.getKeys().get(k)) + "\n";
+			}
+
+			text += "  " + "************************************\n";
+			text += "  " + "Node " + vR.getId() + "\n";
+			text += "  " + "Coords: ";
+			text += "X: " + vR.getCoords().getX() + "  ";
+			text += "Y: " + vR.getCoords().getY() + "  ";
+			text += "Z: " + vR.getCoords().getZ() + "  ";
+			text += "  " + "\n";
+			for (int k = 0; k < vR.getKeys().size(); k++) {
+				text += "  " + vR.getKeys().get(k) + ": "
+						+ vR.getValue(vR.getKeys().get(k)) + "\n";
+			}
+
+			textArea.setText(text);
+			scrollTextArea.setViewportView(textArea);
+			panel.setLayout(new BorderLayout(0, 0));
+			panel.add(scrollTextArea, BorderLayout.CENTER);
+			jTabbedPane.addTab("Element " + edge.getId(), panel);
 
 		}
 

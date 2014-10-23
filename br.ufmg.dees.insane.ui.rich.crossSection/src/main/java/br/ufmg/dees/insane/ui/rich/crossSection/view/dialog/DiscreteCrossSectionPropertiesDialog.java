@@ -123,7 +123,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	 */
 	private void initComponents() {
 
-	DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel(); 
+	DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDiscreteCrossSectionModel(); 
 	
 	HalfEdgeDataStructure data = model.getDiscreteDataStructure();	
 	

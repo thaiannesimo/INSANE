@@ -29,9 +29,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
 import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;

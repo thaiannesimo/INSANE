@@ -34,9 +34,9 @@ import java.util.ListIterator;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
@@ -146,23 +146,68 @@ public class EdgesComposer implements Composable {
 //				((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
 //				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
 //				((LineDraw) draw).setBlend(this.edgeVisualizable.isBlend());
+				
+				if ( view.getControllerJOGL().getSelectedEdgesList().contains(draw.getRepresents())) {
+					draw.setSelected(true);
+					draw.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
+					draw.setWidth(edgeVisualizable.getWidth());
+				} else {
+					draw.setColor(edgeVisualizable.getColor());
+					draw.setWidth(edgeVisualizable.getWidth());
+				}
 				draw.draw(gl.getGL());
 			}
 		}
 	}
 
 	/** {@inheritDoc} */
-
-	public void select(Point arg0) {
-		// TODO Auto-generated method stub
-
+	public void select(Point p) {
+		//if (edgeVisualizable.isSelectable()) {
+			for (int i = 0; i < edgesDraw.size(); i++) {
+				LineDraw draw = edgesDraw.get(i);
+				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
+				} else if(draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())){
+					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				}
+			} // end of "for"
+			this.view.getDrawingAreaJOGL().recompose();
+		//} // end of "if"
 	}
 
 	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		//if (edgeVisualizable.isSelectable()) {
 
+			for (int i = 0; i < edgesDraw.size(); i++) {
+				LineDraw draw = edgesDraw.get(i);
+
+				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				}
+			} // end of "for"
+			this.view.getDrawingAreaJOGL().recompose();
+		//} // end of "if"
+	}
+
+	/** {@inheritDoc} */
 	public void selectAll() {
-		// TODO Auto-generated method stub
+		//if (edgeVisualizable.isSelectable()) {
 
+			for (int i = 0; i < edgesDraw.size(); i++) {
+				LineDraw draw = edgesDraw.get(i);
+				if (!this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
+				}
+			} // end of "for"
+			this.view.getDrawingAreaJOGL().recompose();
+	//	} // end of "if"
 	}
 
 	/** {@inheritDoc} */
@@ -228,11 +273,6 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
 	}
 

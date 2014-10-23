@@ -36,10 +36,10 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.preDefinedModels.loadings.FEMLoadings;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.preDefinedModels.meshingfem.FemMesh;
+import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
-import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 

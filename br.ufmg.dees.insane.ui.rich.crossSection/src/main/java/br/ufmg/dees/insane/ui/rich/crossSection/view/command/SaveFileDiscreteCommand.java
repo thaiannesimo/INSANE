@@ -76,7 +76,7 @@ public class SaveFileDiscreteCommand implements Command {
 	 */
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceDiscreteCrossSection) {
-			if (((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel() != null) {
+			if (((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getDiscreteCrossSectionModel() != null) {
 				if (((InternalInterfaceDiscreteCrossSection) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
@@ -138,7 +138,7 @@ public class SaveFileDiscreteCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel();
+				DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getDiscreteCrossSectionModel();
 				DiscreteCrossSectionViewState viewState = ((DiscreteCrossSectionViewState) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getViewStateJOGL());
 				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState, parent.getCombinable());
 

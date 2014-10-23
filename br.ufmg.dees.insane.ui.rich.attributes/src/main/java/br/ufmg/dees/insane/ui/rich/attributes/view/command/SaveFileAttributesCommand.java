@@ -76,7 +76,7 @@ public class SaveFileAttributesCommand implements Command {
 	 */
 	public void execute() {
 		if (this.parent instanceof GeneralInternalInterfaceAttributes) {
-			if (((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+			if (((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getModel() != null) {
 				if (((GeneralInternalInterfaceAttributes) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
@@ -135,7 +135,7 @@ public class SaveFileAttributesCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getModel();
 				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
 				Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
 

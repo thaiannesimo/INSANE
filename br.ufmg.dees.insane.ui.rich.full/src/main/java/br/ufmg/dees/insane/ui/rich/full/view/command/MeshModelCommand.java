@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
 
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
  * @since 28 July 2009
  */
 
-public class NewMeshJOGLModelCommand implements Command {
+public class MeshModelCommand implements Command {
 
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
@@ -51,7 +52,7 @@ public class NewMeshJOGLModelCommand implements Command {
 	 * This constructor receives frame.
 	 * @param owner The owner InsaneInterface
 	 */
-	public NewMeshJOGLModelCommand(InsaneInterface owner) {
+	public MeshModelCommand(InsaneInterface owner) {
 		this.frame = owner;
 	}
 
@@ -67,6 +68,8 @@ public class NewMeshJOGLModelCommand implements Command {
 			this.makeMeshModel();
 		} else if (intFrame instanceof InternalInterfaceMeshJOGL) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+		} else if (intFrame instanceof PlaneInternalInterfaceGeo) {
+			this.makeMeshModel();
 		}
 	}
 

@@ -286,7 +286,7 @@ public class CrossSectionController extends ControllerJOGL {
 	 * @return the crossSection
 	 */
 	@Override
-	public HalfEdgeDataStructure getDataStructure() {
+	public HalfEdgeDataStructure getModel() {
 		return model.getDataStructure();
 	}
 
@@ -294,7 +294,7 @@ public class CrossSectionController extends ControllerJOGL {
 	 * @param dataStructure the data structure to set
 	 */
 	@Override
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+	public void setModel(HalfEdgeDataStructure dataStructure) {
 		this.model.setDataStructure(dataStructure);
 		
 		Iterator<Composable> it = this.getComposers().iterator();

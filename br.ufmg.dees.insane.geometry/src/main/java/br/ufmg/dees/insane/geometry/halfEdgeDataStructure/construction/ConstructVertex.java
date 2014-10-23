@@ -52,7 +52,12 @@ public class ConstructVertex {
 	 * @param p the vertex coords
 	 */
 	public void addVertex(IPoint3d p) {
-		this.vertex = new Vertex((dataStructure.getVerticesList().size() + 1) + "", p);
+		int lastVertexId = 0;
+		try {
+			lastVertexId = Integer.parseInt(this.dataStructure.getVerticesList().getLast().getId());
+			} catch (Exception e) {
+		}
+		this.vertex = new Vertex((lastVertexId + 1) + "", p);
 		this.dataStructure.getVerticesList().add(vertex);
 	}
 

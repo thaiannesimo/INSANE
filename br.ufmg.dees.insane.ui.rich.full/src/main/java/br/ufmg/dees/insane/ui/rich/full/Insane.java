@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessnodesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
@@ -71,8 +72,9 @@ public class Insane {
 		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
+		//frame.setDesktopInterface();
 		frame.validate();
-
+		
 		// Centers the window
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension frameSize = frame.getSize();
@@ -85,6 +87,9 @@ public class Insane {
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setExtendedState(InsaneInterface.MAXIMIZED_BOTH);
 		frame.setVisible(true);
+		
+//		NewStartMenuDialog dlg = new NewStartMenuDialog(frame);
+//		dlg.setVisible(true);
 	}
 
 	/**
@@ -107,7 +112,7 @@ public class Insane {
 		frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getItemOpenNonLinearAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
-		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
+		frame.getStatusBar().getMeshBtn().setCommand(new MeshModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
@@ -119,8 +124,9 @@ public class Insane {
 	 */
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
 		frame.getToolLinearFrameModels().setCommand(new OpenNewFrameGeoModelCommand(frame));
+//		frame.getToolLinearFrameModels().setCommand(new NewJOGLFrameModelCommand(frame));
 		frame.getToolLinarPlaneModels().setCommand(new OpenBuildUpCommand(frame, null));
-		frame.getToolLinearPlateModels().setCommand(null);
+		frame.getToolLinearPaneModels().setCommand(new OpenNewPlaneGeoModelCommand(frame));
 		frame.getToolLinearShellModels().setCommand(null);
 		frame.getToolLinearSolidModels().setCommand(null);
 

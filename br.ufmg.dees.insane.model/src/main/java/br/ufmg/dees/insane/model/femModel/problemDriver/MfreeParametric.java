@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
-import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.element.TriangularCell;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;

@@ -100,6 +100,16 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	 * Constructor default.
 	 */
 	public FramedDynamicModalSuperpositionAnalysis() {
+		
+	}
+	
+	/**
+	 * Constructs a Framed Dynamic Modal Superposition Analysis and assigns the chosen analysis model.
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 */
+	public FramedDynamicModalSuperpositionAnalysis(String analysisModelLabel) {
+		this.setAnalysisModel(analysisModelLabel);		
+		
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		super.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());

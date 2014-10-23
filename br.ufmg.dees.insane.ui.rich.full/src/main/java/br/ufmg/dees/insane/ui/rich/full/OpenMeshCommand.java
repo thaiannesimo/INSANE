@@ -111,7 +111,7 @@ public class OpenMeshCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				parent.addInternalFrame(intFrame);
@@ -129,7 +129,7 @@ public class OpenMeshCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());

@@ -127,16 +127,16 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			inputInfo.add(Chunk.NEWLINE);
 //			
 //			// Cross Sections
-//			Chunk inputCSs = new Chunk("Lista de Seções Transversais"); // 0 spaces
+//			Chunk inputCSs = new Chunk("Lista de SeÃ§Ãµes Transversais"); // 0 spaces
 //			inputCSs.setFont(super.getFont("bold"));
 //			inputInfo.add(inputCSs);
 //			
 //			PdfPTable tableCSs = new PdfPTable(6);
-//			tableCSs.addCell(getCell("Seção Transversal", true));
+//			tableCSs.addCell(getCell("Secao Transversal", true));
 //			tableCSs.addCell(getCell("Ix", true));
 //			tableCSs.addCell(getCell("Iy", true));
 //			tableCSs.addCell(getCell("Iz", true));
-//			tableCSs.addCell(getCell("Área", true));
+//			tableCSs.addCell(getCell("Ã�rea", true));
 //			tableCSs.addCell(getCell("Material", true));
 //			tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
 //			tableCSs.setWidthPercentage(6 * 16);
@@ -156,16 +156,16 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			inputInfo.add(Chunk.NEWLINE);
 //			
 //			// Nodal Coordinates and Angle
-//			Chunk inputNodes = new Chunk("Coordenadas Nodais e Ângulo Nodal"); // 0 spaces
+//			Chunk inputNodes = new Chunk("Coordenadas Nodais e Ã‚ngulo Nodal"); // 0 spaces
 //			inputNodes.setFont(super.getFont("bold"));
 //			inputInfo.add(inputNodes);
 //			
 //			PdfPTable tableNodes = new PdfPTable(5);
-//			tableNodes.addCell(getCell("Nó", true));
+//			tableNodes.addCell(getCell("NÃ³", true));
 //			tableNodes.addCell(getCell("X", true));
 //			tableNodes.addCell(getCell("Y", true));
 //			tableNodes.addCell(getCell("Z", true));
-//			tableNodes.addCell(getCell("Ângulo", true));
+//			tableNodes.addCell(getCell("Ã‚ngulo", true));
 //			tableNodes.setHorizontalAlignment(Element.ALIGN_LEFT);
 //			tableNodes.setWidthPercentage(5 * 16);
 //			tableNodes.setHeaderRows(1);
@@ -189,9 +189,9 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			
 //			PdfPTable tableElements = new PdfPTable(4);
 //			tableElements.addCell(getCell("Elemento", true));
-//			tableElements.addCell(getCell("Nó Inicial", true));
-//			tableElements.addCell(getCell("Nó Final", true));
-//			tableElements.addCell(getCell("Seção Transversal", true));
+//			tableElements.addCell(getCell("NÃ³ Inicial", true));
+//			tableElements.addCell(getCell("NÃ³ Final", true));
+//			tableElements.addCell(getCell("SeÃ§Ã£o Transversal", true));
 //			tableElements.setHorizontalAlignment(Element.ALIGN_LEFT);
 //			tableElements.setWidthPercentage(4 * 16);
 //			tableElements.setHeaderRows(1);
@@ -208,12 +208,12 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			inputInfo.add(Chunk.NEWLINE);
 //			
 //			// Releases
-//			Chunk inputReleases = new Chunk("Liberações nas Extremidades dos Elementos"); // 0 spaces
+//			Chunk inputReleases = new Chunk("LiberaÃ§Ãµes nas Extremidades dos Elementos"); // 0 spaces
 //			inputReleases.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tableReleases = new PdfPTable(7);
 //			tableReleases.addCell(getEmptyCell());
-//			tableReleases.addCell(getCell("Nó inicial", true, 6));
+//			tableReleases.addCell(getCell("NÃ³ inicial", true, 6));
 //			tableReleases.addCell(getCell("Elemento", true));
 //			tableReleases.addCell(getCell("Dx", true));
 //			tableReleases.addCell(getCell("Dy", true));
@@ -247,7 +247,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			
 //			PdfPTable tableReleases2 = new PdfPTable(7);
 //			tableReleases2.addCell(getEmptyCell());
-//			tableReleases2.addCell(getCell("Nó final", true, 6));
+//			tableReleases2.addCell(getCell("NÃ³ final", true, 6));
 //			tableReleases2.addCell(getCell("Elemento", true));
 //			tableReleases2.addCell(getCell("Dx", true));
 //			tableReleases2.addCell(getCell("Dy", true));
@@ -288,11 +288,11 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			}
 //			
 //			// Nodal Restraints
-//			Chunk inputRestraints = new Chunk("Restrições Nodais"); // 0 spaces
+//			Chunk inputRestraints = new Chunk("RestriÃ§Ãµes Nodais"); // 0 spaces
 //			inputRestraints.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tableRestraints = new PdfPTable(7);
-//			tableRestraints.addCell(getCell("Nó", true));
+//			tableRestraints.addCell(getCell("NÃ³", true));
 //			tableRestraints.addCell(getCell("Dx", true));
 //			tableRestraints.addCell(getCell("Dy", true));
 //			tableRestraints.addCell(getCell("Dz", true));
@@ -333,7 +333,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			inputSprings.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tableSprings = new PdfPTable(7);
-//			tableSprings.addCell(getCell("Nó", true));
+//			tableSprings.addCell(getCell("NÃ³", true));
 //			tableSprings.addCell(getCell("Dx", true));
 //			tableSprings.addCell(getCell("Dy", true));
 //			tableSprings.addCell(getCell("Dz", true));
@@ -374,7 +374,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			inputPreDisp.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tablePreDisp = new PdfPTable(7);
-//			tablePreDisp.addCell(getCell("Nó", true));
+//			tablePreDisp.addCell(getCell("NÃ³", true));
 //			tablePreDisp.addCell(getCell("Dx", true));
 //			tablePreDisp.addCell(getCell("Dy", true));
 //			tablePreDisp.addCell(getCell("Dz", true));
@@ -411,11 +411,11 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			}
 //			
 //			// Nodal Angles
-//			Chunk inputAngles = new Chunk("Ângulos Nodais"); // 0 spaces
+//			Chunk inputAngles = new Chunk("Ã‚ngulos Nodais"); // 0 spaces
 //			inputAngles.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tableAngles = new PdfPTable(4);
-//			tableAngles.addCell(getCell("Nó", true));
+//			tableAngles.addCell(getCell("NÃ³", true));
 //			tableAngles.addCell(getCell("X/x", true));
 //			tableAngles.addCell(getCell("Y/y", true));
 //			tableAngles.addCell(getCell("Z/z", true));
@@ -482,7 +482,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //				loadingsNodalLoads.setFont(super.getFont("bold"));
 //				
 //				PdfPTable tableNodalLoads = new PdfPTable(7);
-//				tableNodalLoads.addCell(getCell("Nó", true));
+//				tableNodalLoads.addCell(getCell("NÃ³", true));
 //				tableNodalLoads.addCell(getCell("Fx", true));
 //				tableNodalLoads.addCell(getCell("Fy", true));
 //				tableNodalLoads.addCell(getCell("Fz", true));
@@ -582,13 +582,13 @@ public class SpaceFrameStaticLinearReport extends Report {
 //				}
 //				
 //				// Element Distributed Loads
-//				Chunk loadingsDistributedLoads = new Chunk("Cargas Distribuídas nos Elementos"); // 0 spaces
+//				Chunk loadingsDistributedLoads = new Chunk("Cargas DistribuÃ­das nos Elementos"); // 0 spaces
 //				loadingsDistributedLoads.setFont(super.getFont("bold"));
 //				
 //				PdfPTable tableDistributedLoads = new PdfPTable(8);
 //				tableDistributedLoads.addCell(getEmptyCell());
 //				tableDistributedLoads.addCell(getEmptyCell());
-//				tableDistributedLoads.addCell(getCell("Força em A", true, 6));
+//				tableDistributedLoads.addCell(getCell("ForÃ§a em A", true, 6));
 //				tableDistributedLoads.addCell(getCell("Elemento", true));
 //				tableDistributedLoads.addCell(getCell("A", true));
 //				tableDistributedLoads.addCell(getCell("Fx", true));
@@ -636,7 +636,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //				PdfPTable tableDistributedLoads2 = new PdfPTable(8);
 //				tableDistributedLoads2.addCell(getEmptyCell());
 //				tableDistributedLoads2.addCell(getEmptyCell());
-//				tableDistributedLoads2.addCell(getCell("Força em B", true, 6));
+//				tableDistributedLoads2.addCell(getCell("ForÃ§a em B", true, 6));
 //				tableDistributedLoads2.addCell(getCell("Elemento", true));
 //				tableDistributedLoads2.addCell(getCell("B", true));
 //				tableDistributedLoads2.addCell(getCell("Fx", true));
@@ -725,12 +725,12 @@ public class SpaceFrameStaticLinearReport extends Report {
 //				}
 //				
 //				// Pre-Strains
-//				Chunk loadingsPreStrainsLoads = new Chunk("Esforços Prévios nos Elementos"); // 0 spaces
+//				Chunk loadingsPreStrainsLoads = new Chunk("EsforÃ§os PrÃ©vios nos Elementos"); // 0 spaces
 //				loadingsPreStrainsLoads.setFont(super.getFont("bold"));
 //				
 //				PdfPTable tablePreStrainsLoads = new PdfPTable(7);
 //				tablePreStrainsLoads.addCell(getEmptyCell());
-//				tablePreStrainsLoads.addCell(getCell("Nó inicial", true, 6));
+//				tablePreStrainsLoads.addCell(getCell("NÃ³ inicial", true, 6));
 //				tablePreStrainsLoads.addCell(getCell("Elemento", true));
 //				tablePreStrainsLoads.addCell(getCell("Fx", true));
 //				tablePreStrainsLoads.addCell(getCell("Fy", true));
@@ -764,7 +764,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //
 //				PdfPTable tablePreStrainsLoads2 = new PdfPTable(7);
 //				tablePreStrainsLoads2.addCell(getEmptyCell());
-//				tablePreStrainsLoads2.addCell(getCell("Nó final", true, 6));
+//				tablePreStrainsLoads2.addCell(getCell("NÃ³ final", true, 6));
 //				tablePreStrainsLoads2.addCell(getCell("Elemento", true));
 //				tablePreStrainsLoads2.addCell(getCell("Fx", true));
 //				tablePreStrainsLoads2.addCell(getCell("Fy", true));
@@ -810,7 +810,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //				
 //				PdfPTable tableInitialEqLoads = new PdfPTable(7);
 //				tableInitialEqLoads.addCell(getEmptyCell());
-//				tableInitialEqLoads.addCell(getCell("Nó inicial", true, 6));
+//				tableInitialEqLoads.addCell(getCell("NÃ³ inicial", true, 6));
 //				tableInitialEqLoads.addCell(getCell("Elemento", true));
 //				tableInitialEqLoads.addCell(getCell("Fx", true));
 //				tableInitialEqLoads.addCell(getCell("Fy", true));
@@ -844,7 +844,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //
 //				PdfPTable tableInitialEqLoads2 = new PdfPTable(7);
 //				tableInitialEqLoads2.addCell(getEmptyCell());
-//				tableInitialEqLoads2.addCell(getCell("Nó final", true, 6));
+//				tableInitialEqLoads2.addCell(getCell("NÃ³ final", true, 6));
 //				tableInitialEqLoads2.addCell(getCell("Elemento", true));
 //				tableInitialEqLoads2.addCell(getCell("Fx", true));
 //				tableInitialEqLoads2.addCell(getCell("Fy", true));
@@ -906,7 +906,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			// Output Data info
 //			Phrase outputInfo = new Phrase();
 //			
-//			Chunk outputTitle = new Chunk("Dados de Saída"); // 0 spaces
+//			Chunk outputTitle = new Chunk("Dados de SaÃ­da"); // 0 spaces
 //			outputTitle.setFont(new Font(FontFamily.HELVETICA, 15.0f, Font.BOLD));
 //			outputInfo.add(outputTitle);
 //			
@@ -919,7 +919,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			outputInfo.add(outputDisplacements);
 //			
 //			PdfPTable tableDisp = new PdfPTable(7);
-//			tableDisp.addCell(getCell("Nó", true));
+//			tableDisp.addCell(getCell("NÃ³", true));
 //			tableDisp.addCell(getCell("Dx", true));
 //			tableDisp.addCell(getCell("Dy", true));
 //			tableDisp.addCell(getCell("Dz", true));
@@ -944,11 +944,11 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			outputInfo.add(Chunk.NEWLINE);
 //			
 //			// Actions on the Supports
-//			Chunk outputActions = new Chunk("Reações nos Apoios Inelásticos"); // 0 spaces
+//			Chunk outputActions = new Chunk("ReaÃ§Ãµes nos Apoios InelÃ¡sticos"); // 0 spaces
 //			outputActions.setFont(super.getFont("bold"));
 //			
 //			PdfPTable tableActions = new PdfPTable(7);
-//			tableActions.addCell(getCell("Nó", true));
+//			tableActions.addCell(getCell("NÃ³", true));
 //			tableActions.addCell(getCell("Fx", true));
 //			tableActions.addCell(getCell("Fy", true));
 //			tableActions.addCell(getCell("Fz", true));
@@ -985,13 +985,13 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			}
 //			
 //			// Actions on the Element's Extremities
-//			Chunk outputActionsElements = new Chunk("Ações nas Extremidades dos Elementos"); // 0 spaces
+//			Chunk outputActionsElements = new Chunk("AÃ§Ãµes nas Extremidades dos Elementos"); // 0 spaces
 //			outputActionsElements.setFont(super.getFont("bold"));
 //			outputInfo.add(outputActionsElements);
 //			
 //			PdfPTable tableActionsElements = new PdfPTable(7);
 //			tableActionsElements.addCell(getEmptyCell());
-//			tableActionsElements.addCell(getCell("Nó Inicial", true, 6));
+//			tableActionsElements.addCell(getCell("NÃ³ Inicial", true, 6));
 //			tableActionsElements.addCell(getCell("Elemento", true));
 //			tableActionsElements.addCell(getCell("Fx", true));
 //			tableActionsElements.addCell(getCell("Fy", true));
@@ -1017,7 +1017,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //			
 //			PdfPTable tableActionsElements2 = new PdfPTable(7);
 //			tableActionsElements2.addCell(getEmptyCell());
-//			tableActionsElements2.addCell(getCell("Nó Final", true, 6));
+//			tableActionsElements2.addCell(getCell("NÃ³ Final", true, 6));
 //			tableActionsElements2.addCell(getCell("Elemento", true));
 //			tableActionsElements2.addCell(getCell("Fx", true));
 //			tableActionsElements2.addCell(getCell("Fy", true));
@@ -1098,7 +1098,7 @@ public class SpaceFrameStaticLinearReport extends Report {
 //					line.closePathStroke();
 //				}
 //				
-//				String text = "Página " + i + " de " + reader.getNumberOfPages();
+//				String text = "PÃ¡gina " + i + " de " + reader.getNumberOfPages();
 //				float textBase = document.bottom() - 20;
 //				float textSize = baseFont.getWidthPoint(text, 12);
 //				

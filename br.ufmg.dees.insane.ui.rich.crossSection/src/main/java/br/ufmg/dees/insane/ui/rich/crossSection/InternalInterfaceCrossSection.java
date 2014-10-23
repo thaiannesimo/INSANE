@@ -1963,5 +1963,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		// TODO Auto-generated method stub
 		
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
+	 * @return HEDS
+	 */
+	public HalfEdgeDataStructure getModel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 } // end of this class

@@ -61,11 +61,11 @@ public class CloseFrameGeoCommand implements Command {
 			saveFile.execute();
 			this.parent.setVisible(false);
 			this.parent.dispose();
-			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getDataStructure().getId());
+			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getModel().getId());
 		} else if (result == JOptionPane.NO_OPTION) {
 			this.parent.setVisible(false);
 			this.parent.dispose();
-			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getDataStructure().getId());
+			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getModel().getId());
 		}
 	}
 

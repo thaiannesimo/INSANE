@@ -107,7 +107,7 @@ public class OpenGeoCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				parent.addInternalFrame(intFrame);
 				parent.getItemSave().setVisible(true);
@@ -123,7 +123,7 @@ public class OpenGeoCommand implements Command {
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setTitle(dataStructure.getId());
 				parent.addInternalFrame(intFrame);

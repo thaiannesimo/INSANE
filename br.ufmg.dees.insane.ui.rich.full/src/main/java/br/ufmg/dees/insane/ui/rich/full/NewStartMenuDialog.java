@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.xyzPlotJOGL.view.command.LoadXYZPlotCommand;
  *
  */
 public class NewStartMenuDialog extends JFrame {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	// INSANE tools
@@ -63,11 +63,11 @@ public class NewStartMenuDialog extends JFrame {
 	private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
 	private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
 	private final CmdMenu toolXYZPlot = new CmdMenu("XYZPlot");
-	
+
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
-	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Predefined Models");
-	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
+	private final CmdMenu toolLinarPreDefModels = new CmdMenu("Predefined Models");
+	private final CmdMenu toolLinearPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
 
@@ -92,7 +92,6 @@ public class NewStartMenuDialog extends JFrame {
 	private ResourceBundle bundle;
 	private JPanel panel;
 
-
 	/**
 	 * The default constructor.
 	 * @param frame the InsaneInterface.
@@ -103,14 +102,10 @@ public class NewStartMenuDialog extends JFrame {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		initComponents();
 	}
-	
-    /** Initializes the components of the dialog. */
-    public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+
+	/** Initializes the components of the dialog. */
+	public void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(770, 540);
@@ -118,20 +113,20 @@ public class NewStartMenuDialog extends JFrame {
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
-		
+
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgNSMDTitle"));
 		this.setLocationRelativeTo(this.frame);
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-		
+
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
 		panel.setBounds(15, 5, 740, 490);
 		getContentPane().add(panel);
-		
+
 		// Static Linear Analysis of:
 		JLabel title1 = new JLabel("Static Linear Analysis of:");
 		title1.setBounds(5, 5, 200, 20);
@@ -148,7 +143,7 @@ public class NewStartMenuDialog extends JFrame {
 		ico11.setIcon(img11);
 		ico11.setBounds(5, 25, 50, 50);
 		this.panel.add(ico11);
-		
+
 		this.getToolLinearFrameModels().setBounds(60, 25, 90, 30);
 		this.getToolLinearFrameModels().setBackground(backColor);
 		this.getToolLinearFrameModels().setBorderPainted(false);
@@ -169,30 +164,31 @@ public class NewStartMenuDialog extends JFrame {
 		ico12.setBounds(155, 25, 50, 50);
 		this.getPanel().add(ico12);
 
-		this.getToolLinearPlaneModels().setBounds(210, 25, 90, 30);
-		this.getToolLinearPlaneModels().setBackground(backColor);
-		this.getToolLinearPlaneModels().setBorderPainted(false);
-		this.getToolLinarPlaneModels().setFont(toolFont);
-		this.getToolLinearPlaneModels().removeListeners();
-		this.getToolLinearPlaneModels().addActionListener(frame);
-		this.getToolLinearPlaneModels().setCommand(new OpenBuildUpCommand(frame, this));
-		this.getPanel().add(this.getToolLinearPlaneModels());
+		this.getToolLinearPreDefModels().setBounds(210, 25, 90, 30);
+		this.getToolLinearPreDefModels().setBackground(backColor);
+		this.getToolLinearPreDefModels().setBorderPainted(false);
+		this.getToolLinearPreDefModels().setFont(toolFont);
+		this.getToolLinearPreDefModels().removeListeners();
+		this.getToolLinearPreDefModels().addActionListener(frame);
+		this.getToolLinearPreDefModels().setCommand(new OpenBuildUpCommand(frame, this));
+		this.getPanel().add(this.getToolLinearPreDefModels());
 
-		// Plates
+		// Planes
 		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico13 = new JLabel();
 		ico13.setIcon(img13);
 		ico13.setBounds(305, 25, 50, 50);
 		this.getPanel().add(ico13);
 
-		this.getToolLinearPlateModels().setBounds(360, 25, 90, 30);
-		this.getToolLinearPlateModels().setBackground(backColor);
-		this.getToolLinearPlateModels().setBorderPainted(false);
-		this.getToolLinearPlateModels().setFont(toolFont);
-		this.getToolLinearPlateModels().removeListeners();
-		this.getToolLinearPlateModels().addActionListener(frame);
-		this.getToolLinearPlateModels().setEnabled(false);
-		this.getPanel().add(this.getToolLinearPlateModels());
+		this.getToolLinearPlaneModels().setBounds(360, 25, 90, 30);
+		this.getToolLinearPlaneModels().setBackground(backColor);
+		this.getToolLinearPlaneModels().setBorderPainted(false);
+		this.getToolLinearPlaneModels().setFont(toolFont);
+		this.getToolLinearPlaneModels().removeListeners();
+		this.getToolLinearPlaneModels().addActionListener(frame);
+		this.getToolLinearPlaneModels().setEnabled(true);
+		this.getToolLinearPlaneModels().setCommand(new OpenNewPlaneGeoModelCommand(frame));
+		this.getPanel().add(this.getToolLinearPlaneModels());
 
 		// Shells
 		ImageIcon img14 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
@@ -573,9 +569,8 @@ public class NewStartMenuDialog extends JFrame {
 		this.getToolXYZPlot().setEnabled(true);
 		this.getToolXYZPlot().setCommand(new LoadXYZPlotCommand(frame));
 		this.getPanel().add(this.getToolXYZPlot());
-		
-    }
- 
+
+	}
 
 	/**
 	 * @return container.
@@ -594,8 +589,8 @@ public class NewStartMenuDialog extends JFrame {
 	/**
 	 * @return the toolPlaneModels
 	 */
-	public CmdMenu getToolLinearPlaneModels() {
-		return toolLinarPlaneModels;
+	public CmdMenu getToolLinearPreDefModels() {
+		return toolLinarPreDefModels;
 	}
 
 	/**
@@ -615,8 +610,8 @@ public class NewStartMenuDialog extends JFrame {
 	/**
 	 * @return the toolPlateModels
 	 */
-	public CmdMenu getToolLinearPlateModels() {
-		return toolLinearPlateModels;
+	public CmdMenu getToolLinearPlaneModels() {
+		return toolLinearPlaneModels;
 	}
 
 	/**
@@ -658,7 +653,7 @@ public class NewStartMenuDialog extends JFrame {
 	 * @return the toolLinarPlaneModels
 	 */
 	public CmdMenu getToolLinarPlaneModels() {
-		return toolLinarPlaneModels;
+		return toolLinarPreDefModels;
 	}
 
 	/**

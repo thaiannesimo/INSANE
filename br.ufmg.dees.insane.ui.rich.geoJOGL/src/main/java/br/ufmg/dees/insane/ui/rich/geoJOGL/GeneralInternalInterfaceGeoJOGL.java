@@ -574,7 +574,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	 * @return model.
 	 */
 	public HalfEdgeDataStructure getModel() {
-		return ((IViewJOGL) this.getView()).getControllerJOGL().getDataStructure();
+		return ((IViewJOGL) this.getView()).getControllerJOGL().getModel();
 	}
 
 	/** {@inheritDoc} */

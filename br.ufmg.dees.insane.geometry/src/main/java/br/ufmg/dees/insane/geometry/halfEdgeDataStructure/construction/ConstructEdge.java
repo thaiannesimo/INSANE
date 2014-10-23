@@ -55,7 +55,12 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2) {
 		this.edge = new Edge(v1, v2);
-		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
+		int lastEdgeId = 0;
+		try {
+			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+		} catch (Exception e) {
+		}
+		this.edge.setId((lastEdgeId + 1) + "");
 		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
 		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 		this.dataStructure.getEdgesList().add(edge);
@@ -69,7 +74,11 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
+		int lastEdgeId = 0;
+		try {
+			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+		} catch (Exception e) {
+		}		this.edge.setId((lastEdgeId + 1) + "");
 		edge.setShapeCurve(curve);
 		this.dataStructure.getEdgesList().add(edge);
 	}
@@ -83,7 +92,11 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
+		int lastEdgeId = 0;
+		try {
+			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+		} catch (Exception e) {
+		}		this.edge.setId((lastEdgeId + 1) + "");
 		this.edge.setCenter(center);
 		edge.setShapeCurve(curve);
 		this.dataStructure.getEdgesList().add(edge);
@@ -99,7 +112,11 @@ public class ConstructEdge {
 	 */
 	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
 		this.edge = new Edge(v1, v2);
-		this.edge.setId((this.dataStructure.getEdgesList().size() + 1) + "");
+		int lastEdgeId = 0;
+		try {
+			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+		} catch (Exception e) {
+		}		this.edge.setId((lastEdgeId + 1) + "");
 		this.edge.setControl1(control1);
 		this.edge.setControl2(control2);
 		edge.setShapeCurve(curve);

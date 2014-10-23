@@ -107,7 +107,7 @@ public class AddSequencesCommand implements Command {
 		setPath.execute();
 		
 		if (parent.getModel() != null) {
-			ArrayList<ISequence> currentSeqList = parent.getModel().getSequencesList();
+			ArrayList<ISequence> currentSeqList = parent.getPlotModel().getSequencesList();
 
 			FileSave file = (FileSave) objAux;
 			ArrayList<ISequence> seqList = file.getModel().getSequencesList();
@@ -115,7 +115,7 @@ public class AddSequencesCommand implements Command {
 				currentSeqList.add(seqList.get(i));
 			}
 			
-			parent.getModel().setSequencesList(currentSeqList);
+			parent.getPlotModel().setSequencesList(currentSeqList);
 			
 			parent.setModel((parent).getModel());
 			

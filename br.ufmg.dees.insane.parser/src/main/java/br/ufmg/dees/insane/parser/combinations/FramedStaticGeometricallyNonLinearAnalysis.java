@@ -93,11 +93,21 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
 	 */
 	private static final long serialVersionUID = 1L;
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
-
+	
 	/**
 	 * Constructor default.
 	 */
 	public FramedStaticGeometricallyNonLinearAnalysis() {
+		
+	}
+	
+	/**
+	 * Constructs a Framed Static Geometrically Non Linear Analysis and assigns the chosen analysis model.
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 */
+	public FramedStaticGeometricallyNonLinearAnalysis(String analysisModelLabel) {
+		this.setAnalysisModel(analysisModelLabel);		
+		
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		super.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());

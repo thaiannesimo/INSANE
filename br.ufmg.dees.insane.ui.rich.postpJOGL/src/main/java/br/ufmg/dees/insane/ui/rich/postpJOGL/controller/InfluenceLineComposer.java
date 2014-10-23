@@ -39,13 +39,13 @@ import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.drawJOGL.DiagramDraw;
+import br.ufmg.dees.insane.commons.drawJOGL.Draw;
+import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.commons.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.DiagramDraw;
-import br.ufmg.dees.insane.drawJOGL.Draw;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;

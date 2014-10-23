@@ -298,5 +298,19 @@ public class Edge implements Serializable, Comparable<Edge> {
 		}
 		return 1;
 	}
-
+	
+	// Mudanca do original.
+	/**
+	 * A method to analyze if two edges are similar.
+	 * 
+	 * @param edge
+	 *            The edge to be compared to this.
+	 * @return true if both edges have the same vertices. False otherwise.
+	 */
+	public boolean isSimilarTo(Edge edge) {
+		return (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd()
+				.isTheSame(edge.getVEnd()))
+				|| (this.getVStart().isTheSame(edge.getVEnd()) && this
+						.getVEnd().isTheSame(edge.getVStart()));
+	}
 }

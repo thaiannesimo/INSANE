@@ -68,7 +68,7 @@ public class GenerateReportCommand implements Command {
 	 */
 	public void execute() {
 		String path = "";
-		dataStructure = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getDataStructure();
+		dataStructure = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getModel();
 		if (intFrame instanceof GeneralInternalInterfacePostpJOGL) {
 			if (dataStructure != null) {
 				validFile = false;
@@ -131,7 +131,8 @@ public class GenerateReportCommand implements Command {
 		File file = fileChooser.getSelectedFile();
 		try {
 			report.create();
-			File tempFile = new File(path.split(path.split("/")[path.split("/").length - 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length - 1].split(".pdf")[0] + "-temp.pdf");
+			//File tempFile = new File(path.split(path.split("/")[path.split("/").length - 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length - 1].split(".pdf")[0] + "-temp.pdf");
+			File tempFile = new File(path+"-temp.pdf");
 			tempFile.delete();
 		} catch (Exception e) {
 			System.out.println("ERROR: RELATÓRIO NÃO GERADO!");

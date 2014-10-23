@@ -35,9 +35,9 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -79,8 +79,8 @@ public class AttributesController extends ControllerJOGL {
 	public AttributesController(IViewJOGL vs) {
 		this.view = vs;
 		super.setView(vs);
-		//this.setSelections(new ArrayList<Object>());
-		//this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
+//		this.setSelections(new ArrayList<Object>());
+//		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
 
 // ****************************************************************************
@@ -89,47 +89,47 @@ public class AttributesController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 		
-		facesComposer = new FacesComposer(this.view, this.getDataStructure());
+		facesComposer = new FacesComposer(this.view, this.getModel());
 		facesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(facesComposer);
 		
-		edgesComposer = new EdegesComposer(this.view, this.getDataStructure());
+		edgesComposer = new EdegesComposer(this.view, this.getModel());
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
 
-		nodesComposer = new VerticesComposer(this.view, this.getDataStructure());
+		nodesComposer = new VerticesComposer(this.view, this.getModel());
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
 
-		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure());
+		restraintsComposer = new RestraintsComposer(this.view, this.getModel());
 		restraintsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(restraintsComposer);
 
-		springsComposer = new SpringsComposer(this.view, this.getDataStructure());
+		springsComposer = new SpringsComposer(this.view, this.getModel());
 		springsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(springsComposer);
 
-		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure());
+		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getModel());
 		preDiscplacementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preDiscplacementsComposer);
 
-		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure());
+		releasesComposer = new ReleasesComposer(this.view, this.getModel());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 		
-		temperatureComposer = new TemperatureComposer(this.view, this.getDataStructure());
+		temperatureComposer = new TemperatureComposer(this.view, this.getModel());
 		temperatureComposer.getVisualizable().setIsOn(true);
 		this.addComposer(temperatureComposer);
 		
-		preStrainComposer = new PreStrainComposer(this.view, this.getDataStructure());
+		preStrainComposer = new PreStrainComposer(this.view, this.getModel());
 		preStrainComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preStrainComposer);
 
-		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.getDataStructure());
+		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.getModel());
 		nodalLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
 
-		elementLoadsComposer = new ElementLoadsComposer(this.view, this.getDataStructure());
+		elementLoadsComposer = new ElementLoadsComposer(this.view, this.getModel());
 		elementLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementLoadsComposer);
 		
@@ -154,17 +154,19 @@ public class AttributesController extends ControllerJOGL {
 	 * @param model model.
 	 */
 	public synchronized void setModel(HalfEdgeDataStructure model) {
-		this.setDataStructure((HalfEdgeDataStructure) model);
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.setDataStructure(model);
-			}
-		}
+		super.setModel(model);
+		
+		this.init();
+		
+//		Iterator<Composable> it = this.getComposers().iterator();
+//		while (it.hasNext()) {
+//			Composable composable = it.next();
+//			if (composable.getVisualizable().isOn()) {
+//				composable.setDataStructure(model);
+//			}
+//		}
 		this.vertices = model.getVerticesList();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
-		this.init();
 	}
 
 	
@@ -193,7 +195,7 @@ public class AttributesController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
+					DeleteVertexFace opKVF = new DeleteVertexFace(this.getModel());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}
@@ -307,7 +309,7 @@ public class AttributesController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		this.setBarycenter(ComputationalGeometry.barycentre(this.getDataStructure().getVerticesList()));
+		this.setBarycenter(ComputationalGeometry.barycentre(this.getModel().getVerticesList()));
 		return this.getBarycenter();
 	}
 

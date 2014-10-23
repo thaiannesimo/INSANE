@@ -280,13 +280,12 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		panelDistB.add(fieldDistB);
 		fieldDistB.setEnabled(false);
 
-		if (edgeList.size() != 1) {
+		if (edgeList.size() > 1) {
 			fieldLenght.setText("");
-			fieldDistA.setText("0.0");
-			fieldDistA.setEditable(true);
+			fieldDistA.setText("");
+			fieldDistA.setEditable(false);
 			fieldDistB.setText("");
-			fieldDistB.setEditable(true);
-
+			fieldDistB.setEditable(false);
 		}
 
 		fieldDistA.setEnabled(false);
@@ -488,7 +487,14 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 
 					if (fieldDistA != null) {
 						fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
-						fieldDistB.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX());
+						if (edgeList.get(0).getLength() == l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX()) {
+							NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+							numberFormat.setMaximumFractionDigits(3);
+							String length = numberFormat.format(edgeList.get(0).getLength());
+							fieldDistB.setText("" + length);							
+						} else {
+							fieldDistB.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1).getCoord().getX());							
+						}
 					}
 
 					i = l.getElementLoads().get(edgeList.get(0).getId()).size();
@@ -507,12 +513,12 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 			for (int i = 0; i < leftList.size(); i++) {
 				tableLoads.setComponentValue(i, 1, 0.0);
 				tableLoads.setComponentValue(i, 2, 0.0);
-				fieldDistA.setText("0.0");
-
-				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(3);
-				String length = numberFormat.format(edgeList.get(0).getLength());
-				fieldDistB.setText("" + length);
+//				fieldDistA.setText("0.0");
+//
+//				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//				numberFormat.setMaximumFractionDigits(3);
+//				String length = numberFormat.format(edgeList.get(0).getLength());
+//				fieldDistB.setText("" + length);
 			}
 		}
 	}
@@ -526,9 +532,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		} else {
 			btnModify.setEnabled(false);
 		}
-		
-		
-		
 		
 		if (e.getSource() == btnNewLoading) {
 			btnNewLineLoad.setEnabled(true);
@@ -564,8 +567,13 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 			btnAccept.setEnabled(true);
 			btnNewLoading.setEnabled(false);
 			btnNewLineLoad.setEnabled(false);
-			fieldDistA.setEnabled(true);
-			fieldDistB.setEnabled(true);
+			if (edgeList.size() > 1) {
+				fieldDistA.setEnabled(false);
+				fieldDistB.setEnabled(false);				
+			} else {
+				fieldDistA.setEnabled(true);
+				fieldDistB.setEnabled(true);
+			}
 
 		} else if (e.getSource() == btnAccept) {
 
@@ -581,66 +589,67 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 			fieldDistB.setEnabled(false);
 
 			try {
-				boolean control = false;
+				if (edgeList.size() > 1) {
+					for (int i = 0; i < edgeList.size(); i++) {
+						ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 
-				for (int i = 0; i < edgeList.size(); i++) {
-					if (edgeList.get(i).getLength() >= Double.parseDouble(fieldDistA.getText()) && edgeList.get(i).getLength() >= Double.parseDouble(fieldDistB.getText())) {
+						DoublePointValues valuesA = new DoublePointValues();
+						DoublePointValues valuesB = new DoublePointValues();
+						for (int k = 0; k < leftList.size(); k++) {
+							valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
+							valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
+							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
+							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
+						}
+
+						// Point Load A
+						PointLoad plA = new PointLoad();
+						plA.setLoad(valuesA);
+						plA.setCoord(0.0, 0.0, 0.0);
+						pl.add(plA);
+
+						// Point Load B
+						PointLoad plB = new PointLoad();
+						plB.setLoad(valuesB);
+						plB.setCoord(edgeList.get(i).getLength(), 0.0, 0.0);
+						pl.add(plB);
+
+						// Creating the line load
+						DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
+						load.setList(pl);
+						load.setId((String) lineLoads.getSelectedItem());
+						
+						try {
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
+						} catch (NullPointerException n) {
+							try {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+							} catch (Exception f) {
+								ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+								loads.add(load);
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+							}
+
+						}
+					}
+
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();	
+					this.intFrame.getView().getControllerJOGL().deSelectAll();
+				} else {
+					boolean control = false;
+					
+					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+					numberFormat.setMaximumFractionDigits(3);
+					String length = numberFormat.format(edgeList.get(0).getLength());
+	
+					if (Double.parseDouble(fieldDistA.getText()) >= 0 && Double.parseDouble(fieldDistB.getText()) <= Double.parseDouble(length) && Double.parseDouble(fieldDistA.getText()) < Double.parseDouble(fieldDistB.getText())) {
 						control = true;
 					} else {
 						control = false;
-						i = edgeList.size();
 					}
-				}
 
-				if (control) {
-
-					if (edgeList.size() > 1) {
-						for (int i = 0; i < edgeList.size(); i++) {
-							ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
-
-							DoublePointValues valuesA = new DoublePointValues();
-							DoublePointValues valuesB = new DoublePointValues();
-							for (int k = 0; k < leftList.size(); k++) {
-								valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
-								valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
-								((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
-								((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
-							}
-
-							// Point Load A
-							PointLoad plA = new PointLoad();
-							plA.setLoad(valuesA);
-							plA.setCoord(0.0, 0.0, 0.0);
-							pl.add(plA);
-
-							// Point Load B
-							PointLoad plB = new PointLoad();
-							plB.setLoad(valuesB);
-							plB.setCoord(edgeList.get(i).getLength(), 0.0, 0.0);
-							pl.add(plB);
-
-							// Creating the line load
-							DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
-							load.setList(pl);
-							load.setId((String) lineLoads.getSelectedItem());
-
-							try {
-								this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
-							} catch (NullPointerException n) {
-								try {
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
-								} catch (Exception f) {
-									ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-									loads.add(load);
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
-								}
-
-							}
-						}
-
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-					} else {
+					if (control) {
 						ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 
 						DoublePointValues valuesA = new DoublePointValues();
@@ -661,7 +670,11 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 						// Point Load B
 						PointLoad plB = new PointLoad();
 						plB.setLoad(valuesB);
-						plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
+						if (Double.parseDouble(fieldDistB.getText()) == Double.parseDouble(length)) {
+							plB.setCoord(edgeList.get(0).getLength(), 0.0, 0.0);
+						} else {
+							plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);							
+						}
 						pl.add(plB);
 
 						// Creating the line load
@@ -681,21 +694,17 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 							}
 
 						}
-					}
+					
+						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+						this.intFrame.getView().getControllerJOGL().deSelectAll();
+					} else {
+						fieldDistA.setText("0.0");
+						fieldDistB.setText("" + length);
 
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-				} else {
-					fieldDistA.setText("0.0");
-
-					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-					numberFormat.setMaximumFractionDigits(3);
-					String length = numberFormat.format(edgeList.get(0).getLength());
-					fieldDistB.setText("" + length);
-
-					JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-				}
-
+						JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+					}					
+				}				
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}

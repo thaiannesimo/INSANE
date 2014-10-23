@@ -65,7 +65,11 @@ public class ConstructFace {
 		this.loop = new Loop();
 		this.loop.setHalfEdgeList(heList);
 
-		this.face = new Face((dataStructure.getVerticesList().size() + 1) + "", loop);
+		for (int i = 0; i < heList.size(); i++) {
+			heList.get(i).setLoop(loop);
+			}
+		
+		this.face = new Face((dataStructure.getFacesList().size() + 1) + "", loop);
 		this.loop.setFace(face);
 		this.dataStructure.getFacesList().add(face);
 	}
@@ -163,6 +167,8 @@ public class ConstructFace {
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
 			dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setVertex(edge.getVStart());
 			dataStructure.getFacesList().getLast().getLoopList().get(0).setHalfEdgeList(heCircList);
+			edge.setRightHalfEdge(circleEdgesList.get(0).getRightHalfEdge());
+			edge.setLeftHalfEdge(circleEdgesList.get(0).getLeftHalfEdge());			
 		}
 	}
 	

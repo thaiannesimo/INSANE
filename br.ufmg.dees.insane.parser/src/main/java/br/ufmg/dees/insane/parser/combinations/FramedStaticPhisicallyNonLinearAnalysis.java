@@ -106,11 +106,21 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	private static final long serialVersionUID = 1L;
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
 	private ContinuousPointModel continuousPointModel;
-
+	
 	/**
 	 * Constructor default.
 	 */
 	public FramedStaticPhisicallyNonLinearAnalysis() {
+		
+	}
+	
+	/**
+	 * Constructs a Framed Static Phisically Non Linear Analysis and assigns the chosen analysis model.
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 */
+	public FramedStaticPhisicallyNonLinearAnalysis(String analysisModelLabel) {
+		this.setAnalysisModel(analysisModelLabel);		
+		
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());

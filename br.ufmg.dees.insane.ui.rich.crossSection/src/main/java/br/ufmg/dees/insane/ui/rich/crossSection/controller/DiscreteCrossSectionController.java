@@ -235,7 +235,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	/**
 	 * @return the model
 	 */
-	public DiscreteCrossSectionModel getModel() {
+	public DiscreteCrossSectionModel getDiscreteCrossSectionModel() {
 		return model;
 	}
 

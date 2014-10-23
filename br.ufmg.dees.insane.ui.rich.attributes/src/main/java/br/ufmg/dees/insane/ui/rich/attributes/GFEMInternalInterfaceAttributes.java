@@ -657,7 +657,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	 * @return MeshPrepModel
 	 */
 	public HalfEdgeDataStructure getModel() {
-		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getDataStructure();
+		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getModel();
 	}
 
 	/**
@@ -673,7 +673,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	public void update(Observable arg0, Object arg1) {
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
 		// this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
 
 	}
 

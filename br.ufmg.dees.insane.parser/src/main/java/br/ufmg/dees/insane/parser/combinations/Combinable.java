@@ -169,7 +169,11 @@ public abstract class Combinable implements Serializable {
 				i = materialList.size();
 			}
 		}
-		return mat.getMaterialValues();
+		if (this instanceof FramedStaticLinearAnalysis || this instanceof PlaneStaticLinearAnalysis) {
+			return mat.getMaterialValues(analysisModel);			
+		} else {
+			return mat.getMaterialValues();			
+		}
 		// HashMap<String, Double> map = new HashMap<String, Double>();
 		// map.put("Teste", 0.0);
 		// return map;
@@ -190,6 +194,7 @@ public abstract class Combinable implements Serializable {
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 		Material mat = Material.createInstance(instance);
 		mat.setMaterialValues(map);
+		mat.setLabel(label);
 		this.getMaterialsMap().put(label, mat);
 	}
 
@@ -321,7 +326,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * The method creates a instance of a specified class.
+	 * The method creates an instance of a specified class.
 	 * @param s the label of the "instanciable" class
 	 * @return a "combinable" object.
 	 */
@@ -329,7 +334,7 @@ public abstract class Combinable implements Serializable {
 		if (s.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis();
 		} else if (s.equals("Plane Static Linear Analysis")) {
-			return new PlaneStaticLinearAnalysis();
+			return new PlaneStaticLinearAnalysis();		
 		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
@@ -341,7 +346,28 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * @return an instance.
+	 * The method creates an instance of a specified class and assigns the chosen analysis model.
+	 * @param combinableLabel the label of the "instanciable" class
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 * @return a "combinable" object.
+	 */
+	public static Combinable getInstance(String combinableLabel, String analysisModelLabel) {
+		if (combinableLabel.equals("Framed Static Linear Analysis")) {
+			return new FramedStaticLinearAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Plane Static Linear Analysis")) {
+			return new PlaneStaticLinearAnalysis(analysisModelLabel);		
+		} else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
+			return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
+			return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {
+			return new FramedDynamicLinearModalAnalysis(analysisModelLabel);
+		}
+		return null;
+	}
+	
+	/**
+	 * @return an instance of a unidimensional analysis
 	 */
 	public static ArrayList<String> getInstanciables() {
 		ArrayList<String> s = new ArrayList<String>();
@@ -351,11 +377,21 @@ public abstract class Combinable implements Serializable {
 		s.add("Framed Dynamic Linear Modal Analysis");
 		s.add("Framed Dynamic Linear Time History Analysis by Modal Superposition");
 		s.add("Framed Dynamic Non-Linear Analysis");
-		s.add("Plane Static Linear Analysis");
+		// s.add("Plane Static Linear Analysis");
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}
 
+	/**
+	 * @return an instance of a plane analysis
+	 */
+	public static ArrayList<String> getInstanciablesPlane() {
+		ArrayList<String> s = new ArrayList<String>();
+		s.add("Plane Static Linear Analysis");
+		// s.add("Plane Non-Linear Analysis");
+		return s;
+	}
+	
 	/**
 	 * @return the materialsMap
 	 */
@@ -763,4 +799,10 @@ public abstract class Combinable implements Serializable {
 		this.solutionMap = solutionMap;
 	}
 
+	
+	/**
+	 * @return the label of this class.
+	 */
+	public abstract String getLabel();
+	
 }

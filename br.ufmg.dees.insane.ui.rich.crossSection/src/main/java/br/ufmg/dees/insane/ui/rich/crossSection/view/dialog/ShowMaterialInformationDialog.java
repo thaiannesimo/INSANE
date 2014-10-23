@@ -106,7 +106,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.instanciables = this.getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.dataStructure = intFrame.getModel().getDiscreteDataStructure();						
+		this.dataStructure = intFrame.getModelCrossSection().getDiscreteDataStructure();						
 		initComponents();
 	}
 
@@ -117,7 +117,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 	private void initComponents() {
 		
 		//Redraws the discretized cross section with each material point's label.
-		DiscreteCrossSectionModel model = intFrame.getModel();
+		DiscreteCrossSectionModel model = intFrame.getModelCrossSection();
 		state.getMaterialPointVisualizable().setIsOn(true);
 		state.getMaterialPointVisualizable().setLabelOn(true);
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);

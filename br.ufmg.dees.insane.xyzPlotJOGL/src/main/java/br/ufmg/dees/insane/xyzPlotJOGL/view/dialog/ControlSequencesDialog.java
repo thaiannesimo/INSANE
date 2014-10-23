@@ -68,7 +68,7 @@ public class ControlSequencesDialog extends JFrame {
 	 * @param intFrame a InternalInterfaceXYZPlotJOGL. */
 	public ControlSequencesDialog(InternalInterfaceXYZPlotJOGL intFrame) {
 		this.intFrame = intFrame;
-		originalSeqs = intFrame.getModel().getSequencesList();
+		originalSeqs = intFrame.getPlotModel().getSequencesList();
 		init();
 	}
 
@@ -87,7 +87,7 @@ public class ControlSequencesDialog extends JFrame {
 	private void init() {
 
 		setLocationRelativeTo(intFrame);
-		final PlotModel model = intFrame.getModel();
+		final PlotModel model = intFrame.getPlotModel();
 		int size = originalSeqs.size();
 
 		Object[] columnNames = { "Models" };

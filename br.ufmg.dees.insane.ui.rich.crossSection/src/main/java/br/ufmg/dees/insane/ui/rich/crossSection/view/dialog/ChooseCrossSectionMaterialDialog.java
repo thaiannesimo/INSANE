@@ -122,7 +122,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-		this.facesList = intFrame.getModel().getDiscreteDataStructure().getFacesList();
+		this.facesList = intFrame.getModelCrossSection().getDiscreteDataStructure().getFacesList();
 		this.combinable = intFrame.getCombinable();
 		this.instanciables = this.getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
@@ -139,7 +139,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
 		// Redraws the discretized cross section with each material point's
 		// label.
-		DiscreteCrossSectionModel model = intFrame.getModel();
+		DiscreteCrossSectionModel model = intFrame.getModelCrossSection();
 		state.getMaterialPointVisualizable().setIsOn(true);
 		state.getMaterialPointVisualizable().setLabelOn(true);
 		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
@@ -399,7 +399,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 		String[] choices = new String[selectedPoints.length];
 		for (int i = 0; i < selectedPoints.length; i++) {
 			choices[i] = (String) selectedPoints[i];
-			selectedFacesList.add(intFrame.getModel().getDiscreteDataStructure().getFace(((String) selectedPoints[i])));
+			selectedFacesList.add(intFrame.getModelCrossSection().getDiscreteDataStructure().getFace(((String) selectedPoints[i])));
 		}
 
 		listModel = new InnerListModel();
@@ -457,7 +457,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
 
 		for (int i = 0; i < selectedPointsLabelList.length; i++) {
 
-			Face f = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel().getDiscreteDataStructure().getFace(selectedPointsLabelList[i]);
+			Face f = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDiscreteCrossSectionModel().getDiscreteDataStructure().getFace(selectedPointsLabelList[i]);
 			f.setValue("materialLabel", materialLabel);
 		}
 		state.getDiscretizationVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());

@@ -65,7 +65,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		selected.addAll(controller.getSelectedVerticesList());
 	
 		ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-		verticesList.addAll(controller.getDataStructure().getVerticesList());
+		verticesList.addAll(controller.getModel().getVerticesList());
 	
 		if (!selected.isEmpty()) {
 			new LoadingNodesDialog(intFrame, selected);

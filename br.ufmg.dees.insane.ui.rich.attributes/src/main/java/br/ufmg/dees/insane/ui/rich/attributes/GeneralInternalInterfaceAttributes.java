@@ -46,6 +46,7 @@ import javax.swing.KeyStroke;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -68,6 +69,7 @@ import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
 import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
@@ -84,6 +86,7 @@ import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.commons.command.ShowEdgesAxisCommand;
 import br.ufmg.dees.insane.commons.command.ShowEdgesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ShowFacesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
@@ -98,10 +101,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
@@ -119,7 +124,6 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ShowElementLoadsComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ShowNodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VerifyDataConsistenceCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.VisibleLoadCombinationCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.
@@ -152,7 +156,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdModelsAndViews; // = new MeshModelListCommand(this);
 
 	// View Commands
-	private Command cmdPan; // = new SetMoveMouseCommand(this);
+	private Command cmdPan = new SetMoveMouseCommandJOGL(this);  //REVISÃO: desconversado!
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInJOGLCommand(this);
 	private Command cmdZoomOut = new ZoomOutJOGLCommand(this);
@@ -234,7 +238,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
 	private Command cmdShowNodesLabels = new ShowVerticesLabelCommand(this);
 	private Command cmdShowNodesCoords = new ShowVerticesCoordsCommand(this);
-	private Command cmdShowElementsLabels = new ShowEdgesLabelCommand(this);
+	private Command cmdShowEdgesLabels = new ShowEdgesLabelCommand(this);
+	private Command cmdShowFacesLabels = new ShowFacesLabelCommand(this);
 	private Command cmdShowElementsAxis = new ShowEdgesAxisCommand(this);
 	private Command cmdShowElementsSection = new ShowCrossSectionsCommand(this);
 
@@ -578,6 +583,17 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		// ((PostpJOGLController) ((PostpJOGLView)
 		// this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 		// }
+		
+		for (int i = 0; i < model.getVerticesList().size(); i++) {
+			model.getVerticesList().get(i).setId((i + 1) + "");
+		}
+		for (int i = 0; i < model.getEdgesList().size(); i++) {
+			model.getEdgesList().get(i).setId((i + 1) + "");
+		}
+		for (int i = 0; i < model.getFacesList().size(); i++) {
+			model.getFacesList().get(i).setIndex((i + 1) + "");
+		}		
+		
 		this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
 		this.halfEdgeModelList.add(model);
 
@@ -663,7 +679,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	 * @return MeshPrepModel
 	 */
 	public HalfEdgeDataStructure getModel() {
-		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getDataStructure();
+		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getModel();
 	}
 
 	/**
@@ -679,7 +695,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	public void update(Observable arg0, Object arg1) {
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
 		// this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
 
 	}
 
@@ -791,7 +807,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
+		frame.getStatusBar().getKeyBoardButton().setEnabled(false);	// REVISÃO: true --> false
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
@@ -1121,12 +1137,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemRedraw.setCommand(cmdRedraw);
 		itemRedraw.addActionListener(this);
 
-		menuView.add(itemPan);
-		itemPan.removeListeners();
-		itemPan.setCommand(cmdPan);
-		itemPan.addActionListener(this);
-		itemPan.setEnabled(false);
-
 		menuView.add(itemWindow);
 		itemWindow.removeListeners();
 		itemWindow.setCommand(cmdZoom);
@@ -1222,6 +1232,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemRotationZ.removeListeners();
 		itemRotationZ.setCommand(cmdRotationZ);
 		itemRotationZ.addActionListener(this);
+		
+		menuView.add(itemPan);
+		itemPan.removeListeners();
+		itemPan.setCommand(cmdPan);
+		itemPan.addActionListener(this);
+//		itemPan.setEnabled(false);			// REVISÃO: "Conversado"
 
 		menuView.add(itemScale);
 		itemScale.removeListeners();
@@ -1363,10 +1379,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		menuModel.setMnemonic(KeyEvent.VK_M);
 
 		menuModel.add(itemModelMatList);
+		itemModelMatList.removeListeners();
 		itemModelMatList.setCommand(cmdMaterialList);
 		itemModelMatList.addActionListener(this);
 
 		menuModel.add(itemModelSecList);
+		itemModelSecList.removeListeners();
 		itemModelSecList.setCommand(cmdCrossSectionList);
 		itemModelSecList.addActionListener(this);
 
@@ -1414,25 +1432,30 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		menuNode.setMnemonic(KeyEvent.VK_N);
 
 		menuNode.add(itemNodeAttributes);
+		itemNodeAttributes.removeListeners();
 		itemNodeAttributes.setCommand(cmdNodeAttributes);
 		itemNodeAttributes.addActionListener(this);
 
 		menuNode.add(itemNodalLoads);
+		itemNodalLoads.removeListeners();
 		itemNodalLoads.setCommand(cmdNodalLoads);
 		itemNodalLoads.addActionListener(this);
 		itemNodalLoads.setEnabled(true);
 		
 		menuNode.add(itemNodeRestraints);
+		itemNodeRestraints.removeListeners();		
 		itemNodeRestraints.setCommand(cmdRestraints);
 		itemNodeRestraints.addActionListener(this);
 		itemNodeRestraints.setEnabled(true);
 		
 		menuNode.add(itemNodeSprings);
+		itemNodeSprings.removeListeners();		
 		itemNodeSprings.setCommand(cmdSprings);
 		itemNodeSprings.addActionListener(this);
 		itemNodeSprings.setEnabled(true);
 		
 		menuNode.add(itemNodeDisplacement);
+		itemNodeDisplacement.removeListeners();			
 		itemNodeDisplacement.setCommand(cmdDsiplacement);
 		itemNodeDisplacement.addActionListener(this);
 		itemNodeDisplacement.setEnabled(true);
@@ -1450,40 +1473,49 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		menuElement.setMnemonic(KeyEvent.VK_N);
 
 		menuElement.add(itemElemAttr);
+		itemElemAttr.removeListeners();
 		itemElemAttr.setCommand(cmdElAttributes);
 		itemElemAttr.addActionListener(this);
 		itemElemAttr.setMnemonic(KeyEvent.VK_A);
 
 		menuElement.add(itemElemPtLoads);
+		itemElemPtLoads.removeListeners();
 		itemElemPtLoads.setCommand(cmdElementConcLoad);
 		itemElemPtLoads.addActionListener(this);
 		itemElemPtLoads.setEnabled(true);
 
 		menuElement.add(itemElemLineLoads);
+		itemElemLineLoads.removeListeners();
 		itemElemLineLoads.setCommand(cmdElementLineLoads);
 		itemElemLineLoads.addActionListener(this);
 		itemElemLineLoads.setEnabled(true);
 
-		menuElement.addSeparator();
+		if (!(this.getCombinable() instanceof PlaneStaticLinearAnalysis)) {
+			menuElement.addSeparator();
+			
+			menuElement.add(itemElemTempChanges);
+			itemElemTempChanges.removeListeners();
+			itemElemTempChanges.setCommand(cmdTempChanges);
+			itemElemTempChanges.addActionListener(this);
+			itemElemTempChanges.setEnabled(true);
 
-		menuElement.add(itemElemTempChanges);
-		itemElemTempChanges.setCommand(cmdTempChanges);
-		itemElemTempChanges.addActionListener(this);
-		itemElemTempChanges.setEnabled(true);
+			menuElement.add(itemElemEndReleases);
+			itemElemEndReleases.removeListeners();
+			itemElemEndReleases.setCommand(cmdEndReleases);
+			itemElemEndReleases.addActionListener(this);
 
-		menuElement.add(itemElemEndReleases);
-		itemElemEndReleases.setCommand(cmdEndReleases);
-		itemElemEndReleases.addActionListener(this);
+			menuElement.add(itemElemPreStrains);
+			itemElemPreStrains.removeListeners();
+			itemElemPreStrains.setCommand(cmdPreStrains);
+			itemElemPreStrains.addActionListener(this);
 
-		menuElement.add(itemElemPreStrains);
-		itemElemPreStrains.setCommand(cmdPreStrains);
-		itemElemPreStrains.addActionListener(this);
-
-		menuElement.add(itemElemIniEqNForce);
-		itemElemIniEqNForce.setCommand(cmdIniEqNodalForces);
-		itemElemIniEqNForce.addActionListener(this);
-		itemElemIniEqNForce.setEnabled(true);
-
+			menuElement.add(itemElemIniEqNForce);
+			itemElemIniEqNForce.removeListeners();
+			itemElemIniEqNForce.setCommand(cmdIniEqNodalForces);
+			itemElemIniEqNForce.addActionListener(this);
+			itemElemIniEqNForce.setEnabled(true);			
+		}
+		
 		return menuElement;
 	}
 
@@ -1625,33 +1657,35 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		setDimensionButtons(btnElmAttributes);
 		btnElmAttributes.removeListeners();
 		btnElmAttributes.setCommand(cmdElAttributes);
-		btnElmAttributes.addActionListener(this);
+		btnElmAttributes.addActionListener(this);		
+		
+		if (!(this.getCombinable() instanceof PlaneStaticLinearAnalysis)) {
+			elmToolBar.add(btnTempChanges);
+			setDimensionButtons(btnTempChanges);
+			btnTempChanges.removeListeners();
+			btnTempChanges.setCommand(cmdTempChanges);
+			btnTempChanges.addActionListener(this);
+			btnTempChanges.setEnabled(true);
 
-		elmToolBar.add(btnTempChanges);
-		setDimensionButtons(btnTempChanges);
-		btnTempChanges.removeListeners();
-		btnTempChanges.setCommand(cmdTempChanges);
-		btnTempChanges.addActionListener(this);
-		btnTempChanges.setEnabled(true);
+			elmToolBar.add(btnEndReleases);
+			setDimensionButtons(btnEndReleases);
+			btnEndReleases.removeListeners();
+			btnEndReleases.setCommand(cmdEndReleases);
+			btnEndReleases.addActionListener(this);
 
-		elmToolBar.add(btnEndReleases);
-		setDimensionButtons(btnEndReleases);
-		btnEndReleases.removeListeners();
-		btnEndReleases.setCommand(cmdEndReleases);
-		btnEndReleases.addActionListener(this);
-
-		elmToolBar.add(btnPreStrains);
-		setDimensionButtons(btnPreStrains);
-		btnPreStrains.removeListeners();
-		btnPreStrains.setCommand(cmdPreStrains);
-		btnPreStrains.addActionListener(this);
-
-		elmToolBar.add(btnIniEqNForce);
-		setDimensionButtons(btnIniEqNForce);
-		btnIniEqNForce.removeListeners();
-		btnIniEqNForce.setCommand(cmdIniEqNodalForces);
-		btnIniEqNForce.addActionListener(this);
-		btnIniEqNForce.setEnabled(true);
+			elmToolBar.add(btnPreStrains);
+			setDimensionButtons(btnPreStrains);
+			btnPreStrains.removeListeners();
+			btnPreStrains.setCommand(cmdPreStrains);
+			btnPreStrains.addActionListener(this);
+			
+			elmToolBar.add(btnIniEqNForce);
+			setDimensionButtons(btnIniEqNForce);
+			btnIniEqNForce.removeListeners();
+			btnIniEqNForce.setCommand(cmdIniEqNodalForces);
+			btnIniEqNForce.addActionListener(this);
+			btnIniEqNForce.setEnabled(true);			
+		}
 
 		return elmToolBar;
 	}
@@ -1827,7 +1861,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
-		btnPan.setEnabled(false);
+//		btnPan.setEnabled(false);		// REVISÃO: "Conversado"
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
@@ -1905,7 +1939,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(dcfAngIncr);
+//		viewToolBar.add(dcfAngIncr);	REVISÃO: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(this);
 		dcfAngIncr.setEditable(false);
@@ -1986,7 +2020,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnSelectFace.removeListeners();
 		btnSelectFace.setCommand(cmdSelectOnlyFaces);
 		btnSelectFace.addActionListener(this);
-		btnSelectFace.setEnabled(false);
+//		btnSelectFace.setEnabled(false);		// REVISÃO: "Conversado"
 
 		selectToolBar.add(btnSelectClear);
 		setDimensionButtons(btnSelectClear);
@@ -2045,7 +2079,11 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		onOffToolBar.add(showElementsLabelsButton);
 		setDimensionButtons(showElementsLabelsButton);
 		showElementsLabelsButton.removeListeners();
-		showElementsLabelsButton.setCommand(cmdShowElementsLabels);
+		if (!(this.getCombinable().getAnalysisModel() instanceof Plane)) {
+			showElementsLabelsButton.setCommand(cmdShowEdgesLabels);			
+		} else {
+			showElementsLabelsButton.setCommand(cmdShowFacesLabels);
+		}
 		showElementsLabelsButton.addActionListener(this);
 		
 		onOffToolBar.add(showElementsAxisButton);

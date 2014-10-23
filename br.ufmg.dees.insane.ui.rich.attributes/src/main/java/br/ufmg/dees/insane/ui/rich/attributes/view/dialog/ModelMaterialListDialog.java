@@ -111,7 +111,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 455));
+		this.setDimensionComponent(this, new Dimension(w, 355));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -143,7 +143,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -157,10 +157,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 320);
+		Dimension dimMaterialPanel = new Dimension(200, 220);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 260);
+		Dimension dimPanelList = new Dimension(200, 160);
 		Dimension dimScrollPanel = new Dimension(180, 125);
 
 		// ---------------------------------------------------------------------
@@ -239,41 +239,39 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 340);
+		Dimension dimPanelC2 = new Dimension(290, 220);
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
 		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
+			
+		if (materialsList.isEmpty()) {
+			intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic", intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
+		}
 		
-		ArrayList<String> list = new ArrayList<String>();
-		for (int i = 0; i < 8; i++) {
-			list.add(" ");
-		}	
+		ArrayList<String> keys = new ArrayList<String>();
+		HashMap<String, Double> matValues = combinable.getMaterialValues(materialsList.get(0));
+		Iterator<String> itr = matValues.keySet().iterator();
+		while (itr.hasNext()) {
+			String st = itr.next();
+			keys.add(st);
+		}
 		
-		//ArrayList<String> keys = new ArrayList<String>();
-	//	HashMap<String, Double> matValues = combinable.getMaterialValues(materialsList.get(0));
-//		Iterator<String> itr = matValues.keySet().iterator();
-//		while (itr.hasNext()) {
-//			String st = itr.next();
-//			keys.add(st);
-//		}
-//		
-//		Collections.sort(keys);
+		Collections.sort(keys);
 		
-		table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
 		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
 		table.setColors(Color.BLACK, Color.GREEN);
 		table.enable();
 		table.setEnabled(false);
 		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValue(i, list.get(i));
+		for (int i = 0; i < keys.size(); i++) {
+			table.setComponentValue(i, matValues.get(keys.get(i)));
 		}
 		
-		
 		propertiesPanel.add(table);
-		updateMatPropertiesPanel(materialsList.get(0));
+
 		return propertiesPanel;
 	}
 
@@ -372,43 +370,17 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			}
 			Collections.sort(keys);
 
-			this.clearTableValues();
 			
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValue(i, matValues.get(keys.get(i)));
 			}
-			
-			for (int i = 0; i < keys.size(); i++) {
-				table.setComponentValueL(i, keys.get(i));
-			}
+
 			table.setEnabled(false);
 			table.setForeground(new Color(0, 255, 0));
 			table.setBackground(new Color(0, 0, 0));
 			
 			table.repaint();
 		}
-	}
-	
-	/**
-	 * Clear tables.
-	 */
-	private void clearTableValues() {
-		ArrayList<String> list = new ArrayList<String>();
-		for (int i = 0; i < 8; i++) {
-			list.add(" ");
-		}
-		
-		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValueL(i, list.get(i));
-		}
-		
-		for (int i = 0; i < list.size(); i++) {
-			table.setComponentValue(i, list.get(i));
-		}
-	
-		
-		
 	}
 	
 	/**
@@ -459,7 +431,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				if ((!sectionsList.isEmpty())) {
 					
 					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
-							if (combinable.getUsedMaterialsList().get(i).equals(materialsList.get(matIndex))) {
+							if (materialsList.get(matIndex).equals(combinable.getUsedMaterialsList().get(i))) {
 								total++;
 								i = sectionsList.size();
 							}
@@ -496,7 +468,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private void modifyMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
-
 			table.setEnabled(true);
 			table.setForeground(new Color(0, 0, 0));
 			table.setBackground(Color.WHITE);

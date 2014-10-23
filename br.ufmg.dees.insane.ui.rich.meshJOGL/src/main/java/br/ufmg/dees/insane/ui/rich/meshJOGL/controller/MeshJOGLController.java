@@ -36,9 +36,12 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
+import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -55,6 +58,7 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
+
 /**
  * The mesh/attributes controller for the model.
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
@@ -63,9 +67,10 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class MeshJOGLController extends ControllerJOGL {
 
 	private IViewJOGL					view;
-	private ElementsComposer			elementsComposer;
-	//private AxisComposer                axisComposer;
-	private NodesComposer				nodesComposer;
+	private EdgesComposer				edgesComposer;
+	private VertexComposer				vertexComposer;
+	private FacesComposer				facesComposer;
+//	private AxisComposer                axisComposer;
 
 //	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
 //	private String						visibleLoadCombination = "";
@@ -89,13 +94,17 @@ public class MeshJOGLController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 		
-		elementsComposer = new ElementsComposer(this.view, this.getDataStructure());
-		elementsComposer.getVisualizable().setIsOn(true);
-		this.addComposer(elementsComposer);
+		facesComposer = new FacesComposer(this.view, this.getModel());
+		facesComposer.getVisualizable().setIsOn(true);
+		this.addComposer(facesComposer);		
+		
+		edgesComposer = new EdgesComposer(this.view, this.getModel());
+		edgesComposer.getVisualizable().setIsOn(true);
+		this.addComposer(edgesComposer);
 
-		nodesComposer = new NodesComposer(this.view, this.getDataStructure());
-		nodesComposer.getVisualizable().setIsOn(true);
-		this.addComposer(nodesComposer);
+		vertexComposer = new VertexComposer(this.view, this.getModel());
+		vertexComposer.getVisualizable().setIsOn(true);
+		this.addComposer(vertexComposer);
 		
 //		axisComposer = new AxisComposer(view);
 //		axisComposer.getVisualizable().setIsOn(true);
@@ -145,7 +154,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	 * @param dataStructure the data structure of the model
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
-		this.setDataStructure((HalfEdgeDataStructure) dataStructure);
+		this.setModel((HalfEdgeDataStructure) dataStructure);
 		this.setBarycenter(new Vertex());
 		this.setBarycenter(this.computeBarycenter());
 	}
@@ -158,7 +167,7 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
-		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = this.getModel();
 		int cont;
 
 		// Renumerate Vertex
@@ -205,7 +214,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	 * @param obj The Object to be renumber.
 	 */
 	public void renumerate(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = this.getModel();
 		int cont;
 
 		// Renumber Vertex
@@ -256,7 +265,7 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = this.getDataStructure();
+		HalfEdgeDataStructure mdlDataStructure = this.getModel();
 
 		if (obj instanceof Vertex) {
 			DeleteVertex op1 = new DeleteVertex(mdlDataStructure);
@@ -299,7 +308,7 @@ public class MeshJOGLController extends ControllerJOGL {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
-					DeleteVertexFace opKVF = new DeleteVertexFace(this.getDataStructure());
+					DeleteVertexFace opKVF = new DeleteVertexFace(this.getModel());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}
@@ -390,8 +399,8 @@ public class MeshJOGLController extends ControllerJOGL {
 	 * @return composer.getPointsDrawList()
 	 */
 	public ArrayList<PointDraw> getPointsDraw() {
-		NodesComposer composer = (NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER);
-		return composer.getPointsDrawList();
+		VertexComposer composer = (VertexComposer) this.getComposer(VertexComposer.VERTEX_COMPOSER);
+		return composer.getVertexList();
 	}
 
 	/** 
@@ -399,8 +408,8 @@ public class MeshJOGLController extends ControllerJOGL {
 	 * @return composer.getClosedFacesDrawList();
 	 */
 	public ArrayList<LineDraw> getLinesDraw() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-		return composer.getLineDrawList();
+		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
+		return composer.getEdgeList();
 	}	
 
 // ****************************************************************************
@@ -413,9 +422,9 @@ public class MeshJOGLController extends ControllerJOGL {
 	 */
 	public ArrayList<IPoint3d> getPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
-		for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
+		for (int i = 0; i < this.getModel().getFacesList().size(); i++) {
 			//gets the first loop's points and adds them to the points list;
-			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i)).get(0);
 			pointsList.addAll(auxPoints);
 			
 		}
@@ -476,8 +485,8 @@ public class MeshJOGLController extends ControllerJOGL {
 	public ArrayList<IPoint3d> getAllPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 
-		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
-			Edge edge = this.getDataStructure().getEdgesList().get(i);
+		for (int i = 0; i < this.getModel().getEdgesList().size(); i++) {
+			Edge edge = this.getModel().getEdgesList().get(i);
 
 			if (edge.getShapeCurve() != null) {
 				if (edge.getShapeCurve() instanceof Circle) {
@@ -519,9 +528,9 @@ public class MeshJOGLController extends ControllerJOGL {
 					
 			}
 		
-		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
-			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
-				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+		for (int i = 0; i < this.getModel().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getModel().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());	
 			}
 		}
 					
@@ -546,13 +555,13 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	/** Select only all vertex. */
 	public void selectAllVertex() {
-		NodesComposer composer = (NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER);
+		VertexComposer composer = (VertexComposer) this.getComposer(VertexComposer.VERTEX_COMPOSER);
 		composer.selectAll();
 	}
 
 	/** Select only all elements. */
 	public void selectAllElements() {
-		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		composer.selectAll();
 	}
 

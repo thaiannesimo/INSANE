@@ -1,0 +1,116 @@
+/* INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.util.geometry;
+
+import java.io.Serializable;
+
+/**
+ * A class representing a cubic curve.
+ *
+ */
+public class LinearCurve extends Curve implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	private IPoint3d pIni;
+	private IPoint3d pEnd;
+
+	/** 
+	 * The default constructor. 
+	 */
+	public LinearCurve() {
+	}
+
+	/** 
+	 * This constructor receives four points.
+	 * @param p1 point 1
+	 * @param ctrl1 control point 1
+	 * @param ctrl2 control point 2
+	 * @param p2 point 2
+	 */
+	public LinearCurve(IPoint3d p1, IPoint3d p2) {
+		this.pIni = p1;
+		this.pEnd = p2;
+	}
+
+	/** 
+	 * Returns the initial point of the curve.
+	 * @return the initial point of the curve
+	 */
+	public IPoint3d getPIni() {
+		return pIni;
+	}
+
+	/** 
+	 * Returns the end point of the curve.
+	 * @return the end point of the curve
+	 */
+	public IPoint3d getPEnd() {
+		return pEnd;
+	}
+
+	
+	/** {@inheritDoc} */
+	@Override
+	public void setNParts(int np) {
+		super.setNParts(np);
+		this.discrete();
+	}
+
+	/** 
+	 * Discretizes this curve. 
+	 */
+	public void discrete() {
+		double nx, ny, t1, t2;
+		double p1x, p1y, p2x, p2y;
+		p1x = pIni.getX();
+		p1y = pIni.getY();
+		p2x = pEnd.getX();
+		p2y = pEnd.getY();
+		IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
+		for (int count = 0; count <= this.getNParts(); count++) {
+			t1 = (double) count / this.getNParts();
+			t2 = 1 - t1;
+			nx = t1 * p1x + t2 * p2x;
+			ny = t1 * p1y + t2 * p2y;
+			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
+		}
+		this.setDiscrete(mapping);
+	}
+	
+	/**
+	 * @param ini the pIni to set
+	 */
+	public void setPIni(IPoint3d ini) {
+		pIni = ini;
+	}
+
+	/**
+	 * @param end the pEnd to set
+	 */
+	public void setPEnd(IPoint3d end) {
+		pEnd = end;
+	}
+
+}

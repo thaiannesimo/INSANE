@@ -479,6 +479,17 @@ public abstract class Degeneration implements Serializable {
 	}
 
 	/**
+	 * Returns the degeneration values applicable to a given analysis model.
+	 * 
+	 * @param am The analysis model.
+	 * 
+	 * @return The degeneration values.
+	 */
+	public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
 	 * Stores a value into the degeneration map.
 	 * 
 	 * @param key The key of the map

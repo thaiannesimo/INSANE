@@ -60,7 +60,7 @@ public class ListDataCommand implements Command {
 				intFrame = ((InternalInterfaceXYZPlotJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
 				INotePad window = new INotePad();
 				window.setCurrentThread(this);
-				window.getTextArea().setText(getData(intFrame.getModel()));
+				window.getTextArea().setText(getData(intFrame.getPlotModel()));
 				window.setVisible(true);
 				window.load();
 			}

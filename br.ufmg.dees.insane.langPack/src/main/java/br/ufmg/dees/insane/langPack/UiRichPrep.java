@@ -100,6 +100,7 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiMakeHoleRet", "Inserir retangular hole" },
 			{ "uiRemoveHole", "Remove hole" },
 			{ "uiDivide", "Divide in N parts" },
+			{ "uiIsoMapping", "Isoparametric mapping by dividing the edge" },			
 			{ "uiDivideFrame", "Divide frame element" },
 			{ "uiDivideBoundary", "Divide element boundary" },
 			{ "uiBreak", "Break at indicated position" },
@@ -286,7 +287,7 @@ public class UiRichPrep extends ListResourceBundle {
 			// ToolBars Show
 			{ "uiShowNodeLabels", "Show the nodes id." },
 			{ "uiShowNodeCoords", "Show the nodes coordinates." },
-			{ "uiShowElementCoords", "Show the elements coordinates." },
+			{ "uiShowElementCoords", "Show the elements id." },
 			{ "uiShowSectionId", "Show the cross sections id." },
 
 			// Builded-Up Show
@@ -344,6 +345,8 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgSelectFace", "Select two faces to make a hole." },
 			{ "dlgSelectHole", "Select the hole that will be removed." },
 			{ "dlgExistFace", "Already exist a face or hole inside this bondary." },
+			{ "dlgSelectEdge", "Select one edge to divide." }, //INCLUSÃO
+
 
 			{ "NotImplemented", "It's not implemented yet." },
 
@@ -733,7 +736,8 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgCrossSec_msg28", "The list of sections was brought up to date." },
 			{ "dlgCrossSec_msg29", "Microplane section" },
 			{ "dlgCrossSec_msg30", "Microplane" },
-
+			{ "dlgCrossSec_msg31", "This section is being used, can not be removed!" },
+			
 			// Section Generic Dialog
 			{ "dlgSecGeneric_msg1", "Section Area" },
 			{ "dlgSecGeneric_msg2", "Torsion's moment of inertia ( Ix )" },
@@ -912,6 +916,9 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgProcessor_msg9", "The model was solved." },
 			{ "dlgProcessor_msg10", "Save the model before solver." },
 			{ "dlgProcessor_msg11", "Remote" },
+			{ "dlgProcessor_msg12", "The parameters of the solution were not defined yet." },
+			{"cmdVerifyDataProblem", "There's a problem with the data!"},
+			{"warning", "Warning"},
 
 			// Processor Dialog Solution List
 			{ "dlgSolution_msg0", " Solution Type" },
@@ -1016,6 +1023,13 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "dlgFramedAttr_msg6", "Image" },
 			{ "dlgFramedAttr_msg7", "Loading" },
 			{ "dlgFramedAttr_msg8", "Temperature variation" },
+			
+			//Isoparametric Mesh Dialog
+			{ "dlgIsoMapping_msg0", "Generate Isoparametric Mesh" },       //INCLUSÃO
+			{ "dlgIsoMapping_msg1", "Divide edge in" },
+			{ "dlgIsoMapping_msg2", "parts." },
+			{ "dlgClose", "Close" },
+
 
 			// ------------------------------------------------------------------------------
 			// Commands

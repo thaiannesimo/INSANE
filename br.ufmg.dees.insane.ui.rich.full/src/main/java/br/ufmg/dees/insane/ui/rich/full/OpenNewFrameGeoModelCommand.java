@@ -26,8 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.awt.Toolkit;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -108,10 +106,15 @@ public class OpenNewFrameGeoModelCommand implements Command {
 				intFrame.setModelName(modelName);
 
 				((FramedStaticLinearInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
+			
 
 				// Saving the model.
 				save(intFrame, path, modelName);
 
+				// Opening a dialog to set the limits.
+				DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(intFrame);
+				dlg.setVisible(true);
+				
 			} else {
 				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
 			}
@@ -150,7 +153,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 						FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 						intFrame.validate();
-						((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+						((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 						// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
 						// .getViewState());
 						intFrame.toFront();
@@ -170,7 +173,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 						FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 						intFrame.validate();
-						((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+						((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 						// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
 						// .getViewState());
 						intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
@@ -178,43 +181,6 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
 						frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-						frame.addWindowListener(new WindowListener() {
-
-							public void windowOpened(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowIconified(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowDeiconified(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowDeactivated(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowClosing(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowClosed(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-
-							public void windowActivated(WindowEvent e) {
-								// TODO Auto-generated method stub
-
-							}
-						});
 						intFrame.setPath(path);
 						// frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 						intFrame.toFront();
@@ -233,9 +199,6 @@ public class OpenNewFrameGeoModelCommand implements Command {
 				frame.getItemSaveAs().setVisible(true);
 				// frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 
-				// Opening a dialog to set the limits.
-				DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(parent);
-				dlg.setVisible(true);
 				try {
 					if (hasDialog) {
 						this.dialog.dispose();
@@ -244,10 +207,10 @@ public class OpenNewFrameGeoModelCommand implements Command {
 					modelFile.mkdir();
 
 					FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
-					parent.setPath(path + File.separator + label + ".igeo");
+//					parent.setPath(path + File.separator + label + ".igeo");
 					ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-					HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+					HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
 					GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
 					GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 

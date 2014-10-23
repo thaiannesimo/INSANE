@@ -80,11 +80,11 @@ public class SaveFileAsGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		if (ModelList.getModelList().containsKey(this.parent.getView().getControllerJOGL().getDataStructure().getId())) {
+		if (ModelList.getModelList().containsKey(this.parent.getView().getControllerJOGL().getModel().getId())) {
 			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 			this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
 			if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
-				if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+				if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getModel() != null) {
 					validFile = false;
 					while (!validFile) {
 						// fileChooser.setCurrentDirectory(new
@@ -135,7 +135,7 @@ public class SaveFileAsGeoCommand implements Command {
 				}
 			}
 			if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
-				if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+				if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getModel() != null) {
 					validFile = false;
 					while (!validFile) {
 						// fileChooser.setCurrentDirectory(new
@@ -197,7 +197,7 @@ public class SaveFileAsGeoCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getModel();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
 				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
 
@@ -214,7 +214,7 @@ public class SaveFileAsGeoCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getModel();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
 				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
 

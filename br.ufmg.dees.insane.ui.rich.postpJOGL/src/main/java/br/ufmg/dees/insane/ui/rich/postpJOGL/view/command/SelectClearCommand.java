@@ -27,9 +27,13 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
@@ -65,6 +69,10 @@ public class SelectClearCommand implements Command {
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getVertexVisualizable().setSelectable(false);
 		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getDegenerationVisualizable().setSelectable(false);
 
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedEdgesList(new ArrayList<Edge>());
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedFacesList(new ArrayList<Face>());
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedVerticesList(new ArrayList<Vertex>());
+		
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 		GeneralInternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);

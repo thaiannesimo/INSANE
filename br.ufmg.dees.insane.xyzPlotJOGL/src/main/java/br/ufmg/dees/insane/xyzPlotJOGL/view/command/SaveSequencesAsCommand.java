@@ -130,7 +130,7 @@ public class SaveSequencesAsCommand implements Command {
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 				FileSave file = new FileSave();
-				file.setModel((this.parent).getModel());
+				file.setModel((this.parent).getPlotModel());
 				file.setState((XYZPlotViewStateJOGL) (this.parent).getView().getViewStateJOGL());
 				
 				stream.writeObject(file);

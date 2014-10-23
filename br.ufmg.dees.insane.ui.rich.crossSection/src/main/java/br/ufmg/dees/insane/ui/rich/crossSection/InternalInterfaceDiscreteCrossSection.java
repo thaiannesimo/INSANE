@@ -282,7 +282,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	/**
 	 * @return the model
 	 */
-	public DiscreteCrossSectionModel getModel() {
+	public DiscreteCrossSectionModel getModelCrossSection() {
 		return model;
 	}
 	
@@ -829,6 +829,15 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	public void setModel(HalfEdgeDataStructure model) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
+	 * @return HEDS
+	 */
+	public HalfEdgeDataStructure getModel() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

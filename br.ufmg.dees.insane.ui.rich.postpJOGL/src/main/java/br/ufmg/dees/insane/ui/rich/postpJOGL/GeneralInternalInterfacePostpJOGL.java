@@ -601,7 +601,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	/** {@inheritDoc} */
 	public int getModule() {
-		return InsaneConstants.MODULE_PROCESSOR;
+		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
 
 	/**

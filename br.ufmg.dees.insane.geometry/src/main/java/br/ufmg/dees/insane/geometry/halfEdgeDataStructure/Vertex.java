@@ -310,15 +310,48 @@ public class Vertex implements Serializable {
 				teta = 0.0;
 			} else {
 				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+				if ((x1 * y2) - (x2 * y1) < 0) {
+					teta = (-1) * teta;
+				}
 			}
 
 			totalAngle = totalAngle + teta;
 		}
+		
+		totalAngle = Math.abs(totalAngle);
 
 		if (Math.abs(totalAngle - 2 * Math.PI) > TOLERANCE) {
 			isInside = false;
 		}
 
 		return isInside;
+	}
+
+	
+// Mudan�a do original.
+/**
+ * Verifies if two vertices have the same coordinates (with a 1e-12
+ * tolerance).
+ * 
+ * @param v
+ *            The vertex to be compared with the one that calls the method.
+ * @return true if the coordinates of the two vertices are the same. False
+ *         otherwise.
+ */
+	public boolean isTheSame(Vertex v) {
+
+		boolean isTheSame = false;
+		double dx = this.getCoords().getX() - v.getCoords().getX();
+		double dy = this.getCoords().getY() - v.getCoords().getY();
+		double dz = this.getCoords().getZ() - v.getCoords().getZ();
+
+		if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001
+				&& Math.abs(dz) < 0.000000000001) {
+			isTheSame = true;
+		} else {
+			isTheSame = false;
+		}
+
+		return isTheSame;
 	}
 }

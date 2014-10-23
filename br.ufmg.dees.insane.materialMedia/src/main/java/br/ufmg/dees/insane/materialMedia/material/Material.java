@@ -217,8 +217,19 @@ public abstract class Material implements Serializable, Documentable {
 	 */
 	public HashMap<String, Double> getMaterialValues() {
 		return materialValues;
-	}
+	}	
 
+	/**
+	 * Returns the material values applicable to a given analysis model.
+	 * 
+	 * @param am The analysis model.
+	 * 
+	 * @return The material values.
+	 */
+	public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
+		return materialValues;
+	}
+	
 	/**
 	 * Returns a matrix with the secant material properties at zero internal
 	 * variable.
@@ -290,7 +301,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parâmetros default do aço: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatação térmica = 1.2e-5 1/Cº; densidade específica = 7850.0 kg/m³  
 		imats.add(new LinearElasticOrthotropic());
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());

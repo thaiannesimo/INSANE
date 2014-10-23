@@ -32,33 +32,57 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.Triangular;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
+import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static
+ * A class to combine the numerical core classes resulting in a plane static
  * linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
@@ -76,23 +100,29 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 * Constructor default.
 	 */
 	public PlaneStaticLinearAnalysis() {
+		
+	}
+	
+	/**
+	 * Constructs a Plane Static Linear Analysis and assigns the chosen analysis model.
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 */
+	public PlaneStaticLinearAnalysis(String analysisModelLabel) {
+		this.setAnalysisModel(analysisModelLabel);
+		
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
-		
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		
 		//Setting the defaut Degeneration
 		this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
-		this.setDegenerationValues("PrescribedDegeneration", "Thickness", 1.0);
 		
 		//setting the defaut Material
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-		this.setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
-		this.setMaterialValues("Material", Material.POISSON , 0.2);
-		this.setMaterialValues("Material", Material.SHEAR_MODULUS , 8.3333333e7);
-		this.setMaterialValues("Material", Material.SHEAR_FACTOR , 1.0);
-		this.setMaterialValues("Material", Material.THERMAL_COEFF , 0.0);
+		
+		//setting the default Material at default Degeneration
+		this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 		
 		//setting problemDriver
 		super.setProblemDriver(new Parametric());
@@ -136,10 +166,16 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
 		ArrayList<String> m = new ArrayList<String>();
 		for (int i = 0; i < degenerationList.size(); i++) {
-			
-			if (degenerationList.get(i) instanceof PrescribedDegeneration) {
-				m.add("PrescribedDegeneration");
-							
+			if (degenerationList.get(i) instanceof UnifiedMicroplaneDegeneration) {
+				m.add("UnifiedMicroplaneDegeneration");
+			} else if (degenerationList.get(i) instanceof MicroplaneDegenerationLeukartVree) {
+				m.add("MicroplaneDegLeukartVree");
+			} else if (degenerationList.get(i) instanceof MicroplaneDegenerationLeukartSimo) {
+				m.add("MicroplaneDegLeukartSimo");
+			} else if (degenerationList.get(i) instanceof MicroplaneDegenerationOzbolt) {
+				m.add("MicroplaneDegOzbolt");				
+			} else if (degenerationList.get(i) instanceof PrescribedDegeneration) {
+				m.add("PrescribedDegeneration");			
 			} else if (degenerationList.get(i) instanceof Thickness)  {
 				m.add("Thickness");
 			}
@@ -164,10 +200,14 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		}
 		
 		Object values = null;
-			HashMap<Object, Object> map = new HashMap<Object, Object>(); 
-			map.putAll(deg.getDegenerationValues());
-			map.put("MATERIAL", null);
-			values = map;
+		HashMap<Object, Object> map = new HashMap<Object, Object>(); 
+		if (deg instanceof PrescribedDegeneration) {
+			map.putAll(deg.getDegenerationValues(this.getAnalysisModel()));				
+		} else {
+			map.putAll(deg.getDegenerationValues());				
+		}
+		map.put("MATERIAL", null);
+		values = map;
 				
 		return  values;
 	}
@@ -251,12 +291,14 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<String> getUsedMaterialsList() {
+		ArrayList<String> keysDegenerations = new ArrayList<String>();
+		keysDegenerations.addAll(this.getDegenerationsMap().keySet());
 		ArrayList<String> usedMat = new ArrayList<String>();
-		for (int i = 0; i < this.getDegenerationsMap().size(); i++) {
-			Degeneration deg = this.getDegenerationsMap().get(i);
+		for (int i = 0; i < keysDegenerations.size(); i++) {
+			Degeneration deg = this.getDegenerationsMap().get(keysDegenerations.get(i));
 			
-			 if (deg instanceof PrescribedDegeneration) {
-					usedMat.add(this.getMaterialKey(deg.getMaterial()));
+			if (deg instanceof PrescribedDegeneration) {
+				usedMat.add(this.getMaterialKey(deg.getMaterial()));
 			}
 		}		
 		
@@ -286,15 +328,426 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 * @return femModel 
 	 */
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
+		ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+		
+		FemModel model = new FemModel();
+		
+		// the FEM Model label
+		model.setLabel(dataStructure.getId());
+		
+		// the analysis model
+		model.setGlobalAnalysisModel(this.getAnalysisModel());
+		model.add(this.getAnalysisModel());
+		
+		// the problem driver
+		model.setProblemDriver(this.getProblemDriver());
+		
+		// the materials
+		
+		// the degeneration
+		
+		// the constitutive models
+		
+		// the shapes
+		
+		// creating the nodes
+		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+			Vertex vertex = dataStructure.getVerticesList().get(i);
+			Node node = new Node();
+			
+			node.setLabel(vertex.getId());
+			node.setPoint(vertex.getCoords());
 
-		return null;
+			BooleanPointValues restraints = new BooleanPointValues();
+			restraints.setPoint(vertex.getCoords());
+			
+			DoublePointValues preDisplacements = new DoublePointValues();
+			preDisplacements.setPoint(vertex.getCoords());
+			
+			DoublePointValues mass = new DoublePointValues();
+			mass.setPoint(vertex.getCoords());
+			
+			DoublePointValues springs = new DoublePointValues();
+			springs.setPoint(vertex.getCoords());
+			
+			for (int j = 0; j < dOFLabels.size(); j++) {
+				try {
+					restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dOFLabels.get(j)));
+				} catch (NullPointerException e) {
+					restraints.addPointValue(false);
+				}
+				
+				try {
+					preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+				} catch (NullPointerException e) {
+					preDisplacements.addPointValue(0.0);
+				}
+				
+				try {
+					mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
+				} catch (NullPointerException e) {
+					mass.addPointValue(0.0);
+				}
+				
+				try {
+					springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+				} catch (NullPointerException e) {
+					springs.addPointValue(0.0);
+				}
+			}
+			
+			node.setNodeValues(Node.RESTRAINTS, restraints);
+			node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
+			node.setNodeValues(Node.COEFFICIENTS_C, springs);
+			node.setNodeValues(Node.COEFFICIENTS_A, mass);
+			
+			/*****************************************/
+			node.setAngle(0.0);
+			/*****************************************/
+			
+			model.add(node);
+		}
+	
+		// creating the elements
+		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+			Face face = dataStructure.getFacesList().get(i);
+			ParametricElement element = null;
+
+			if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() == 3) {
+				element = new Triangular();
+			} else {
+				element = new Quadrilateral();
+			}			
+			
+			element.setLabel(face.getId());
+			element.setAnalysisModel(super.getAnalysisModel());
+			element.setProblemDriver(super.getProblemDriver());
+			/*****************************************/
+			if (element instanceof Triangular) {
+				element.setShape(new T3());				
+			} else {
+				element.setShape(new Q4());
+			}
+			/*****************************************/
+			element.setConstitutiveModel(super.getConstitutiveModel());
+			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+			
+			/*****************************************/
+			if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+				model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));				
+			}
+			
+			if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+				model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
+			}
+			
+			if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
+				model.add(super.getConstitutiveModel());
+			}
+			/*****************************************/
+			
+			ArrayList<ElementNode> list = new ArrayList<ElementNode>();
+			
+			for (int j = 0; j < dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+				HalfEdge halfEdge = dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j);
+			
+				ElementNode elementNode = new ElementNode();
+				elementNode.setNode(model.getNode(halfEdge.getVertex().getId()));
+				
+				BooleanPointValues releases = new BooleanPointValues();
+				releases.setPoint(halfEdge.getVertex().getCoords());
+				
+				DoublePointValues preDisplacements = new DoublePointValues();
+				preDisplacements.setPoint(halfEdge.getVertex().getCoords());
+				
+				for (int k = 0; k < dOFLabels.size(); k++) {
+					try {
+						releases.addPointValue(false);
+					} catch (NullPointerException e) {
+						releases.addPointValue(false);
+					}
+					
+					try {
+						preDisplacements.addPointValue((Double) halfEdge.getVertex().getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+					} catch (NullPointerException e) {
+						preDisplacements.addPointValue(0.0);
+					}
+				}
+				
+				elementNode.setNodeValues(ElementNode.LIBERATIONS, releases);
+				
+				elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+
+				/*****************************************/
+				elementNode.setAngle(0.0);
+				/*****************************************/			
+
+				list.add(elementNode);
+				
+			}
+		
+			element.setIncidence(list);
+			model.add(element);
+		}
+		
+		// setting the Loadings list
+		for (int i = 0; i < this.getLoadings().size(); i++) {
+			Loading loading = this.getLoadings().get(i);
+			FEMLoading newLoading = new FEMLoading();
+					
+			newLoading.setLabel(loading.getId());
+					
+			// the nodal loads
+			ArrayList<String> keysNodal = new ArrayList<String>();
+			keysNodal.addAll(loading.getNodalLoads().keySet());
+			HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
+			for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
+				mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
+			}
+			newLoading.setNodalValues(mapNodal);
+			
+			// the point loads and element line loads on the edges of the element
+			ArrayList<String> keysPLoad = new ArrayList<String>();
+			keysPLoad.addAll(loading.getElementLoads().keySet());
+			HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
+			HashMap<Element, ArrayList<ElementLoad>> mapLLoad = new HashMap<Element, ArrayList<ElementLoad>>();
+		
+			for (int j = 0; j < keysPLoad.size(); j++) {
+				
+				Edge edge = null;
+				
+				for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
+					if (keysPLoad.get(j).equals(dataStructure.getEdgesList().get(k).getId())) {
+						edge = dataStructure.getEdgesList().get(k);
+					}
+				}
+				
+				double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
+				IMatrix matrix = new IMatrix(m);
+				IMatrix rot = this.getEdgeRotationMatrix(matrix);
+				IMatrix rotation = new IMatrix(rot.getMatrix());
+				rotation.transpose();			
+						
+				ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
+				
+				ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
+				ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
+				
+				for (int k = 0; k < domainLoads.size(); k++) {
+					if (domainLoads.get(k) instanceof DomainPontualLoad) {					
+						IPoint3d p = domainLoads.get(k).getList().get(0).getCoord();
+						IVector pVector = p.toVector();
+						IVector temp = new IVector(pVector.getSize());
+						temp.mul(rotation, pVector);						
+		
+						PointLoad pl = new PointLoad();
+						pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
+						pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
+						
+						pointLoads.add(pl);
+					} else if (domainLoads.get(k) instanceof DomainLineLoad) {
+						IPoint3d p1 = domainLoads.get(k).getList().get(0).getCoord();
+						IVector p1Vector = p1.toVector();
+						IVector temp1 = new IVector(p1Vector.getSize());
+						temp1.mul(rotation, p1Vector);						
+						
+						IPoint3d p2 = domainLoads.get(k).getList().get(1).getCoord();
+						IVector p2Vector = p2.toVector();
+						IVector temp2 = new IVector(p2Vector.getSize());
+						temp2.mul(rotation, p2Vector);							
+											
+						ElementLoad el = new ElementLineLoad();
+						
+						PointLoad pl1 = new PointLoad();
+						pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1), edge.getVStart().getCoords().getZ() + temp1.getElement(2));
+						pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
+						
+						PointLoad pl2 = new PointLoad();
+						pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1), edge.getVStart().getCoords().getZ() + temp2.getElement(2));
+						pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
+						
+						((ElementLineLoad) el).add(pl1);
+						((ElementLineLoad) el).add(pl2);
+						((ElementLineLoad) el).initShape();
+						
+						elementLoads.add(el);						
+					}
+				}
+									
+				String key = "";
+				boolean found = false;
+				
+				for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
+					for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+						if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
+							key = dataStructure.getFacesList().get(k).getId();
+							found = true;
+							break;
+						}
+					}
+					if (found) {
+						break;
+					}
+				}
+				
+				if (!found) {
+					key = keysPLoad.get(j);
+				}			
+				
+				if (!mapPLoad.containsKey(model.getElement(key))) {
+					mapPLoad.put(model.getElement(key), pointLoads);				
+				} else {
+					for (int k = 0; k < pointLoads.size(); k++) {
+						mapPLoad.get(model.getElement(key)).add(pointLoads.get(k));
+					}
+				}
+				if (!mapLLoad.containsKey(model.getElement(key))) {
+					mapLLoad.put(model.getElement(key), elementLoads);					
+				} else {
+					for (int k = 0; k < elementLoads.size(); k++) {
+						mapLLoad.get(model.getElement(key)).add(elementLoads.get(k));
+					}					
+				}
+			}
+			
+			newLoading.setElmPointLoads(mapPLoad);
+			newLoading.setElmLineLoads(mapLLoad);
+			
+			// adding the Initial Equivalent Nodal Forces
+			ArrayList<String> keysIniEq = new ArrayList<String>();
+			keysIniEq.addAll(loading.getInitialEquivalentNodalLoads().keySet());
+			ArrayList<InitialEquivalentNodalLoad> arrayIniEq = new ArrayList<InitialEquivalentNodalLoad>();
+			
+			for (int j = 0; j < loading.getInitialEquivalentNodalLoads().keySet().size(); j++) {
+
+				if (keysIniEq.get(j).split("-")[1].trim().equals("I")) {
+					
+					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
+
+					String key = "";
+					boolean found = false;
+					
+					for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
+						for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+							if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+								key = dataStructure.getFacesList().get(k).getId();
+								found = true;
+								break;
+							}
+						}
+						if (found) {
+							break;
+						}
+					}
+					
+					if (!found) {
+						key = keysIniEq.get(j).split("-")[0].trim();
+					}
+					
+					Edge edge = null;
+					
+					for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
+						if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
+							edge = dataStructure.getEdgesList().get(k);
+						}
+					}				
+							
+					iniEqLoad.setElement(model.getElement(key));
+					iniEqLoad.setNodeLabel(edge.getVStart().getId());
+					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
+
+					arrayIniEq.add(iniEqLoad);
+					
+				} else if (keysIniEq.get(j).split("-")[1].trim().equals("F")) {
+					
+					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
+					
+					String key = "";
+					boolean found = false;
+					
+					for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
+						for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+							if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+								key = dataStructure.getFacesList().get(k).getId();
+								found = true;
+								break;
+							}
+						}
+						if (found) {
+							break;
+						}
+					}
+					
+					if (!found) {
+						key = keysIniEq.get(j).split("-")[0].trim();
+					}
+					
+					Edge edge = null;
+					
+					for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
+						if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
+							edge = dataStructure.getEdgesList().get(k);
+						}
+					}					
+					
+					iniEqLoad.setElement(model.getElement(key));
+					iniEqLoad.setNodeLabel(edge.getVEnd().getId());
+					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
+					
+					arrayIniEq.add(iniEqLoad);
+					
+				}
+			}
+			newLoading.setIniEqNodalLoad(arrayIniEq);
+			
+			
+			// adding the temperature loads
+			ArrayList<String> keysTemp = new ArrayList<String>();
+			keysTemp.addAll(loading.getTemperature().keySet());
+			
+			for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
+									
+					DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
+										
+					newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
+							
+			}
+					
+			model.add(newLoading);
+		}
+		
+			
+		// setting the LoadCombinations list
+		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
+			LoadCombination loadComb = this.getLoadCombinations().get(i);
+			LoadCombination newLoadComb = new LoadCombination();
+			
+			newLoadComb.setLabel(loadComb.getLabel());
+			
+			for (int j = 0; j < loadComb.getLoadCasesList().size(); j++) {
+				LoadCase loadCase = loadComb.getLoadCasesList().get(j);
+				LoadCase newLoadCase = new LoadCase();
+				
+				newLoadCase.setLabel(loadCase.getLoading().getId());
+				newLoadCase.setIsIncremental(loadCase.isIncremental());
+				newLoadCase.setScalarFunction(loadCase.getScalarFunction());
+				
+				model.add(loadCase.getScalarFunction());
+				
+				newLoadComb.add(newLoadCase);
+			}
+				
+			model.add(newLoadComb);
+		}
+		
+		return model;
 	}
 	
 	/**
 	 * Verifies if everything is ok with the model information. 
 	 * a) Element without section
 	 * b) Section without material
-	 * c) Section with null inertia
+	 * c) Section with null thickness
 	 * d) Section without alpha (if there is a temperature change)
 	 * e) Section without height (if there is a temperature change)
 	 * f) Load combination without load cases
@@ -310,68 +763,50 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		int e = 0;
 		int f = 0;
 		int g = 0;
+		int h = 0;
 
 		ArrayList<String> edgesWithTemp = new ArrayList<String>();
 
-		for (int j = 0; j < this.getLoadings().size(); j++) {
-			Loading l = this.getLoadings().get(j);
+		for (int i = 0; i < this.getLoadings().size(); i++) {
+			Loading l = this.getLoadings().get(i);
 			ArrayList<String> list = new ArrayList<String>();
 			list.addAll(l.getTemperature().keySet());
-			for (int k = 0; k < list.size(); k++) {
-				if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)) {
-
-					edgesWithTemp.add(list.get(k));
-
+			for (int j = 0; j < list.size(); j++) {
+				if ((l.getTemperature().get(list.get(j)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(j)).getDoublePointValue(1) != 0.0) || (l.getTemperature().get(list.get(j)).getDoublePointValue(2) != 0.0)) {
+					edgesWithTemp.add(list.get(j));
 				}
 			}
 		}
 		
+		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+			Face face = dataStructure.getFacesList().get(i);
 		
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			Edge edge = dataStructure.getEdgesList().get(i);
-		
-			if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))) == null) {
+			if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) == null) {
 				a++;
 			} else {
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() == null) {
+				if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
 					b++;
 				}
-				
-				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof Beam) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
-						}
-					}
-				} else if (this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
-						}
-					}
-					
-				} else if (this.getAnalysisModel() instanceof Grid) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
-							c++;
-						}
-					}
-				}		
-				
-				
-				
-				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-						&& (edgesWithTemp.contains(edge.getId()))) {
-					d++;
+				if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+					if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
+						c++;
+					}				
 				}
-				
-				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-							&& (edgesWithTemp.contains(edge.getId()))) {
-						e++;
+				for (int j = 0; j < face.getLoopList().size(); j++) {
+					for (int k = 0; k < face.getLoopList().get(j).getHalfEdgeList().size(); k++) {
+						Edge edge = face.getLoopList().get(j).getHalfEdgeList().get(k).getEdge();
+						if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() != null) {
+							if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
+									&& (edgesWithTemp.contains(edge.getId()))) {
+								d++;
+							}							
+						}
+						if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+							if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
+									&& (edgesWithTemp.contains(edge.getId()))) {
+								e++;
+							}
+						}							
 					}
 				}
 			}
@@ -386,7 +821,19 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 				}
 			}
 		}
-
+		
+		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+			if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3 || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
+				h++;
+			}	
+		}
+		
+		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+			if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
+				h++;
+			}
+		}
+		
 		String msg = "";
 		
 		if (a == 1) {
@@ -402,9 +849,9 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		}
 		
 		if (c == 1) {
-			msg += "There is a cross section with a null inertia.\n";
+			msg += "There is a cross section with a null thickness.\n";
 		} else if (c > 1) {
-			msg += "There are cross sections with null inertia.\n";
+			msg += "There are cross sections with null thickness.\n";
 		}
 		
 		if (d == 1) {
@@ -427,6 +874,12 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		
 		if (g != 0) {
 			msg += "There are no load combinations to analyse.\n";
+		}
+		
+		if (h == 1) {
+			msg += "There is an element that is not triangular or quadrilateral.\n";
+		} else if (h > 1) {
+			msg += "There are elements that are not triangular or quadrilateral.\n";			
 		}
 		
 		return msg;
@@ -513,6 +966,11 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		return null;
 	}
 
-
-
+	/**
+	 * @param cN the matrix
+	 * @return the matrix
+	 */
+	public IMatrix getEdgeRotationMatrix(IMatrix cN) {
+		return ((Plane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
+	}
 }

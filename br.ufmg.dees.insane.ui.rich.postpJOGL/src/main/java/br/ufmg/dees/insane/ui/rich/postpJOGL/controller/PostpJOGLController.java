@@ -276,6 +276,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 		// sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
+		if (limX < 1) {
+			limX = 1;
+		}	
 		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50 * limX;
 		double oX = 0.0;

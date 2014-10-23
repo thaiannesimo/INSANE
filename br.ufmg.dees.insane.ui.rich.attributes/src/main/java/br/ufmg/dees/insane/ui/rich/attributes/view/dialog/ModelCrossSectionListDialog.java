@@ -58,12 +58,14 @@ import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
@@ -183,9 +185,12 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		}
 		cmbDegMedia.setPreferredSize(dimComboBox);
 		if (idDegenerationList.size() != 0) {
-			cmbDegMedia.setSelectedIndex(0);
+			if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
+				cmbDegMedia.setSelectedIndex(0);				
+			} else {
+				cmbDegMedia.setSelectedIndex(4);				
+			}
 		}
-		
 		
 		panel.add(cmbDegMedia);
 
@@ -409,7 +414,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValueL(i, keys.get(i));
 			}
-						
+			
 			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
 	}
 	
@@ -480,18 +485,18 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	@SuppressWarnings("deprecation")
 	private void removeDegeneration() {
-		LinkedList<Edge>  edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure().getEdgesList();
-		if (listPanel.getSelectedValues().length != 0) {
-			String matName = degenerationsList.get(matIndex);
-
-			int value;
-			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgMaterial_msg7") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-
-			if (value == JOptionPane.YES_OPTION) {
-				int total = 0;
+		LinkedList<Edge> edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getEdgesList();
+		LinkedList<Face> facesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getFacesList();
 		
-				if (!edgesList.isEmpty()) {
-					
+		if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
+			if (listPanel.getSelectedValues().length != 0) {
+				String matName = degenerationsList.get(matIndex);
+				int value;
+				value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+				if (value == JOptionPane.YES_OPTION) {
+					int total = 0;		
+					if (!edgesList.isEmpty()) {
 						for (int j = 0; j < edgesList.size(); j++) {
 							if (edgesList.get(j).getValues().containsKey("DEGENERATION")) {
 								if (edgesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
@@ -500,28 +505,66 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 								}
 							}								
 						}
-					
-					
-					if ((total != 0) || (degenerationsList.size() == 1.0)) {
-						String msg = bundle.getString("dlgMaterial_msg14");
-						frame.getStatusBar().addText(msg);
-						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+								
+						if ((total != 0) || (degenerationsList.size() == 1.0)) {
+							String msg = bundle.getString("dlgCrossSec_msg31");
+							frame.getStatusBar().addText(msg);
+							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+						} else {
+							combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+							degenerationsList.remove(matIndex);
+							listPanel.setListData(this.updatesDegenerationNames());
+							listPanel.repaint();
+							listPanel.setSelectedIndex(0);
+						}
 					} else {
+						combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
 						degenerationsList.remove(matIndex);
 						listPanel.setListData(this.updatesDegenerationNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);
 					}
-				} else {
-					degenerationsList.remove(matIndex);
-					listPanel.setListData(this.updatesDegenerationNames());
-					listPanel.repaint();
-					listPanel.setSelectedIndex(0);
 				}
-			
-			}
+			}			
+		} else {
+			if (listPanel.getSelectedValues().length != 0) {
+				String matName = degenerationsList.get(matIndex);
+				int value;
+				value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + matName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+				if (value == JOptionPane.YES_OPTION) {
+					int total = 0;
+					if (!facesList.isEmpty()) {
+						for (int j = 0; j < facesList.size(); j++) {
+							if (facesList.get(j).getValues().containsKey("DEGENERATION")) {
+								if (facesList.get(j).getValues().get("DEGENERATION").equals(degenerationsList.get(matIndex))) {
+									total++;
+									j = facesList.size();
+								}
+							}								
+						}
+								
+						if ((total != 0) || (degenerationsList.size() == 1.0)) {
+							String msg = bundle.getString("dlgCrossSec_msg31");
+							frame.getStatusBar().addText(msg);
+							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+						} else {
+							combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+							degenerationsList.remove(matIndex);
+							listPanel.setListData(this.updatesDegenerationNames());
+							listPanel.repaint();
+							listPanel.setSelectedIndex(0);
+						}
+					} else {
+						combinable.getDegenerationsMap().remove(degenerationsList.get(matIndex));
+						degenerationsList.remove(matIndex);
+						listPanel.setListData(this.updatesDegenerationNames());
+						listPanel.repaint();
+						listPanel.setSelectedIndex(0);
+					}
+				}
+			}			
 		}
-	
 	}	
 
 	/** 

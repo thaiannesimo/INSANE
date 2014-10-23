@@ -580,7 +580,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelMousePressedCommand(new SetMoveWheelCommandJOGL(this));
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
-		((GeoJOGLView) this.view).getControllerJOGL().setVertices(this.view.getControllerJOGL().getDataStructure().getVerticesList());
+		((GeoJOGLView) this.view).getControllerJOGL().setVertices(this.view.getControllerJOGL().getModel().getVerticesList());
 
 	}
 
@@ -589,7 +589,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	 */
 	public HalfEdgeDataStructure getModel() {	
 		HalfEdgeDataStructure dataStructure;
-		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getDataStructure();
+		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getModel();
 		return dataStructure;
 	}
 
@@ -598,7 +598,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	 * @param dataStructure the half-edge data structure
 	 */
 	public void setModel(HalfEdgeDataStructure dataStructure) {
-		((GeoJOGLView) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		((GeoJOGLView) this.view).getControllerJOGL().setModel(dataStructure);
 		((GeoJOGLView) this.view).getControllerJOGL().setVertices(dataStructure.getVerticesList());
 		((GeoJOGLView) this.view).getControllerJOGL().init();
 		((GeoJOGLView) this.view).getControllerJOGL().compose();
@@ -2059,10 +2059,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
-		frame.getStatusBar().getGridButton().setEnabled(false);
+		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISÃO: false --> true
 		frame.getStatusBar().getGridButton().setSelected(false);
 
-		frame.getStatusBar().getSnapButton().setEnabled(false);
+		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISÃO: false --> true
 		frame.getStatusBar().getSnapButton().setSelected(false);
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);

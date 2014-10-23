@@ -486,7 +486,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 * @param dataStructure the half-edge data structure
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
-		((IViewJOGL) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		((IViewJOGL) this.view).getControllerJOGL().setModel(dataStructure);
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		((IViewJOGL) this.view).getControllerJOGL().compose();
 	}
@@ -499,7 +499,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 */
 	public HalfEdgeDataStructure getModel() {
 		HalfEdgeDataStructure dataStructure;
-		dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getDataStructure();
+		dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getModel();
 		return dataStructure;
 	}
 
@@ -519,7 +519,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	public void update(Observable arg0, Object arg1) {
 		this.getView().getDrawingAreaJOGL().recompose();
 		//this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
 
 	}
 

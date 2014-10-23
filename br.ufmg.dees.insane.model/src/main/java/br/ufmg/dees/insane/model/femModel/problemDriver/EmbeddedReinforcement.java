@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.element.ReinforcedElement;
 import br.ufmg.dees.insane.model.femModel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.model.femModel.element.ReinforcedElement;
 
 /** 
  * A class defining a parametric physically non-linear embedded reinforcemente mech problem driver.

@@ -390,6 +390,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 	private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
+	/** Variable used to determine whether the data to be written in the XML document relate to the input data. */
+	private boolean inputData = false;
+	
 	/**
 	 * Initialize this persistence.
 	 */
@@ -6475,6 +6478,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModelInputData() {
+		inputData = true;
 		fillFileFromSolution();
 		fillFileFromModelTree();
 		if (model instanceof NonLocalFemModel) {
@@ -9291,7 +9295,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				elm = elms.next();
 				OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);
 				if (elm instanceof FrameElement) {
-					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
+					String auxShape = elm.getShape().getClass().getSimpleName();									//INCLUSÃO!
+					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + auxShape, null);	//INCLUSÃO!							
+//					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);					//EXCLUSÃO!
 				} else {
 					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
 						elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + elm.getShape().getClass().getSimpleName(), null);
@@ -10699,76 +10705,91 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			root.addChild(elmScalarFunctions);
 
 			ListIterator<ScalarFunction> scalarFunctions = model.getScalarFunctionsList().listIterator();
+			
+			boolean aux = false;
+			ArrayList<String> auxiliar = new ArrayList<String>();
+			
 			while (scalarFunctions.hasNext()) {
-
 				scalarFunction = scalarFunctions.next();
-
-				fmt.applyPattern("0.000E00");
-				// Creating element "ScalarFunction"
-				OMElement elmScalarFunction = fac.createOMElement("ScalarFunction", "http://www.dees.ufmg.br", null);
-				elmScalarFunction.addAttribute("type", scalarFunction.getClass().getSimpleName(), null);
-				elmScalarFunction.addAttribute("label", "" + scalarFunction.getLabel(), null);
-
-				// Creating element "Amplitude"
-				if (scalarFunction.getAmplitude() != 0) {
-					OMElement elmAmplitude = fac.createOMElement("Amplitude", "http://www.dees.ufmg.br", null);
-					elmAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getAmplitude()))));
-					elmScalarFunction.addChild(elmAmplitude);
+				
+				for (int i = 0; i < auxiliar.size(); i++) {
+					if (auxiliar.get(i).equals(scalarFunction.getLabel())) {
+						aux = true;
+						break;
+					}
 				}
+				
+				if (!aux) {
+					auxiliar.add(scalarFunction.getLabel());
+					
+					fmt.applyPattern("0.000E00");
+					// Creating element "ScalarFunction"
+					OMElement elmScalarFunction = fac.createOMElement("ScalarFunction", "http://www.dees.ufmg.br", null);
+					elmScalarFunction.addAttribute("type", scalarFunction.getClass().getSimpleName(), null);
+					elmScalarFunction.addAttribute("label", "" + scalarFunction.getLabel(), null);
 
-				// Creating element "PhaseAngle"
-				if (scalarFunction.getPhaseAngle() != 0) {
-					OMElement elmPhaseAngle = fac.createOMElement("PhaseAngle", "http://www.dees.ufmg.br", null);
-					elmPhaseAngle.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPhaseAngle()))));
-					elmScalarFunction.addChild(elmPhaseAngle);
+					// Creating element "Amplitude"
+					if (scalarFunction.getAmplitude() != 0) {
+						OMElement elmAmplitude = fac.createOMElement("Amplitude", "http://www.dees.ufmg.br", null);
+						elmAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getAmplitude()))));
+						elmScalarFunction.addChild(elmAmplitude);
+					}
+
+					// Creating element "PhaseAngle"
+					if (scalarFunction.getPhaseAngle() != 0) {
+						OMElement elmPhaseAngle = fac.createOMElement("PhaseAngle", "http://www.dees.ufmg.br", null);
+						elmPhaseAngle.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPhaseAngle()))));
+						elmScalarFunction.addChild(elmPhaseAngle);
+					}
+
+					// Creating element "Period"
+					if (scalarFunction.getPeriod() != 0) {
+						OMElement elmPeriod = fac.createOMElement("Period", "http://www.dees.ufmg.br", null);
+						elmPeriod.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPeriod()))));
+						elmScalarFunction.addChild(elmPeriod);
+					}
+
+					// Creating element "Frequency"
+					if (scalarFunction instanceof HarmonicFunction && ((HarmonicFunction) scalarFunction).getFrequency() != 0) {
+						OMElement elmFrequency = fac.createOMElement("Frequency", "http://www.dees.ufmg.br", null);
+						elmFrequency.addChild(fac.createOMText(String.valueOf(fmt.format(((HarmonicFunction) scalarFunction).getFrequency()))));
+						elmScalarFunction.addChild(elmFrequency);
+					}
+
+					// Creating element "EndAmplitude"
+					if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getEndAmplitude() != 0) {
+						OMElement elmEndAmplitude = fac.createOMElement("EndAmplitude", "http://www.dees.ufmg.br", null);
+						elmEndAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getEndAmplitude()))));
+						elmScalarFunction.addChild(elmEndAmplitude);
+					}
+
+					// Creating element "Duration"
+					if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getDuration() != 0) {
+						OMElement elmDuration = fac.createOMElement("Duration", "http://www.dees.ufmg.br", null);
+						elmDuration.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getDuration()))));
+						elmScalarFunction.addChild(elmDuration);
+					}
+
+					// Creating element "FunctionStart"
+					if (scalarFunction.getStart() != 0) {
+						OMElement elmFunctionStart = fac.createOMElement("FunctionStart", "http://www.dees.ufmg.br", null);
+						elmFunctionStart.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getStart()))));
+						elmScalarFunction.addChild(elmFunctionStart);
+					}
+
+					// Creating element "FunctionEnd"
+					if (scalarFunction.getEnd() != 0) {
+						OMElement elmFunctionEnd = fac.createOMElement("FunctionEnd", "http://www.dees.ufmg.br", null);
+						elmFunctionEnd.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getEnd()))));
+						elmScalarFunction.addChild(elmFunctionEnd);
+					}
+
+					elmScalarFunctions.addChild(elmScalarFunction);
 				}
-
-				// Creating element "Period"
-				if (scalarFunction.getPeriod() != 0) {
-					OMElement elmPeriod = fac.createOMElement("Period", "http://www.dees.ufmg.br", null);
-					elmPeriod.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPeriod()))));
-					elmScalarFunction.addChild(elmPeriod);
-				}
-
-				// Creating element "Frequency"
-				if (scalarFunction instanceof HarmonicFunction && ((HarmonicFunction) scalarFunction).getFrequency() != 0) {
-					OMElement elmFrequency = fac.createOMElement("Frequency", "http://www.dees.ufmg.br", null);
-					elmFrequency.addChild(fac.createOMText(String.valueOf(fmt.format(((HarmonicFunction) scalarFunction).getFrequency()))));
-					elmScalarFunction.addChild(elmFrequency);
-				}
-
-				// Creating element "EndAmplitude"
-				if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getEndAmplitude() != 0) {
-					OMElement elmEndAmplitude = fac.createOMElement("EndAmplitude", "http://www.dees.ufmg.br", null);
-					elmEndAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getEndAmplitude()))));
-					elmScalarFunction.addChild(elmEndAmplitude);
-				}
-
-				// Creating element "Duration"
-				if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getDuration() != 0) {
-					OMElement elmDuration = fac.createOMElement("Duration", "http://www.dees.ufmg.br", null);
-					elmDuration.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getDuration()))));
-					elmScalarFunction.addChild(elmDuration);
-				}
-
-				// Creating element "FunctionStart"
-				if (scalarFunction.getStart() != 0) {
-					OMElement elmFunctionStart = fac.createOMElement("FunctionStart", "http://www.dees.ufmg.br", null);
-					elmFunctionStart.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getStart()))));
-					elmScalarFunction.addChild(elmFunctionStart);
-				}
-
-				// Creating element "FunctionEnd"
-				if (scalarFunction.getEnd() != 0) {
-					OMElement elmFunctionEnd = fac.createOMElement("FunctionEnd", "http://www.dees.ufmg.br", null);
-					elmFunctionEnd.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getEnd()))));
-					elmScalarFunction.addChild(elmFunctionEnd);
-				}
-
-				elmScalarFunctions.addChild(elmScalarFunction);
+		
 			}
 
-			// End of creating elements "LoadCombination"
+			// End of creating elements "ScalarFunctions"	//REVISÃO: LoadCombination --> ScalarFunctions
 
 			// ***LOADCOMBINATIONS TREE***
 
@@ -10776,26 +10797,54 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			OMElement elmLoadCombinations = fac.createOMElement("LoadCombinations", "http://www.dees.ufmg.br", null);
 			root.addChild(elmLoadCombinations);
 
-			lcomb = model.getLoadCombinationsList().get(q);
+			if (inputData) {
+				ListIterator<LoadCombination> loadCombination = model.getLoadCombinationsList().listIterator();
+				while (loadCombination.hasNext()) {
+					
+					lcomb = loadCombination.next();
+					
+					// Creating DOM element "LoadCombination"
+					OMElement elmLoadCombination = fac.createOMElement("LoadCombination", "http://www.dees.ufmg.br", null);
+					elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);
+					elmLoadCombinations.addChild(elmLoadCombination);
 
-			// Creating DOM element "LoadCombination"
-			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", "http://www.dees.ufmg.br", null);
-			elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);
-			elmLoadCombinations.addChild(elmLoadCombination);
+					ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
+					while (loadCases.hasNext()) {
 
-			ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
-			while (loadCases.hasNext()) {
+						loadcase = loadCases.next();
 
-				loadcase = loadCases.next();
+						fmt.applyPattern("0.000E00");
+						// Creating element "LoadCase"
+						OMElement elmLoadCase = fac.createOMElement("LoadCase", "http://www.dees.ufmg.br", null);
+						elmLoadCase.addAttribute("loading", "" + loadcase.getLabel(), null);
+						elmLoadCase.addAttribute("inc", "" + loadcase.isIncremental(), null);
+						elmLoadCase.addAttribute("scalarFunction", "" + loadcase.getScalarFunction().getLabel(), null);
+						elmLoadCombination.addChild(elmLoadCase);
+					}					
+				}
+			} else {
+				lcomb = model.getLoadCombinationsList().get(q);
 
-				fmt.applyPattern("0.000E00");
-				// Creating element "LoadCase"
-				OMElement elmLoadCase = fac.createOMElement("LoadCase", "http://www.dees.ufmg.br", null);
-				elmLoadCase.addAttribute("loading", "" + loadcase.getLabel(), null);
-				elmLoadCase.addAttribute("inc", "" + loadcase.isIncremental(), null);
-				elmLoadCase.addAttribute("scalarFunction", "" + loadcase.getScalarFunction().getLabel(), null);
-				elmLoadCombination.addChild(elmLoadCase);
+				// Creating DOM element "LoadCombination"
+				OMElement elmLoadCombination = fac.createOMElement("LoadCombination", "http://www.dees.ufmg.br", null);
+				elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);
+				elmLoadCombinations.addChild(elmLoadCombination);
+
+				ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
+				while (loadCases.hasNext()) {
+
+					loadcase = loadCases.next();
+
+					fmt.applyPattern("0.000E00");
+					// Creating element "LoadCase"
+					OMElement elmLoadCase = fac.createOMElement("LoadCase", "http://www.dees.ufmg.br", null);
+					elmLoadCase.addAttribute("loading", "" + loadcase.getLabel(), null);
+					elmLoadCase.addAttribute("inc", "" + loadcase.isIncremental(), null);
+					elmLoadCase.addAttribute("scalarFunction", "" + loadcase.getScalarFunction().getLabel(), null);
+					elmLoadCombination.addChild(elmLoadCase);
+				}				
 			}
+			
 			// End of creating elements "LoadCombination"
 
 			docOutput = root;

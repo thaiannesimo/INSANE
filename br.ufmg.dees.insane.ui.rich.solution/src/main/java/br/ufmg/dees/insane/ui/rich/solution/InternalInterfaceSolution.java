@@ -295,4 +295,14 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
+	 * @return
+	 */
+	@Override
+	public HalfEdgeDataStructure getModel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

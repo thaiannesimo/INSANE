@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;

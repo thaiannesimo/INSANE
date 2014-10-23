@@ -1545,9 +1545,9 @@ public class FillHEDSFromElementsData {
 	 * @param heModel data structure.
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
-	 * @param planarSubdivision heds.
+	 * @param solid heds.
 	 */
-	public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid planarSubdivision) {
+	public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
 		LinkedList<Edge> edges = heModel.getEdgesList();
 		LinkedList<Face> faces = heModel.getFacesList();
 
@@ -1562,15 +1562,15 @@ public class FillHEDSFromElementsData {
 			// vertex and put it
 			// on the list.
 			// If it doesn't just put it on the list.
-			if (checkVertex(vertices.get(i), planarSubdivision.getVerticesList())) {
-				Vertex v = (searchVertex(vertices.get(i), planarSubdivision.getVerticesList()));
+			if (checkVertex(vertices.get(i), solid.getVerticesList())) {
+				Vertex v = (searchVertex(vertices.get(i), solid.getVerticesList()));
 				// this.addVertex(v);
 				// Vertex v = this.verticesMap.get(vertices.get(i).getId());
 				int cont = vertices.indexOf(vertices.get(i));
 				vertices.remove(vertices.get(i));
 				vertices.add(cont, v);
 			} else {
-				planarSubdivision.getVerticesList().add(vertices.get(i));
+				solid.getVerticesList().add(vertices.get(i));
 			}
 			// Starts creating the data structure
 			if ((i + 1) == vertices.size()) {
@@ -1582,8 +1582,8 @@ public class FillHEDSFromElementsData {
 				// edge and put it on the
 				// list.
 				// If it doesn't create the edge and put it on the list.
-				if (checkEdge(edge, planarSubdivision.getEdgesList())) {
-					edge = searchEdge(edge, planarSubdivision.getEdgesList());
+				if (checkEdge(edge, solid.getEdgesList())) {
+					edge = searchEdge(edge, solid.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					// The halfEdegs are created and add in the loop list of
 					// this face.
@@ -1591,30 +1591,30 @@ public class FillHEDSFromElementsData {
 				} else {
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
-					planarSubdivision.getEdgesList().add(edge);
+					solid.getEdgesList().add(edge);
 					edges.add(edge);
 				}
 			} else {
 				edge = new Edge(vertices.get(i), vertices.get(i + 1));
 				edge.getRightHalfEdge().setLoop(loop);
 				edge.getLeftHalfEdge().setLoop(loop);
-				if (checkEdge(edge, planarSubdivision.getEdgesList())) {
-					edge = searchEdge(edge, planarSubdivision.getEdgesList());
+				if (checkEdge(edge, solid.getEdgesList())) {
+					edge = searchEdge(edge, solid.getEdgesList());
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
 				} else {
 					he = new HalfEdge(vertices.get(i), loop, edge);
 					loop.getHalfEdgeList().add(he);
-					planarSubdivision.getEdgesList().add(edge);
+					solid.getEdgesList().add(edge);
 					edges.add(edge);
 				}
 			}
 
 		}
 		Face face = new Face(faceId, loop);
-		face.setPlanarSubdivision(planarSubdivision);
+		face.setPlanarSubdivision(solid);
 		loop.setFace(face);
-		planarSubdivision.getFacesList().add(face);
+		solid.getFacesList().add(face);
 		faces.add(face);
 	}
 

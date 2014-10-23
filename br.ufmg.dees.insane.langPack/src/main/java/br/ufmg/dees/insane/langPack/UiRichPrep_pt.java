@@ -101,6 +101,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMakeHoleRet", "Inserir furo retangular"},
 		{"uiRemoveHole", "Remover furo"},
 		{"uiDivide", "Dividir em N partes"},
+		{"uiIsoMapping", "Mapeamento isoparamétrico pela divisão da aresta"},
 		{"uiDivideFrame", "Dividir elemento de barra"},
 		{"uiDivideBoundary", "Dividir contorno de elemento"},
 		{"uiBreak", "Quebrar na posi\u00e7\u00e3o indicada"},
@@ -338,6 +339,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		{"NotImplemented", "Este recurso ainda n\u00e3o foi implementado."},
 		{"dlgExistModel", "Um modelo com o mesmo nome j\u00e1 est\u00e1 aberto!"},
+		{"dlgSelectEdge", "Selecione a aresta a ser dividida." }, //INCLUSÃO
 
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
@@ -904,7 +906,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 						{"dlgProcessor_msg9", "O modelo foi solucionado."},
 						{"dlgProcessor_msg10", "Salve o modelo antes de processar."},
 						{"dlgProcessor_msg11", "Remoto"},
-
+						{"dlgProcessor_msg12", "Os par\u00e2metros da solução ainda n\u00e3o foram definidos."},
+						{"cmdVerifyDataProblem", "Os dados est\u00e3o incorretos!"},
+						{"warning", "Aten\u00e7\u00e3o"},
+						
 
 						// Processor Dialog Solution List
 						{"dlgSolution_msg0", "Tipo de Solu\u00e7\u00e3o"},
@@ -1014,7 +1019,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 										{"dlgFramedAttr_msg6", "Imagem"},
 										{"dlgFramedAttr_msg7", "Carregamento"},
 										{"dlgFramedAttr_msg8", "Varia\u00e7\u00e3o de temperatura"},
-
+										
+										//Isoparametric Mesh Dialog
+										{ "dlgIsoMapping_msg0", "Gerar malha isoparamétrica" },       //INCLUSÃO
+										{ "dlgIsoMapping_msg1", "Dividir aresta em" },
+										{ "dlgIsoMapping_msg2", "partes." },
+										{ "dlgClose", "Fechar" },
+										
 										//------------------------------------------------------------------------------
 										//                            Commands
 										//------------------------------------------------------------------------------

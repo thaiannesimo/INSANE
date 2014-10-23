@@ -66,7 +66,7 @@ public class ElementsDistributedLoadsCommand implements Command, Cloneable {
 				selected = controller.getSelectedEdgesList();
 			
 				ArrayList<Edge> edgesList = new ArrayList<Edge>();
-				edgesList.addAll(controller.getDataStructure().getEdgesList());
+				edgesList.addAll(controller.getModel().getEdgesList());
 			
 				if (!selected.isEmpty()) {
 					new LoadingElementsDistributedDialog(intFrame, selected);

@@ -91,6 +91,16 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
 	 * Constructor default.
 	 */
 	public FramedDynamicLinearModalAnalysis() {
+		
+	}
+	
+	/**
+	 * Constructs a Framed Dynamic Linear Modal Analysis and assigns the chosen analysis model.
+	 * @param analysisModelLabel the label of the chosen analysis model
+	 */
+	public FramedDynamicLinearModalAnalysis(String analysisModelLabel) {
+		this.setAnalysisModel(analysisModelLabel);			
+		
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		super.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());

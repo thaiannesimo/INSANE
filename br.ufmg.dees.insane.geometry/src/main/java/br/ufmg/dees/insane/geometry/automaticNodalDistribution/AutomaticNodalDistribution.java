@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.automaticNodalDistribution;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 

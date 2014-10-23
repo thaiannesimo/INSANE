@@ -69,7 +69,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		}
 
 		if (selected.isEmpty()) {
-			controller.getSelectedVerticesList().addAll(controller.getDataStructure().getVerticesList());
+			controller.getSelectedVerticesList().addAll(controller.getModel().getVerticesList());
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
 				selected.add(controller.getSelectedVerticesList().get(i));
 			}

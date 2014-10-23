@@ -44,12 +44,12 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
  * @author Samuel Silva Penna
- *
  */
 public class NewJOGLFrameModelCommand implements Command {
 
@@ -66,7 +66,7 @@ public class NewJOGLFrameModelCommand implements Command {
 		this.parent = parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 	}
-	
+
 	/**
 	 * @param parent The InternalInterface
 	 * @param frame The frame that calls this command and will be closed
@@ -96,14 +96,11 @@ public class NewJOGLFrameModelCommand implements Command {
 			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				File file = fileChooser.getSelectedFile();
 				if (file.exists() && file.isFile() && file.canRead()) {
-					JOptionPane.showMessageDialog(parent,
-							bundle.getString("dlgModelName_msg7"), 
-							bundle.getString("dlgErrorMsg"),
-							JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
 				} else {
 					String modelName = fileChooser.getSelectedFile().getName();
 					String path = fileChooser.getSelectedFile().getPath();
-					parent.setPath(path);	
+					parent.setPath(path);
 
 					FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 					intFrame.setPath(path);
@@ -118,14 +115,14 @@ public class NewJOGLFrameModelCommand implements Command {
 					save(intFrame, path, modelName);
 
 					// Opening a dialog to set the limits.
-					DrawingAreaSettingsDialog  dlg = new DrawingAreaSettingsDialog(intFrame);
+					DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(intFrame);
 					dlg.setVisible(true);
-					
+
 					if (hasDialog) {
 						this.frame.dispose();
 					}
 				}
-			} 
+			}
 		}
 	}
 
@@ -135,7 +132,7 @@ public class NewJOGLFrameModelCommand implements Command {
 	 * @param path path
 	 * @param label label
 	 */
-	private void save(FramedStaticLinearInternalInterfaceGeoJOGL parent, String path, String label) {
+	private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
 		if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
 			try {
 				File modelFile = new File(path);
@@ -144,7 +141,7 @@ public class NewJOGLFrameModelCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
 				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 
@@ -172,8 +169,7 @@ public class NewJOGLFrameModelCommand implements Command {
 	}
 
 	/**
-	 * @param frame
-	 *            the frame to set
+	 * @param frame the frame to set
 	 */
 	public void setFrame(InsaneInterface frame) {
 		this.parent = frame;

@@ -29,6 +29,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
@@ -49,15 +58,15 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	private HashMap<String, Double> degenerationValues;
 
 	/**Constructs a Prescribed Degeneration. */
-	public PrescribedDegeneration() {
-		this.degenerationValues = new HashMap<String, Double>(4);
-		this.setDegenerationValues(Degeneration.AREA, 0.0);
+	public PrescribedDegeneration() {									// Default: Seção (0.2 x 0.4)m²
+		this.degenerationValues = new HashMap<String, Double>(8);		// Default: espessura 1m
+		this.setDegenerationValues(Degeneration.AREA, 8e-2);
 		this.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
 		this.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
-		this.setDegenerationValues(Degeneration.HEIGHT, 1.0);
-		this.setDegenerationValues(Degeneration.INERTIA_X, 0.0);
-		this.setDegenerationValues(Degeneration.INERTIA_Y, 0.0);
-		this.setDegenerationValues(Degeneration.INERTIA_Z, 0.0);
+		this.setDegenerationValues(Degeneration.HEIGHT, 0.4);
+		this.setDegenerationValues(Degeneration.INERTIA_X, 7.328e-4);
+		this.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
+		this.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
 		this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
 	}
 	
@@ -362,7 +371,64 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public HashMap<String, Double> getDegenerationValues() {
 		return this.degenerationValues;
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
+		HashMap<String, Double> degenerationValues = new HashMap<String, Double>();
+		if (am instanceof PlaneFrame) {
+			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
+		} else if (am instanceof PlaneTruss) {
+			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+		} else if (am instanceof Beam) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
+		} else if (am instanceof Grid) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+			degenerationValues.put(Degeneration.INERTIA_X, this.degenerationValues.get(Degeneration.INERTIA_X));
+			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
+		} else if (am instanceof SpaceFrame) {
+			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+			degenerationValues.put(Degeneration.INERTIA_X, this.degenerationValues.get(Degeneration.INERTIA_X));
+			degenerationValues.put(Degeneration.INERTIA_Y, this.degenerationValues.get(Degeneration.INERTIA_Y));
+			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
+		}  else if (am instanceof SpaceTruss) {
+			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
+		} else if (am instanceof PlaneStress) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
+		} else if (am instanceof PlaneStrain) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
+		} else if (am instanceof Axisymmetric) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
+		} else {
+			degenerationValues = this.degenerationValues;
+		}
+		return degenerationValues;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void setDegenerationValues(String key, double d) {
@@ -379,14 +445,30 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 * @param map map
 	 */
 	public void setDegenerationValues2(HashMap<String, Double> map) {
-		this.area = map.get(Degeneration.AREA);
-		this.height = map.get(Degeneration.HEIGHT);
-		this.formFactorY = map.get(Degeneration.FORM_FACTOR_Y);
-		this.formFactorZ = map.get(Degeneration.FORM_FACTOR_Z);
-		this.ix = map.get(Degeneration.INERTIA_X);
-		this.iy = map.get(Degeneration.INERTIA_Y);
-		this.iz = map.get(Degeneration.INERTIA_Z);
-		this.thickness = map.get(Degeneration.THICKNESS);
+		if (map.containsKey(Degeneration.AREA)) {
+			this.area = map.get(Degeneration.AREA);			
+		}
+		if (map.containsKey(Degeneration.HEIGHT)) {
+			this.height = map.get(Degeneration.HEIGHT);			
+		}
+		if (map.containsKey(Degeneration.FORM_FACTOR_Y)) {
+			this.formFactorY = map.get(Degeneration.FORM_FACTOR_Y);			
+		}
+		if (map.containsKey(Degeneration.FORM_FACTOR_Z)) {
+			this.formFactorZ = map.get(Degeneration.FORM_FACTOR_Z);			
+		}
+		if (map.containsKey(Degeneration.INERTIA_X)) {
+			this.ix = map.get(Degeneration.INERTIA_X);			
+		}
+		if (map.containsKey(Degeneration.INERTIA_Y)) {
+			this.iy = map.get(Degeneration.INERTIA_Y);			
+		}
+		if (map.containsKey(Degeneration.INERTIA_Z)) {
+			this.iz = map.get(Degeneration.INERTIA_Z);			
+		}
+		if (map.containsKey(Degeneration.THICKNESS)) {
+			this.thickness = map.get(Degeneration.THICKNESS);			
+		}
 		this.degenerationValues = map;
 	}
 	

@@ -33,6 +33,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
@@ -50,6 +51,7 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 
 	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
+	private FaceVisualizable faceVisualizable = new FaceVisualizable();
 	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
 	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
 	private TemperatureVisualizable temperatureVisualizable = new TemperatureVisualizable();
@@ -109,7 +111,21 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
 		this.edgeVisualizable = edgeVisualizable;
 	}
+	
+	/**
+	 * @return the faceVisualizable
+	 */
+	public FaceVisualizable getFaceVisualizable() {
+		return faceVisualizable;
+	}
 
+	/**
+	 * @param faceVisualizable the faceVisualizable to set
+	 */
+	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
+		this.faceVisualizable = faceVisualizable;
+	}
+	
 	/**
 	 * Return the elementLoadVisualizable.
 	 * @return the elementLoadVisualizable

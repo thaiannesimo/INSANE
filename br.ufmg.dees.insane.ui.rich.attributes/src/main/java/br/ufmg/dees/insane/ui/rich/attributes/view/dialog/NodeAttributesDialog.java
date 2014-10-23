@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
@@ -106,7 +107,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
+		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -133,7 +134,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
-		if (!(combinable instanceof FramedStaticLinearAnalysis)) {
+		if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticLinearAnalysis)) {
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
 		}
@@ -482,7 +483,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 
 						Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);
+						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);	
 						
 						Double valueS = (Double) tableSprings.getComponentValue(j);
 						this.vertexList.get(i).setValue("SPRING-" + direction, valueS);
@@ -491,9 +492,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
 
 						Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueE);
+						this.vertexList.get(i).setValue("ENRICHMENT-" + direction, valueE); //REVISÃO: "RESTRAINT-" --> "ENRICHMENT-"
 
-						if (!(combinable instanceof FramedStaticLinearAnalysis)) {
+						if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticLinearAnalysis)) {
 							Double valueM = (Double) tableMass.getComponentValue(j);
 							this.vertexList.get(i).setValue("MASS-" + direction, valueM);
 
