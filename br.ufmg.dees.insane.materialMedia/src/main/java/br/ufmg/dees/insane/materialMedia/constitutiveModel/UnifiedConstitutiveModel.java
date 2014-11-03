@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
@@ -224,6 +225,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			//((SLFEPCMMaterialPointVonMises) this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
+		}  else if (this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
+			//((SLFEPCMMaterialPointVonMises) this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
+			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
+			stress = cpm.toVector(s.getTensor());
 		} else {
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
@@ -402,6 +408,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
+			return filter;
+		} else if (constModel.equals("SLFEPCM_UnidimensionalPlasticity")) {
+			filter = new SLFEPCM_UnidimensionalPlasticity();
 			return filter;
 		} else if (constModel.equals("SLFEPCM_MP_VonMises")) {
 			filter = new SLFEPCMMaterialPointVonMises();

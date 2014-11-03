@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
@@ -564,6 +565,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SpaceFrame");
 			SLFOCMSpaceFrameFilter filter = new SLFOCMSpaceFrameFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("SLFEPCM_UnidimensionalPlasticity")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_UnidimensionalPlasticity");
+			SLFEPCM_UnidimensionalPlasticity filter = new SLFEPCM_UnidimensionalPlasticity();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if ((constModel).equals("SLFICM_Kirchhoff_Plate_SIDamage_Mazars")) {

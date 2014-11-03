@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -121,6 +122,21 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			ct.mul(aux, l);
 			cpm.modifyInternalVariableOperator(ct, matProps);
 			return ct;
+		}
+		if (this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
+			IMatrix pointCoords = new IMatrix(3, 1);
+			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+			pointCoords.setElement(0, 0, mpCoords.getX());
+			pointCoords.setElement(1, 0, mpCoords.getY());
+			pointCoords.setElement(2, 0, mpCoords.getZ());
+			IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+			IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+			IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+			IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+			aux.mulTransposeLeft(l, r);
+			ct.mul(aux, l);
+			cpm.modifyInternalVariableOperator(ct, matProps);
+			return ct;			
 		}
 		return r;
 	}

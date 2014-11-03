@@ -73,7 +73,9 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @return The elastic tensor for Continuous Point Model.
 	 */
 	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("This is not a valid operation!");
+		//throw new UnsupportedOperationException("This is not a valid operation!");
+		Tensor secantOperator = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
+		return secantOperator;
 	}
 
 	/**
