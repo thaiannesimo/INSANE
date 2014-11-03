@@ -116,6 +116,16 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 0));
+		vec.setElement(2, a.getElement(2, 0));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IVector expandVector(IVector a) {
 		IVector vector = new IVector(6);
 		vector.zero();

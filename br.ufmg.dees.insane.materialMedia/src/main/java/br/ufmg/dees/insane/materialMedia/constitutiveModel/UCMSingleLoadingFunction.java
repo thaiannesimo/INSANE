@@ -108,7 +108,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		IMatrix r = cpm.reduceToMatrix(tangentOperator);
-		if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {
+		if (this.getFilter() instanceof SLFOCMSpaceFrameFilter || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
 			IMatrix pointCoords = new IMatrix(3, 1);
 			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
 			pointCoords.setElement(0, 0, mpCoords.getX());
@@ -122,21 +122,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			ct.mul(aux, l);
 			cpm.modifyInternalVariableOperator(ct, matProps);
 			return ct;
-		}
-		if (this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
-			IMatrix pointCoords = new IMatrix(3, 1);
-			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
-			pointCoords.setElement(0, 0, mpCoords.getX());
-			pointCoords.setElement(1, 0, mpCoords.getY());
-			pointCoords.setElement(2, 0, mpCoords.getZ());
-			IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
-			IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
-			IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
-			IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
-			aux.mulTransposeLeft(l, r);
-			ct.mul(aux, l);
-			cpm.modifyInternalVariableOperator(ct, matProps);
-			return ct;			
 		}
 		return r;
 	}

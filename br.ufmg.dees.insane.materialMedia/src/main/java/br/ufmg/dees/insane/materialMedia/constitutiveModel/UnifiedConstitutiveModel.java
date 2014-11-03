@@ -229,7 +229,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			//((SLFEPCMMaterialPointVonMises) this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
-			stress = cpm.toVector(s.getTensor());
+			stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
 		} else {
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));

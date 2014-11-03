@@ -192,7 +192,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		double elasticModulus = mat.getMaterialValues(VonMises.ELASTICITY);
 		double stress = elasticModulus * elasticStrains;
 		Tensor stressTensor = new Tensor(1);
-		stressTensor.setValue(stress);
+		stressTensor.setValue(1,stress);
 
 		cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, stressTensor);
 
@@ -206,7 +206,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 			elasticStrains = strainTensor.getValue() - alpha;
 			stress = elasticModulus * elasticStrains;
 			Tensor aux = new Tensor(1);
-			stressTensor.setValue(stress);
+			aux.setValue(stress);
 			cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, aux);
 			
 		}
