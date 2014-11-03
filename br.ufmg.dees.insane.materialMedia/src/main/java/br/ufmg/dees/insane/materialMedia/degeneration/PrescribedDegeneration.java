@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -420,6 +421,10 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
 		} else if (am instanceof Axisymmetric) {
+			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
+		} else if (am instanceof ReissnerMindlinPlate) {
 			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
 			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.util.documentation.Documentable;
@@ -194,6 +195,12 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
 			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
 		} else if (am instanceof Axisymmetric) {
+			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+			materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+			materialValues.put(Material.SHEAR_FACTOR, this.getMaterialValues(Material.SHEAR_FACTOR));
+			materialValues.put(Material.DENSITY, this.getMaterialValues(Material.DENSITY));
+		} else if (am instanceof ReissnerMindlinPlate) {
 			materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
 			materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
 			materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));

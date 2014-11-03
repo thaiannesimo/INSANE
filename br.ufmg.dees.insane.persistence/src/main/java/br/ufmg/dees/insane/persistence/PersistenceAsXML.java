@@ -10674,6 +10674,50 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					}
 				} // End of <ElmLineLoad>
 
+				// Creating DOM element "ElmAreaLoad"
+				elms = model.getElementsList().listIterator();
+				while (elms.hasNext()) {
+					elm = elms.next();
+					if (loading.elmAreaLoadContainsKey(elm)) {
+						ListIterator<ElementLoad> elmLoads = loading.getElmAreaLoad(elm).listIterator();
+						while (elmLoads.hasNext()) {
+							OMElement elmElmAreaLoad = fac.createOMElement("AreaLoad", "http://www.dees.ufmg.br", null);
+							elmElmAreaLoad.addAttribute("elm", "" + elm.getLabel(), null);
+							elLoad = elmLoads.next();
+
+							ListIterator<PointLoad> areaPtLoads = elLoad.getPointLoadsList().listIterator();
+							while (areaPtLoads.hasNext()) {
+								OMElement elmAreaPtLoad = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
+								ptLoad = areaPtLoads.next();
+
+								// Creating DOM element AreaLoadPoint
+								OMElement elmLoadPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+								fmt.applyPattern("###0.000");
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
+								elmLoadPoint.addChild(fac.createOMText(" "));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
+								elmLoadPoint.addChild(fac.createOMText(" "));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getZ()))));
+								elmAreaPtLoad.addChild(elmLoadPoint);
+
+								// Creating DOM element AreaLoad
+								OMElement elmLoad = fac.createOMElement("Load", "http://www.dees.ufmg.br", null);
+								fmt.applyPattern("0.000E00");
+								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+								for (int i = 0; i < elmNdf; i++) {
+									elmLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getLoad(i)))));
+									if (i != elmNdf - 1) {
+										elmLoad.addChild(fac.createOMText(" "));
+									}
+								}
+								elmAreaPtLoad.addChild(elmLoad);
+								elmElmAreaLoad.addChild(elmAreaPtLoad);
+							}
+							elmLoading.addChild(elmElmAreaLoad);
+						}
+					}
+				} // End of <ElmAreaLoad>
+				
 				// Creating DOM element "ThermalLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {

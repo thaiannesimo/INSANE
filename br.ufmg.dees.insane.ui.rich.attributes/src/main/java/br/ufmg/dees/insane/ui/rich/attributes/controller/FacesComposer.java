@@ -400,14 +400,14 @@ public class FacesComposer implements Composable {
 		double y = 0;
 		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
-			IMatrix m = new IMatrix(4, 4);
-			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			//IMatrix m = new IMatrix(4, 4);
+			//m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
 			pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
 			pt.setElement(0, 3, 1);
-			pt.mul(m);
+			//pt.mul(m);
 			x += pt.getElement(0, 0);
 			y += pt.getElement(0, 1);
 			z += pt.getElement(0, 2);

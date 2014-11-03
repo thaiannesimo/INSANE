@@ -67,6 +67,10 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		//CreateNewLineLoadDialog
 		{"dlgCNLLTitle", "Carga Linear"},
 		{"dlgCNLLWarning", "Uma carga linear com o mesmo nome j\u00e1 existe!"},
+			
+		//CreateNewAreaLoadDialog
+		{"dlgCNALTitle", "Carga de \u00e1rea"},
+		{"dlgCNALWarning", "Uma carga de \u00e1rea com o mesmo nome j\u00e1 existe!"},		
 
 		//CreateNewLoadCombinationDialog
 		{"dlgCNLCTitle", "Combina\u00e7\u00e3o de Cargas"},
@@ -118,7 +122,7 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		{"dlgLECTitle", "Carga Concentrada no Elemento"},
 		{"dlgLECChooseLoading", "Escolha o carregamento corrente"},
 		{"dlgLECChooseConcLoad", "Escolha a carga concentrada corrente"},
-		{"dlgLECWarning", "As dst\u00e2ncias s\u00e3o inv\u00e1lidas!"},
+		{"dlgLECWarning", "As dist\u00e2ncias s\u00e3o inv\u00e1lidas!"},
 		
 		//LoadingElementsDistributedDialog
 		{"dlgLEDTitle", "Carga Distribu\u00edda no Elemento"},
@@ -126,6 +130,12 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		{"dlgLEDChooseLineLoad", "Escolha a carga distribu\u00edda corrente"},
 		{"dlgLEDWarning", "As dist\u00e2ncias s\u00e3o inv\u00e1lidas!"},
 		{"dlgLEDWarning2", "Alguns valores n\u00e3o est\u00e3o corretos!"},
+		
+		//LoadingElementsAreaDialog
+		{"dlgLEATitle", "Carga de \u00e1rea no Elemento"},
+		{"dlgLEAChooseLoading", "Escolha o carregamento corrente"},
+		{"dlgLEAChooseAreaLoad", "Escolha a carga de \u00e1rea corrente"},
+		{"dlgLEAWarning", "As dist\u00e2ncias s\u00e3o inv\u00e1lidas!"},
 		
 		//LoadingNodesDialog
 		{"dlgLNTitle", "Carga Nodal"},

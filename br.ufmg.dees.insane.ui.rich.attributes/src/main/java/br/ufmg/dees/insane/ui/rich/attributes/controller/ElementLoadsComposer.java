@@ -35,6 +35,8 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.analysisModel.Plane;
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.drawJOGL.Draw;
 import br.ufmg.dees.insane.commons.drawJOGL.ElementLineLoadDraw;
@@ -44,14 +46,16 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.DomainAreaLoad;
 import br.ufmg.dees.insane.util.loads.DomainLineLoad;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
@@ -59,7 +63,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
- * The class compose the nodal loads.
+ * The class compose the element loads.
  * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
  * @since 13 November 2009    Last Update: December 2012.
  */
@@ -69,6 +73,7 @@ public class ElementLoadsComposer implements Composable {
 	private ArrayList<Draw> loadDraw = new ArrayList<Draw>();
 	private AttributesViewState attributesViewState;
 	private LinkedList<Edge> edges;
+	private LinkedList<Face> faces;
 	private ElementLoadVisualizable elementLoadVisualizable;
 	private Combinable combinable;
 
@@ -88,30 +93,20 @@ public class ElementLoadsComposer implements Composable {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
 		this.edges = model.getEdgesList();
+		this.faces = model.getFacesList();
 
 		 try {
-		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-		this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
-
+			 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
 		 } catch (ClassCastException e) {
-		 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-		 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
+			 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
 		 }
-
 	}
 
 	/** {@inheritDoc} */
 
 	public void compose() {
-		// if (this.nodalLoadVisualizable.isOn() &&
-		// !this.viewState.isInAction()) {
-		// if (((MeshJOGLPrepController) ((IViewJOGL)
-		// view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-		// restraintsCompose();
-		// } else {
-		// restraintsComposeSelection();
-		// }
-		// }
 		if (this.elementLoadVisualizable.isOn()) {
 			elementLoadsCompose();
 		}
@@ -153,15 +148,16 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**
-	 * The method compose the NODAL LOADS.
+	 * The method compose the ELEMENTS LOADS.
 	 */
 	private void elementLoadsCompose() {
 		try {
 
 			LoadCombination loadCombinationUtil = null;
+			
 			// the directions
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
-
+			
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
@@ -175,20 +171,17 @@ public class ElementLoadsComposer implements Composable {
 							ArrayList<String> list = new ArrayList<String>();
 							list.addAll(map.keySet());
 
-//							 for (int j = 0; j < list.size(); j++) {
-//							 edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
-//							 }
-
 							Edge edge = new Edge();
+							Face face = new Face();
 
 							// scale factor
 							double delta = 2 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 							double max = ((AttributesViewState) view.getViewStateJOGL()).getAbsMaxLoadValue();
 							double scaleFactor = 2 * delta / max;
 
-							Iterator<Edge> itr = this.edges.iterator();
-							while (itr.hasNext()) {
-								edge = itr.next();
+							Iterator<Edge> edgeIterator = this.edges.iterator();
+							while (edgeIterator.hasNext()) {
+								edge = edgeIterator.next();
 
 								// rotation matrix
 								double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
@@ -346,8 +339,6 @@ public class ElementLoadsComposer implements Composable {
 												loadDraw.add(draw);
 											}
 											
-																					
-
 										} else if (values.get(g) instanceof DomainLineLoad) {
 
 											// list with all the X
@@ -524,24 +515,179 @@ public class ElementLoadsComposer implements Composable {
 												loadDraw.add(draw);
 												
 											}
+										}
+									}
+								}
+							}
+							
+							Iterator<Face> faceIterator = this.faces.iterator();
+							while (faceIterator.hasNext()) {
+								face = faceIterator.next();
 
+								// rotation matrix
+								IMatrix rot = new IMatrix(3, 3);
+								rot.setIdentity();
+
+								// loads of the current face
+
+								if (map.get(face.getId()) != null) {
+
+									ArrayList<DomainLoad> values = map.get(face.getId());
+
+									for (int g = 0; g < values.size(); g++) {
+
+										if (values.get(g) instanceof DomainAreaLoad) {
+
+											IPoint3d vo = this.center(face);
+											
+											HashMap<String, Double> vdMap = new HashMap<String, Double>();
+
+											for (int i = 0; i < directions.size(); i++) {
+												vdMap.put(directions.get(i), values.get(g).getList().get(0).getLoad(i));
+											}
+											double rdx = 0.0;
+											double rdy = 0.0;
+											double rdz = 0.0;
+											double rrx = 0.0;
+											double rry = 0.0;
+											double rrz = 0.0;
+
+											if (vdMap.containsKey("Dx")) {
+												rdx = vdMap.get("Dx");
+											}
+
+											if (vdMap.containsKey("Dy")) {
+												rdy = vdMap.get("Dy");
+											}
+
+											if (vdMap.containsKey("Dz")) {
+												rdz = vdMap.get("Dz");
+											}
+
+											if (vdMap.containsKey("Rx")) {
+												rrx = vdMap.get("Rx");
+											}
+
+											if (vdMap.containsKey("Ry")) {
+												rry = vdMap.get("Ry");
+											}
+
+											if (vdMap.containsKey("Rz")) {
+												rrz = vdMap.get("Rz");
+											}
+
+											// RESTRAINT DX
+											if (rdx != 0.0) {
+												LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rdx > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdx < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DY
+											if (rdy != 0.0) {
+												LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rdy > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdy < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+
+												loadDraw.add(draw);
+											}
+
+											// RESTRAINT DZ
+											if (rdz != 0.0) {
+												LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rdz > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rdz < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RX
+											if (rrx != 0.0) {
+												LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rrx > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrx < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RY
+											if (rry != 0.0) {
+												LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rry > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rry < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
+											}
+
+											// Restraint RZ
+											if (rrz != 0.0) {
+												LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
+												draw.setRepresents(faces);
+
+												if (rrz > 0) {
+													draw.setOrientation(1);
+													draw.setLabelOn(false);
+
+												} else if (rrz < 0) {
+													draw.setOrientation(-1);
+													draw.setLabelOn(false);
+
+												}
+												loadDraw.add(draw);
 											}
 										}
 									}
 								}
-
 							}
-
 						}
 					}
 				}
-
-			
-
+			}
 		} catch (Exception e) {
-
 		}
-
 	}
 
 	/** {@inheritDoc} */
@@ -567,10 +713,14 @@ public class ElementLoadsComposer implements Composable {
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
-		if (combinable instanceof PlaneStaticLinearAnalysis)	{
+		if (combinable.getAnalysisModel() instanceof Plane || combinable.getAnalysisModel() instanceof Plate)	{
 			double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
 			IMatrix matrix = new IMatrix(m);
-			rot = ((PlaneStaticLinearAnalysis) combinable).getEdgeRotationMatrix(matrix);
+			if (combinable.getAnalysisModel() instanceof Plane) {
+				rot = ((Plane) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);				
+			} else if (combinable.getAnalysisModel() instanceof Plate) {
+				rot = ((Plate) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);				
+			}
 		}	
 		IVector pVector = p.toVector();
 		IPoint3d initialNode = edge.getVStart().getCoords();
@@ -582,6 +732,35 @@ public class ElementLoadsComposer implements Composable {
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
 
+	/**
+	 * The method return the center's coordinates of the face passed as parameter.
+	 * @param f the face.
+	 * @return the coordinates.
+	 */
+	public IPoint3d center(Face f) {
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		for (int i = 0; i < f.getLoopList().get(0).getHalfEdgeList().size(); i++) {
+			verticesList.add(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex());
+		}
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		for (int i = 0; i < verticesList.size(); i++) {
+			//IMatrix m = new IMatrix(4, 4);
+			//m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			IMatrix pt = new IMatrix(1, 4);
+			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
+			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
+			pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
+			pt.setElement(0, 3, 1);
+			//pt.mul(m);
+			x += pt.getElement(0, 0);
+			y += pt.getElement(0, 1);
+			z += pt.getElement(0, 2);
+		}
+		return (new IPoint3d(x / verticesList.size(), y / verticesList.size(), z / verticesList.size()));
+	}	
+	
 	/** {@inheritDoc} */
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub

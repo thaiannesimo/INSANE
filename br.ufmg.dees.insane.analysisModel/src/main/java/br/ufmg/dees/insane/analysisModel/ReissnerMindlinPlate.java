@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Samir Silva, Jamile Fuina
  * @since 18/05/2006, last modified June 2008
  */
-public class ReissnerMindlinPlate extends AnalysisModel implements Serializable {
+public class ReissnerMindlinPlate extends Plate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

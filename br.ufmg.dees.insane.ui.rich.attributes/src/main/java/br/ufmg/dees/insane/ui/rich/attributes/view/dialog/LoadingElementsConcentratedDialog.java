@@ -151,6 +151,13 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 		container.add(getPanelModify());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
+		
+		//Habilita o botao modify se existir algum carregamento selecionado.
+		if (loadings.getSelectedItem() != null && concLoads.getSelectedItem() != null) {
+			btnModify.setEnabled(true);
+		} else {
+			btnModify.setEnabled(false);
+		}	
 	}
 
 	/**
@@ -436,7 +443,12 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 
 			boolean control = false;
 			for (int i = 0; i < edgeList.size(); i++) {
-				if (edgeList.get(i).getLength() > Double.parseDouble(fieldDistA.getText())) {
+				
+				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+				numberFormat.setMaximumFractionDigits(3);
+				String length = numberFormat.format(edgeList.get(i).getLength());				
+				
+				if (Double.parseDouble(fieldDistA.getText()) > 0.0 && Double.parseDouble(fieldDistA.getText()) < Double.parseDouble(length)) {
 					control = true;
 				} else {
 					control = false;
@@ -474,7 +486,10 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 						}
 					}
 				}
-
+				
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				this.intFrame.getView().getControllerJOGL().deSelectAll();
 			} else {
 				fieldDistA.setText("0.0");
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

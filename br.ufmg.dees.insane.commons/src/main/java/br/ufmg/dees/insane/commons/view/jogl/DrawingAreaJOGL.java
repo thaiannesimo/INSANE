@@ -920,14 +920,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		ligthting(gl);
 
-		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
-		barycenter = this.view.getControllerJOGL().getBarycenter();
-		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
-		if (view.getViewStateJOGL().getBasePoint() == null) {
-			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
-			auxBary = this.view.getViewStateJOGL().getBasePoint();
-		}
-
 		// setting limits
 		if (this.view.getViewStateJOGL().isLimitsHasChanged()) {
 			this.view.getViewStateJOGL().setLimitsHasChanged(false);
@@ -945,7 +937,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
-
+		
+		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+		barycenter = this.view.getControllerJOGL().getBarycenter();
+		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
+		if (view.getViewStateJOGL().getBasePoint() == null) {
+			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
+			auxBary = this.view.getViewStateJOGL().getBasePoint();
+		}
+		
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
 

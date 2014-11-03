@@ -47,6 +47,7 @@ import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.analysisModel.Plane;
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -101,7 +102,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -109,6 +109,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCom
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
@@ -205,6 +206,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	// Element Attribute Commands
 	private Command cmdElementConcLoad = new ElementsConcentradedLoadsCommand(this);
 	private Command cmdElementLineLoads = new ElementsDistributedLoadsCommand(this);
+	private Command cmdElementDistAreaLoads = new ElementsAreaLoadsCommand(this);
 	private Command cmdElAttributes = new ElementAttributesCommand(this, 0);
 	private Command cmdTempChanges = new ElementAttributesCommand(this, 1);
 	private Command cmdEndReleases = new ElementAttributesCommand(this, 2);
@@ -356,7 +358,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu itemNodalLoads = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu itemElemPtLoads = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu itemElemLineLoads = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
-
+	private static CmdMenu itemElemDistAreaLoads = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
+	
 	// ToolBars Butons
 
 	// ToolBar File
@@ -436,6 +439,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdButton btnNodalLoads = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdButton btnElemPtLoads = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton btnElemLineLoads = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
+	private static CmdButton btnElemDistAreaLoads = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 	private static JToolBar secmatToolBar = new JToolBar();
 	private static CmdButton btnSectionList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
@@ -583,17 +587,24 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		// ((PostpJOGLController) ((PostpJOGLView)
 		// this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 		// }
+
 		
 		for (int i = 0; i < model.getVerticesList().size(); i++) {
 			model.getVerticesList().get(i).setId((i + 1) + "");
 		}
-		for (int i = 0; i < model.getEdgesList().size(); i++) {
-			model.getEdgesList().get(i).setId((i + 1) + "");
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			for (int i = 0; i < model.getEdgesList().size(); i++) {
+				model.getEdgesList().get(i).setId((i + 1) + "");
+			}
+			for (int i = 0; i < model.getFacesList().size(); i++) {
+				model.getFacesList().get(i).setIndex("E" + (i + 1) + "");
+			}				
+		} else {
+			for (int i = 0; i < model.getEdgesList().size(); i++) {
+				model.getEdgesList().get(i).setId("E" + (i + 1) + "");
+			}				
 		}
-		for (int i = 0; i < model.getFacesList().size(); i++) {
-			model.getFacesList().get(i).setIndex((i + 1) + "");
-		}		
-		
+	
 		this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
 		this.halfEdgeModelList.add(model);
 
@@ -886,8 +897,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemLoadCases.setText("Set load cases");
 		/**************************************************************/
 		itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
-		itemElemPtLoads.setText(bundle.getString("uiFem_ECForces"));
-		itemElemLineLoads.setText(bundle.getString("uiFem_EDForces"));
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			itemElemPtLoads.setText(bundle.getString("uiFem_PECForces"));
+			itemElemLineLoads.setText(bundle.getString("uiFem_PEDForces"));			
+		} else {
+			itemElemPtLoads.setText(bundle.getString("uiFem_ECForces"));
+			itemElemLineLoads.setText(bundle.getString("uiFem_EDForces"));			
+		}
+		itemElemDistAreaLoads.setText(bundle.getString("uiFem_ESForces"));
 
 		loadsToolBar.setName(bundle.getString("uiFem_Load"));
 		btnLoadCombinations.setToolTipText(bundle.getString("uiFem_Combin"));
@@ -895,8 +912,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnLoadCases.setToolTipText("Set load cases");
 		/**************************************************************/
 		btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
-		btnElemPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
-		btnElemLineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			btnElemPtLoads.setToolTipText(bundle.getString("uiFem_PECForces"));
+			btnElemLineLoads.setToolTipText(bundle.getString("uiFem_PEDForces"));			
+		} else {
+			btnElemPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
+			btnElemLineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));			
+		}
+		btnElemDistAreaLoads.setToolTipText(bundle.getString("uiFem_ESForces"));
 
 		// Menu Window
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
@@ -1489,8 +1512,16 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemElemLineLoads.setCommand(cmdElementLineLoads);
 		itemElemLineLoads.addActionListener(this);
 		itemElemLineLoads.setEnabled(true);
+		
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			menuElement.add(itemElemDistAreaLoads);
+			itemElemDistAreaLoads.removeListeners();
+			itemElemDistAreaLoads.setCommand(cmdElementDistAreaLoads);
+			itemElemDistAreaLoads.addActionListener(this);
+			itemElemDistAreaLoads.setEnabled(true);			
+		}
 
-		if (!(this.getCombinable() instanceof PlaneStaticLinearAnalysis)) {
+		if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
 			menuElement.addSeparator();
 			
 			menuElement.add(itemElemTempChanges);
@@ -1659,7 +1690,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnElmAttributes.setCommand(cmdElAttributes);
 		btnElmAttributes.addActionListener(this);		
 		
-		if (!(this.getCombinable() instanceof PlaneStaticLinearAnalysis)) {
+		if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
 			elmToolBar.add(btnTempChanges);
 			setDimensionButtons(btnTempChanges);
 			btnTempChanges.removeListeners();
@@ -1758,6 +1789,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnElemLineLoads.setCommand(cmdElementLineLoads);
 		btnElemLineLoads.addActionListener(this);
 		btnElemLineLoads.setEnabled(true);
+		
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			loadsToolBar.add(btnElemDistAreaLoads);
+			setDimensionButtons(btnElemDistAreaLoads);
+			btnElemDistAreaLoads.removeListeners();
+			btnElemDistAreaLoads.setCommand(cmdElementDistAreaLoads);
+			btnElemDistAreaLoads.addActionListener(this);
+			btnElemDistAreaLoads.setEnabled(true);			
+		}
 
 		return loadsToolBar;
 	}
@@ -2079,7 +2119,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		onOffToolBar.add(showElementsLabelsButton);
 		setDimensionButtons(showElementsLabelsButton);
 		showElementsLabelsButton.removeListeners();
-		if (!(this.getCombinable().getAnalysisModel() instanceof Plane)) {
+		if (!(this.getCombinable().getAnalysisModel() instanceof Plane) && !(this.getCombinable().getAnalysisModel() instanceof Plate)) {
 			showElementsLabelsButton.setCommand(cmdShowEdgesLabels);			
 		} else {
 			showElementsLabelsButton.setCommand(cmdShowFacesLabels);

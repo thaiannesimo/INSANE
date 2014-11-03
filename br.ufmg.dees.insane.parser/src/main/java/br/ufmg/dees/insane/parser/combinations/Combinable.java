@@ -169,7 +169,7 @@ public abstract class Combinable implements Serializable {
 				i = materialList.size();
 			}
 		}
-		if (this instanceof FramedStaticLinearAnalysis || this instanceof PlaneStaticLinearAnalysis) {
+		if (this instanceof FramedStaticLinearAnalysis || this instanceof PlaneStaticLinearAnalysis || this instanceof PlateStaticLinearAnalysis) {
 			return mat.getMaterialValues(analysisModel);			
 		} else {
 			return mat.getMaterialValues();			
@@ -335,6 +335,8 @@ public abstract class Combinable implements Serializable {
 			return new FramedStaticLinearAnalysis();
 		} else if (s.equals("Plane Static Linear Analysis")) {
 			return new PlaneStaticLinearAnalysis();		
+		} else if (s.equals("Plate Static Linear Analysis")) {
+			return new PlateStaticLinearAnalysis();		
 		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
@@ -356,6 +358,8 @@ public abstract class Combinable implements Serializable {
 			return new FramedStaticLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Plane Static Linear Analysis")) {
 			return new PlaneStaticLinearAnalysis(analysisModelLabel);		
+		} else if (combinableLabel.equals("Plate Static Linear Analysis")) {
+			return new PlateStaticLinearAnalysis(analysisModelLabel);		
 		} else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
@@ -388,6 +392,7 @@ public abstract class Combinable implements Serializable {
 	public static ArrayList<String> getInstanciablesPlane() {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Plane Static Linear Analysis");
+		s.add("Plate Static Linear Analysis");		
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}

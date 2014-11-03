@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samir Silva, Jamile Fuina
  * @since 30/05/2006, last modified June 2008
  */
-public abstract class KirchhoffPlate extends AnalysisModel {
+public abstract class KirchhoffPlate extends Plate {
 
 	private static final long serialVersionUID = 1L;
 

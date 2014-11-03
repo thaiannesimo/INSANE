@@ -31,6 +31,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -57,6 +58,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 
 /**
@@ -126,26 +128,6 @@ public class MeshJOGLController extends ControllerJOGL {
 			composable.getVisualizable().setIsOn(st);
 		}
 	}
-	
-// ****************************************************************************	
-	
-	/** Composes the lists of draws. */
-	@Override
-	public void compose() {
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.compose();
-			}
-		}
-
-		this.setBarycenter(new Vertex());
-		this.setBarycenter(this.computeBarycenter());
-		//IPoint3d p3d = this.getBarycenter().getCoords();
-		//this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
-
-	} // end Compose
 
 // ****************************************************************************
 
@@ -569,7 +551,41 @@ public class MeshJOGLController extends ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
-		return null;
+		IMatrix pt = new IMatrix(1, 4);
+		
+		LinkedList<Vertex> vertices = super.getModel().getVerticesList();
+		
+		double xMin = ((vertices.get(0)).getCoords()).getX();
+		double yMin = ((vertices.get(0)).getCoords()).getY();
+		double xMax = ((vertices.get(0)).getCoords()).getX();
+		double yMax = ((vertices.get(0)).getCoords()).getY();
+
+		for (int i = 0; i < vertices.size(); i++) {
+			pt.setElement(0, 0, ((vertices.get(i)).getCoords()).getX());
+			pt.setElement(0, 1, ((vertices.get(i)).getCoords()).getY());
+			pt.setElement(0, 2, ((vertices.get(i)).getCoords()).getZ());
+			pt.setElement(0, 3, 1);
+
+			if (pt.getElement(0, 0) <= xMin) {
+				xMin = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) <= yMin) {
+				yMin = pt.getElement(0, 1);
+			}
+			if (pt.getElement(0, 0) >= xMax) {
+				xMax = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) >= yMax) {
+				yMax = pt.getElement(0, 1);
+			}
+		}
+		yMin -= 0.000005;
+		yMax += 0.000005;
+		xMin -= 0.000005;
+		xMax += 0.000005;
+
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		return limits;
 	}
 	
 	

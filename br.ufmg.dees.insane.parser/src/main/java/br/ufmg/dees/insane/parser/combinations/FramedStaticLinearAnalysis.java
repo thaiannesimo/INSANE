@@ -468,9 +468,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		return mat;
 	}
 
-	
 	/**
-	 * Gets the material of a prescribed degeneration. 
+	 * Builder of the finite element model. 
 	 * @param dataStructure the data structure
 	 * @return femModel 
 	 */

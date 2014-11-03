@@ -777,6 +777,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			// Show Distance Between Vertices Command
 			{ "cmdSDMsg1", "Select two vertices." }, { "cmdSDMsg2", "Distances ----> " }, { "cmdSDMsg3", "Total distance between vertices: " }, { "cmdSDMsg4", "Select only two vertices." },
 
+			// Isoparametric mapping by dividing the edge
+			{ "cmdIsoMappMsg", "Select one edge." },
 	};
 
 }

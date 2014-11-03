@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -70,6 +71,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.DomainAreaLoad;
 import br.ufmg.dees.insane.util.loads.DomainLineLoad;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
@@ -321,9 +323,8 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		return mat;
 	}
 
-	
 	/**
-	 * Gets the material of a prescribed degeneration. 
+	 * Builder of the finite element model. 
 	 * @param dataStructure the data structure
 	 * @return femModel 
 	 */
@@ -506,112 +507,140 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 			}
 			newLoading.setNodalValues(mapNodal);
 			
-			// the point loads and element line loads on the edges of the element
+			// the point loads and line loads on the edges of the element and the area loads on the face of the element
 			ArrayList<String> keysPLoad = new ArrayList<String>();
 			keysPLoad.addAll(loading.getElementLoads().keySet());
 			HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
 			HashMap<Element, ArrayList<ElementLoad>> mapLLoad = new HashMap<Element, ArrayList<ElementLoad>>();
+			HashMap<Element, ArrayList<ElementLoad>> mapALoad = new HashMap<Element, ArrayList<ElementLoad>>();
 		
 			for (int j = 0; j < keysPLoad.size(); j++) {
 				
-				Edge edge = null;
-				
-				for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-					if (keysPLoad.get(j).equals(dataStructure.getEdgesList().get(k).getId())) {
-						edge = dataStructure.getEdgesList().get(k);
+				if (!(keysPLoad.get(j).startsWith("E"))) {
+					
+					Edge edge = null;
+					
+					for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
+						if (keysPLoad.get(j).equals(dataStructure.getEdgesList().get(k).getId())) {
+							edge = dataStructure.getEdgesList().get(k);
+						}
 					}
-				}
-				
-				double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
-				IMatrix matrix = new IMatrix(m);
-				IMatrix rot = this.getEdgeRotationMatrix(matrix);
-				IMatrix rotation = new IMatrix(rot.getMatrix());
-				rotation.transpose();			
-						
-				ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
-				
-				ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
-				ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
-				
-				for (int k = 0; k < domainLoads.size(); k++) {
-					if (domainLoads.get(k) instanceof DomainPontualLoad) {					
-						IPoint3d p = domainLoads.get(k).getList().get(0).getCoord();
-						IVector pVector = p.toVector();
-						IVector temp = new IVector(pVector.getSize());
-						temp.mul(rotation, pVector);						
-		
-						PointLoad pl = new PointLoad();
-						pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
-						pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-						
-						pointLoads.add(pl);
-					} else if (domainLoads.get(k) instanceof DomainLineLoad) {
-						IPoint3d p1 = domainLoads.get(k).getList().get(0).getCoord();
-						IVector p1Vector = p1.toVector();
-						IVector temp1 = new IVector(p1Vector.getSize());
-						temp1.mul(rotation, p1Vector);						
-						
-						IPoint3d p2 = domainLoads.get(k).getList().get(1).getCoord();
-						IVector p2Vector = p2.toVector();
-						IVector temp2 = new IVector(p2Vector.getSize());
-						temp2.mul(rotation, p2Vector);							
-											
-						ElementLoad el = new ElementLineLoad();
-						
-						PointLoad pl1 = new PointLoad();
-						pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1), edge.getVStart().getCoords().getZ() + temp1.getElement(2));
-						pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-						
-						PointLoad pl2 = new PointLoad();
-						pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1), edge.getVStart().getCoords().getZ() + temp2.getElement(2));
-						pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
-						
-						((ElementLineLoad) el).add(pl1);
-						((ElementLineLoad) el).add(pl2);
-						((ElementLineLoad) el).initShape();
-						
-						elementLoads.add(el);						
+					
+					double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
+					IMatrix matrix = new IMatrix(m);
+					IMatrix rot = this.getEdgeRotationMatrix(matrix);
+					IMatrix rotation = new IMatrix(rot.getMatrix());
+					rotation.transpose();			
+							
+					ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
+					
+					ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
+					ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
+					
+					for (int k = 0; k < domainLoads.size(); k++) {
+						if (domainLoads.get(k) instanceof DomainPontualLoad) {					
+							IPoint3d p = domainLoads.get(k).getList().get(0).getCoord();
+							IVector pVector = p.toVector();
+							IVector temp = new IVector(pVector.getSize());
+							temp.mul(rotation, pVector);						
+			
+							PointLoad pl = new PointLoad();
+							pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
+							pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
+							
+							pointLoads.add(pl);
+						} else if (domainLoads.get(k) instanceof DomainLineLoad) {
+							IPoint3d p1 = domainLoads.get(k).getList().get(0).getCoord();
+							IVector p1Vector = p1.toVector();
+							IVector temp1 = new IVector(p1Vector.getSize());
+							temp1.mul(rotation, p1Vector);						
+							
+							IPoint3d p2 = domainLoads.get(k).getList().get(1).getCoord();
+							IVector p2Vector = p2.toVector();
+							IVector temp2 = new IVector(p2Vector.getSize());
+							temp2.mul(rotation, p2Vector);							
+												
+							ElementLoad el = new ElementLineLoad();
+							
+							PointLoad pl1 = new PointLoad();
+							pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1), edge.getVStart().getCoords().getZ() + temp1.getElement(2));
+							pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
+							
+							PointLoad pl2 = new PointLoad();
+							pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1), edge.getVStart().getCoords().getZ() + temp2.getElement(2));
+							pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
+							
+							((ElementLineLoad) el).add(pl1);
+							((ElementLineLoad) el).add(pl2);
+							((ElementLineLoad) el).initShape();
+							
+							elementLoads.add(el);						
+						}
 					}
-				}
-									
-				String key = "";
-				boolean found = false;
-				
-				for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-					for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
-						if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
-							key = dataStructure.getFacesList().get(k).getId();
-							found = true;
+										
+					String key = "";
+					boolean found = false;
+					
+					for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
+						for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+							if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
+								key = dataStructure.getFacesList().get(k).getId();
+								found = true;
+								break;
+							}
+						}
+						if (found) {
 							break;
 						}
 					}
-					if (found) {
-						break;
+					
+					if (!found) {
+						key = keysPLoad.get(j);
+					}			
+					
+					if (!mapPLoad.containsKey(model.getElement(key))) {
+						mapPLoad.put(model.getElement(key), pointLoads);				
+					} else {
+						for (int k = 0; k < pointLoads.size(); k++) {
+							mapPLoad.get(model.getElement(key)).add(pointLoads.get(k));
+						}
 					}
-				}
-				
-				if (!found) {
-					key = keysPLoad.get(j);
-				}			
-				
-				if (!mapPLoad.containsKey(model.getElement(key))) {
-					mapPLoad.put(model.getElement(key), pointLoads);				
-				} else {
-					for (int k = 0; k < pointLoads.size(); k++) {
-						mapPLoad.get(model.getElement(key)).add(pointLoads.get(k));
-					}
-				}
-				if (!mapLLoad.containsKey(model.getElement(key))) {
-					mapLLoad.put(model.getElement(key), elementLoads);					
-				} else {
-					for (int k = 0; k < elementLoads.size(); k++) {
-						mapLLoad.get(model.getElement(key)).add(elementLoads.get(k));
+					if (!mapLLoad.containsKey(model.getElement(key))) {
+						mapLLoad.put(model.getElement(key), elementLoads);					
+					} else {
+						for (int k = 0; k < elementLoads.size(); k++) {
+							mapLLoad.get(model.getElement(key)).add(elementLoads.get(k));
+						}					
 					}					
+				} else {
+					ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
+
+					ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
+					
+					for (int k = 0; k < domainLoads.size(); k++) {
+						if (domainLoads.get(k) instanceof DomainAreaLoad) {
+							ElementLoad el = new ElementAreaLoad();						
+							
+							for (int m = 0; m < domainLoads.get(k).getList().size(); m++) {
+								PointLoad pli = new PointLoad();
+								pli.setCoord(domainLoads.get(k).getList().get(m).getCoord());
+								pli.setLoad(domainLoads.get(k).getList().get(m).getLoads());							
+								((ElementAreaLoad) el).add(pli);
+							}
+							
+							((ElementAreaLoad) el).initShape();						
+							
+							elementLoads.add(el);
+						} 
+					}
+					mapALoad.put(model.getElement(keysPLoad.get(j)), elementLoads);					
 				}
+
 			}
 			
 			newLoading.setElmPointLoads(mapPLoad);
 			newLoading.setElmLineLoads(mapLLoad);
+			newLoading.setElmAreaLoads(mapALoad);	
 			
 			// adding the Initial Equivalent Nodal Forces
 			ArrayList<String> keysIniEq = new ArrayList<String>();

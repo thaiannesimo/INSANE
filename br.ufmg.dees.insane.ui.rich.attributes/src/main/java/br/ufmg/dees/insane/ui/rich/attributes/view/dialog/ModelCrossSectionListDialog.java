@@ -59,6 +59,9 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -185,10 +188,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		}
 		cmbDegMedia.setPreferredSize(dimComboBox);
 		if (idDegenerationList.size() != 0) {
-			if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
-				cmbDegMedia.setSelectedIndex(0);				
-			} else {
+			if (combinable.getAnalysisModel() instanceof PlaneStress || combinable.getAnalysisModel() instanceof PlaneStrain || combinable.getAnalysisModel() instanceof Axisymmetric) {
 				cmbDegMedia.setSelectedIndex(4);				
+			} else {
+				cmbDegMedia.setSelectedIndex(0);				
 			}
 		}
 		
