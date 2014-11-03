@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.consistence;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -9,8 +35,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 public class Divisions {
 
 	/**
-	 * @param edge
-	 * @return
+	 * @param edge The edge to be inquired.
+	 * @return The number of divisions of the edge.
 	 */
 	public static int getNumberOfDivisions(Edge edge) {
 		if (edge.getValues().containsKey("nDivisions")) {
@@ -21,8 +47,8 @@ public class Divisions {
 	}
 
 	/**
-	 * @param edge
-	 * @param divisions
+	 * @param edge The edge to have it's number of divisions changed.
+	 * @param divisions The number of divisions to set.
 	 */
 	public static void setNumberOfDivisions(Edge edge, int divisions) {
 

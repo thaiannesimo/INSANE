@@ -22,6 +22,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
@@ -45,40 +46,20 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 		double a = g[0];
 		double b = g[1];
 				
-		IVector n = new IVector(12);
+		IVector n = new IVector(12);		
 		
-		System.out.println(a);
-		System.out.println(b);
-		
-		double n0 = (1/32) * (1 - a) * (1 - b) * (9 * (a * a + b * b) - 10);
-		double n1 = ((9/32) * (1 - b) * (1 - a * a) * (1 - 3 * a));
-		double n2 = ((9/32) * (1 - b) * (1 - a * a) * (1 + 3 * a));
-		double n3 = ((1/32) * (1 + a) * (1 - b) * (9 * (a * a + b * b) - 10));
-		double n4 = ((9/32) * (1 + a) * (1 - b * b) * (1 - 3 * b));
-		double n5 = ((9/32) * (1 + a) * (1 - b * b) * (1 + 3 * b));
-		double n6 = ((1/32) * (1 + a) * (1 + b) * (9 * (a * a + b * b) - 10));
-		double n7 = ((9/32) * (1 + b) * (1 - a * a) * (1 + 3 * a));
-		double n8 = ((9/32) * (1 + b) * (1 - a * a) * (1 - 3 * a));
-		double n9 = ((1/32) * (1 - a) * (1 + b) * (9 * (a * a + b * b) - 10));
-		double n10 = ((9/32) * (1 - a) * (1 - b * b) * (1 + 3 * b));
-		double n11 = ((9/32) * (1 - a) * (1 - b * b) * (1 - 3 * b));
-		
-		
-		System.out.println("Funções de forma:");
-		System.out.println(n0);
-		System.out.println(n1);
-		System.out.println(n2);
-		System.out.println(n3);
-		System.out.println(n4);
-		System.out.println(n5);
-		System.out.println(n6);
-		System.out.println(n7);
-		System.out.println(n8);
-		System.out.println(n9);
-		System.out.println(n10);
-		System.out.println(n11);
-		System.out.println("----------------------------------");
-
+		double n0 = ((1 - a) * (1 - b) * (9 * (a * a + b * b) - 10)) / 32;
+		double n1 = (9 * (1 - b) * (1 - a * a) * (1 - 3 * a)) / 32;
+		double n2 = (9 * (1 - b) * (1 - a * a) * (1 + 3 * a)) / 32;
+		double n3 = ((1 + a) * (1 - b) * (9 * (a * a + b * b) - 10)) / 32;
+		double n4 = (9 * (1 + a) * (1 - b * b) * (1 - 3 * b)) / 32;
+		double n5 = (9 * (1 + a) * (1 - b * b) * (1 + 3 * b)) / 32;
+		double n6 = ((1 + a) * (1 + b) * (9 * (a * a + b * b) - 10)) / 32;
+		double n7 = (9 * (1 + b) * (1 - a * a) * (1 + 3 * a)) / 32;
+		double n8 = (9 * (1 + b) * (1 - a * a) * (1 - 3 * a)) / 32;
+		double n9 = ((1 - a) * (1 + b) * (9 * (a * a + b * b) - 10)) / 32;
+		double n10 = (9 * (1 - a) * (1 - b * b) * (1 + 3 * b)) / 32;
+		double n11 = (9 * (1 - a) * (1 - b * b) * (1 - 3 * b)) / 32;
 		
 		n.setElement(0, n0);
 		n.setElement(1, n1);

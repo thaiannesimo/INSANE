@@ -9,9 +9,17 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.coordinates.Csi3;
+import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.coordinates.Csi3Mesh;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author gabriel
@@ -85,62 +93,155 @@ public class Triangular {
 			d = 1;
 		}
 
-		Loop loop = face.getLoopList().getFirst();
-
-		HalfEdge he1 = loop.getHalfEdgeList().get(0);
-		HalfEdge he2 = loop.getHalfEdgeList().get(1);
-		HalfEdge he3 = loop.getHalfEdgeList().get(2);
-
-		Vertex v1 = he3.getVertex();
-		Vertex v2 = he1.getVertex();
-		Vertex v3 = he2.getVertex();
-
 		Csi3Mesh basis = new Csi3Mesh();
-
 		basis.generateMesh(d);
 
-		double x1 = v1.getCoords().getX();
-		double y1 = v1.getCoords().getY();
-		double z1 = v1.getCoords().getZ();
+		Curve curveList[] = new Curve[3];		
+		IMatrix boundaryKnots = new IMatrix(10, 3);
 
-		double x2 = v2.getCoords().getX();
-		double y2 = v2.getCoords().getY();
-		double z2 = v2.getCoords().getZ();
 
-		double x3 = v3.getCoords().getX();
-		double y3 = v3.getCoords().getY();
-		double z3 = v3.getCoords().getZ();
+		for (int i = 0; i < 3; i++) {
+			
+			IPoint3d pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
+			IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd().getCoords();
+
+			try {
+				face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
+				pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[0];
+				pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[1];
+			} catch (NullPointerException e) {
+				// TODO: handle exception
+			}
+			
+			Vertex vAux1Start = new Vertex();
+			Vertex vAux1End = new Vertex();
+			vAux1Start.setCoords(pIni);
+			vAux1End.setCoords(pEnd);
+			
+			boolean invert;
+			
+			if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getVertex().isTheSame(vAux1Start)) {
+				invert = false;
+			}else {
+				invert = true;
+			}
+			
+
+
+			if (face.getLoopList().getFirst().getHalfEdgeList().get(i)
+					.getEdge().getShapeCurve() instanceof L4Curve) {
+				L4Curve curve = (L4Curve) face.getLoopList().getFirst()
+						.getHalfEdgeList().get(i).getEdge().getShapeCurve();				
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else if (face.getLoopList().getFirst().getHalfEdgeList().get(i)
+					.getEdge().getShapeCurve() instanceof CubicCurve) {
+				CubicCurve curve = (CubicCurve) face.getLoopList().getFirst()
+						.getHalfEdgeList().get(i).getEdge().getShapeCurve();				
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else if (face.getLoopList().getFirst().getHalfEdgeList().get(i)
+					.getEdge().getShapeCurve() instanceof QuadraticCurve) {
+				QuadraticCurve curve = (QuadraticCurve) face.getLoopList()
+						.getFirst().getHalfEdgeList().get(i).getEdge()
+						.getShapeCurve();
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
+				Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else {
+				LinearCurve curve = new LinearCurve(pIni, pEnd);
+				curve.setNParts(3);
+				curveList[i] = curve;
+			}
+						
+			if (invert) {				
+				boundaryKnots.setElement(3*i, 0, curveList[i].getDiscrete()[3].getX());
+				boundaryKnots.setElement(3*i, 1, curveList[i].getDiscrete()[3].getY());
+				boundaryKnots.setElement(3*i, 2, curveList[i].getDiscrete()[3].getZ());
+				boundaryKnots.setElement(3*i+1, 0, curveList[i].getDiscrete()[2].getX());
+				boundaryKnots.setElement(3*i+1, 1, curveList[i].getDiscrete()[2].getY());
+				boundaryKnots.setElement(3*i+1, 2, curveList[i].getDiscrete()[2].getZ());
+				boundaryKnots.setElement(3*i+2, 0, curveList[i].getDiscrete()[1].getX());
+				boundaryKnots.setElement(3*i+2, 1, curveList[i].getDiscrete()[1].getY());
+				boundaryKnots.setElement(3*i+2, 2, curveList[i].getDiscrete()[1].getZ());
+
+			}else {
+				boundaryKnots.setElement(3*i, 0, curveList[i].getDiscrete()[0].getX());
+				boundaryKnots.setElement(3*i, 1, curveList[i].getDiscrete()[0].getY());
+				boundaryKnots.setElement(3*i, 2, curveList[i].getDiscrete()[0].getZ());
+				boundaryKnots.setElement(3*i+1, 0, curveList[i].getDiscrete()[1].getX());
+				boundaryKnots.setElement(3*i+1, 1, curveList[i].getDiscrete()[1].getY());
+				boundaryKnots.setElement(3*i+1, 2, curveList[i].getDiscrete()[1].getZ());
+				boundaryKnots.setElement(3*i+2, 0, curveList[i].getDiscrete()[2].getX());
+				boundaryKnots.setElement(3*i+2, 1, curveList[i].getDiscrete()[2].getY());
+				boundaryKnots.setElement(3*i+2, 2, curveList[i].getDiscrete()[2].getZ());
+			}
+			
+		}
+		
+		double sumX = 0.0;
+		double sumY = 0.0;
+		double sumZ = 0.0;
+		
+		for (int i = 0; i < boundaryKnots.getMatrix().length; i++) {
+			sumX += boundaryKnots.getElement(i, 0);
+			sumY += boundaryKnots.getElement(i, 1);
+			sumZ += boundaryKnots.getElement(i, 2);				
+		}
+		
+		double baricenterX = sumX/9;
+		double baricenterY = sumY/9;
+		double baricenterZ = sumZ/9;
+		
+		boundaryKnots.setElement(9, 0, baricenterX);
+		boundaryKnots.setElement(9, 1, baricenterY);
+		boundaryKnots.setElement(9, 2, baricenterZ);
+
 
 		int indexList[] = new int[basis.getnPoints()];
 
 		for (int i = 1; i <= basis.getnPoints(); i++) {
 
-			double n1 = Csi3.formFunction1(basis.getPoint(i));
-			double n2 = Csi3.formFunction2(basis.getPoint(i));
-			double n3 = Csi3.formFunction3(basis.getPoint(i));
+			double naturalCoords[] = new double[2];
+			naturalCoords[0] = basis.getPoint(i).getCsi2();
+			naturalCoords[1] = basis.getPoint(i).getCsi3();
 
-			double x = n1 * x1 + n2 * x2 + n3 * x3;
-			double y = n1 * y1 + n2 * y2 + n3 * y3;
-			double z = n1 * z1 + n2 * z2 + n3 * z3;
+			T10 t10 = new T10();
+			IVector formFunctions = t10.getShapeFunction(naturalCoords,	boundaryKnots);
+
+			IVector cartesianCoordinates = new IVector(3);
+			cartesianCoordinates.mult(formFunctions, boundaryKnots);
 
 			int lastVertexId = this.getDataStructure().getVerticesList().size();
-			Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(x,
-					y, z));
-
+			Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(
+					cartesianCoordinates.getElement(0),
+					cartesianCoordinates.getElement(1),
+					cartesianCoordinates.getElement(2)));
+			
 			boolean alreadyExists = false;
 
-			for (int j = 0; j < this.getDataStructure().getVerticesList()
-					.size(); j++) {
-				if (this.getDataStructure().getVerticesList().get(j)
-						.isTheSame(vAux)) {
-					indexList[i - 1] = j;
+
+			for (int j = 0; j < this.getOuterEdges().size(); j++) {
+				if (this.getOuterEdges().get(j).getVStart().isTheSame(vAux)) {
+					LinkedList<Vertex> vList = this.getDataStructure().getVerticesList();
+					indexList[i - 1] = vList.indexOf(this.getOuterEdges().get(j).getVStart());
+					alreadyExists = true;
+				} else if (this.getOuterEdges().get(j).getVEnd().isTheSame(vAux)) {
+					LinkedList<Vertex> vList = this.getDataStructure().getVerticesList();
+					indexList[i - 1] = vList.indexOf(this.getOuterEdges().get(j).getVEnd());
 					alreadyExists = true;
 				}
 			}
 			if (!alreadyExists) {
 				this.getDataStructure().getVerticesList().add(vAux);
-				indexList[i - 1] = this.getDataStructure().getVerticesList()
-						.size() - 1;
+				indexList[i - 1] = this.getDataStructure().getVerticesList().size() - 1;
 			}
 
 		}
@@ -169,9 +270,31 @@ public class Triangular {
 				knot3 = this.getDataStructure().getVerticesList()
 						.get(indexList[contVertex + d + 2 - i]);
 
+				IPoint3d auxiliarPoints[] = new IPoint3d[11];
+				
+				for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
+					if (k != 1 && k != 4 && k != 7) {						
+						double naturalCoords[] = new double[2];
+						naturalCoords[0] = basis.getElement(nElement).getKnot(k).getCsi2();
+						naturalCoords[1] = basis.getElement(nElement).getKnot(k).getCsi3();
+
+						T10 t10 = new T10();
+						IVector formFunctions = t10.getShapeFunction(naturalCoords,	boundaryKnots);
+
+						IVector cartesianCoordinates = new IVector(3);
+						cartesianCoordinates.mult(formFunctions, boundaryKnots);
+
+						auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
+					}					
+				}
+								
 				Edge newEdge1 = new Edge(knot1, knot2);
 				Edge newEdge2 = new Edge(knot2, knot3);
 				Edge newEdge3 = new Edge(knot3, knot1);
+				
+				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
+				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
+				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot1.getCoords()));
 								
 				boolean alreadyExists1 = false;
 				boolean alreadyExists2 = false;

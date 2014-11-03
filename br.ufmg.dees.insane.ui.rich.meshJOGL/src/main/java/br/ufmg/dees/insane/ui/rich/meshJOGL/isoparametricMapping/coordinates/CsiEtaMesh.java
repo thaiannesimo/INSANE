@@ -171,7 +171,7 @@ public class CsiEtaMesh {
 	 * @param h
 	 * @param v
 	 */
-	public void generateMesh4(int h, int v) {
+	public void generateMesh(int h, int v) {
 		int n = (h + 1) * (v + 1);
 		this.createMesh(n);
 		this.createElementList(h * v);
@@ -182,28 +182,46 @@ public class CsiEtaMesh {
 
 		double auxH = (double) h;
 		double auxV = (double) v;
-		int cont = 0;
+		int cont = 1;
 
 		for (int i = 1; i < v + 2; i++) {
+
 			double auxi = (double) i - 1;
 			double eta = -1 + auxi * (2 / auxV);
+
 			for (int j = 1; j < h + 2; j++) {
+
 				double auxj = (double) j - 1;
 				double csi = -1 + auxj * (2 / auxH);
-				cont += 1;
 				this.setPoint(cont, new CsiEta(csi, eta, cont));
+				cont += 1;
+
 			}
 		}
 
 		for (int i = 1; i < v + 1; i++) {
 			for (int j = 1; j < h + 1; j++) {
+
 				int nElement = (i - 1) * h + j;
-				CsiEtaElement e = new CsiEtaElement(4, nElement);
+
+				CsiEtaElement e = new CsiEtaElement(12, nElement);
+
 				e.setKnot(1, this.getPoint(nElement + i - 1));
-				e.setKnot(2, this.getPoint(nElement + i));
-				e.setKnot(3, this.getPoint(nElement + i + h + 1));
-				e.setKnot(4, this.getPoint(nElement + i + h));
+				e.setKnot(4, this.getPoint(nElement + i));
+				e.setKnot(7, this.getPoint(nElement + i + h + 1));
+				e.setKnot(10, this.getPoint(nElement + i + h));
+
+				e.setKnot(2, new CsiEta(e.getKnot(1).getCoordCsi() + (2 / (3*auxH)), e.getKnot(1).getCoordEta(), cont));	cont += 1;
+				e.setKnot(3, new CsiEta(e.getKnot(1).getCoordCsi() + (4 / (3*auxH)), e.getKnot(1).getCoordEta(), cont));	cont += 1;
+				e.setKnot(5, new CsiEta(e.getKnot(4).getCoordCsi(), e.getKnot(4).getCoordEta() + (2 / (3*auxV)), cont));	cont += 1;
+				e.setKnot(6, new CsiEta(e.getKnot(4).getCoordCsi(), e.getKnot(4).getCoordEta() + (4 / (3*auxV)), cont));	cont += 1;
+				e.setKnot(8, new CsiEta(e.getKnot(7).getCoordCsi() - (2 / (3*auxH)), e.getKnot(7).getCoordEta(), cont));	cont += 1;
+				e.setKnot(9, new CsiEta(e.getKnot(7).getCoordCsi() - (4 / (3*auxH)), e.getKnot(7).getCoordEta(), cont));	cont += 1;
+				e.setKnot(11, new CsiEta(e.getKnot(10).getCoordCsi(), e.getKnot(10).getCoordEta() - (2 / (3*auxV)), cont));	cont += 1;
+				e.setKnot(12, new CsiEta(e.getKnot(10).getCoordCsi(), e.getKnot(10).getCoordEta() - (4 / (3*auxV)), cont));	cont += 1;
+
 				this.setElement(nElement, e);
+
 			}
 		}
 	}

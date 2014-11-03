@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
@@ -2007,6 +2008,18 @@ public class HalfEdgeDataStructure implements Serializable {
 				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
 				ConstructEdge opME = new ConstructEdge(newDataStructure);
 				opME.addEdge(start, end, cubic);
+				edge = opME.getEdge();
+			}else if (curve instanceof L4Curve) {
+				// copies the point 1
+				Vertex p1 = this.copyVertex(this.getVertex(((L4Curve) e.getShapeCurve()).getPIni()));				
+				newVerticesList.remove(this.getVertex(((L4Curve) e.getShapeCurve()).getPIni()));
+				// copies the point 4
+				Vertex p4 = this.copyVertex(this.getVertex(((L4Curve) e.getShapeCurve()).getPEnd()));
+				newVerticesList.remove(this.getVertex(((L4Curve) e.getShapeCurve()).getPEnd()));
+				// makes a new l4 curve
+				L4Curve l4 = new L4Curve(p1.getCoords(), ((L4Curve) e.getShapeCurve()).getP2(), ((L4Curve) e.getShapeCurve()).getP3(), p4.getCoords());
+				ConstructEdge opME = new ConstructEdge(newDataStructure);
+				opME.addEdge(p1, p4, l4);
 				edge = opME.getEdge();
 			}
 		

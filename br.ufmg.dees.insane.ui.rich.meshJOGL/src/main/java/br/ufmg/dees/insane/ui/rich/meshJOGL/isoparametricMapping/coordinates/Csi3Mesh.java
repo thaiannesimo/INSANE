@@ -190,21 +190,46 @@ public class Csi3Mesh {
 			for (int j = 1; j < d + 2 - i; j++) {
 
 				int nElement = conte;
-				Csi3Element e = new Csi3Element(3, nElement);
-				e.createKnotList(3);
-				e.setKnot(1, this.getPoint(contp + 1));
-				e.setKnot(2, this.getPoint(contp + 2));
-				e.setKnot(3, this.getPoint(contp + d + 3 - i));
+				Csi3Element e = new Csi3Element(10, nElement);
+				
+				double csi1o = this.getPoint(contp + 1).getCsi1();
+				double csi2o = this.getPoint(contp + 2).getCsi2();
+				double csi3o = this.getPoint(contp + d + 3 - i).getCsi3();
+				double delta = 1.0 / (3*auxD);
+								
+				e.setKnot(1,	new Csi3	(csi1o,          	csi2o - 3*delta,    csi3o - 3*delta,	1));
+				e.setKnot(2,	new Csi3	(csi1o - 1*delta,	csi2o - 2*delta,	csi3o - 3*delta,	2));
+				e.setKnot(3,	new Csi3	(csi1o - 2*delta,	csi2o - 1*delta,	csi3o - 3*delta,	3));
+				e.setKnot(4,	new Csi3	(csi1o - 3*delta,	csi2o,          	csi3o - 3*delta,	4));
+				e.setKnot(5,	new Csi3	(csi1o - 3*delta,	csi2o - 1*delta,	csi3o - 2*delta,	5));
+				e.setKnot(6,	new Csi3	(csi1o - 3*delta,	csi2o - 2*delta,	csi3o - 1*delta,	6));
+				e.setKnot(7,	new Csi3	(csi1o - 3*delta,	csi2o - 3*delta,	csi3o,          	7));
+				e.setKnot(8,	new Csi3	(csi1o - 2*delta,	csi2o - 3*delta,	csi3o - 1*delta,	8));
+				e.setKnot(9,	new Csi3	(csi1o - 1*delta,	csi2o - 3*delta,	csi3o - 2*delta,	9));
+				e.setKnot(10,	new Csi3	(csi1o - 2*delta,	csi2o - 2*delta,	csi3o - 2*delta,	10));
+
 				this.setElement(nElement, e);
 				conte += 1;
 
 				if (j != d + 1 - i) {
 					int nElement2 = conte;
-					Csi3Element e2 = new Csi3Element(3, nElement2);
-					e2.createKnotList(3);
-					e2.setKnot(1, this.getPoint(contp + 2));
-					e2.setKnot(2, this.getPoint(contp + d + 4 - i));
-					e2.setKnot(3, this.getPoint(contp + d + 3 - i));
+					Csi3Element e2 = new Csi3Element(10, nElement2);
+					
+					csi1o = this.getPoint(contp + 2).getCsi1();
+					csi2o = this.getPoint(contp + d + 4 - i).getCsi2();
+					csi3o = this.getPoint(contp + d + 3 - i).getCsi3();
+					
+					e2.setKnot(1,	new Csi3	(csi1o,          	csi2o - 3*delta,    csi3o - 3*delta,	1));
+					e2.setKnot(2,	new Csi3	(csi1o - 1*delta,	csi2o - 2*delta,	csi3o - 3*delta,	2));
+					e2.setKnot(3,	new Csi3	(csi1o - 2*delta,	csi2o - 1*delta,	csi3o - 3*delta,	3));
+					e2.setKnot(4,	new Csi3	(csi1o - 3*delta,	csi2o,          	csi3o - 3*delta,	4));
+					e2.setKnot(5,	new Csi3	(csi1o - 3*delta,	csi2o - 1*delta,	csi3o - 2*delta,	5));
+					e2.setKnot(6,	new Csi3	(csi1o - 3*delta,	csi2o - 2*delta,	csi3o - 1*delta,	6));
+					e2.setKnot(7,	new Csi3	(csi1o - 3*delta,	csi2o - 3*delta,	csi3o,          	7));
+					e2.setKnot(8,	new Csi3	(csi1o - 2*delta,	csi2o - 3*delta,	csi3o - 1*delta,	8));
+					e2.setKnot(9,	new Csi3	(csi1o - 1*delta,	csi2o - 3*delta,	csi3o - 2*delta,	9));
+					e2.setKnot(10,	new Csi3	(csi1o - 2*delta,	csi2o - 2*delta,	csi3o - 2*delta,	10));
+					
 					this.setElement(nElement2, e2);
 					conte += 1;
 				}

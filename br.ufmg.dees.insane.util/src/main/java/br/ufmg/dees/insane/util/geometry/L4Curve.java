@@ -1,0 +1,144 @@
+package br.ufmg.dees.insane.util.geometry;
+
+import java.io.Serializable;
+
+public class L4Curve extends Curve implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	private IPoint3d p1;
+	private IPoint3d p2;
+	private IPoint3d p3;
+	private IPoint3d p4;
+
+	/** 
+	 * The default constructor. 
+	 */
+	public L4Curve() {
+	}
+
+	/** 
+	 * This constructor receives four points.
+	 * @param p1 point 1
+	 * @param p2 point 2
+	 * @param p3 point 3
+	 * @param p4 point 4
+	 */
+	public L4Curve(IPoint3d p1, IPoint3d p2, IPoint3d p3, IPoint3d p4) {
+		this.p1 = p1;
+		this.p2 = p2;
+		this.p3 = p3;
+		this.p4 = p4;
+	}
+	
+	/** 
+	 * This constructor receives four points.
+	 * @param dicrete The array of four points in the curve.
+	 */
+	public L4Curve(IPoint3d[] discrete) {
+		this.p1 = discrete[0];
+		this.p4 = discrete[3];
+	}
+
+
+	/** 
+	 * Returns the initial point of the curve.
+	 * @return the initial point of the curve
+	 */
+	public IPoint3d getPIni() {
+		return p1;
+	}
+
+	/** 
+	 * Returns the end point of the curve.
+	 * @return the end point of the curve
+	 */
+	public IPoint3d getPEnd() {
+		return p4;
+	}
+
+	/** 
+	 * Returns the second point of the curve.
+	 * @return the second point of the curve
+	 */
+	public IPoint3d getP2() {
+		return p2;
+	}
+
+	/** 
+	 * Returns the third point of the curve.
+	 * @return the third point of the curve
+	 */
+	public IPoint3d getP3() {
+		return p3;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setNParts(int np) {
+		super.setNParts(np);
+		this.discrete();
+	}
+
+	/** 
+	 * Discretizes this curve. 
+	 */
+	public void discrete() {
+		
+		double nx, ny, nz, t;
+		IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
+		
+		for (int count = 0; count <= this.getNParts(); count++) {
+			
+			t = (double) count / this.getNParts();
+			double n1 = (t - 1.0/3.0) * (t - 2.0/3.0) * (t - 1) * 9.0/2.0 * (-1.0);
+			double n2 = (t) * (t - 2.0/3.0) * (t - 1) * 27.0/2.0;
+			double n3 = (t) * (t - 1.0/3.0) * (t - 1) * 27.0/2.0 * (-1.0);
+			double n4 = (t) * (t - 1.0/3.0) * (t - 2.0/3.0) * 9.0/2.0;
+			
+			nx = p1.getX()*n1 + p2.getX()*n2 + p3.getX()*n3 + p4.getX()*n4;
+			ny = p1.getY()*n1 + p2.getY()*n2 + p3.getY()*n3 + p4.getY()*n4;
+			nz = p1.getZ()*n1 + p2.getZ()*n2 + p3.getZ()*n3 + p4.getZ()*n4;
+			
+			mapping[count] = new IPoint3d(nx, ny, nz);
+			
+		}
+		
+		this.setDiscrete(mapping);
+	}
+	
+	/**
+	 * @param ini the p1 to set
+	 */
+	public void setPIni(IPoint3d ini) {
+		p1 = ini;
+	}
+
+	/**
+	 * @param p2 the p2 to set
+	 */
+	public void setP2(IPoint3d p2) {
+		this.p2 = p2;
+	}
+
+	/**
+	 * @param p3 the p3 to set
+	 */
+	public void setP3(IPoint3d p3) {
+		this.p3 = p3;
+	}
+
+	/**
+	 * @param end the p4 to set
+	 */
+	public void setPEnd(IPoint3d end) {
+		p4 = end;
+	}
+	
+	public void invert(){
+		p1 = (IPoint3d) p4.clone();
+		p2 = (IPoint3d) p3.clone();
+		p3 = (IPoint3d) p2.clone();
+		p4 = (IPoint3d) p1.clone();
+	}
+
+}

@@ -92,8 +92,8 @@ public class LinearCurve extends Curve implements Serializable {
 		for (int count = 0; count <= this.getNParts(); count++) {
 			t1 = (double) count / this.getNParts();
 			t2 = 1 - t1;
-			nx = t1 * p1x + t2 * p2x;
-			ny = t1 * p1y + t2 * p2y;
+			nx = t1 * p2x + t2 * p1x;
+			ny = t1 * p2y + t2 * p1y;
 			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
 		}
 		this.setDiscrete(mapping);

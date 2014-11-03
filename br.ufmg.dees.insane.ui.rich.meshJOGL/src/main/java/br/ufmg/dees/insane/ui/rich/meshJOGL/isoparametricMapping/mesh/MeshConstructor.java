@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -31,8 +32,9 @@ public class MeshConstructor {
 		this.outerVertices = new LinkedList<Vertex>();
 	}
 
+	
 	/**
-	 * @return
+	 * @return dataStructure
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return dataStructure;
@@ -74,18 +76,16 @@ public class MeshConstructor {
 	}
 
 	/**
-	 * @param initial
+	 * @param initial initial þoints
 	 */
 	public void meshFromExistingDivisions(HalfEdgeDataStructure initial) {
+
+		double tStart = new Date().getTime();
 
 		boolean ok = true;
 
 		for (int i = 0; i < initial.getFacesList().size(); i++) {
-			if ((initial.getFacesList().get(i).getLoopList().size() == 1)
-					&& ((initial.getFacesList().get(i).getLoopList().getFirst()
-							.getHalfEdgeList().size() == 3) || (initial
-									.getFacesList().get(i).getLoopList().getFirst()
-									.getHalfEdgeList().size() == 4))) {
+			if ((initial.getFacesList().get(i).getLoopList().size() == 1) && ((initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3) || (initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
 			} else {
 				ok = false;
 			}
@@ -101,8 +101,7 @@ public class MeshConstructor {
 
 					Triangular constructor = new Triangular(this);
 
-					int d = Divisions.getNumberOfDivisions(face.getLoopList()
-							.getFirst().getHalfEdgeList().get(0).getEdge());
+					int d = Divisions.getNumberOfDivisions(face.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
 
 					constructor.generateTriangularMesh(face, d);
 
@@ -118,8 +117,7 @@ public class MeshConstructor {
 					ArrayList<Edge> edgeList = new ArrayList<Edge>();
 
 					for (int j = 0; j < 4; j++) {
-						edgeList.add(face.getLoopList().getFirst()
-								.getHalfEdgeList().get(j).getEdge());
+						edgeList.add(face.getLoopList().getFirst().getHalfEdgeList().get(j).getEdge());
 					}
 
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
@@ -130,12 +128,8 @@ public class MeshConstructor {
 
 					Face faceAux = new Face("", loop);
 
-					int h = Divisions.getNumberOfDivisions(faceAux
-							.getLoopList().getFirst().getHalfEdgeList().get(0)
-							.getEdge());
-					int v = Divisions.getNumberOfDivisions(faceAux
-							.getLoopList().getFirst().getHalfEdgeList().get(1)
-							.getEdge());
+					int h = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(0).getEdge());
+					int v = Divisions.getNumberOfDivisions(faceAux.getLoopList().getFirst().getHalfEdgeList().get(1).getEdge());
 
 					constructor.generateQuadrilateralMesh(faceAux, h, v);
 
@@ -147,6 +141,11 @@ public class MeshConstructor {
 			}
 
 		}
+
+		double tEnd = new Date().getTime();
+
+		double executionTime = (tEnd - tStart) / 1000;
+		System.out.println(executionTime);
 
 	}
 }
