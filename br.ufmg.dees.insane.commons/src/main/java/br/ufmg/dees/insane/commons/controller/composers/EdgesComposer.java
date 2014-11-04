@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-//import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -49,9 +48,11 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 import com.sun.opengl.util.GLUT;
+//import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 
 /**
  * This class composes an edge.
@@ -158,8 +159,21 @@ public class EdgesComposer implements Composable {
 						edgesList.add(lD);
 					}	
 
-				} // end of "if/else"
+					// composes a l4 curve	
+				} else if (shapeCurve instanceof L4Curve) {
+					L4Curve auxCurve = (L4Curve) shapeCurve;
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
 
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getDiscrete()[a];
+						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}	
+
+				} // end of "if/else"
+				
 			} // end of "for i"
 
 		} // end of "if Invisible"
@@ -251,9 +265,9 @@ public class EdgesComposer implements Composable {
 				Curve curve = edge.getShapeCurve();
 
 				if (curve == null) {
-					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVISÃO: + 0.5 --> - delta
-							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),		  // REVISÃO: + 0.5 --> - delta
-							(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));		  		  // REVISÃO: + 0.5 -->
+					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVISï¿½O: + 0.5 --> - delta
+							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),		  // REVISï¿½O: + 0.5 --> - delta
+							(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));		  		  // REVISï¿½O: + 0.5 -->
 					try {
 						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
 					} catch (Exception e) {

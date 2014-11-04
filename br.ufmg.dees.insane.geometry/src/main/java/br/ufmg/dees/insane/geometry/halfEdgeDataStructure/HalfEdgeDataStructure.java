@@ -2009,7 +2009,7 @@ public class HalfEdgeDataStructure implements Serializable {
 				ConstructEdge opME = new ConstructEdge(newDataStructure);
 				opME.addEdge(start, end, cubic);
 				edge = opME.getEdge();
-			}else if (curve instanceof L4Curve) {
+			} else if (curve instanceof L4Curve) {
 				// copies the point 1
 				Vertex p1 = this.copyVertex(this.getVertex(((L4Curve) e.getShapeCurve()).getPIni()));				
 				newVerticesList.remove(this.getVertex(((L4Curve) e.getShapeCurve()).getPIni()));

@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -561,7 +562,33 @@ public class FacesComposer implements Composable {
 					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 				}
-			} // end of "if / else if"
+				// composes a face with a l4 curve
+							} else if (shapeCurve instanceof L4Curve) {
+								L4Curve auxCurve = (L4Curve) shapeCurve;
+								Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+								if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
+									Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+									vList.add(vertex2);
+									auxCurve.setNParts(100);
+									int np = auxCurve.getDiscrete().length;
+									for (int b = (np - 2); b > 0; b--) {
+										Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+										vList.add(vertex);
+									}
+									vList.add(vertex1);
+								} else {
+									vList.add(vertex1);
+									auxCurve.setNParts(100);
+									int np = auxCurve.getDiscrete().length;
+									for (int b = 0; b < (np - 2); b++) {
+										Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+										vList.add(vertex);
+									}
+									Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+									vList.add(vertex2);
+								}
+								
+							} // end of "if / else if"
 
 		} // end of "for iii"
 	}
