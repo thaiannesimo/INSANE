@@ -236,7 +236,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				double ymx = this.yMax * this.getBounds().height / this.getBounds().width;
 				double zmn = this.zMin;
 				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+				gl.glOrtho(xmn, xmx, ymn, ymx, -zmn, -zmx);
 			} else {
 				double xmn = this.xMin * this.getBounds().width / this.getBounds().height;
 				double xmx = this.xMax * this.getBounds().width / this.getBounds().height;
@@ -244,11 +244,11 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				double ymx = this.yMax;
 				double zmn = this.zMin;
 				double zmx = this.zMax;
-				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
+				gl.glOrtho(xmn, xmx, ymn, ymx, -zmn, -zmx);
 			}
 		} else {
 
-			gl.glOrtho(xLimMin, xLimMax, yLimMin, yLimMax, zLimMin, zLimMax);
+			gl.glOrtho(xLimMin, xLimMax, yLimMin, yLimMax, -zLimMin, -zLimMax);
 		}
 	}
 

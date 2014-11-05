@@ -361,12 +361,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void recompose() {
+		long startTime = System.currentTimeMillis();
+	
 		try {
 			view.getControllerJOGL().compose();
 		} catch (NullPointerException e) {
 			System.out.println("Null Controller");
 		}
-		this.display();
+		long endTime = System.currentTimeMillis();
+		long totalTime = endTime - startTime;
+		System.out.println("Tempo de da recompose: " + totalTime / 1000.0);
 	}
 
 	/**
@@ -910,7 +914,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		// init(dr);
+		
+		long startTime = System.currentTimeMillis();
+		
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
@@ -937,7 +943,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
-		
+
 		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
 		barycenter = this.view.getControllerJOGL().getBarycenter();
 		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
@@ -945,7 +951,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
 			auxBary = this.view.getViewStateJOGL().getBasePoint();
 		}
-		
+	
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
 
@@ -971,6 +977,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.setBox(null);
 		}
 
+		//preview lines
 		if (this.getShape() != null) {
 			gl.glBegin(GL.GL_LINES);
 			for (int i = 0; i < this.getShape().length; i++) {
@@ -982,13 +989,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		capturing(gl, glu);
-		// if (pick) {
-		picking(gl, glu, dr);
-		// pick = false;
-		// }
+		if (pick) {
+			picking(gl, glu, dr);
+			pick = false;
+		}
 
 		// drawing reference point
-
 		gl.glPointSize(5);
 		gl.glBegin(GL.GL_POINTS);
 		gl.glColor3d(255, 0, 0);
@@ -1022,7 +1028,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
-
+		
+		
+		long endTime = System.currentTimeMillis();
+		long totalTime = endTime - startTime;
+		System.out.println("Tempo de da display: " + totalTime / 1000.0);
 	}
 
 	/** {@inheritDoc} */
