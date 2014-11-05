@@ -128,60 +128,41 @@ public class FEMLoadings {
 
 		double elementsLentgh = g.getPerimeterPart() / g.getElementsList().size();
 
-		if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
+		IVector localResultant = new IVector(dT.length);
+		for (int k = 0; k < dT.length; k++) { localResultant.setElement(k, dT[k] * elementsLentgh); }
 
-			IVector localResultant = new IVector(dT.length);
-			for (int k = 0; k < dT.length; k++) { localResultant.setElement(k, dT[k] * elementsLentgh); }
+		for (Element e : g.getElementsList()) {
+			for (int k = 0; k < e.getIncidence().size(); k++) {
+				ElementNode en = e.getIncidence().get(k);
 
-			for (Element e : g.getElementsList()) {
-				for (ElementNode en : e.getIncidence()) {
+				IVector vNormal = ((BemElement) e).getNodeNormal(en.getNode());
+				IMatrix mL = (new BemPlaneStress()).getLocalSystemRotationLMatrix(null, null, vNormal);
+				IVector globalResultant = mL.mul(localResultant);
 
-					IVector vNormal = ((BemElement) e).getNodeNormal(en.getNode());
-					IMatrix mL = (new BemPlaneStress()).getLocalSystemRotationLMatrix(null, null, vNormal);
-					IVector globalResultant = mL.mul(localResultant);
+				PointValues pv = pointValues.get(en.getNode());
 
-					PointValues pv = pointValues.get(en.getNode());
+				if (pv == null) {
+					pv = new DoublePointValues();
+					for (int j = 0; j < globalResultant.getSize(); j++) { pv.addPointValue(0.); }
+				}
 
-					if (pv == null) {
-						pv = new DoublePointValues();
-						for (int j = 0; j < globalResultant.getSize(); j++) { pv.addPointValue(0.); }
-					}
-
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.LINEAR)) {
 					for (int j = 0; j < pv.getSize(); j++) {
 						pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + globalResultant.getElement(j) * (1. / 2.));
 					}
-
-					pointValues.put(en.getNode(), pv);
-
 				}
+
+				if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
+					for (int j = 0; j < pv.getSize(); j++) {
+						if (k == 0 || k == 1) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + globalResultant.getElement(j) * (1. / 6.)); }
+						if (k == 2) { pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + globalResultant.getElement(j) * (2. / 3.)); }
+					}
+				}
+
+				pointValues.put(en.getNode(), pv);
+
 			}
 		}
-
-		if (Shapes.get2DElementType(g.getElementType()).equals(Shapes.QUADRATIC)) {
-
-			//TODO
-
-			//			for (Element e : g.getElementsList()) {
-			//				for (int k = 0; k < e.getIncidence().size(); k++) {
-			//					Node n = e.getIncidence().get(k).getNode();
-			//					if (pointValues.containsKey(n)) {
-			//						PointValues pv = pointValues.get(n);
-			//						for (int j = 0; j < pv.getSize(); j++) {
-			//							pv.setPointValueAsDouble(j, pv.getDoublePointValue(j) + dT[j] * 2.0 * ((1.0 / 6.0)));
-			//						}
-			//					} else {
-			//						PointValues pv = new DoublePointValues();
-			//						for (int j = 0; j < dT.length; j++) {
-			//							if (k == 0 || k == 1) { pv.addPointValue(dT[j] * 2.0 * ((1.0 / 6.0))); }
-			//							if (k == 2) { pv.addPointValue(dT[j] * 2.0 * ((2.0 / 3.0))); }
-			//						}
-			//						pointValues.put(n, pv);
-			//					}
-			//				}
-			//			}
-
-		}
-
 
 		model.getLoadingList().get(0).setNodalValues(pointValues);
 

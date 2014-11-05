@@ -31,9 +31,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
@@ -57,8 +54,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**  */
 public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
-	private static double a = 1.0;
-
 	// ----------------------------------------------
 
 	private static double dE = 70000.0;
@@ -66,9 +61,16 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
 	// ----------------------------------------------
 
-	private static Double halfbase = 10.0 * a;
-	private static Double halfheight = 18.0 * a;
-	private static Double radius = 5.0 * a;
+	private static Double halfbase = 10.0;
+	private static Double halfheight = 18.0;
+	private static Double radius = 5.0;
+
+	private static double q = 0.47 * 243.0;
+
+	private static double[] matVonParams0 = new double[] { 0.75, +0.10 * dE };
+	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
+
+	private static Double[] dispCtrlParameters = new Double[] {5., 2., 0.051};
 
 	// ----------------------------------------------
 
@@ -107,21 +109,15 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	public boolean setUpMaterialParameters(BemModel model) {
 
 		if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-			model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+			MaterialSelector.setLinearElastic(model, 0, dE, dNu);
 			return true;
 		}
-
 		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
-			model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.032 * dE);
-
-			HardeningLawLinear vlinear = new HardeningLawLinear();
-			vlinear.setInelaticModulus(0.032 * dE);
-			((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
-
+			MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+			MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
 			return true;
 		}
 
@@ -210,7 +206,7 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
 		// ------------------------------------
 
-		double[] dLoad1 = new double[] {0.0, 0.47 * 243.0};
+		double[] dLoad1 = new double[] {0.0, q};
 		BEMLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("edgeDE", boundaryGeometry), model);
 
 		// ------------------------------------
@@ -236,10 +232,7 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 	public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-			double dispTotalFactor = 0.051 * a;
-			String nodeControl = "5";
-			int directionControl = 2;
-			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
 			return true;
 		}
 
@@ -259,6 +252,61 @@ public class BEM_PerfuratedStrip4  extends BEMModelInstance {
 
 
 		return false;
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+	// ---------------------------------------------------------------------------------------------------------------
+
+	/**@param pdE A double.
+	 * @param pdNu A double.
+	 * @param pmatvonParameters A double.
+	 * @param pmatmazParameters A double.  */
+	public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters, double[] pmatmazParameters) {
+
+		dE = pdE;
+		dNu = pdNu;
+		matVonParams0 = pmatvonParameters;
+		matMazParams0 = pmatmazParameters;
+
+	}
+
+	/**@param plength A double.
+	 * @param pheight A double. */
+	public static void setModelDimensionsParameters(double phalfbase, double phalfheight, double pradius) {
+
+		halfbase = phalfbase;
+		halfheight = phalfheight;
+		radius = pradius;
+
+	}
+
+	/** @param pnunFactorlessElementsL A int.
+	 * @param pnunFactorlessElementsH A int. */
+	public static void setModelDircretizationParameters(int pnumberElementsSemiCircle, int pnumberElementsBase, int pnumberElementsHalfHeightRight, int pnumberElementsHalfHeightLeft) {
+
+		numberElementsSemiCircle = pnumberElementsSemiCircle;
+		numberElementsBase = pnumberElementsBase;
+		numberElementsHalfHeightRight = pnumberElementsHalfHeightRight;
+		numberElementsHalfHeightLeft = pnumberElementsHalfHeightLeft;
+
+	}
+
+	/**@param node A double.
+	 * @param direction A double.
+	 * @param value A double. */
+	public static void setModelDispCtrlParameters(double node, double direction, double value) {
+
+		dispCtrlParameters = new Double[] {node, direction, value};
+
+	}
+
+	/**@param pload A Load.
+	 * @param pq A double. */
+	public static void setModelLoadParameters(double pq) {
+
+		q = pq;
+
 	}
 
 }

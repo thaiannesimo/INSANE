@@ -53,17 +53,17 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
+	private static ModelSelector problem = ModelSelector.BEM_PRESSURIZED_CYLINDER_4;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
@@ -98,8 +98,8 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 1;
-	private static Integer discretizationFactorFinal = 4;
+	private static Integer discretizationFactorInitial = 9;
+	private static Integer discretizationFactorFinal = 9;
 	private static Integer discretizationFactorStep = 1;
 
 	private static Integer numberOfStepsInitial = 20;
@@ -119,8 +119,8 @@ public class Solver {
 	// For it to work properly, in some cases it is needed to set the
 	// same approximation.
 
-	private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
-	private static String shapeType2D = ShapeTypeSelector.QUADRATIC;
+	private static String shapeType1D = ShapeTypeSelector.LINEAR;
+	private static String shapeType2D = ShapeTypeSelector.LINEAR;
 	private static String shapeType3D = ShapeTypeSelector.NONE;
 
 	private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -128,7 +128,7 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static boolean domainDiscretization = true;
+	private static boolean domainDiscretization = false;
 
 	private static boolean allowStrayNodes = false;
 
