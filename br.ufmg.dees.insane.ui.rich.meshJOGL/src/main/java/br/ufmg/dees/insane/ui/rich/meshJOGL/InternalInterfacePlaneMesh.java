@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.commons.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
@@ -62,7 +61,7 @@ import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;			// INCLUSÃO
+import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
 import br.ufmg.dees.insane.commons.command.SelectClearCommand;
@@ -80,12 +79,12 @@ import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;			//INCLUSÃO
+import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.SettingsCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
 import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
-import br.ufmg.dees.insane.commons.command.ShowFacesLabelCommand;			// REVISÃO: ShowEdgesLabelCommand --> ShowFacesLabelCommand
+import br.ufmg.dees.insane.commons.command.ShowFacesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
@@ -107,6 +106,10 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.DivideAndCreateMeshComm
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileMeshCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SetDivisionsCommand;
+// INCLUSï¿½O
+//INCLUSï¿½O
+// REVISï¿½O: ShowEdgesLabelCommand --> ShowFacesLabelCommand
 
 /** 
  * InternalInterfaceFramedStaticLinearMesh for Framed Static Linear Analysis.
@@ -140,7 +143,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command				cmdModelsAndViews;		//= new MeshModelListCommand(this);
 
 	// View Commands
-	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);  //REVISÃO: desconversado!
+	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);  //REVISï¿½O: desconversado!
 	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
@@ -170,21 +173,21 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
 	private Command				cmdSelectByName			= new SelectByNameCommand(this, false);
-	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);				//INCLUSÃO
+	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);				//INCLUSï¿½O
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
 	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
 	private Command				cmdSelectClear			= new SelectClearCommand(this);
 	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
 	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
-	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);				//INCLUSÃO
+	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);				//INCLUSï¿½O
 
 	// Mesh Commands
 	private Command				cmdSetAttributes		= new ChooseAnalysisModelCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
-	private Command				cmdDivideOpenFace		= new DivideEdgesCommand(this);
+	private Command				cmdSetDivisions			= new SetDivisionsCommand(this);
 	private Command				cmdDelete				= new RemoveObjectsCommand(this, true);
-	private Command				cmdDivideAndCreateMesh  = new DivideAndCreateMeshCommand(this); 
+	private Command				cmdDivideAndCreateMesh  = new DivideAndCreateMeshCommand(this);
 	
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
@@ -204,7 +207,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command 			cmdShowNodesCoords 		= new ShowVerticesCoordsCommand(this);
 	private Command 			cmdShowElementsLabels 	= new ShowFacesLabelCommand(this);
 	
-	private Command 			cmdCancel 				= new CancelCommandJOGL(this);		//INCLUSÃO
+	private Command 			cmdCancel 				= new CancelCommandJOGL(this);		//INCLUSï¿½O
 
 
 	
@@ -249,7 +252,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdMenu		itemCopy				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
 	private static CmdMenu		itemPaste				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 	private static CmdMenu		itemRemoveElem			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-	private static CmdMenu 		itemCancel 				= new CmdMenu();	//INCLUSÃO
+	private static CmdMenu 		itemCancel 				= new CmdMenu();	//INCLUSï¿½O
 	
 	// Menu Select
 	private static JMenu		menuSelect				= new JMenu();
@@ -259,7 +262,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdMenu		itemSelectByName		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
 	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
 	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-	private static CmdMenu 		itemSelAllFaces 		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));		//INLUSÃO
+	private static CmdMenu 		itemSelAllFaces 		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));		//INLUSï¿½O
 	private static CmdMenu		itemSelAllBoundaries	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
 	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
@@ -347,7 +350,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdButton	btnSelect				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdButton	btnSelectVertex			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton	btnSelectEdge			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdButton 	btnSelectFace 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));		//INCLUSÃO
+	private static CmdButton 	btnSelectFace 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));		//INCLUSï¿½O
 	private static CmdButton	btnSelectBoundary		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdButton	btnSelectClear			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
@@ -697,8 +700,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		// Menu Mesh
 		menuMesh.setText(bundle.getString("uiMesh"));
 
-		itemDivideFramed.setText(bundle.getString("uiDivide"));			//REVISÃO: uiDivideFrame --> uiDivide
-		btnDivideFramed.setToolTipText(bundle.getString("uiDivide"));	//REVISÃO: uiDivideFrame --> uiDivide
+		itemDivideFramed.setText(bundle.getString("uiDivide"));			//REVISï¿½O: uiDivideFrame --> uiDivide
+		btnDivideFramed.setToolTipText(bundle.getString("uiDivide"));	//REVISï¿½O: uiDivideFrame --> uiDivide
 		
 		itemBreak.setText(bundle.getString("uiBreak"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
@@ -706,11 +709,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
 		
-		itemRemoveElem.setText(bundle.getString("uiErase"));			//REVISÃO: uiRemoveElem --> uiErase
-		btnRemoveElem.setToolTipText(bundle.getString("uiErase"));		//REVISÃO: uiRemoveElem --> uiErase
+		itemRemoveElem.setText(bundle.getString("uiErase"));			//REVISï¿½O: uiRemoveElem --> uiErase
+		btnRemoveElem.setToolTipText(bundle.getString("uiErase"));		//REVISï¿½O: uiRemoveElem --> uiErase
 
-		itemDivideAndCreateMesh.setText(bundle.getString("uiIsoMapping"));			//INCLUSÃO
-		btnDivideAndCreateMesh.setToolTipText(bundle.getString("uiIsoMapping"));	//INCLUSÃO	
+		itemDivideAndCreateMesh.setText(bundle.getString("uiIsoMapping"));			//INCLUSï¿½O
+		btnDivideAndCreateMesh.setToolTipText(bundle.getString("uiIsoMapping"));	//INCLUSï¿½O	
 		
 		// Menu Window
 		menuWindow.setText(bundle.getString("uiMnuWindow"));
@@ -744,7 +747,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnUndo.setToolTipText(bundle.getString("uiUndo"));
 		itemRedo.setText(bundle.getString("uiRedo"));
 		btnRedo.setToolTipText(bundle.getString("uiRedo"));
-		itemCancel.setText(bundle.getString("uiCancel"));		//INCLUSÃO
+		itemCancel.setText(bundle.getString("uiCancel"));		//INCLUSï¿½O
 
 		// Menu Select
 		menuSelect.setText(bundle.getString("uiMnuSelect"));
@@ -755,15 +758,15 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
 		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));					
-		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));					//REVISÃO: uiSelectAllBarElem --> uiSelectAllEdges
-		itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));				//INCLUSÃO; //REVISÃO: uiSelectAllParElem --> uiSelectAllFaces
+		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));					//REVISï¿½O: uiSelectAllBarElem --> uiSelectAllEdges
+		itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));				//INCLUSï¿½O; //REVISï¿½O: uiSelectAllParElem --> uiSelectAllFaces
 		itemSelAllBoundaries.setText(bundle.getString("uiSelectAllBoundary"));
 
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
 		btnSelectVertex.setToolTipText(bundle.getString("cmdSelect_msg23"));			
-		btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg21"));				//REVISÃO: cmdSelect_msg24 --> cmdSelect_msg21
-		btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg25"));				//INCLUSÃO
+		btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg21"));				//REVISï¿½O: cmdSelect_msg24 --> cmdSelect_msg21
+		btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg25"));				//INCLUSï¿½O
 		btnSelectBoundary.setToolTipText(bundle.getString("cmdSelect_msg29"));
 		btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
 
@@ -1048,7 +1051,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
 		itemPan.addActionListener(this);
-		itemPan.setEnabled(true);			//REVISÃO: false --> true
+		itemPan.setEnabled(true);			//REVISï¿½O: false --> true
 		
 		menuView.add(itemScale);
 		itemScale.removeListeners();
@@ -1095,18 +1098,18 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		menuEdit.addSeparator();
 
 		menuEdit.add(itemCut);
-		itemCut.setEnabled(false);			//REVISÃO: true --> false
+		itemCut.setEnabled(false);			//REVISï¿½O: true --> false
 		itemCut.addActionListener(this);
 
 		menuEdit.add(itemCopy);
 		itemCopy.setEnabled(false);
-		itemCopy.addActionListener(this);  //REVISÃO: itemRemoveElem --> itemCopy
+		itemCopy.addActionListener(this);  //REVISï¿½O: itemRemoveElem --> itemCopy
 
 		menuEdit.add(itemPaste);
 		itemPaste.setEnabled(false);
 		itemPaste.addActionListener(this);
 		
-		menuEdit.add(itemCancel);			//INCLUSÃO
+		menuEdit.add(itemCancel);			//INCLUSï¿½O
 		itemCancel.removeListeners();		//
 		itemCancel.setCommand(cmdCancel);	//
 		itemCancel.addActionListener(this);	//
@@ -1161,7 +1164,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemSelAllEdges.addActionListener(this);
 		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
 
-		menuSelect.add(itemSelAllFaces);									//INCLUSÃO
+		menuSelect.add(itemSelAllFaces);									//INCLUSï¿½O
 		itemSelAllFaces.removeListeners();									//
 		itemSelAllFaces.setCommand(cmdSelectAllFaces);						//
 		itemSelAllFaces.addActionListener(this);							//
@@ -1173,7 +1176,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemSelectAll.removeListeners();
 		itemSelectAll.setCommand(cmdSelectAll);
 		itemSelectAll.addActionListener(this);
-		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));			//REVISÃO F7 --> F8
+		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));			//REVISï¿½O F7 --> F8
 
 		menuSelect.addSeparator();
 
@@ -1181,7 +1184,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemDeSelectAll.removeListeners();
 		itemDeSelectAll.setCommand(cmdSelectClear);
 		itemDeSelectAll.addActionListener(this);
-		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));		//REVISÃO F8 --> F9
+		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));		//REVISï¿½O F8 --> F9
 
 		return menuSelect;
 	}
@@ -1203,7 +1206,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 
 		menuMesh.add(itemDivideFramed);
 		itemDivideFramed.removeListeners();
-		itemDivideFramed.setCommand(cmdDivideOpenFace);
+		itemDivideFramed.setCommand(cmdSetDivisions);
 		itemDivideFramed.addActionListener(this);
 
 		menuMesh.add(itemDivideAndCreateMesh);
@@ -1217,7 +1220,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemRemoveElem.removeListeners();
 		itemRemoveElem.setCommand(cmdDelete);
 		itemRemoveElem.addActionListener(this);
-		itemRemoveElem.setAccelerator(KeyStroke.getKeyStroke("DELETE"));	//INCLUSÃO
+		itemRemoveElem.setAccelerator(KeyStroke.getKeyStroke("DELETE"));	//INCLUSï¿½O
 
 		menuMesh.addSeparator();
 
@@ -1320,7 +1323,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		meshToolBar.add(btnDivideFramed);
 		setDimensionButtons(btnDivideFramed);
 		btnDivideFramed.removeListeners();
-		btnDivideFramed.setCommand(cmdDivideOpenFace);
+		btnDivideFramed.setCommand(cmdSetDivisions);
 		btnDivideFramed.addActionListener(this);
 		
 		meshToolBar.add(btnDivideAndCreateMesh);
@@ -1442,7 +1445,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
-		btnPan.setEnabled(true);   //REVISÃO: false --> true
+		btnPan.setEnabled(true);   //REVISï¿½O: false --> true
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
@@ -1521,7 +1524,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-//		viewToolBar.add(dcfAngIncr);	REVISÃO: Conversado!
+//		viewToolBar.add(dcfAngIncr);	REVISï¿½O: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(this);
 		dcfAngIncr.setEditable(false);
@@ -1618,7 +1621,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnSelectEdge.setCommand(cmdSelectOnlyEdges);
 		btnSelectEdge.addActionListener(this);
 
-		selectToolBar.add(btnSelectFace);				//INCLUSÃO
+		selectToolBar.add(btnSelectFace);				//INCLUSï¿½O
 		setDimensionButtons(btnSelectFace);				//
 		btnSelectFace.removeListeners();				//
 		btnSelectFace.setCommand(cmdSelectOnlyFaces);	//
@@ -1738,7 +1741,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	/**
 	 * @return the btnSelectFace
 	 */
-	public static CmdButton getBtnSelectFace() {		//INCLUSÃO
+	public static CmdButton getBtnSelectFace() {		//INCLUSï¿½O
 		return btnSelectFace;							//
 	}													//
 
@@ -1817,7 +1820,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	/**
 	 * @return the itemSelAllFaces
 	 */
-	public static CmdMenu getItemSelAllFaces() {		//INCLUSÃO
+	public static CmdMenu getItemSelAllFaces() {		//INCLUSï¿½O
 		return itemSelAllFaces;							//
 	}													//
 

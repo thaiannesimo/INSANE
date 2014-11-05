@@ -258,10 +258,10 @@ public class Quadrilateral {
 				Edge newEdge3 = new Edge(knot3, knot4);
 				Edge newEdge4 = new Edge(knot4, knot1);
 
-				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
-				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
-				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot4.getCoords()));
-				newEdge4.setShapeCurve(new L4Curve(knot4.getCoords(), auxiliarPoints[11], auxiliarPoints[12], knot1.getCoords()));
+//				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
+//				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
+//				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot4.getCoords()));
+//				newEdge4.setShapeCurve(new L4Curve(knot4.getCoords(), auxiliarPoints[11], auxiliarPoints[12], knot1.getCoords()));
 
 				boolean alreadyExists1 = false;
 				boolean alreadyExists2 = false;

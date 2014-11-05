@@ -292,9 +292,9 @@ public class Triangular {
 				Edge newEdge2 = new Edge(knot2, knot3);
 				Edge newEdge3 = new Edge(knot3, knot1);
 				
-				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
-				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
-				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot1.getCoords()));
+//				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
+//				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
+//				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot1.getCoords()));
 								
 				boolean alreadyExists1 = false;
 				boolean alreadyExists2 = false;

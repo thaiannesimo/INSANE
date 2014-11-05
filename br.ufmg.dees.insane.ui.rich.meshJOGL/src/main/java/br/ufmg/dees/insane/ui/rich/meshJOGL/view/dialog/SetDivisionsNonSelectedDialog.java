@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @author Nassrrlh, Jale
  * @since 03/02/2012
  */
-public class DivideAndCreateMeshNonSelectedDialog implements Command {
+public class SetDivisionsNonSelectedDialog implements Command {
 
 	private InternalInterface			intFrame;
 	private ResourceBundle				bundle;
@@ -46,7 +46,7 @@ public class DivideAndCreateMeshNonSelectedDialog implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
 	 */
-	public DivideAndCreateMeshNonSelectedDialog(InternalInterface parent) {
+	public SetDivisionsNonSelectedDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}

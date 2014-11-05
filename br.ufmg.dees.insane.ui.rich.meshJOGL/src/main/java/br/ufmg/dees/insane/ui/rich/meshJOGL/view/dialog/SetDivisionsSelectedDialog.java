@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
 
 import java.awt.Dimension;
@@ -25,33 +50,37 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.consistence.Divisions;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh.MeshConstructor;
 
-public class DivideAndCreateMeshSelectedDialog extends JDialog implements
-		ActionListener {
+/**
+ * @author gabriel
+ * 
+ */
+public class SetDivisionsSelectedDialog extends JDialog implements ActionListener {
 
-	public DivideAndCreateMeshSelectedDialog(InternalInterface parent,
-			boolean modal) {
+	/**
+	 * @param parent
+	 * @param modal
+	 */
+	public SetDivisionsSelectedDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getModel();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.edge = controller.getSelectedEdgesList().get(0);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
 	private static final long serialVersionUID = 1L;
-	
+
 	// labels
 	private JLabel label1;
 	private JLabel label2;
 
 	// fields
 	private DecimalField fieldNumberOfDivisions;
-	
+
 	// buttons
 	private JButton okButton;
 	private JButton closeButton;
@@ -64,11 +93,14 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 	private ResourceBundle bundle;
 	private int nDivisions;
 
-	public void initComponents(){
+	/**
+	 * 
+	 */
+	public void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(300,150);
+		Dimension dim = new Dimension(300, 150);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -80,7 +112,6 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-				
 
 		// label 1
 		label1 = new JLabel();
@@ -125,8 +156,6 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 
 			public void actionPerformed(ActionEvent event) {
 
-
-
 				boolean ok = true;
 				try {
 					nDivisions = Integer.parseInt(fieldNumberOfDivisions.getText());
@@ -137,9 +166,6 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 
 				if (ok) {
 					Divisions.setNumberOfDivisions(edge, nDivisions);
-					MeshConstructor meshConstructor = new MeshConstructor(new HalfEdgeDataStructure());
-					meshConstructor.meshFromExistingDivisions(dataStructure);
-					controller.setModel( meshConstructor.getDataStructure());
 					controller.deSelectAll();
 					da.recompose();
 					da.display();
@@ -148,7 +174,6 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 				}
 			}
 		});
-
 
 		// close button
 		closeButton = new JButton();
@@ -164,7 +189,6 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 			}
 		});
 
-
 	}
 
 	/**
@@ -178,19 +202,22 @@ public class DivideAndCreateMeshSelectedDialog extends JDialog implements
 	 * Clears the initial variables.
 	 */
 	private void clearAll() {
-		 intFrame = null;
-		 dataStructure = null;
-		 edge = null;
-		 controller = null;
-		 da = null;
-		 bundle = null;
-		 nDivisions = 0;
-		
+		intFrame = null;
+		dataStructure = null;
+		edge = null;
+		controller = null;
+		da = null;
+		bundle = null;
+		nDivisions = 0;
+
 	}
 
+	/* 
+	 * 
+	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

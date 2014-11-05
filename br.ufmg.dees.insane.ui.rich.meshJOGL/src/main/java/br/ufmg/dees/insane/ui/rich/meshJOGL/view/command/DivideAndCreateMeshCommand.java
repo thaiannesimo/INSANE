@@ -28,45 +28,73 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.DivideAndCreateMeshNonSelectedDialog;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.DivideAndCreateMeshSelectedDialog;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh.MeshConstructor;
 
+/**
+ * @author gabriel
+ * 
+ */
 public class DivideAndCreateMeshCommand implements Command {
-	
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
 
-	public DivideAndCreateMeshCommand(InternalInterface parent) {		
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	DrawingAreaJOGL da;
+
+
+	/**
+	 * @param parent 
+	 */
+	public DivideAndCreateMeshCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		controller.deSelectAll();
 	}
 
+	/*
+	 * (non-Javadoc)	 * 
+	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	 */
 	public void execute() {
-		
-		int e = controller.getSelectedEdgesList().size();
-		
-		if (e == 1) {
-			
-			DivideAndCreateMeshSelectedDialog dlg = new DivideAndCreateMeshSelectedDialog(intFrame, false);
-			dlg.setVisible(true);
-			
-		}else{
-			new DivideAndCreateMeshNonSelectedDialog (intFrame).execute();					
-		}
-		
-	}
 
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		controller.deSelectAll();
+		MeshConstructor meshConstructor = new MeshConstructor(new HalfEdgeDataStructure());
+		meshConstructor.meshFromExistingDivisions(controller.getModel());
+		controller.setModel(meshConstructor.getDataStructure());
+		controller.deSelectAll();
+		da.recompose();
+		da.display();
+//		clearAll();
+
+	}
+	
+//	/**
+//	 * Clears the initial variables.
+//	 */
+//	private void clearAll() {
+//		intFrame = null;
+//		controller = null;
+//		da = null;
+//
+//	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	 */
 	public void undo() {
-		
+
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	 */
 	public void redo() {
-		
+
 	}
-	
-	
-	
 
 }
