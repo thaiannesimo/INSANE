@@ -50,8 +50,13 @@ public class ConfigureElementsCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		ConfigureElementsDialog dlg = new ConfigureElementsDialog(parent, false);
-		dlg.setVisible(true);
+		Thread t  = new Thread(){
+			public void run(){
+				ConfigureElementsDialog dlg = new ConfigureElementsDialog(parent, false);
+				dlg.setVisible(true);
+			}
+		};
+		t.start();
 	}
 
 	/**

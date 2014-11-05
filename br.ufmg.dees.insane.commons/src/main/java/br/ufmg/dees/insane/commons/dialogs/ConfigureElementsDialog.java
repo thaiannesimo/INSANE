@@ -163,7 +163,6 @@ public class ConfigureElementsDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-// ************************************************************************************************************************************		
 		
 		// panel "vertices"
 		verticesPanel = new JPanel();

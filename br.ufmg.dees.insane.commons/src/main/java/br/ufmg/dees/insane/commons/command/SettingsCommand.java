@@ -52,8 +52,14 @@ public class SettingsCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		SettingsDialog dlg = new SettingsDialog(parent, false, hasFaces);
-		dlg.setVisible(true);
+		Thread t = new Thread(){
+			public void run(){
+				SettingsDialog dlg = new SettingsDialog(parent, false, hasFaces);
+				dlg.setVisible(true);
+			}
+		};
+		t.start();
+		
 	}
 
 	/**

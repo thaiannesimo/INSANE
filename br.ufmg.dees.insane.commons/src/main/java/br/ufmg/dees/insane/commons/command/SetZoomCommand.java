@@ -93,7 +93,7 @@ public class SetZoomCommand implements Command {
 
 
 			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+//			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 			
 			double movX = -(point.getX() - po.getX());
 			double movY = -(point.getY() - po.getY());

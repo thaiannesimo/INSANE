@@ -132,7 +132,7 @@ public class VertexComposer implements Composable {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
-		da.recompose();
+		//da.recompose();
 		} //end of "if"
 	}
 	
@@ -148,7 +148,7 @@ public class VertexComposer implements Composable {
 					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
 				}
 			} // end of "for"
-		da.recompose();
+		//da.recompose();
 		} //end of "if"
 	}
 
@@ -164,7 +164,7 @@ public class VertexComposer implements Composable {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				}
 			}	
-		da.recompose();
+		//da.recompose();
 		}
 	}
 
@@ -287,8 +287,7 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		controller.getSelectedVerticesList().clear();
-		da.recompose();
+		controller.setSelectedVerticesList(new ArrayList<Vertex>());
 	}
 
 	// ****************************************************************************

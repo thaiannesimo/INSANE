@@ -55,7 +55,7 @@ public class SetRelasedMouseCommand implements Command {
 	public void execute() {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(false);
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
+//		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 

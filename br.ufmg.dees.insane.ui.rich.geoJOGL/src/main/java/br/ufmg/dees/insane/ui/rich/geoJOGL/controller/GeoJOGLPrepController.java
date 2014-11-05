@@ -38,7 +38,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -272,20 +271,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(10);
 	}
-	
-	/** {@inheritDoc} */
-	public void compose() {
-		
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.compose();
-			}
-		}
-		
-	} //end of compose
-	
+
 	/** 
 	 * Searches if the model already contains a specified 2d point.
 	 * @param p2d A Point2D.
@@ -309,32 +295,9 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 				return true;
 			}
 		}
-
 		return false;
 	}
-	
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable drawable) {
-		this.drawable = drawable;
-		
-		GL gl = drawable.getGL();
-		computeBarycenter();
 
-		/* clear all pixels  */
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
-		gl.glDepthFunc(GL.GL_LEQUAL);
-		gl.glEnable(GL.GL_DEPTH_TEST);
-
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.display(drawable);
-				
-			}
-		}
-	}
 	
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {

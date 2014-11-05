@@ -52,9 +52,12 @@ public class SelectCommandJOGL implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-//		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setPick(true);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setPick(true);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		IPoint3d p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPickCoord();
 		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
+		
+		
 		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();

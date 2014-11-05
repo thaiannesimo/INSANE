@@ -54,8 +54,8 @@ public class SetRotationMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();		
+		//((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();		
 		
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
 		try {

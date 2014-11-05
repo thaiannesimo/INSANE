@@ -1360,6 +1360,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	 * @param e the ActionEvent e.
 	 */
 	public void actionPerformed(ActionEvent e) {
+		
 	}
 
 	/**

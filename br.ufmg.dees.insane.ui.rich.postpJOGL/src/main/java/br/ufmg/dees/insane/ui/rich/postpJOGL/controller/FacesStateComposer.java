@@ -325,17 +325,17 @@ public class FacesStateComposer implements Composable {
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 
-		// drawing the faces labels
-		if (this.faceVisualizable.isLabelOn()) {
-			for (int k = 0; k < faces.size(); k++) {
-				if (faceVisualizable.isLabelOn()) {
-					Face face = faces.get(k);
-					double[] center = center(face);
-					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
-				}
-			}
-		}
+//		// drawing the faces labels
+//		if (this.faceVisualizable.isLabelOn()) {
+//			for (int k = 0; k < faces.size(); k++) {
+//				if (faceVisualizable.isLabelOn()) {
+//					Face face = faces.get(k);
+//					double[] center = center(face);
+//					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+//					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
+//				}
+//			}
+//		}
 	}
 
 	/** {@inheritDoc} */

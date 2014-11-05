@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseAnalysisModelDialo
  */
 public class ChooseAnalysisModelCommand implements Command {
 	
-	private /*InternalInterfaceUnidimensionalMesh*/InternalInterfaceMeshJOGL	intFrame;
+	private InternalInterfaceMeshJOGL	intFrame;
 
     
     /**
      *  @param parent The parent InternalInterface
      */
-    public ChooseAnalysisModelCommand(/*InternalInterfaceUnidimensionalMesh*/InternalInterfaceMeshJOGL parent) {
+    public ChooseAnalysisModelCommand(InternalInterfaceMeshJOGL parent) {
     	this.intFrame = parent;
 	
     }

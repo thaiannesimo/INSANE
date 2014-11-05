@@ -36,6 +36,9 @@ import java.util.List;
 
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -59,6 +62,11 @@ public abstract class ControllerJOGL {
 
 	private IViewJOGL view;
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
+//	private EdgesComposer edgesComposer;
+//	private VertexComposer vertexComposer;
+//	private FacesComposer facesComposer;
+//	private AxisComposer axisComposer;
+
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
@@ -110,17 +118,6 @@ public abstract class ControllerJOGL {
 	 */
 	public abstract Object get(Point2D po);
 
-//	/**
-//	 * Selects a draw that contains the given point.
-//	 * @param p The given point
-//	 */
-//	public void select(Point p) {
-//		Iterator<Composable> it = this.composers.iterator();
-//		while (it.hasNext()) {
-//			it.next().select(p);
-//		}
-//	}
-
 	/**
 	 * Selects a draw that contains the given point.
 	 * @param p The given point
@@ -166,19 +163,24 @@ public abstract class ControllerJOGL {
 		return b;
 	}
 
-	//public synchronized void display(GLAutoDrawable dr) {
-	
+	// public synchronized void display(GLAutoDrawable dr) {
+
 	/**
 	 * Creates all drawings necessary to display the model.
 	 */
 	public synchronized void compose() {
-		Iterator<Composable> it = composers.iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.compose();
+//		if (!this.view.getViewStateJOGL().isInAction()) {
+			Iterator<Composable> it = composers.iterator();
+			while (it.hasNext()) {
+				Composable composable = it.next();
+				if (composable.getVisualizable().isOn()) {
+					composable.compose();
+				}
 			}
-		}
+//		} else {
+//			edgesComposer.compose();
+//		}
+
 	}
 
 	/**
@@ -186,18 +188,29 @@ public abstract class ControllerJOGL {
 	 * @param dr The JOGL Graphics.
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
-		Iterator<Composable> it = composers.iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.display(dr);
+//		if (!this.view.getViewStateJOGL().isInAction()) {
+			Iterator<Composable> it = composers.iterator();
+			while (it.hasNext()) {
+				Composable composable = it.next();
+				if (composable.getVisualizable().isOn()) {
+					composable.display(dr);
+				}
 			}
-		}
+//		} else {
+//			edgesComposer.display(dr);
+//		}
 	}
 
+	boolean first = true;
+	Rectangle2D.Double limits = null;
 	/** {@inheritDoc} */
 	public void fit() {
-		Rectangle2D.Double limits = findMinMax();
+		
+		if(first){
+			first = false;
+			limits = findMinMax();
+		}
+		
 
 		double maxX = limits.width;
 		double minX = limits.x;
@@ -208,7 +221,7 @@ public abstract class ControllerJOGL {
 		double limX = 1.05 * Math.abs(maxX - minX);
 		if (limX < 1) {
 			limX = 1;
-		}	
+		}
 		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50 * limX;
 		double oX = 0.0;
@@ -224,7 +237,7 @@ public abstract class ControllerJOGL {
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
 		IMatrix pt = new IMatrix(1, 4);
-		
+
 		double xMin = ((vertices.get(0)).getCoords()).getX();
 		double yMin = ((vertices.get(0)).getCoords()).getY();
 		double xMax = ((vertices.get(0)).getCoords()).getX();
@@ -451,7 +464,7 @@ public abstract class ControllerJOGL {
 	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
 		this.selectedFacesList = selectedFacesList;
 	}
-	
+
 	/**
 	 * This method gets all the points.
 	 * @return pointsList the list
@@ -499,21 +512,20 @@ public abstract class ControllerJOGL {
 					}
 				}
 			}
-					
-			}
-		
+
+		}
+
 		for (int i = 0; i < this.getModel().getVerticesList().size(); i++) {
 			if (!pointsList.contains(this.getModel().getVerticesList().get(i).getCoords())) {
-				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());	
+				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());
 			}
 		}
-					
+
 		return pointsList;
 	}
-	
-	
+
 	/**
-	 * Calculates the maxX. 
+	 * Calculates the maxX.
 	 * @param pointList the points list.
 	 * @return maxX the maximum x.
 	 */
@@ -525,13 +537,13 @@ public abstract class ControllerJOGL {
 
 				maxX = pointList.get(i).getX();
 
-			} //end of if
+			} // end of if
 		} // end of for
 		return maxX;
 	} // end of cauculeMaxX
-	
+
 	/**
-	 * Calculates the maxY. 
+	 * Calculates the maxY.
 	 * @param pointList the points list.
 	 * @return maxY the maximum y.
 	 */
@@ -543,13 +555,13 @@ public abstract class ControllerJOGL {
 
 				maxY = pointList.get(i).getY();
 
-			} //end of if
+			} // end of if
 		} // end of for
 		return maxY;
 	} // end of cauculeMaxY
-	
+
 	/**
-	 * Calculates the maxZ. 
+	 * Calculates the maxZ.
 	 * @param pointList the points list.
 	 * @return maxZ the maximum z.
 	 */
@@ -561,15 +573,13 @@ public abstract class ControllerJOGL {
 
 				maxZ = pointList.get(i).getZ();
 
-			} //end of if
+			} // end of if
 		} // end of for
 		return maxZ;
 	} // end of cauculeMaxZ
-	
-	
-	
+
 	/**
-	 * Calculates the minX. 
+	 * Calculates the minX.
 	 * @param pointList the points list.
 	 * @return minX the minimum x.
 	 */
@@ -581,14 +591,14 @@ public abstract class ControllerJOGL {
 
 				minX = pointList.get(i).getX();
 
-			} //end of if
+			} // end of if
 		} // end of for
-		
+
 		return minX;
 	} // end of cauculeMinX
-	
+
 	/**
-	 * Calculates the minY. 
+	 * Calculates the minY.
 	 * @param pointList the points list.
 	 * @return minY the minimum y.
 	 */
@@ -600,14 +610,14 @@ public abstract class ControllerJOGL {
 
 				minY = pointList.get(i).getY();
 
-			} //end of if
+			} // end of if
 		} // end of for
-		
+
 		return minY;
 	} // end of cauculeMinY
-	
+
 	/**
-	 * Calculates the minZ. 
+	 * Calculates the minZ.
 	 * @param pointList the points list.
 	 * @return minZ the minimum z.
 	 */
@@ -619,9 +629,9 @@ public abstract class ControllerJOGL {
 
 				minZ = pointList.get(i).getZ();
 
-			} //end of if
+			} // end of if
 		} // end of for
-		
+
 		return minZ;
 	} // end of cauculeMinZ
 
@@ -632,12 +642,13 @@ public abstract class ControllerJOGL {
 		return vertices;
 	}
 
-	/** Set the data structure vertices list.
+	/**
+	 * Set the data structure vertices list.
 	 * @param vertices vertices list.
 	 */
 	public void setVertices(LinkedList<Vertex> vertices) {
 		this.vertices = vertices;
 	}
 
-
+	
 }

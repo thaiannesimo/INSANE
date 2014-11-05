@@ -57,10 +57,10 @@ public class CancelCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		controller.deSelectAll();
+//		controller.deSelectAll();
 		da.removeAllCommands();
-		controller.compose();
-		da.recompose();
+//		controller.compose();
+//		da.recompose();
 		da.display();
 		da.setWheelCommand(new ZoomWheelCommand(intFrame));
 		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));

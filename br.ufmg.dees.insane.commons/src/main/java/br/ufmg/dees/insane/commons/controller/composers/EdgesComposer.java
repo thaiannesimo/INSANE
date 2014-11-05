@@ -202,7 +202,7 @@ public class EdgesComposer implements Composable {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
-			da.recompose();
+//			da.recompose();
 		} //end of "if"
 	}
 
@@ -219,7 +219,7 @@ public class EdgesComposer implements Composable {
 					controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			da.recompose();
+//			da.recompose();
 		} //end of "if"
 	}
 
@@ -233,7 +233,7 @@ public class EdgesComposer implements Composable {
 					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
 				}
 			} //end of "for"
-			da.recompose();
+//			da.recompose();
 		} //end of "if"
 	}
 
@@ -373,8 +373,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		controller.getSelectedEdgesList().clear();
-		da.recompose();
+		controller.setSelectedEdgesList(new ArrayList<Edge>());
 	}
 
 	/** {@inheritDoc} */

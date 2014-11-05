@@ -37,6 +37,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
 import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
@@ -60,7 +61,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-
 /**
  * The mesh/attributes controller for the model.
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
@@ -68,14 +68,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class MeshJOGLController extends ControllerJOGL {
 
-	private IViewJOGL					view;
-	private EdgesComposer				edgesComposer;
-	private VertexComposer				vertexComposer;
-	private FacesComposer				facesComposer;
-//	private AxisComposer                axisComposer;
+	private IViewJOGL view;
+	private VertexComposer vertexComposer;
+	private EdgesComposer edgesComposer;
+	private FacesComposer facesComposer;
 
-//	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
-//	private String						visibleLoadCombination = "";
+	// private AxisComposer axisComposer;
+
+	// private HashMap<String, ArrayList<String>> visibleLoads = new HashMap<String,
+	// ArrayList<String>>();
+	// private String visibleLoadCombination = "";
 	// ****************************************************************************
 
 	/**
@@ -90,33 +92,32 @@ public class MeshJOGLController extends ControllerJOGL {
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void init() {
 		this.clearComposers();
-		
-		facesComposer = new FacesComposer(this.view, this.getModel());
-		facesComposer.getVisualizable().setIsOn(true);
-		this.addComposer(facesComposer);		
-		
+
+//		facesComposer = new FacesComposer(this.view, this.getModel());
+//		facesComposer.getVisualizable().setIsOn(true);
+//		this.addComposer(facesComposer);
+
 		edgesComposer = new EdgesComposer(this.view, this.getModel());
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
 
-		vertexComposer = new VertexComposer(this.view, this.getModel());
-		vertexComposer.getVisualizable().setIsOn(true);
-		this.addComposer(vertexComposer);
-		
-//		axisComposer = new AxisComposer(view);
-//		axisComposer.getVisualizable().setIsOn(true);
-//		this.addComposer(axisComposer);
-		
-		
+		// vertexComposer = new VertexComposer(this.view, this.getModel());
+		// vertexComposer.getVisualizable().setIsOn(true);
+		// this.addComposer(vertexComposer);
+
+		// axisComposer = new AxisComposer(view);
+		// axisComposer.getVisualizable().setIsOn(true);
+		// this.addComposer(axisComposer);
+
 	}
-	
-// ****************************************************************************	
-	
+
+	// ****************************************************************************
+
 	/**
 	 * Sets the state of all composers.
 	 * @param st A boolean to indicates ON or OFF.
@@ -129,9 +130,9 @@ public class MeshJOGLController extends ControllerJOGL {
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Sets the MeshModel and calculates its barycenter.
 	 * @param dataStructure the data structure of the model
 	 */
@@ -145,7 +146,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	public void add(Object obj) {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
@@ -189,9 +190,9 @@ public class MeshJOGLController extends ControllerJOGL {
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Renumbers an specified object.
 	 * @param obj The Object to be renumber.
 	 */
@@ -243,7 +244,7 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
@@ -266,18 +267,18 @@ public class MeshJOGLController extends ControllerJOGL {
 		}
 
 		this.renumerate(obj);
-		
-		//this.compose();
+
+		// this.compose();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Remove all draw elements. */
 	@Override
 	public void removeAll() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
@@ -301,7 +302,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		return sel;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Verifies if contains a 2d point.
@@ -312,7 +313,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		return false;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Verifies if contains a 3d point.
@@ -323,19 +324,19 @@ public class MeshJOGLController extends ControllerJOGL {
 		return false;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public Point pick(Point p) {
 		return null;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public boolean isSelected() {
 		boolean control = false;
-		
+
 		ListIterator<PointDraw> itPts = this.getPointsDraw().listIterator();
 		while (itPts.hasNext()) {
 			PointDraw draw = itPts.next();
@@ -347,9 +348,9 @@ public class MeshJOGLController extends ControllerJOGL {
 		return control;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Return the represents of an draw object.
 	 * @param pView A Point
 	 * @return drawObj.getRepresents()
@@ -369,14 +370,14 @@ public class MeshJOGLController extends ControllerJOGL {
 
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public Object get(Point2D po) {
 		return null;
 	}
 
-	/** 
+	/**
 	 * Return the pointsDrawList.
 	 * @return composer.getPointsDrawList()
 	 */
@@ -385,18 +386,16 @@ public class MeshJOGLController extends ControllerJOGL {
 		return composer.getVertexList();
 	}
 
-	/** 
+	/**
 	 * Return the lineDrawList.
 	 * @return composer.getClosedFacesDrawList();
 	 */
 	public ArrayList<LineDraw> getLinesDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getEdgeList();
-	}	
+	}
 
-// ****************************************************************************
-
-	
+	// ****************************************************************************
 
 	/**
 	 * This method gets the cross section points of the first loop of each face.
@@ -405,61 +404,59 @@ public class MeshJOGLController extends ControllerJOGL {
 	public ArrayList<IPoint3d> getPointsList() {
 		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 		for (int i = 0; i < this.getModel().getFacesList().size(); i++) {
-			//gets the first loop's points and adds them to the points list;
+			// gets the first loop's points and adds them to the points list;
 			ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i)).get(0);
 			pointsList.addAll(auxPoints);
-			
+
 		}
 		return pointsList;
 	}
 
-	
 	/**
 	 * This method gets the vertices of each loop of a particular face.
 	 * @param f the face
 	 * @return map the HashMap
 	 */
 	public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
-		
+
 		HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
-						
-				for (int i = 0; i < f.getLoopList().size(); i++) {
-					ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
-					
-					for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
-						Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
-						Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
-						pList.add(v.getCoords());
-												
-						IPoint3d[] auxPoints;
-						
-						if (edge.getShapeCurve() != null) {
-							if (edge.getShapeCurve() instanceof Circle) {
-								auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
-							} else {
-								
-								if (edge.getShapeCurve() instanceof Arc) {
-									auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
-								} else {
-									auxPoints = edge.getShapeCurve().getDiscrete();
-								}
-								
-							}
-											
-							for (int j = 0; j < auxPoints.length; j++) {
-								pList.add(auxPoints[j]);
-							}
-							
+
+		for (int i = 0; i < f.getLoopList().size(); i++) {
+			ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+
+			for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+				Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+				Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+				pList.add(v.getCoords());
+
+				IPoint3d[] auxPoints;
+
+				if (edge.getShapeCurve() != null) {
+					if (edge.getShapeCurve() instanceof Circle) {
+						auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+					} else {
+
+						if (edge.getShapeCurve() instanceof Arc) {
+							auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+						} else {
+							auxPoints = edge.getShapeCurve().getDiscrete();
 						}
+
 					}
-					
-					map.put(i, pList);	
-				}				
-			
-		
+
+					for (int j = 0; j < auxPoints.length; j++) {
+						pList.add(auxPoints[j]);
+					}
+
+				}
+			}
+
+			map.put(i, pList);
+		}
+
 		return map;
 	}
-	
+
 	/**
 	 * This method gets all the cross section's points.
 	 * @return pointsList the list
@@ -507,19 +504,19 @@ public class MeshJOGLController extends ControllerJOGL {
 					}
 				}
 			}
-					
-			}
-		
+
+		}
+
 		for (int i = 0; i < this.getModel().getVerticesList().size(); i++) {
 			if (!pointsList.contains(this.getModel().getVerticesList().get(i).getCoords())) {
-				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());	
+				pointsList.add(this.getModel().getVerticesList().get(i).getCoords());
 			}
 		}
-					
+
 		return pointsList;
 	}
-	
-// ****************************************************************************
+
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	@Override
@@ -533,7 +530,7 @@ public class MeshJOGLController extends ControllerJOGL {
 		return this.getBarycenter();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Select only all vertex. */
 	public void selectAllVertex() {
@@ -547,14 +544,14 @@ public class MeshJOGLController extends ControllerJOGL {
 		composer.selectAll();
 	}
 
-// ****************************************************************************
-	
+	// ****************************************************************************
+
 	/** {@inheritDoc} */
 	public synchronized Rectangle2D.Double findMinMax() {
 		IMatrix pt = new IMatrix(1, 4);
-		
+
 		LinkedList<Vertex> vertices = super.getModel().getVerticesList();
-		
+
 		double xMin = ((vertices.get(0)).getCoords()).getX();
 		double yMin = ((vertices.get(0)).getCoords()).getY();
 		double xMax = ((vertices.get(0)).getCoords()).getX();
@@ -587,38 +584,35 @@ public class MeshJOGLController extends ControllerJOGL {
 		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
 		return limits;
 	}
-	
-	
-//	/**
-//	 * @return the visibleLoads
-//	 */
-//	public HashMap<String, ArrayList<String>> getVisibleLoads() {
-//		return visibleLoads;
-//	}
-//
-//	/**
-//	 * @param visibleLoads the visibleLoads to set
-//	 */
-//	public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
-//		this.visibleLoads = visibleLoads;
-//	}
-//
-//	/**
-//	 * @return the visibleLoadcombination
-//	 */
-//	public String getVisibleLoadCombination() {
-//		return visibleLoadCombination;
-//	}
-//
-//	/**
-//	 * @param visibleLoadcombination the visibleLoadcombination to set
-//	 */
-//	public void setVisibleLoadCombination(String visibleLoadCombination) {
-//		this.visibleLoadCombination = visibleLoadCombination;
-//	}
-	
-	
-	
-// ****************************************************************************
-	
+
+	// /**
+	// * @return the visibleLoads
+	// */
+	// public HashMap<String, ArrayList<String>> getVisibleLoads() {
+	// return visibleLoads;
+	// }
+	//
+	// /**
+	// * @param visibleLoads the visibleLoads to set
+	// */
+	// public void setVisibleLoads(HashMap<String, ArrayList<String>> visibleLoads) {
+	// this.visibleLoads = visibleLoads;
+	// }
+	//
+	// /**
+	// * @return the visibleLoadcombination
+	// */
+	// public String getVisibleLoadCombination() {
+	// return visibleLoadCombination;
+	// }
+	//
+	// /**
+	// * @param visibleLoadcombination the visibleLoadcombination to set
+	// */
+	// public void setVisibleLoadCombination(String visibleLoadCombination) {
+	// this.visibleLoadCombination = visibleLoadCombination;
+	// }
+
+	// ****************************************************************************
+
 } // end of this class
