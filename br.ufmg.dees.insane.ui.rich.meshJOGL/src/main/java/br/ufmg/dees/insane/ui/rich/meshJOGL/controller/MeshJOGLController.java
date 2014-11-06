@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+	 * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -37,7 +37,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
 import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;

@@ -507,11 +507,6 @@ public class InfluenceLineComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-	}
-
-	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}

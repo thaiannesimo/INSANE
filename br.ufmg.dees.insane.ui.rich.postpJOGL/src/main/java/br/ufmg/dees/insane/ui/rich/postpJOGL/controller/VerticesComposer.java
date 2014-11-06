@@ -324,9 +324,4 @@ public class VerticesComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-	}
-
 }

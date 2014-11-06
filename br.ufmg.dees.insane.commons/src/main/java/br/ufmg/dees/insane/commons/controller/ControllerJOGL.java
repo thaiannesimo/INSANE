@@ -36,9 +36,6 @@ import java.util.List;
 
 import javax.media.opengl.GLAutoDrawable;
 
-import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
-import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
-import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -62,10 +59,6 @@ public abstract class ControllerJOGL {
 
 	private IViewJOGL view;
 	private ArrayList<Composable> composers = new ArrayList<Composable>();
-//	private EdgesComposer edgesComposer;
-//	private VertexComposer vertexComposer;
-//	private FacesComposer facesComposer;
-//	private AxisComposer axisComposer;
 
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
@@ -75,6 +68,10 @@ public abstract class ControllerJOGL {
 	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
 	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+	
+	/** Controls the calculation of the limits  */
+	private boolean first = true;
+	private Rectangle2D.Double limits = null;
 
 	/**
 	 * Initialize all composers of this controller.
@@ -163,24 +160,17 @@ public abstract class ControllerJOGL {
 		return b;
 	}
 
-	// public synchronized void display(GLAutoDrawable dr) {
-
 	/**
 	 * Creates all drawings necessary to display the model.
 	 */
 	public synchronized void compose() {
-//		if (!this.view.getViewStateJOGL().isInAction()) {
-			Iterator<Composable> it = composers.iterator();
-			while (it.hasNext()) {
-				Composable composable = it.next();
-				if (composable.getVisualizable().isOn()) {
-					composable.compose();
-				}
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.compose();
 			}
-//		} else {
-//			edgesComposer.compose();
-//		}
-
+		}
 	}
 
 	/**
@@ -188,29 +178,21 @@ public abstract class ControllerJOGL {
 	 * @param dr The JOGL Graphics.
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
-//		if (!this.view.getViewStateJOGL().isInAction()) {
-			Iterator<Composable> it = composers.iterator();
-			while (it.hasNext()) {
-				Composable composable = it.next();
-				if (composable.getVisualizable().isOn()) {
-					composable.display(dr);
-				}
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.display(dr);
 			}
-//		} else {
-//			edgesComposer.display(dr);
-//		}
+		}
 	}
-
-	boolean first = true;
-	Rectangle2D.Double limits = null;
+	
 	/** {@inheritDoc} */
 	public void fit() {
-		
 		if(first){
 			first = false;
 			limits = findMinMax();
 		}
-		
 
 		double maxX = limits.width;
 		double minX = limits.x;
@@ -648,6 +630,22 @@ public abstract class ControllerJOGL {
 	 */
 	public void setVertices(LinkedList<Vertex> vertices) {
 		this.vertices = vertices;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the first the boolean.
+	 */
+	public boolean isFirst() {
+		return first;
+	}
+
+	/**
+	 * Set the boolean to first.
+	 * @param first the first to set
+	 */
+	public void setFirst(boolean first) {
+		this.first = first;
 	}
 
 	

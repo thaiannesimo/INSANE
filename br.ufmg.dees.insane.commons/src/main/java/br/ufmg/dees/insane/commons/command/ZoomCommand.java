@@ -59,11 +59,8 @@ public class ZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		(new RedrawCommandJOGL(this.intFrame)).execute();
-		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
-		
 	
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(intFrame));
@@ -73,7 +70,6 @@ public class ZoomCommand implements Command {
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-
 	}
 
 	/**

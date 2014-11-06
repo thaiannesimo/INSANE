@@ -350,12 +350,4 @@ public class ModalAnalysisComposer implements Composable {
 
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#unSelectAll()
-	 */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
-	}
-
 }

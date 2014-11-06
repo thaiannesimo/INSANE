@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.controller;
 
+import java.awt.Point;
+
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -39,14 +41,14 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public interface Composable {
 
 	/**
-	 * Composes a set of draws representing part of the graphical insane system.
-	 */
-	public void compose();
-
-	/**
 	 * @return The compose label
 	 */
 	public String getLabel();
+	
+	/**
+	 * Composes a set of draws representing part of the graphical insane system.
+	 */
+	public void compose();
 
 	/**
 	 * Draws the draw set into the java opengl graphics.
@@ -54,12 +56,12 @@ public interface Composable {
 	 */
 	public void display(GLAutoDrawable drawable);
 
-//	/**
-//	 * Selects the draws that contains a given point.
-//	 * @param p The given point
-//	 */
-//	public void select(Point p);
-//	
+	/**
+	 * Selects the draws that contains a given point.
+	 * @param p The given point
+	 */
+	public void select(Point p);
+
 	/**
 	 * Selects the draws that contains a given point.
 	 * @param p The given point
@@ -99,11 +101,6 @@ public interface Composable {
 	 * @return A object representing the view characteristic of the compose
 	 */
 	public Visualizable getVisualizable();
-
-	/**
-	 * Unselect all objects.
-	 */
-	public void unSelectAll();
 
 	/**
 	 * @return true or false.

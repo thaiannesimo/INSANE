@@ -558,18 +558,11 @@ public class ScaleColorsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
-
 	}
 
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
-	}
 }

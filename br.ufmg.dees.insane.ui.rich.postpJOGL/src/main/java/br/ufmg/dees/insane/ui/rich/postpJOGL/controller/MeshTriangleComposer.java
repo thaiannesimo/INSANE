@@ -178,11 +178,6 @@ public class MeshTriangleComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
-		
-	}
-
-	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}

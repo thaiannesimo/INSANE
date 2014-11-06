@@ -38,8 +38,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * This class makes a load line draw.
  * @author Penna, Samuel
@@ -59,7 +57,7 @@ public class DiagramDraw extends Draw {
 	private float width = 1.0f;
 	private boolean fillOnOff = false;
 	private boolean lineOnOff = true;
-	private GLUT glut = new GLUT();
+//	private GLUT glut = new GLUT();
 
 	/**
 	 * @param points points

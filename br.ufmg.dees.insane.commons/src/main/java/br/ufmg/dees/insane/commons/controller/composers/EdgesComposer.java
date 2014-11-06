@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 import com.sun.opengl.util.GLUT;
-//import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
 
 /**
  * This class composes an edge.
@@ -61,15 +60,15 @@ import com.sun.opengl.util.GLUT;
  */
 public class EdgesComposer implements Composable {
 
-	private HalfEdgeDataStructure 	dataStructure;
-	private DrawingAreaJOGL 		da;
-	private IViewJOGL 				view;
-	private ControllerJOGL			controller;
-	private EdgeVisualizable 		edgeVisualizable;
-	private ArrayList<LineDraw> 	edgesList;
-	private LinkedList<Edge> 		eList;
-	private GLUT 					glut = new GLUT();
-	public static final String		EDGES_COMPOSER	= "EDGES_COMPOSER";
+	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+	private HalfEdgeDataStructure dataStructure;
+	private DrawingAreaJOGL da;
+	private IViewJOGL view;
+	private ControllerJOGL controller;
+	private EdgeVisualizable edgeVisualizable;
+	private ArrayList<LineDraw> edgesList;
+	private LinkedList<Edge> eList;
+	private GLUT glut = new GLUT();
 
 	/**
 	 * @param view the view
@@ -97,7 +96,7 @@ public class EdgesComposer implements Composable {
 					IPoint3d coord1 = eList.get(i).getVStart().getCoords();
 					IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
 					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
-					edgesList.add(lD);	
+					edgesList.add(lD);
 
 					// composes a circle
 				} else if (shapeCurve instanceof Circle) {
@@ -133,7 +132,7 @@ public class EdgesComposer implements Composable {
 					LineDraw lDe = new LineDraw(coordN, coordE, this.view, eList.get(i));
 					edgesList.add(lDe);
 
-					// composes a quadratic curve	
+					// composes a quadratic curve
 				} else if (shapeCurve instanceof QuadraticCurve) {
 					QuadraticCurve auxCurve = (QuadraticCurve) shapeCurve;
 					auxCurve.setNParts(100);
@@ -146,7 +145,7 @@ public class EdgesComposer implements Composable {
 						edgesList.add(lD);
 					}
 
-					// composes a cubic curve	
+					// composes a cubic curve
 				} else if (shapeCurve instanceof CubicCurve) {
 					CubicCurve auxCurve = (CubicCurve) shapeCurve;
 					auxCurve.setNParts(100);
@@ -157,9 +156,9 @@ public class EdgesComposer implements Composable {
 						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
 						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 						edgesList.add(lD);
-					}	
+					}
 
-					// composes a l4 curve	
+					// composes a l4 curve
 				} else if (shapeCurve instanceof L4Curve) {
 					L4Curve auxCurve = (L4Curve) shapeCurve;
 					auxCurve.setNParts(100);
@@ -170,72 +169,15 @@ public class EdgesComposer implements Composable {
 						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
 						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 						edgesList.add(lD);
-					}	
+					}
 
 				} // end of "if/else"
-				
+
 			} // end of "for i"
 
 		} // end of "if Invisible"
 
 	} // end of "compose"
-
-	/** {@inheritDoc} */
-	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return EDGES_COMPOSER;
-	}
-
-	/** {@inheritDoc} */
-	public void select(Point p) {
-		if (edgeVisualizable.isSelectable()) {
-
-			for (int i = 0; i < edgesList.size(); i++) {
-				LineDraw draw = edgesList.get(i);
-
-				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
-				} // end of "if"
-			} // end of "for"
-//			da.recompose();
-		} //end of "if"
-	}
-
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
-		if (edgeVisualizable.isSelectable()) {
-
-			for (int i = 0; i < edgesList.size(); i++) {
-				LineDraw draw = edgesList.get(i);
-
-				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
-				}  else if (draw.contains(p) & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
-				}
-			} // end of "for"
-//			da.recompose();
-		} //end of "if"
-	}
-
-	/** {@inheritDoc} */
-	public void selectAll() {
-		if (edgeVisualizable.isSelectable()) {
-
-			for (int i = 0; i < edgesList.size(); i++) {
-				LineDraw draw = edgesList.get(i);
-				if (!controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
-				}
-			} //end of "for"
-//			da.recompose();
-		} //end of "if"
-	}
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
@@ -244,7 +186,7 @@ public class EdgesComposer implements Composable {
 		Point auxView = da.getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
-		double delta = aux2.distance(aux);		
+		double delta = aux2.distance(aux);
 
 		for (int i = 0; i < edgesList.size(); i++) {
 			LineDraw lD = edgesList.get(i);
@@ -265,86 +207,131 @@ public class EdgesComposer implements Composable {
 				Curve curve = edge.getShapeCurve();
 
 				if (curve == null) {
-					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVIS�O: + 0.5 --> - delta
-							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),		  // REVIS�O: + 0.5 --> - delta
-							(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));		  		  // REVIS�O: + 0.5 -->
+					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVIS�O:
+																																	// +
+																																	// 0.5
+																																	// -->
+																																	// -
+																																	// delta
+							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta), // REVIS�O:
+																															// +
+																															// 0.5
+																															// -->
+																															// -
+																															// delta
+							(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2)); // REVIS�O:
+																													// +
+																													// 0.5
+																													// -->
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, ((Edge) edgesList.get(i).getRepresents()).getId());
 					}
 				} else if (curve instanceof Circle) {
 					int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) (((Circle) curve).getAuxiliarPoints()[pos]).getX(),
-							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(),
-							(float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
+					gl.glRasterPos3f((float) (((Circle) curve).getAuxiliarPoints()[pos]).getX(), (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(), (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
 				} else if (curve instanceof Arc) {
 					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) (((Arc) curve).getAuxiliarPoints()[pos]).getX(),
-							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(),
-							(float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+					gl.glRasterPos3f((float) (((Arc) curve).getAuxiliarPoints()[pos]).getX(), (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(), (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
 				} else if (curve instanceof QuadraticCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX(),
-							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(),
-							(float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+					gl.glRasterPos3f((float) (((QuadraticCurve) curve).getDiscrete()[pos]).getX(), (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(), (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
 				} else if (curve instanceof CubicCurve) {
 					curve.setNParts(100);
 					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) (((CubicCurve) curve).getDiscrete()[pos]).getX(),
-							(float) (((CubicCurve) curve).getDiscrete()[pos]).getY(),
-							(float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+					gl.glRasterPos3f((float) (((CubicCurve) curve).getDiscrete()[pos]).getX(), (float) (((CubicCurve) curve).getDiscrete()[pos]).getY(), (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
 				} else {
-					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5),
-							(float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5),
-							(float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
+					gl.glRasterPos3f((float) (((edge.getVStart().getCoords().getX() + edge.getVEnd().getCoords().getX()) / 2) + 0.5), (float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5), (float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
 					try {
-						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
-						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());	
+						glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
 					}
-				}	
+				}
 			}
 
 		}
 	}
 
 	/** {@inheritDoc} */
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public void select(Point p) {
+		if (edgeVisualizable.isSelectable()) {
+			for (int i = 0; i < edgesList.size(); i++) {
+				LineDraw draw = edgesList.get(i);
+				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				} // end of "if"
+			} // end of "for"
+		} // end of "if"
+	}
+
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		if (edgeVisualizable.isSelectable()) {
+			for (int i = 0; i < edgesList.size(); i++) {
+				LineDraw draw = edgesList.get(i);
+				if (draw.contains(p) & !controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
+				}
+			} // end of "for"
+		} // end of "if"
+	}
+
+	/** {@inheritDoc} */
+	public void selectAll() {
+		if (edgeVisualizable.isSelectable()) {
+			for (int i = 0; i < edgesList.size(); i++) {
+				LineDraw draw = edgesList.get(i);
+				if (!controller.getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
+				}
+			} // end of "for"
+		} // end of "if"
+	}
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return EDGES_COMPOSER;
+	}
+
+	/** {@inheritDoc} */
 	public boolean isOn() {
-		return true;
+		return this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
-	public void setIsOn(boolean arg0) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
+	public void setIsOn(boolean isOn) {
+		this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */
@@ -388,6 +375,6 @@ public class EdgesComposer implements Composable {
 	 */
 	public ArrayList<LineDraw> getEdgeList() {
 		return edgesList;
-	}	
-	
+	}
+
 }

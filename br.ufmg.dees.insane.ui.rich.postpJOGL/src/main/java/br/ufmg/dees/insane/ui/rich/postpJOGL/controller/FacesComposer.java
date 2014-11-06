@@ -470,11 +470,6 @@ public class FacesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
-		selectedFaces = new LinkedList<Face>();
-	}
-
-	/** {@inheritDoc} */
 	public void removeAll() {
 		this.facesDraw = new ArrayList<Draw>();
 	}

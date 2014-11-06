@@ -87,7 +87,6 @@ public class ZoomWheelCommand implements Command {
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
 		}
-		// ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
 

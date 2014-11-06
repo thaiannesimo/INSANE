@@ -52,24 +52,20 @@ public class ZoomExtentsCommandJOGL implements Command {
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(0.0);
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationZ(0.0);
 		
-//		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 		
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-//		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 		
 	/** {@inheritDoc} */
 	public void redo() {
-		// TODO Auto-generated method stub
 		
 	}
 	
 	/** {@inheritDoc} */
 	public void undo() {
-		// TODO Auto-generated method stub
 		
 	}
 

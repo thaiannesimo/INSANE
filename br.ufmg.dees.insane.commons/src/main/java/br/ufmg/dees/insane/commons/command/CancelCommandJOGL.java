@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -41,7 +40,6 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class CancelCommandJOGL implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 
 	/**
@@ -51,20 +49,16 @@ public class CancelCommandJOGL implements Command {
 	 */
 	public CancelCommandJOGL(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-//		controller.deSelectAll();
 		da.removeAllCommands();
-//		controller.compose();
-//		da.recompose();
-		da.display();
 		da.setWheelCommand(new ZoomWheelCommand(intFrame));
 		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
 		da.setCursor();
+		da.display();
 	}
 
 	/** Impossible to redo - Not implemented. */

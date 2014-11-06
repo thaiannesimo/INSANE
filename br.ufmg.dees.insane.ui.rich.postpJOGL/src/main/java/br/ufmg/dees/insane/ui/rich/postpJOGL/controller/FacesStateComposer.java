@@ -54,8 +54,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * The class compose the faces state.
  * @author Samuel Silva Penna
@@ -63,6 +61,7 @@ import com.sun.opengl.util.GLUT;
  */
 public class FacesStateComposer implements Composable {
 
+	public static final String FACES_STATE_COMPOSER = "FACES_STATE_COMPOSER";
 	private IViewJOGL view;
 	private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> faceOnMeshStateDraw2 = new ArrayList<Draw>();
@@ -73,8 +72,6 @@ public class FacesStateComposer implements Composable {
 	private MeshVisualizable meshVisualizable;
 	private int startList;
 	private GLU glu;
-	private GLUT glut = new GLUT();
-	public static final String FACES_STATE_COMPOSER = "FACES_STATE_COMPOSER";
 
 	/**
 	 * The Constructor method for this class.
@@ -306,7 +303,6 @@ public class FacesStateComposer implements Composable {
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
 
@@ -324,18 +320,6 @@ public class FacesStateComposer implements Composable {
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
-
-//		// drawing the faces labels
-//		if (this.faceVisualizable.isLabelOn()) {
-//			for (int k = 0; k < faces.size(); k++) {
-//				if (faceVisualizable.isLabelOn()) {
-//					Face face = faces.get(k);
-//					double[] center = center(face);
-//					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-//					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, face.getId());
-//				}
-//			}
-//		}
 	}
 
 	/** {@inheritDoc} */
@@ -475,11 +459,6 @@ public class FacesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
 		faceStateVisualizable.setIsOn(isOn);
-	}
-
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */

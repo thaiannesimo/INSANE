@@ -40,13 +40,11 @@ import javax.media.opengl.glu.GLUtessellatorCallback;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.drawJOGL.FaceDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -72,7 +70,6 @@ import com.sun.opengl.util.GLUT;
 public class FacesComposer implements Composable {
 
 	private HalfEdgeDataStructure dataStructure;
-	private DrawingAreaJOGL da;
 	private IViewJOGL view;
 	private ControllerJOGL controller;
 	private FaceVisualizable faceVisualizable;
@@ -93,7 +90,6 @@ public class FacesComposer implements Composable {
 	public FacesComposer(IViewJOGL view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
 		this.faceVisualizable = ((ViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = (ControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL();
 		this.dataStructure = dataStructure;
 	}
@@ -154,7 +150,7 @@ public class FacesComposer implements Composable {
 		} // end of "if"
 	}
 
-	/** {@inheritDoc} */
+	
 	public void display2(GLAutoDrawable drawable) {
 		this.facesList = dataStructure.getFacesList();
 		
@@ -164,7 +160,6 @@ public class FacesComposer implements Composable {
 		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
 		startList = gl.glGenLists(facesList.size());
 		GLUtessellator tobj = glu.gluNewTess();
-//		Face f;
 
 		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 		gl.glPolygonOffset(1f, 1f);
@@ -460,7 +455,6 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (faceVisualizable.isSelectable()) {
-
 			for (int i = 0; i < facesDrawList.size(); i++) {
 				FaceDraw draw = facesDrawList.get(i);
 				if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
@@ -474,15 +468,12 @@ public class FacesComposer implements Composable {
 					controller.getSelectedFacesList().remove((Face) draw.getRepresents());
 				} // end of "if (draw.contains(p))"
 			} // end of "for i"
-
-//			da.recompose();
 		} // end of "if"
 	}
 
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		if (faceVisualizable.isSelectable()) {
-
 			for (int i = 0; i < facesDrawList.size(); i++) {
 				FaceDraw draw = facesDrawList.get(i);
 				if (draw.contains(p) & !controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
@@ -498,22 +489,18 @@ public class FacesComposer implements Composable {
 					controller.getSelectedFacesList().remove((Face) draw.getRepresents());
 				} // end of "if (draw.contains(p))"
 			} // end of "for i"
-
-//			da.recompose();
 		} // end of "if"
 	}
 
 	/** {@inheritDoc} */
 	public void selectAll() {
 		if (faceVisualizable.isSelectable()) {
-
 			for (int i = 0; i < facesDrawList.size(); i++) {
 				FaceDraw draw = facesDrawList.get(i);
 				if (!controller.getSelectedFacesList().contains((Face) draw.getRepresents())) {
 					controller.getSelectedFacesList().add((Face) draw.getRepresents());
 				}
 			}
-//			da.recompose();
 		}
 	}
 
@@ -550,19 +537,12 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return true;
+		return this.view.getViewStateJOGL().getFaceVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
-	public void setIsOn(boolean arg0) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
+	public void setIsOn(boolean isOn) {
+		this.view.getViewStateJOGL().getFaceVisualizable().setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */

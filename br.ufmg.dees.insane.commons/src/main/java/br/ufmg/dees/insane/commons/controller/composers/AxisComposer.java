@@ -167,11 +167,6 @@ public class AxisComposer implements Composable {
 		
 	}
 
-	/** {@inheritDoc} */
-	public void unSelectAll() {
-		
-	}
-
 	/**
 	 * Return the IViewJOGL.
 	 * @return the view the IViewJOGL.

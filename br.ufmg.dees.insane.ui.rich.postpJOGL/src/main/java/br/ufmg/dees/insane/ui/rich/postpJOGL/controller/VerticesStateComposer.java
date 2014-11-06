@@ -287,7 +287,8 @@ public class VerticesStateComposer implements Composable {
 
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getDataStructure()
 	 * @return heds
 	 */
@@ -296,7 +297,8 @@ public class VerticesStateComposer implements Composable {
 		return null;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
 	 * @return true or false
 	 */
@@ -305,14 +307,16 @@ public class VerticesStateComposer implements Composable {
 		return false;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#removeAll()
 	 */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
 	 * @param p ip3d
 	 */
@@ -320,7 +324,8 @@ public class VerticesStateComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
 	 * @param dataStructure heds
 	 */
@@ -328,18 +333,12 @@ public class VerticesStateComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
 	 * @param isOn true or false
 	 */
 	public void setIsOn(boolean isOn) {
-		// TODO Auto-generated method stub
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#unSelectAll()
-	 */
-	public void unSelectAll() {
 		// TODO Auto-generated method stub
 	}
 
