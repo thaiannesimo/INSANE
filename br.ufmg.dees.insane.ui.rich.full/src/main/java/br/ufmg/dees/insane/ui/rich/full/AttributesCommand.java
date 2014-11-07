@@ -132,7 +132,7 @@ public class AttributesCommand implements Command {
 
 		//Completion of the creation of the Internal Interface Attributes:
 		newIntFrame.validate();
-		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel().clone());		
+		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel());		
 		newIntFrame.setInitialInterface();
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
