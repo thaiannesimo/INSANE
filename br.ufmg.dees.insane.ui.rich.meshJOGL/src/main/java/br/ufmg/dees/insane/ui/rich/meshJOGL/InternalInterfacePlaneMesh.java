@@ -665,7 +665,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);	// REVISAO: false --> true
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 		
 	}
