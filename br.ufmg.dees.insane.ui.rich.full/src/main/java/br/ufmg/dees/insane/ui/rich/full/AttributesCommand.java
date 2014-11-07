@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -38,7 +39,6 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
@@ -137,7 +137,7 @@ public class AttributesCommand implements Command {
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
 	
-		if (combinable instanceof PlateStaticLinearAnalysis) {
+		if (newCombinable.getAnalysisModel() instanceof Plate) {
 			RotationInX rotationX = new RotationInX(70);
 			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationX);
 

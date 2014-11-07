@@ -523,6 +523,77 @@ public class ElementLoadsComposer implements Composable {
 							Iterator<Face> faceIterator = this.faces.iterator();
 							while (faceIterator.hasNext()) {
 								face = faceIterator.next();
+								double delta1 = delta;
+								double heigth = 3 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+								
+								//Calculating the area of the face - Only one point Gauss is required
+								if (face.getLoopList().get(0).getHalfEdgeList().size() == 4) {
+									IMatrix dl = new IMatrix(2, 4);
+									IMatrix cn = new IMatrix(4, 2);
+									IMatrix j = new IMatrix(2, 2);
+									double detJ;
+									double area;
+									
+									dl.setElement(0, 0, -0.25);
+									dl.setElement(0, 1, 0.25);
+									dl.setElement(0, 2, 0.25);
+									dl.setElement(0, 3, -0.25);
+									dl.setElement(1, 0, -0.25);
+									dl.setElement(1, 1, -0.25);
+									dl.setElement(1, 2, 0.25);
+									dl.setElement(1, 3, 0.25);
+									
+									cn.setElement(0, 0, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
+									cn.setElement(0, 1, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
+									cn.setElement(1, 0, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX());
+									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());									
+									cn.setElement(2, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX());
+									cn.setElement(2, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
+									cn.setElement(3, 0, face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getX());
+									cn.setElement(3, 1, face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getY());
+									
+									j.mul(dl, cn);
+									detJ = j.determinantLU();
+									
+									area = 2 * 2 * detJ;
+									
+									delta1 = (0.2 * Math.pow(area, 0.5)) / 4;
+									
+									heigth = 0.5 * 0.2 * Math.pow(area, 0.5);								
+								} else if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
+									IMatrix dl = new IMatrix(2, 4);
+									IMatrix cn = new IMatrix(4, 2);
+									IMatrix j = new IMatrix(2, 2);
+									double detJ;
+									double area;
+									
+									dl.setElement(0, 0, -0.25);
+									dl.setElement(0, 1, 0.25);
+									dl.setElement(0, 2, 0.25);
+									dl.setElement(0, 3, -0.25);
+									dl.setElement(1, 0, -0.25);
+									dl.setElement(1, 1, -0.25);
+									dl.setElement(1, 2, 0.25);
+									dl.setElement(1, 3, 0.25);
+									
+									cn.setElement(0, 0, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
+									cn.setElement(0, 1, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
+									cn.setElement(1, 0, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX());
+									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());									
+									cn.setElement(2, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX() + face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX() - face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
+									cn.setElement(2, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY() + face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY() - face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
+									cn.setElement(3, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX());
+									cn.setElement(3, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
+									
+									j.mul(dl, cn);
+									detJ = j.determinantLU();
+									
+									area = 2 * 2 * detJ;
+									
+									delta1 = (0.1 * Math.pow(area, 0.5)) / 4;
+									
+									heigth = 0.5 * 0.2 * Math.pow(area, 0.5);
+								}
 
 								// rotation matrix
 								IMatrix rot = new IMatrix(3, 3);
@@ -538,7 +609,9 @@ public class ElementLoadsComposer implements Composable {
 
 										if (values.get(g) instanceof DomainAreaLoad) {
 
-											IPoint3d vo = this.center(face);
+											IPoint3d vi = this.center(face);
+											vi.setX(vi.getX() - 2 * delta1);
+											vi.setY(vi.getY() - 2 * delta1);
 											
 											HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
@@ -578,105 +651,147 @@ public class ElementLoadsComposer implements Composable {
 
 											// RESTRAINT DX
 											if (rdx != 0.0) {
-												LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+														
+														LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rdx > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rdx > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rdx < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rdx < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+														loadDraw.add(draw);															
+													}
 												}
-												loadDraw.add(draw);
 											}
 
 											// RESTRAINT DY
 											if (rdy != 0.0) {
-												LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());												
+														
+														LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rdy > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rdy > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rdy < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rdy < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+
+														loadDraw.add(draw);													
+													}
 												}
-
-												loadDraw.add(draw);
 											}
 
 											// RESTRAINT DZ
 											if (rdz != 0.0) {
-												LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+														
+														LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rdz > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rdz > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rdz < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rdz < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+														loadDraw.add(draw);													
+													}
 												}
-												loadDraw.add(draw);
 											}
 
 											// Restraint RX
 											if (rrx != 0.0) {
-												LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+													
+														LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rrx > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rrx > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rrx < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rrx < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+														loadDraw.add(draw);													
+													}
 												}
-												loadDraw.add(draw);
 											}
 
 											// Restraint RY
 											if (rry != 0.0) {
-												LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+														
+														LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rry > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rry > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rry < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rry < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+														loadDraw.add(draw);														
+													}
 												}
-												loadDraw.add(draw);
 											}
 
 											// Restraint RZ
 											if (rrz != 0.0) {
-												LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
-												draw.setRepresents(faces);
+												for (int i = 0; i < 5; i++) {
+													for (int j = 0; j < 5; j++) {
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+														
+														LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
+														draw.setRepresents(faces);
+														draw.setDelta(heigth);
 
-												if (rrz > 0) {
-													draw.setOrientation(1);
-													draw.setLabelOn(false);
+														if (rrz > 0) {
+															draw.setOrientation(1);
+															draw.setLabelOn(false);
 
-												} else if (rrz < 0) {
-													draw.setOrientation(-1);
-													draw.setLabelOn(false);
+														} else if (rrz < 0) {
+															draw.setOrientation(-1);
+															draw.setLabelOn(false);
 
+														}
+														loadDraw.add(draw);	
+													}
 												}
-												loadDraw.add(draw);
 											}
 										}
 									}

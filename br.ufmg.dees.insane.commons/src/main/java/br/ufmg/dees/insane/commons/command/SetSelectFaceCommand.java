@@ -61,23 +61,34 @@ public class SetSelectFaceCommand implements Command {
 
 	/** The execute method. */
 	public void execute() {
-		da.removeAllCommands();
-		try {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		} catch (IndexOutOfBoundsException obe) {
-			System.out.println(obe.toString());
+		if (intFrame.isKeyboardOn()) {
+			boolean hasFace;
+			if (intFrame.getView().getControllerJOGL().getModel().getFacesList().size() == 0) {
+				hasFace = false;
+			} else {
+				hasFace = true;
+			}
+			new SelectByNameCommand(intFrame, hasFace).execute();		
+		} else {
+			da.removeAllCommands();
+			try {
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+			} catch (IndexOutOfBoundsException obe) {
+				System.out.println(obe.toString());
+			}
+			da.setClickedCommand(new SelectCommandJOGL(intFrame));
+			da.setRightClickedCommand(new SelectClearCommand(intFrame));
+			da.setShape(null);
+			
+			viewState.getVertexVisualizable().setSelectable(false);
+			viewState.getEdgeVisualizable().setSelectable(false);
+			viewState.getFaceVisualizable().setSelectable(true);
+			
+			//intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
+			//intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
+			//intFrame.getBtnSelectFace().setBackground(new Color(204, 255, 204));			
 		}
-		da.setClickedCommand(new SelectCommandJOGL(intFrame));
-		da.setRightClickedCommand(new SelectClearCommand(intFrame));
-		da.setShape(null);
-		
-		viewState.getVertexVisualizable().setSelectable(false);
-		viewState.getEdgeVisualizable().setSelectable(false);
-		viewState.getFaceVisualizable().setSelectable(true);
-		
-		//intFrame.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
-		//intFrame.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
-		//intFrame.getBtnSelectFace().setBackground(new Color(204, 255, 204));
+
 	}
 
 // ****************************************************************************

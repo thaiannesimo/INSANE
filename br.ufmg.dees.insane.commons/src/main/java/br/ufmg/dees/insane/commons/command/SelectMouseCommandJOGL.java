@@ -58,18 +58,29 @@ public class SelectMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
-		viewState.getVertexVisualizable().setSelectable(true);
-		viewState.getEdgeVisualizable().setSelectable(true);
-		viewState.getFaceVisualizable().setSelectable(true);
-		
-		try {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		} catch (IndexOutOfBoundsException obe) {
-			System.out.println(obe.toString());
+		if (intFrame.isKeyboardOn()) {
+			boolean hasFace;
+			if (intFrame.getView().getControllerJOGL().getModel().getFacesList().size() == 0) {
+				hasFace = false;
+			} else {
+				hasFace = true;
+			}
+			new SelectByNameCommand(intFrame, hasFace).execute();		
+		} else {
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+			viewState.getVertexVisualizable().setSelectable(true);
+			viewState.getEdgeVisualizable().setSelectable(true);
+			viewState.getFaceVisualizable().setSelectable(true);
+			
+			try {
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+			} catch (IndexOutOfBoundsException obe) {
+				System.out.println(obe.toString());
+			}
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));			
 		}
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
+
 	}
 	
 	/** Impossible to undo - not implemented. */
