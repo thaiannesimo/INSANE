@@ -65,6 +65,7 @@ public class DivideAndCreateMeshCommand implements Command {
 		controller.deSelectAll();
 		MeshConstructor meshConstructor = new MeshConstructor(new HalfEdgeDataStructure());
 		meshConstructor.meshFromExistingDivisions(controller.getModel());
+		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
 		controller.setModel(meshConstructor.getDataStructure());
 		controller.deSelectAll();
 		da.recompose();

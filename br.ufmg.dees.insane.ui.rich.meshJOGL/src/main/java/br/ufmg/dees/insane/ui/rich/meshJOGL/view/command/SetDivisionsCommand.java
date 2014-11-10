@@ -59,7 +59,7 @@ public class SetDivisionsCommand implements Command {
 
 		int e = controller.getSelectedEdgesList().size();
 
-		if (e == 1) {
+		if (e != 0) {
 
 			SetDivisionsSelectedDialog dlg = new SetDivisionsSelectedDialog(intFrame, false);
 			dlg.setVisible(true);

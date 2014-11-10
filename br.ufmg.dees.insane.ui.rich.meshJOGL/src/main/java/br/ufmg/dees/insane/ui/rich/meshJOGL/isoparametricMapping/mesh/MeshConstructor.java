@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh;
 
 import java.util.ArrayList;
@@ -23,7 +49,7 @@ public class MeshConstructor {
 	private LinkedList<Vertex> outerVertices = null;
 
 	/**
-	 * @param dataStructure
+	 * @param dataStructure 
 	 */
 	public MeshConstructor(HalfEdgeDataStructure dataStructure) {
 		super();
@@ -32,7 +58,6 @@ public class MeshConstructor {
 		this.outerVertices = new LinkedList<Vertex>();
 	}
 
-	
 	/**
 	 * @return dataStructure
 	 */
@@ -41,42 +66,43 @@ public class MeshConstructor {
 	}
 
 	/**
-	 * @param dataStructure
+	 * @param dataStructure 
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
 
 	/**
-	 * @return
+	 * @return outerEdges
 	 */
 	public LinkedList<Edge> getOuterEdges() {
 		return outerEdges;
 	}
 
 	/**
-	 * @param outerEdges
+	 * @param outerEdges 
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
 
 	/**
-	 * @return
+	 * @return outerVertices
 	 */
 	public LinkedList<Vertex> getOuterVertices() {
 		return outerVertices;
 	}
 
 	/**
-	 * @param outerVertices
+	 * @param outerVertices 
 	 */
 	public void setOuterVertices(LinkedList<Vertex> outerVertices) {
 		this.outerVertices = outerVertices;
 	}
 
 	/**
-	 * @param initial initial þoints
+	 * @param initial
+	 *            initial þoints
 	 */
 	public void meshFromExistingDivisions(HalfEdgeDataStructure initial) {
 
@@ -144,8 +170,8 @@ public class MeshConstructor {
 
 		double tEnd = new Date().getTime();
 
-		double executionTime = (tEnd - tStart) / 1000;
-		System.out.println(executionTime);
+		double executionTime = (tEnd - tStart) / 1000.0;
+		System.out.println("mesh Consturctor: " + executionTime);
 
 	}
 }

@@ -33,6 +33,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -45,16 +46,17 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.consistence.Divisions;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh.MeshConstructor;
 
 /**
  * @author gabriel
  * 
  */
 public class SetDivisionsSelectedDialog extends JDialog implements ActionListener {
+
 
 	/**
 	 * @param parent
@@ -67,7 +69,6 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
-		this.edge = controller.getSelectedEdgesList().get(0);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -165,7 +166,10 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 				}
 
 				if (ok) {
-					Divisions.setNumberOfDivisions(edge, nDivisions);
+					for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+						Divisions.setNumberOfDivisions(controller.getSelectedEdgesList().get(i), nDivisions);
+					}
+					intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(true);
 					controller.deSelectAll();
 					da.recompose();
 					da.display();

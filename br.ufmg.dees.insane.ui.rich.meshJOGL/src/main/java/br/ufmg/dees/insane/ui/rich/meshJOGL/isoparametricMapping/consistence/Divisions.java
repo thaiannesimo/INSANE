@@ -35,7 +35,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 public class Divisions {
 
 	/**
-	 * @param edge The edge to be inquired.
+	 * @param edge
+	 *            The edge to be inquired.
 	 * @return The number of divisions of the edge.
 	 */
 	public static int getNumberOfDivisions(Edge edge) {
@@ -47,8 +48,10 @@ public class Divisions {
 	}
 
 	/**
-	 * @param edge The edge to have it's number of divisions changed.
-	 * @param divisions The number of divisions to set.
+	 * @param edge
+	 *            The edge to have it's number of divisions changed.
+	 * @param divisions
+	 *            The number of divisions to set.
 	 */
 	public static void setNumberOfDivisions(Edge edge, int divisions) {
 
@@ -74,29 +77,16 @@ public class Divisions {
 			if (ln == 3) {
 				edge.setValue("nDivisions", divisions);
 				for (int i = 0; i < ln; i++) {
-					setNumberOfDivisions(edge.getLeftHalfEdge().getLoop()
-							.getHalfEdgeList().get(i).getEdge(), divisions);
+					setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
 				}
 			}
 
 			if (ln == 4) {
 				edge.setValue("nDivisions", divisions);
 				for (int i = 0; i < ln; i++) {
-					if ((edge.getLeftHalfEdge().getLoop().getHalfEdgeList()
-							.get(i).getEdge().getVStart().isTheSame(edge
-							.getVStart()))
-							|| (edge.getLeftHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVStart().isTheSame(edge.getVEnd()))
-							|| (edge.getLeftHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVEnd().isTheSame(edge.getVStart()))
-							|| (edge.getLeftHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVEnd().isTheSame(edge.getVEnd()))) {
+					if ((edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVStart().isTheSame(edge.getVStart())) || (edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVStart().isTheSame(edge.getVEnd())) || (edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd().isTheSame(edge.getVStart())) || (edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd().isTheSame(edge.getVEnd()))) {
 					} else {
-						setNumberOfDivisions(edge.getLeftHalfEdge().getLoop()
-								.getHalfEdgeList().get(i).getEdge(), divisions);
+						setNumberOfDivisions(edge.getLeftHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
 					}
 
 				}
@@ -105,33 +95,19 @@ public class Divisions {
 			if (rn == 3) {
 				edge.setValue("nDivisions", divisions);
 				for (int i = 0; i < rn; i++) {
-					setNumberOfDivisions(edge.getRightHalfEdge().getLoop()
-							.getHalfEdgeList().get(i).getEdge(), divisions);
+					setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
 				}
 			}
 
 			if (rn == 4) {
 				edge.setValue("nDivisions", divisions);
 				for (int i = 0; i < rn; i++) {
-					if ((edge.getRightHalfEdge().getLoop().getHalfEdgeList()
-							.get(i).getEdge().getVStart().isTheSame(edge
-							.getVStart()))
-							|| (edge.getRightHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVStart().isTheSame(edge.getVEnd()))
-							|| (edge.getRightHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVEnd().isTheSame(edge.getVStart()))
-							|| (edge.getRightHalfEdge().getLoop()
-									.getHalfEdgeList().get(i).getEdge()
-									.getVEnd().isTheSame(edge.getVEnd()))) {
+					if ((edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVStart().isTheSame(edge.getVStart())) || (edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVStart().isTheSame(edge.getVEnd())) || (edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd().isTheSame(edge.getVStart())) || (edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge().getVEnd().isTheSame(edge.getVEnd()))) {
 					} else {
-						setNumberOfDivisions(edge.getRightHalfEdge().getLoop()
-								.getHalfEdgeList().get(i).getEdge(), divisions);
+						setNumberOfDivisions(edge.getRightHalfEdge().getLoop().getHalfEdgeList().get(i).getEdge(), divisions);
 					}
 				}
 			}
 		}
 	}
 }
-
