@@ -121,17 +121,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private double[] vcoord = new double[4];
 	private double[] vcoord2 = new double[4];
 
-	// World max and min grid ;
-	private double xGridMin = -10.0;
-	private double xGridMax = 10.0;
-	private double yGridMin = -10.0;
-	private double yGridMax = 10.0;
-	private double zGridMin = -10.0;
-	private double zGridMax = 10.0;
-	private double gridIncX = 5;
-	private double gridIncY = 5;
-	private double gridIncZ = 5;
-
 	// JOGL objects
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
@@ -965,6 +954,31 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 
 		gl.glRenderMode(GL.GL_RENDER);
+		
+		
+		// preview lines
+		if (this.getShape() != null) {
+			gl.glBegin(GL.GL_LINES);
+			for (int i = 0; i < this.getShape().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getShape()[i].getX(),
+						this.getShape()[i].getY(), this.getShape()[i].getZ());
+			}
+			gl.glEnd();
+			this.setShape(null);
+		}
+		
+		// drawing reference point
+		gl.glPointSize(5);
+		gl.glBegin(GL.GL_POINTS);
+		gl.glColor3d(255, 0, 0);
+		IPoint3d po = this.getWorldPoint();
+		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
+		gl.glEnd();
+		
+		//draw grid
+		drawGrid(gl);
+		
 		this.view.getControllerJOGL().display(dr);
 
 		if (this.getBox() != null) {
@@ -976,32 +990,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glEnd();
 			this.setBox(null);
 		}
-
-		//preview lines
-		if (this.getShape() != null) {
-			gl.glBegin(GL.GL_LINES);
-			for (int i = 0; i < this.getShape().length; i++) {
-				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
-			}
-			gl.glEnd();
-			this.setShape(null);
-		}
+		
 
 		capturing(gl, glu);
 		if (pick) {
 			picking(gl, glu, dr);
 			pick = false;
 		}
-
-		// drawing reference point
-		gl.glPointSize(5);
-		gl.glBegin(GL.GL_POINTS);
-		gl.glColor3d(255, 0, 0);
-		IPoint3d po = this.getWorldPoint();
-		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
-		gl.glEnd();
-		drawGrid(gl);
+		
 		gl.glPopMatrix();
 		gl.glFlush();
 
@@ -1436,70 +1432,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			// gl.glColorMaterial(GL.GL_FRONT_AND_BACK,
 			// GL.GL_AMBIENT_AND_DIFFUSE);
 		}
-	}
-
-	/**
-	 * @param gl graphic library.
-	 */
-	private void drawGrid(GL gl) {
-		//
-		// FloatBuffer lineRange = FloatBuffer.allocate(2);
-		// float actualLineWidth;
-		//
-		// gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
-		//
-		// float minLineWidth = lineRange.get(0);
-		// float maxLineWidth = lineRange.get(1);
-		//
-		// System.out.println(minLineWidth);
-
-		if (isGridOn()) {
-			gl.glColor4d(0.5, 0.5, 0.5, 1.0);
-			gl.glLineWidth(0.1f);
-			gl.glEnable(GL.GL_BLEND);
-			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-
-			int zCont = 0;
-			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
-				int cont = 0;
-				for (double i = yGridMin; i <= xGridMax; i += gridIncX) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMin, zGridMin + (gridIncZ * zCont));
-					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMax, zGridMin + (gridIncZ * zCont));
-					gl.glEnd();
-					cont++;
-				}
-				zCont++;
-			}
-
-			zCont = 0;
-			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
-				int cont = 0;
-				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
-					gl.glVertex3d(xGridMax, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
-					gl.glEnd();
-					cont++;
-				}
-				zCont++;
-			}
-
-			int xCont = 0;
-			for (double j = xGridMin; j <= xGridMax; j += gridIncX) {
-				int cont = 0;
-				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
-					gl.glBegin(GL.GL_LINES);
-					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMin);
-					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMax);
-					gl.glEnd();
-					cont++;
-				}
-				xCont++;
-			}
-			gl.glDisable(GL.GL_BLEND);
-		}
-
 	}
 
 	// start of rotation methods

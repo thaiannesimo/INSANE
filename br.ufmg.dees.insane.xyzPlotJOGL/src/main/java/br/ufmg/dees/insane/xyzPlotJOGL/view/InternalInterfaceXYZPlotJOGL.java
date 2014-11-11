@@ -183,7 +183,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * Sets the Model.
 	 * @param mdl The Model to be set.
 	 */
-	public void setModel(PlotModel mdl) {
+	public void setPlotModel(PlotModel mdl) {
 		
 		this.model = mdl;
 		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setPlotModel(mdl);

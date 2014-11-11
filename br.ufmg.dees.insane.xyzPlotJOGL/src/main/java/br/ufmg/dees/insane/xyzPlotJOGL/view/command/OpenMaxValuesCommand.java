@@ -90,7 +90,7 @@ public class OpenMaxValuesCommand implements Command {
 				PlotModel model = PlotModelCreator.createPlotModelMaxValues(contents.toString());
 
 				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-				xyPlotIntFrame.setModel(model);
+				xyPlotIntFrame.setPlotModel(model);
 				xyPlotIntFrame.validate();
 				xyPlotIntFrame.show();
 				xyPlotIntFrame.setTitle("Values for: " + name);

@@ -89,7 +89,7 @@ public class OpenSequenceCommand implements Command {
 				PlotModel model = PlotModelCreator.createPlotModelSequences(contents.toString());
 
 				InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-				xyPlotIntFrame.setModel(model);
+				xyPlotIntFrame.setPlotModel(model);
 				xyPlotIntFrame.validate();
 				xyPlotIntFrame.show();
 				xyPlotIntFrame.setTitle("Values for: " + name);

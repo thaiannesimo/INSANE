@@ -692,7 +692,7 @@ public class AddGraphicDialog extends JDialog {
 			PlotModel graphicTest = new PlotModel(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
 			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-			xyPlotIntFrame.setModel(graphicTest);
+			xyPlotIntFrame.setPlotModel(graphicTest);
 			xyPlotIntFrame.validate();
 			xyPlotIntFrame.show();
 
@@ -766,7 +766,7 @@ public class AddGraphicDialog extends JDialog {
 		InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();
-		xyPlotIntFrame.setModel(graphicTest);
+		xyPlotIntFrame.setPlotModel(graphicTest);
 		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 
 		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();

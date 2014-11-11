@@ -106,7 +106,7 @@ public class AddSequencesCommand implements Command {
 		setPath.setLastFolderPath(pathFile);
 		setPath.execute();
 		
-		if (parent.getModel() != null) {
+		if (parent.getPlotModel() != null & parent.isShowing()) {
 			ArrayList<ISequence> currentSeqList = parent.getPlotModel().getSequencesList();
 
 			FileSave file = (FileSave) objAux;
@@ -117,11 +117,21 @@ public class AddSequencesCommand implements Command {
 			
 			parent.getPlotModel().setSequencesList(currentSeqList);
 			
-			parent.setModel((parent).getModel());
+			parent.setPlotModel(parent.getPlotModel());
 			
 			for (int i = 0; i < seqList.size(); i++) {
 				((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
 			}
+			
+//			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
+//			xyPlotIntFrame.setPlotModel(model);
+//			xyPlotIntFrame.validate();
+//			xyPlotIntFrame.show();
+//			xyPlotIntFrame.setTitle("Values for: " + fileChooser.getSelectedFile().getName());
+			//parent.getOwner().addInternalFrame(parent);
+
+//			parent.getOwner().addInternalFrame(xyPlotIntFrame);
+			
 		} else {
 			ArrayList<ISequence> currentSeqList = new ArrayList<ISequence>();
 
@@ -135,7 +145,7 @@ public class AddSequencesCommand implements Command {
 			PlotModel model = PlotModelCreator.createPlotModelSequences(currentSeqList);
 			
 			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
-			xyPlotIntFrame.setModel(model);
+			xyPlotIntFrame.setPlotModel(model);
 			xyPlotIntFrame.validate();
 			xyPlotIntFrame.show();
 			xyPlotIntFrame.setTitle("Values for: " + fileChooser.getSelectedFile().getName());

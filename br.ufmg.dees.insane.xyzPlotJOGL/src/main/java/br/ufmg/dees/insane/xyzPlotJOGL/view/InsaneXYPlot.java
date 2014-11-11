@@ -77,13 +77,13 @@ public class InsaneXYPlot {
 		InternalInterfaceXYZPlotJOGL frame6 = new InternalInterfaceXYZPlotJOGL();
 		frame6.validate();
 
-		xyframe.setModel(createSequence()[0]);
-		frame1.setModel(createModel());
-		frame2.setModel(createPolynomium());
-		frame3.setModel(createPolynomiumTwo());
-		frame4.setModel(createTrigon());
-		frame5.setModel(createTrigonTwo());
-		frame6.setModel(nonLinear());
+		xyframe.setPlotModel(createSequence()[0]);
+		frame1.setPlotModel(createModel());
+		frame2.setPlotModel(createPolynomium());
+		frame3.setPlotModel(createPolynomiumTwo());
+		frame4.setPlotModel(createTrigon());
+		frame5.setPlotModel(createTrigonTwo());
+		frame6.setPlotModel(nonLinear());
 		xyframe.show();
 		frame1.show();
 		frame2.show();

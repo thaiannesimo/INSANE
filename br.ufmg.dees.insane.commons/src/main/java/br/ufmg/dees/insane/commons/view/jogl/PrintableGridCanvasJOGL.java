@@ -52,9 +52,6 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	// private Point viewPoint = new Point();
 	private boolean isGridOn = false;
 	private Color gridColor = Color.black;
-	private double gridIncX = 5.0;
-	private double gridIncY = 5.0;
-	private double gridIncZ = 5.0;
 	private boolean isSnapOn = false;
 	private double[] zoom = new double[32];
 	private boolean firstZoom = true;
@@ -84,6 +81,17 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	private double oX;
 	private double oY;
 	private double oZ;
+	
+	// World max and min grid ;
+	private double xGridMin = -10.0;
+	private double xGridMax = 10.0;
+	private double yGridMin = -10.0;
+	private double yGridMax = 10.0;
+	private double zGridMin = -10.0;
+	private double zGridMax = 10.0;
+	private double gridIncX = 5;
+	private double gridIncY = 5;
+	private double gridIncZ = 10;
 
 	/**
 	 * The constructor of this class.
@@ -124,19 +132,84 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 		double x = p.getX() / inc.getX();
 		double y = p.getY() / inc.getY();
-		// double z = p.getZ() / inc.getZ();
+		double z = p.getZ() / inc.getZ();
 
 		x = Math.round(x);
 		y = Math.round(y);
-		// z = Math.round(z);
+		z = Math.round(z);
 
 		p.setX(x * inc.getX());
 		p.setY(y * inc.getY());
-		// p.setZ(z * inc.getZ());
+		p.setZ(z * inc.getZ());
 
 		return p;
 	}
 
+	/**
+	 * @param gl graphic library.
+	 */
+	protected void drawGrid(GL gl) {
+		//
+		// FloatBuffer lineRange = FloatBuffer.allocate(2);
+		// float actualLineWidth;
+		//
+		// gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
+		//
+		// float minLineWidth = lineRange.get(0);
+		// float maxLineWidth = lineRange.get(1);
+		//
+		// System.out.println(minLineWidth);
+
+		if (isGridOn()) {
+			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
+			gl.glLineWidth(1f);
+			gl.glEnable(GL.GL_BLEND);
+			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+
+			int zCont = 0;
+			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
+				int cont = 0;
+				for (double i = yGridMin; i <= xGridMax; i += gridIncX) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMin, zGridMin + (gridIncZ * zCont));
+					gl.glVertex3d(xGridMin + (gridIncX * cont), yGridMax, zGridMin + (gridIncZ * zCont));
+					gl.glEnd();
+					cont++;
+				}
+				zCont++;
+			}
+
+			zCont = 0;
+			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
+				int cont = 0;
+				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
+					gl.glVertex3d(xGridMax, yGridMin + (gridIncX * cont), zGridMin + (gridIncZ * zCont));
+					gl.glEnd();
+					cont++;
+				}
+				zCont++;
+			}
+
+			int xCont = 0;
+			for (double j = xGridMin; j <= xGridMax; j += gridIncX) {
+				int cont = 0;
+				for (double i = xGridMin; i <= yGridMax; i += gridIncY) {
+					gl.glBegin(GL.GL_LINES);
+					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMin);
+					gl.glVertex3d(xGridMin + (gridIncX * xCont), yGridMin + (gridIncX * cont), zGridMax);
+					gl.glEnd();
+					cont++;
+				}
+				xCont++;
+			}
+			gl.glDisable(GL.GL_BLEND);
+		}
+
+	}
+	
+	
 	/**
 	 * Compute a standard unity of world in view space.
 	 * @param pw world point.
