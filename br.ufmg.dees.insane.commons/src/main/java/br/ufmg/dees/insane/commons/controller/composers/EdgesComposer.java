@@ -36,6 +36,7 @@ import javax.media.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.commons.drawJOGL.XMarkDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
@@ -49,6 +50,7 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 import com.sun.opengl.util.GLUT;
@@ -67,6 +69,7 @@ public class EdgesComposer implements Composable {
 	private ControllerJOGL controller;
 	private EdgeVisualizable edgeVisualizable;
 	private ArrayList<LineDraw> edgesList;
+	private ArrayList<XMarkDraw> verticesList;
 	private LinkedList<Edge> eList;
 	private GLUT glut = new GLUT();
 
@@ -84,8 +87,24 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
+
 		edgesList = new ArrayList<LineDraw>();
+		verticesList = new ArrayList<XMarkDraw>();
 		eList = this.dataStructure.getEdgesList();
+
+		double size = 0;
+		if (((EdgeVisualizable) this.getVisualizable()).isMarkOn()) {
+			double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
+			double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
+			double d;
+			if (w > h) {
+				d = w;
+			} else {
+				d = h;
+			}
+			size = d / 200.0;
+		}
+
 		for (int i = 0; i < eList.size(); i++) {
 			if (!edgeVisualizable.getInvisibleList().contains(eList.get(i))) {
 				// defines the type of edge to be composed
@@ -97,6 +116,7 @@ public class EdgesComposer implements Composable {
 					IPoint3d coord2 = eList.get(i).getVEnd().getCoords();
 					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 					edgesList.add(lD);
+					shapeCurve = new LinearCurve(coord1, coord2);
 
 					// composes a circle
 				} else if (shapeCurve instanceof Circle) {
@@ -112,6 +132,7 @@ public class EdgesComposer implements Composable {
 					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
 					LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 					edgesList.add(lD);
+					shapeCurve = auxCurve;
 
 					// composes an arc
 				} else if (shapeCurve instanceof Arc) {
@@ -131,6 +152,7 @@ public class EdgesComposer implements Composable {
 					IPoint3d coordE = auxCurve.getEnd();
 					LineDraw lDe = new LineDraw(coordN, coordE, this.view, eList.get(i));
 					edgesList.add(lDe);
+					shapeCurve = auxCurve;
 
 					// composes a quadratic curve
 				} else if (shapeCurve instanceof QuadraticCurve) {
@@ -144,6 +166,7 @@ public class EdgesComposer implements Composable {
 						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 						edgesList.add(lD);
 					}
+					shapeCurve = auxCurve;
 
 					// composes a cubic curve
 				} else if (shapeCurve instanceof CubicCurve) {
@@ -157,6 +180,7 @@ public class EdgesComposer implements Composable {
 						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 						edgesList.add(lD);
 					}
+					shapeCurve = auxCurve;
 
 					// composes a l4 curve
 				} else if (shapeCurve instanceof L4Curve) {
@@ -170,8 +194,25 @@ public class EdgesComposer implements Composable {
 						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
 						edgesList.add(lD);
 					}
+					shapeCurve = auxCurve;
 
 				} // end of "if/else"
+
+				if (((EdgeVisualizable) this.getVisualizable()).isMarkOn()) {
+					int divisions;
+					try {
+						divisions = (Integer) eList.get(i).getValue("nDivisions");
+					} catch (Exception e) {
+						// TODO: handle exception
+						divisions = 1;
+					}
+					shapeCurve.setNParts(divisions);
+					for (int j = 0; j < shapeCurve.getDiscrete().length; j++) {
+						IPoint3d pf = new IPoint3d(shapeCurve.getDiscrete()[j].getX(), shapeCurve.getDiscrete()[j].getY());
+						XMarkDraw pD = new XMarkDraw(pf, size);
+						verticesList.add(pD);
+					}
+				}
 
 			} // end of "for i"
 
@@ -208,21 +249,21 @@ public class EdgesComposer implements Composable {
 
 				if (curve == null) {
 					gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVIS�O:
-																																	// +
-																																	// 0.5
-																																	// -->
-																																	// -
-																																	// delta
+							// +
+							// 0.5
+							// -->
+							// -
+							// delta
 							(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta), // REVIS�O:
-																															// +
-																															// 0.5
-																															// -->
-																															// -
-																															// delta
+							// +
+							// 0.5
+							// -->
+							// -
+							// delta
 							(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2)); // REVIS�O:
-																													// +
-																													// 0.5
-																													// -->
+					// +
+					// 0.5
+					// -->
 					try {
 						glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 					} catch (Exception e) {
@@ -273,6 +314,14 @@ public class EdgesComposer implements Composable {
 			}
 
 		}
+
+		if (((EdgeVisualizable) this.getVisualizable()).isMarkOn()) {
+			for (int i = 0; i < verticesList.size(); i++) {
+				XMarkDraw pD = verticesList.get(i);
+				pD.draw(gl);
+			}
+		}
+
 	}
 
 	/** {@inheritDoc} */
@@ -352,7 +401,8 @@ public class EdgesComposer implements Composable {
 	}
 
 	/**
-	 * @param dataStructure the data structure to set
+	 * @param dataStructure
+	 *            the data structure to set
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
@@ -371,6 +421,7 @@ public class EdgesComposer implements Composable {
 
 	/**
 	 * Return the edgesList.
+	 * 
 	 * @return the edgesList
 	 */
 	public ArrayList<LineDraw> getEdgeList() {

@@ -54,6 +54,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private byte labelStyle;
 	private boolean isLabelOn;
 	private boolean isOn;
+	private boolean isMarkOn;
 	private float width;
 	private float intensity;
 	private boolean isBlend;
@@ -354,5 +355,15 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	public void setBlend(boolean isBlend) {
 		this.isBlend = isBlend;
 	}
+	
+	public boolean isMarkOn() {
+		return isMarkOn;
+	}
+
+	public void setMarkOn(boolean isMarkOn) {
+		this.isMarkOn = isMarkOn;
+	}
+
+	
 	
 }
