@@ -320,7 +320,6 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				gl.glOrtho(xmn, xmx, ymn, ymx, -zmn, -zmx);
 			}
 		} else {
-
 			gl.glOrtho(xLimMin, xLimMax, yLimMin, yLimMax, -zLimMin, -zLimMax);
 		}
 	}

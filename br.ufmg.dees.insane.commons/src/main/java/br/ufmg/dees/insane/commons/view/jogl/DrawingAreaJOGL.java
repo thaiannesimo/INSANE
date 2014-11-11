@@ -913,6 +913,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		GL gl = dr.getGL();
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
+		// setting lighting 
 		ligthting(gl);
 
 		// setting limits
@@ -955,6 +956,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glRenderMode(GL.GL_RENDER);
 		
+		// preview 2D box
+		if (this.getBox() != null) {
+			gl.glBegin(GL.GL_LINE_LOOP);
+			for (int i = 0; i < this.getBox().length; i++) {
+				gl.glColor3d(155, 155, 155);
+				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
+			}
+			gl.glEnd();
+			this.setBox(null);
+		}
 		
 		// preview lines
 		if (this.getShape() != null) {
@@ -980,18 +991,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		drawGrid(gl);
 		
 		this.view.getControllerJOGL().display(dr);
-
-		if (this.getBox() != null) {
-			gl.glBegin(GL.GL_LINE_LOOP);
-			for (int i = 0; i < this.getBox().length; i++) {
-				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getBox()[i].getX(), this.getBox()[i].getY(), this.getBox()[i].getZ());
-			}
-			gl.glEnd();
-			this.setBox(null);
-		}
 		
-
 		capturing(gl, glu);
 		if (pick) {
 			picking(gl, glu, dr);
@@ -1415,22 +1415,20 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glLightModeli(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, 0);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_AMBIENT, ambient, 0);
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_DIFFUSE, diffuse, 0);
-
 			gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lightpos, 0);
 
 			// Brilho do material
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
-			// Define a reflectanncia do material
+			// Define a reflectancia do material
 			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
 
-			// Define a concentracaoo do brilho
+			// Define a concentracao do brilho
 			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			// gl.glColorMaterial(GL.GL_FRONT_AND_BACK,
-			// GL.GL_AMBIENT_AND_DIFFUSE);
+//			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
 
