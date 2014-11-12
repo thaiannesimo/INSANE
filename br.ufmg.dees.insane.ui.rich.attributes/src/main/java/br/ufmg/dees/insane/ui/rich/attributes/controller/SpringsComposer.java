@@ -196,14 +196,16 @@ public class SpringsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {
+			GL gl = dr.getGL();
 			// Draws supports
 			SpringDraw draw;
 			ListIterator<SpringDraw> sts = springsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}
+			}			
+		}
 	}
 
 	/** {@inheritDoc} */

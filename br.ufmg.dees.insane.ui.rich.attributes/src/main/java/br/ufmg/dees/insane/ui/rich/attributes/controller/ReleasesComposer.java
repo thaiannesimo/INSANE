@@ -301,13 +301,15 @@ public class ReleasesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {
+			GL gl = dr.getGL();
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}
+			}			
+		}
 	}
 
 	/** {@inheritDoc} */

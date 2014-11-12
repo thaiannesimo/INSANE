@@ -59,6 +59,7 @@ public class VerticesComposer implements Composable {
 	private AttributesController	controller;
 	private HalfEdgeDataStructure	meshModel;
 	private ArrayList<PointDraw>	pointsDrawList;
+	private ArrayList<PointDraw>	visiblePointsDrawList;
 	private GLUT 					glut = new GLUT();
 	private VertexVisualizable		vertexVisualizable;
 	public static final String		NODES_COMPOSER	= "VERTEX_COMPOSER";
@@ -89,6 +90,7 @@ public class VerticesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		pointsDrawList = new ArrayList<PointDraw>();
+		visiblePointsDrawList = new ArrayList<PointDraw>();
 		LinkedList<Vertex> vList = meshModel.getVerticesList();
 		
 		for (int i = 0; i < vList.size(); i++) {
@@ -103,6 +105,26 @@ public class VerticesComposer implements Composable {
 					IPoint3d coords = vList.get(i).getCoords();
 					PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
 					pointsDrawList.add(pD);
+				}
+			}
+		}		
+		
+		if (vertexVisualizable.isOn()) {		
+			visiblePointsDrawList = pointsDrawList;
+		} else {
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if (!vertexVisualizable.getInvisibleList().contains(controller.getSelectedVerticesList().get(i))) {
+					if (controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+						if (vertexVisualizable.isCtrlPtsOn()) {
+							IPoint3d coords = controller.getSelectedVerticesList().get(i).getCoords();
+							PointDraw pD = new PointDraw(coords, this.view, controller.getSelectedVerticesList().get(i));
+							visiblePointsDrawList.add(pD);
+						}
+					} else {
+						IPoint3d coords = controller.getSelectedVerticesList().get(i).getCoords();
+						PointDraw pD = new PointDraw(coords, this.view, controller.getSelectedVerticesList().get(i));
+						visiblePointsDrawList.add(pD);
+					}
 				}
 			}
 		}
@@ -166,47 +188,47 @@ public class VerticesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = da.getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
-		double delta = aux2.distance(aux);
-		
-		GL gl = drawable.getGL();
-		
-		for (int i = 0; i < pointsDrawList.size(); i++) {
-			PointDraw pD = pointsDrawList.get(i);
-			Vertex v = (Vertex) pD.getRepresents();
+		if (!(this.view.getViewStateJOGL().isInAction())) {				
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = da.getViewUnity(aux);
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
+			double delta = aux2.distance(aux);
 			
-			if (controller.getSelectedVerticesList().contains(v)) {
-				pD.setSelected(true);
-				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
-			}
-			pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
-			pD.draw(gl);
+			GL gl = drawable.getGL();
 			
-			if (this.getVisualizable().isLabelOn()) {
-				gl.glRasterPos3f((float) (pointsDrawList.get(i).getPoint().getX() - delta),
-						(float) (pointsDrawList.get(i).getPoint().getY() - delta),
-						(float) (pointsDrawList.get(i).getPoint().getZ()));
-				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) pointsDrawList.get(i).getRepresents()).getId());	
-			}
-			
-			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-				float x = (float) (v.getCoords().getX());
-				float y = (float) (v.getCoords().getY());
-				float z = (float) (v.getCoords().getZ());
+			for (int i = 0; i < visiblePointsDrawList.size(); i++) {
+				PointDraw pD = visiblePointsDrawList.get(i);
+				Vertex v = (Vertex) pD.getRepresents();
 				
-				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(3);
+				if (controller.getSelectedVerticesList().contains(v)) {
+					pD.setSelected(true);
+					pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+				}
+				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
+				pD.draw(gl);
 				
-				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-							
-			}
-			
+				if (this.getVisualizable().isLabelOn()) {
+					gl.glRasterPos3f((float) (visiblePointsDrawList.get(i).getPoint().getX() - delta),
+							(float) (visiblePointsDrawList.get(i).getPoint().getY() - delta),
+							(float) (visiblePointsDrawList.get(i).getPoint().getZ()));
+					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) visiblePointsDrawList.get(i).getRepresents()).getId());	
+				}
+				
+				if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+					float x = (float) (v.getCoords().getX());
+					float y = (float) (v.getCoords().getY());
+					float z = (float) (v.getCoords().getZ());
+					
+					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+					numberFormat.setMaximumFractionDigits(3);
+					
+					gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+								
+				}	
+			}			
 		}
-		
 	}
 	
 // ****************************************************************************

@@ -232,13 +232,15 @@ public class PreDiscplacementsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {	
+			GL gl = dr.getGL();
 			PreDisplacementDraw draw;
 			ListIterator<PreDisplacementDraw> sts = preDisplacementsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}
+			}			
+		}
 	}
 
 	/** {@inheritDoc} */

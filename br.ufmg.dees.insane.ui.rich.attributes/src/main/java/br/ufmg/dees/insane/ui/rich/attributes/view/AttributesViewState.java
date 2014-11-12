@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.TemperatureVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -49,21 +50,22 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
  */
 public class AttributesViewState extends ViewStateJOGL implements Serializable {
 
-	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
-	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
-	private FaceVisualizable faceVisualizable = new FaceVisualizable();
-	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
-	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
-	private TemperatureVisualizable temperatureVisualizable = new TemperatureVisualizable();
+	private FaceVisualizable faceVisualizable = new FaceVisualizable();	
+	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();	
+	private VertexVisualizable vertexVisualizable = new VertexVisualizable();	
+	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
+	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();	
+	private PreDisplacementsVisualizable preDispVisualizable = new PreDisplacementsVisualizable();	
+	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();	
+	private TemperatureVisualizable temperatureVisualizable = new TemperatureVisualizable();	
 	private PreStrainVisualizable preStrainVisualizable = new PreStrainVisualizable();
-	private ReleasesVisualizable releasesVisualizable = new ReleasesVisualizable();
-	private SpringsVisualizable springsVisualizable = new SpringsVisualizable();
-	private PreDisplacementsVisualizable preDispVisualizable = new PreDisplacementsVisualizable();
-	
+	private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
+	private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
+
 	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
-	private String						visibleLoadCombination = "";
-	private double 						maxLoadValue = 0.0;
-	private double 						minLoadValue = 0.0;
+	private String visibleLoadCombination = "";
+	private double maxLoadValue = 0.0;
+	private double minLoadValue = 0.0;
 	/**
 	 * Comment for <code>serialVersionUID</code>.
 	 */
@@ -81,36 +83,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 		super.setAxisYPosition(0.0);
 		super.setAxisZPosition(0.0);
     }
-
-	/**
-	 * Return the vertexVisualizable.
-	 * @return the vertexVisualizable
-	 */
-	public VertexVisualizable getVertexVisualizable() {
-		return vertexVisualizable;
-	}
-
-	/**
-	 * @param vertexVisualizable the vertexVisualizable to set
-	 */
-	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
-		this.vertexVisualizable = vertexVisualizable;
-	}
-
-	/**
-	 * Return the edgeVisualizable.
-	 * @return the edgeVisualizable
-	 */
-	public EdgeVisualizable getEdgeVisualizable() {
-		return edgeVisualizable;
-	}
-
-	/**
-	 * @param edgeVisualizable the edgeVisualizable to set
-	 */
-	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
-		this.edgeVisualizable = edgeVisualizable;
-	}
 	
 	/**
 	 * @return the faceVisualizable
@@ -125,20 +97,125 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
 		this.faceVisualizable = faceVisualizable;
 	}
-	
+    
 	/**
-	 * Return the elementLoadVisualizable.
-	 * @return the elementLoadVisualizable
+	 * Return the edgeVisualizable.
+	 * @return the edgeVisualizable
 	 */
-	public ElementLoadVisualizable getElementLoadVisualizable() {
-		return elementLoadVisualizable;
+	public EdgeVisualizable getEdgeVisualizable() {
+		return edgeVisualizable;
 	}
 
 	/**
-	 * @param elementLoadVisualizable the elementLoadVisualizable to set
+	 * @param edgeVisualizable the edgeVisualizable to set
 	 */
-	public void setElementLoadVisualizable(ElementLoadVisualizable elementLoadVisualizable) {
-		this.elementLoadVisualizable = elementLoadVisualizable;
+	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
+		this.edgeVisualizable = edgeVisualizable;
+	}   
+    
+	/**
+	 * Return the vertexVisualizable.
+	 * @return the vertexVisualizable
+	 */
+	public VertexVisualizable getVertexVisualizable() {
+		return vertexVisualizable;
+	}
+
+	/**
+	 * @param vertexVisualizable the vertexVisualizable to set
+	 */
+	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
+		this.vertexVisualizable = vertexVisualizable;
+	}
+    
+	/**
+	 * Return the restraintsVisualizable.
+	 * @return the restraintsVisualizable
+	 */
+	public RestraintsVisualizable getRestraintsVisualizable() {
+		return restraintsVisualizable;
+	}
+
+	/**
+	 * @param restraintsVisualizable the restraintsVisualizable to set
+	 */
+	public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
+		this.restraintsVisualizable = restraintsVisualizable;
+	}
+
+	/**
+	 * Return the springsVisualizable.
+	 * @return the springsVisualizable
+	 */
+	public SpringsVisualizable getSpringsVisualizable() {
+		return springsVisualizable;
+	}
+
+	/**
+	 * @param springsVisualizable the springsVisualizable to set
+	 */
+	public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
+		this.springsVisualizable = springsVisualizable;
+	}	
+
+	/**
+	 * Return the preDispVisualizable.
+	 * @return the preDispVisualizable
+	 */
+	public PreDisplacementsVisualizable getPreDispVisualizable() {
+		return preDispVisualizable;
+	}
+
+	/**
+	 * @param preDispVisualizable the preDispVisualizable to set
+	 */
+	public void setPreDispVisualizable(PreDisplacementsVisualizable preDispVisualizable) {
+		this.preDispVisualizable = preDispVisualizable;
+	}	
+
+	/**
+	 * Return the releasesVisualizable.
+	 * @return the releasesVisualizable
+	 */
+	public ReleasesVisualizable getReleasesVisualizable() {
+		return releasesVisualizable;
+	}
+
+	/**
+	 * @param releasesVisualizable the releasesVisualizable to set
+	 */
+	public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
+		this.releasesVisualizable = releasesVisualizable;
+	}	
+	
+	/**
+	 * Return the temperatureVisualizable.
+	 * @return the temperatureVisualizable
+	 */
+	public TemperatureVisualizable getTemperatureVisualizable() {
+		return temperatureVisualizable;
+	}
+
+	/**
+	 * @param temperatureVisualizable the temperatureVisualizable to set
+	 */
+	public void setTemperatureVisualizable(TemperatureVisualizable temperatureVisualizable) {
+		this.temperatureVisualizable = temperatureVisualizable;
+	}	
+
+	/**
+	 * Return the preStrainVisualizable.
+	 * @return the preStrainVisualizable
+	 */
+	public PreStrainVisualizable getPreStrainVisualizable() {
+		return preStrainVisualizable;
+	}
+
+	/**
+	 * @param preStrainVisualizable the preStrainVisualizable to set
+	 */
+	public void setPreStrainVisualizable(PreStrainVisualizable preStrainVisualizable) {
+		this.preStrainVisualizable = preStrainVisualizable;
 	}
 
 	/**
@@ -155,50 +232,20 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
 		this.nodalLoadVisualizable = nodalLoadVisualizable;
 	}
-
+	
 	/**
-	 * Return the releasesVisualizable.
-	 * @return the releasesVisualizable
+	 * Return the elementLoadVisualizable.
+	 * @return the elementLoadVisualizable
 	 */
-	public ReleasesVisualizable getReleasesVisualizable() {
-		return releasesVisualizable;
+	public ElementLoadVisualizable getElementLoadVisualizable() {
+		return elementLoadVisualizable;
 	}
 
 	/**
-	 * @param releasesVisualizable the releasesVisualizable to set
+	 * @param elementLoadVisualizable the elementLoadVisualizable to set
 	 */
-	public void setReleasesVisualizable(ReleasesVisualizable releasesVisualizable) {
-		this.releasesVisualizable = releasesVisualizable;
-	}
-
-	/**
-	 * Return the springsVisualizable.
-	 * @return the springsVisualizable
-	 */
-	public SpringsVisualizable getSpringsVisualizable() {
-		return springsVisualizable;
-	}
-
-	/**
-	 * @param springsVisualizable the springsVisualizable to set
-	 */
-	public void setSpringsVisualizable(SpringsVisualizable springsVisualizable) {
-		this.springsVisualizable = springsVisualizable;
-	}
-
-	/**
-	 * Return the preDispVisualizable.
-	 * @return the preDispVisualizable
-	 */
-	public PreDisplacementsVisualizable getPreDispVisualizable() {
-		return preDispVisualizable;
-	}
-
-	/**
-	 * @param preDispVisualizable the preDispVisualizable to set
-	 */
-	public void setPreDispVisualizable(PreDisplacementsVisualizable preDispVisualizable) {
-		this.preDispVisualizable = preDispVisualizable;
+	public void setElementLoadVisualizable(ElementLoadVisualizable elementLoadVisualizable) {
+		this.elementLoadVisualizable = elementLoadVisualizable;
 	}
 
 	/**
@@ -265,7 +312,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 			this.maxLoadValue = maxLoadValue;
 	}
 	
-	
 	/**
 	 * @return the minLoadValue
 	 */
@@ -278,36 +324,6 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	 */
 	public void setMinLoadValue(double minLoadValue) {
 		this.minLoadValue = minLoadValue;
-	}
-
-	/**
-	 * Return the preStrainVisualizable.
-	 * @return the preStrainVisualizable
-	 */
-	public PreStrainVisualizable getPreStrainVisualizable() {
-		return preStrainVisualizable;
-	}
-
-	/**
-	 * @param preStrainVisualizable the preStrainVisualizable to set
-	 */
-	public void setPreStrainVisualizable(PreStrainVisualizable preStrainVisualizable) {
-		this.preStrainVisualizable = preStrainVisualizable;
-	}
-	
-	/**
-	 * Return the temperatureVisualizable.
-	 * @return the temperatureVisualizable
-	 */
-	public TemperatureVisualizable getTemperatureVisualizable() {
-		return temperatureVisualizable;
-	}
-
-	/**
-	 * @param temperatureVisualizable the temperatureVisualizable to set
-	 */
-	public void setTemperatureVisualizable(TemperatureVisualizable temperatureVisualizable) {
-		this.temperatureVisualizable = temperatureVisualizable;
 	}
 
 }

@@ -101,6 +101,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileAsMeshCommand;
@@ -492,6 +493,16 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 
 // ****************************************************************************
 
+	/**
+	 * sets Defaults.
+	 */
+	public void setDefault() {
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);		
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+	}
+
+	// ****************************************************************************
 	/**
 	 * Gets the Geometric Model.
 	 * @return MeshPrepModel

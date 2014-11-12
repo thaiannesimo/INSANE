@@ -33,6 +33,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
+import javax.media.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
@@ -58,11 +60,11 @@ public class AttributesController extends ControllerJOGL {
 	private VerticesComposer			nodesComposer;
 	private RestraintsComposer			restraintsComposer;
 	private SpringsComposer			    springsComposer;
-	private ReleasesComposer			releasesComposer;
-	private NodalLoadsComposer			nodalLoadsComposer;
-	private PreStrainComposer           preStrainComposer;
-	private TemperatureComposer         temperatureComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
+	private ReleasesComposer			releasesComposer;
+	private TemperatureComposer         temperatureComposer;
+	private PreStrainComposer           preStrainComposer;
+	private NodalLoadsComposer			nodalLoadsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
 	private InternalInterfaceAttributes intFrame;
 	private LinkedList<Vertex> vertices;
@@ -142,13 +144,27 @@ public class AttributesController extends ControllerJOGL {
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
+			if (composable.getVisualizable().isOn() || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
 				composable.compose();
 			}
 		}
 
 	} // end Compose
 
+	/**
+	 * Draw the composed model - The draws list.
+	 * @param dr The JOGL Graphics.
+	 */
+	public synchronized void display(GLAutoDrawable dr) {
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn() || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
+				composable.display(dr);
+			}
+		}
+	}
+	
 	/**
 	 * The method set the half-edge models of this controller.
 	 * @param model model.

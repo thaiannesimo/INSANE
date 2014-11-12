@@ -150,295 +150,300 @@ public class FacesComposer implements Composable {
 		} // end of "if"
 	}
 
-	
+	/**
+	 * Draws the draw set into the java opengl graphics.
+	 * @param drawable The JOGL Graphics
+	 */	
 	public void display2(GLAutoDrawable drawable) {
-		this.facesList = dataStructure.getFacesList();
-		
-		GL gl = drawable.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {	
+			this.facesList = dataStructure.getFacesList();
+			
+			GL gl = drawable.getGL();
 
-		glu = new GLU();
-		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
-		startList = gl.glGenLists(facesList.size());
-		GLUtessellator tobj = glu.gluNewTess();
+			glu = new GLU();
+			TessellCallBack tessCallback = new TessellCallBack(gl, glu);
+			startList = gl.glGenLists(facesList.size());
+			GLUtessellator tobj = glu.gluNewTess();
 
-		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-		gl.glPolygonOffset(1f, 1f);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1f, 1f);
 
-		for (int i = 0; i < facesList.size(); i++) {
-			Face f = facesList.get(i);
+			for (int i = 0; i < facesList.size(); i++) {
+				Face f = facesList.get(i);
 
-//			if (controller.getSelectedFacesList().contains(f)) {
-//				fD.setSelected(true);
-//				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//			} else {
-//				fD.setColor(faceVisualizable.getColor());
-//			}
-
-			gl.glColor3d(255, 255, 255);
-
-			LinkedList<Vertex> faceVList = this.dataStructure.getVertices(f);
-			LinkedList<double[]> coordsList = new LinkedList<double[]>();
-			for (int j = 0; j < faceVList.size(); j++) {
-				coordsList.add(faceVList.get(j).getCoords().getCoords());
-			}
-
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
-			// combineCallback);
-
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
-
-			gl.glNewList(startList + i, GL.GL_COMPILE);
-			gl.glShadeModel(GL.GL_FLAT);
-
-			// start the face
-			glu.gluTessBeginPolygon(tobj, null);
-
-			// draw the outer contour
-			glu.gluTessBeginContour(tobj);
-			for (int a = 0; a < coordsList.size(); a++) {
-				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
-			}
-			glu.gluTessEndContour(tobj);
-
-//			// the holes
-//			int counter = 0;
-//			for (int z = 0; z < holesList.size(); z++) {
-//				// verify if hole belongs to this face
-//				if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
-//
-//					FaceDraw hD = holesList.get(z);
-//					// LinkedList<Vertex> holeVList =
-//					// dataStructure.getVerticesFace(f);
-//					LinkedList<Vertex> holeVList = hD.getVerticesList();
-//					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
-//
-//					if (isHoleCirc.get(f.getId())[counter]) {
-//						for (int j = (holeVList.size() - 1); j > 0; j--) {
-//							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-//						}
-//					} else {
-//						for (int j = 0; j < holeVList.size(); j++) {
-//							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-//						}
-//					}
-//
-//					// draw the hole
-//					glu.gluTessBeginContour(tobj);
-//					for (int w = 0; w < holeCoordsList.size(); w++) {
-//						glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
-//					}
-//					glu.gluTessEndContour(tobj);
-//					counter++;
+//				if (controller.getSelectedFacesList().contains(f)) {
+//					fD.setSelected(true);
+//					fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+//				} else {
+//					fD.setColor(faceVisualizable.getColor());
 //				}
-//			}
 
-			// finish the face
-			glu.gluTessEndPolygon(tobj);
-			gl.glEndList();
-			glu.gluDeleteTess(tobj);
+				gl.glColor3d(255, 255, 255);
 
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+				LinkedList<Vertex> faceVList = this.dataStructure.getVertices(f);
+				LinkedList<double[]> coordsList = new LinkedList<double[]>();
+				for (int j = 0; j < faceVList.size(); j++) {
+					coordsList.add(faceVList.get(j).getCoords().getCoords());
+				}
 
-			float[] colorsB = new float[3];
-			if (!faceVisualizable.isOpaqueColors()) {
-				gl.glNormal3d(0, 0, 1);
-				faceVisualizable.getColor().getRGBColorComponents(colorsB);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+				// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
+				// combineCallback);
 
-				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
-				gl.glCallList(startList + i);
-			} else {
+				glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 
-				gl.glNormal3d(0, 0, 1);
-				faceVisualizable.getColor().getRGBColorComponents(colorsB);
+				gl.glNewList(startList + i, GL.GL_COMPILE);
+				gl.glShadeModel(GL.GL_FLAT);
 
-				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-				gl.glCallList(startList + i);
+				// start the face
+				glu.gluTessBeginPolygon(tobj, null);
 
-			}
+				// draw the outer contour
+				glu.gluTessBeginContour(tobj);
+				for (int a = 0; a < coordsList.size(); a++) {
+					glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+				}
+				glu.gluTessEndContour(tobj);
 
-			gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
-			gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
-			gl.glDisable(GL.GL_COLOR_MATERIAL);
+//				// the holes
+//				int counter = 0;
+//				for (int z = 0; z < holesList.size(); z++) {
+//					// verify if hole belongs to this face
+//					if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
+	//
+//						FaceDraw hD = holesList.get(z);
+//						// LinkedList<Vertex> holeVList =
+//						// dataStructure.getVerticesFace(f);
+//						LinkedList<Vertex> holeVList = hD.getVerticesList();
+//						LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
+	//
+//						if (isHoleCirc.get(f.getId())[counter]) {
+//							for (int j = (holeVList.size() - 1); j > 0; j--) {
+//								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
+//							}
+//						} else {
+//							for (int j = 0; j < holeVList.size(); j++) {
+//								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
+//							}
+//						}
+	//
+//						// draw the hole
+//						glu.gluTessBeginContour(tobj);
+//						for (int w = 0; w < holeCoordsList.size(); w++) {
+//							glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
+//						}
+//						glu.gluTessEndContour(tobj);
+//						counter++;
+//					}
+//				}
 
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				// finish the face
+				glu.gluTessEndPolygon(tobj);
+				gl.glEndList();
+				glu.gluDeleteTess(tobj);
 
-			gl.glFlush();
+				gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+				gl.glEnable(GL.GL_COLOR_MATERIAL);
+
+				float[] colorsB = new float[3];
+				if (!faceVisualizable.isOpaqueColors()) {
+					gl.glNormal3d(0, 0, 1);
+					faceVisualizable.getColor().getRGBColorComponents(colorsB);
+
+					gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
+					gl.glCallList(startList + i);
+				} else {
+
+					gl.glNormal3d(0, 0, 1);
+					faceVisualizable.getColor().getRGBColorComponents(colorsB);
+
+					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+					gl.glCallList(startList + i);
+
+				}
+
+				gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
+				gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
+				gl.glDisable(GL.GL_COLOR_MATERIAL);
+
+				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
+				gl.glFlush();
+			}			
 		}
-
 	}
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {		
+			GL gl = drawable.getGL();
 
-		glu = new GLU();
-		TessellCallBack tessCallback = new TessellCallBack(gl, glu);
-		startList = gl.glGenLists(facesDrawList.size());
-		GLUtessellator tobj = glu.gluNewTess();
-		Face f;
+			glu = new GLU();
+			TessellCallBack tessCallback = new TessellCallBack(gl, glu);
+			startList = gl.glGenLists(facesDrawList.size());
+			GLUtessellator tobj = glu.gluNewTess();
+			Face f;
 
-		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-		gl.glPolygonOffset(1f, 1f);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1f, 1f);
 
-		for (int i = 0; i < facesDrawList.size(); i++) {
-			FaceDraw fD = facesDrawList.get(i);
-			f = (Face) fD.getRepresents();
+			for (int i = 0; i < facesDrawList.size(); i++) {
+				FaceDraw fD = facesDrawList.get(i);
+				f = (Face) fD.getRepresents();
 
-			if (controller.getSelectedFacesList().contains(f)) {
-				fD.setSelected(true);
-				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-			} else {
-				fD.setColor(faceVisualizable.getColor());
-			}
-
-			gl.glColor3d(255, 255, 255);
-
-			LinkedList<Vertex> faceVList = fD.getVerticesList();
-			LinkedList<double[]> coordsList = new LinkedList<double[]>();
-			for (int j = 0; j < faceVList.size(); j++) {
-				coordsList.add(faceVList.get(j).getCoords().getCoords());
-			}
-
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
-			// combineCallback);
-
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
-
-			gl.glNewList(startList + i, GL.GL_COMPILE);
-			gl.glShadeModel(GL.GL_FLAT);
-
-			// start the face
-			glu.gluTessBeginPolygon(tobj, null);
-
-			// draw the outer contour
-			glu.gluTessBeginContour(tobj);
-			for (int a = 0; a < coordsList.size(); a++) {
-				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
-			}
-			glu.gluTessEndContour(tobj);
-
-			// the holes
-			int counter = 0;
-			for (int z = 0; z < holesList.size(); z++) {
-				// verify if hole belongs to this face
-				if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
-
-					FaceDraw hD = holesList.get(z);
-					// LinkedList<Vertex> holeVList =
-					// dataStructure.getVerticesFace(f);
-					LinkedList<Vertex> holeVList = hD.getVerticesList();
-					LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
-
-					if (isHoleCirc.get(f.getId())[counter]) {
-						for (int j = (holeVList.size() - 1); j > 0; j--) {
-							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-						}
-					} else {
-						for (int j = 0; j < holeVList.size(); j++) {
-							holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-						}
-					}
-
-					// draw the hole
-					glu.gluTessBeginContour(tobj);
-					for (int w = 0; w < holeCoordsList.size(); w++) {
-						glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
-					}
-					glu.gluTessEndContour(tobj);
-					counter++;
-				}
-			}
-
-			// finish the face
-			glu.gluTessEndPolygon(tobj);
-			gl.glEndList();
-			glu.gluDeleteTess(tobj);
-
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-
-			float[] colorsB = new float[3];
-			if (!faceVisualizable.isOpaqueColors()) {
-				gl.glNormal3d(0, 0, 1);
-				fD.getColor().getRGBColorComponents(colorsB);
-
-				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
-				gl.glCallList(startList + i);
-			} else {
-
-				gl.glNormal3d(0, 0, 1);
-				fD.getColor().getRGBColorComponents(colorsB);
-
-				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-				gl.glCallList(startList + i);
-
-			}
-
-			gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
-			gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
-			gl.glDisable(GL.GL_COLOR_MATERIAL);
-
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-
-			gl.glFlush();
-
-			// drawing the faces labels
-			if (this.getVisualizable().isLabelOn()) {
-
-				// getting delta value
-				IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-				Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
-				Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-				IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
-				double delta = aux2.distance(aux) * 2;
-
-				this.getVisualizable().setLabelColor(faceVisualizable.getColor());
-
-				HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
-				Curve curve = edge.getEdge().getShapeCurve();
-
-				double[] center = center(f);
-				gl.glColor3i(255, 255, 255);
-
-				if (curve instanceof Circle) {
-					gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)), (float) ((((Circle) curve).getCenter().getY() + ((Circle) curve).getRadius() + delta / 4)), (float) ((((Circle) curve).getCenter().getZ())));
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
-				} else if (curve instanceof Arc) {
-					int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
-					gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta), (float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta), (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
-				} else if (curve instanceof QuadraticCurve) {
-					curve.setNParts(100);
-					int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta), (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
-				} else if (curve instanceof CubicCurve) {
-					curve.setNParts(100);
-					int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
-					gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta), (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+				if (controller.getSelectedFacesList().contains(f)) {
+					fD.setSelected(true);
+					fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 				} else {
-					// gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX() + delta)))),
-					// (float) ((((edge.getVertex().getCoords().getY() + delta)))), (float)
-					// (((edge.getVertex().getCoords().getZ()))));
-					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					fD.setColor(faceVisualizable.getColor());
+				}
+
+				gl.glColor3d(255, 255, 255);
+
+				LinkedList<Vertex> faceVList = fD.getVerticesList();
+				LinkedList<double[]> coordsList = new LinkedList<double[]>();
+				for (int j = 0; j < faceVList.size(); j++) {
+					coordsList.add(faceVList.get(j).getCoords().getCoords());
+				}
+
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+				glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+				// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
+				// combineCallback);
+
+				glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+
+				gl.glNewList(startList + i, GL.GL_COMPILE);
+				gl.glShadeModel(GL.GL_FLAT);
+
+				// start the face
+				glu.gluTessBeginPolygon(tobj, null);
+
+				// draw the outer contour
+				glu.gluTessBeginContour(tobj);
+				for (int a = 0; a < coordsList.size(); a++) {
+					glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+				}
+				glu.gluTessEndContour(tobj);
+
+				// the holes
+				int counter = 0;
+				for (int z = 0; z < holesList.size(); z++) {
+					// verify if hole belongs to this face
+					if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
+
+						FaceDraw hD = holesList.get(z);
+						// LinkedList<Vertex> holeVList =
+						// dataStructure.getVerticesFace(f);
+						LinkedList<Vertex> holeVList = hD.getVerticesList();
+						LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
+
+						if (isHoleCirc.get(f.getId())[counter]) {
+							for (int j = (holeVList.size() - 1); j > 0; j--) {
+								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
+							}
+						} else {
+							for (int j = 0; j < holeVList.size(); j++) {
+								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
+							}
+						}
+
+						// draw the hole
+						glu.gluTessBeginContour(tobj);
+						for (int w = 0; w < holeCoordsList.size(); w++) {
+							glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
+						}
+						glu.gluTessEndContour(tobj);
+						counter++;
+					}
+				}
+
+				// finish the face
+				glu.gluTessEndPolygon(tobj);
+				gl.glEndList();
+				glu.gluDeleteTess(tobj);
+
+				gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+				gl.glEnable(GL.GL_COLOR_MATERIAL);
+
+				float[] colorsB = new float[3];
+				if (!faceVisualizable.isOpaqueColors()) {
+					gl.glNormal3d(0, 0, 1);
+					fD.getColor().getRGBColorComponents(colorsB);
+
+					gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
+					gl.glCallList(startList + i);
+				} else {
+
+					gl.glNormal3d(0, 0, 1);
+					fD.getColor().getRGBColorComponents(colorsB);
+
+					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+					gl.glCallList(startList + i);
 
 				}
-			}
-		}
 
+				gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
+				gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
+				gl.glDisable(GL.GL_COLOR_MATERIAL);
+
+				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
+				gl.glFlush();
+
+				// drawing the faces labels
+				if (this.getVisualizable().isLabelOn()) {
+
+					// getting delta value
+					IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+					Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+					Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+					IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+					double delta = aux2.distance(aux) * 2;
+
+					this.getVisualizable().setLabelColor(faceVisualizable.getColor());
+
+					HalfEdge edge = f.getLoopList().get(0).getHalfEdgeList().get(0);
+					Curve curve = edge.getEdge().getShapeCurve();
+
+					double[] center = center(f);
+					gl.glColor3i(255, 255, 255);
+
+					if (curve instanceof Circle) {
+						gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)), (float) ((((Circle) curve).getCenter().getY() + ((Circle) curve).getRadius() + delta / 4)), (float) ((((Circle) curve).getCenter().getZ())));
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof Arc) {
+						int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
+						gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta), (float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta), (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof QuadraticCurve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
+						gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta), (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else if (curve instanceof CubicCurve) {
+						curve.setNParts(100);
+						int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
+						gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta), (float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta), (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					} else {
+						// gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX() + delta)))),
+						// (float) ((((edge.getVertex().getCoords().getY() + delta)))), (float)
+						// (((edge.getVertex().getCoords().getZ()))));
+						gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+						glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+
+					}
+				}
+			}			
+		}
 	}
 
 	/** {@inheritDoc} */

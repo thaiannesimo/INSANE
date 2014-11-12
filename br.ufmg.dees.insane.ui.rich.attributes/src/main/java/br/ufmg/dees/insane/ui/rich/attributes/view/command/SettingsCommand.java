@@ -50,7 +50,13 @@ public class SettingsCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		SettingsDialog dlg = new SettingsDialog(parent, false);
+		boolean hasFace;
+		if (parent.getView().getControllerJOGL().getModel().getFacesList().size() == 0) {
+			hasFace = false;
+		} else {
+			hasFace = true;
+		}
+		SettingsDialog dlg = new SettingsDialog(parent, false, hasFace);
 		dlg.setVisible(true);
 	}
 

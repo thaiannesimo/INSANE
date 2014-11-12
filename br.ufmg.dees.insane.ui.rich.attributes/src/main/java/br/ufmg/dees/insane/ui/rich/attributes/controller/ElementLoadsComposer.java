@@ -807,7 +807,8 @@ public class ElementLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {			
+			GL gl = dr.getGL();
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = loadDraw.listIterator();
@@ -815,8 +816,9 @@ public class ElementLoadsComposer implements Composable {
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}
+			}			
 		}
+	}
 	
 
 	/**

@@ -210,6 +210,8 @@ public class ChooseCombinableDialog extends JDialog {
 					// frame.setPath(geoModel.getFileParent());
 
 					newIntFrame.getView().getControllerJOGL().setModel(intFrame.getView().getControllerJOGL().getModel().clone());
+					newIntFrame.getView().getControllerJOGL().compose();
+					newIntFrame.setDefault();
 					// newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() +
 					// " - v1");
 					newIntFrame.setName("v1");

@@ -355,7 +355,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	public void setBlend(boolean isBlend) {
 		this.isBlend = isBlend;
 	}
-	
+
 	public boolean isMarkOn() {
 		return isMarkOn;
 	}

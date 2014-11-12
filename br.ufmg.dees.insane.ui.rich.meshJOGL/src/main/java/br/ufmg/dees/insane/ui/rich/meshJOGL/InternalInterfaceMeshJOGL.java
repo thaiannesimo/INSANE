@@ -91,5 +91,9 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("", "", "");
 	}
-	
+
+	/**
+	 * sets Defaults.
+	 */
+	public abstract void setDefault();	
 }

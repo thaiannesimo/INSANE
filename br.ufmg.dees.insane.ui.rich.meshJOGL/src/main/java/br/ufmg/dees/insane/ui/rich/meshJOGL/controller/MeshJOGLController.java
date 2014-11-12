@@ -1,5 +1,5 @@
 /*
-	 * INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -97,17 +97,17 @@ public class MeshJOGLController extends ControllerJOGL {
 	public void init() {
 		this.clearComposers();
 
-//		facesComposer = new FacesComposer(this.view, this.getModel());
-//		facesComposer.getVisualizable().setIsOn(true);
-//		this.addComposer(facesComposer);
+		facesComposer = new FacesComposer(this.view, this.getModel());
+		facesComposer.getVisualizable().setIsOn(true);
+		this.addComposer(facesComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.getModel());
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
 
-		// vertexComposer = new VertexComposer(this.view, this.getModel());
-		// vertexComposer.getVisualizable().setIsOn(true);
-		// this.addComposer(vertexComposer);
+		vertexComposer = new VertexComposer(this.view, this.getModel());
+		vertexComposer.getVisualizable().setIsOn(true);
+		this.addComposer(vertexComposer);
 
 		// axisComposer = new AxisComposer(view);
 		// axisComposer.getVisualizable().setIsOn(true);

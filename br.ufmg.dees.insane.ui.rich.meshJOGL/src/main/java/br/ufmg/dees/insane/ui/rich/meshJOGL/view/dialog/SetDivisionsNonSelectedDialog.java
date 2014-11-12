@@ -55,7 +55,7 @@ public class SetDivisionsNonSelectedDialog implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdIsoMappMsg"), "Info", 1);
+		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSOMsg"), "Info", 1);
 	}
 	
 	/** The undo method. */

@@ -519,6 +519,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		da.setClickedCommand(null);
 
 		((AttributesController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((AttributesController) ((IViewJOGL) this.view).getControllerJOGL()).compose();		
+		setDefault();
 		// Setting the initial limits to use at the zoom commands...
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 9.0);
 
@@ -580,15 +582,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	 * @param model The Model to be set.
 	 */
 	public void setModel(HalfEdgeDataStructure model) {
-		// this.stepPostp = stepPostp;
-		// parser = new ParserHalfEdge(stepPostp);
-		// this.halfEdgeModelList = parser.getHalfEdgeList();
-		// if (this.halfEdgeModelList != null) {
-		// ((PostpJOGLController) ((PostpJOGLView)
-		// this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-		// }
 
-		
 		for (int i = 0; i < model.getVerticesList().size(); i++) {
 			model.getVerticesList().get(i).setId((i + 1) + "");
 		}
@@ -613,29 +607,17 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setIntFrame(this);
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setView(((AttributesView) this.view));
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).init();
-		setDefault();
 
 		((AttributesView) this.view).getDrawingAreaJOGL().setRightClickedCommand(new PopUpCommand(this));
 		((AttributesView) this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
 		((AttributesView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
-		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
-		// SetWheelMoveMouseCommand(this));
 
-		// ((PostpJOGLView)
-		// this.view).getDrawingAreaJOGL().setPrecision(((PostpJOGLViewState)
-		// ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
-
-		// this.view).getControllerJOGL().getBarycenter().getCoords());
 		((AttributesView) this.view).getDrawingAreaJOGL().setSnapOn(false);
 		((AttributesView) this.view).getDrawingAreaJOGL().setGridColor(((AttributesView) this.view).getViewStateJOGL().getGridColor());
 		((AttributesView) this.view).getDrawingAreaJOGL().setGridOn(false);
-		// ((PostpJOGLView)
-		// this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
-		// this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
-		// this.view).getViewState().getGridYInc());
+
 		((AttributesView) this.view).getDrawingAreaJOGL().setBackground(((AttributesView) this.view).getViewStateJOGL().getBgcolor());
 		((AttributesView) this.view).getControllerJOGL().compose();
-		// this.stepLabels = getStepLabels();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
 
@@ -658,30 +640,27 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		((AttributesView) this.view).getControllerJOGL().compose();
 		((AttributesView) this.view).getDrawingAreaJOGL().display();
 
-		// this.stepLabels = getStepsLabels();
 	}
 
 	/**
 	 * sets Defaults.
 	 */
 	public void setDefault() {
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);
-
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);		
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);		
+		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
+			((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);			
+		} else {
+			((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		}	
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);		
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getSpringsVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getPreDispVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getReleasesVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getTemperatureVisualizable().setIsOn(true);		
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getPreStrainVisualizable().setIsOn(true);
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(true);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(false);
-
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getMaterialsVisualizable().setIsOn(false);
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(true);
 	}
 
 	/**

@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
@@ -82,10 +83,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 	private int width, height;
 	private JTabbedPane tabbedPane;
+	private boolean hasFaces;
 	private JCheckBox applyToAllViews;
 
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
+	private FaceVisualizable faceVisualizable;
 	private SelectionVisualizable selectionVisualizable;
 
 	private RestraintsVisualizable restraintsVisualizable;
@@ -96,21 +99,21 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	private ReleasesVisualizable releasesVisualizable;
 	private ElementLoadVisualizable elementLoadVisualizable;
 
-	private boolean vOn, eOn, vID, eID, vSel, eSel;
-	private boolean vCoords, eControl;
+	private boolean vOn, eOn, fOn, vID, eID, fID, vSel, eSel, fSel;
+	private boolean vCoords, eControl, fOpaque;
 	private int vMark;
-	private float eWidth;
-	private int vFontSize, eFontSize;
-	private Color vColorUS, vColorS, eColorUS, eColorS;
+	private float eWidth, fTransparencyValue;
+	private int vFontSize, eFontSize, fFontSize;
+	private Color vColorUS, vColorS, eColorUS, eColorS, fColorUS, fColorS;
 	private boolean showRestraints, showSprings, showPreDisp, showNodalLoads;
 	private boolean showReleases, showTemperature, showCrossSectionID, showElementLoads;
 
-	private boolean vOnFINAL, eOnFINAL, vIDFINAL, eIDFINAL, vSelFINAL, eSelFINAL;
-	private boolean vCoordsFINAL, eControlFINAL;
+	private boolean vOnFINAL, eOnFINAL, fOnFINAL, vIDFINAL, eIDFINAL, fIDFINAL, vSelFINAL, eSelFINAL, fSelFINAL;
+	private boolean vCoordsFINAL, eControlFINAL, fOpaqueFINAL;
 	private int vMarkFINAL;
-	private float eWidthFINAL;
-	private int vFontSizeFINAL, eFontSizeFINAL;
-	private Color vColorUSFINAL, vColorSFINAL, eColorUSFINAL, eColorSFINAL;
+	private float eWidthFINAL, fTransparencyValueFINAL;
+	private int vFontSizeFINAL, eFontSizeFINAL, fFontSizeFINAL;
+	private Color vColorUSFINAL, vColorSFINAL, eColorUSFINAL, eColorSFINAL, fColorUSFINAL, fColorSFINAL;
 	private boolean showRestraintsFINAL, showSpringsFINAL, showPreDispFINAL, showNodalLoadsFINAL;
 	private boolean showReleasesFINAL, showTemperatureFINAL, showCrossSectionIDFINAL, showElementLoadsFINAL;
 
@@ -118,8 +121,9 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	 * The Constructor method for this class.
 	 * @param parent the parent
 	 * @param modal the modal
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public SettingsDialog(InternalInterface parent, boolean modal) {
+	public SettingsDialog(InternalInterface parent, boolean modal, boolean hasFaces) {
 		super(parent.getOwner(), modal);
 
 		this.intFrame = parent;
@@ -128,6 +132,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 		this.vertexVisualizable = state.getVertexVisualizable();
 		this.edgeVisualizable = state.getEdgeVisualizable();
+		this.faceVisualizable = state.getFaceVisualizable();
 		this.selectionVisualizable = state.getSelectionVisualizable();
 		this.nodalLoadVisualizable = state.getNodalLoadVisualizable();
 		this.elementLoadVisualizable = state.getElementLoadVisualizable();
@@ -136,8 +141,9 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		this.preDisplacementsVisualizable = state.getPreDisplacementsVisualizable();
 		this.springsVisualizable = state.getSpringsVisualizable();
 
-		this.width = 250;
+		this.width = 300;
 		this.height = 410;
+		this.hasFaces = hasFaces;
 
 		getInitialStatus();
 		initComponents();
@@ -160,6 +166,9 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(tabbedPane, new Dimension(width, height - 90));
 		tabbedPane.add(bundle.getString("dlgCEPanelVertices"), getTabVertices());
 		tabbedPane.add(bundle.getString("dlgCEPanelEdges"), getTabEdges());
+		if (hasFaces) {
+			tabbedPane.add("Faces", getTabFaces());
+		}	
 		tabbedPane.add(bundle.getString("dlgCEPanelAttributes"), getTabAttributes());
 
 		applyToAllViews = new JCheckBox();
@@ -807,6 +816,347 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	}
 
 	/**
+	 * Returns the faces configurations dialog.
+	 * 
+	 * @return facesPanel
+	 */
+	private JPanel getTabFaces() {
+
+		Dimension dim1 = new Dimension(width - 20, 120);
+		Dimension dim2 = new Dimension(width - 20, 80);
+		Dimension dim3 = new Dimension(width - 20, 74);
+
+		JPanel facesPanel = new JPanel();
+
+		JPanel generalPanel = new JPanel();
+		final JCheckBox show = new JCheckBox();
+		final JCheckBox selectable = new JCheckBox();
+		final JCheckBox opaqueColors = new JCheckBox();
+		final JLabel transparency = new JLabel();
+		final JComboBox<Object> transparencyValues = new JComboBox<Object>();
+
+		JPanel colorsPanel = new JPanel();
+		final JLabel unselected = new JLabel();
+		final JButton unselectedColor = new JButton();
+		final JLabel selected = new JLabel();
+		final JButton selectedColor = new JButton();
+
+		JPanel idPanel = new JPanel();
+		final JCheckBox idOn = new JCheckBox();
+		final JLabel fontSize = new JLabel();
+		final JComboBox<Object> fontSizeOptions = new JComboBox<Object>();
+
+		generalPanel.setLayout(null);
+		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		this.setDimensionComponent(generalPanel, dim1);
+
+		show.setText(bundle.getString("dlgSShowF"));
+		show.setFont(new Font("Arial", Font.PLAIN, 11));
+		show.setBounds(10, 15, width - 50, 25);
+		show.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (show.isSelected()) {
+					faceVisualizable.setIsOn(true);
+					selectable.setEnabled(true);
+					if (opaqueColors.isSelected()) {
+						transparency.setEnabled(false);
+						transparencyValues.setEnabled(false);
+					} else {
+						transparency.setEnabled(true);
+						transparencyValues.setEnabled(true);
+					}
+					opaqueColors.setEnabled(true);
+					unselected.setEnabled(true);
+					unselectedColor.setEnabled(true);
+					selected.setEnabled(true);
+					selectedColor.setEnabled(true);
+					idOn.setEnabled(true);
+					fontSize.setEnabled(true);
+					fontSizeOptions.setEnabled(true);
+				} else {
+					faceVisualizable.setIsOn(false);
+					selectable.setEnabled(false);
+					transparency.setEnabled(false);
+					transparencyValues.setEnabled(false);
+					opaqueColors.setEnabled(false);
+					unselected.setEnabled(false);
+					unselectedColor.setEnabled(false);
+					selected.setEnabled(false);
+					selectedColor.setEnabled(false);
+					idOn.setEnabled(false);
+					fontSize.setEnabled(false);
+					fontSizeOptions.setEnabled(false);
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fOnFINAL = show.isSelected();
+				setVisible(true);
+			}
+		});
+		if (fOn) {
+			show.setSelected(true);
+		}
+		fOnFINAL = show.isSelected();
+		generalPanel.add(show);
+
+		selectable.setText(bundle.getString("dlgSSelecF"));
+		selectable.setFont(new Font("Arial", Font.PLAIN, 11));
+		selectable.setBounds(10, 40, width - 50, 25);
+		selectable.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selectable.isSelected()) {
+					faceVisualizable.setSelectable(true);
+				} else {
+					faceVisualizable.setSelectable(false);
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fSelFINAL = selectable.isSelected();
+				setVisible(true);
+			}
+		});
+		if (fSel) {
+			selectable.setSelected(true);
+		}
+		if (fOn) {
+			selectable.setEnabled(true);
+		} else {
+			selectable.setEnabled(false);
+		}
+		fSelFINAL = selectable.isSelected();
+		generalPanel.add(selectable);
+
+		opaqueColors.setText(bundle.getString("dlgSOpaqueColors"));
+		opaqueColors.setFont(new Font("Arial", Font.PLAIN, 11));
+		opaqueColors.setBounds(10, 65, width - 50, 25);
+		opaqueColors.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (opaqueColors.isSelected()) {
+					transparency.setEnabled(false);
+					transparencyValues.setEnabled(false);
+					faceVisualizable.setOpaqueColors(true);
+				} else {
+					transparency.setEnabled(true);
+					transparencyValues.setEnabled(true);
+					faceVisualizable.setOpaqueColors(false);
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fOpaqueFINAL = opaqueColors.isSelected();
+				setVisible(true);
+			}
+		});
+		if (fOpaque) {
+			opaqueColors.setSelected(true);
+		}
+		if (fOn) {
+			opaqueColors.setEnabled(true);
+		} else {
+			opaqueColors.setEnabled(false);
+		}
+		fOpaqueFINAL = opaqueColors.isSelected();
+		generalPanel.add(opaqueColors);
+
+		transparency.setText(bundle.getString("dlgSTransparency"));
+		transparency.setFont(new Font("Arial", Font.PLAIN, 11));
+		transparency.setBounds(15, 90, width - 50, 25);
+		if (fOpaque) {
+			transparency.setEnabled(false);
+		}
+		if (fOn) {
+			if (opaqueColors.isSelected()) {
+				transparency.setEnabled(false);
+			} else {
+				transparency.setEnabled(true);
+			}
+		} else {
+			transparency.setEnabled(false);
+		}
+		generalPanel.add(transparency);
+
+		for (int i = 0; i < 100; i += 10) {
+			transparencyValues.addItem((i + 10) + "%");
+		}
+		transparencyValues.setFont(new Font("Arial", Font.PLAIN, 11));
+		transparencyValues.setBounds(105, 90, 105, 25);
+		transparencyValues.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				float opacity = (transparencyValues.getSelectedIndex() + 1.0f) / 10.0f;
+				faceVisualizable.setIntensity(1.0f - opacity);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fTransparencyValueFINAL = 1.0f - opacity;
+				setVisible(true);
+			}
+		});
+		int transp = Math.round((fTransparencyValue - 1.0f) * -10.0f);
+		transparencyValues.setSelectedIndex((int) transp - 1);
+		if (fOpaque) {
+			transparencyValues.setEnabled(false);
+		}
+		if (fOn) {
+			if (opaqueColors.isSelected()) {
+				transparencyValues.setEnabled(false);
+			} else {
+				transparencyValues.setEnabled(true);
+			}
+		} else {
+			transparencyValues.setEnabled(false);
+		}
+		float opacity = (transparencyValues.getSelectedIndex() + 1.0f) / 10.0f;
+		fTransparencyValueFINAL = 1.0f - opacity;
+		generalPanel.add(transparencyValues);
+
+		colorsPanel.setLayout(null);
+		colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		this.setDimensionComponent(colorsPanel, dim2);
+
+		unselected.setText(bundle.getString("dlgSUnselected"));
+		unselected.setFont(new Font("Arial", Font.PLAIN, 11));
+		unselected.setBounds(15, 15, width - 50, 25);
+		if (fOn) {
+			unselected.setEnabled(true);
+		} else {
+			unselected.setEnabled(false);
+		}
+		colorsPanel.add(unselected);
+
+		unselectedColor.setBackground(fColorUS);
+		unselectedColor.setBounds(105, 15, 105, 25);
+		unselectedColor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
+				faceVisualizable.setColor(unselectedColor.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fColorUSFINAL = unselectedColor.getBackground();
+				setVisible(true);
+			}
+		});
+		unselectedColor.setBackground(fColorUS);
+		if (fOn) {
+			unselectedColor.setEnabled(true);
+		} else {
+			unselectedColor.setEnabled(false);
+		}
+		fColorUSFINAL = unselectedColor.getBackground();
+		colorsPanel.add(unselectedColor);
+
+		selected.setText(bundle.getString("dlgSSelected"));
+		selected.setFont(new Font("Arial", Font.PLAIN, 11));
+		selected.setBounds(15, 45, width - 50, 25);
+		if (fOn) {
+			selected.setEnabled(true);
+		} else {
+			selected.setEnabled(false);
+		}
+		colorsPanel.add(selected);
+
+		selectedColor.setBackground(fColorS);
+		selectedColor.setBounds(105, 45, 105, 25);
+		selectedColor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
+				selectionVisualizable.setFaceSelectedColor(selectedColor.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fColorSFINAL = selectedColor.getBackground();
+				setVisible(true);
+			}
+		});
+		selectedColor.setBackground(fColorS);
+		if (fOn) {
+			selectedColor.setEnabled(true);
+		} else {
+			selectedColor.setEnabled(false);
+		}
+		fColorSFINAL = selectedColor.getBackground();
+		colorsPanel.add(selectedColor);
+
+		idPanel.setLayout(null);
+		idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		this.setDimensionComponent(idPanel, dim3);
+
+		idOn.setText(bundle.getString("dlgSIDOnOff"));
+		idOn.setFont(new Font("Arial", Font.PLAIN, 11));
+		idOn.setBounds(10, 15, width - 50, 25);
+		idOn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (idOn.isSelected()) {
+					faceVisualizable.setLabelOn(true);
+				} else {
+					faceVisualizable.setLabelOn(false);
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				fIDFINAL = idOn.isSelected();
+				setVisible(true);
+			}
+		});
+		if (fID) {
+			idOn.setSelected(true);
+		}
+		if (fOn) {
+			idOn.setEnabled(true);
+		} else {
+			idOn.setEnabled(false);
+		}
+		fIDFINAL = idOn.isSelected();
+		idPanel.add(idOn);
+
+		fontSize.setText(bundle.getString("dlgSFontSize"));
+		fontSize.setFont(new Font("Arial", Font.PLAIN, 11));
+		fontSize.setBounds(15, 40, width - 50, 25);
+		if (fOn) {
+			fontSize.setEnabled(true);
+		} else {
+			fontSize.setEnabled(false);
+		}
+		idPanel.add(fontSize);
+
+		fontSizeOptions.addItem(bundle.getString("dlgSFontS"));
+		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
+		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
+		fontSizeOptions.setFont(new Font("Arial", Font.PLAIN, 11));
+		fontSizeOptions.setBounds(105, 40, 105, 25);
+		fontSizeOptions.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (fontSizeOptions.getSelectedIndex() == 0) {
+					faceVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_10);
+					fFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+				} else if (fontSizeOptions.getSelectedIndex() == 1) {
+					faceVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_12);
+					fFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+				} else {
+					faceVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
+					fFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+				}
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				setVisible(true);
+			}
+		});
+		if (fFontSize == GLUT.BITMAP_HELVETICA_10) {
+			fontSizeOptions.setSelectedIndex(0);
+		} else if (fFontSize == GLUT.BITMAP_HELVETICA_12) {
+			fontSizeOptions.setSelectedIndex(1);
+		} else if (fFontSize == GLUT.BITMAP_HELVETICA_18) {
+			fontSizeOptions.setSelectedIndex(2);
+		}
+		if (fOn) {
+			fontSizeOptions.setEnabled(true);
+		} else {
+			fontSizeOptions.setEnabled(false);
+		}
+		if (fontSizeOptions.getSelectedIndex() == 0) {
+			fFontSizeFINAL = GLUT.BITMAP_HELVETICA_10;
+		} else if (fontSizeOptions.getSelectedIndex() == 1) {
+			fFontSizeFINAL = GLUT.BITMAP_HELVETICA_12;
+		} else {
+			fFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
+		}
+		idPanel.add(fontSizeOptions);
+
+		facesPanel.add(BorderLayout.NORTH, generalPanel);
+		facesPanel.add(BorderLayout.CENTER, colorsPanel);
+		facesPanel.add(BorderLayout.SOUTH, idPanel);
+
+		return facesPanel;
+	}
+	
+	/**
 	 * Returns the attributes settings dialog.
 	 * @return attPanel
 	 */
@@ -1032,6 +1382,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
 						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
+						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
 						SelectionVisualizable seleV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSelectionVisualizable();
 						RestraintsVisualizable restV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getRestraintsVisualizable();
 						SpringsVisualizable spriV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSpringsVisualizable();
@@ -1058,6 +1409,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						edgeV.setColor(eColorUSFINAL);
 						seleV.setEdgeSelectedColor(eColorSFINAL);
 
+						faceV.setIsOn(fOnFINAL);
+						faceV.setLabelOn(fIDFINAL);
+						faceV.setSelectable(fSelFINAL);
+						faceV.setOpaqueColors(fOpaqueFINAL);
+						faceV.setIntensity(fTransparencyValueFINAL);
+						faceV.setFontOpenGL(fFontSizeFINAL);
+						faceV.setColor(fColorUSFINAL);
+						seleV.setFaceSelectedColor(fColorSFINAL);
+						
 						restV.setIsOn(showRestraintsFINAL);
 						spriV.setIsOn(showSpringsFINAL);
 						predV.setIsOn(showPreDispFINAL);
@@ -1091,6 +1451,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setColor(eColorUSFINAL);
 					selectionVisualizable.setEdgeSelectedColor(eColorSFINAL);
 
+					faceVisualizable.setIsOn(fOnFINAL);
+					faceVisualizable.setLabelOn(fIDFINAL);
+					faceVisualizable.setSelectable(fSelFINAL);
+					faceVisualizable.setOpaqueColors(fOpaqueFINAL);
+					faceVisualizable.setIntensity(fTransparencyValueFINAL);
+					faceVisualizable.setFontOpenGL(fFontSizeFINAL);
+					faceVisualizable.setColor(fColorUSFINAL);
+					selectionVisualizable.setFaceSelectedColor(fColorSFINAL);
+					
 					restraintsVisualizable.setIsOn(showRestraintsFINAL);
 					springsVisualizable.setIsOn(showSpringsFINAL);
 					preDisplacementsVisualizable.setIsOn(showPreDispFINAL);
@@ -1125,6 +1494,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
 						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
+						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
 						SelectionVisualizable seleV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSelectionVisualizable();
 						RestraintsVisualizable restV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getRestraintsVisualizable();
 						SpringsVisualizable spriV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSpringsVisualizable();
@@ -1150,6 +1520,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						edgeV.setFontOpenGL(eFontSize);
 						edgeV.setColor(eColorUS);
 						seleV.setEdgeSelectedColor(eColorS);
+
+						faceV.setIsOn(fOn);
+						faceV.setLabelOn(fID);
+						faceV.setSelectable(fSel);
+						faceV.setOpaqueColors(fOpaque);
+						faceV.setIntensity(fTransparencyValue);
+						faceV.setFontOpenGL(fFontSize);
+						faceV.setColor(fColorUS);
+						seleV.setFaceSelectedColor(fColorS);
 
 						restV.setIsOn(showRestraints);
 						spriV.setIsOn(showSprings);
@@ -1183,6 +1562,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setFontOpenGL(eFontSize);
 					edgeVisualizable.setColor(eColorUS);
 					selectionVisualizable.setEdgeSelectedColor(eColorS);
+
+					faceVisualizable.setIsOn(fOn);
+					faceVisualizable.setLabelOn(fID);
+					faceVisualizable.setSelectable(fSel);
+					faceVisualizable.setOpaqueColors(fOpaque);
+					faceVisualizable.setIntensity(fTransparencyValue);
+					faceVisualizable.setFontOpenGL(fFontSize);
+					faceVisualizable.setColor(fColorUS);
+					selectionVisualizable.setFaceSelectedColor(fColorS);
 
 					restraintsVisualizable.setIsOn(showRestraints);
 					springsVisualizable.setIsOn(showSprings);
@@ -1234,6 +1622,15 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		eFontSize = edgeVisualizable.getFontOpenGL();
 		eColorUS = edgeVisualizable.getColor();
 		eColorS = selectionVisualizable.getEdgeSelectedColor();
+
+		fOn = faceVisualizable.isOn();
+		fID = faceVisualizable.isLabelOn();
+		fSel = faceVisualizable.isSelectable();
+		fOpaque = faceVisualizable.isOpaqueColors();
+		fTransparencyValue = faceVisualizable.getIntensity();
+		fFontSize = faceVisualizable.getFontOpenGL();
+		fColorUS = faceVisualizable.getColor();
+		fColorS = selectionVisualizable.getFaceSelectedColor();
 
 		showRestraints = restraintsVisualizable.isOn();
 		showSprings = springsVisualizable.isOn();
