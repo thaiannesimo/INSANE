@@ -150,135 +150,21 @@ public class FacesComposer implements Composable {
 		} // end of "if"
 	}
 
-	/**
-	 * Draws the draw set into the java opengl graphics.
-	 * @param drawable The JOGL Graphics
-	 */	
-	public void display2(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {	
-			this.facesList = dataStructure.getFacesList();
-			
-			GL gl = drawable.getGL();
-
-			glu = new GLU();
-			TessellCallBack tessCallback = new TessellCallBack(gl, glu);
-			startList = gl.glGenLists(facesList.size());
-			GLUtessellator tobj = glu.gluNewTess();
-
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1f, 1f);
-
-			for (int i = 0; i < facesList.size(); i++) {
-				Face f = facesList.get(i);
-
-//				if (controller.getSelectedFacesList().contains(f)) {
-//					fD.setSelected(true);
-//					fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//				} else {
-//					fD.setColor(faceVisualizable.getColor());
-//				}
-
-				gl.glColor3d(255, 255, 255);
-
-				LinkedList<Vertex> faceVList = this.dataStructure.getVertices(f);
-				LinkedList<double[]> coordsList = new LinkedList<double[]>();
-				for (int j = 0; j < faceVList.size(); j++) {
-					coordsList.add(faceVList.get(j).getCoords().getCoords());
-				}
-
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-				// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
-				// combineCallback);
-
-				glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
-
-				gl.glNewList(startList + i, GL.GL_COMPILE);
-				gl.glShadeModel(GL.GL_FLAT);
-
-				// start the face
-				glu.gluTessBeginPolygon(tobj, null);
-
-				// draw the outer contour
-				glu.gluTessBeginContour(tobj);
-				for (int a = 0; a < coordsList.size(); a++) {
-					glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
-				}
-				glu.gluTessEndContour(tobj);
-
-//				// the holes
-//				int counter = 0;
-//				for (int z = 0; z < holesList.size(); z++) {
-//					// verify if hole belongs to this face
-//					if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
-	//
-//						FaceDraw hD = holesList.get(z);
-//						// LinkedList<Vertex> holeVList =
-//						// dataStructure.getVerticesFace(f);
-//						LinkedList<Vertex> holeVList = hD.getVerticesList();
-//						LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
-	//
-//						if (isHoleCirc.get(f.getId())[counter]) {
-//							for (int j = (holeVList.size() - 1); j > 0; j--) {
-//								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-//							}
-//						} else {
-//							for (int j = 0; j < holeVList.size(); j++) {
-//								holeCoordsList.add(holeVList.get(j).getCoords().getCoords());
-//							}
-//						}
-	//
-//						// draw the hole
-//						glu.gluTessBeginContour(tobj);
-//						for (int w = 0; w < holeCoordsList.size(); w++) {
-//							glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
-//						}
-//						glu.gluTessEndContour(tobj);
-//						counter++;
-//					}
-//				}
-
-				// finish the face
-				glu.gluTessEndPolygon(tobj);
-				gl.glEndList();
-				glu.gluDeleteTess(tobj);
-
-				gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-				gl.glEnable(GL.GL_COLOR_MATERIAL);
-
-				float[] colorsB = new float[3];
-				if (!faceVisualizable.isOpaqueColors()) {
-					gl.glNormal3d(0, 0, 1);
-					faceVisualizable.getColor().getRGBColorComponents(colorsB);
-
-					gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
-					gl.glCallList(startList + i);
-				} else {
-
-					gl.glNormal3d(0, 0, 1);
-					faceVisualizable.getColor().getRGBColorComponents(colorsB);
-
-					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-					gl.glCallList(startList + i);
-
-				}
-
-				gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
-				gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
-				gl.glDisable(GL.GL_COLOR_MATERIAL);
-
-				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-
-				gl.glFlush();
-			}			
-		}
-	}
 
 	/** {@inheritDoc} */
-	public void display(GLAutoDrawable drawable) {
+	public void display(GLAutoDrawable dr) {
+		if (this.faceVisualizable.getRequiredTesselator()) {
+			facesDrawT(dr);			
+		} else {
+			facesDraw(dr);				
+		}
+	}	
+
+	/**
+	 * The method draws the faces.
+	 * @param drawable the jogl drawable.
+	 */
+	public void facesDrawT(GLAutoDrawable drawable) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {		
 			GL gl = drawable.getGL();
 
@@ -446,6 +332,47 @@ public class FacesComposer implements Composable {
 		}
 	}
 
+	/**
+	 * The method draws the faces.
+	 * @param drawable the jogl drawable.
+	 */
+	public void facesDraw(GLAutoDrawable drawable) {
+		if (!(this.view.getViewStateJOGL().isInAction())) {		
+			GL gl = drawable.getGL();
+			
+			gl.glEnable(GL.GL_DEPTH_TEST);
+			for (int k = 0; k < this.facesDrawList.size(); k++) {
+				FaceDraw face = ((FaceDraw) this.facesDrawList.get(k));
+				Face f = (Face) face.getRepresents();
+				
+				if (controller.getSelectedFacesList().contains(f)) {
+					face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+				} else {
+					face.setColor(faceVisualizable.getColor());
+				}
+
+				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glPolygonOffset(0.6f, 0.6f);
+				face.setIntensity(faceVisualizable.getIntensity());
+				face.setBlend(faceVisualizable.isBlend());
+				face.draw(gl);
+				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			
+				// drawing the faces labels
+				if (this.faceVisualizable.isLabelOn()) {
+					double[] center = center(f);
+					gl.glColor3i(255, 255, 255);
+					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+					gl.glEnable(GL.GL_DEPTH_TEST);
+					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+					gl.glDisable(GL.GL_DEPTH_TEST);					
+				}
+			}
+			gl.glDisable(GL.GL_DEPTH_TEST);			
+		}
+	}
+	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
@@ -848,7 +775,6 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-
 	}
 
 }

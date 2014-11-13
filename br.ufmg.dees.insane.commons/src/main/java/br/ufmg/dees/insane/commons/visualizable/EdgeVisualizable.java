@@ -356,14 +356,20 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		this.isBlend = isBlend;
 	}
 
+	/**
+	 * Return the boolean.
+	 * @return if the isMarkOn is on.
+	 */
 	public boolean isMarkOn() {
 		return isMarkOn;
 	}
 
+	/**
+	 * Set the boolean to isMarkOn.
+	 * @param isMarkOn the isMarkOn to set
+	 */
 	public void setMarkOn(boolean isMarkOn) {
 		this.isMarkOn = isMarkOn;
 	}
-
-	
 	
 }

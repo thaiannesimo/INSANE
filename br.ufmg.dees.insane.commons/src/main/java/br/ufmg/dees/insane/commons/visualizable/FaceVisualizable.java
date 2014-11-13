@@ -62,6 +62,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private HashMap<String, Color> colorBodyList = new HashMap<String, Color>();
 	private int fontOpenGL;
 	private boolean opaqueColors;
+	private boolean requiredTesselator = true;
 
 	/**
 	 * @return the colorBodyList
@@ -361,6 +362,22 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	 */
 	public void setBlend(boolean isBlend) {
 		this.isBlend = isBlend;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return if the Tesselator is required.
+	 */
+	public boolean getRequiredTesselator() {
+		return requiredTesselator;
+	}
+
+	/**
+	 * Set the boolean to requiredTesselator.
+	 * @param requiredTesselator the requiredTesselator to set
+	 */
+	public void setRequiredTesselator(boolean requiredTesselator) {
+		this.requiredTesselator = requiredTesselator;
 	}
 
 } // End Of This Class
