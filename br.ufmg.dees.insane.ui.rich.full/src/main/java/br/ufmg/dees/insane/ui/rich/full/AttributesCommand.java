@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -113,27 +112,9 @@ public class AttributesCommand implements Command {
 		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
 		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());
 
-		//Setting limits in view state of newIntFrame:
-		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
-		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-
-		// Getting the meshViewState and setting the attributes visualizables:
-		IViewJOGL meshView = ((IViewJOGL) intFrame.getView());
-		IViewJOGL attbView = ((IViewJOGL) newIntFrame.getView());
-
-		ViewStateJOGL meshViewState = meshView.getViewStateJOGL();
-		ViewStateJOGL attbViewState = attbView.getViewStateJOGL();
-
-		attbViewState.setBgcolor(meshViewState.getBgcolor());
-		attbViewState.setGridColor(meshViewState.getGridColor());
-
-		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setBackground(meshView.getDrawingAreaJOGL().getBackground());
-		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(meshView.getDrawingAreaJOGL().getGridColor());
-
 		//Completion of the creation of the Internal Interface Attributes:
 		newIntFrame.validate();
 		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel());		
-		newIntFrame.setInitialInterface();
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
 	

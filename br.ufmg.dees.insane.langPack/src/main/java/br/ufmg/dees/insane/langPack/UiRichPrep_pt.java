@@ -44,6 +44,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		// Insert key/value pairs here
 
+		{"geometry", "Geometria"},	
+		{"mesh", "Malha"},
+		{"attributes", "Atributos"},			
+		
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},

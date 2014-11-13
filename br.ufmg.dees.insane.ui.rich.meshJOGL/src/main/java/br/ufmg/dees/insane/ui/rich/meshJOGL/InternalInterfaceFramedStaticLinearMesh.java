@@ -673,6 +673,8 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
 
+		this.setTitle(bundle.getString("mesh") + ": " + this.getModelName());
+		
 		// Menu File
 		menuFile.setText(bundle.getString("uiMnuFile"));
 		itemOpen.setText(bundle.getString("uiOpen"));

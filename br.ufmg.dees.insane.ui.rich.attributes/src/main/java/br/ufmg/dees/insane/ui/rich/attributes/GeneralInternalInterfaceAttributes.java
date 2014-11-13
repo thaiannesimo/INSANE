@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Rectangle2D;
@@ -38,11 +39,13 @@ import java.util.Locale;
 import java.util.Observable;
 import java.util.ResourceBundle;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
@@ -99,7 +102,6 @@ import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
@@ -108,8 +110,8 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCaseCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.LoadCombinationsCommand;
@@ -140,6 +142,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static DecimalField dcfAngIncr = new DecimalField();
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private GeneralInternalInterfaceAttributes intFrame = this;
+	private NumberFormat numberFormat;
 
 	// private Command cmdInformation = new NotImplementedCommand(this);
 
@@ -161,7 +164,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInJOGLCommand(this);
 	private Command cmdZoomOut = new ZoomOutJOGLCommand(this);
-	private Command cmdZoomWheel = new ZoomWheelCommand(this);
+	//private Command cmdZoomWheel = new ZoomWheelCommand(this);
 	private Command cmdZoomFit = new ZoomExtentsCommandJOGL(this);
 	private Command cmdZoomAll = new ZoomAllCommand(this);
 	private Command cmdLastZoom = new LastZoomCommand(this);
@@ -492,64 +495,32 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	 * @throws Exception The txt
 	 */
 	private void init() throws Exception {
-		this.validate();
-		this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
+		setUpFormat();
 		this.setFonts();
+		this.setMaximizable(true);
+		this.setClosable(true);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		this.getContentPane().setLayout(new BorderLayout());
+
+		this.getDrawArea().setLayout(new GridLayout());
+		this.getDrawArea().setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		this.getDrawArea().add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
+		this.addInternalFrameListener(this);
+		this.setInitialInterface();
 	}
 
 	/** Sets the initial Interface. */
 	public void setInitialInterface() {
-		this.addInternalFrameListener(this);
-		// Makes the panelDraw
-		this.getDrawArea().setLayout(new BorderLayout());
+		((AttributesView) view).getDrawingAreaJOGL().repaint();
 		this.getDrawArea().removeAll();
-		this.getDrawArea().add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getDrawArea().add(((AttributesView) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		((AttributesView) view).getDrawingAreaJOGL().removeAllCommands();
+		((AttributesView) view).getDrawingAreaJOGL().setCursor();
+		((AttributesView) view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
 		this.getDrawArea().repaint();
 		this.getDrawArea().updateUI();
-
-		// Updates the DrawingArea
-		DrawingAreaJOGL da = ((IViewJOGL) this.view).getDrawingAreaJOGL();
-
-		da.setBackground(((IViewJOGL) this.view).getViewStateJOGL().getBgcolor());
-		da.setGridColor(((IViewJOGL) this.view).getViewStateJOGL().getGridColor());
-		da.removeAllCommands();
-		da.setWheelCommand(cmdZoomWheel);
-		// da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
-		da.setCursor();
-		da.setClickedCommand(null);
-
-		((AttributesController) ((IViewJOGL) this.view).getControllerJOGL()).init();
-		((AttributesController) ((IViewJOGL) this.view).getControllerJOGL()).compose();		
-		setDefault();
-		// Setting the initial limits to use at the zoom commands...
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 9.0);
-
-		double[] initialLimits = new double[6];
-
-		initialLimits[0] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
-
-		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);
-
-		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits);
-
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
-
-		double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
-		double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
-		double d;
-		if (w > h) {
-			d = w;
-		} else {
-			d = h;
-		}
-
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 100.0);
+		this.repaint();
 
 		// Setting visible the defaut load combination
 		if (!((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {
@@ -582,7 +553,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	 * @param model The Model to be set.
 	 */
 	public void setModel(HalfEdgeDataStructure model) {
-
+		
 		for (int i = 0; i < model.getVerticesList().size(); i++) {
 			model.getVerticesList().get(i).setId((i + 1) + "");
 		}
@@ -639,7 +610,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		((AttributesView) this.view).getControllerJOGL().fit();
 		((AttributesView) this.view).getControllerJOGL().compose();
 		((AttributesView) this.view).getDrawingAreaJOGL().display();
-
+		
+		setDefault();
 	}
 
 	/**
@@ -685,8 +657,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	public void update(Observable arg0, Object arg1) {
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
 		// this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
-
+		//this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
 	}
 
 	/**
@@ -806,6 +777,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
 
+		this.setTitle(bundle.getString("attributes") + ": " + this.getModelName());	
+		
 		// Menu File
 		menuFile.setText(bundle.getString("uiMnuFile"));
 		itemOpen.setText(bundle.getString("uiOpen"));
@@ -2424,4 +2397,11 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		this.stepLabels = stepLabels;
 	}
 
+	/**
+	 * Sets the number formater.
+	 */
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(0);
+	}
 } // end of this class

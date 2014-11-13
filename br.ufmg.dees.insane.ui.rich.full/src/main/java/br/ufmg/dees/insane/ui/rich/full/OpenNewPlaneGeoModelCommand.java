@@ -38,7 +38,6 @@ import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -48,7 +47,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 //import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;			
 import br.ufmg.dees.insane.ui.rich.geoJOGL.PlaneInternalInterfaceGeo;
-
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
@@ -178,7 +176,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 						((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
 						// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
 						// .getViewState());
-						intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
+						//intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 						frame.addInternalFrame(intFrame);
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
@@ -218,7 +216,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 
 					stream.writeObject(geofile);
 					serialStream.flush();
-					parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
+					//parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
 					stream.close();
 				} catch (Exception exc) {
 					Toolkit.getDefaultToolkit().beep();
