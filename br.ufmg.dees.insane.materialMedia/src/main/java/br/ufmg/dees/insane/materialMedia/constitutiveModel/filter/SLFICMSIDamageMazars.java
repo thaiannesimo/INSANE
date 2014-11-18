@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -138,7 +138,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
+		if (cv.containsKey(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE)) {
 			this.nonLocalModel(el, am, mat, cv, previous);
 		} else {
 			this.localModel(el, am, mat, cv, previous);
@@ -209,7 +209,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		double curTDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSIDamageMazars.SDAMAGE);
 
-		double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
+		double k0 = mat.getMaterialValues(Damageable.KAPPA_0);
 		double kcur = (Double) cv.get(SLFICMSIDamageMazars.KAPPA);
 		double kprev = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
 
@@ -219,12 +219,12 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			curSDAMAGE = ((MazarsMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((MazarsMaterial) mat).getInelasticModulus(curEQVStrain);
+			curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((MazarsMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((MazarsMaterial) mat).getInelasticModulus(curEQVStrain);
+			curSDAMAGE = ((Damageable) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((Damageable) mat).getInelasticModulus(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -268,7 +268,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, evP);
 
 		previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
+		double k0 =  mat.getMaterialValues(Damageable.KAPPA_0);
 		previous.put(SLFICMSIDamageMazars.KAPPA, k0);
 
 		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
@@ -315,7 +315,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 	 * @return vector
 	 */
 	@SuppressWarnings("unchecked")
-	public IVector computeNonLocalVariables2(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<Object> values = new ArrayList<Object>();
 		ArrayList<Object> weights = new ArrayList<Object>();
@@ -324,7 +324,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 			Degeneration dg = degenerations.get(i);
 			points.add(i, dg.getRepresentation().getCartesianCoords());
 
-			IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE);
+			IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE);
 			IMatrix aux = am.getActiveInternalVariablesTensor(v);
 			aux.trim(2, 2);
 			IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(aux);
@@ -382,7 +382,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 	 * @return vector
 	 */
 	@SuppressWarnings("unchecked")
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector computeNonLocalVariables2(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<Object> values = new ArrayList<Object>();
 		ArrayList<Object> weights = new ArrayList<Object>();
@@ -390,7 +390,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = degenerations.get(i);
 			points.add(i, dg.getRepresentation().getCartesianCoords());
-			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE));
+			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
 			values.add(i, nlv);
 			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
 			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);

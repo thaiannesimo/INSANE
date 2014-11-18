@@ -54,6 +54,7 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#updateNonLocalVariables()
 	 */
 	public void updateNonLocalVariables() {
+		//atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();

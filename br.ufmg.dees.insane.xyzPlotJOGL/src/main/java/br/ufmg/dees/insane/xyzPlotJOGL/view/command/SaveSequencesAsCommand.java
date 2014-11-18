@@ -72,7 +72,7 @@ public class SaveSequencesAsCommand implements Command {
 	public void execute() {
 		this.parent = ((InternalInterfaceXYZPlotJOGL) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
 		if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
-			if ((this.parent).getModel() != null) {
+			if (this.parent.getPlotModel() != null) {
 				validFile = false;
 				while (!validFile) {
 					fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewStateJOGL().getPath()));

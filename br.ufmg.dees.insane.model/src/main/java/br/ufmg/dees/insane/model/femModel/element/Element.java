@@ -753,7 +753,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		while (it.hasNext()) {
 			Degeneration dgn = it.next();
 			IVector intVar = this.getPointInternalVariables(dgn);
-			dgn.getRepresentation().setConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE, intVar);
+			dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE, intVar);
 		}
 	}
 

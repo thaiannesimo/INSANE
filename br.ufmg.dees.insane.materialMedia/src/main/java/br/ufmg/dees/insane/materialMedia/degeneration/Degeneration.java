@@ -74,7 +74,7 @@ public abstract class Degeneration implements Serializable {
 
 	public static final String J = "J";
 
-	public static final String NON_LOCAL_VARIABLE = "NON_LOCAL_VARIABLE";
+	public static final String STRAINS_FOR_NON_LOCAL_VARIABLE = "STRAINS_FOR_NON_LOCAL_VARIABLE";
 
 	/* The keys for mesh free data */
 

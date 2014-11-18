@@ -283,7 +283,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector e;
-		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
+		if (cv.containsKey(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE)) {
 			e = computeNonLocalVariables(el, am, mat, cv, previous);
 		} else {
 			e = el;
@@ -398,7 +398,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP São Carlos)
+			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP Sï¿½o Carlos)
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -413,7 +413,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP São Carlos)
+			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP Sï¿½o Carlos)
 		}
 
 		cv.put(SLFICMMazars.LOADING_FUNCTION, f);
@@ -511,7 +511,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = degenerations.get(i);
 			points.add(i, dg.getRepresentation().getCartesianCoords());
-			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE));
+			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
 			values.add(i, nlv);
 			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
 			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
