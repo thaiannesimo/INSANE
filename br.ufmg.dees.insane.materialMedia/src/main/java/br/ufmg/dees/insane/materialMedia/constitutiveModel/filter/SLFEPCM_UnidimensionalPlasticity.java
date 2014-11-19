@@ -163,26 +163,45 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 */
 	protected double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
-		Tensor h = this.getHardeningSofteningPotential(cpm, mat, cv);
+		//Tensor h = this.getHardeningSofteningPotential(cpm, mat, cv); h.getElement(0, 0)
 		Tensor sig = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
 		double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
+		//double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
-		double phi = sig.getValue(1) - (sy + alpha * h.getElement(0, 0));
+		double phi = sig.getValue(1) - (sy);//+ alpha * h.getElement(0, 0));
 		return phi;
 	}
 
+	/**
+	 * @param e vector
+	 * @return tensor
+	 */
+	private Tensor getActiveInternalVariablesTensor(IVector e) {
+		Tensor strains = new Tensor(1);
+		strains.setElement(0, 0, e.getElement(0));
+		//strains.setElement(0, 1, e.getElement(1));
+		//strains.setElement(0, 2, e.getElement(2));
+		strains.setElement(1, 0, e.getElement(1));
+		strains.setElement(2, 0, e.getElement(2));
+		return strains;
+	}
+	
 	/**
 	 * {@inheritDoc}
 	 * @throws Exception
 	 */
 	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
-		Tensor strainTensor = new Tensor(1);
+		/*Tensor strainTensor = new Tensor(1);
 		for (int i = 0; i < e.getSize(); i++) {
 			strainTensor.setElement(i, 0, e.getElement(i));
 		}
 		//strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
-		cv.put(SLFEPCM_UnidimensionalPlasticity.STRAINS, e);
+		cv.put(SLFEPCM_UnidimensionalPlasticity.STRAINS, e);*/
+		cv.put(SLFOCMSpaceFrameFilter.STRAINS, e);
+		IVector strains = e;
+		Tensor strainTensor = getActiveInternalVariablesTensor(strains);
+		
 
 		// double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
 		//double plasticStrains = ((Tensor) previous.get(PLASTIC_STRAIN)).getValue();
@@ -192,7 +211,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		double elasticModulus = mat.getMaterialValues(VonMises.ELASTICITY);
 		double stress = elasticModulus * elasticStrains;
 		Tensor stressTensor = new Tensor(1);
-		stressTensor.setValue(1,stress);
+		stressTensor.setValue(1, stress);
 
 		cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, stressTensor);
 
@@ -203,11 +222,16 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		} else {
 			double alpha = strainTensor.getValue() - ((mat.getMaterialValues(VonMises.YIELDING)) / elasticModulus);
 			cv.put(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN, alpha);
+			double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
+			double secantModulus = (alpha * hsModulus + (mat.getMaterialValues(VonMises.YIELDING))) / strainTensor.getValue();
+			mat.setMaterialValues(VonMises.ELASTICITY, secantModulus);
 			elasticStrains = strainTensor.getValue() - alpha;
-			stress = elasticModulus * elasticStrains;
-			Tensor aux = new Tensor(1);
-			aux.setValue(stress);
-			cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, aux);
+			//stress = secantModulus * elasticStrains;
+			stress = secantModulus * strainTensor.getValue();
+			Tensor s = new Tensor(1);
+			s.setValue(1, stress);
+			cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, s);
+			mat.setMaterialValues(VonMises.YIELDING,stress);
 			
 		}
 
@@ -271,12 +295,12 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 4;
+		return 6;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 4;
+		return 6;
 	}
 
 	/*
@@ -306,6 +330,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(SLFEPCM_UnidimensionalPlasticity.STRAINS, cv.get(SLFEPCM_UnidimensionalPlasticity.STRAINS));
 		previous.put(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN, cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
+	//	previous.put(SLFEPCM_UnidimensionalPlasticity.LOADING_FUNCTION, cv.get(SLFEPCM_UnidimensionalPlasticity.LOADING_FUNCTION));
 	}
 
 	@Override

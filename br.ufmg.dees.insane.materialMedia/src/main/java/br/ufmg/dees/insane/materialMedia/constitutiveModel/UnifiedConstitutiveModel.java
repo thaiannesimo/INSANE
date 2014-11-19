@@ -230,6 +230,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
 			stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
+			cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, stress);
 		} else {
 			this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 			IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
