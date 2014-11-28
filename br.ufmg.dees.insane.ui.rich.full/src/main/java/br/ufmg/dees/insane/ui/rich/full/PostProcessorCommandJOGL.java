@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadXMLFileDialog;
 
 /**
@@ -68,14 +69,8 @@ public class PostProcessorCommandJOGL implements Command {
 	 */
 	public void execute() {
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
-		// Creating the parser to set the model
-		// FemModel femModel = (FemModel) ((StepModel)
-		// frame.getStepModel()).getModel();
-		//Solution solution = null;
 		
-		Solution solution = frame.getActiveInternalFrame().getCombinable().getSolution();
-		
-//		int q = frame.getActiveInternalFrame().getCombinable().getLoadCombinations().size(); //EM ANÁLISE!
+		Solution solution = ((InternalInterfaceAttributes) frame.getActiveInternalFrame()).getSolution();
 		
 		String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
 		String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();

@@ -153,14 +153,24 @@ public class RestraintsComposer implements Composable {
 
 				// Restraint RX
 				if (rrx) {
-					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					Draw draw;					
+					if (((String) this.view.getControllerJOGL().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
+						draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);	
+					} else {
+						draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RY
 				if (rry) {
-					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					Draw draw;
+					if (((String) this.view.getControllerJOGL().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
+						draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);						
+					} else {
+						draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);						
+					}
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}

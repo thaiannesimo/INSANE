@@ -596,6 +596,174 @@ public abstract class NodalLoadDraw extends Draw {
 	}
 
 	/**
+	 * Inner class RXPlate.
+	 */
+	public static class RXPlate extends NodalLoadDraw {
+
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RXPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+			this.setColor(Color.BLUE);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+
+			double delta = 3 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+
+			if (isBlend()) {
+				gl.glEnable(GL.GL_BLEND);
+				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+				gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+			} else {
+				gl.glEnable(GL.GL_DEPTH_TEST);
+			}
+
+			gl.glLineWidth(0.5f);
+			gl.glBegin(GL.GL_LINES);
+
+			if (isBlend()) {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+			} else {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor3f(colors[0], colors[1], colors[2]);
+			}
+
+			// Draw Arrow
+			if (this.getOrientation() < 0.0) {
+
+				double x1 = this.getVo().getX();
+				double y1 = this.getVo().getY();
+				double z1 = this.getVo().getZ();
+				gl.glVertex3d(x1, y1, z1);
+
+				double x2 = this.getVo().getX();
+				double y2 = this.getVo().getY() + 2 * delta;
+				double z2 = this.getVo().getZ();
+				gl.glVertex3d(x2, y2, z2);
+
+				double x3 = this.getVo().getX() - delta / 10;
+				double y3 = this.getVo().getY() + 5 * delta / 3;
+				double z3 = this.getVo().getZ();
+				gl.glVertex3d(x3, y3, z3);
+
+				double x4 = this.getVo().getX();
+				double y4 = this.getVo().getY() + 2 * delta;
+				double z4 = this.getVo().getZ();
+				gl.glVertex3d(x4, y4, z4);
+
+				double x5 = this.getVo().getX() + delta / 10;
+				double y5 = this.getVo().getY() + 5 * delta / 3;
+				double z5 = this.getVo().getZ();
+				gl.glVertex3d(x5, y5, z5);
+
+				double x6 = this.getVo().getX();
+				double y6 = this.getVo().getY() + 2 * delta;
+				double z6 = this.getVo().getZ();
+				gl.glVertex3d(x6, y6, z6);
+
+				double x7 = this.getVo().getX() - delta / 10;
+				double y7 = this.getVo().getY() + 4 * delta / 3;
+				double z7 = this.getVo().getZ();
+				gl.glVertex3d(x7, y7, z7);
+
+				double x8 = this.getVo().getX();
+				double y8 = this.getVo().getY() + 5 * delta / 3;
+				double z8 = this.getVo().getZ();
+				gl.glVertex3d(x8, y8, z8);
+
+				double x9 = this.getVo().getX() + delta / 10;
+				double y9 = this.getVo().getY() + 4 * delta / 3;
+				double z9 = this.getVo().getZ();
+				gl.glVertex3d(x9, y9, z9);
+
+				double x10 = this.getVo().getX();
+				double y10 = this.getVo().getY() + 5 * delta / 3;
+				double z10 = this.getVo().getZ();
+				gl.glVertex3d(x10, y10, z10);
+
+				gl.glEnd();
+
+			} else {
+
+				double x1 = this.getVo().getX();
+				double y1 = this.getVo().getY();
+				double z1 = this.getVo().getZ();
+				gl.glVertex3d(x1, y1, z1);
+
+				double x2 = this.getVo().getX();
+				double y2 = this.getVo().getY() - 2 * delta;
+				double z2 = this.getVo().getZ();
+				gl.glVertex3d(x2, y2, z2);
+
+				double x3 = this.getVo().getX() - delta / 10;
+				double y3 = this.getVo().getY() - 5 * delta / 3;
+				double z3 = this.getVo().getZ();
+				gl.glVertex3d(x3, y3, z3);
+
+				double x4 = this.getVo().getX();
+				double y4 = this.getVo().getY() - 2 * delta;
+				double z4 = this.getVo().getZ();
+				gl.glVertex3d(x4, y4, z4);
+
+				double x5 = this.getVo().getX() + delta / 10;
+				double y5 = this.getVo().getY() - 5 * delta / 3;
+				double z5 = this.getVo().getZ();
+				gl.glVertex3d(x5, y5, z5);
+
+				double x6 = this.getVo().getX();
+				double y6 = this.getVo().getY() - 2 * delta;
+				double z6 = this.getVo().getZ();
+				gl.glVertex3d(x6, y6, z6);
+
+				double x7 = this.getVo().getX() - delta / 10;
+				double y7 = this.getVo().getY() - 4 * delta / 3;
+				double z7 = this.getVo().getZ();
+				gl.glVertex3d(x7, y7, z7);
+
+				double x8 = this.getVo().getX();
+				double y8 = this.getVo().getY() - 5 * delta / 3;
+				double z8 = this.getVo().getZ();
+				gl.glVertex3d(x8, y8, z8);
+
+				double x9 = this.getVo().getX() + delta / 10;
+				double y9 = this.getVo().getY() - 4 * delta / 3;
+				double z9 = this.getVo().getZ();
+				gl.glVertex3d(x9, y9, z9);
+
+				double x10 = this.getVo().getX();
+				double y10 = this.getVo().getY() - 5 * delta / 3;
+				double z10 = this.getVo().getZ();
+				gl.glVertex3d(x10, y10, z10);
+
+				gl.glEnd();
+
+			}
+			gl.glLineWidth(1.0f);
+
+			if (isBlend()) {
+				gl.glDisable(GL.GL_BLEND);
+			} else {
+				gl.glDisable(GL.GL_DEPTH_TEST);
+
+				gl.glDisable(GL.GL_LINE_STIPPLE);
+
+			}
+		}
+	}
+	
+	/**
 	 * Inner class RY.
 	 */
 	public static class RY extends NodalLoadDraw {
@@ -763,6 +931,175 @@ public abstract class NodalLoadDraw extends Draw {
 		}
 	}
 
+	/**
+	 * Inner class RYPlate.
+	 */
+	public static class RYPlate extends NodalLoadDraw {
+
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RYPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+			this.setColor(Color.RED);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+
+			double delta = 3 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+
+			if (isBlend()) {
+				gl.glEnable(GL.GL_BLEND);
+				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+				gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+			} else {
+				gl.glEnable(GL.GL_DEPTH_TEST);
+			}
+
+			gl.glLineWidth(0.5f);
+			gl.glBegin(GL.GL_LINES);
+
+			if (isBlend()) {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+			} else {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor3f(colors[0], colors[1], colors[2]);
+			}
+
+			if (this.getOrientation() > 0.0) {
+
+				// Draw Arrow
+				double x1 = this.getVo().getX();
+				double y1 = this.getVo().getY();
+				double z1 = this.getVo().getZ();
+				gl.glVertex3d(x1, y1, z1);
+
+				double x2 = this.getVo().getX() + 2 * delta;
+				double y2 = this.getVo().getY();
+				double z2 = this.getVo().getZ();
+				gl.glVertex3d(x2, y2, z2);
+
+				double x3 = this.getVo().getX() + 5 * delta / 3;
+				double y3 = this.getVo().getY() + delta / 10;
+				double z3 = this.getVo().getZ();
+				gl.glVertex3d(x3, y3, z3);
+
+				double x4 = this.getVo().getX() + 2 * delta;
+				double y4 = this.getVo().getY();
+				double z4 = this.getVo().getZ();
+				gl.glVertex3d(x4, y4, z4);
+
+				double x5 = this.getVo().getX() + 5 * delta / 3;
+				double y5 = this.getVo().getY() - delta / 10;
+				double z5 = this.getVo().getZ();
+				gl.glVertex3d(x5, y5, z5);
+
+				double x6 = this.getVo().getX() + 2 * delta;
+				double y6 = this.getVo().getY();
+				double z6 = this.getVo().getZ();
+				gl.glVertex3d(x6, y6, z6);
+
+				double x7 = this.getVo().getX() + 4 * delta / 3;
+				double y7 = this.getVo().getY() + delta / 10;
+				double z7 = this.getVo().getZ();
+				gl.glVertex3d(x7, y7, z7);
+
+				double x8 = this.getVo().getX() + 5 * delta / 3;
+				double y8 = this.getVo().getY();
+				double z8 = this.getVo().getZ();
+				gl.glVertex3d(x8, y8, z8);
+
+				double x9 = this.getVo().getX() + 4 * delta / 3;
+				double y9 = this.getVo().getY() - delta / 10;
+				double z9 = this.getVo().getZ();
+				gl.glVertex3d(x9, y9, z9);
+
+				double x10 = this.getVo().getX() + 5 * delta / 3;
+				double y10 = this.getVo().getY();
+				double z10 = this.getVo().getZ();
+				gl.glVertex3d(x10, y10, z10);
+
+				gl.glEnd();
+
+			} else {
+
+				double x1 = this.getVo().getX();
+				double y1 = this.getVo().getY();
+				double z1 = this.getVo().getZ();
+				gl.glVertex3d(x1, y1, z1);
+
+				double x2 = this.getVo().getX() - 2 * delta;
+				double y2 = this.getVo().getY();
+				double z2 = this.getVo().getZ();
+				gl.glVertex3d(x2, y2, z2);
+
+				double x3 = this.getVo().getX() - 5 * delta / 3;
+				double y3 = this.getVo().getY() + delta / 10;
+				double z3 = this.getVo().getZ();
+				gl.glVertex3d(x3, y3, z3);
+
+				double x4 = this.getVo().getX() - 2 * delta;
+				double y4 = this.getVo().getY();
+				double z4 = this.getVo().getZ();
+				gl.glVertex3d(x4, y4, z4);
+
+				double x5 = this.getVo().getX() - 5 * delta / 3;
+				double y5 = this.getVo().getY() - delta / 10;
+				double z5 = this.getVo().getZ();
+				gl.glVertex3d(x5, y5, z5);
+
+				double x6 = this.getVo().getX() - 2 * delta;
+				double y6 = this.getVo().getY();
+				double z6 = this.getVo().getZ();
+				gl.glVertex3d(x6, y6, z6);
+
+				double x7 = this.getVo().getX() - 4 * delta / 3;
+				double y7 = this.getVo().getY() + delta / 10;
+				double z7 = this.getVo().getZ();
+				gl.glVertex3d(x7, y7, z7);
+
+				double x8 = this.getVo().getX() - 5 * delta / 3;
+				double y8 = this.getVo().getY();
+				double z8 = this.getVo().getZ();
+				gl.glVertex3d(x8, y8, z8);
+
+				double x9 = this.getVo().getX() - 4 * delta / 3;
+				double y9 = this.getVo().getY() - delta / 10;
+				double z9 = this.getVo().getZ();
+				gl.glVertex3d(x9, y9, z9);
+
+				double x10 = this.getVo().getX() - 5 * delta / 3;
+				double y10 = this.getVo().getY();
+				double z10 = this.getVo().getZ();
+				gl.glVertex3d(x10, y10, z10);
+
+				gl.glEnd();
+
+			}
+			gl.glLineWidth(1.0f);
+
+			if (isBlend()) {
+				gl.glDisable(GL.GL_BLEND);
+			} else {
+				gl.glDisable(GL.GL_DEPTH_TEST);
+
+				gl.glDisable(GL.GL_LINE_STIPPLE);
+			}
+
+		}
+
+	}
+	
 	/**
 	 * Inner class RZ.
 	 */

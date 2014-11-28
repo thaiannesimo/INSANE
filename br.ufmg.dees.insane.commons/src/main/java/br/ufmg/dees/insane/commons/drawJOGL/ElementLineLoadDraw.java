@@ -245,6 +245,53 @@ public abstract class ElementLineLoadDraw extends Draw {
 	}
 
 	/**
+	 * Inner class RXPlate.
+	 */
+	public static class RXPlate extends ElementLineLoadDraw {
+
+		/**
+		 * The constructor of this class.
+		 * @param list list
+		 * @param vLocal local
+		 * @param view v
+		 * @param represents r
+		 * @param m matrix
+		 * @param scaleFactor sf
+		 * @param valueA a
+		 * @param valueB b
+		 * @param lenght l.
+		 */
+		public RXPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+			this.setList(list);
+			this.setView(view);
+			this.setRepresents(represents);
+			this.setM(m);
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);
+			this.setListLocal(vLocal);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			for (int i = 0; i < this.getList().size(); i++) {
+				LoadDraw draw = new LoadDraw.RXPlate(this.getList().get(i), this.getView(), null, this.getM());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+
+				draw.draw(gl);
+			}
+		}
+	}
+	
+	/**
 	 * Inner class RY.
 	 */
 	public static class RY extends ElementLineLoadDraw {
@@ -291,6 +338,54 @@ public abstract class ElementLineLoadDraw extends Draw {
 		}
 	}
 
+	/**
+	 * Inner class RYPlate.
+	 */
+	public static class RYPlate extends ElementLineLoadDraw {
+
+		/**
+		 * The constructor of this class.
+		 * @param list list
+		 * @param vLocal local
+		 * @param view v
+		 * @param represents r
+		 * @param m matrix
+		 * @param scaleFactor sf
+		 * @param valueA a
+		 * @param valueB b
+		 * @param lenght l.
+		 */
+		public RYPlate(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+			this.setList(list);
+			this.setView(view);
+			this.setRepresents(represents);
+			this.setM(m);
+			this.setScaleFactor(scaleFactor);
+			this.setValueA(valueA);
+			this.setValueB(valueB);
+			this.setLenght(lenght);
+			this.setListLocal(vLocal);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			for (int i = 0; i < this.getList().size(); i++) {
+				LoadDraw draw = new LoadDraw.RYPlate(this.getList().get(i), this.getView(), null, this.getM());
+				double heigth = this.getHeightInDrawUnits(this.getListLocal().get(i));
+				draw.setDelta(Math.abs(heigth));
+				if (heigth >= 0.0) {
+					draw.setOrientation(1);
+				} else {
+					draw.setOrientation(-1);
+				}
+
+				draw.draw(gl);
+			}
+		}
+
+	}
+	
 	/**
 	 * Inner class RZ.
 	 */

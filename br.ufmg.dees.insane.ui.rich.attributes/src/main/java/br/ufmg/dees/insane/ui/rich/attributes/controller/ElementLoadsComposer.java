@@ -290,7 +290,12 @@ public class ElementLoadsComposer implements Composable {
 
 											// Restraint RX
 											if (rrx != 0.0) {
-												LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
+												LoadDraw draw;
+												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+													draw = new LoadDraw.RXPlate(vo, view, null, rot);
+												} else {
+													draw = new LoadDraw.RX(vo, view, null, rot);
+												}
 												draw.setRepresents(edges);
 
 												if (rrx > 0) {
@@ -307,7 +312,12 @@ public class ElementLoadsComposer implements Composable {
 
 											// Restraint RY
 											if (rry != 0.0) {
-												LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
+												LoadDraw draw;
+												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+													draw = new LoadDraw.RYPlate(vo, view, null, rot);
+												} else {
+													draw = new LoadDraw.RY(vo, view, null, rot);
+												}
 												draw.setRepresents(edges);
 
 												if (rry > 0) {
@@ -472,7 +482,12 @@ public class ElementLoadsComposer implements Composable {
 
 											// Restraint RX
 											if (rrxa != 0.0 || rrxb != 0.0) {
-												ElementLineLoadDraw draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
+												ElementLineLoadDraw draw;
+												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+													draw = new ElementLineLoadDraw.RXPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
+												} else {
+													draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
+												}
 
 												if (rrxa > 0) {
 													draw.setOrientation(1);
@@ -488,7 +503,12 @@ public class ElementLoadsComposer implements Composable {
 
 											// Restraint RY
 											if (rrya != 0.0 || rryb != 0.0) {
-												ElementLineLoadDraw draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
+												ElementLineLoadDraw draw;
+												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+													draw = new ElementLineLoadDraw.RYPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
+												} else {
+													draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
+												}
 
 												if (rrya > 0) {
 													draw.setOrientation(1);
@@ -728,7 +748,12 @@ public class ElementLoadsComposer implements Composable {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 													
-														LoadDraw draw = new LoadDraw.RX(vo, view, null, rot);
+														LoadDraw draw;
+														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+															draw = new LoadDraw.RXPlate(vo, view, null, rot);
+														} else {
+															draw = new LoadDraw.RX(vo, view, null, rot);
+														}
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
 
@@ -752,7 +777,12 @@ public class ElementLoadsComposer implements Composable {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 														
-														LoadDraw draw = new LoadDraw.RY(vo, view, null, rot);
+														LoadDraw draw;
+														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+															draw = new LoadDraw.RYPlate(vo, view, null, rot);
+														} else {
+															draw = new LoadDraw.RY(vo, view, null, rot);
+														}
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
 

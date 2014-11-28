@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.commons.command.SelectClearCommand;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
 import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
@@ -137,7 +138,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private Command				cmdModelsAndViews;		//= new MeshModelListCommand(this);
 
 	// View Commands
-	private Command				cmdPan;					//= new SetMoveMouseCommand(this);
+	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
 	private Command				cmdZoom					= new ZoomCommand(this);
 	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
 	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
@@ -954,7 +955,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
 		itemPan.addActionListener(this);
-		itemPan.setEnabled(false);
+		itemPan.setEnabled(true);
 
 		menuView.add(itemWindow);
 		itemWindow.removeListeners();
@@ -1422,7 +1423,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
-		btnPan.setEnabled(false);
+		btnPan.setEnabled(true);
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
@@ -1501,7 +1502,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(dcfAngIncr);
+		//viewToolBar.add(dcfAngIncr);
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(this);
 		dcfAngIncr.setEditable(false);

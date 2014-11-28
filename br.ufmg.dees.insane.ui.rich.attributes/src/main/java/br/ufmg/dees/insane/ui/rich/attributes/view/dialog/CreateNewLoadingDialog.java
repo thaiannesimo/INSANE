@@ -132,6 +132,10 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					function.setLabel("Function-" + function.getAmplitude());	//REVISÃO: "Function-" + function.getAmplitude()
 
 					loadCase.setScalarFunction(function);
+					
+					if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+						loadCase.setIsIncremental(true);
+					}
 
 					combinable.getLoadCases().add(loadCase);
 

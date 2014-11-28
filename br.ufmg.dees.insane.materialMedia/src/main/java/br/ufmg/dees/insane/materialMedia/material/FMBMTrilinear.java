@@ -60,7 +60,7 @@ public class FMBMTrilinear extends FractureMechanicsBasedMaterials implements Se
 	 */
 	public FMBMTrilinear(double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs) {
 		this.setLabel("FMBMTrilinear");
-		this.setMaterialValues(new HashMap<String, Double>(8, 1));
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);

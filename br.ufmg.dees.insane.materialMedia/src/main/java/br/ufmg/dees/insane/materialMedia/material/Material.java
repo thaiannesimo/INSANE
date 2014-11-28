@@ -301,13 +301,22 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parâmetros default do aço: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatação térmica = 1.2e-5 1/Cº; densidade específica = 7850.0 kg/m³  
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros default do aco: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/Cº; densidade especifica = 7850.0 kg/m³  
 		imats.add(new LinearElasticOrthotropic());
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());
 		imats.add(new PolarLinearElasticIsotropic());
 		imats.add(new PolarVonMises());
 		imats.add(new VonMises());
+		imats.add(new FMBMBilinear(0, 0, 0, 0, 0)); 												// double e0, double ni, double e2, double fc, double ft
+		imats.add(new FMBMBilinearCarreira(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double et, double kt
+		imats.add(new FMBMBilinearIngraffea(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double h, double gf
+		imats.add(new FMBMCarreira(0, 0, 0, 0, 0, 0, 0, 0)); 										// double e0, double ni, double fc, double ec, double kc, double ft, double et, double kt
+		imats.add(new FMBMCarreiraBilinear(0, 0, 0, 0, 0, 0, 0, 0)); 								// double e0, double e2, double fc, double ec, double ft, double et, double ni, double shearfactor
+		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); 	// double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
+		imats.add(new FMBMShearMaterial(0, 0, 0));													// double d0II, double tu, double gfs
+		imats.add(new FMBMStandardTrilinear(0, 0, 0, 0, 0, 0, 0, 0));								//double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double sp2
+		imats.add(new FMBMTrilinear(0, 0, 0, 0, 0, 0, 0, 0));										//double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs
 		return imats;
 	}
 
@@ -428,6 +437,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (FMBMStandardTrilinear.class.getSimpleName().equals(mat)) {
 			material = new FMBMStandardTrilinear();
 		}
+		if (FMBMShearMaterial.class.getSimpleName().equals(mat)) {
+			material = new FMBMShearMaterial();
+		}
 		if (ExponentialDamage.class.getSimpleName().equals(mat)) {
 			material = new ExponentialDamage();
 		}
@@ -490,4 +502,160 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		return material;
 	}
+
+	/**
+	 * Get the name of instance of the material.
+	 * 
+	 * @param mat The material whose instance is required.
+	 *            
+	 * @return The name of instance of the material
+	 */
+	public static String getNameOfInstance(Material mat) {
+		if (mat instanceof LinearElasticIsotropic) {
+			return LinearElasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof PolarLinearElasticIsotropic) {
+			return PolarLinearElasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof StretchPolarLinearElasticIsotropic) {
+			return StretchPolarLinearElasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof LinearElasticOrthotropic) {
+			return LinearElasticOrthotropic.class.getSimpleName();
+		}
+		if (mat instanceof LinearPlasticIsotropic) {
+			return LinearPlasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof BilinearPlasticIsotropic) {
+			return BilinearPlasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteNB1) {
+			return ConcreteNB1.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteEC2) {
+			return ConcreteEC2.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteCarreira) {
+			return ConcreteCarreira.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteIzzudin2002) {
+			return ConcreteIzzudin2002.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteSun1993) {
+			return ConcreteSun1993.class.getSimpleName();
+		}
+		if (mat instanceof VonMises) {
+			return VonMises.class.getSimpleName();
+		}
+		if (mat instanceof PolarVonMises) {
+			return PolarVonMises.class.getSimpleName();
+		}
+		if (mat instanceof Ozbolt) {
+			return Ozbolt.class.getSimpleName();
+		}
+		if (mat instanceof Leukart) {
+			return Leukart.class.getSimpleName();
+		}
+		if (mat instanceof LeukartRammMaterial) {
+			return LeukartRammMaterial.class.getSimpleName();
+		}
+		if (mat instanceof StretchPolarMicroplaneDamage) {
+			return StretchPolarMicroplaneDamage.class.getSimpleName();
+		}
+		if (mat instanceof PolarMicroplaneDamage) {
+			return PolarMicroplaneDamage.class.getSimpleName();
+		}
+		if (mat instanceof FMBMBilinear) {
+			return FMBMBilinear.class.getSimpleName();
+		}
+		if (mat instanceof FMBMCarreiraIngraffea) {
+			return FMBMCarreiraIngraffea.class.getSimpleName();
+		}
+		if (mat instanceof FMBMCarreira) {
+			return FMBMCarreira.class.getSimpleName();
+		}
+		if (mat instanceof FMBMCarreiraBilinear) {
+			return FMBMCarreiraBilinear.class.getSimpleName();
+		}
+		if (mat instanceof FMBMBilinearIngraffea) {
+			return FMBMBilinearIngraffea.class.getSimpleName();
+		}
+		if (mat instanceof FMBMBilinearCarreira) {
+			return FMBMBilinearCarreira.class.getSimpleName();
+		}
+		if (mat instanceof StretchPolarLinearElasticIsotropic) {
+			return StretchPolarLinearElasticIsotropic.class.getSimpleName();
+		}
+		if (mat instanceof FMBMTrilinear) {
+			return FMBMTrilinear.class.getSimpleName();
+		}
+		if (mat instanceof FMBMStandardTrilinear) {
+			return FMBMStandardTrilinear.class.getSimpleName();
+		}
+		if (mat instanceof FMBMShearMaterial) {
+			return FMBMShearMaterial.class.getSimpleName();
+		}
+		if (mat instanceof ExponentialDamage) {
+			return ExponentialDamage.class.getSimpleName();
+		}
+		if (mat instanceof ExponentialSoftening) {
+			return ExponentialSoftening.class.getSimpleName();
+		}
+		if (mat instanceof ThermoForceMaterial) {
+			return ThermoForceMaterial.class.getSimpleName();
+		}
+		if (mat instanceof PseudoRankineDamage) {
+			return PseudoRankineDamage.class.getSimpleName();
+		}
+		if (mat instanceof MazarsDamage) {
+			return MazarsDamage.class.getSimpleName();
+		}
+		if (mat instanceof SimoJuMaterial) {
+			return SimoJuMaterial.class.getSimpleName();
+		}
+		if (mat instanceof LemaitreMaterial) {
+			return LemaitreMaterial.class.getSimpleName();
+		}
+		if (mat instanceof IFIMaterial) {
+			return IFIMaterial.class.getSimpleName();
+		}
+		if (mat instanceof JuMaterial) {
+			return JuMaterial.class.getSimpleName();
+		}
+		if (mat instanceof MazarsMaterial) {
+			return MazarsMaterial.class.getSimpleName();
+		}
+		if (mat instanceof MazarsLemaitreMaterial) {
+			return MazarsLemaitreMaterial.class.getSimpleName();
+		}
+		if (mat instanceof DeVreeMaterial) {
+			return DeVreeMaterial.class.getSimpleName();
+		}
+		if (mat instanceof LemaitreChabocheMaterial) {
+			return LemaitreChabocheMaterial.class.getSimpleName();
+		}
+		if (mat instanceof BidissipativeMaterial) {
+			return BidissipativeMaterial.class.getSimpleName();
+		}
+		if (mat instanceof VolumetricMaterial) {
+			return VolumetricMaterial.class.getSimpleName();
+		}
+		if (mat instanceof VolumetricDeviatoricMaterial) {
+			return VolumetricDeviatoricMaterial.class.getSimpleName();
+		}
+		if (mat instanceof ConcreteCohesiveCrack) {
+			return ConcreteCohesiveCrack.class.getSimpleName();
+		}
+		if (mat instanceof ThermalMaterial) {
+			return ThermalMaterial.class.getSimpleName();
+		}
+		if (mat instanceof BondMaterial) {
+			return BondMaterial.class.getSimpleName();
+		}
+		if (mat instanceof MomentCurvatureMaterial) {
+			return MomentCurvatureMaterial.class.getSimpleName();
+		}
+		return null;	
+	}
+
 }

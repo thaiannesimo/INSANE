@@ -60,6 +60,7 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
@@ -111,12 +112,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 355));
+		this.setDimensionComponent(this, new Dimension(w, 400));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
-		this.validate();
-		
+		this.validate();	
 	}
 
 	/** Initializes the components of the dialog. */
@@ -135,15 +135,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
 
-
-
 	/** 
 	 * Return the tab Restraints.
 	 * @return sectionPanel
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 220));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 265));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -151,17 +149,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		return sectionPanel;
 	}
 
-
-
 	/**
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 220);
+		Dimension dimMaterialPanel = new Dimension(200, 265);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 160);
-		Dimension dimScrollPanel = new Dimension(180, 125);
+		Dimension dimPanelList = new Dimension(200, 205);
+		Dimension dimScrollPanel = new Dimension(180, 170);
 
 		// ---------------------------------------------------------------------
 
@@ -178,7 +174,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			cmbMatMedia.addItem(idMaterialList.get(i));
 		}
 		cmbMatMedia.setPreferredSize(dimComboBox);
-		cmbMatMedia.setSelectedIndex(0);
 
 		panel1.add(cmbMatMedia);
 
@@ -208,6 +203,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 					ArrayList<String> matList = materialsList;
 					String mat = matList.get(matIndex);
+					setMaterialMediaToShow(mat);
 					updateMatPropertiesPanel(mat);
 				}
 			}
@@ -222,6 +218,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		panel2.add(scrollPanel);
 
 		// ----------------------------------------------------------------------
+		
+		setMaterialMediaToShow(materialsList.get(listPanel.getSelectedIndex()));
+		
+		// ----------------------------------------------------------------------
 
 		JPanel materialPanel = new JPanel();
 		materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
@@ -233,13 +233,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		return materialPanel;
 	}
 
-
-
 	/**
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 220);
+		Dimension dimPanelC2 = new Dimension(290, 265);
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
@@ -269,13 +267,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		for (int i = 0; i < keys.size(); i++) {
 			table.setComponentValue(i, matValues.get(keys.get(i)));
 		}
-		
-		propertiesPanel.add(table);
 
 		return propertiesPanel;
 	}
-
-
 
 	/**
 	 * @return panelButtons
@@ -349,8 +343,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			materialNames[i] = materialsList.get(i);
 		}
 
-		return materialNames;
-		
+		return materialNames;		
 	}
 
 	/** 
@@ -369,7 +362,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				keys.add(st);
 			}
 			Collections.sort(keys);
-
+			
+			table.updateLeftList(keys);
 			
 			for (int i = 0; i < keys.size(); i++) {
 				table.setComponentValue(i, matValues.get(keys.get(i)));
@@ -409,9 +403,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
-
+			cmbMatMedia.setEnabled(false);
+			listPanel.setEnabled(false);
 		}
-
 	}	
 
 	/**
@@ -454,11 +448,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 					listPanel.setListData(this.updatesMaterialNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
-				}
-			
+				}			
 			}
 		}
-
 	}	
 
 	/** 
@@ -475,8 +467,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
+			cmbMatMedia.setEnabled(false);
+			listPanel.setEnabled(false);
 		}
-
 	}
 
 	/** 
@@ -516,6 +509,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
 			btnModify.setEnabled(true);
+			cmbMatMedia.setEnabled(true);
+			listPanel.setEnabled(true);
 
 			this.setVisible(true);
 		} else if (e.getSource() == btnAdd) {
@@ -529,8 +524,17 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			this.dispose();
 		}
 	}
-			
-
 	
-	
+	/** 
+	 * Sets a material media to show. 
+	 * @param mat The material
+	 */			
+	private void setMaterialMediaToShow(String mat) {
+		for (int i = 0; i < cmbMatMedia.getItemCount(); i++) {
+			if (cmbMatMedia.getItemAt(i).equals(Material.getNameOfInstance(combinable.getMaterialsMap().get(mat)))) {
+				cmbMatMedia.setSelectedIndex(i);
+				i = cmbMatMedia.getItemCount();
+			}
+		}
+	}
 }

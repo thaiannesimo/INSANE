@@ -34,6 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.drawJOGL.Draw;
 import br.ufmg.dees.insane.commons.drawJOGL.RestraintsDraw;
@@ -156,14 +157,24 @@ public class RestraintsComposer implements Composable {
 
 				// Restraint RX
 				if (rrx) {
-					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					Draw draw;					
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);						
+					} else {
+						draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);						
+					}
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}
 
 				// Restraint RY
 				if (rry) {
-					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					Draw draw;					
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);						
+					} else {
+						draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);						
+					}
 					draw.setRepresents(vertex);
 					restraintsDraw.add(draw);
 				}

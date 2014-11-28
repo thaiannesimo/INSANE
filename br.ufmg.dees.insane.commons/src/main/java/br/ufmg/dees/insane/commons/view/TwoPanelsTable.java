@@ -115,7 +115,11 @@ public class TwoPanelsTable extends Container {
 
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel3.setLayout(null);
+        if (compType == COMPONENT_JCHECKBOX) {
+            jPanel3.setLayout(null);       	
+        } else if (compType == COMPONENT_JTEXTFIELD) {
+            jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));        	
+        }
 
         for (int i = 0; i < listL.size(); i++) {
         	jPanel2.add(listL.get(i));
@@ -173,6 +177,7 @@ public class TwoPanelsTable extends Container {
 			comp.setMaximumSize(dimComp);
 			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 			comp.setHorizontalAlignment(SwingConstants.CENTER);
+			comp.setEditable(false);
 			leftComp.add(comp);
 		}
     	
@@ -271,18 +276,83 @@ public class TwoPanelsTable extends Container {
      * @param leftList the new leftList
      */
     public void updateLeftList(ArrayList<String> leftList) {
-    	list = new ArrayList<String>();
-    	list = leftList;
+    	list = leftList;	
     	
-    	listL = new ArrayList<JComponent>();
-    	listR = new ArrayList<JComponent>();
+    	// the left side list
+    	ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
     	
-   // 	this.makeLists();
+    	JTextField headerL = new JTextField(leftHeader);
+    	headerL.setHorizontalAlignment(SwingConstants.CENTER);
+    	headerL.setBackground(headerColor);
+    	headerL.setForeground(Color.BLACK);
+    	headerL.setSize(dimHeader);
+    	headerL.setMinimumSize(dimHeader);
+    	headerL.setMaximumSize(dimHeader);
+    	headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
+    	headerL.setEditable(false);
+    	leftComp.add(headerL);
     	
-    	for (int i = 1; i < listL.size(); i++) {
-    		((JTextField) listL.get(i)).setText(list.get(i - 1));
-    		((JTextField) listL.get(i)).repaint();
+    	for (int i = 0; i < list.size(); i++) {
+			JTextField comp = new JTextField();
+			comp.setText(list.get(i));
+			comp.setFont(new Font("Arial", Font.PLAIN, 13));
+			comp.setSize(dimComp);
+			comp.setMinimumSize(dimComp);
+			comp.setMaximumSize(dimComp);
+			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+			comp.setHorizontalAlignment(SwingConstants.CENTER);
+			comp.setEditable(false);
+			leftComp.add(comp);
 		}
+    	
+    	this.listL = leftComp;
+    	
+    	// the right side list
+    	ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
+    	
+    	JTextField headerR = new JTextField(rightHeader);
+    	headerR.setHorizontalAlignment(SwingConstants.CENTER);
+    	headerR.setBackground(headerColor);
+    	headerR.setForeground(Color.BLACK);
+    	headerR.setSize(dimHeader);
+    	headerR.setMinimumSize(dimHeader);
+    	headerR.setMaximumSize(dimHeader);
+    	headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
+    	headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
+    	headerR.setEditable(false);
+    	rightComp.add(headerR);
+   		
+    	if (compType == COMPONENT_JCHECKBOX) {
+    		for (int i = 0; i < list.size(); i++) {
+				JCheckBox comp = new JCheckBox();
+				comp.setSize(dimComp);
+				comp.setMinimumSize(dimComp);
+				comp.setMaximumSize(dimComp);
+				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+				((JCheckBox) comp).setBorderPainted(true);
+				comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
+				rightComp.add(comp);
+			}
+    	} else if (compType == COMPONENT_JTEXTFIELD) {
+    		for (int i = 0; i < list.size(); i++) {
+				JTextField comp = new JTextField();
+				comp.setSize(dimComp);
+				comp.setMinimumSize(dimComp);
+				comp.setMaximumSize(dimComp);
+				comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
+				comp.setBounds(0, 31 + i * 25, dimComp.width, dimComp.height);
+				rightComp.add(comp);
+			}
+    	}
+    	
+    	this.listR = rightComp;   	
+    	
+    	this.setColors(Color.BLACK, Color.GREEN);
+    	
+    	jPanel1.removeAll();
+    	jPanel2.removeAll();
+    	jPanel3.removeAll();
     	
     	this.enable();
     }

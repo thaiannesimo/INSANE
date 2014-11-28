@@ -121,7 +121,11 @@ public class ThreePanelsTableLLR extends Container {
         jPanel3.setLayout(new BoxLayout(jPanel3, BoxLayout.PAGE_AXIS));
         
         jPanel4.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.PAGE_AXIS));
+        if (compType == COMPONENT_JCHECKBOX) {
+            jPanel4.setLayout(null);      	
+        }  else if (compType == COMPONENT_JTEXTFIELD) {
+            jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.PAGE_AXIS));       	
+        }
 
         for (int i = 0; i < listL1.size(); i++) {
         	jPanel2.add(listL1.get(i));
@@ -178,6 +182,7 @@ public class ThreePanelsTableLLR extends Container {
 			comp.setMaximumSize(dimComp);
 			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 			comp.setHorizontalAlignment(SwingConstants.CENTER);
+			comp.setEditable(false);
 			leftComp1.add(comp);
 		}
     	
@@ -206,6 +211,7 @@ public class ThreePanelsTableLLR extends Container {
 			comp.setMaximumSize(dimComp);
 			comp.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, foreground));
 			comp.setHorizontalAlignment(SwingConstants.CENTER);
+			comp.setEditable(false);
 			leftComp2.add(comp);
 		}
     	

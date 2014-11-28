@@ -34,6 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.drawJOGL.Draw;
 import br.ufmg.dees.insane.commons.drawJOGL.NodalLoadDraw;
@@ -185,7 +186,12 @@ public class NodalLoadsComposer implements Composable {
 					nodalLoadsDraw.add(draw);
 				}
 				if (nLMx) {
-					Draw draw = new NodalLoadDraw.RX(vertices.getCoords(), this.view, vertices);
+					Draw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new NodalLoadDraw.RXPlate(vertices.getCoords(), this.view, vertices);
+					} else {
+						draw = new NodalLoadDraw.RX(vertices.getCoords(), this.view, vertices);
+					}
 					draw.setRepresents(vertices);
 					if (((Double) vertices.getValue("Force-Rx")) > 0) {
 						draw.setOrientation(1);
@@ -195,7 +201,12 @@ public class NodalLoadsComposer implements Composable {
 					nodalLoadsDraw.add(draw);
 				}
 				if (nLMy) {
-					Draw draw = new NodalLoadDraw.RY(vertices.getCoords(), this.view, vertices);
+					Draw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new NodalLoadDraw.RYPlate(vertices.getCoords(), this.view, vertices);
+					} else {
+						draw = new NodalLoadDraw.RY(vertices.getCoords(), this.view, vertices);
+					}
 					draw.setRepresents(vertices);
 					if (((Double) vertices.getValue("Force-Ry")) > 0) {
 						draw.setOrientation(1);

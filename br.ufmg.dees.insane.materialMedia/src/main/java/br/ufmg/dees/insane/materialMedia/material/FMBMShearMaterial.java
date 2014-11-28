@@ -42,7 +42,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 	 * and its shear factor to 1.
 	 */
 	public FMBMShearMaterial() {
-		this.setLabel("ShearMaterial");
+		this.setLabel("FMBMShearMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 	}
 
@@ -53,8 +53,8 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 	 * @param gfs gfs
 	 */
 	public FMBMShearMaterial(double d0II, double tu, double gfs) {
-		this.setLabel("ShearMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setLabel("FMBMShearMaterial");
+		this.setMaterialValues(new HashMap<String, Double>(3));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, d0II);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.T_U, tu);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, gfs);

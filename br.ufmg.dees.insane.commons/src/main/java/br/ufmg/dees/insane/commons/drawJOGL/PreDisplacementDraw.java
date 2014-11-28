@@ -65,7 +65,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -165,7 +165,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -265,7 +265,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -365,7 +365,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -465,7 +465,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -565,7 +565,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -664,7 +664,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -743,7 +743,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -800,11 +800,11 @@ public abstract class PreDisplacementDraw extends Draw {
 		}
 
 	}
-
+	
 	/**
-	 * Inner class RY.
+	 * Inner class RXPlate.
 	 */
-	public static class RYN extends PreDisplacementDraw {
+	public static class RXPlateP extends PreDisplacementDraw {
 
 		/**
 		 * Constructor.
@@ -812,7 +812,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXPlateP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -821,7 +821,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -839,7 +839,7 @@ public abstract class PreDisplacementDraw extends Draw {
 			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 10.0, p3.getY(), p3.getZ() + delta / 5.0);
 			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
 
-			Color color = new Color(1.0f, 0.25f, 0.25f);
+			Color color = new Color(0.25f, 0.25f, 1.0f);
 			float[] colors = new float[3];
 			color.getRGBColorComponents(colors);
 
@@ -880,6 +880,85 @@ public abstract class PreDisplacementDraw extends Draw {
 	}
 	
 	/**
+	 * Inner class RXPlate.
+	 */
+	public static class RXPlateN extends PreDisplacementDraw {
+
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RXPlateN(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+		
+			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
+				double x = 1.0 * delta * Math.cos(i);
+				double z = 1.0 * delta * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX() + x, this.getVo().getY(), this.getVo().getZ() - z);
+				plist.add(p);
+			}
+						
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() + 1.5 * delta, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() + 1.5 * delta * Math.cos(Math.PI / 4.0), this.getVo().getY() , this.getVo().getZ() - 1.5 * delta * Math.sin(Math.PI / 4.0));
+
+			IPoint3d p3 = plist.get(plist.size() - 1);
+			IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY() , p3.getZ() + delta / 5.0);
+			IPoint3d p5 = new IPoint3d(p3.getX() + delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
+						
+			Color color = new Color(0.25f, 0.25f, 1.0f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+			
+			gl.glLineWidth(2.0f);
+			
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			//angular arrow
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			gl.glLineWidth(1.0f);
+			
+		}
+
+	}
+	
+	/**
 	 * Inner class RY.
 	 */
 	public static class RYP extends PreDisplacementDraw {
@@ -899,7 +978,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -957,7 +1036,242 @@ public abstract class PreDisplacementDraw extends Draw {
 		}
 
 	}
+	
+	/**
+	 * Inner class RY.
+	 */
+	public static class RYN extends PreDisplacementDraw {
 
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RYN(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+
+			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
+				double x = 1.0 * delta * Math.cos(i);
+				double z = 1.0 * delta * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX() - x, this.getVo().getY(), this.getVo().getZ() - z);
+				plist.add(p);
+			}
+
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - 1.5 * delta, this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - 1.5 * delta * Math.cos(Math.PI / 4.0), this.getVo().getY(), this.getVo().getZ() - 1.5 * delta * Math.sin(Math.PI / 4.0));
+
+			IPoint3d p3 = plist.get(plist.size() - 1);
+			IPoint3d p4 = new IPoint3d(p3.getX() - delta / 10.0, p3.getY(), p3.getZ() + delta / 5.0);
+			IPoint3d p5 = new IPoint3d(p3.getX() - delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
+
+			Color color = new Color(1.0f, 0.25f, 0.25f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(2.0f);
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			//angular arrow
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			gl.glLineWidth(1.0f);
+		}
+
+	}
+
+	/**
+	 * Inner class RX.
+	 */
+	public static class RYPlateP extends PreDisplacementDraw {
+
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RYPlateP(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+
+			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
+				double z = -1.0 * delta * Math.cos(i);
+				double y = 1.0 * delta * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + y, this.getVo().getZ() + z);
+				plist.add(p);
+			}
+
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 1.5 * delta);
+			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 1.5 * delta * Math.sin(Math.PI / 4.0), this.getVo().getZ() - 1.5 * delta * Math.cos(Math.PI / 4.0));
+
+			IPoint3d p3 = plist.get(plist.size() - 1);
+			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 5.0, p3.getZ()  - delta / 10.0);
+			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 10.0, p3.getZ() - delta / 5.0);
+
+			Color color = new Color(1.0f, 0.25f, 0.25f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+			
+			gl.glLineWidth(2.0f);
+			
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			//angular arrow
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			gl.glLineWidth(1.0f);
+			
+		}
+
+	}
+	
+	/**
+	 * Inner class RX.
+	 */
+	public static class RYPlateN extends PreDisplacementDraw {
+
+		/**
+		 * Constructor.
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RYPlateN(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
+
+			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
+				double z = 1.0 * delta * Math.cos(i);
+				double y = 1.0 * delta * Math.sin(i);
+				IPoint3d p = new IPoint3d(this.getVo().getX(), this.getVo().getY() + y, this.getVo().getZ() + z);
+				plist.add(p);
+			}
+
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() + 1.5 * delta);
+			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + 1.5 * delta * Math.sin(Math.PI / 4.0), this.getVo().getZ() + 1.5 * delta * Math.cos(Math.PI / 4.0));
+
+			IPoint3d p3 = plist.get(plist.size() - 1);
+			IPoint3d p4 = new IPoint3d(p3.getX(), p3.getY() - delta / 5.0, p3.getZ() + delta / 10.0);
+			IPoint3d p5 = new IPoint3d(p3.getX(), p3.getY() - delta / 10.0, p3.getZ() + delta / 5.0);
+
+			Color color = new Color(1.0f, 0.25f, 0.25f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(2.0f);
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			
+			//angular arrow
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < plist.size(); i++) {
+				gl.glVertex3d(plist.get(i).getX(), plist.get(i).getY(), plist.get(i).getZ());
+			}
+						
+			gl.glEnd();
+			gl.glFlush();
+			
+			gl.glBegin(GL.GL_LINE_STRIP);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
+			gl.glEnd();
+			gl.glFlush();
+			gl.glLineWidth(1.0f);	
+		}
+
+	}
+	
 	/**
 	 * Inner class RZ.
 	 */
@@ -978,7 +1292,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1057,7 +1371,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL gl) {
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {

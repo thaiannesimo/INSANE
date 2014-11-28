@@ -630,8 +630,8 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				}
 			}
 			
-			enStart.setNodeValues(ElementNode.LIBERATIONS, releasesI);
-			enEnd.setNodeValues(ElementNode.LIBERATIONS, releasesF);
+			enStart.getElementNodeValues().put(ElementNode.LIBERATIONS, releasesI);
+			enEnd.getElementNodeValues().put(ElementNode.LIBERATIONS, releasesF);
 			
 			enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
 			enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
@@ -787,11 +787,12 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 * Verifies if everything is ok with the model information. 
 	 * a) Element without section
 	 * b) Section without material
-	 * c) Section with null inertia
-	 * d) Section without alpha (if there is a temperature change)
-	 * e) Section without height (if there is a temperature change)
-	 * f) Load combination without load cases
-	 * g) No load combinations 
+	 * c) Section with null area
+	 * d) Section with null inertia
+	 * e) Section without alpha (if there is a temperature change)
+	 * f) Section without height (if there is a temperature change)
+	 * g) No load combinations
+	 * h) Load combination without load cases
 	 * @param dataStructure the Half Edge Data Structure to verify
 	 * @return message The error message.
 	 */
@@ -803,6 +804,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		int e = 0;
 		int f = 0;
 		int g = 0;
+		int h = 0;
 
 		ArrayList<String> edgesWithTemp = new ArrayList<String>();
 
@@ -829,47 +831,47 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 					b++;
 				}
 				
-				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof Beam) {
+				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof PlaneTruss || this.getAnalysisModel() instanceof SpaceFrame  || this.getAnalysisModel() instanceof SpaceTruss) {
+					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.AREA) == 0.0) {
+							c++;
+						}
+					}
+				}				
+				
+				if (this.getAnalysisModel() instanceof PlaneFrame || this.getAnalysisModel() instanceof Beam) {
 					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
 						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
+							d++;
 						}
 					}
-				} else if (this.getAnalysisModel() instanceof SpaceFrame || this.getAnalysisModel() instanceof SpaceTruss) {
-					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
-								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
-						}
-					}
-					
-//				} else if (this.getAnalysisModel() instanceof Grid) {
-//					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-//						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
-//								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0) {
-//							c++;
-//						}
-//					}
-//				}		
 				} else if (this.getAnalysisModel() instanceof Grid) {
 					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
 						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
 								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
-							c++;
+							d++;
+						}
+					}						
+				} else if (this.getAnalysisModel() instanceof SpaceFrame) {
+					if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+						if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_X) == 0.0
+								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Y) == 0.0
+								|| ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.INERTIA_Z) == 0.0) {
+							d++;
 						}
 					}
 				}
+				
 				if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial() != null) {
 					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
 							&& (edgesWithTemp.contains(edge.getId()))) {
-						d++;
+						e++;
 					}					
 				}
 				if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
 					if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
 							&& (edgesWithTemp.contains(edge.getId()))) {
-						e++;
+						f++;
 					}
 				}
 			}
@@ -880,7 +882,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		} else {
 			for (int i = 0; i < super.getLoadCombinations().size(); i++) {
 				if (super.getLoadCombinations().get(i).getLoadCasesList().size() == 0) {
-					f++;
+					h++;
 				}
 			}
 		}
@@ -900,31 +902,37 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		}
 		
 		if (c == 1) {
-			msg += "There is a cross section with a null inertia.\n";
+			msg += "There is a cross section with a null area.\n";			
 		} else if (c > 1) {
-			msg += "There are cross sections with null inertia.\n";
+			msg += "There are cross sections with null area.\n";	
 		}
 		
 		if (d == 1) {
-			msg += "The thermal coefficient for a material is null (and it is necessary).\n";
+			msg += "There is a cross section with a null inertia.\n";
 		} else if (d > 1) {
-			msg += "The thermal coefficients for some materials are null (and they are necessary).\n";
+			msg += "There are cross sections with null inertia.\n";
 		}
 		
 		if (e == 1) {
-			msg += "The height of a cross section is null (and it is necessary).\n";
+			msg += "The thermal coefficient for a material is null (and it is necessary).\n";
 		} else if (e > 1) {
-			msg += "The heights of some cross sections are null (and they are necessary).\n";
+			msg += "The thermal coefficients for some materials are null (and they are necessary).\n";
 		}
 		
 		if (f == 1) {
-			msg += "There is a load combination without load cases.\n";
+			msg += "The height of a cross section is null (and it is necessary).\n";
 		} else if (f > 1) {
-			msg += "There are load combinations without load cases.\n";
+			msg += "The heights of some cross sections are null (and they are necessary).\n";
 		}
-		
+	
 		if (g != 0) {
 			msg += "There are no load combinations to analyse.\n";
+		}
+		
+		if (h == 1) {
+			msg += "There is a load combination without load cases.\n";
+		} else if (h > 1) {
+			msg += "There are load combinations without load cases.\n";
 		}
 		
 		return msg;

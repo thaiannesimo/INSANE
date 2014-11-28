@@ -455,18 +455,10 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 				ElementNode elementNode = new ElementNode();
 				elementNode.setNode(model.getNode(halfEdge.getVertex().getId()));
 				
-				BooleanPointValues releases = new BooleanPointValues();
-				releases.setPoint(halfEdge.getVertex().getCoords());
-				
 				DoublePointValues preDisplacements = new DoublePointValues();
 				preDisplacements.setPoint(halfEdge.getVertex().getCoords());
 				
 				for (int k = 0; k < dOFLabels.size(); k++) {
-					try {
-						releases.addPointValue(false);
-					} catch (NullPointerException e) {
-						releases.addPointValue(false);
-					}
 					
 					try {
 						preDisplacements.addPointValue((Double) halfEdge.getVertex().getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
@@ -474,8 +466,6 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 						preDisplacements.addPointValue(0.0);
 					}
 				}
-				
-				elementNode.setNodeValues(ElementNode.LIBERATIONS, releases);
 				
 				elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
 
@@ -777,10 +767,9 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 * a) Element without section
 	 * b) Section without material
 	 * c) Section with null thickness
-	 * d) Section without alpha (if there is a temperature change)
-	 * e) Section without height (if there is a temperature change)
-	 * f) Load combination without load cases
-	 * g) No load combinations 
+	 * d) No load combinations 
+	 * e) Load combination without load cases
+	 * f) There is an element that is not triangular or quadrilateral
 	 * @param dataStructure the Half Edge Data Structure to verify
 	 * @return message The error message.
 	 */
@@ -788,24 +777,9 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		int a = 0;
 		int b = 0;
 		int c = 0;
-		int d = 0;
+		int d = 0;		
 		int e = 0;
 		int f = 0;
-		int g = 0;
-		int h = 0;
-
-		ArrayList<String> edgesWithTemp = new ArrayList<String>();
-
-		for (int i = 0; i < this.getLoadings().size(); i++) {
-			Loading l = this.getLoadings().get(i);
-			ArrayList<String> list = new ArrayList<String>();
-			list.addAll(l.getTemperature().keySet());
-			for (int j = 0; j < list.size(); j++) {
-				if ((l.getTemperature().get(list.get(j)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(j)).getDoublePointValue(1) != 0.0) || (l.getTemperature().get(list.get(j)).getDoublePointValue(2) != 0.0)) {
-					edgesWithTemp.add(list.get(j));
-				}
-			}
-		}
 		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 			Face face = dataStructure.getFacesList().get(i);
@@ -821,45 +795,28 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 						c++;
 					}				
 				}
-				for (int j = 0; j < face.getLoopList().size(); j++) {
-					for (int k = 0; k < face.getLoopList().get(j).getHalfEdgeList().size(); k++) {
-						Edge edge = face.getLoopList().get(j).getHalfEdgeList().get(k).getEdge();
-						if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() != null) {
-							if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getMaterialValues(Material.THERMAL_COEFF) == 0.0
-									&& (edgesWithTemp.contains(edge.getId()))) {
-								d++;
-							}							
-						}
-						if ((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-							if (((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.HEIGHT) == 0.0
-									&& (edgesWithTemp.contains(edge.getId()))) {
-								e++;
-							}
-						}							
-					}
-				}
 			}
 		}
 		
 		if (super.getLoadCombinations().size() == 0) {
-			g++;
+			d++;
 		} else {
 			for (int i = 0; i < super.getLoadCombinations().size(); i++) {
 				if (super.getLoadCombinations().get(i).getLoadCasesList().size() == 0) {
-					f++;
+					e++;
 				}
 			}
 		}
 		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 			if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3 || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
-				h++;
+				f++;
 			}	
 		}
 		
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
-				h++;
+				f++;
 			}
 		}
 		
@@ -883,31 +840,19 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 			msg += "There are cross sections with null thickness.\n";
 		}
 		
-		if (d == 1) {
-			msg += "The thermal coefficient for a material is null (and it is necessary).\n";
-		} else if (d > 1) {
-			msg += "The thermal coefficients for some materials are null (and they are necessary).\n";
-		}
-		
-		if (e == 1) {
-			msg += "The height of a cross section is null (and it is necessary).\n";
-		} else if (e > 1) {
-			msg += "The heights of some cross sections are null (and they are necessary).\n";
-		}
-		
-		if (f == 1) {
-			msg += "There is a load combination without load cases.\n";
-		} else if (f > 1) {
-			msg += "There are load combinations without load cases.\n";
-		}
-		
-		if (g != 0) {
+		if (d != 0) {
 			msg += "There are no load combinations to analyse.\n";
 		}
 		
-		if (h == 1) {
+		if (e == 1) {
+			msg += "There is a load combination without load cases.\n";
+		} else if (e > 1) {
+			msg += "There are load combinations without load cases.\n";
+		}
+		
+		if (f == 1) {
 			msg += "There is an element that is not triangular or quadrilateral.\n";
-		} else if (h > 1) {
+		} else if (f > 1) {
 			msg += "There are elements that are not triangular or quadrilateral.\n";			
 		}
 		

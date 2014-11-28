@@ -34,6 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.drawJOGL.SpringDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -169,14 +170,24 @@ public class SpringsComposer implements Composable {
 
 				// SPRING RX
 				if (rrx != 0.0) {
-					SpringDraw draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
+					SpringDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new SpringDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+					} else {
+						draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					springsDraw.add(draw);
 				}
 
 				// SPRING RY
 				if (rry != 0.0) {
-					SpringDraw draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
+					SpringDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new SpringDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+					} else {
+						draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					springsDraw.add(draw);
 				}

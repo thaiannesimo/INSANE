@@ -1672,7 +1672,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(dcfAngIncr);
+		//viewToolBar.add(dcfAngIncr);
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

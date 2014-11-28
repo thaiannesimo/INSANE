@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
@@ -152,7 +153,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
-		if (a instanceof UnifiedConstitutiveModel) {
+		if (a instanceof UnifiedConstitutiveModel && !(a instanceof UCMMultipleLoadingFunction)) {
 			return true;
 		}
 		return false;

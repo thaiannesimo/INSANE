@@ -58,7 +58,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 	 */
 	public FMBMCarreiraBilinear(double e0, double e2, double fc, double ec, double ft, double et, double ni, double shearfactor) {
 		this.setLabel("FMBMCarreiraBilinear");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);

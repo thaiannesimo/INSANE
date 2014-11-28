@@ -60,6 +60,7 @@ public abstract class Combinable implements Serializable {
 	private AnalysisModel analysisModel;
 	private ProblemDriver problemDriver;
 	private ConstitutiveModel constitutiveModel;
+	private String complementOfConstModel;
 	private Shape shape;
 
 	private HashMap<String, Material> materialsMap;
@@ -311,6 +312,15 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
+	 * The method gets all complement types of constitutive model available for the Combinable.
+	 * @return a list of all complement types of constitutive model
+	 */
+	public String[] getComplementConstModelTypes() {
+		String[] types = new String[0];
+		return types;
+	}
+	
+	/**
 	 * The method gets the specified Analysis Model.
 	 * @param s the name of the Analysis Model to get
 	 * @return the AnalysisModel
@@ -339,6 +349,8 @@ public abstract class Combinable implements Serializable {
 			return new PlateStaticLinearAnalysis();		
 		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
+		} else if (s.equals("Plane Static Physically Non-Linear Analysis-Smeared Cracking")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis();
 		} else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -362,6 +374,8 @@ public abstract class Combinable implements Serializable {
 			return new PlateStaticLinearAnalysis(analysisModelLabel);		
 		} else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis-Smeared Cracking")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -392,7 +406,8 @@ public abstract class Combinable implements Serializable {
 	public static ArrayList<String> getInstanciablesPlane() {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Plane Static Linear Analysis");
-		s.add("Plate Static Linear Analysis");		
+		s.add("Plate Static Linear Analysis");	
+		s.add("Plane Static Physically Non-Linear Analysis-Smeared Cracking");
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}
@@ -809,5 +824,18 @@ public abstract class Combinable implements Serializable {
 	 * @return the label of this class.
 	 */
 	public abstract String getLabel();
-	
+
+	/**
+	 * @return the complementOfConstModel
+	 */
+	public String getComplementOfConstModel() {
+		return complementOfConstModel;
+	}
+
+	/**
+	 * @param complementOfConstModel the complementOfConstModel to set
+	 */
+	public void setComplementOfConstModel(String complementOfConstModel) {
+		this.complementOfConstModel = complementOfConstModel;
+	}	
 }

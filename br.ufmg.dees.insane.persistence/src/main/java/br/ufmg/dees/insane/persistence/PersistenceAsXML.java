@@ -9360,7 +9360,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					// Creating element "Liberations"
 					if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
 						existsElementNodeValues = true;
-						OMElement elmLiberations = fac.createOMElement("Liberations", null);
+						OMElement elmLiberations = fac.createOMElement("Liberations", "http://www.dees.ufmg.br", null);
 						elmLiberations.addAttribute("node", "" + en.getLabel(), null);
 						PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
 						for (int i = 0; i < pv.getSize(); i++) {

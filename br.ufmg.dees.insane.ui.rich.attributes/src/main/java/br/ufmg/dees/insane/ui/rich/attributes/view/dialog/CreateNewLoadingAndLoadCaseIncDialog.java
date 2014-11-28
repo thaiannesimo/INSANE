@@ -176,6 +176,10 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 					function.setLabel("Function-" + function.getAmplitude());	//REVISÃO: "Function-" + function.getAmplitude()
 					
 					loadCase.setScalarFunction(function);
+								
+					if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+						loadCase.setIsIncremental(true);
+					}
 					
 					try {
 						combinable.getLoadCases().add(loadCase);

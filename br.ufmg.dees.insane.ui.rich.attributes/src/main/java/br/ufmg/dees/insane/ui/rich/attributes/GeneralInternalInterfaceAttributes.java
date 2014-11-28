@@ -107,6 +107,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseComplementOfConstitutiveModelCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
@@ -235,6 +236,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdChooseLoadingsToShow = new VisibleLoadCombinationCommand(this);
 	private Command cmdListElements = new ListElementsCommand(this);
 
+	private Command cmdChooseCompConstModel = new ChooseComplementOfConstitutiveModelCommand(this);
+	
 	private Command cmdCheckData = new VerifyDataConsistenceCommand(this);
 	//private Command cmdExportFemModel = new ExportXMLCommand(intFrame);
 
@@ -336,6 +339,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu itemListData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu itemCheckData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdMenu itemExportFEM = new CmdMenu();
+	private static CmdMenu itemSetCompConstModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 
 	// Menu Node
 	private static JMenu menuNode = new JMenu();
@@ -451,6 +455,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static JToolBar modelToolBar = new JToolBar();
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
+	private static CmdButton btnSetCompConstModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar onOffToolBar = new JToolBar();
@@ -819,6 +824,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
+		itemSetCompConstModel.setText(bundle.getString("uiMesh_SetAttributes"));
+		btnSetCompConstModel.setToolTipText(bundle.getString("uiMesh_SetAttributes"));	
 
 		// Menu Element
 		menuElement.setText(bundle.getString("uiFem_Element"));
@@ -1382,6 +1389,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemListData.setCommand(cmdListElements);
 		itemListData.addActionListener(this);
 
+		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
+			menuModel.addSeparator();
+
+			menuModel.add(itemSetCompConstModel);
+			itemSetCompConstModel.removeListeners();
+			itemSetCompConstModel.setCommand(cmdChooseCompConstModel);
+			itemSetCompConstModel.addActionListener(this);			
+		}
+		
 		menuModel.addSeparator();
 
 		menuModel.add(itemCheckData);
@@ -1575,6 +1591,16 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		modelToolBar.removeAll();
 		modelToolBar.setFloatable(true);
 
+		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
+			modelToolBar.add(btnSetCompConstModel);
+			setDimensionButtons(btnSetCompConstModel);
+			btnSetCompConstModel.removeListeners();
+			btnSetCompConstModel.setCommand(cmdChooseCompConstModel);
+			btnSetCompConstModel.addActionListener(this);
+			
+			modelToolBar.addSeparator();
+		}
+		
 		modelToolBar.add(btnCheckData);
 		setDimensionButtons(btnCheckData);
 		btnCheckData.removeListeners();

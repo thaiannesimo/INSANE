@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing Concrete with Ingrafea tension law and Bilinear compression law.
+ * A class representing Concrete with Ingraffea tension law and Bilinear compression law.
  * @author Samuel Silva Penna  
  * @since 12/06/2008
  */
@@ -41,7 +41,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 	 * Constructs a Concrete bilinear Material in compression and Ingraffea material in tension.
 	 */
 	public FMBMBilinearIngraffea() {
-		this.setLabel("FMBMBilinearIngrafea");
+		this.setLabel("FMBMBilinearIngraffea");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 	}
 
@@ -56,8 +56,8 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 	 * @param gf gf
 	 */
 	public FMBMBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf) {
-		this.setLabel("FMBMBilinearIngrafea");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setLabel("FMBMBilinearIngraffea");
+		this.setMaterialValues(new HashMap<String, Double>(7));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
@@ -84,7 +84,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 		double k = (h * ft) / gf;
 		double x = 0.0;
 
-		//Ingrafea
+		//Ingraffea
 		if (e11 > 0.0) {
 			
 			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
@@ -141,7 +141,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 		double k = (h * ft) / gf;
 		double x = 0;
 
-		//tension law Ingrafea
+		//tension law Ingraffea
 		if (e11 > 0.0) {
 			if (e11 < ft / e0) {
 				x = e0;

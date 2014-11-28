@@ -87,9 +87,11 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private JButton btnAcceptTemp;
 	private JButton btnAcceptPS;
 	private JButton btnAcceptEN;
+	private JButton btnAcceptRelease;
 	private JButton btnModifyTemp;
 	private JButton btnModifyPS;
 	private JButton btnModifyEN;
+	private JButton btnModifyRelease;
 
 	private TwoPanelsTable tableTemperature;
 	private ThreePanelsTableLRR tableReleases;
@@ -353,9 +355,29 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @return panelReleases
 	 */
 	private JPanel getTabReleases() {
+		JPanel panel = new JPanel();
+		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+		btnAcceptRelease = new JButton();
+		btnAcceptRelease.setText(bundle2.getString("accept"));
+		this.setDimensionComponent(btnAcceptRelease, dimButtons);
+		btnAcceptRelease.addActionListener(this);
+		btnAcceptRelease.setLocation(80, 10);
+
+		btnModifyRelease = new JButton();
+		btnModifyRelease.setText(bundle2.getString("modify"));
+		this.setDimensionComponent(btnModifyRelease, dimButtons);
+		btnModifyRelease.addActionListener(this);
+		btnModifyRelease.setLocation(160, 10);
+
+		JPanel panelButtons = new JPanel();
+		panelButtons.add(btnAcceptRelease);
+		panelButtons.add(btnModifyRelease);
+		panelButtons.setSize(w, 30);
+		
 		JPanel panelReleases = new JPanel();
 		panelReleases.setLayout(new BoxLayout(panelReleases, BoxLayout.X_AXIS));
-		this.setDimensionComponent(panelReleases, new Dimension(w, 230));
+		this.setDimensionComponent(panelReleases, new Dimension(w, 200));
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Release.gif"));
 		panelReleases.add(getImagePanel(img));
@@ -389,7 +411,18 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			}
 		}
 
-		return panelReleases;
+		btnAcceptRelease.setEnabled(false);
+		tableReleases.setEnabled(false);
+		btnModifyRelease.setEnabled(true);
+		
+		JPanel space = new JPanel();
+		this.setDimensionComponent(space, new Dimension(w, 60));
+
+		panel.add(space);
+		panel.add(panelReleases);
+		panel.add(panelButtons);
+		
+		return panel;
 	}
 
 	// ****************************************************************************
@@ -769,15 +802,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 						} else {
 							// throw new NullPointerException();
 						}
-
-						for (int j = 0; j < leftList.size(); j++) {
-							Boolean valueRI = (Boolean) tableReleases.getComponentValue(j, 1);
-							this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", valueRI);
-
-							Boolean valueRF = (Boolean) tableReleases.getComponentValue(j, 2);
-							this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
-						}
-
 					}					
 				} else {
 					String crossSectionName = (String) this.comboCS.getSelectedItem();
@@ -786,16 +810,6 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 							this.faceList.get(i).setValue("DEGENERATION", crossSectionName);
 						} else {
 							// throw new NullPointerException();
-						}
-					}
-						
-					for (int j = 0; j < edgeList.size(); j++) {
-						for (int k = 0; k < leftList.size(); k++) {
-							Boolean valueRI = false; //(Boolean) tableReleases.getComponentValue(k, 1);
-							this.edgeList.get(j).setValue("RELEASE-" + leftList.get(k) + "-I", valueRI);
-
-							Boolean valueRF = false; //(Boolean) tableReleases.getComponentValue(k, 2);
-							this.edgeList.get(j).setValue("RELEASE-" + leftList.get(k) + "-F", valueRF);
 						}
 					}					
 				}
@@ -846,6 +860,37 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 				this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().put(edgeList.get(c).getId(), valuesT);
 			}
 
+		} else if (e.getSource() == btnAcceptRelease) {			
+			
+			btnCancel.setEnabled(true);
+			btnOk.setEnabled(true);
+
+			btnAcceptRelease.setEnabled(false);
+			btnModifyRelease.setEnabled(true);
+			tableReleases.setEnabled(false);
+			
+			if (faceList == null) {
+				for (int i = 0; i < edgeList.size(); i++) {
+					for (int j = 0; j < leftList.size(); j++) {
+						Boolean valueRI = (Boolean) tableReleases.getComponentValue(j, 1);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", valueRI);
+
+						Boolean valueRF = (Boolean) tableReleases.getComponentValue(j, 2);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
+					}
+				}					
+			} else {
+				for (int i = 0; i < edgeList.size(); i++) {
+					for (int j = 0; j < leftList.size(); j++) {
+						Boolean valueRI = false; //(Boolean) tableReleases.getComponentValue(k, 1);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-I", valueRI);
+
+						Boolean valueRF = false; //(Boolean) tableReleases.getComponentValue(k, 2);
+						this.edgeList.get(i).setValue("RELEASE-" + leftList.get(j) + "-F", valueRF);
+					}
+				}					
+			}
+			
 		} else if (e.getSource() == btnAcceptPS) {
 
 			btnCancel.setEnabled(true);
@@ -939,6 +984,39 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 				tableTemperature.setComponentValue(2, "0.0");
 			}
 
+		} else if (e.getSource() == btnModifyRelease) {			
+
+			btnCancel.setEnabled(false);
+			btnOk.setEnabled(false);
+
+			btnAcceptRelease.setEnabled(true);
+			btnModifyRelease.setEnabled(false);
+			tableReleases.setEnabled(true);
+	
+			for (int i = 0; i < leftList.size(); i++) {
+				try {
+					if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-I")) {
+						tableReleases.setComponentValue(i, 1, true);
+					} else {
+						tableReleases.setComponentValue(i, 1, false);
+					}
+				} catch (NullPointerException e2) {
+					tableReleases.setComponentValue(i, 1, false);
+				}
+			}
+
+			for (int i = 0; i < leftList.size(); i++) {
+				try {
+					if ((Boolean) dataStructure.getEdge(edgeList.get(0).getId()).getValue("RELEASE-" + leftList.get(i) + "-F")) {
+						tableReleases.setComponentValue(i, 2, true);
+					} else {
+						tableReleases.setComponentValue(i, 2, false);
+					}
+				} catch (NullPointerException e2) {
+					tableReleases.setComponentValue(i, 2, false);
+				}
+			}
+			
 		} else if (e.getSource() == btnModifyPS) {
 
 			btnCancel.setEnabled(false);

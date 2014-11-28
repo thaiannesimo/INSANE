@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -404,6 +405,8 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof SmearedCrackingConstitutiveModel) {
+			return true;
+		} else if (a instanceof UCMMultipleLoadingFunction) {
 			return true;
 		}
 		return false;

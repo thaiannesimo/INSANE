@@ -548,6 +548,72 @@ public abstract class RestraintsDraw extends Draw {
 	}
 
 	/**
+	 * Inner class RXPlate.
+	 */
+	public static class RXPlate extends RestraintsDraw {
+
+		/**
+		 * Constructor.
+		 * 
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RXPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			// delta value;
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+
+			// computing the points of this draw
+			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p1 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX() - (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() - (delta / 2.0));
+
+			Color color = new Color(0.25f, 0.25f, 1.0f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(1.0f);
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+
+			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(0.0f, 0.0f, 1.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		}
+
+	}
+	
+	/**
 	 * Inner class RY.
 	 */
 	public static class RY extends RestraintsDraw {
@@ -612,7 +678,73 @@ public abstract class RestraintsDraw extends Draw {
 		}
 
 	}
+	
+	/**
+	 * Inner class RYPlate.
+	 */
+	public static class RYPlate extends RestraintsDraw {
 
+		/**
+		 * Constructor.
+		 * 
+		 * @param vo vo
+		 * @param view view
+		 * @param represents represents
+		 */
+		public RYPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+			this.setVo(vo);
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		/** {@inheritDoc} */
+		@Override
+		public void draw(GL gl) {
+			// delta value;
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			// delta = 1;
+			// computing the points of this draw
+			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
+			IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
+			IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() - (delta / 2.0));
+
+			Color color = new Color(1.0f, 0.25f, 0.25f);
+			float[] colors = new float[3];
+			color.getRGBColorComponents(colors);
+
+			gl.glLineWidth(1.0f);
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(0.5f, 0.5f);
+
+			// side 1
+			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(p0, p1, p2);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glBegin(GL.GL_LINE_LOOP);
+			gl.glColor3f(1.0f, 0.0f, 0.0f);
+			gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+			gl.glEnd();
+			gl.glFlush();
+
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		}
+
+	}
+	
 	/**
 	 * Inner class RZ.
 	 */

@@ -535,4 +535,40 @@ public abstract class Degeneration implements Serializable {
 	public void setMeshFreeValues(HashMap<String, Object> map) {
 		meshFreeValues = map;
 	}
+	
+
+	/**
+	 * Get the name of instance of the degeneration.
+	 * 
+	 * @param deg The degeneration whose instance is required.
+	 *            
+	 * @return The name of instance of the degeneration
+	 */
+	public static String getNameOfInstance(Degeneration deg) {
+		if (deg instanceof CrossSection) {
+			return CrossSection.class.getSimpleName();
+		}
+		if (deg instanceof UnifiedMicroplaneDegeneration) {
+			return UnifiedMicroplaneDegeneration.class.getSimpleName();
+		}
+		if (deg instanceof MicroplaneDegenerationLeukartVree) {
+			return MicroplaneDegenerationLeukartVree.class.getSimpleName();
+		}
+		if (deg instanceof MicroplaneDegenerationLeukartSimo) {
+			return MicroplaneDegenerationLeukartSimo.class.getSimpleName();
+		}
+		if (deg instanceof MicroplaneDegenerationOzbolt) {
+			return MicroplaneDegenerationOzbolt.class.getSimpleName();
+		}
+		if (deg instanceof PrescribedDegeneration) {
+			return PrescribedDegeneration.class.getSimpleName();
+		}
+		if (deg instanceof Solid) {
+			return Solid.class.getSimpleName();
+		}
+		if (deg instanceof Thickness) {
+			return Thickness.class.getSimpleName();
+		}
+		return null;
+	}
 }

@@ -59,7 +59,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 	 */
 	public FMBMCarreira(double e0, double ni, double fc, double ec, double kc, double ft, double et, double kt) {
 		this.setLabel("FMBMCarreira");
-		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);

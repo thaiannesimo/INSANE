@@ -45,7 +45,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 	 * Constructs a Concrete Carreira Material in compression and Ingraffea Material in tension.
 	 */
 	public FMBMCarreiraIngraffea() {
-		this.setLabel("FMBMCarreiraIngrafea");
+		this.setLabel("FMBMCarreiraIngraffea");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 	}
 
@@ -54,21 +54,24 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 	 * 
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param lc lc
+	 * @param gf gf
 	 * @param fc fc
-	 * @param ec ec
-	 * @param kc kc
 	 * @param ft ft
+	 * @param ec ec
+	 * @param bth bth
 	 */
-	public FMBMCarreiraIngraffea(double e0, double ni, double fc, double ec, double kc, double ft) {
-		this.setLabel("FMBMCarreiraIngrafea");
-		this.setMaterialValues(new HashMap<String, Double>(8, 1));
+	public FMBMCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth) {
+		this.setLabel("FMBMCarreiraIngraffea");
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.KC, kc);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, ft / e0);
 		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);		
+		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);		
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
 	}
 
 	/** {@inheritDoc} */

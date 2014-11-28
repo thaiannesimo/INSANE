@@ -34,6 +34,7 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.drawJOGL.PreDisplacementDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -187,26 +188,46 @@ public class PreDiscplacementsComposer implements Composable {
 
 				// PREDISPLACEMENT RX
 				if (rrx > 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RXP(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new PreDisplacementDraw.RXPlateP(vertex.getCoords(), this.view, vertex);	
+					} else {
+						draw = new PreDisplacementDraw.RXP(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 				
 				if (rrx < 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RXN(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new PreDisplacementDraw.RXPlateN(vertex.getCoords(), this.view, vertex);
+					} else {
+						draw = new PreDisplacementDraw.RXN(vertex.getCoords(), this.view, vertex);	
+					}
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 
 				// PREDISPLACEMENT RY
 				if (rry > 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new PreDisplacementDraw.RYPlateP(vertex.getCoords(), this.view, vertex);
+					} else {
+						draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}
 				
 				if (rry < 0.0) {
-					PreDisplacementDraw draw = new PreDisplacementDraw.RYN(vertex.getCoords(), this.view, vertex);
+					PreDisplacementDraw draw;
+					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+						draw = new PreDisplacementDraw.RYPlateN(vertex.getCoords(), this.view, vertex);
+					} else {
+						draw = new PreDisplacementDraw.RYN(vertex.getCoords(), this.view, vertex);
+					}
 					draw.setRepresents(vertex);
 					preDisplacementsDraw.add(draw);
 				}

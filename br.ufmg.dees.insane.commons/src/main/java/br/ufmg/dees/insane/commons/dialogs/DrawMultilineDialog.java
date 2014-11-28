@@ -372,7 +372,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		});
 		makeFaceButton.setEnabled(false);
 
-		// cancel button
+		// close button
 		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -611,45 +611,8 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			}
 		});
 		closePolyButton.setEnabled(false);
-		
-		// make face button
-				makeFaceButton = new JButton();
-				makeFaceButton.setText(bundle.getString("dlgDMMakeFace"));
-				makeFaceButton.setFont(new Font("Arial", Font.PLAIN, 11));
-				panel.add(makeFaceButton);
-				makeFaceButton.setBounds(27, 175, 100, 25);
-				makeFaceButton.addActionListener(new ActionListener() {
 
-					public void actionPerformed(ActionEvent event) {
-						controller.deSelectAll();
-						controller.setSelectedEdgesList(eList);
-
-						new DrawRegionSelectedCommand(intFrame);
-
-						addVertexButton.setEnabled(true);
-						makeFaceButton.setEnabled(false);
-						da.recompose();
-						da.display();
-
-						eList = new ArrayList<Edge>();
-						close();
-					}
-				});
-				makeFaceButton.setEnabled(false);
-
-				// cancel button
-				closeButton = new JButton();
-				closeButton.setText(bundle.getString("dlgClose"));
-				closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-				panel.add(closeButton);
-				closeButton.setBounds(27, 205, 100, 25);
-				closeButton.addActionListener(new ActionListener() {
-
-					public void actionPerformed(ActionEvent event) {
-						close();
-					}});
-
-		// cancel button
+		// close button
 		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -118,6 +119,14 @@ public class AttributesCommand implements Command {
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
 	
+		if (newCombinable.getAnalysisModel() instanceof Grid) {
+			RotationInX rotationX = new RotationInX(-90);
+			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationX);
+			
+			Matrix4f thisRot = new Matrix4f(((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
+			((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
+		}
+		
 		if (newCombinable.getAnalysisModel() instanceof Plate) {
 			RotationInX rotationX = new RotationInX(70);
 			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationX);

@@ -59,8 +59,8 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
 	 * @param sp2 sp2.
 	 */
 	public FMBMStandardTrilinear(double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double sp2) {
-		this.setLabel("FMBMTrilinear");
-		this.setMaterialValues(new HashMap<String, Double>(8, 1));
+		this.setLabel("FMBMStandardTrilinear");
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
