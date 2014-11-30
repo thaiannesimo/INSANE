@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.io.File;
+import java.text.DecimalFormat;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -49,12 +50,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadXMLFileDialog;
 
 public class PostProcessorCommandJOGL implements Command {
 
-	// private InternalInterfacePostp intFrame;
 	private InsaneInterface frame;
-
-	// private PostpModel postpModelMesh;
-
-	// private ResourceBundle bundle;
+	private DecimalFormat fmt = new DecimalFormat();
 
 	/**
 	 * This constructor receives frame.
@@ -62,6 +59,7 @@ public class PostProcessorCommandJOGL implements Command {
 	 */
 	public PostProcessorCommandJOGL(InsaneInterface owner) {
 		this.frame = owner;
+		fmt.applyPattern("00");
 	}
 
 	/**
@@ -74,6 +72,7 @@ public class PostProcessorCommandJOGL implements Command {
 		
 		String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
 		String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
+		int q = ((InternalInterfaceAttributes) frame.getActiveFrame()).getCurrentProcessing();
 
 		String m = "";
 		if (modelName.contains(".")) {
@@ -82,7 +81,9 @@ public class PostProcessorCommandJOGL implements Command {
 			m = modelName;
 		}
 
-		path += File.separator + "RESULTS" + File.separator + "XMLs";
+		m += "-Processing-" + String.valueOf(fmt.format(q));
+		
+		path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS" + File.separator + "XMLs";
 
 		if (solution instanceof StaticEquilibriumPath) {
 			m = m + "-STEP-000";
@@ -117,8 +118,6 @@ public class PostProcessorCommandJOGL implements Command {
 		if (solution instanceof GlobalLocal) {
 			dlg.loadCombinationApprovedPerform();
 		}
-			
-//		dlg.setVisible(true); 
 
 	}
 

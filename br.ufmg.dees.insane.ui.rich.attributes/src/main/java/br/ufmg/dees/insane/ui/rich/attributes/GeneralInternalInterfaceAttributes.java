@@ -2430,4 +2430,5 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
+	
 } // end of this class

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -54,6 +55,9 @@ public class NewProcessorCommandJOGL implements Command {
 	private InternalInterfaceAttributes intFrame;
 	private final InsaneInterface frame;
 	private ResourceBundle bundle;
+	private static int q = 0;
+	private DecimalFormat fmt = new DecimalFormat();
+	private File newdirPath;
 
 	/**
 	 * This constructor receives frame.
@@ -62,6 +66,7 @@ public class NewProcessorCommandJOGL implements Command {
 	 */
 	public NewProcessorCommandJOGL(InsaneInterface owner) {
 		this.frame = owner;
+		fmt.applyPattern("00");
 	}
 
 	/** {@inheritDoc} */
@@ -78,6 +83,12 @@ public class NewProcessorCommandJOGL implements Command {
 			NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
 			
 			if (dlg.isOk()) {
+				q++;
+				this.intFrame.setCurrentProcessing(q);
+				newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
+				if (newdirPath.mkdir()) {
+				}
+				
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
 				
 				Model femModel = intFrame.getFemModel();
@@ -87,8 +98,8 @@ public class NewProcessorCommandJOGL implements Command {
 				persistence.setModel(femModel);
 				persistence.setSolution(solution);
 				persistence.init();
-				String path = this.intFrame.getPath();
-				String modelName = this.intFrame.getModelName();
+				String path = newdirPath.getAbsolutePath();
+				String modelName = this.intFrame.getModelName() + "-Processing-" + String.valueOf(fmt.format(q));
 				persistence.setPath(path);
 				path += File.separator + modelName + ".xml";
 				persistence.fillFileFromModelInputData();
@@ -110,14 +121,10 @@ public class NewProcessorCommandJOGL implements Command {
 	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
 		int nError = 0;
 
-		// String aux = frame.getMeshName();
-
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);
 		pXML.setSolution(solution);
-//		pXML.init();
-//		pXML.getModel().addObserver(pXML);
-		String path = this.intFrame.getPath();
+		String path = newdirPath.getAbsolutePath();
 		String modelName = this.intFrame.getModelName();
 		pXML.setPath(path);
 		String m = "";
@@ -126,14 +133,12 @@ public class NewProcessorCommandJOGL implements Command {
 		} else {
 			m = modelName;
 		}
+		
+		m += "-Processing-" + String.valueOf(fmt.format(q));
 
 		pXML.setFileName(m);
 
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
-		// final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane,
-		// femModel);
-		// final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
-		// final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
 		final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
 		console.setCurrentThread(s);
@@ -163,23 +168,12 @@ public class NewProcessorCommandJOGL implements Command {
 		n.start();
 
 		if (nError == 0) {
-//			double loadFactor = 0;
-//			int stepLabel = 0;
-//			if (solution instanceof StaticEquilibriumPath) {
-//				loadFactor = ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal();
-//				stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
-//			} else {
-//				loadFactor = 0;
-//				stepLabel = 0;
-//			}
-
 			frame.getStatusBar().getPostBtn().setEnabled(true);
 
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
 			frame.setSolved(true);
 			intFrame.setFemModel(null);
-			// intFrame.updateMenuAndToolBarModel();
 		}
 	}
 	

@@ -47,6 +47,7 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
 	private FemModel femModel;
 	private Solution solution;
+	private int currentProcessing;
 
 	/**
 	 * The default serial version ID.
@@ -138,4 +139,24 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 	public Solution getSolution() {
 		return solution;
 	}
+		
+	/**
+	 * Returns the current processing.
+	 * 
+	 * @return the current processing
+	 */
+	public int getCurrentProcessing() {
+		return currentProcessing;
+	}
+
+	/**
+	 * Sets current processing.
+	 * 
+	 * @param currentProcessing The current processing
+	 *
+	 */
+	public void setCurrentProcessing(int currentProcessing) {
+		this.currentProcessing = currentProcessing;
+	}
+	
 } // end of this class
