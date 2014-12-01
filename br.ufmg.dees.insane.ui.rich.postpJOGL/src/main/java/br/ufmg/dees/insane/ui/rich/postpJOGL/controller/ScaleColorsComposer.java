@@ -191,7 +191,29 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 			
-			if (i % 4 == 0 || i == (palette.size() - 1)) {
+			if (palette.size()==32 || i == (palette.size() - 1)) {
+				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+				} else {
+					gl.glColor3f(1.0f, 1.0f, 1.0f);
+				}
+
+				gl.glBegin(GL.GL_LINES);
+				gl.glVertex3d(t3x, t1y, positionZ);
+				gl.glVertex3d(t3x + 0.25 * lx, t1y, positionZ);
+				gl.glEnd();
+
+				gl.glRasterPos3d(t3x + 0.4 * lx, t1y, positionZ);
+
+				String value = "";
+				if (resLimits.get(i) > 0) {
+					value = "+" + f.format(resLimits.get(i));
+				} else {
+					value = f.format(resLimits.get(i));
+				}
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+			} 
+			if (palette.size()==8) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {
@@ -213,6 +235,7 @@ public class ScaleColorsComposer implements Composable {
 				}
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
 			}
+			
 		}
 		
 		if (this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
@@ -250,7 +273,7 @@ public class ScaleColorsComposer implements Composable {
 
 		gl.glPushMatrix();
 		gl.glLoadIdentity();
-				
+		boolean pos = true;
 		for (int i = 0; i < palette.size(); i++) {
 			Color color = palette.get(i);
 			float[] colors = new float[3];
@@ -280,7 +303,7 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 
-			if (i % 8 == 0 || i == (palette.size() - 1)) {
+			if (palette.size() == 32 && (i % 4 == 0 || i == (palette.size() - 1))) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {
@@ -291,18 +314,58 @@ public class ScaleColorsComposer implements Composable {
 				gl.glVertex3d(t1x, t3y, positionZ);
 				gl.glVertex3d(t1x, t3y + 0.25 * lx, positionZ);
 				gl.glEnd();
-							
-				gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);
-
 				String value = "";
-				if (resLimits.get(i) > 0) {
-					value = "+" + f.format(resLimits.get(i));
+				if(pos){
+					pos = false;
+					gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);
+					
+					if (resLimits.get(i) > 0) {
+						value = "+" + f.format(resLimits.get(i));
+					} else {
+						value = f.format(resLimits.get(i));
+					}
 				} else {
-					value = f.format(resLimits.get(i));
+					pos = true;
+					gl.glRasterPos3d(t1x, t3y + 0.4 * lx+1*lx, positionZ);
+					if (resLimits.get(i) > 0) {
+						value = "+" + f.format(resLimits.get(i));
+					} else {
+						value = f.format(resLimits.get(i));
+					}
 				}
-				
 				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
-			
+			}
+			if (palette.size() == 8) {
+				if (!this.view.getViewStateJOGL().getBgcolor()
+						.equals(Color.BLACK)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+				} else {
+					gl.glColor3f(1.0f, 1.0f, 1.0f);
+				}
+
+				gl.glBegin(GL.GL_LINES);
+				gl.glVertex3d(t1x, t3y, positionZ);
+				gl.glVertex3d(t1x, t3y + 0.25 * lx, positionZ);
+				gl.glEnd();
+				String value = "";
+				if (pos) {
+					pos = false;
+					gl.glRasterPos3d(t1x, t3y + 0.4 * lx, positionZ);
+					if (resLimits.get(i) > 0) {
+						value = "+" + f.format(resLimits.get(i));
+					} else {
+						value = f.format(resLimits.get(i));
+					}
+				} else {
+					pos = true;
+					gl.glRasterPos3d(t1x, t3y + 0.4 * lx + 1 * lx, positionZ);
+					if (resLimits.get(i) > 0) {
+						value = "+" + f.format(resLimits.get(i));
+					} else {
+						value = f.format(resLimits.get(i));
+					}
+				}
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
 			}
 		}
 			
@@ -341,7 +404,6 @@ public class ScaleColorsComposer implements Composable {
 
 		gl.glPushMatrix();
 		gl.glLoadIdentity();
-				
 		for (int i = 0; i < palette.size(); i++) {
 			Color color = palette.get(i);
 			float[] colors = new float[3];
@@ -371,7 +433,31 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 
-			if (i % 4 == 0 || i == (palette.size() - 1)) {
+			if (palette.size() == 32 && (i % 4 == 0 || i == (palette.size() - 1))) {
+				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
+					gl.glColor3f(0.0f, 0.0f, 0.0f);
+				} else {
+					gl.glColor3f(1.0f, 1.0f, 1.0f);
+				}
+
+				gl.glBegin(GL.GL_LINES);
+				gl.glVertex3d(t1x, t2y, positionZ);
+				gl.glVertex3d(t1x, t2y - 0.35 * lx, positionZ);
+				gl.glEnd();
+							
+				gl.glRasterPos3d(t1x, t2y - 0.7 * lx, positionZ);
+
+				String value = "";
+				if (resLimits.get(i) > 0) {
+					value = "+" + f.format(resLimits.get(i));
+				} else {
+					value = f.format(resLimits.get(i));
+				}
+				
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, value);
+			
+			}
+			if (palette.size() == 8 ) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {
