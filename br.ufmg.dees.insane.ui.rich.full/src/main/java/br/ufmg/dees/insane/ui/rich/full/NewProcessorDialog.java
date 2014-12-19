@@ -375,8 +375,12 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 					map.put(leftList.get(i), tableProperties.getComponentValueAsString(i));
 
 				}
-				map.put("ITERATIVE_STRATEGY", solutionStrategies.getSelectedItem());
-				map.put("STEP", step.getSelectedItem());
+				if (!solutionStrategies.getSelectedItem().equals("Not Supported")) {
+					map.put("ITERATIVE_STRATEGY", solutionStrategies.getSelectedItem());					
+				}
+				if (!step.getSelectedItem().equals("Not Supported")) {
+					map.put("STEP", step.getSelectedItem());					
+				}
 
 				combinable.setSolutionMap(map);
 
