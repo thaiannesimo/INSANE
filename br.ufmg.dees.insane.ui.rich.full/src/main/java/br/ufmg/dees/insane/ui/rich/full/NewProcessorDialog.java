@@ -55,6 +55,8 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
@@ -83,7 +85,6 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 	private ResourceBundle bundle2;
 	private Combinable combinable;
 	private ArrayList<String> leftList;
-	private ArrayList<String> propertiesID;
 	private ArrayList<String> solutionStrategiesID;
 	private String[] stepsID;
 
@@ -106,7 +107,6 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 		this.intFrame = parent;
 
 		this.combinable = intFrame.getCombinable();
-		this.propertiesID = new ArrayList<String>();
 		this.sol = combinable.getSolutionName();
 		if (combinable.getValidIterativeStrategyTypes() != null) {
 			this.solutionStrategiesID = combinable.getValidIterativeStrategyTypes();
@@ -165,7 +165,12 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 		}
 
 		if (solutionStrategiesID.size() != 0) {
-			solutionStrategies.setSelectedIndex(0);
+			try {
+				String solutionStrategie = ((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47);
+				solutionStrategies.setSelectedItem(solutionStrategie);
+			} catch (NullPointerException e) {
+				solutionStrategies.setSelectedIndex(0);				
+			}
 		}
 		solutionStrategies.addActionListener(this);
 
@@ -195,8 +200,13 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 			step.addItem(stepsID[i]);
 		}
 
-		if (propertiesID.size() != 0) {
-			step.setSelectedIndex(0);
+		if (stepsID.length != 0) {
+			try {
+				String solutionStep = ((Step) this.combinable.getSolutionMap().get("STEP")).getClass().getName().substring(34);
+				step.setSelectedItem(solutionStep);				
+			} catch (NullPointerException e) {
+				step.setSelectedIndex(0);				
+			}
 		}
 
 		step.addActionListener(this);
@@ -311,23 +321,24 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 			leftList.add(isKeys[i]);
 		}
 
-		// try {
-
 		for (int i = 0; i < leftList.size(); i++) {
 			tableProperties.setComponentValueL(i, leftList.get(i));
 		}
-
-		for (int i = 0; i < leftList.size(); i++) {
-			tableProperties.setComponentValue(i, 0);
+		if (solutionStrategies.getSelectedItem().equals(((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47))) {
+			try {
+				for (int i = 0; i < leftList.size(); i++) {
+					tableProperties.setComponentValue(i, this.combinable.getSolutionMap().get(leftList.get(i)));
+				}
+			} catch (NullPointerException e) {
+				for (int i = 0; i < leftList.size(); i++) {
+					tableProperties.setComponentValue(i, 0);
+				}
+			}			
+		} else {
+			for (int i = 0; i < leftList.size(); i++) {
+				tableProperties.setComponentValue(i, 0);
+			}			
 		}
-
-		// } catch (NullPointerException e) {
-
-		// for (int i = 0; i < leftList.size(); i++) {
-		// tableProperties.setComponentValue(i, 0.0);
-		// }
-
-		// }
 	}
 
 	/**

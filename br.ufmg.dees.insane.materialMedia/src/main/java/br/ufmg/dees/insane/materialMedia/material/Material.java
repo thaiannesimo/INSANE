@@ -311,12 +311,12 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new FMBMBilinear(0, 0, 0, 0, 0)); 												// double e0, double ni, double e2, double fc, double ft
 		imats.add(new FMBMBilinearCarreira(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double et, double kt
 		imats.add(new FMBMBilinearIngraffea(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double h, double gf
-		imats.add(new FMBMCarreira(0, 0, 0, 0, 0, 0, 0, 0)); 										// double e0, double ni, double fc, double ec, double kc, double ft, double et, double kt
+		imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.003, 2.0, 0.00028, 0.05)); 				// double e0, double ni, double fc, double ec, double ft, double et, double bth
 		imats.add(new FMBMCarreiraBilinear(0, 0, 0, 0, 0, 0, 0, 0)); 								// double e0, double e2, double fc, double ec, double ft, double et, double ni, double shearfactor
 		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); 	// double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
 		imats.add(new FMBMShearMaterial(0, 0, 0));													// double d0II, double tu, double gfs
-		imats.add(new FMBMStandardTrilinear(0, 0, 0, 0, 0, 0, 0, 0));								//double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double sp2
-		imats.add(new FMBMTrilinear(0, 0, 0, 0, 0, 0, 0, 0));										//double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs
+		imats.add(new FMBMStandardTrilinear(0, 0, 0, 0, 0, 0, 0, 0));								// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double sp2
+		imats.add(new FMBMTrilinear(0, 0, 0, 0, 0, 0, 0, 0));										// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs
 		return imats;
 	}
 

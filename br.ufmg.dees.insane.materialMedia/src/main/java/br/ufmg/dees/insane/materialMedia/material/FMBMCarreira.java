@@ -52,22 +52,20 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 	 * @param ni ni
 	 * @param fc fc
 	 * @param ec ec 
-	 * @param kc kc
 	 * @param ft ft
 	 * @param et et
-	 * @param kt kt
+	 * @param bth bth
 	 */
-	public FMBMCarreira(double e0, double ni, double fc, double ec, double kc, double ft, double et, double kt) {
+	public FMBMCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
 		this.setLabel("FMBMCarreira");
-		this.setMaterialValues(new HashMap<String, Double>(8));
+		this.setMaterialValues(new HashMap<String, Double>(7));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.KC, kc);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-		this.setMaterialValues(FractureMechanicsBasedMaterials.KT, et);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.POISSON, ni);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
 	}
 
 	/**{@inheritDoc} */
