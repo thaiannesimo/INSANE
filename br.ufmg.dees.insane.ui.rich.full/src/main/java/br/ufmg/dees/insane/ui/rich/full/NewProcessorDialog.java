@@ -324,20 +324,20 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 		for (int i = 0; i < leftList.size(); i++) {
 			tableProperties.setComponentValueL(i, leftList.get(i));
 		}
-		if (solutionStrategies.getSelectedItem().equals(((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47))) {
-			try {
+		try {
+			if (solutionStrategies.getSelectedItem().equals(((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47))) {
 				for (int i = 0; i < leftList.size(); i++) {
 					tableProperties.setComponentValue(i, this.combinable.getSolutionMap().get(leftList.get(i)));
-				}
-			} catch (NullPointerException e) {
+				}		
+			} else {
 				for (int i = 0; i < leftList.size(); i++) {
 					tableProperties.setComponentValue(i, 0);
-				}
+				}			
 			}			
-		} else {
+		} catch (NullPointerException e) {
 			for (int i = 0; i < leftList.size(); i++) {
 				tableProperties.setComponentValue(i, 0);
-			}			
+			}				
 		}
 	}
 
