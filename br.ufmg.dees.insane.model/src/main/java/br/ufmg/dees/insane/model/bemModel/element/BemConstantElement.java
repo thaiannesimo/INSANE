@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.bemModel.element;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -508,6 +509,25 @@ public class BemConstantElement extends BemElement {
 			}
 		}
 		return values;
+
+	}
+	
+	/** Returns a map with the limit points of a constant Boundary Element or Cell.
+	 * @return limitPoints A HashMap<String, IPoint3d> with the limit points of the constant element. */
+	public HashMap<String, IPoint3d> getLimitPoints() {
+
+		HashMap<String, IPoint3d> limitPoints = new HashMap<String, IPoint3d>();
+
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			IPoint3d p = new IPoint3d();
+			p.setX(geometricIncidences.get(i).getNode().getX());
+			p.setY(geometricIncidences.get(i).getNode().getY());
+			p.setZ(geometricIncidences.get(i).getNode().getZ());
+			String point = "p" + i;
+			limitPoints.put(point, p);
+		}
+
+		return limitPoints;
 
 	}
 
