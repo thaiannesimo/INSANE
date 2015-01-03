@@ -166,4 +166,16 @@ public class BH8 extends H8 implements SubElementable, Serializable  {
 
 	}
 
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

@@ -340,4 +340,16 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 		return a;
 	}
 
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

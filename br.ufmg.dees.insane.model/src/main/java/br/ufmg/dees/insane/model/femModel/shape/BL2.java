@@ -143,5 +143,17 @@ public class BL2 extends L2 implements SubElementable, Serializable  {
 	public NaturalCoordsShape getVolumeShape() {
 		return new BL2();
 	}
+	
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

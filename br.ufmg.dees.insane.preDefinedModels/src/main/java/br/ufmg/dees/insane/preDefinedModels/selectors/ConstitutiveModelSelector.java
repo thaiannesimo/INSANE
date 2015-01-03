@@ -46,6 +46,7 @@ public class ConstitutiveModelSelector {
 	public static final String CM_UNIFIED_SLF_JU = "CM_UNIFIED_SLF_JU";
 	public static final String CM_UNIFIED_SLF_SIMO_JU = "CM_UNIFIED_SLF_SIMO_JU";
 	public static final String CM_UNIFIED_SLF_LEMAITRE_CHABOCHE = "CM_UNIFIED_SLF_LEMAITRE_CHABOCHE";
+	public static final String CM_UNIFIED_SLF_DEBORST = "CM_UNIFIED_SLF_DEBORST";
 
 	/**@param model A BemModel.
 	 * @param solution A Solution. */
@@ -97,6 +98,13 @@ public class ConstitutiveModelSelector {
 			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
 				model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
 				return;
+			}
+			
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_DEBORST)) {
+				if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+					model.add(ConstitutiveModel.createInstance("SLFOCM_SODamage_DeBorst", ""));
+					return;
+				}
 			}
 
 		}

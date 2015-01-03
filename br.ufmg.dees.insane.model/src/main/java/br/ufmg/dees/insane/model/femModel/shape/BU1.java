@@ -208,4 +208,16 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

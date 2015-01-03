@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /** A class representing a BEM model.
  * @since May 2011 */
@@ -62,6 +63,9 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	private boolean constantDomainLoad = false;
 	private IVector constantDomainLoadValue;
+	
+	/** This Model's Geometric Nodes list. */
+	private final ArrayList<Node> geometricNodes = new ArrayList<Node>();
 
 	/** @return the infiniteDomain. */
 	public boolean hasInfiniteDomain() { return infiniteDomain; }
@@ -121,6 +125,22 @@ public class BemModel extends Model implements java.io.Serializable {
 				this.add(bn.getDgn());
 			}
 
+		}
+		
+		if (geometricNodes.size() != 0) {
+			
+			for (Node n : geometricNodes) {
+
+				BemNode bn = (BemNode) n;
+				bn.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
+
+				// TEMPORARY. Yet to see a better way to initialize it.
+				if (getDegenerationsList().size() == 0) {
+					this.add(bn.getDgn());
+				}
+
+			}
+			
 		}
 
 	}
@@ -245,9 +265,9 @@ public class BemModel extends Model implements java.io.Serializable {
 
 			be.init();
 
-			if (be instanceof BemConstantElement) {
-				((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
-			}
+//			if (be instanceof BemConstantElement) {
+//				((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
+//			}
 
 		}
 
@@ -283,7 +303,10 @@ public class BemModel extends Model implements java.io.Serializable {
 			BemNode node = (BemNode) nodesList.next();
 			if (!node.isDetached()) {
 				ArrayList<BemElement> nodeElements = getNodeElements(node);
-				if (nodeElements.size() == 0) { nodesList.remove(); }
+				if (nodeElements.size() == 0) {
+					geometricNodes.add(node);
+					nodesList.remove();
+				}
 				if (nodeElements.size() == 1) {
 					BemElement be = nodeElements.get(0);
 					int loc = be.coincidesWithWhichIncidence(node);
@@ -474,10 +497,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 			if (e.isInternal() && e.containNodeAsIncidence(node)) {
 				nie.add(e);
-			} else
-				if (e instanceof BemConstantElement && e.isInternal() && ((BemConstantElement) e).checkIfSingular(node)) {
-					nie.add(e);
-				}
+			}
 
 		}
 
@@ -564,27 +584,191 @@ public class BemModel extends Model implements java.io.Serializable {
 			BemNode node = (BemNode) nodes.next();
 
 			if (!node.isInternal() && node.isActive() && getNodeInternalElements(node).size() == 0) {
+				
+				IVector exIvar = new IVector(getGlobalAnalysisModel().getNumberOfInternalVariables());
+				IVector exDIvar = new IVector(getGlobalAnalysisModel().getNumberOfDualInternalVariables());
+				
+				// (* Extrapolating discontinuous cells fields. *)
+				ListIterator<BemElement> discElems = getListOfDiscontinuousInternalElementsSharingANode(node).listIterator();
+				while (discElems.hasNext()) {
 
-				ListIterator<Element> elements = getElementsList().listIterator();
-				while (elements.hasNext()) {
+					BemElement element = (BemElement) discElems.next();
 
-					BemElement element = (BemElement) elements.next();
+					double[] pointNaturalCoords = element.getShape().getNaturalNodalCoords().getColumn(element.coincidesWithWhichBoundaryPoint(node)).toDoubleArray();
 
-					if (element.isInternal() && !element.containNodeAsIncidence(node) && element.coincidesWithAnElementBoundaryPoint(node)) {
+					exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords));
+					exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords));
 
-						double[] pointNaturalCoords = element.getShape().getNaturalNodalCoords().getColumn(element.coincidesWithWhichBoundaryPoint(node)).toDoubleArray();
-
-						IVector exIvar = element.getExtrapolatedInternalVariable(pointNaturalCoords);
-						IVector exDIvar = element.getExtrapolatedDualInternalVariable(pointNaturalCoords);
-
-						setSolutionOnNodeDegenerationConstitutiveVariables(node, exIvar, Degeneration.IVAR);
-						setSolutionOnNodeDegenerationConstitutiveVariables(node, exDIvar, Degeneration.DIVAR);
-
-					}
 				}
+				
+				if (getListOfDiscontinuousInternalElementsSharingANode(node).size() != 0) {
+					exIvar.scale(1.0 / getListOfDiscontinuousInternalElementsSharingANode(node).size());
+					exDIvar.scale(1.0 / getListOfDiscontinuousInternalElementsSharingANode(node).size());
+				}
+				
+				// (* Extrapolating constant cells fields. *)
+				IVector exIvarCE = new IVector(getGlobalAnalysisModel().getNumberOfInternalVariables());
+				IVector exDIvarCE = new IVector(getGlobalAnalysisModel().getNumberOfDualInternalVariables());
+				
+				double avrgR = 0.0;
+				
+				ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+				while (constElems.hasNext()) {
+
+					BemElement element = (BemElement) constElems.next();
+
+					double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
+					
+					double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+					
+					avrgR = avrgR + dR;
+
+					exIvarCE.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
+					exDIvarCE.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
+
+				}
+				
+				if (getListOfConstantInternalElementsSharingANode(node).size() != 0) {
+					exIvarCE.scale(1.0 / avrgR);
+					exDIvarCE.scale(1.0 / avrgR);
+				}
+				
+				exIvar.add(exIvarCE);
+				exDIvar.add(exDIvarCE);
+				
+				// (* Averaging for constant and discontinuous cells fields, if necessary. *)
+				if ((getListOfConstantInternalElementsSharingANode(node).size() != 0) && (getListOfDiscontinuousInternalElementsSharingANode(node).size() != 0)) {					
+					exIvar.scale(0.5);
+					exDIvar.scale(0.5);					
+				}
+
+				// (* Setting fields to boundary nodes. *)
+				setSolutionOnNodeDegenerationConstitutiveVariables(node, exIvar, Degeneration.IVAR);
+				setSolutionOnNodeDegenerationConstitutiveVariables(node, exDIvar, Degeneration.DIVAR);
+				
 			}
+			
 		}
 
+	}
+	
+	/** This method gets a list discontinuous (not including constant) internal elements which contains the given node in its geometry.
+	 * @param node A BemNode.
+	 * @return A list of internal elements.*/
+	public ArrayList<BemElement> getListOfDiscontinuousInternalElementsSharingANode(BemNode node) {
+
+		ArrayList<BemElement> nie = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+
+			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement)) {
+				nie.add(e);
+			}
+
+		}
+
+		return nie;
+
+	}
+	
+	/** This method gets a list constant internal elements which contains the given node in its geometry.
+	 * @param node A BemNode.
+	 * @return A list of internal elements.*/
+	public ArrayList<BemElement> getListOfConstantInternalElementsSharingANode(BemNode node) {
+
+		ArrayList<BemElement> nie = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+
+			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement)) {
+				nie.add(e);
+			}
+
+		}
+
+		return nie;
+
+	}
+	
+	/** This method extrapolates to geometric nodes
+	 * (nodes which defines the geometry of constant elements, but is not an incidence)
+	 * the second and third BIE results evaluated at domain cells. */
+	public void extrapolateToGeometricNodesSecondAndThirdBIE() {
+		
+		ListIterator<Node> nodes = geometricNodes.listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			
+			IVector exIvar = new IVector(getGlobalAnalysisModel().getNumberOfInternalVariables());
+			IVector exDIvar = new IVector(getGlobalAnalysisModel().getNumberOfDualInternalVariables());
+			
+			double avrgR = 0.0;
+			
+			ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+			while (constElems.hasNext()) {
+
+				BemElement element = (BemElement) constElems.next();
+				
+				double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
+				
+				double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+				
+				avrgR = avrgR + dR;
+
+				exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
+				exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
+				
+			}
+			
+			if (getListOfConstantInternalElementsSharingANode(node).size() != 0) {
+				exIvar.scale(1.0 / avrgR);
+				exDIvar.scale(1.0 / avrgR);
+			}
+			
+			setSolutionOnNodeDegenerationConstitutiveVariables(node, exIvar, Degeneration.IVAR);
+			setSolutionOnNodeDegenerationConstitutiveVariables(node, exDIvar, Degeneration.DIVAR);
+			
+		}
+		
+	}
+	
+	/** This method extrapolates to geometric nodes
+	 * (nodes which defines the geometry of constant elements, but is not an incidence)
+	 * the displacements results evaluated at domain cells. */
+	public void extrapolateToGeometricNodesStateVariables() {
+		
+		ListIterator<Node> nodes = geometricNodes.listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			
+			IVector exDispl = new IVector(getGlobalAnalysisModel().getDominion());
+			
+			double avrgR = 0.0;
+			
+			ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+			while (constElems.hasNext()) {
+
+				BemElement element = (BemElement) constElems.next();
+							
+				double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+				
+				avrgR = avrgR + dR;
+				
+				for (int i = 0; i < exDispl.getSize(); i++) {					
+					double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+					exDispl.addElement(i, du * dR);					
+				}
+				
+			}
+			
+			if (getListOfConstantInternalElementsSharingANode(node).size() != 0) { exDispl.scale(1.0 / avrgR); }
+			
+			setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
+			
+		}
+		
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1233,6 +1417,14 @@ public class BemModel extends Model implements java.io.Serializable {
 			if (i != 0) { st += ", " + i + " " + s.getClass().getSimpleName(); }
 		}
 		return st;
+	}
+	
+	/**
+	 * Returns this Model's Geometric Nodes list.
+	 * @return This Model's Geometric Nodes list.
+	 */
+	public ArrayList<Node> getGeometricNodesList() {
+		return (geometricNodes);
 	}
 
 }

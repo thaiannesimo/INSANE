@@ -163,4 +163,16 @@ public class BL3 extends L3 implements SubElementable, Serializable  {
 		return new BL3();
 	}
 
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

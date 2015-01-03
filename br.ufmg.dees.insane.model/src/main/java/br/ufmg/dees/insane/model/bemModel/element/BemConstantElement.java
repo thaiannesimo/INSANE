@@ -26,17 +26,21 @@
 
 package br.ufmg.dees.insane.model.bemModel.element;
 
-import java.util.HashMap;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
+import br.ufmg.dees.insane.model.femModel.shape.BQ1;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BT1;
 import br.ufmg.dees.insane.model.femModel.shape.BT3;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -48,116 +52,39 @@ public class BemConstantElement extends BemElement {
 	/** */
 	private static final long serialVersionUID = 1L;
 
-	public static final String GEOMETRY_LIMITS = "GEOMETRY_LIMITS";
-
 	private ElementNode elmNode;
-
+	
+	/** The incidences which determines the geometric corners of the constant element. */
+	private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
+	
+	/** The Shape of this Element geometry. */
+	private Shape geometricShape;
+	
+	/** Set the geometric incidences (interpolation points).
+	 *  @param incidences The ArrayList of geometric incidences. */
+	public void setGeometricIncidences(ArrayList<ElementNode> incidences) {
+		for (int i = 0; i < incidences.size(); i++) {
+			geometricIncidences.add(i, incidences.get(i));
+		}
+	}
+	
+	/** Get the geometric incidences (interpolation points).
+	 *  @return geometricIncidences The ArrayList of geometric incidences. */
+	public ArrayList<ElementNode> getGeometricIncidences() {
+		return geometricIncidences;
+	}
+	
+	/** Set the geometric interpolation functions.
+	 *  @param shape A shape. */
+	public void setGeometricShape(Shape shape) {
+		geometricShape = shape;
+	}
+	
 	@Override
-	public IMatrix getCartesianNodalCoordsMatrix() {
-
-		IMatrix cN = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
-		return cN;
-
+	public Shape getGeometricShape() {
+		return geometricShape;
 	}
-
-	/** Check if singular.
-	 * @param n A BemNode.
-	 * @return A boolean. */
-	public boolean checkIfSingular(BemNode n) {
-
-		if (this.coincidesWithAnElementIncidence(n)) { return true; }
-
-		IPoint3d[] limitPoints = getElementsBoundaryPointsList();
-
-		for (int i = 0; i < limitPoints.length; i++) {
-
-			IPoint3d p = limitPoints[i];
-			//			double l = this.getElementLength().getElement(0);
-			//			if (Math.abs(p.distance(n.getPoint()) / l) < 1.0e-6) { return true; }
-			if (p.distance(n.getPoint()) == 0.0) { return true; }
-
-		}
-
-		return false;
-
-	}
-
-	/** Returns a map with the limit points of a constant Boundary Element or Cell.
-	 * @return limitPoints A HashMap<String, IPoint3d> with the limit points of the constant element. */
-	public HashMap<String, IPoint3d> getLimitPoints() {
-
-		IMatrix mLimitPoints = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
-		HashMap<String, IPoint3d> limitPoints = new HashMap<String, IPoint3d>();
-
-		for (int i = 0; i < mLimitPoints.getNumRow(); i++) {
-			IPoint3d p = new IPoint3d();
-			p.setX(mLimitPoints.getElement(i, 0));
-			p.setY(mLimitPoints.getElement(i, 1));
-			if (mLimitPoints.getNumCol() > 2) { p.setZ(mLimitPoints.getElement(i, 2)); }
-			String point = "p" + i;
-			limitPoints.put(point, p);
-		}
-
-		return limitPoints;
-
-	}
-
-	@Override
-	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
-		if (this.getIncidence().size() == 1) {
-			return getCartesianNodalCoordsMatrix();
-		} else {
-			return super.getGlobalCartesianNodalCoordsMatrix();
-		}
-	}
-
-	@Override
-	public IVector getCartesianPointCoords(double[] point, double [] lb) {
-
-		if (getShape() instanceof BL1) {
-
-			IVector vectorN = (new BL2()).getShapeFunction(point, getCartesianNodalCoordsMatrix());
-			IMatrix cN = getCartesianNodalCoordsMatrix();
-			IVector pointCoords = new IVector(cN.getNumCol());
-			pointCoords.mul(vectorN, cN);
-			return pointCoords;
-
-		} else if (getShape() instanceof BT1) {
-
-			IVector vectorN = (new BT3()).getShapeFunction(point, getCartesianNodalCoordsMatrix());
-			IMatrix cN = getCartesianNodalCoordsMatrix();
-			IVector pointCoords = new IVector(cN.getNumCol());
-			pointCoords.mult(vectorN, cN);
-			return pointCoords;
-
-		} else {
-
-			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined not defined.\n\n");
-
-		}
-
-	}
-
-	@Override
-	public IVector getCartesianPointCoords(IMatrix mNaturalCoordsTransf, double[] point, double [] lb) {
-
-		if (getShape() instanceof BT1) {
-
-			IVector localNaturalCoords = (new BT3()).getShapeFunction(point, getCartesianNodalCoordsMatrix());
-			IVector naturalCoords = mNaturalCoordsTransf.mul(localNaturalCoords);
-			IMatrix cN = getCartesianNodalCoordsMatrix();
-			IVector pointCoords = new IVector(cN.getNumCol());
-			pointCoords.mult(naturalCoords, cN);
-			return pointCoords;
-
-		} else {
-
-			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined not defined.\n\n");
-
-		}
-
-	}
-
+	
 	@Override
 	public void init() {
 
@@ -205,8 +132,10 @@ public class BemConstantElement extends BemElement {
 		}
 
 		// *)
-
-		this.getElementValues().put(GEOMETRY_LIMITS, new IMatrix(geometricNodeCoords));
+		
+		defineGeometricShape();
+		setGeometricIncidences(this.getIncidence());
+		this.getIncidence().clear();
 
 		elmNode = new ElementNode();
 		elmNode.setNode(n);
@@ -217,110 +146,368 @@ public class BemConstantElement extends BemElement {
 
 		super.init();
 
-	}
+	}	
 
-	/** Method to return internal nodes with no more elements.
-	 * @param model A BemModel. */
-	public void removeInternalNodesWithNoMoreElement(BemModel model) {
-
-		HashMap<String, BemNode> localNodes = new HashMap<String, BemNode>();
-
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			BemNode n = (BemNode) this.getIncidence().get(i).getNode();
-			localNodes.put(n.getLabel(), n);
+	/** A method to define the geometric Shape Function. */
+	private void defineGeometricShape() {
+		
+		if (getShape() instanceof BL1) {
+			setGeometricShape(new BL2());
 		}
-
-		this.getIncidence().clear();
-
-		for (Iterator<String> ln = localNodes.keySet().iterator(); ln.hasNext();) {
-
-			String nodeLabel = ln.next();
-			BemNode node = localNodes.get(nodeLabel);
-			if (model.getNodeElements(node).size() == 0) { model.getNodesList().remove(node); }
-
+		
+		if (getShape() instanceof BT1) {
+			setGeometricShape(new BT3());
 		}
-
-		this.getIncidence().add(elmNode);
-
+		
+		if (getShape() instanceof BQ1) {
+			setGeometricShape(new BQ4());
+		}
+		
 	}
 
 	@Override
+	public IMatrix getCartesianNodalCoordsMatrix() {
+
+		IMatrix cN = new IMatrix(geometricIncidences.size(), this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = geometricIncidences.listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+				cN.setElement((position), i, node.getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
+
+	}
+	
+	@Override
+	public boolean coincidesWithAnElementBoundaryPoint(BemNode n) {
+
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) { return true; }
+		}
+		return false;
+		
+	}
+	
+	@Override
+	public int coincidesWithWhichBoundaryPoint(BemNode n) {
+
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) { return i; }
+		}
+		throw new UnsupportedOperationException();
+
+	}
+
+	/** Check if singular.
+	 * @param n A BemNode.
+	 * @return A boolean. */
+	public boolean checkIfSingular(BemNode n) {
+
+		if (this.coincidesWithAnElementIncidence(n)) { return true; }
+		if (this.coincidesWithAnElementBoundaryPoint(n)) { return true; }
+				
+		return false;
+
+	}
+	
+	@Override
+	public double getElementMeanLengthOfSides() {
+		
+		double meanLength = 0.0;
+		
+		if (geometricIncidences.size() > 0) {
+			meanLength = geometricIncidences.get(geometricIncidences.size() - 1).getNode().getPoint().distance(geometricIncidences.get(0).getNode().getPoint());
+		}
+		
+		for (int i = 1; i < geometricIncidences.size(); i++) {
+			meanLength = meanLength + geometricIncidences.get(i).getNode().getPoint().distance(geometricIncidences.get(i - 1).getNode().getPoint());
+		}
+		
+		if (geometricIncidences.size() > 0) { meanLength = meanLength / geometricIncidences.size(); } 
+		
+		return meanLength;		
+
+	}
+	
+	@Override
+	public double getMinDistanceToAnIncidenceOrBoundaryPoint(IPoint3d p) {
+
+		double dR = p.distance(this.getIncidence().get(0).getPoint());
+		for (int i = 1; i < this.getIncidence().size(); i++) {
+			if (dR > p.distance(this.getIncidence().get(i).getPoint())) {
+				dR = p.distance(this.getIncidence().get(i).getPoint());
+			}
+		}
+
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			if (dR > p.distance(geometricIncidences.get(i).getPoint())) {
+				dR = p.distance(geometricIncidences.get(i).getPoint());
+			}
+		}
+
+		return dR;
+		
+	}
+	
+	@Override
+	public IVector getCartesianPointCoords(double[] point, double [] lb) {
+		IMatrix matrixN = getAnalysisModel().getGeometricOperator(geometricShape.getShapeFunction(point, getCartesianNodalCoordsMatrix(), lb));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, getCartesianNodalCoordsVector());
+		return pointCoords;
+	}
+	
+	@Override
+	public IVector getCartesianNodalCoordsVector() {
+
+		IVector elmNodeCoords = new IVector(3 * geometricIncidences.size());
+		ListIterator<ElementNode> nodes = geometricIncidences.listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {			
+			ElementNode node = nodes.next();
+			for (int i = 0; i < 3; i++) {				
+				elmNodeCoords.setElement(i + j, node.getCoords()[i]);				
+			}
+			j = j + 3;			
+		}		
+		return (elmNodeCoords);
+	}
+	
+	@Override
+	public ArrayList<BemElement> instanciateSubElements(BemNode cp) {
+
+		assert (getShape() instanceof SubElementable);
+		
+		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();
+		
+		if (this.coincidesWithAnElementIncidence(cp)) {
+			
+			ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getSubElementsNodesNaturalCoordinatesForConstElem();
+			ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
+			while (elIterator.hasNext()) {
+
+				double[][] elmNaturalCoords = elIterator.next();
+				BemElement be = new BemElement();
+				be.setShape(((SubElementable) geometricShape).getSubElementShape());
+
+				for (int i = 0; i < elmNaturalCoords.length; i++) {
+					be.addNode(new BemNode(new IPoint3d(elmNaturalCoords[i]), "-"));
+				}
+
+				be.setAnalysisModel(getAnalysisModel());
+
+				eSubElements.add(be);
+
+			}
+			
+		}
+		
+		if (this.coincidesWithAnElementBoundaryPoint(cp)) {
+			
+			int iSingularNode = this.coincidesWithWhichBoundaryPoint(cp);
+			
+			ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) geometricShape).getSubElementsNodesNaturalCoordinates(iSingularNode + 1, this.getShiftLambda());
+			ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
+			while (elIterator.hasNext()) {
+
+				double[][] elmNaturalCoords = elIterator.next();
+				BemElement be = new BemElement();
+				be.setShape(((SubElementable) geometricShape).getSubElementShape());
+
+				for (int i = 0; i < elmNaturalCoords.length; i++) {
+					be.addNode(new BemNode(new IPoint3d(elmNaturalCoords[i]), "-"));
+				}
+
+				be.setAnalysisModel(getAnalysisModel());
+
+				eSubElements.add(be);
+			
+			}
+			
+		}
+
+		return eSubElements;
+
+	}
+	
+	@Override
+	public ArrayList<BemElement> instanciateOuterElementBoundaries(BemNode cp) {
+
+		assert (getShape() instanceof SubElementable);
+
+		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();
+		
+		if (this.coincidesWithAnElementIncidence(cp)) {
+			
+			ArrayList<double[][]> elmsNaturalCoords = ((SubElementable) getShape()).getOuterBoundaryNodesNaturalCoordinatesForConstElem();
+			ListIterator<double[][]> elIterator = elmsNaturalCoords.listIterator();
+			while (elIterator.hasNext()) {
+
+				double[][] elmNaturalCoords = elIterator.next();
+				BemElement be = new BemElement();
+				be.setShape(((SubElementable) getShape()).getBoundaryShape());
+
+				for (int i = 0; i < elmNaturalCoords.length; i++) {
+					be.addNode(new BemNode(new IPoint3d(getCartesianPointCoords(elmNaturalCoords[i], this.getShiftLambda()).toDoubleArray()), "-"));
+				}
+
+				be.setAnalysisModel(getAnalysisModel());
+
+				eBoundaries.add(be);
+
+			}
+			
+		}
+
+		return eBoundaries;
+
+	}
+	
+	@Override
 	public IVector getElementLength() {
 
-		if (getShape() instanceof BL1) {
+		if (getShape() instanceof BQ1) {
 
-			IVector vLength = new IVector(1);
-			IMatrix lim = (IMatrix) this.getElementValues(GEOMETRY_LIMITS);
-			IPoint3d p1 = new IPoint3d(lim.getElement(0, 0), lim.getElement(0, 1));
-			IPoint3d p2 = new IPoint3d(lim.getElement(1, 0), lim.getElement(1, 1));
-			double distance = p2.distance(p1);
-			vLength.setElement(0, distance);
-			return vLength;
-
-		} else if (getShape() instanceof BT1) {
-
-			double distance1 = 0;
-			double distance2 = 0;
-			double distance3 = 0;
+			double distance1 = 0.0;
+			double distance2 = 0.0;
 
 			IVector vLength = new IVector(2);
 
-			IMatrix lim = (IMatrix) this.getElementValues(GEOMETRY_LIMITS);
-			IPoint3d p1 = new IPoint3d(lim.getElement(0, 0), lim.getElement(0, 1));
-			IPoint3d p2 = new IPoint3d(lim.getElement(1, 0), lim.getElement(1, 1));
-			IPoint3d p3 = new IPoint3d(lim.getElement(2, 0), lim.getElement(2, 1));
-
-			distance1 = p1.distance(p2);
-			distance2 = p1.distance(p3);
-			distance3 = p2.distance(p3);
+			distance1 = geometricIncidences.get(0).getNode().getPoint().distance(geometricIncidences.get(1).getNode().getPoint());
+			distance2 = geometricIncidences.get(3).getNode().getPoint().distance(geometricIncidences.get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
-				if (distance1 > distance3) {
-					vLength.setElement(0, distance1);
-				} else {
-					vLength.setElement(0, distance3);
-				}
+				vLength.setElement(0, distance1);
 			} else {
-				if (distance2 > distance3) {
-					vLength.setElement(0, distance2);
-				} else {
-					vLength.setElement(0, distance3);
-				}
+				vLength.setElement(0, distance2);
+			}
+
+			distance1 = geometricIncidences.get(0).getNode().getPoint().distance(geometricIncidences.get(3).getNode().getPoint());
+			distance2 = geometricIncidences.get(1).getNode().getPoint().distance(geometricIncidences.get(2).getNode().getPoint());
+
+			if (distance1 > distance2) {
+				vLength.setElement(1, distance1);
+			} else {
+				vLength.setElement(1, distance2);
 			}
 
 			return vLength;
 
 		} else {
 
-			throw new UnsupportedOperationException("\nConstant shape " + getShape().getClass().getSimpleName() + " not defined.\n\n");
+			return new IVector(1);
 
 		}
 
 	}
-
+	
 	@Override
-	public IPoint3d[] getElementsBoundaryPointsList() {
+	public double getMinDistance(Node node) {
 
-		IMatrix mLimitPoints = (IMatrix) this.getElementValues().get(BemConstantElement.GEOMETRY_LIMITS);
-		IPoint3d[] bPoints = new IPoint3d[mLimitPoints.getNumRow()];
+		double dR1 = node.getPoint().distance(this.getIncidence().get(0).getPoint());
+		IVector dL = getElementLength();
 
-		for (int i = 0; i < mLimitPoints.getNumRow(); i++) {
-			IPoint3d p = new IPoint3d();
-			p.setX(mLimitPoints.getElement(i, 0));
-			p.setY(mLimitPoints.getElement(i, 1));
-			if (mLimitPoints.getNumCol() > 2) { p.setZ(mLimitPoints.getElement(i, 2)); }
-			bPoints[i] = p;
-		}
+		return (dR1 / dL.norm());
 
-		return bPoints;
+	}
+	
+	@Override
+	public IVector getExtrapolatedInternalVariable(double[] pointNaturalCoords) {
+
+		IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+
+		return var;
+
 	}
 
 	@Override
-	public IMatrix getElementsBoundaryPoints() {
+	public IVector getExtrapolatedDualInternalVariable(double[] pointNaturalCoords) {
 
-		IMatrix cN = getCartesianNodalCoordsMatrix();
-		IMatrix bPoints = new IMatrix(cN);
-		return bPoints;
+		IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+
+		return var;
+
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in element vertices. This method places all Internal Variables at each point in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in element vertices.
+	 */
+	public IMatrix getVerticesPointInternalVariables() {
+
+		int iNoIV = getAnalysisModel().getNumberOfInternalVariables();
+		IMatrix nodalInternalVar = new IMatrix(iNoIV, geometricIncidences.size());
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			BemNode node = (BemNode) geometricIncidences.get(i).getNode();
+			IVector nodalInternalVariables = new IVector(iNoIV);
+			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.IVAR)) {
+				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+			}
+			if (nodalInternalVariables != null) {
+				for (int j = 0; j < iNoIV; j++) {
+					nodalInternalVar.setElement(j, i, nodalInternalVariables.getElement(j));
+				}
+			}
+		}
+		return nodalInternalVar;
+
+
+	}
+
+	/**
+	 * Return the IMatrix containing the Internal Variables in element vertices. This method places all Internal Variables at each point in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in element vertices.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getVerticesPointDualInternalVariables() throws Exception {
+
+		int iNoDIV = getAnalysisModel().getNumberOfDualInternalVariables();
+		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, geometricIncidences.size());
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			BemNode node = (BemNode) geometricIncidences.get(i).getNode();
+			IVector nodalDualInternalVariables = new IVector(iNoDIV);
+			if (node.getDgn().getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DIVAR)) {
+				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+			}
+			if (nodalDualInternalVariables != null) {
+				for (int j = 0; j < iNoDIV; j++) {
+					nodalDualInternalVar.setElement(j, i, nodalDualInternalVariables.getElement(j));
+				}
+			}
+		}
+		return nodalDualInternalVar;
+
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in element vertices. This method places all Extrapolated Internal Variables at each point in one column of output matrix.
+	 * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
+	 * @param nRow number of values
+	 * @param nCols number of vertices
+	 * @param isNormalized indicates if the extrapolated values are normalized
+	 * @param supValue superior value of normalization
+	 * @param infValue inferior value of normalization
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element vertices.
+	 */
+	public IMatrix getExtrapolatedVerticesValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+
+		int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
+		IMatrix values = new IMatrix(numRows, geometricIncidences.size());
+		for (int i = 0; i < geometricIncidences.size(); i++) {
+			BemNode node = (BemNode) geometricIncidences.get(i).getNode();
+			Degeneration dg = node.getDgn();
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+			for (int j = 0; j < iv.getSize(); j++) {
+				values.setElement(j, i, iv.getElement(j));
+			}
+		}
+		return values;
 
 	}
 

@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.CellGenerationCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -46,6 +47,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /** A class representing an implicit assembler for a getModel().
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
@@ -608,15 +610,15 @@ public class BemImplicit extends BemAssembler {
 		HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
 
 		matrices.put(mAdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF()));
-		matrices.put(mBdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodes()));
+		matrices.put(mBdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodesDoF()));
 		matrices.put(mQdisp, new IMatrix(getiSizeEqBoundaryDoF(), getSizeOfS()));
 
 		matrices.put(mAidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF()));
-		matrices.put(mBidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodes()));
+		matrices.put(mBidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodesDoF()));
 		matrices.put(mQidisp, new IMatrix(getiSizeEqInternalDoF(), getSizeOfS()));
 
 		matrices.put(mAs, new IMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
-		matrices.put(mBs, new IMatrix(getSizeOfS(), getiSizeExpEqElementNodes()));
+		matrices.put(mBs, new IMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
 		matrices.put(mQs, new IMatrix(getSizeOfS(), getSizeOfS()));
 
 		return matrices;
@@ -1334,7 +1336,8 @@ public class BemImplicit extends BemAssembler {
 		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
 
 	}
-
+	
+	
 	/** {@inheritDoc} */
 	public IVector getNu() {
 
@@ -1360,12 +1363,106 @@ public class BemImplicit extends BemAssembler {
 		if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
 			model.extrapolateToBoundaryNodesSecondAndThirdBIE();
 		}
+		
+		if (model.getGeometricNodesList().size() != 0) {
+			model.extrapolateToGeometricNodesSecondAndThirdBIE();
+			model.extrapolateToGeometricNodesStateVariables();
+		}
 
+		// ---------------------------------------------------------------------------------------------
+		
+//		ArrayList<BemElement> newbes = CellGenerationCriteria.check(model);
+//		updateAssemblerForNewInternalElement(newbes);
+		
+		
 		// ---------------------------------------------------------------------------------------------
 
 		getModel().update();
 
 	}
+	
+//	public void updateAssemblerForNewInternalElement(ArrayList<BemElement> newbes) {
+//		
+//		numberEquationsForNewNodes(newbes);
+//		expandMatricesForNewNodes();
+//		assemblematricesforsome();
+//		prepareMatrices();
+//		
+//	}
+	
+	public void numberEquationsForNewNodes(ArrayList<BemElement> newbes) {
+		
+		BemModel model = (BemModel) getModel();
+		
+		int nunExpEqElementNodesDoF = getiSizeExpEqElementNodesDoF();
+		int nunEqInternalDoF = getiSizeEqInternalDoF();
+		int nunBoundaryAndInternalDIV = getSizeOfS();
+		
+		for (BemElement be : newbes) {
+			
+			for (ElementNode en : be.getIncidence()) {
+				
+				if (be.isInternal() && !be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
+					for (int j = 0; j < en.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
+						nunExpEqElementNodesDoF++;
+						en.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
+					}
+				}
+				
+				BemNode bn = (BemNode) en.getNode();
+				
+				if (bn.isInternal() && bn.getNodeValues(Node.EQUATIONS) == null && model.nodeActiveInitialField(bn)) {
+					
+					bn.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
+					
+					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
+						nunEqInternalDoF++;
+						bn.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalDoF);
+					}
+
+					for (int j = 0; j < bn.getNodeValues(Node.DIVEQUATIONS).getSize(); j++) {
+						nunBoundaryAndInternalDIV++;
+						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
+					}
+					
+				}
+				
+			}
+			
+		}
+		
+		setiSizeEqInternalDoF(nunEqInternalDoF);
+		setSizeOfS(nunBoundaryAndInternalDIV);
+		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
+		
+	}
+	
+	/** {@inheritDoc} */
+	public HashMap<String, IMatrix> expandMatricesForNewNodes() {
+		
+		
+	//	mAdisp;
+		
+
+		HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
+		
+		
+
+		matrices.put(mBdisp, new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqElementNodesDoF()));
+		matrices.put(mQdisp, new IMatrix(getiSizeEqBoundaryDoF(), getSizeOfS()));
+
+		matrices.put(mAidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF()));
+		matrices.put(mBidisp, new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqElementNodesDoF()));
+		matrices.put(mQidisp, new IMatrix(getiSizeEqInternalDoF(), getSizeOfS()));
+
+		matrices.put(mAs, new IMatrix(getSizeOfS(), getiSizeEqBoundaryDoF()));
+		matrices.put(mBs, new IMatrix(getSizeOfS(), getiSizeExpEqElementNodesDoF()));
+		matrices.put(mQs, new IMatrix(getSizeOfS(), getSizeOfS()));
+
+		return matrices;
+
+	}
+
 
 	/**This method returns a new matrix which is the multiplication of the two given matrices.
 	 * The first matrix is considered to be full, the second matrix is considered to be composed by blocks in the diagonal.

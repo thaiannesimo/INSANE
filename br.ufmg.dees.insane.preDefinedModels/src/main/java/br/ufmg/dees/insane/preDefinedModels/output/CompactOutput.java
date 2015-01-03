@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -180,6 +182,12 @@ public class CompactOutput {
 		if (print) {
 			s += "\n\nNODE INFORMATION\n";
 			for (Node n : model.getNodesList()) { s += printCompactNodeInfo(n, print); }
+			
+			if (((BemModel) model).getGeometricNodesList().size() != 0) {
+				s += "\n\nGeometric Nodes:\n";
+				for (Node n : ((BemModel) model).getGeometricNodesList()) { s += printCompactNodeInfo(n, print); }
+			}
+						
 			s += "\n\n------------------------------------------------------------------------------------------------";
 		}
 		return s;
@@ -232,6 +240,17 @@ public class CompactOutput {
 					s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
 				}
 			}
+			
+			if (((BemModel) model).getGeometricNodesList().size() != 0) {
+				s += "\n\nGeometric Nodes extrapolated values:\n";
+				for (Node n : ((BemModel) model).getGeometricNodesList()) {
+					s += "\n" + n.getLabel() + "\t";
+					for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
+						s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
+					}
+				}
+			}
+			
 			s += "\n\n------------------------------------------------------------------------------------------------";
 		}
 		return s;
@@ -267,6 +286,29 @@ public class CompactOutput {
 						}
 					}
 				}
+				
+				if (((BemModel) model).getGeometricNodesList().size() != 0) {
+					s += "\n\nGeometric Nodes extrapolated values:\n";
+					for (Node n : ((BemModel) model).getGeometricNodesList()) {
+						BemNode bn = (BemNode) n;
+						if (bn.getDgn().getRepresentation().getConstitutiveVariables().containsKey(key)) {
+							if (bn.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof IVector) {
+								IVector v = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(key);
+								s += "\n" + bn.getLabel() + "\t"; for (int i = 0; i < v.getSize(); i++) { s += v.getElement(i) + "\t"; }
+							}
+							if (bn.getDgn().getRepresentation().getConstitutiveVariables(key) instanceof Tensor) {
+								IMatrix m = ((Tensor) bn.getDgn().getRepresentation().getConstitutiveVariables(key)).getTensor();
+								s += "\n" + bn.getLabel() + "\t";
+								for (int i = 0; i < m.getNumRow(); i++) {
+									for (int j = 0; j < m.getNumCol(); j++) {
+										s += m.getElement(i, j) + "\t";
+									}
+								}
+							}
+						}
+					}
+				}
+				
 			}
 
 		} else if (Solver.getMethod().equals(MethodSelector.FEM)) {
@@ -441,7 +483,14 @@ public class CompactOutput {
 						}
 					}
 				} else {
-					s += "\n"; for (int i = 0; i < element.getIncidence().size(); i++) {	s += element.getIncidence().get(i).getNode().getLabel() + " "; }
+					s += "\n"; for (int i = 0; i < element.getIncidence().size(); i++) { s += element.getIncidence().get(i).getNode().getLabel() + " "; }
+					if (element instanceof BemConstantElement) {
+						s += "(Collocation Point); ";
+						for (int i = 0; i < ((BemConstantElement) element).getGeometricIncidences().size(); i++) {
+							s += ((BemConstantElement) element).getGeometricIncidences().get(i).getNode().getLabel() + " "; 
+						}
+						s += "(Geometric Vertices) ";
+					}
 				}
 
 			} else if (Solver.getMethod().equals(MethodSelector.FEM)) {

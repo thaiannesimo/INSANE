@@ -111,6 +111,20 @@ public class IterativeStrategySelector {
 		solution.setIterativeStrategy(its);
 
 	}
+	
+	/**@param solution A StaticEquilibriumPath.
+	 * @param params A Double[]. */
+	public static void setUpStrainControlIterativeStrategy(StaticEquilibriumPath solution, Double[] params) {
+
+		String nodeControl = params[0].toString().split("\\.")[0];
+		double strainTotalFactor = params[1];
+		IVector mC = new IVector(params.length - 2);
+		for (int i = 2; i < params.length; i++) {
+			mC.setElement(i - 2, params[i]);
+		}
+		IterativeStrategySelector.setUpStrainControlIterativeStrategy(strainTotalFactor, nodeControl, mC, solution);
+
+	}
 
 	/**@param elasticFactor A double.
 	 * @param solution A StaticEquilibriumPath. */

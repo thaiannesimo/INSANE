@@ -41,7 +41,11 @@ public interface SubElementable {
 	 * @param lb The shift parameter.
 	 * @return Array with the nodes numbers. */
 	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinates(int n, double[] lb);
-
+	
+	/** Get an array of nodes natural coordinates for the creation of the sub-elements for a constant element.
+	 * @return Array with the nodes numbers. */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem();
+	
 	/** Get the shape of the boundary of a given element.
 	 * @return The shape of the boundary. */
 	public Shape getBoundaryShape();
@@ -51,6 +55,10 @@ public interface SubElementable {
 	 * @param lb The shift parameter.
 	 * @return Array with the nodes numbers. */
 	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinates(int n, double[] lb);
+	
+	/** Get an array of nodes natural coordinates for the creation of the outer boundary elements for a constant element.
+	 * @return Array with the nodes numbers. */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem();
 
 	/** Get an IMatrix containing nodal coordinates of this shape in natural system. This method consider the lambda parameters of discontinuous elements.
 	 * @param lb The shift parameter.

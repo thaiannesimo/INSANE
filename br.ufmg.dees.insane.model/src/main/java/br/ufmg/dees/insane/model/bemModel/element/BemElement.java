@@ -968,6 +968,12 @@ public class BemElement extends ParametricElement {
 		return vTractions;
 
 	}
+	
+	/** Get the geometric shape.
+	 *  @return geometricShape The geometric shape. */
+	public Shape getGeometricShape() {
+		return getShape();
+	}
 
 	/** Evaluate the element's centroid.
 	 * @return The centroid point.
@@ -1508,6 +1514,36 @@ public class BemElement extends ParametricElement {
 			s += getIncidence().get(i).getNode().toString();
 		}
 		return s;
+	}
+	
+	/** Create an array of IVector with the
+	 * normal directions of each node.
+	 * @return An IVector[]. */
+	public IVector[] getBoudaryElementNodalNormals() {
+		
+		IVector[] dir = new IVector[this.getIncidence().size()];
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			dir[i] = this.getNodeNormal(this.getIncidence().get(i));
+		}
+		
+		return dir;
+		
+	}
+	
+	/** Create an array of IVector with the
+	 * normal directions, scaled by a factor of each node.
+	 * @param factor a double.
+	 * @return An IVector[]. */
+	public IVector[] getBoudaryElementNodalScaledNormals(double factor) {
+		
+		IVector[] dir = new IVector[this.getIncidence().size()];
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			dir[i] = this.getNodeNormal(this.getIncidence().get(i));
+			dir[i].scale(factor);
+		}
+		
+		return dir;
+		
 	}
 
 

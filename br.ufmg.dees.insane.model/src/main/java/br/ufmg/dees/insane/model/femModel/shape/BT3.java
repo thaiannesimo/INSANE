@@ -281,4 +281,16 @@ public class BT3 extends NCSTriangular implements SubElementable, Serializable  
 		throw new UnsupportedOperationException((Thread.currentThread().getStackTrace())[1].getMethodName());
 	}
 
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

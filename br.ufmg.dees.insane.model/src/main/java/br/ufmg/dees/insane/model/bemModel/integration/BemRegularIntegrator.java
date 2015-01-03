@@ -86,6 +86,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 		initMatrices(coefficientsMap, integrations, e, fs);
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		Shape gShape = e.getGeometricShape();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -94,11 +95,11 @@ public class BemRegularIntegrator extends BemIntegrator {
 		// (* Number of subelements: 1D = nse; 2D = nse * nse; 3D = nse * nse * nse. *)
 		int nse = getNumberOfSubElements(e, cp);
 
-		ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(shape, nse);
+		ArrayList<IMatrix> subelements = getSubelementsNaturalCoordsLimits(gShape, nse);
 
 		for (int j = 0; j < subelements.size(); j++) {
 
-			IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+			IntegrationPoint.fillArrayWithIntegrationPoints(gShape.getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
 
 			IMatrix subelementLimits = subelements.get(j);
 
@@ -111,7 +112,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 				transformSubelementNatCoordsToElementNatCoords(e, subelementLimits, gaussPoint);
 
 				IVector shapeFunction = shape.getShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = gShape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
@@ -140,7 +141,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 	 * @param originalNaturalCoordinate The coordinate of the integration point in the original natural coordinates system. */
 	private static void transformSubelementNatCoordsToElementNatCoords(BemElement e, IMatrix subelementLimits, double[] originalNaturalCoordinate) {
 
-		if (!(e.getShape() instanceof BU1)) {
+		if (!(e.getGeometricShape() instanceof BU1)) {
 
 			for (int i = 0; i < originalNaturalCoordinate.length; i++) {
 
@@ -164,7 +165,7 @@ public class BemRegularIntegrator extends BemIntegrator {
 
 		double jac = 1.0;
 
-		if (!(e.getShape() instanceof BU1)) {
+		if (!(e.getGeometricShape() instanceof BU1)) {
 
 			for (int i = 0; i < subelementLimits.getNumRow(); i++) {
 

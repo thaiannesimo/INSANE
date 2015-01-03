@@ -156,7 +156,7 @@ public abstract class BemAssembler implements Assembler {
 	public int getiSizeEqInternalDoF() { return iSizeEqInternalDoF; }
 
 	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
-	public int getiSizeExpEqElementNodes() { return iSizeExpEqBoundaryElementNodesDoF; }
+	public int getiSizeExpEqElementNodesDoF() { return iSizeExpEqBoundaryElementNodesDoF; }
 
 
 
@@ -405,7 +405,7 @@ public abstract class BemAssembler implements Assembler {
 	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system. */
 	public void mountXp() {
 
-		IVector vXp = new IVector(getiSizeExpEqElementNodes());
+		IVector vXp = new IVector(getiSizeExpEqElementNodesDoF());
 
 		for (Element e : getModel().getElementsList()) {
 

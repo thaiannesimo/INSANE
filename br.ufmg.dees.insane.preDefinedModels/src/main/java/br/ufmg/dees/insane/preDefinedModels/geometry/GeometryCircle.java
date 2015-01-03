@@ -85,6 +85,33 @@ public class GeometryCircle extends GeometryEdge {
         setNodesList(new ArrayList<Node>());
         setElementsList(new ArrayList<Element>());
     }
+    
+    /**@param label A String.
+     * @param pi A IPoint3d.
+     * @param pf A IPoint3d.
+     * @param radius A double.
+     * @param center A IPoint3d.
+     * @param thetai A double.
+     * @param thetaf A double.
+     * @param nunFactorlessElements A int.
+     * @param elemType A String. */
+    public GeometryCircle(String label, GeometryCorner pi, GeometryCorner pf, double radius, IPoint3d center, double thetai, double thetaf, int nunFactorlessElements, String elemType) {
+        checkAngles(thetai, thetaf);
+        setElementType(elemType);
+        setNunOfFactorlessElements(nunFactorlessElements);
+        setPi(pi);
+        setPf(pf);
+        this.radius = radius;
+        this.center = center;
+        this.thetai = thetai;
+        this.thetaf = thetaf;
+        setLabel(label);
+        setNodesList(new ArrayList<Node>());
+        setElementsList(new ArrayList<Element>());
+        
+        setInternal(true);
+        
+    }
 
     @Override
     public double getXCoordAt(double xi) {

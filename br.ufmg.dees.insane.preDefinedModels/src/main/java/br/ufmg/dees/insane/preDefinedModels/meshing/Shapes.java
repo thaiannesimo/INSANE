@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.shape.BL1;
 import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BQ1;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.BT1;
@@ -100,6 +101,11 @@ public class Shapes {
 				if (elemGeometry.equals(Shapes.TRIANGULAR)) {
 					shape = model.getShape(BT1.class.getSimpleName());
 					if (shape == null) { shape = new BT1(); model.add(shape); }
+					return shape;
+				}
+				if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
+					shape = model.getShape(BQ1.class.getSimpleName());
+					if (shape == null) { shape = new BQ1(); model.add(shape); }
 					return shape;
 				}
 			}
