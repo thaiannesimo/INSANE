@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ModelMaterialListDialog;
@@ -51,10 +53,12 @@ public class CreateMaterialCommand implements Command {
 	 * Initializes the {@link ModelMaterialListDialog}.
 	 */
 	public void execute() {
-			
-		ModelMaterialListDialog dlg = new ModelMaterialListDialog(parent);
-		dlg.setVisible(true);	
-		
+		if (parent.getCombinable().getConstitutiveModel() != null) {
+			ModelMaterialListDialog dlg = new ModelMaterialListDialog(parent);
+			dlg.setVisible(true);				
+		} else {
+			JOptionPane.showMessageDialog(parent, "You have to select the constitutive model first.", "Missing Constitutive Model", JOptionPane.WARNING_MESSAGE);
+		}
 	}
 	
 	/**
@@ -72,7 +76,5 @@ public class CreateMaterialCommand implements Command {
 		// TODO Auto-generated method stub
 		
 	}
-
-	
 
 }

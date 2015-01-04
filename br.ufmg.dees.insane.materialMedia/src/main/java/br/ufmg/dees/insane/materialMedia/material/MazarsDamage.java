@@ -31,8 +31,10 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 
 /**
  * A class representing Damage Material by Mazars, 1989. 
@@ -104,14 +106,22 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 	 * Constructs a Concrete bilinear Material and sets its keys.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param aT aT
+	 * @param aC aC
+	 * @param bT bT
+	 * @param bC bC
 	 * @param ko ko
 	 */
-	public MazarsDamage(double e0, double ni, double ko) {
+	public MazarsDamage(double e0, double ni, double aT, double aC, double bT, double bC, double ko) {
 		this.setLabel("MazarsDamage");
-		this.setMaterialValues(new HashMap<String, Double>(8, 1));
+		this.setMaterialValues(new HashMap<String, Double>(7));
 		this.setMaterialValues(MazarsDamage.E0, e0);
-		this.setMaterialValues(MazarsDamage.KAPPA_0, ko);
 		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(MazarsDamage.ALPHA_T, aT);
+		this.setMaterialValues(MazarsDamage.ALPHA_C, aC);
+		this.setMaterialValues(MazarsDamage.BETHA_T, bT);
+		this.setMaterialValues(MazarsDamage.BETHA_C, bC);
+		this.setMaterialValues(MazarsDamage.KAPPA_0, ko);
 	}
 
 	/** {@inheritDoc} */
@@ -309,7 +319,11 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMazars) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

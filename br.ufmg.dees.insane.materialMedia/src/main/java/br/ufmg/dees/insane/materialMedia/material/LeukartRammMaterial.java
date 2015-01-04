@@ -31,8 +31,17 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBiDissipativeModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -153,8 +162,18 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
-		if (a instanceof UnifiedConstitutiveModel && !(a instanceof UCMMultipleLoadingFunction)) {
+		if (a instanceof UCMMLFBiDissipativeModel) {
 			return true;
+		}
+		if (a instanceof UCMMultipleLoadingFunction) {
+			if (!(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCAxisymmetricFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCAxisymmetricFilter)) {
+				return true;				
+			}
+		}
+		if (a instanceof UCMSingleLoadingFunction) {
+			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)) {
+				return true;			
+			}
 		}
 		return false;
 	}

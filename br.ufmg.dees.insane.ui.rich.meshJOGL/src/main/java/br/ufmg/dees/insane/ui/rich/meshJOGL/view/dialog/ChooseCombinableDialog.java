@@ -136,7 +136,7 @@ public class ChooseCombinableDialog extends JDialog {
 		combinablesPanel = new JPanel();
 		combinablesPanel.setLayout(new GridLayout());
 		combinablesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		combinablesPanel.setBounds(25, 10, 350, 300);
+		combinablesPanel.setBounds(8, 10, 380, 300); // (25, 10, 350, 300)
 		getContentPane().add(combinablesPanel);
 
 		// combinablesList

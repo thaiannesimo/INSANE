@@ -308,15 +308,23 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new PolarLinearElasticIsotropic());
 		imats.add(new PolarVonMises());
 		imats.add(new VonMises());
-		imats.add(new FMBMBilinear(0, 0, 0, 0, 0)); 												// double e0, double ni, double e2, double fc, double ft
-		imats.add(new FMBMBilinearCarreira(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double et, double kt
-		imats.add(new FMBMBilinearIngraffea(0, 0, 0, 0, 0, 0, 0)); 									// double e0, double ni, double e2, double fc, double ft, double h, double gf
-		imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.003, 2.0, 0.00028, 0.05)); 				// double e0, double ni, double fc, double ec, double ft, double et, double bth
-		imats.add(new FMBMCarreiraBilinear(0, 0, 0, 0, 0, 0, 0, 0)); 								// double e0, double e2, double fc, double ec, double ft, double et, double ni, double shearfactor
-		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); 	// double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
-		imats.add(new FMBMShearMaterial(0, 0, 0));													// double d0II, double tu, double gfs
-		imats.add(new FMBMStandardTrilinear(0, 0, 0, 0, 0, 0, 0, 0));								// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double sp2
-		imats.add(new FMBMTrilinear(0, 0, 0, 0, 0, 0, 0, 0));										// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs
+		imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); 							// double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
+		imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); 						// double e0, double ni, double e2, double fc, double ft, double et, double bth
+		imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));					// double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
+		imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); 								// double e0, double ni, double fc, double ec, double ft, double et, double bth
+		imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));			// double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
+		imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); 					// double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
+		imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));				// double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
+		imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));		// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
+		imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));						// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
+		imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));							// double e0, double ni, double aT, double aC, double bT, double bC, double ko
+		imats.add(new DeVreeMaterial(0.0, 0.0, 0.0));																// double e0, double ni, double kr
+		imats.add(new LemaitreChabocheMaterial(0.0, 0.0));															// double e0, double ni
+		imats.add(new MazarsLemaitreMaterial(0.0, 0.0));															// double e0, double ni
+		imats.add(new SimoJuMaterial(0.0, 0.0));																	// double e0, double ni
+		imats.add(new IFIMaterial(0.0, 0.0));																		// double e0, double ni
+		imats.add(new JuMaterial(0.0, 0.0));																		// double e0, double ni
+		imats.add(new MazarsMaterial(0.0, 0.0));																	// double e0, double ni
 		return imats;
 	}
 

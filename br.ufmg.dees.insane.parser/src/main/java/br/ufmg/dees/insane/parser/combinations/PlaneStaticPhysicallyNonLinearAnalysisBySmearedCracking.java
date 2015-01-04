@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartVree;
@@ -125,7 +125,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 	public PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking(String analysisModelLabel) {
 		this.setAnalysisModel(analysisModelLabel);
 		
-		this.setConstitutiveModel(new UCMMultipleLoadingFunction());
+		this.setConstitutiveModel(new SmearedCrackingConstitutiveModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
@@ -155,7 +155,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 	 * @return the label of this class.
 	 */
 	public String getLabel() {
-		return "Plane Static Physically Non-Linear Analysis-Smeared Cracking";
+		return "Plane Static Physically Non-Linear Analysis by Smeared Cracking";
 	}
 
 	/** {@inheritDoc} */
@@ -442,7 +442,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 		if (this.getComplementOfConstModel().equals("Fixed smeared crack")) {
 			text = "MLFOCM_SCM_FD";
 		} else if (this.getComplementOfConstModel().equals("Rotating smeared crack")) {
-			text =  "MLFOCM_SCM_RD";
+			text = "MLFOCM_SCM_RD";
 		}
 		
 		this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));

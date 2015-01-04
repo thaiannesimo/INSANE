@@ -349,8 +349,10 @@ public abstract class Combinable implements Serializable {
 			return new PlateStaticLinearAnalysis();		
 		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
-		} else if (s.equals("Plane Static Physically Non-Linear Analysis-Smeared Cracking")) {
+		} else if (s.equals("Plane Static Physically Non-Linear Analysis by Smeared Cracking")) {
 			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking();
+		} else if (s.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis();
 		} else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -374,8 +376,10 @@ public abstract class Combinable implements Serializable {
 			return new PlateStaticLinearAnalysis(analysisModelLabel);		
 		} else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
-		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis-Smeared Cracking")) {
+		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis by Smeared Cracking")) {
 			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking(analysisModelLabel);
+		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -407,7 +411,8 @@ public abstract class Combinable implements Serializable {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Plane Static Linear Analysis");
 		s.add("Plate Static Linear Analysis");	
-		s.add("Plane Static Physically Non-Linear Analysis-Smeared Cracking");
+		s.add("Plane Static Physically Non-Linear Analysis by Smeared Cracking");
+		s.add("Plane Static Physically Non-Linear Analysis by Isotropic Damage");
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}

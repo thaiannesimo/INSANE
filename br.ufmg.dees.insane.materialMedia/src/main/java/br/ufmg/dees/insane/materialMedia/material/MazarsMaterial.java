@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -336,7 +338,11 @@ public class MazarsMaterial extends Material implements Serializable {
 	 * @return true or false
 	 */
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMSIDamageMazars) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

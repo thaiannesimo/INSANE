@@ -1360,6 +1360,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		menuModel.removeAll();
 		menuModel.setMnemonic(KeyEvent.VK_M);
 
+		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
+			menuModel.addSeparator();
+
+			menuModel.add(itemSetCompConstModel);
+			itemSetCompConstModel.removeListeners();
+			itemSetCompConstModel.setCommand(cmdChooseCompConstModel);
+			itemSetCompConstModel.addActionListener(this);			
+		}
+		
 		menuModel.add(itemModelMatList);
 		itemModelMatList.removeListeners();
 		itemModelMatList.setCommand(cmdMaterialList);
@@ -1388,15 +1397,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemListData.removeListeners();
 		itemListData.setCommand(cmdListElements);
 		itemListData.addActionListener(this);
-
-		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
-			menuModel.addSeparator();
-
-			menuModel.add(itemSetCompConstModel);
-			itemSetCompConstModel.removeListeners();
-			itemSetCompConstModel.setCommand(cmdChooseCompConstModel);
-			itemSetCompConstModel.addActionListener(this);			
-		}
 		
 		menuModel.addSeparator();
 
@@ -1590,16 +1590,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private JToolBar getToolBarModel() {
 		modelToolBar.removeAll();
 		modelToolBar.setFloatable(true);
-
-		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
-			modelToolBar.add(btnSetCompConstModel);
-			setDimensionButtons(btnSetCompConstModel);
-			btnSetCompConstModel.removeListeners();
-			btnSetCompConstModel.setCommand(cmdChooseCompConstModel);
-			btnSetCompConstModel.addActionListener(this);
-			
-			modelToolBar.addSeparator();
-		}
 		
 		modelToolBar.add(btnCheckData);
 		setDimensionButtons(btnCheckData);
@@ -1708,6 +1698,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		secmatToolBar.removeAll();
 		secmatToolBar.setFloatable(true);
 
+		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
+			secmatToolBar.add(btnSetCompConstModel);
+			setDimensionButtons(btnSetCompConstModel);
+			btnSetCompConstModel.removeListeners();
+			btnSetCompConstModel.setCommand(cmdChooseCompConstModel);
+			btnSetCompConstModel.addActionListener(this);
+		}
+		
 		secmatToolBar.add(btnMaterialList);
 		setDimensionButtons(btnMaterialList);
 		btnMaterialList.removeListeners();

@@ -2860,6 +2860,24 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
 						}
+						// Read "<D_0_II ...>" used in materials FMBMShearMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "D_0_II"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, Double.parseDouble(text));
+						}						
+						// Read "<tu ...>" used in materials FMBMShearMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "tu"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.T_U, Double.parseDouble(text));
+						}							
+						// Read "<Gf_s ...>" used in materials FMBMShearMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Gf_s"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, Double.parseDouble(text));
+						}						
 						// Read "<Betha ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
 						if (!(xmlElement == null)) {
@@ -7140,6 +7158,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E0))));
 					elmMaterial.addChild(elmE0);
 				}
+				
 				if (material.getMaterialValues().containsKey(Concrete.E_S)) {
 					// Creating element "Es"
 					OMElement elmEs = fac.createOMElement("Es", "http://www.dees.ufmg.br", null);
@@ -7744,7 +7763,69 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 				}
 
-
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.E2)) {
+					// Creating element "E2"
+					OMElement elmE2 = fac.createOMElement("E2", "http://www.dees.ufmg.br", null);
+					elmE2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.E2))));
+					elmMaterial.addChild(elmE2);
+				}
+				
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.D_0_II)) {
+					// Creating element "D_0_II"
+					OMElement elmD0II = fac.createOMElement("D_0_II", "http://www.dees.ufmg.br", null);
+					elmD0II.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.D_0_II))));
+					elmMaterial.addChild(elmD0II);
+				}
+				
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.T_U)) {
+					// Creating element "tu"
+					OMElement elmTU = fac.createOMElement("tu", "http://www.dees.ufmg.br", null);
+					elmTU.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.T_U))));
+					elmMaterial.addChild(elmTU);
+				}
+				
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.GF_S)) {
+					// Creating element "Gf_s"
+					OMElement elmGFS = fac.createOMElement("Gf_s", "http://www.dees.ufmg.br", null);
+					elmGFS.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.GF_S))));
+					elmMaterial.addChild(elmGFS);
+				}				
+				
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ALPHA)) {
+					// Creating element "alpha"
+					OMElement elmALPHA = fac.createOMElement("alpha", "http://www.dees.ufmg.br", null);
+					elmALPHA.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA))));
+					elmMaterial.addChild(elmALPHA);
+				}
+				
+				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.SP1)) {
+					// Creating element "sp1"
+					OMElement elmSP1 = fac.createOMElement("sp1", "http://www.dees.ufmg.br", null);
+					elmSP1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.SP1))));
+					elmMaterial.addChild(elmSP1);
+				}
+				
+				if (material.getMaterialValues().containsKey(Concrete.F_T_R1)) {
+					// Creating element "Ftr1"
+					OMElement elmFTR1 = fac.createOMElement("Ftr1", "http://www.dees.ufmg.br", null);
+					elmFTR1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T_R1))));
+					elmMaterial.addChild(elmFTR1);
+				}
+				
+				if (material.getMaterialValues().containsKey(Concrete.F_T_R3)) {
+					// Creating element "Ftr3"
+					OMElement elmFTR3 = fac.createOMElement("Ftr3", "http://www.dees.ufmg.br", null);
+					elmFTR3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T_R3))));
+					elmMaterial.addChild(elmFTR3);
+				}
+				
+				if (material.getMaterialValues().containsKey(Concrete.L_C_S)) {
+					// Creating element "lcs"
+					OMElement elmLCS = fac.createOMElement("lcs", "http://www.dees.ufmg.br", null);
+					elmLCS.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.L_C_S))));
+					elmMaterial.addChild(elmLCS);
+				}
+				
 				//				if (material instanceof MomentCurvatureMaterial) {
 				//					OMElement elmTagBondLawX = fac.createOMElement("BondLawX", "http://www.dees.ufmg.br", null);
 				//					elmTagBondLawX.addAttribute("class", "" + ((BondMaterial) material).getLawX().getClass().getSimpleName(), null);

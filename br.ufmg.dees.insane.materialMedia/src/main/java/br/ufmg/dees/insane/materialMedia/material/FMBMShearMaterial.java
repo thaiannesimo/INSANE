@@ -48,16 +48,28 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 
 	/**
 	 * The Constructor method for this class.
+	 * @param e0 e0
+	 * @param ni ni
 	 * @param d0II d0II
 	 * @param tu tu
 	 * @param gfs gfs
+	 * @param lc lc
+	 * @param bth bth
+	 * @param fc fc
+	 * @param ft ft
 	 */
-	public FMBMShearMaterial(double d0II, double tu, double gfs) {
+	public FMBMShearMaterial(double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft) {
 		this.setLabel("FMBMShearMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(3));
+		this.setMaterialValues(new HashMap<String, Double>(9));
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
+		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, d0II);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.T_U, tu);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, gfs);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
 	}
 
 	/** {@inheritDoc} */

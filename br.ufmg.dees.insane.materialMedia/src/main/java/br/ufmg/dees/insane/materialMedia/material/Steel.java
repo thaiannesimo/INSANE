@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 
 /**
@@ -67,7 +68,9 @@ public abstract class Steel extends Material implements Damageable {
 			return true;
 		}
 		if (a instanceof UCMSingleLoadingFunction) {
-			return true;
+			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)) {
+				return true;			
+			}
 		}
 		return false;
 	}

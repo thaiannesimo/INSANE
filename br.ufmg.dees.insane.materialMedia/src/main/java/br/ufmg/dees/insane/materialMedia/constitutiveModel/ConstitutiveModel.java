@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissip
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
@@ -521,7 +522,7 @@ public abstract class ConstitutiveModel {
 		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_AxisymmetricMfree")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
-			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
+			MLFOCMFixedSCAxisymmetricFilter filter = new MLFOCMFixedSCAxisymmetricFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Solid")) {

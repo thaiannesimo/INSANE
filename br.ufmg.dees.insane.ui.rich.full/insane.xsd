@@ -399,6 +399,9 @@
 				<xs:element minOccurs="0" ref="E2"/>
 				<xs:element minOccurs="0" ref="KC"/>
 				<xs:element minOccurs="0" ref="KT"/>
+				<xs:element minOccurs="0" ref="D_0_II"/>
+				<xs:element minOccurs="0" ref="tu"/>
+				<xs:element minOccurs="0" ref="Gf_s"/>
 				<xs:element minOccurs="0" ref="Betha"/>
 				<xs:element minOccurs="0" ref="Betha_T"/>
 				<xs:element minOccurs="0" ref="Betha_C"/>
@@ -537,6 +540,9 @@
 	<xs:element name="E2" type="xs:double"/>
 	<xs:element name="KC" type="xs:double"/>
 	<xs:element name="KT" type="xs:double"/>
+	<xs:element name="D_0_II" type="xs:double"/>
+	<xs:element name="tu" type="xs:double"/>
+	<xs:element name="Gf_s" type="xs:double"/>
 	<xs:element name="Betha" type="xs:double"/>
 	<xs:element name="Betha_T" type="xs:double"/>
 	<xs:element name="Betha_C" type="xs:double"/>

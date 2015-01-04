@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 
 /**
@@ -72,6 +73,8 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 		} else if (combinable instanceof PlateStaticLinearAnalysis) {
 			in =  new InternalInterfacePlaneMesh();			
 		} else if (combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking) {
+			in = new InternalInterfacePlaneMesh();
+		} else if (combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage) {
 			in = new InternalInterfacePlaneMesh();
 		}
 		

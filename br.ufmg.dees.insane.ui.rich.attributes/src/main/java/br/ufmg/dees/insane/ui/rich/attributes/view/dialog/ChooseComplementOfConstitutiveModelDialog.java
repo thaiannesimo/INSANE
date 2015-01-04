@@ -115,7 +115,11 @@ public class ChooseComplementOfConstitutiveModelDialog extends JDialog implement
   		compConstModelList = new JList<String>();
   		compConstModelList.setListData(combinable.getComplementConstModelTypes());
   		compConstModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		compConstModelList.setSelectedIndex(0);
+  		if (this.combinable.getComplementOfConstModel() != null) {
+  			compConstModelList.setSelectedValue(this.combinable.getComplementOfConstModel(), true);  			
+  		} else {
+  	  		compConstModelList.setSelectedIndex(0);	  			
+  		}
   		compConstModelList.setVisibleRowCount(6);
   		compConstModelList.setFixedCellHeight(20);
   		compConstModelList.setAutoscrolls(true);

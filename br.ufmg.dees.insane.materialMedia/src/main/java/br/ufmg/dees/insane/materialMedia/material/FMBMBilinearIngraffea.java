@@ -54,10 +54,11 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 	 * @param ft ft
 	 * @param h h
 	 * @param gf gf
+	 * @param bth bth
 	 */
-	public FMBMBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf) {
+	public FMBMBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth) {
 		this.setLabel("FMBMBilinearIngraffea");
-		this.setMaterialValues(new HashMap<String, Double>(7));
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
@@ -65,6 +66,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.H, h);
 		this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
 	}
 
 	/**{@inheritDoc} */
@@ -124,6 +126,60 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 		return x;
 	}
 
+	/** {@inheritDoc} */
+	public double getInelasticModulus(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+		double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+		double et = ft / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		double ec = fc / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		double euc = ec + fc / e2;
+		double k = (h * ft) / gf;
+		double x = 0.0;
+
+		// Ingrafea
+		if (e11 > 0.0) {
+
+			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = et;
+			}
+
+			if (e11 < ft / e0) {
+				x = 0.0;
+			}
+			if (e11 >= ft / e0) {
+				x = (ft * Math.exp(-k * (e11 - et))) / (e0 * (e11 * e11)) + ((k * ft * Math.exp(-k * (e11 - et))) / (e0 * e11));
+			}
+		}
+
+		// Bilinear
+		if (e11 < 0.0) {
+			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = ec;
+			}
+			if (Math.abs(e11) < ec) {
+				x = 0.0;
+			}
+			if (Math.abs(e11) > ec) {
+				x = (e2 / (e0 * (-e11))) - (e2 * ((-e11) + ec * ((e0 / e2) + 1.0))) / (e0 * ((-e11) * (-e11)));
+			}
+			if (Math.abs(e11) > euc) {
+				x = 0.0;
+			}
+		}
+
+		if (e11 == 0.0) {
+			x = 0.0;
+		}
+
+		return x;
+	}
+	
 	/**{@inheritDoc} */
 	@Override
 	protected double getPs(double e11) {
@@ -165,6 +221,55 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 
 		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
 			x = FractureMechanicsBasedMaterials.getZERO();
+		}
+
+		return x;
+	}
+
+	/** {@inheritDoc} */
+	public double getDamage(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+		double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+		double et = ft / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		double ec = fc / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		double euc = ec + fc / e2;
+		double k = (h * ft) / gf;
+		double x = 0.0;
+
+		
+		if (e11 > 0.0) {
+			if (e11 < ft / e0) {
+				x = 0.0;
+			}
+			if (e11 >= ft / e0) {
+				x = 1.0 - ((1.0 / (e0 * e11)) * (ft * Math.exp(-k * (e11 - et))));
+			}
+		}
+		
+		// compression law Bilinear
+		if (e11 < 0.0) {
+			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = ec;
+			}
+			if (Math.abs(e11) < ec) {
+				x = 0.0;
+			}
+			if (Math.abs(e11) > ec) {
+				x = 1.0 - (1.0 / e0) * ((-e2) * (-e11 - ec * (1.0 - (e0 / (-e2))))) / (-e11);
+			}
+			if (Math.abs(e11) > euc) {
+				x = 1.0;
+			}
+		}
+
+		if (e11 == 0.0) {
+			x = 0.0;
 		}
 
 		return x;
