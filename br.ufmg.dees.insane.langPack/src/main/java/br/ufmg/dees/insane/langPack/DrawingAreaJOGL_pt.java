@@ -220,6 +220,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 			{ "dlgDCCError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;" },
 			{ "dlgDCCError2", "\n2- O ID deve ser v\u00e1lido;" },
 			{ "dlgDCCError3", "\n3- Os v\u00e9rtices devem ser diferentes." },
+			
+			// Draw L3 Curve Dialog
+			{ "dlgDL3CTitle", "Desenhar Curva L3" },
+						
+			// Draw L4 Curve Dialog
+			{ "dlgDL4CTitle", "Desenhar Curva L4" },
 
 			// Draw Edge Dialog
 			{ "dlgDEdTitle", "Desenhar Aresta" },

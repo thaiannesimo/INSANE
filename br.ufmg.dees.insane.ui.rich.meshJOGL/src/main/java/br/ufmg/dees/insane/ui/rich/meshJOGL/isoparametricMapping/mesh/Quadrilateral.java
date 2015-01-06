@@ -15,6 +15,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -29,64 +30,49 @@ public class Quadrilateral {
 
 	private HalfEdgeDataStructure dataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
-	private LinkedList<Vertex> outerVertices = null;
 
 	/**
-	 * @param dataStructure
+	 * @param isoParametricMeshConstructor
 	 */
-	public Quadrilateral(MeshConstructor meshConstructor) {
+	public Quadrilateral(IsoParametricMeshConstructor isoParametricMeshConstructor) {
 		super();
-		this.dataStructure = meshConstructor.getDataStructure();
-		this.outerEdges = meshConstructor.getOuterEdges();
-		this.outerVertices = meshConstructor.getOuterVertices();
+		this.dataStructure = isoParametricMeshConstructor.getDataStructure();
+		this.outerEdges = isoParametricMeshConstructor.getOuterEdges();
 	}
 
 	/**
-	 * @return
+	 * @return dataStructure
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		return dataStructure;
 	}
 
 	/**
-	 * @param dataStructure
+	 * @param dataStructure 
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
 	}
 
 	/**
-	 * @return
+	 * @return outerEdges
 	 */
 	public LinkedList<Edge> getOuterEdges() {
 		return outerEdges;
 	}
 
 	/**
-	 * @param outerEdges
+	 * @param outerEdges 
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
+	
 
 	/**
-	 * @return
-	 */
-	public LinkedList<Vertex> getOuterVertices() {
-		return outerVertices;
-	}
-
-	/**
-	 * @param outerVertices
-	 */
-	public void setOuterVertices(LinkedList<Vertex> outerVertices) {
-		this.outerVertices = outerVertices;
-	}
-
-	/**
-	 * @param face
-	 * @param h
-	 * @param v
+	 * @param face 
+	 * @param h 
+	 * @param v 
 	 */
 	public void generateQuadrilateralMesh(Face face, int h, int v) {
 
@@ -100,7 +86,7 @@ public class Quadrilateral {
 		CsiEtaMesh basis = new CsiEtaMesh();
 		basis.generateMesh(h, v);
 
-		Curve curveList[] = new Curve[4];
+		Curve[] curveList = new Curve[4];
 		IMatrix boundaryKnots = new IMatrix(12, 3);
 
 		for (int i = 0; i < 4; i++) {
@@ -131,6 +117,11 @@ public class Quadrilateral {
 
 			if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L4Curve) {
 				L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L3Curve) {
+				L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
 				curve.setNParts(3);
 				curveList[i] = curve;
 
@@ -180,11 +171,11 @@ public class Quadrilateral {
 
 		}
 
-		int indexList[] = new int[basis.getnPoints()];
+		int[] indexList = new int[basis.getnPoints()];
 
 		for (int i = 1; i <= basis.getnPoints(); i++) {
 
-			double naturalCoords[] = new double[2];
+			double[] naturalCoords = new double[2];
 			naturalCoords[0] = basis.getPoint(i).getCoordCsi();
 			naturalCoords[1] = basis.getPoint(i).getCoordEta();
 
@@ -216,7 +207,8 @@ public class Quadrilateral {
 			}
 
 		}
-
+		
+		System.out.println(this.getDataStructure().getVerticesList().size());
 		int lastFaceId = this.getDataStructure().getFacesList().size();
 
 		int contEdge = 1;
@@ -235,23 +227,23 @@ public class Quadrilateral {
 				knot3 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h]);
 				knot4 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h - 1]);
 
-				IPoint3d auxiliarPoints[] = new IPoint3d[13];
-
-				for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
-					if (k != 1 && k != 4 && k != 7 && k != 10) {
-						double naturalCoords[] = new double[2];
-						naturalCoords[0] = basis.getElement(nElement).getKnot(k).getCoordCsi();
-						naturalCoords[1] = basis.getElement(nElement).getKnot(k).getCoordEta();
-
-						Q12 q12 = new Q12();
-						IVector formFunctions = q12.getShapeFunction(naturalCoords, boundaryKnots);
-
-						IVector cartesianCoordinates = new IVector(3);
-						cartesianCoordinates.mult(formFunctions, boundaryKnots);
-
-						auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
-					}
-				}
+//				IPoint3d[] auxiliarPoints = new IPoint3d[13];
+//
+//				for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
+//					if (k != 1 && k != 4 && k != 7 && k != 10) {
+//						double[] naturalCoords = new double[2];
+//						naturalCoords[0] = basis.getElement(nElement).getKnot(k).getCoordCsi();
+//						naturalCoords[1] = basis.getElement(nElement).getKnot(k).getCoordEta();
+//
+//						Q12 q12 = new Q12();
+//						IVector formFunctions = q12.getShapeFunction(naturalCoords, boundaryKnots);
+//
+//						IVector cartesianCoordinates = new IVector(3);
+//						cartesianCoordinates.mult(formFunctions, boundaryKnots);
+//
+//						auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
+//					}
+//				}
 
 				Edge newEdge1 = new Edge(knot1, knot2);
 				Edge newEdge2 = new Edge(knot2, knot3);

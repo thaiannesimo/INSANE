@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -171,6 +172,20 @@ public class EdgesComposer implements Composable {
 					// composes a cubic curve
 				} else if (shapeCurve instanceof CubicCurve) {
 					CubicCurve auxCurve = (CubicCurve) shapeCurve;
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+
+					for (int a = 0; a < (np - 1); a++) {
+						IPoint3d coord1 = auxCurve.getDiscrete()[a];
+						IPoint3d coord2 = auxCurve.getDiscrete()[a + 1];
+						LineDraw lD = new LineDraw(coord1, coord2, this.view, eList.get(i));
+						edgesList.add(lD);
+					}
+					shapeCurve = auxCurve;
+					
+					// composes a l3 curve
+				} else if (shapeCurve instanceof L3Curve) {
+					L3Curve auxCurve = (L3Curve) shapeCurve;
 					auxCurve.setNParts(100);
 					int np = auxCurve.getDiscrete().length;
 

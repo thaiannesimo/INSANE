@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -58,13 +59,13 @@ public class Triangular {
 	private LinkedList<Vertex> outerVertices = null;
 
 	/**
-	 * @param meshConstructor 
+	 * @param isoParametricMeshConstructor 
 	 */
-	public Triangular(MeshConstructor meshConstructor) {
+	public Triangular(IsoParametricMeshConstructor isoParametricMeshConstructor) {
 		super();
-		this.dataStructure = meshConstructor.getDataStructure();
-		this.outerEdges = meshConstructor.getOuterEdges();
-		this.outerVertices = meshConstructor.getOuterVertices();
+		this.dataStructure = isoParametricMeshConstructor.getDataStructure();
+		this.outerEdges = isoParametricMeshConstructor.getOuterEdges();
+		this.outerVertices = isoParametricMeshConstructor.getOuterVertices();
 	}
 
 	/**
@@ -157,6 +158,11 @@ public class Triangular {
 
 			if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L4Curve) {
 				L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
+				curve.setNParts(3);
+				curveList[i] = curve;
+
+			} else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L3Curve) {
+				L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
 				curve.setNParts(3);
 				curveList[i] = curve;
 

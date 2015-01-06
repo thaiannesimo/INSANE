@@ -51,7 +51,7 @@ public interface Composable {
 	public void compose();
 
 	/**
-	 * Draws the draw set into the java opengl graphics.
+	 * Draws the draw set into the java openGl graphics.
 	 * @param drawable The JOGL Graphics
 	 */
 	public void display(GLAutoDrawable drawable);

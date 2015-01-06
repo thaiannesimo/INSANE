@@ -49,11 +49,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 			// Commons
 			{ "dlgVertexID", "Vertex ID" },
-			{ "dlgCoordX", "Coordinate X" },
+			{ "dlgCoordX", "Coord. X" },
 			{ "dlgCoordX2", "X Coord." },
-			{ "dlgCoordY", "Coordinate Y" },
+			{ "dlgCoordY", "Coord. Y" },
 			{ "dlgCoordY2", "Y Coord." },
-			{ "dlgCoordZ", "Coordinate Z" },
+			{ "dlgCoordZ", "Coord. Z" },
 			{ "dlgCoordZ2", "Z Coord." },
 			{ "dlgEdgeID", "Edge ID" },
 			{ "dlgFaceID", "Face ID" },
@@ -220,6 +220,12 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 			{ "dlgDCCError1", "1- The coordinates of the vertices must be real numbers;" },
 			{ "dlgDCCError2", "\n2- The ID of the vertices must be valids;" },
 			{ "dlgDCCError3", "\n3- The vertices must be differents." },
+			
+			// Draw L3 Curve Dialog
+			{ "dlgDL3CTitle", "Draw L3 Curve" },
+			
+			// Draw L4 Curve Dialog
+			{ "dlgDL4CTitle", "Draw L4 Curve" },
 
 			// Draw Edge Dialog
 			{ "dlgDEdTitle", "Draw Edge" },

@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -339,12 +340,12 @@ public class FacesComposer implements Composable {
 	public void facesDraw(GLAutoDrawable drawable) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {		
 			GL gl = drawable.getGL();
-			
+
 			gl.glEnable(GL.GL_DEPTH_TEST);
 			for (int k = 0; k < this.facesDrawList.size(); k++) {
 				FaceDraw face = ((FaceDraw) this.facesDrawList.get(k));
 				Face f = (Face) face.getRepresents();
-				
+
 				if (controller.getSelectedFacesList().contains(f)) {
 					face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 				} else {
@@ -358,7 +359,7 @@ public class FacesComposer implements Composable {
 				face.setBlend(faceVisualizable.isBlend());
 				face.draw(gl);
 				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-			
+
 				// drawing the faces labels
 				if (this.faceVisualizable.isLabelOn()) {
 					double[] center = center(f);
@@ -372,7 +373,7 @@ public class FacesComposer implements Composable {
 			gl.glDisable(GL.GL_DEPTH_TEST);			
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
@@ -601,6 +602,34 @@ public class FacesComposer implements Composable {
 					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
 					vList.add(vertex2);
 				}
+
+				// composes a face with a l3 curve
+			} else if (shapeCurve instanceof L3Curve) {
+				L3Curve auxCurve = (L3Curve) shapeCurve;
+				Vertex vertex1 = new Vertex("", auxCurve.getPIni());
+				if (!vertex1.getCoords().equals(heList.get(iii).getVertex().getCoords())) {
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = (np - 2); b > 0; b--) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					vList.add(vertex1);
+				} else {
+					vList.add(vertex1);
+					auxCurve.setNParts(100);
+					int np = auxCurve.getDiscrete().length;
+					for (int b = 0; b < (np - 2); b++) {
+						Vertex vertex = new Vertex("", auxCurve.getDiscrete()[b]);
+						vList.add(vertex);
+					}
+					Vertex vertex2 = new Vertex("", auxCurve.getPEnd());
+					vList.add(vertex2);
+				}
+
+
 				// composes a face with a l4 curve
 			} else if (shapeCurve instanceof L4Curve) {
 				L4Curve auxCurve = (L4Curve) shapeCurve;

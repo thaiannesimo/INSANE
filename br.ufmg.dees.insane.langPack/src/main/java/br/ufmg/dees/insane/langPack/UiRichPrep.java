@@ -198,6 +198,8 @@ public class UiRichPrep extends ListResourceBundle {
 			{ "uiRectangle", "Rectangle" },
 			{ "uiQuadraticCurve", "Quadratic Curve" },
 			{ "uiCubicCurve", "Cubic Curve" },
+			{ "uiL3Curve", "L3 Curve" },
+			{ "uiL4Curve", "L4 Curve" },
 			{ "uiCircle", "Circle" },
 			{ "uiArc", "Arc (Center, Start, End" },
 			{ "uiZPlane", "Lock Z= " },

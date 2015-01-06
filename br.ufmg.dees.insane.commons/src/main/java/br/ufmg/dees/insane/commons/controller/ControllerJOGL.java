@@ -189,7 +189,7 @@ public abstract class ControllerJOGL {
 	
 	/** {@inheritDoc} */
 	public void fit() {
-		if(first){
+		if (first) {
 			first = false;
 			limits = findMinMax();
 		}

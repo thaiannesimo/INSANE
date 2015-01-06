@@ -132,5 +132,14 @@ public class QuadraticCurve extends Curve implements Serializable {
 	public void setPEnd(IPoint3d end) {
 		pEnd = end;
 	}
+	
+	/**
+	 *  A method that inverts the curve.
+	 */
+	public void invert() {
+		IPoint3d aux = (IPoint3d) pIni.clone();
+		pIni = (IPoint3d) pEnd.clone();
+		pEnd = (IPoint3d) aux;
+	}
 
 }

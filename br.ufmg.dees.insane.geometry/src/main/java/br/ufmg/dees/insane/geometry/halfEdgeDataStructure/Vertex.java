@@ -328,16 +328,68 @@ public class Vertex implements Serializable {
 	}
 
 	
-// Mudan�a do original.
-/**
- * Verifies if two vertices have the same coordinates (with a 1e-12
- * tolerance).
- * 
- * @param v
- *            The vertex to be compared with the one that calls the method.
- * @return true if the coordinates of the two vertices are the same. False
- *         otherwise.
- */
+	/**
+	 * Analyzes if this vertex is inside a closed polygonal.  
+	 * It doesn't matter if the polygonal is counter or clockwise, 
+	 * but the vertices of the polygonal must be in sequence and 
+	 * forming a closed polygonal.  It doesn't matter if the polygonal
+	 * is convex or non convex, but if there is a hole into the 
+	 * polygonal this method must be reviewed. 
+	 * By Breno Faria.
+	 * @param polygonal The sequenced closed polygonal.
+	 * @return true if the vertex is inside the polygonal.  False otherwise.
+	 */
+	public boolean isInsidePoints(List<Vertex> polygonal, double tol) {
+		boolean isInside = true;
+		double totalAngle = 0.0;
+		double teta = 0.0;
+		for (int i = 0; i < polygonal.size(); ++i) {
+			double x1, y1, x2, y2;
+			if (i != (polygonal.size() - 1)) {
+				x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
+				y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
+				x2 = polygonal.get(i + 1).getCoords().getX() - this.getCoords().getX();
+				y2 = polygonal.get(i + 1).getCoords().getY() - this.getCoords().getY();
+			} else {
+				x1 = polygonal.get(i).getCoords().getX() - this.getCoords().getX();
+				y1 = polygonal.get(i).getCoords().getY() - this.getCoords().getY();
+				x2 = polygonal.get(0).getCoords().getX() - this.getCoords().getX();
+				y2 = polygonal.get(0).getCoords().getY() - this.getCoords().getY();
+			}
+			
+
+			if ((x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) == 0) {
+				teta = 0.0;
+			} else {
+				teta = Math.acos((x1 * x2 + y1 * y2) / (Math.sqrt(x1 * x1 + y1 * y1) * Math.sqrt(x2 * x2 + y2 * y2)));
+				if ((x1 * y2) - (x2 * y1) < 0) {
+					teta = (-1) * teta;
+				}
+			}
+
+			totalAngle = totalAngle + teta;
+		}
+		
+		totalAngle = Math.abs(totalAngle);
+
+		if (Math.abs(totalAngle - 2 * Math.PI) > tol) {
+			isInside = false;
+		}
+
+		return isInside;
+	}
+
+	
+	// Mudanca do original.
+	/**
+	 * Verifies if two vertices have the same coordinates (with a 1e-12
+	 * tolerance).
+	 * 
+	 * @param v
+	 *            The vertex to be compared with the one that calls the method.
+	 * @return true if the coordinates of the two vertices are the same. False
+	 *         otherwise.
+	 */
 	public boolean isTheSame(Vertex v) {
 
 		boolean isTheSame = false;
@@ -345,8 +397,7 @@ public class Vertex implements Serializable {
 		double dy = this.getCoords().getY() - v.getCoords().getY();
 		double dz = this.getCoords().getZ() - v.getCoords().getZ();
 
-		if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001
-				&& Math.abs(dz) < 0.000000000001) {
+		if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001 && Math.abs(dz) < 0.000000000001) {
 			isTheSame = true;
 		} else {
 			isTheSame = false;

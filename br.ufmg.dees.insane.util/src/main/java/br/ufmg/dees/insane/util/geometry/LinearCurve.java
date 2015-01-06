@@ -1,4 +1,5 @@
-/* INSANE - Interactive Structural Analysis Environment
+/*
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -22,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
@@ -45,8 +47,6 @@ public class LinearCurve extends Curve implements Serializable {
 	/** 
 	 * This constructor receives four points.
 	 * @param p1 point 1
-	 * @param ctrl1 control point 1
-	 * @param ctrl2 control point 2
 	 * @param p2 point 2
 	 */
 	public LinearCurve(IPoint3d p1, IPoint3d p2) {
@@ -112,5 +112,15 @@ public class LinearCurve extends Curve implements Serializable {
 	public void setPEnd(IPoint3d end) {
 		pEnd = end;
 	}
+	
+	/**
+	 *  A method that inverts the curve.
+	 */
+	public void invert() {
+		IPoint3d aux = (IPoint3d) pIni.clone();
+		pIni = (IPoint3d) pEnd.clone();
+		pEnd = (IPoint3d) aux;
+	}
+
 
 }

@@ -82,6 +82,7 @@ public class DrawMultilineMouseCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		controller.setModel(dataStructure.clone());
 		clicks++;
 		countClicks();
 		da.recompose();
@@ -100,7 +101,7 @@ public class DrawMultilineMouseCommand implements Command {
 		}
 		controller.select(point);
 
-		if (!controller.getSelectedVerticesList().isEmpty()) {
+		if (!controller.getSelectedVerticesList().isEmpty()) {			
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {

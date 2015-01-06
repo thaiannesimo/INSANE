@@ -35,13 +35,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -55,12 +52,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.InitHEDS;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -114,11 +108,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 	// buttons
 	private JButton okButton;
 	private JButton closeButton;
-
-	// check boxes
-	private JCheckBox closePolyCheckBox;
-	private JCheckBox makeFaceCheckBox;
-
+	
 	// radio buttons
 	private JRadioButton existingVStartRadioButton;
 	private JRadioButton newVStartRadioButton;
@@ -154,7 +144,6 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 	private String vControl2ID;
 	private IPoint3d vControl2Coords;
 	private Vertex vControl2;
-	private boolean hasFaces;
 
 	/**
 	 * The Constructor method for this class.
@@ -171,7 +160,6 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.hasFaces = hasFaces;
 		if (hasFaces) {
 			initComponents1();
 		} else {
@@ -196,7 +184,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgDCCTitle"));
+		this.setTitle(bundle.getString("dlgDL4CTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -649,35 +637,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 		});
 
 		// ************************************************************************************************************************************
-
-		// "close polygon?" check box
-		closePolyCheckBox = new JCheckBox();
-		closePolyCheckBox.setText(bundle.getString("dlgDCCClosePoly"));
-		closePolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closePolyCheckBox);
-		closePolyCheckBox.setBounds(10, 180, 370, 25);
-		closePolyCheckBox.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent e) {
-				if (closePolyCheckBox.isSelected()) {
-					makeFaceCheckBox.setEnabled(true);
-				}
-				if (!closePolyCheckBox.isSelected()) {
-					makeFaceCheckBox.setSelected(false);
-					makeFaceCheckBox.setEnabled(false);
-				}
-			}
-		});
-
-		// "make face?" check box
-		makeFaceCheckBox = new JCheckBox();
-		makeFaceCheckBox.setText(bundle.getString("dlgFill"));
-		makeFaceCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(makeFaceCheckBox);
-		makeFaceCheckBox.setBounds(420, 180, 250, 25);
-
-		// ************************************************************************************************************************************
-
+		
 		// use existing vertex 1 radio button
 		existingVStartRadioButton = new JRadioButton();
 		existingVStartRadioButton.setText(bundle.getString("dlgExisting"));
@@ -939,12 +899,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 		fieldVControl2CoordZ.setEnabled(false);
 		existingVControl2RadioButton.setSelected(true);
 		labelVControl2ID.setEnabled(true);
-		fieldVControl2ID.setEnabled(true);
-
-		// initial: "close polygon" not selected and "make face" disabled
-		closePolyCheckBox.setSelected(false);
-		makeFaceCheckBox.setSelected(false);
-		makeFaceCheckBox.setEnabled(false);
+		fieldVControl2ID.setEnabled(true);		
 
 	} // end of initComponents1
 
@@ -1970,15 +1925,7 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 					dataStructure.getFacesList().removeFirst();
 				}
 			}
-		}
-
-		if (hasFaces) {
-			if (makeFaceCheckBox.isSelected()) {
-				makeFace();
-			} else if (closePolyCheckBox.isSelected()) {
-				closePoly();
-			}
-		}
+		}		
 	}
 
 	/**
@@ -2046,51 +1993,5 @@ public class DrawL4Dialog extends JDialog implements ActionListener {
 		vEnd = null;
 		vControl1 = null;
 	}
-
-	/**
-	 * Closes the polygon as a circular region.
-	 */
-	private void closePoly() {
-		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
-		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
-
-		if (dataStructure.verifyEdge(vStart, vControl1) && dataStructure.verifyEdge(vEnd, vControl1)) {
-			ConstructEdge opME = new ConstructEdge(dataStructure);
-			opME.addEdge(vStart, vControl1);
-			opME.addEdge(vEnd, vControl1);
-			controller.setModel(dataStructure);
-			da.recompose();
-			da.display();
-		}
-	}
-
-	/**
-	 * Makes a face using the circular region.
-	 */
-	private void makeFace() {
-		dataStructure.getVertex(vControl1Coords).setCtrlVertex(false);
-		dataStructure.getVertex(vControl2Coords).setCtrlVertex(false);
-
-		if (dataStructure.verifyEdge(vStart, vControl1) && dataStructure.verifyEdge(vEnd, vControl1)) {
-			ConstructEdge opME = new ConstructEdge(dataStructure);
-			opME.addEdge(vStart, vControl1);
-			opME.addEdge(vEnd, vControl1);
-			controller.setModel(dataStructure);
-			da.recompose();
-			da.display();
-		}
-
-		ArrayList<Edge> eList = new ArrayList<Edge>();
-		int i = dataStructure.getEdgesList().size();
-		eList.add(dataStructure.getEdgesList().get(i - 1));
-		eList.add(dataStructure.getEdgesList().get(i - 2));
-		eList.add(dataStructure.getEdgesList().get(i - 3));
-
-		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-		heList = dataStructure.getHalfEdgesToFace(eList);
-
-		ConstructFace opMF = new ConstructFace(dataStructure);
-		opMF.addFace(heList);
-		controller.setModel(dataStructure);
-	}
+	
 } // end

@@ -68,12 +68,8 @@ import br.ufmg.dees.insane.commons.command.DrawCubicCommand;
 import br.ufmg.dees.insane.commons.command.DrawEdgeCommand;
 import br.ufmg.dees.insane.commons.command.DrawFaceCirCommand;
 import br.ufmg.dees.insane.commons.command.DrawFaceRecCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameCylindricalShellCommand;
-import br.ufmg.dees.insane.commons.command.DrawFramePlaneShellCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameSectionCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameSlabCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameSphericalDomeCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameWallCommand;
+import br.ufmg.dees.insane.commons.command.DrawL3Command;
+import br.ufmg.dees.insane.commons.command.DrawL4Command;
 import br.ufmg.dees.insane.commons.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.commons.command.DrawQuadCommand;
 import br.ufmg.dees.insane.commons.command.DrawRectangleCommand;
@@ -232,14 +228,9 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private Command cmdDrawCubicCurve = new DrawCubicCommand(this, true);
 	private Command cmdDrawCircle = new DrawCircleCommand(this, true);
 	private Command cmdDrawArc = new DrawArcCommand(this, true);
-
-	private Command cmdDrawFWall = new DrawFrameWallCommand(this);
-	private Command cmdDrawFSlab = new DrawFrameSlabCommand(this);
-	private Command cmdDrawFSphericalDome = new DrawFrameSphericalDomeCommand(this);
-	private Command cmdDrawFPlaneShell = new DrawFramePlaneShellCommand(this);
-	private Command cmdDrawFCylindricalShell = new DrawFrameCylindricalShellCommand(this);
-	private Command cmdDrawFSection = new DrawFrameSectionCommand(this);
-
+	private Command cmdDrawL3Curve = new DrawL3Command(this, true);
+	private Command cmdDrawL4Curve = new DrawL4Command(this, true);
+	
 	// Settings Commands
 	private Command cmdSettings = new SettingsCommand(this, true);
 	private Command cmdDrawingAreaSettings = new DrawingAreaSetttingsCommand(this);
@@ -336,16 +327,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdMenu itemCubic = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdMenu itemDrawCircle = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
 	private static CmdMenu itemDrawArc = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
-	private static CmdMenu itemDrawBeam = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdMenu itemDrawFrame = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-	private static CmdMenu itemDrawGrid = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-
-	private static CmdMenu itemDrawFWall = new CmdMenu();
-	private static CmdMenu itemDrawFSlab = new CmdMenu();
-	private static CmdMenu itemDrawFSphericalDome = new CmdMenu();
-	private static CmdMenu itemDrawFPlaneShell = new CmdMenu();
-	private static CmdMenu itemDrawFCyShell = new CmdMenu();
-	private static CmdMenu itemDrawFSection = new CmdMenu();
+	private static CmdMenu itemL3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private static CmdMenu itemL4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 
 	// Menu Edit
 	private static JMenu menuEdit = new JMenu();
@@ -450,13 +433,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnCubicCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdButton btnCircle = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
 	private static CmdButton btnArc = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
-
-	private static CmdButton btnFWall = new CmdButton();
-	private static CmdButton btnFSlab = new CmdButton();
-	private static CmdButton btnFSphericalDome = new CmdButton();
-	private static CmdButton btnFPlaneShell = new CmdButton();
-	private static CmdButton btnFCylindricalShell = new CmdButton();
-	private static CmdButton btnFSection = new CmdButton();
+	private static CmdButton btnL3Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private static CmdButton btnL4Curve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 
 	// ToolBar Select
 	private static JToolBar selectToolBar = new JToolBar();
@@ -771,25 +749,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 		itemRectangle.setText(bundle.getString("uiRectangle"));
 		btnRectangle.setToolTipText(bundle.getString("uiRectangle"));
-
-		itemDrawFWall.setText(bundle.getString("uiFWall"));
-		btnFWall.setToolTipText(bundle.getString("uiFWall"));
-
-		itemDrawFSlab.setText(bundle.getString("uiFSlab"));
-		btnFSlab.setToolTipText(bundle.getString("uiFSlab"));
-
-		itemDrawFSphericalDome.setText(bundle.getString("uiFSphericalD"));
-		btnFSphericalDome.setToolTipText(bundle.getString("uiFSphericalD"));
-
-		itemDrawFCyShell.setText(bundle.getString("uiFCylindricalShell"));
-		btnFCylindricalShell.setToolTipText(bundle.getString("uiFCylindricalShell"));
-
-		itemDrawFPlaneShell.setText(bundle.getString("uiFPlaneShell"));
-		btnFPlaneShell.setToolTipText(bundle.getString("uiFPlaneShell"));
-
-		itemDrawFSection.setText(bundle.getString("uiFSection"));
-		btnFSection.setToolTipText(bundle.getString("uiFSection"));
-
+		
 		itemQuad.setText(bundle.getString("uiQuadraticCurve"));
 		btnQuadCurve.setToolTipText(bundle.getString("uiQuadraticCurve"));
 
@@ -801,10 +761,12 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 		itemDrawArc.setText(bundle.getString("uiArc"));
 		btnArc.setToolTipText(bundle.getString("uiArc"));
+		
+		itemL3.setText(bundle.getString("uiL3Curve"));
+		btnL3Curve.setToolTipText(bundle.getString("uiL3Curve"));
 
-		itemDrawBeam.setText(bundle.getString("uiBeam"));
-		itemDrawFrame.setText(bundle.getString("uiFrame"));
-		itemDrawGrid.setText(bundle.getString("uiGrid"));
+		itemL4.setText(bundle.getString("uiL4Curve"));
+		btnL4Curve.setToolTipText(bundle.getString("uiL4Curve"));		
 
 		// Menu Edit
 		menuEdit.setText(bundle.getString("uiMnuEdit"));
@@ -1354,6 +1316,18 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		itemCubic.setCommand(cmdDrawCubicCurve);
 		itemCubic.addActionListener(this);
 		itemCubic.setAccelerator(KeyStroke.getKeyStroke("B"));
+		
+		menuDraw.add(itemL3);
+		itemL3.removeListeners();
+		itemL3.setCommand(cmdDrawL3Curve);
+		itemL3.addActionListener(this);
+		itemL3.setAccelerator(KeyStroke.getKeyStroke("3"));
+		
+		menuDraw.add(itemL4);
+		itemL4.removeListeners();
+		itemL4.setCommand(cmdDrawL4Curve);
+		itemL4.addActionListener(this);
+		itemL4.setAccelerator(KeyStroke.getKeyStroke("4"));
 
 		menuDraw.addSeparator();
 
@@ -1377,37 +1351,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		menuDraw.add(itemDrawFaceC);
 		itemDrawFaceC.removeListeners();
 		itemDrawFaceC.setCommand(cmdDrawCircularFace);
-		itemDrawFaceC.addActionListener(this);
-
-		menuDraw.add(itemDrawFWall);
-		itemDrawFWall.removeListeners();
-		itemDrawFWall.setCommand(cmdDrawFWall);
-		itemDrawFWall.addActionListener(this);
-
-		menuDraw.add(itemDrawFSlab);
-		itemDrawFSlab.removeListeners();
-		itemDrawFSlab.setCommand(cmdDrawFSlab);
-		itemDrawFSlab.addActionListener(this);
-
-		menuDraw.add(itemDrawFSphericalDome);
-		itemDrawFSphericalDome.removeListeners();
-		itemDrawFSphericalDome.setCommand(cmdDrawFSphericalDome);
-		itemDrawFSphericalDome.addActionListener(this);
-
-		menuDraw.add(itemDrawFPlaneShell);
-		itemDrawFPlaneShell.removeListeners();
-		itemDrawFPlaneShell.setCommand(cmdDrawFPlaneShell);
-		itemDrawFPlaneShell.addActionListener(this);
-
-		menuDraw.add(itemDrawFCyShell);
-		itemDrawFCyShell.removeListeners();
-		itemDrawFCyShell.setCommand(cmdDrawFCylindricalShell);
-		itemDrawFCyShell.addActionListener(this);
-
-		menuDraw.add(itemDrawFSection);
-		itemDrawFSection.removeListeners();
-		itemDrawFSection.setCommand(cmdDrawFSection);
-		itemDrawFSection.addActionListener(this);
+		itemDrawFaceC.addActionListener(this);		
 
 		return menuDraw;
 	}
@@ -1779,7 +1723,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-//		viewToolBar.add(dcfAngIncr);	//REVISÃO: Conversado!
+//		viewToolBar.add(dcfAngIncr);	//REVISï¿½O: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -1846,6 +1790,18 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnCubicCurve.removeListeners();
 		btnCubicCurve.setCommand(cmdDrawCubicCurve);
 		btnCubicCurve.addActionListener(this);
+		
+		drawToolBar.add(btnL3Curve);
+		setDimensionButtons(btnL3Curve);
+		btnL3Curve.removeListeners();
+		btnL3Curve.setCommand(cmdDrawL3Curve);
+		btnL3Curve.addActionListener(this);
+		
+		drawToolBar.add(btnL4Curve);
+		setDimensionButtons(btnL4Curve);
+		btnL4Curve.removeListeners();
+		btnL4Curve.setCommand(cmdDrawL4Curve);
+		btnL4Curve.addActionListener(this);
 
 		drawToolBar.add(btnArc);
 		setDimensionButtons(btnArc);
@@ -1876,42 +1832,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnFaceR.removeListeners();
 		btnFaceR.setCommand(cmdDrawRectangularFace);
 		btnFaceR.addActionListener(this);
-
-		drawToolBar.add(btnFWall);
-		setDimensionButtons(btnFWall);
-		btnFWall.removeListeners();
-		btnFWall.setCommand(cmdDrawFWall);
-		btnFWall.addActionListener(this);
-
-		drawToolBar.add(btnFSlab);
-		setDimensionButtons(btnFSlab);
-		btnFSlab.removeListeners();
-		btnFSlab.setCommand(cmdDrawFSlab);
-		btnFSlab.addActionListener(this);
-
-		drawToolBar.add(btnFSphericalDome);
-		setDimensionButtons(btnFSphericalDome);
-		btnFSphericalDome.removeListeners();
-		btnFSphericalDome.setCommand(cmdDrawFSphericalDome);
-		btnFSphericalDome.addActionListener(this);
-
-		drawToolBar.add(btnFPlaneShell);
-		setDimensionButtons(btnFPlaneShell);
-		btnFPlaneShell.removeListeners();
-		btnFPlaneShell.setCommand(cmdDrawFPlaneShell);
-		btnFPlaneShell.addActionListener(this);
-
-		drawToolBar.add(btnFCylindricalShell);
-		setDimensionButtons(btnFCylindricalShell);
-		btnFCylindricalShell.removeListeners();
-		btnFCylindricalShell.setCommand(cmdDrawFCylindricalShell);
-		btnFCylindricalShell.addActionListener(this);
-
-		drawToolBar.add(btnFSection);
-		setDimensionButtons(btnFSection);
-		btnFSection.removeListeners();
-		btnFSection.setCommand(cmdDrawFSection);
-		btnFSection.addActionListener(this);
 
 		return drawToolBar;
 	}
@@ -2176,10 +2096,10 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
-		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getGridButton().setSelected(false);
 
-		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getSnapButton().setSelected(false);
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);

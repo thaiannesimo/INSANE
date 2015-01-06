@@ -382,6 +382,9 @@ public abstract class Shape {
 		if (s.equals(Q8.class.getSimpleName())) {
 			return new Q8();
 		}
+		if (s.equals(Q12.class.getSimpleName())) {
+			return new Q12();
+		}
 		if (s.equals(Q8QP1.class.getSimpleName())) {
 			return new Q8QP1();
 		}

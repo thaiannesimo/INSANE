@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh.MeshConstructor;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.transfiniteMapping.mesh.TransfiniteMeshConstructor;
 
 /**
  * @author gabriel
@@ -63,10 +63,10 @@ public class DivideAndCreateMeshCommand implements Command {
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		controller.deSelectAll();
-		MeshConstructor meshConstructor = new MeshConstructor(new HalfEdgeDataStructure());
-		meshConstructor.meshFromExistingDivisions(controller.getModel());
+		TransfiniteMeshConstructor transfiniteMeshConstructor = new TransfiniteMeshConstructor(new HalfEdgeDataStructure());
+		transfiniteMeshConstructor.meshFromExistingDivisions(controller.getModel());
 		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
-		controller.setModel(meshConstructor.getDataStructure());
+		controller.setModel(transfiniteMeshConstructor.getDataStructure());
 		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
 		controller.deSelectAll();
 		da.recompose();

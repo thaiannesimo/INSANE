@@ -1,4 +1,5 @@
-/* INSANE - Interactive Structural Analysis Environment
+/*
+ * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -33,8 +34,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a shape function for quadrilateral element Q12.
- * @author
- * @since
+ * @author Gabriel Neves A. Ferreira & Roque Pitangueira & Samuel Silva Penna
+ * @since November, 2014
  */
 public class Q12 extends NCSQuadrilateral implements Serializable {
 
@@ -86,31 +87,31 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 		IMatrix dl = new IMatrix(2, 12);
 
 		//derivadas em relacao a xi (a = xi e b = eta)
-		double dl0 = (0.25) * (1 - b) * ((2 * a) + b);
-		double dl1 = (-1) * (1 - b) * (a);
-		double dl2 = (0.25) * (1 - b) * ((2 * a) - b);
-		double dl3 = (0.5) * (1 - (b * b));
-		double dl4 = (0.25) * (1 + b) * ((2 * a) + b);
-		double dl5 = (-1) * (1 + b) * (a);
-		double dl6 = (0.25) * (1 + b) * ((2 * a) - b);
-		double dl7 = (-0.5) * (1 - (b * b));
-		double dl8 = (0.25) * (1 - a) * (a + (2 * b));
-		double dl9 = (-0.5) * (1 - (a * a));
-		double dl10 = (-0.25) * (1 + a) * (a - (2 * b));
-		double dl11 = (-1) * (1 + a) * (b);
+		double dl0 = ((18 * a) * (1 - a) * (1 - b) - (1 - b) * (9 * (a * a + b * b) - 10)) / 32;
+		double dl1 = (9 * (1 - b) * (-3 * (1 - a * a) - (2 * a) * (1 - 3 * a))) / 32;
+		double dl2 = (9 * (1 - b) * (3 * (1 - a * a) - (2 * a) * (1 + 3 * a))) / 32;
+		double dl3 = ((18 * a) * (1 + a) * (1 - b) + (1 - b) * (9 * (a * a + b * b) - 10)) / 32;
+		double dl4 = (9 * (1 - b * b) * (1 - 3 * b)) / 32;
+		double dl5 = (9 * (1 - b * b) * (1 + 3 * b)) / 32;
+		double dl6 = ((18 * a) * (1 + a) * (1 + b) + (1 + b) * (9 * (a * a + b * b) - 10)) / 32;
+		double dl7 = (9 * (1 + b) * (3 * (1 - a * a) - (2 * a) * (1 + 3 * a))) / 32;
+		double dl8 = (9 * (1 + b) * (-3 * (1 - a * a) - (2 * a) * (1 - 3 * a))) / 32;
+		double dl9 = ((18 * a) * (1 - a) * (1 + b) - (1 + b) * (9 * (a * a + b * b) - 10)) / 32;
+		double dl10 = -(9 * (1 - b * b) * (1 + 3 * b)) / 32;
+		double dl11 = -(9 * (1 - b * b) * (1 - 3 * b)) / 32;
 		//derivadas em relacao a eta (a = xi e b = eta)
-		double dl12 = (0.25) * (1 + a) * (a + (2 * b));
-		double dl13 = (0.5) * (1 - (a * a));
-		double dl14 = (-0.25) * (1 - a) * (a - (2 * b));
-		double dl15 = (-1) * (1 - a) * (b);
-		double dl16 = (-1) * (1 - a) * (b);
-		double dl17 = (-1) * (1 - a) * (b);
-		double dl18 = (-1) * (1 - a) * (b);
-		double dl19 = (-1) * (1 - a) * (b);
-		double dl20 = (-1) * (1 - a) * (b);
-		double dl21 = (-1) * (1 - a) * (b);
-		double dl22 = (-1) * (1 - a) * (b);
-		double dl23 = (-1) * (1 - a) * (b);
+		double dl12 = ((18 * b) * (1 - b) * (1 - a) - (1 - a) * (9 * (b * b + a * a) - 10)) / 32;
+		double dl13 = -(9 * (1 - a * a) * (1 - 3 * a)) / 32;
+		double dl14 = -(9 * (1 - a * a) * (1 + 3 * a)) / 32;
+		double dl15 = ((18 * b) * (1 - b) * (1 + a) - (1 + a) * (9 * (b * b + a * a) - 10)) / 32;
+		double dl16 = (9 * (1 + a) * (-3 * (1 - b * b) - (2 * b) * (1 - 3 * b))) / 32;
+		double dl17 = (9 * (1 + a) * (3 * (1 - b * b) - (2 * b) * (1 + 3 * b))) / 32;
+		double dl18 = ((18 * b) * (1 + b) * (1 + a) + (1 + a) * (9 * (b * b + a * a) - 10)) / 32;
+		double dl19 = (9 * (1 - a * a) * (1 + 3 * a)) / 32;
+		double dl20 = (9 * (1 - a * a) * (1 - 3 * a)) / 32;
+		double dl21 = ((18 * b) * (1 + b) * (1 - a) + (1 - a) * (9 * (b * b + a * a) - 10)) / 32;
+		double dl22 = (9 * (1 - a) * (3 * (1 - b * b) - (2 * b) * (1 + 3 * b))) / 32;
+		double dl23 = (9 * (1 - a) * (-3 * (1 - b * b) - (2 * b) * (1 - 3 * b))) / 32;
 
 
 		//derivadas em relacao a xi na linha 0 da IMatrix
@@ -151,33 +152,33 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 		IMatrix natCoords = new IMatrix(2, 12);
 
 		//coordenadas naturais de xi
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, -1/2);
-		natCoords.setElement(0, 2, 1/2);
-		natCoords.setElement(0, 3, 1);
-		natCoords.setElement(0, 4, 1);
-		natCoords.setElement(0, 5, 1);
-		natCoords.setElement(0, 6, 1);
-		natCoords.setElement(0, 7, 1/2);
-		natCoords.setElement(0, 8, -1/2);
-		natCoords.setElement(0, 9, -1);
-		natCoords.setElement(0, 10, -1);
-		natCoords.setElement(0, 11, -1);
+		natCoords.setElement(0, 0, -1.0);
+		natCoords.setElement(0, 1, -1.0 / 3.0);
+		natCoords.setElement(0, 2, 1.0 / 3.0);
+		natCoords.setElement(0, 3, 1.0);
+		natCoords.setElement(0, 4, 1.0);
+		natCoords.setElement(0, 5, 1.0);
+		natCoords.setElement(0, 6, 1.0);
+		natCoords.setElement(0, 7, 1.0 / 3.0);
+		natCoords.setElement(0, 8, -1.0 / 3.0);
+		natCoords.setElement(0, 9, -1.0);
+		natCoords.setElement(0, 10, -1.0);
+		natCoords.setElement(0, 11, -1.0);
 
 
 		//coodenadas naturais de eta
-		natCoords.setElement(1, 0, -1);
-		natCoords.setElement(1, 1, -1);
-		natCoords.setElement(1, 2, -1);
-		natCoords.setElement(1, 3, -1);
-		natCoords.setElement(1, 4, -1/2);
-		natCoords.setElement(1, 5, 1/2);
-		natCoords.setElement(1, 6, 1);
-		natCoords.setElement(1, 7, 1);
-		natCoords.setElement(1, 8, 1);
-		natCoords.setElement(1, 9, 1);
-		natCoords.setElement(1, 10, 1/2);
-		natCoords.setElement(1, 11, -1/2);
+		natCoords.setElement(1, 0, -1.0);
+		natCoords.setElement(1, 1, -1.0);
+		natCoords.setElement(1, 2, -1.0);
+		natCoords.setElement(1, 3, -1.0);
+		natCoords.setElement(1, 4, -1.0 / 3.0);
+		natCoords.setElement(1, 5, 1.0 / 3.0);
+		natCoords.setElement(1, 6, 1.0);
+		natCoords.setElement(1, 7, 1.0);
+		natCoords.setElement(1, 8, 1.0);
+		natCoords.setElement(1, 9, 1.0);
+		natCoords.setElement(1, 10, 1.0 / 3.0);
+		natCoords.setElement(1, 11, -1.0 / 3.0);
 
 
 		return natCoords;
@@ -191,7 +192,7 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public NaturalCoordsShape getLineShape() {           // DUVIDA
+	public NaturalCoordsShape getLineShape() {
 		return new L4();
 	}
 
@@ -209,13 +210,13 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public int getIntegrationOrder() {           // DUVIDA
+	public int getIntegrationOrder() {
 		return 4;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public int[] getDerivedIntegrationOrder() {           // DUVIDA
+	public int[] getDerivedIntegrationOrder() {
 		int[] a = {4, 4};
 		return a;
 	}

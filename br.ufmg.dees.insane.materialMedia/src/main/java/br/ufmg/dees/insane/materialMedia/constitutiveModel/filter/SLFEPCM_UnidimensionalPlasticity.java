@@ -168,7 +168,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
 		//double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
-		double phi = sig.getValue(1) - (sy);//+ alpha * h.getElement(0, 0));
+		double phi = sig.getValue(1) - (sy); //+ alpha * h.getElement(0, 0));
 		return phi;
 	}
 

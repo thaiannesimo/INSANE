@@ -213,7 +213,7 @@ public class DrawL4MouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
-			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
+			PreviewL3Command pq = new PreviewL3Command(intFrame);
 			pq.setStartPoint(start.getCoords());
 			pq.setControlPoint(control1.getCoords());
 			pq.setEndPoint(point);
@@ -225,10 +225,10 @@ public class DrawL4MouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
-			PreviewCubicCommand pc = new PreviewCubicCommand(intFrame);
+			PreviewL4Command pc = new PreviewL4Command(intFrame);
 			pc.setStartPoint(start.getCoords());
-			pc.setControl1Point(control1.getCoords());
-			pc.setControl2Point(control2.getCoords());
+			pc.setP2(control1.getCoords());
+			pc.setP3(control2.getCoords());
 			pc.setEndPoint(point);
 			da.setMovedCommand(pc);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg4"));

@@ -87,7 +87,7 @@ public class XMarkDraw extends Draw {
 		l2.draw(gl);
 		l3.draw(gl);
 		l4.draw(gl);
-		l6.draw(gl);
+		l5.draw(gl);
 		l6.draw(gl);
 
 		

@@ -202,6 +202,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRectangle", "Ret\u00e2ngulo"},
 		{"uiQuadraticCurve", "Curva Quadr\u00e1tica"},
 		{"uiCubicCurve", "Curva C\u00fabica"},
+		{"uiL3Curve", "Curva L3"},
+		{"uiL4Curve", "Curva L4"},
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
 		{"uiFSphericalD", "Domo Esf\u00e9rico Reticulado"},

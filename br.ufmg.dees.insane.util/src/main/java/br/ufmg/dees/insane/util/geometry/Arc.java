@@ -281,5 +281,14 @@ public class Arc extends Curve implements Serializable {
 		double angle = Math.toDegrees(Math.acos(dot / (normV1 * normV2)));
 		return angle;
 	}
+	
+	/**
+	 *  A method that inverts the curve.
+	 */
+	public void invert() {
+		IPoint3d aux = (IPoint3d) start.clone();
+		start = (IPoint3d) end.clone();
+		end = (IPoint3d) aux;
+	}
 
 }

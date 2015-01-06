@@ -166,5 +166,17 @@ public class CubicCurve extends Curve implements Serializable {
 	public void setPEnd(IPoint3d end) {
 		pEnd = end;
 	}
+	
+	/**
+	 *  A method that inverts the curve.
+	 */
+	public void invert() {
+		IPoint3d aux1 = (IPoint3d) pEnd.clone();
+		pEnd = (IPoint3d) pIni.clone();
+		pIni = aux1;
+		IPoint3d aux2 = (IPoint3d) ctrl2.clone();
+		ctrl2 = (IPoint3d) ctrl1.clone();
+		ctrl1 = aux2;
+	}
 
 }
