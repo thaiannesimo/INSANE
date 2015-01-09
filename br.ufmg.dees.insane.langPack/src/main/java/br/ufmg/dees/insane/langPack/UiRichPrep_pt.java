@@ -44,10 +44,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		// Insert key/value pairs here
 
-		{"geometry", "Geometria"},	
-		{"mesh", "Malha"},
-		{"attributes", "Atributos"},			
-		
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},
@@ -105,7 +101,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMakeHoleRet", "Inserir furo retangular"},
 		{"uiRemoveHole", "Remover furo"},
 		{"uiDivide", "Dividir em N partes"},
-		{"uiIsoMapping", "Mapeamento isoparamétrico pela divisão da aresta"},
 		{"uiDivideFrame", "Dividir elemento de barra"},
 		{"uiDivideBoundary", "Dividir contorno de elemento"},
 		{"uiBreak", "Quebrar na posi\u00e7\u00e3o indicada"},
@@ -157,9 +152,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_Combin",   "Definir carregamentos e combina\u00e7\u00f5es..."},
 		{"uiFem_NForces",  "Aplicar cargas concentradas no n\u00f3"},
 		{"uiFem_ECForces", "Aplicar cargas concentradas em elementos de barra"},
-		{"uiFem_PECForces", "Aplicar cargas concentradas em arestas de elementos planos"},		
 		{"uiFem_EDForces", "Aplicar cargas de linha em elementos de barra"},
-		{"uiFem_PEDForces", "Aplicar cargas de linha em arestas de elementos planos"},
 		{"uiFem_EPlnLoad", "Aplicar cargas de linha em elementos planos"},
 		{"uiFem_ESForces", "Aplicar cargas de \u00e1rea em elementos planos"},
 		{"uiFem_EPtForces", "Aplicar cargas concentradas no interior de elementos planos"},
@@ -202,8 +195,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRectangle", "Ret\u00e2ngulo"},
 		{"uiQuadraticCurve", "Curva Quadr\u00e1tica"},
 		{"uiCubicCurve", "Curva C\u00fabica"},
-		{"uiL3Curve", "Curva L3"},
-		{"uiL4Curve", "Curva L4"},
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
 		{"uiFSphericalD", "Domo Esf\u00e9rico Reticulado"},
@@ -347,7 +338,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 		{"NotImplemented", "Este recurso ainda n\u00e3o foi implementado."},
 		{"dlgExistModel", "Um modelo com o mesmo nome j\u00e1 est\u00e1 aberto!"},
-		{"dlgSelectEdge", "Selecione a aresta a ser dividida." }, //INCLUSÃO
 
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
@@ -914,10 +904,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 						{"dlgProcessor_msg9", "O modelo foi solucionado."},
 						{"dlgProcessor_msg10", "Salve o modelo antes de processar."},
 						{"dlgProcessor_msg11", "Remoto"},
-						{"dlgProcessor_msg12", "Os par\u00e2metros da solução ainda n\u00e3o foram definidos."},
-						{"cmdVerifyDataProblem", "Os dados est\u00e3o incorretos!"},
-						{"warning", "Aten\u00e7\u00e3o"},
-						
+
 
 						// Processor Dialog Solution List
 						{"dlgSolution_msg0", "Tipo de Solu\u00e7\u00e3o"},
@@ -1027,13 +1014,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 										{"dlgFramedAttr_msg6", "Imagem"},
 										{"dlgFramedAttr_msg7", "Carregamento"},
 										{"dlgFramedAttr_msg8", "Varia\u00e7\u00e3o de temperatura"},
-										
-										//Isoparametric Mesh Dialog
-										{ "dlgIsoMapping_msg0", "Gerar malha isoparamétrica" },       //INCLUSÃO
-										{ "dlgIsoMapping_msg1", "Dividir aresta em" },
-										{ "dlgIsoMapping_msg2", "partes." },
-										{ "dlgClose", "Fechar" },
-										
+
 										//------------------------------------------------------------------------------
 										//                            Commands
 										//------------------------------------------------------------------------------
