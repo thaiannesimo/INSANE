@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
@@ -35,6 +36,8 @@ import java.io.Serializable;
 public class DamageLawExponentialGeers extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Exponential Geers";
 
 	private double n;
 	private double n1;
@@ -43,12 +46,43 @@ public class DamageLawExponentialGeers extends InelasticLaw implements Serializa
 	private double k0;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw Exponential Geers.
 	 */
 	public DamageLawExponentialGeers() {
 		this.setLabel("DamageLawExponential");
 	}
 
+	/**
+	 * Constructs a DamageLaw Exponential Geers.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawExponentialGeers(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawExponential");
+		super.setInelasticLawValues(parameters);
+		
+		this.setN(parameters.get(InelasticLaw.N));
+		this.setN1(parameters.get(InelasticLaw.N1));
+		this.setN2(parameters.get(InelasticLaw.N2));
+		this.setCg(parameters.get(InelasticLaw.CG));
+		this.setK0(parameters.get(InelasticLaw.K0));
+		super.setKappa0(parameters.get(InelasticLaw.K0));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
+		parametersDefault.put(InelasticLaw.N, 0.0);
+		parametersDefault.put(InelasticLaw.N1, 0.0);
+		parametersDefault.put(InelasticLaw.N2, 0.0);
+		parametersDefault.put(InelasticLaw.CG, 0.0);
+		parametersDefault.put(InelasticLaw.K0, 0.0);
+		return parametersDefault;
+	}
+		
 	/**
 	 * Return an specified secant material properties.
 	 * 

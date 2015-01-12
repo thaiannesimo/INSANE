@@ -63,13 +63,15 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 	 * @param e0 e0
 	 * @param ni ni
 	 * @param kr kr
+	 * @param shearFactor shearFactor
 	 */
-	public DeVreeMaterial(double e0, double ni, double kr) {
+	public DeVreeMaterial(double e0, double ni, double kr, double shearFactor) {
 		this.setLabel("DeVreeMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(DeVreeMaterial.K_R, kr);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */

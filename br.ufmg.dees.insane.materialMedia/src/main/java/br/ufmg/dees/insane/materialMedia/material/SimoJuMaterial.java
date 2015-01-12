@@ -59,12 +59,14 @@ public class SimoJuMaterial extends Material implements Damageable, Serializable
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param shearFactor shearFactor
 	 */
-	public SimoJuMaterial(double e0, double ni) {
+	public SimoJuMaterial(double e0, double ni, double shearFactor) {
 		this.setLabel("SimoJuMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(new HashMap<String, Double>(3));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */

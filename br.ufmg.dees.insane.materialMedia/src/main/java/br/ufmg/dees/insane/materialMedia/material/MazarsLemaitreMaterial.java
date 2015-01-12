@@ -60,12 +60,14 @@ public class MazarsLemaitreMaterial extends Material implements Damageable, Seri
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param shearFactor shearFactor
 	 */
-	public MazarsLemaitreMaterial(double e0, double ni) {
+	public MazarsLemaitreMaterial(double e0, double ni, double shearFactor) {
 		this.setLabel("MazarsLemaitreMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(new HashMap<String, Double>(3));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */

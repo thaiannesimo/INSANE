@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing a general hardening function derivative of a general hardening curve with respect to e. These curves are shown 
@@ -36,6 +37,8 @@ import java.io.Serializable;
 public class HardeningLawExponentialGeneral extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Hardening Law Exponential General";
 
 	private double hardeningModulus;
 	private double a;
@@ -43,7 +46,6 @@ public class HardeningLawExponentialGeneral extends InelasticLaw implements Seri
 	private double n;
 	private double k0;
 	private double fy;
-
 
 	/**
 	 * Constructs a HSEExponentialGeneral.
@@ -54,6 +56,42 @@ public class HardeningLawExponentialGeneral extends InelasticLaw implements Seri
 		this.setLabel("HSEExponentialGeneral");
 	}
 
+	/**
+	 * Constructs a HSEExponentialGeneral.
+	 * Hardening curve: fy(e) = a * [kappa + (n * e)]^b
+	 * Hardening function: H(e) = b * a / [kappa + (n * e)]^1 - b
+	 * 
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public HardeningLawExponentialGeneral(HashMap<String, Double> parameters) {
+		this.setLabel("HSEExponentialGeneral");
+		super.setInelasticLawValues(parameters);
+		
+		//this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+		this.setA(parameters.get(InelasticLaw.A));
+		this.setB(parameters.get(InelasticLaw.B));
+		this.setN(parameters.get(InelasticLaw.N));
+		this.setK0(parameters.get(InelasticLaw.K0));
+		//super.setKappa0(parameters.get(InelasticLaw.K0));
+		this.setFy(parameters.get(InelasticLaw.FY));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+		parametersDefault.put(InelasticLaw.HARDENING_MODULUS, 0.0);
+		parametersDefault.put(InelasticLaw.A, 0.0);
+		parametersDefault.put(InelasticLaw.B, 0.0);
+		parametersDefault.put(InelasticLaw.N, 0.0);
+		parametersDefault.put(InelasticLaw.K0, 0.0);
+		parametersDefault.put(InelasticLaw.FY, 0.0);
+		return parametersDefault;
+	}
+		
 	/** {@inheritDoc} */
 	public double getInelasticModulus(double e) {
 		double dw = InelasticLaw.ZERO;

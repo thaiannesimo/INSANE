@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
@@ -37,17 +38,46 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
+	public static final String DESCRIPTION = "Damage Law Polynomial";
+	
 	private double alpha;
 	private double betha;
 	private double kappa;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a Damage Law Polynomial.
 	 */
 	public DamageLawPolynomial() {
 		this.setLabel("DamageLawPolynomial");
 	}
 
+	/**
+	 * Constructs a DamageLaw Polynomial.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawPolynomial(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawPolynomial");
+		super.setInelasticLawValues(parameters);
+		
+		this.setAlpha(parameters.get(InelasticLaw.ALPHA));
+		this.setBetha(parameters.get(InelasticLaw.BETHA));
+		this.setKappa(parameters.get(InelasticLaw.KAPPA));
+		super.setKappa0(parameters.get(InelasticLaw.KAPPA));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.ALPHA, 0.0);
+		parametersDefault.put(InelasticLaw.BETHA, 0.0);
+		parametersDefault.put(InelasticLaw.KAPPA, 0.0);
+		return parametersDefault;
+	}
+		
 	/**
 	 * Return an specified secant material properties.
 	 * @param eps equivalente strain.

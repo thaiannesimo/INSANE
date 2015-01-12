@@ -27,14 +27,14 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ChooseComplementOfConstitutiveModelDialog;
+import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ChooseConstitutiveModelDialog;
 
 /**
  * A command to open the "Choose Analysis Model" dialog.
  * @author Carlos Henrique Belem Vilela
  * @since 28 July 2009
  */
-public class ChooseComplementOfConstitutiveModelCommand implements Command {
+public class ChooseConstitutiveModelCommand implements Command {
 	
 	private InternalInterfaceAttributes	intFrame;
 
@@ -42,14 +42,14 @@ public class ChooseComplementOfConstitutiveModelCommand implements Command {
     /**
      *  @param parent The parent InternalInterface
      */
-    public ChooseComplementOfConstitutiveModelCommand(InternalInterfaceAttributes parent) {
+    public ChooseConstitutiveModelCommand(InternalInterfaceAttributes parent) {
     	this.intFrame = parent;
 	
     }
     
     /** {@inheritDoc} */
     public void execute() {
-    	ChooseComplementOfConstitutiveModelDialog dlg = new ChooseComplementOfConstitutiveModelDialog(intFrame);
+    	ChooseConstitutiveModelDialog dlg = new ChooseConstitutiveModelDialog(intFrame);
 		dlg.setVisible(true);
 	}
 	

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type BiLinear.
@@ -37,6 +38,8 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	public static final String DESCRIPTION = "Damage Law BiLinear";
+	
 	private double k0;
 	private double kcr;
 	private double ku;
@@ -52,6 +55,39 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 		super.setKappa0(0.0);
 	}
 
+	/**
+	 * Constructs a DamageLaw BiLinear.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawBiLinear(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawBiLinear");
+		super.setInelasticLawValues(parameters);
+		
+		this.setK0(parameters.get(InelasticLaw.K0));
+		super.setKappa0(parameters.get(InelasticLaw.K0));
+		this.setKcr(parameters.get(InelasticLaw.KCR));
+		this.setKu(parameters.get(InelasticLaw.KU));
+		this.setF0(parameters.get(InelasticLaw.F0));
+		this.setFcr(parameters.get(InelasticLaw.FCR));
+		this.setFu(parameters.get(InelasticLaw.FU));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+		parametersDefault.put(InelasticLaw.K0, 0.0);
+		parametersDefault.put(InelasticLaw.KCR, 0.0);
+		parametersDefault.put(InelasticLaw.KU, 0.0);
+		parametersDefault.put(InelasticLaw.F0, 0.0);
+		parametersDefault.put(InelasticLaw.FCR, 0.0);
+		parametersDefault.put(InelasticLaw.FU, 0.0);
+		return parametersDefault;
+	}
+	
 	/** {@inheritDoc} */
 	public double getDamage(double e) {
 		double eeq = f0 / k0;
@@ -240,4 +276,5 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 	public void setFu(double fu) {
 		this.fu = fu;
 	}
+	
 }

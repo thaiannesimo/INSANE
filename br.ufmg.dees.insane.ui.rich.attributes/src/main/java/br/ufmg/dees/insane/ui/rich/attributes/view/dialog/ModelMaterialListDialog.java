@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
@@ -81,6 +82,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	private JList<String> listPanel;
 	private TwoPanelsTable table;
+	private TwoPanelsTable table1;
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
 	private Combinable combinable;
@@ -94,10 +96,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private String[] columnName;
 	private String[] materialNames;
 	private JComboBox<String> cmbMatMedia;
+	private JComboBox<String> cmbDamageLaw;
 	
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceCrossSection
+	 * @param parent The InternalInterface
 	 */
 	public ModelMaterialListDialog(InternalInterface parent) {
 		this.intFrame = parent;
@@ -112,7 +115,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
 		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 400));
+		this.setDimensionComponent(this, new Dimension(w, 455));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -121,7 +124,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	/** Initializes the components of the dialog. */
 	public void init() {
-		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);		
 		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -141,7 +143,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 265));
+		this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -153,11 +155,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 265);
+		Dimension dimMaterialPanel = new Dimension(200, 320);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 205);
-		Dimension dimScrollPanel = new Dimension(180, 170);
+		Dimension dimPanelList = new Dimension(200, 260);
+		Dimension dimScrollPanel = new Dimension(180, 225);
 
 		// ---------------------------------------------------------------------
 
@@ -237,11 +239,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 265);
+		Dimension dimPanelC2 = new Dimension(290, 340);
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
+		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(propertiesPanel, dimPanelC2);
 			
 		if (materialsList.isEmpty()) {
@@ -267,7 +269,76 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		for (int i = 0; i < keys.size(); i++) {
 			table.setComponentValue(i, matValues.get(keys.get(i)));
 		}
+		
+		if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(0)))) {
+			
+			// ---------------------------------------------------------------------
+			Dimension dimPanelCombo = new Dimension(290, 35);
+			Dimension dimComboBox = new Dimension(270, 20);
+			
+			JPanel panel1 = new JPanel();
+			panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+			this.setDimensionComponent(panel1, dimPanelCombo);
 
+			// ComboBox
+			ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
+			
+			cmbDamageLaw = new JComboBox<String>();
+			for (int i = 0; i < idDamageLawList.size(); i++) {
+				cmbDamageLaw.addItem(idDamageLawList.get(i));
+			}		
+			
+			try {
+				cmbDamageLaw.setSelectedItem(InelasticLaw.getDescription(combinable.getMaterialsMap().get(materialsList.get(0)).getDamageLaw()));
+			} catch (NullPointerException e) {
+				// cmbDamageLaw.setSelectedIndex(0);
+			}
+			
+			cmbDamageLaw.setPreferredSize(dimComboBox);
+			cmbDamageLaw.setEnabled(false);
+			cmbDamageLaw.addActionListener(this);
+			panel1.add(cmbDamageLaw);
+			
+			propertiesPanel.add(panel1);
+			
+			// ----------------------------------------------------------------------
+			
+			ArrayList<String> keys1 = new ArrayList<String>();
+			HashMap<String, Double> damValues;
+			
+			try {
+				damValues = combinable.getMaterialsMap().get(materialsList.get(0)).getDamageLaw().getInelasticLawValues();
+				Iterator<String> itr1 = damValues.keySet().iterator();
+				while (itr1.hasNext()) {
+					String st = itr1.next();
+					keys1.add(st);
+				}			
+			} catch (NullPointerException e) {
+				damValues = null;
+				for (int i = 0; i < 6; i++) {
+					keys1.add(" ");
+				}			
+			}
+			
+			Collections.sort(keys1);
+			
+			table1 = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+			table1.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+			table1.setColors(Color.BLACK, Color.GREEN);
+			table1.enable();
+			table1.setEnabled(false);
+			
+			try {
+				for (int i = 0; i < keys1.size(); i++) {
+					table1.setComponentValue(i, damValues.get(keys1.get(i)));
+				}				
+			} catch (NullPointerException e) {
+				for (int i = 0; i < keys1.size(); i++) {
+					table1.setComponentValue(i, keys1.get(i));
+				}	
+			}
+		}
+	
 		return propertiesPanel;
 	}
 
@@ -347,8 +418,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	}
 
 	/** 
-	 * Updates the names CrossSections. 
-	 * @param mat The MeshMaterial
+	 * Updates the material properties. 
+	 * @param mat The Material
 	 */
 	private void updateMatPropertiesPanel(String mat) {
 		HashMap<String, Double> matValues = combinable.getMaterialValues(mat);
@@ -361,6 +432,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				String st = itr.next();
 				keys.add(st);
 			}
+			
 			Collections.sort(keys);
 			
 			table.updateLeftList(keys);
@@ -374,8 +446,91 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			table.setBackground(new Color(0, 0, 0));
 			
 			table.repaint();
+			
+			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(mat))) {	
+				try {
+					cmbDamageLaw.setSelectedItem(InelasticLaw.getDescription(combinable.getMaterialsMap().get(mat).getDamageLaw()));
+				} catch (NullPointerException e) {
+					// cmbDamageLaw.setSelectedIndex(0);
+				}
+				
+				// ----------------------------------------------------------------------
+				
+				ArrayList<String> keys1 = new ArrayList<String>();
+				HashMap<String, Double> damValues;
+				
+				try {
+					damValues = combinable.getMaterialsMap().get(mat).getDamageLaw().getInelasticLawValues();
+					Iterator<String> itr1 = damValues.keySet().iterator();
+					while (itr1.hasNext()) {
+						String st = itr1.next();
+						keys1.add(st);
+					}			
+				} catch (NullPointerException e) {
+					damValues = null;
+					for (int i = 0; i < 6; i++) {
+						keys1.add(" ");
+					}			
+				}
+				
+				Collections.sort(keys1);
+				
+				table1.updateLeftList(keys1);
+				
+				try {
+					for (int i = 0; i < keys1.size(); i++) {
+						table1.setComponentValue(i, damValues.get(keys1.get(i)));
+					}					
+				} catch (NullPointerException e) {
+					for (int i = 0; i < keys1.size(); i++) {
+						table1.setComponentValue(i, keys1.get(i));
+					}					
+				}
+				
+				table1.setEnabled(false);
+				table1.setForeground(new Color(0, 255, 0));
+				table1.setBackground(new Color(0, 0, 0));
+				
+				table1.repaint();
+			}
 		}
 	}
+
+	/** 
+	 * Updates the parameters of the damage law. 
+	 * @param dam The DamageLaw description
+	 */
+	private void updateDamageLawParameters(String dam) {
+		HashMap<String, Double> damValues;
+		
+		try {
+			if (dam.equals(InelasticLaw.getDescription(combinable.getMaterialsMap().get(materialsList.get(matIndex)).getDamageLaw()))) {
+				damValues = combinable.getMaterialsMap().get(materialsList.get(matIndex)).getDamageLaw().getInelasticLawValues();
+			} else {
+				damValues = combinable.getInelasticLawParametersDefault(dam);	
+			}
+		} catch (NullPointerException e) {
+			damValues = combinable.getInelasticLawParametersDefault(dam);
+		}
+		 
+		if (damValues != null) {
+			ArrayList<String> keys1 = new ArrayList<String>();
+
+			Iterator<String> itr = damValues.keySet().iterator();
+			while (itr.hasNext()) {
+				String st = itr.next();
+				keys1.add(st);
+			}
+			
+			Collections.sort(keys1);
+			
+			table1.updateLeftList(keys1);
+			
+			for (int i = 0; i < keys1.size(); i++) {
+				table1.setComponentValue(i, damValues.get(keys1.get(i)));
+			}
+		}
+	}	
 	
 	/**
 	 * Adds a new material.
@@ -398,7 +553,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			table.setEnabled(true);
 			table.setForeground(new Color(0, 0, 0));
 			table.setBackground(Color.WHITE);
-
+			
+			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+				cmbDamageLaw.setEnabled(true);
+				table1.setEnabled(true);
+				table1.setForeground(new Color(0, 0, 0));
+				table1.setBackground(Color.WHITE);			
+			}
+			
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
@@ -427,7 +589,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
 							if (materialsList.get(matIndex).equals(combinable.getUsedMaterialsList().get(i))) {
 								total++;
-								i = sectionsList.size();
+								i = combinable.getUsedMaterialsList().size();
 							}
 					}
 					
@@ -454,15 +616,24 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	}	
 
 	/** 
-	 * Modifies a cross section from a FEM Model.
+	 * Modifies a material from the list.
 	 */
 	@SuppressWarnings("deprecation")
 	private void modifyMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
+			
 			table.setEnabled(true);
 			table.setForeground(new Color(0, 0, 0));
 			table.setBackground(Color.WHITE);
+			
+			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+				cmbDamageLaw.setEnabled(true);
+				table1.setEnabled(true);
+				table1.setForeground(new Color(0, 0, 0));
+				table1.setBackground(Color.WHITE);			
+			}
+			
 			btnApply.setEnabled(true);
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
@@ -487,7 +658,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnApply) {
+		if (e.getSource() == btnApply) {		
 			String mat = materialsList.get(this.matIndex);
 
 			ArrayList<String> keys = new ArrayList<String>();
@@ -495,6 +666,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			while (itr.hasNext()) {
 				keys.add(itr.next());
 			}
+			
 			Collections.sort(keys);
 
 			int cont = combinable.getMaterialValues(mat).keySet().size();
@@ -502,26 +674,61 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				Double value = ((Double) table.getComponentValue(i));
 				combinable.getMaterialValues(mat).put(keys.get(i), value);
 			}
-		
+			
+			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+				if (cmbDamageLaw.getSelectedItem() != null) {
+					String damageLaw = (String) cmbDamageLaw.getSelectedItem();
+					
+					HashMap<String, Double> parameters = new HashMap<String, Double>();
+					
+					ArrayList<String> keys1 = new ArrayList<String>();
+					Iterator<String> itr1 = InelasticLaw.getParameters(damageLaw).keySet().iterator();
+					while (itr1.hasNext()) {
+						keys1.add(itr1.next());
+					}
+					
+					Collections.sort(keys1);
+					
+					for (int i = 0; i < keys1.size(); i++) {
+						Double value = ((Double) table1.getComponentValue(i));
+						parameters.put(keys1.get(i), value);
+					}
+					
+					this.combinable.getMaterialsMap().get(mat).setDamageLaw(InelasticLaw.createInstance(damageLaw, parameters));	
+				}
+			}
+			
 			table.setEnabled(false);
-		
+			
+			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
+				cmbDamageLaw.setEnabled(false);
+				table1.setEnabled(false);
+			}
+			
 			btnApply.setEnabled(false);
 			btnAdd.setEnabled(true);
 			btnRemove.setEnabled(true);
 			btnModify.setEnabled(true);
 			cmbMatMedia.setEnabled(true);
 			listPanel.setEnabled(true);
-
-			this.setVisible(true);
+				
+			// this.setVisible(true);
+			
 		} else if (e.getSource() == btnAdd) {
 			this.addMaterial();
+			
 		} else if (e.getSource() == btnRemove) {
 			this.removeMaterial();
+			
 		} else if (e.getSource() == btnModify) {
 			this.modifyMaterial();
+			
+		} else if (e.getSource() == cmbDamageLaw) {
+			this.updateDamageLawParameters((String) cmbDamageLaw.getSelectedItem()); 
+			
 		} else {
 			this.setVisible(false);
-			this.dispose();
+			this.dispose();		
 		}
 	}
 	

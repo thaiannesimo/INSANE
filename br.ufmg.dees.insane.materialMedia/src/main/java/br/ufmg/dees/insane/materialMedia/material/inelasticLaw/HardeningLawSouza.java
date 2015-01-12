@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing the hardening function of the AISI 1010 low carbon steel, derivative of the hardening curve with respect to e. This curve is shown 
@@ -37,12 +38,13 @@ import java.io.Serializable;
 public class HardeningLawSouza extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Hardening Law Souza";
 
 	private double hardeningModulus;
 	private double a;
 	private double b;
 	private double fy;
-
 
 	/**
 	 * Constructs a HSESouza.
@@ -53,6 +55,37 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
 		this.setLabel("HSESouza");
 	}
 
+	/**
+	 * Constructs a HSESouza.
+	 * Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 * e)]; 
+	 * Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
+	 * 
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public HardeningLawSouza(HashMap<String, Double> parameters) {
+		this.setLabel("HSESouza");
+		super.setInelasticLawValues(parameters);
+		
+		//this.setHardeningModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+		this.setA(parameters.get(InelasticLaw.A));
+		this.setB(parameters.get(InelasticLaw.B));
+		this.setFy(parameters.get(InelasticLaw.FY));
+		//super.setKappa0(kappa0);
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.A, 0.0);
+		parametersDefault.put(InelasticLaw.B, 0.0);
+		parametersDefault.put(InelasticLaw.FY, 0.0);
+		return parametersDefault;
+	}
+		
 	/** {@inheritDoc} */
 	public double getInelasticModulus(double e) {
 		double hsm = InelasticLaw.ZERO;

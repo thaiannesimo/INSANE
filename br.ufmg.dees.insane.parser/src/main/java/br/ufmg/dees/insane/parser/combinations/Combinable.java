@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -60,7 +61,7 @@ public abstract class Combinable implements Serializable {
 	private AnalysisModel analysisModel;
 	private ProblemDriver problemDriver;
 	private ConstitutiveModel constitutiveModel;
-	private String complementOfConstModel;
+	private String constitutiveModelLabel;
 	private Shape shape;
 
 	private HashMap<String, Material> materialsMap;
@@ -312,10 +313,10 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * The method gets all complement types of constitutive model available for the Combinable.
-	 * @return a list of all complement types of constitutive model
+	 * The method gets all types of constitutive models available for the Combinable.
+	 * @return a list of labels of all types of constitutive models
 	 */
-	public String[] getComplementConstModelTypes() {
+	public String[] getConstitutiveModelTypes() {
 		String[] types = new String[0];
 		return types;
 	}
@@ -353,6 +354,8 @@ public abstract class Combinable implements Serializable {
 			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking();
 		} else if (s.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
 			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage();
+		} else if (s.equals("Plane Static Physically Non-Linear Analysis")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysis();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis();
 		} else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -380,6 +383,8 @@ public abstract class Combinable implements Serializable {
 			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking(analysisModelLabel);
 		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
 			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage(analysisModelLabel);
+		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis")) {
+			return new PlaneStaticPhysicallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {
@@ -411,8 +416,9 @@ public abstract class Combinable implements Serializable {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Plane Static Linear Analysis");
 		s.add("Plate Static Linear Analysis");	
-		s.add("Plane Static Physically Non-Linear Analysis by Smeared Cracking");
-		s.add("Plane Static Physically Non-Linear Analysis by Isotropic Damage");
+		// s.add("Plane Static Physically Non-Linear Analysis by Smeared Cracking");
+		// s.add("Plane Static Physically Non-Linear Analysis by Isotropic Damage");
+		s.add("Plane Static Physically Non-Linear Analysis");		
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}
@@ -831,16 +837,47 @@ public abstract class Combinable implements Serializable {
 	public abstract String getLabel();
 
 	/**
-	 * @return the complementOfConstModel
+	 * @return the constitutiveModelLabel
 	 */
-	public String getComplementOfConstModel() {
-		return complementOfConstModel;
+	public String getConstitutiveModelLabel() {
+		return constitutiveModelLabel;
 	}
 
 	/**
-	 * @param complementOfConstModel the complementOfConstModel to set
+	 * @param constitutiveModelLabel the constitutiveModelLabel to set
 	 */
-	public void setComplementOfConstModel(String complementOfConstModel) {
-		this.complementOfConstModel = complementOfConstModel;
-	}	
+	public void setConstitutiveModelLabel(String constitutiveModelLabel) {
+		this.constitutiveModelLabel = constitutiveModelLabel;
+	}
+	
+	/**
+	 * This method returns a String array list with the instanciable Inelastic Law classes.
+	 * @return InelasticLaw.getInstanciables() the string array list
+	 */
+	public ArrayList<String> getValidInelasticLawTypes() {
+		return InelasticLaw.getInstanciables();
+	}
+	
+	/**
+	 * Return the parameters of the instance of InelasticLaw according with its description.
+	 * 
+	 * @param description The string description of the inelasticLaw whose the parameters are required
+	 * 
+	 * @return A HashMap with the parameters of the instance of Inelastic Law according with its description
+	 */
+	public HashMap<String, Double> getInelasticLawParametersDefault(String description) {
+		return InelasticLaw.getParameters(description);
+	}
+	
+	/**
+	 * Creates a instance of Inelastic Law according with its description.
+	 * 
+	 * @param description The string description of the Inelastic Law to be created
+	 * @param parameters The parameters of the Inelastic Law to be created
+	 * 
+	 * @return A instance of Inelastic Law according with its description
+	 */
+	public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
+		return InelasticLaw.createInstance(description, parameters);
+	}
 }

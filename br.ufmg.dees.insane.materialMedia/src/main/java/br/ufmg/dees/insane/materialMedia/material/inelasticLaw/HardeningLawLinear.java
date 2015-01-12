@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type BiLinear.
@@ -36,6 +37,8 @@ import java.io.Serializable;
 public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Hardening Law Linear";
 
 	private double hardeningModulus;
 
@@ -46,6 +49,32 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 		this.setLabel("HSELinear");
 	}
 
+	/**
+	 * Constructs a HSELinear.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public HardeningLawLinear(HashMap<String, Double> parameters) {
+		this.setLabel("HSELinear");
+		super.setInelasticLawValues(parameters);
+		
+		this.setInelaticModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
+		super.setKappa0((parameters.get(InelasticLaw.FY)) / (parameters.get(InelasticLaw.ELASTIC_MODULUS)));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.HARDENING_MODULUS, 0.0);
+		parametersDefault.put(InelasticLaw.FY, 0.0);
+		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 0.0);
+		return parametersDefault;
+	}
+	
+	
 	/**
 	 * Constructs a HSELinear.
 	 * @param inelaticModulus the hardening/softening to set.

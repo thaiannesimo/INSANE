@@ -121,6 +121,8 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 		this.setMaterialValues(MazarsDamage.ALPHA_C, aC);
 		this.setMaterialValues(MazarsDamage.BETHA_T, bT);
 		this.setMaterialValues(MazarsDamage.BETHA_C, bC);
+		// this.setMaterialValues(MazarsDamage.ALPHA, alpha);
+		// this.setMaterialValues(MazarsDamage.BETHA, betha);
 		this.setMaterialValues(MazarsDamage.KAPPA_0, ko);
 	}
 

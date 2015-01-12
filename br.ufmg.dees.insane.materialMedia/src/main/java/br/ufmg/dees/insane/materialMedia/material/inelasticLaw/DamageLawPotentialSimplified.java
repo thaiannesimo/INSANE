@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
@@ -35,18 +36,47 @@ import java.io.Serializable;
 public class DamageLawPotentialSimplified extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Potential Simplified";
 
 	private double a;
 	private double k0;
 	private double kf;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a DamageLaw Potential Simplified.
 	 */
 	public DamageLawPotentialSimplified() {
 		this.setLabel("DamageLawPotentialSimplified");
 	}
 
+	/**
+	 * Constructs a DamageLaw Potential Simplified.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawPotentialSimplified(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawPotentialSimplified");
+		super.setInelasticLawValues(parameters);
+		
+		this.setA(parameters.get(InelasticLaw.A));
+		this.setK0(parameters.get(InelasticLaw.K0));
+		super.setKappa0(parameters.get(InelasticLaw.K0));
+		this.setKf(parameters.get(InelasticLaw.KF));
+	}
+
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.A, 0.0);
+		parametersDefault.put(InelasticLaw.K0, 0.0);
+		parametersDefault.put(InelasticLaw.KF, 0.0);
+		return parametersDefault;
+	}
+		
 	/**
 	 * Return an specified secant material properties.
 	 * 

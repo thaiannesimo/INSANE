@@ -161,7 +161,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 	}
 
 	/** {@inheritDoc} */
-	public String[] getComplementConstModelTypes() {
+	public String[] getConstitutiveModelTypes() {
 		String[] types = new String[8];
 		types[0] = "SLFICM_Mazars";
 		types[1] = "SLFICM_SIDamage_DeVree";
@@ -928,7 +928,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			}
 		}
 		
-		if (this.getComplementOfConstModel() == null) {
+		if (this.getConstitutiveModelLabel() == null) {
 			g++;
 		}
 		
@@ -969,7 +969,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 		}
 		
 		if (g != 0) {
-			msg += "The complement of constitutive model wasn't chosen.\n";
+			msg += "The constitutive model wasn't chosen.\n";
 		}
 		
 		return msg;
@@ -1004,8 +1004,8 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 	}
 	
 	/** {@inheritDoc} */
-	public void setComplementOfConstModel(String complementOfConstModel) {
-		super.setComplementOfConstModel(complementOfConstModel);
+	public void setConstitutiveModelLabel(String constitutiveModelLabel) {
+		super.setConstitutiveModelLabel(constitutiveModelLabel);
 		
 		this.getMaterialsMap().clear();
 		
@@ -1021,7 +1021,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 		
 		String text = null;		
 		
-		if (this.getComplementOfConstModel().equals("SLFICM_Mazars")) {
+		if (this.getConstitutiveModelLabel().equals("SLFICM_Mazars")) {
 			text = "SLFICM_Mazars";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1032,7 +1032,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_SIDamage_DeVree")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_SIDamage_DeVree")) {
 			text = "SLFICM_SIDamage_DeVree";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1043,7 +1043,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_SIDamage_LemaitreChaboche")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_SIDamage_LemaitreChaboche")) {
 			text = "SLFICM_SIDamage_LemaitreChaboche";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1054,7 +1054,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_MazarsLemaitre")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_MazarsLemaitre")) {
 			text = "SLFICM_MazarsLemaitre";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1065,7 +1065,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_SimoJu")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_SimoJu")) {
 			text = "SLFICM_SimoJu";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1076,7 +1076,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_IFIDamage")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_IFIDamage")) {
 			text = "SLFICM_IFIDamage";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1087,7 +1087,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_Ju")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_Ju")) {
 			text = "SLFICM_Ju";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
@@ -1098,7 +1098,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage extends Com
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
-		} else if (this.getComplementOfConstModel().equals("SLFICM_SIDamage_Mazars")) {
+		} else if (this.getConstitutiveModelLabel().equals("SLFICM_SIDamage_Mazars")) {
 			text = "SLFICM_SIDamage_Mazars";
 			
 			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));

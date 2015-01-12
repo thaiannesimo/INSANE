@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type Linear.
@@ -36,6 +37,8 @@ import java.io.Serializable;
 public class DamageLawLinearGeneral extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Linear General";
 
 	private double fl;
 	private double k0;
@@ -44,13 +47,44 @@ public class DamageLawLinearGeneral extends InelasticLaw implements Serializable
 	private double inelasticModulus;
 
 	/**
-	 * Constructs a DamageLaw Linear.
+	 * Constructs a DamageLaw Linear General.
 	 */
 	public DamageLawLinearGeneral() {
 		this.setLabel("DamageLawLinearGeneral");
 		super.setKappa0(0.0);
 	}
 
+	/**
+	 * Constructs a DamageLaw Linear General.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawLinearGeneral(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawLinearGeneral");
+		super.setInelasticLawValues(parameters);
+		
+		//this.setFl(parameters.get(InelasticLaw.FL));
+		this.setK0(parameters.get(InelasticLaw.K0));
+		super.setKappa0(parameters.get(InelasticLaw.K0));
+		//this.setKf(parameters.get(InelasticLaw.KF));
+		this.setElasticModulus(parameters.get(InelasticLaw.ELASTIC_MODULUS));
+		this.setInelasticModulus(parameters.get(InelasticLaw.INELASTIC_MODULUS));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(5);
+		parametersDefault.put(InelasticLaw.FL, 0.0);
+		parametersDefault.put(InelasticLaw.K0, 0.0);
+		parametersDefault.put(InelasticLaw.KF, 0.0);
+		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 0.0);
+		parametersDefault.put(InelasticLaw.INELASTIC_MODULUS, 0.0);
+		return parametersDefault;
+	}
+		
 	/** {@inheritDoc} */
 	public double getDamage(double e11) {
 		double eps = Math.abs(e11);

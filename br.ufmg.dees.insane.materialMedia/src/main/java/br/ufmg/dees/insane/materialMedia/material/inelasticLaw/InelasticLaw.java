@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing the Inelastic Law of the Material.
@@ -36,12 +38,54 @@ import java.io.Serializable;
 public abstract class InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/* The values of this InelasticLaw. */
+	private HashMap<String, Double> inelasticLawValues;
 
 	/* The keys for the Map. */
 	public static final String EXPONENTIAL = "EXPONENTIAL";
 	public static final String POLYNOMIAL = "POLYNOMIAL";
 	public static final String LINEAR = "LINEAR";
 	public static final String BILINEAR = "BILINEAR";
+	
+	public static final String DESCRIPTION = "DESCRIPTION";
+	
+	/* DamageLawBiLinear */
+	public static final String K0 = "k0";
+	public static final String KCR = "kcr";
+	public static final String KU = "ku";
+	public static final String F0 = "f0";
+	public static final String FCR = "fcr";
+	public static final String FU = "fu";
+	/* DamageLawContinuumPolynomial */
+	public static final String TLIM = "tLim";
+	public static final String DLIM = "dLim";
+	public static final String EEQ = "eEq";
+	/* DamageLawExponential && DamageLawPolynomial && HardeningLawExponential */ 
+	public static final String ALPHA = "alpha";
+	public static final String BETHA = "betha";
+	public static final String KAPPA = "kappa";
+	/* DamageLawExponentialGeers */
+	public static final String N = "n";
+	public static final String N1 = "n1";
+	public static final String N2 = "n2";
+	public static final String CG = "cg";
+	/* DamageLawLinear */
+	public static final String KF = "kf";
+	/* DamageLawLinearGeneral */
+	public static final String FL = "fl";
+	public static final String ELASTIC_MODULUS = "elasticModulus";
+	public static final String INELASTIC_MODULUS = "inelasticModulus";
+	/* DamageLawPotential */
+	public static final String A = "a";
+	public static final String B = "b";
+	/* DamageLawPotentialSimplified */
+	/* HardeningLawExponentialGeneral */
+	public static final String HARDENING_MODULUS = "hardeningModulus";
+	public static final String FY = "fy";
+	/* HardeningLawLinear */
+	/* HardeningLawSouza */	
+	
 	private String label;
 	private double kappa0;
 	private double damageThreshold = 1.0;
@@ -141,4 +185,209 @@ public abstract class InelasticLaw implements Serializable {
 	public void setRateThreshold(double rateThreshold) {
 		this.rateThreshold = rateThreshold;
 	}
+	
+	/**
+	 * Return the description of the instance of Inelastic Law.
+	 * 
+	 * @param instance The instance of the Inelastic Law whose the descripton is required
+	 *            
+	 * @return The description of the instance of Inelastic Law
+	 */
+	public static String getDescription(InelasticLaw instance) {
+		String description = null;
+		if (instance instanceof DamageLawBiLinear) {
+			description = DamageLawBiLinear.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawContinuumPolynomial) {
+			description = DamageLawContinuumPolynomial.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawExponential) {
+			description = DamageLawExponential.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawExponentialGeers) {
+			description = DamageLawExponentialGeers.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawLinear) {
+			description = DamageLawLinear.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawLinearGeneral) {
+			description = DamageLawLinearGeneral.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawPolynomial) {
+			description = DamageLawPolynomial.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawPotential) {
+			description = DamageLawPotential.DESCRIPTION;
+		}
+		if (instance instanceof DamageLawPotentialSimplified) {
+			description = DamageLawPotentialSimplified.DESCRIPTION;
+		}
+		if (instance instanceof HardeningLawExponential) {
+			description = HardeningLawExponential.DESCRIPTION;
+		}
+		if (instance instanceof HardeningLawExponentialGeneral) {
+			description = HardeningLawExponentialGeneral.DESCRIPTION;
+		}
+		if (instance instanceof HardeningLawLinear) {
+			description = HardeningLawLinear.DESCRIPTION;
+		}
+		if (instance instanceof HardeningLawSouza) {
+			description = HardeningLawSouza.DESCRIPTION;
+		}
+		return description;
+	}
+
+	/**
+	 * Returns a list with description of all instanciable Inelastic Law.
+	 * 
+	 * @return A list with description of all instanciable Inelastic Law.
+	 */	
+	public static ArrayList<String> getInstanciables() {
+		ArrayList<String> instanciables = new ArrayList<String>();
+		instanciables.add(DamageLawBiLinear.DESCRIPTION);
+		instanciables.add(DamageLawContinuumPolynomial.DESCRIPTION);
+		instanciables.add(DamageLawExponential.DESCRIPTION);
+		instanciables.add(DamageLawExponentialGeers.DESCRIPTION);
+		instanciables.add(DamageLawLinear.DESCRIPTION);		
+		instanciables.add(DamageLawLinearGeneral.DESCRIPTION);
+		instanciables.add(DamageLawPolynomial.DESCRIPTION);
+		instanciables.add(DamageLawPotential.DESCRIPTION);
+		instanciables.add(DamageLawPotentialSimplified.DESCRIPTION);
+		instanciables.add(HardeningLawExponential.DESCRIPTION);
+		instanciables.add(HardeningLawExponentialGeneral.DESCRIPTION);
+		instanciables.add(HardeningLawLinear.DESCRIPTION);
+		instanciables.add(HardeningLawSouza.DESCRIPTION);
+		return instanciables;
+	}	
+	
+	/**
+	 * Return the parameters of the instance of InelasticLaw according with its description.
+	 * 
+	 * @param description The string description of the inelasticLaw whose the parameters are required
+	 *            
+	 * @return A HashMap with the parameters of the instance of Inelastic Law according with its description
+	 */
+	public static HashMap<String, Double> getParameters(String description) {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>();
+		HashMap<String, Double> parameters = new HashMap<String, Double>();
+		ArrayList<String> keys = new ArrayList<String>();
+		
+		if (DamageLawBiLinear.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawBiLinear.getParametersDefault();
+		}
+		if (DamageLawContinuumPolynomial.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawContinuumPolynomial.getParametersDefault();
+		}
+		if (DamageLawExponential.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawExponential.getParametersDefault();
+		}
+		if (DamageLawExponentialGeers.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawExponentialGeers.getParametersDefault();
+		}
+		if (DamageLawLinear.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawLinear.getParametersDefault();
+		}
+		if (DamageLawLinearGeneral.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawLinearGeneral.getParametersDefault();
+		}
+		if (DamageLawPolynomial.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawPolynomial.getParametersDefault();
+		}
+		if (DamageLawPotential.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawPotential.getParametersDefault();
+		}
+		if (DamageLawPotentialSimplified.DESCRIPTION.equals(description)) {
+			parametersDefault = DamageLawPotentialSimplified.getParametersDefault();
+		}
+		if (HardeningLawExponential.DESCRIPTION.equals(description)) {
+			parametersDefault = HardeningLawExponential.getParametersDefault();
+		}
+		if (HardeningLawExponentialGeneral.DESCRIPTION.equals(description)) {
+			parametersDefault = HardeningLawExponentialGeneral.getParametersDefault();
+		}
+		if (HardeningLawLinear.DESCRIPTION.equals(description)) {
+			parametersDefault = HardeningLawLinear.getParametersDefault();
+		}
+		if (HardeningLawSouza.DESCRIPTION.equals(description)) {
+			parametersDefault = HardeningLawSouza.getParametersDefault();
+		}
+		
+		keys.addAll(parametersDefault.keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			parameters.put(keys.get(i), parametersDefault.get(keys.get(i)));
+		}
+		
+		return parameters;
+	}
+	
+	/**
+	 * Creates a instance of Inelastic Law according with its description.
+	 * 
+	 * @param description The string description of the Inelastic Law to be created
+	 * @param parameters The parameters of the Inelastic Law to be created
+	 *            
+	 * @return A instance of Inelastic Law according with its description
+	 */
+	public static InelasticLaw createInstance(String description, HashMap<String, Double> parameters) {
+		InelasticLaw inelasticLaw = null;
+		if (DamageLawBiLinear.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawBiLinear(parameters);
+		}
+		if (DamageLawContinuumPolynomial.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawContinuumPolynomial(parameters);
+		}
+		if (DamageLawExponential.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawExponential(parameters);
+		}
+		if (DamageLawExponentialGeers.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawExponentialGeers(parameters);
+		}
+		if (DamageLawLinear.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawLinear(parameters);
+		}
+		if (DamageLawLinearGeneral.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawLinearGeneral(parameters);
+		}
+		if (DamageLawPolynomial.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawPolynomial(parameters);
+		}
+		if (DamageLawPotential.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawPotential(parameters);
+		}
+		if (DamageLawPotentialSimplified.DESCRIPTION.equals(description)) {
+			inelasticLaw = new DamageLawPotentialSimplified(parameters);
+		}
+		if (HardeningLawExponential.DESCRIPTION.equals(description)) {
+			inelasticLaw = new HardeningLawExponential(parameters);
+		}
+		if (HardeningLawExponentialGeneral.DESCRIPTION.equals(description)) {
+			inelasticLaw = new HardeningLawExponentialGeneral(parameters);
+		}
+		if (HardeningLawLinear.DESCRIPTION.equals(description)) {
+			inelasticLaw = new HardeningLawLinear(parameters);
+		}
+		if (HardeningLawSouza.DESCRIPTION.equals(description)) {
+			inelasticLaw = new HardeningLawSouza(parameters);
+		}
+		return inelasticLaw;
+	}
+
+	/**
+	 * @param inelasticLawValues
+	 *            the materialValues to set
+	 */
+	public void setInelasticLawValues(HashMap<String, Double> inelasticLawValues) {
+		this.inelasticLawValues = inelasticLawValues;
+	}
+
+	/**
+	 * Returns the inelastic law values.
+	 * 
+	 * @return The inelastic law values.
+	 */
+	public HashMap<String, Double> getInelasticLawValues() {
+		return inelasticLawValues;
+	}	
+		
 }

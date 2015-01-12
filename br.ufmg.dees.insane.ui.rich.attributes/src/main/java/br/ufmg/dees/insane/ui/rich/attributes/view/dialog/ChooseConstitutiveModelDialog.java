@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
  * @author Vilela, Carlos Henrique Belem
  * @since 28 July 2009
  */
-public class ChooseComplementOfConstitutiveModelDialog extends JDialog implements ActionListener { 
+public class ChooseConstitutiveModelDialog extends JDialog implements ActionListener { 
 
 	private static final long			serialVersionUID = 1L;
 	public static final int				OK_OPTION = 0;
@@ -75,7 +75,7 @@ public class ChooseComplementOfConstitutiveModelDialog extends JDialog implement
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public ChooseComplementOfConstitutiveModelDialog(InternalInterfaceAttributes parent) {
+	public ChooseConstitutiveModelDialog(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();
@@ -113,10 +113,10 @@ public class ChooseComplementOfConstitutiveModelDialog extends JDialog implement
   		this.setDimensionComponent(compCMTypePanel, dimCompConstModelPanel);
   		
   		compConstModelList = new JList<String>();
-  		compConstModelList.setListData(combinable.getComplementConstModelTypes());
+  		compConstModelList.setListData(combinable.getConstitutiveModelTypes());
   		compConstModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		if (this.combinable.getComplementOfConstModel() != null) {
-  			compConstModelList.setSelectedValue(this.combinable.getComplementOfConstModel(), true);  			
+  		if (this.combinable.getConstitutiveModelLabel() != null) {
+  			compConstModelList.setSelectedValue(this.combinable.getConstitutiveModelLabel(), true);  			
   		} else {
   	  		compConstModelList.setSelectedIndex(0);	  			
   		}
@@ -151,7 +151,7 @@ public class ChooseComplementOfConstitutiveModelDialog extends JDialog implement
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				combinable.setComplementOfConstModel((String) compConstModelList.getSelectedValue());
+				combinable.setConstitutiveModelLabel((String) compConstModelList.getSelectedValue());
 				dispose();
 			}
 		});

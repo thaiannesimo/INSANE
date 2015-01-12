@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type Exponential (Peerlings et. al., 1996).
@@ -37,6 +38,8 @@ import java.io.Serializable;
 public class DamageLawExponential extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Exponential";
 
 	private double alpha;
 	private double betha;
@@ -49,6 +52,33 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 		this.setLabel("DamageLawExponential");
 	}
 
+	/**
+	 * Constructs a DamageLaw Exponential.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawExponential(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawExponential");
+		super.setInelasticLawValues(parameters);
+		
+		this.setAlpha(parameters.get(InelasticLaw.ALPHA));
+		this.setBetha(parameters.get(InelasticLaw.BETHA));
+		this.setKappa(parameters.get(InelasticLaw.KAPPA));
+		super.setKappa0(parameters.get(InelasticLaw.KAPPA));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.ALPHA, 0.999);
+		parametersDefault.put(InelasticLaw.BETHA, 1000.0);
+		parametersDefault.put(InelasticLaw.KAPPA, 0.000125);
+		return parametersDefault;
+	}
+	
 	/**
 	 * Constructs a DamageLaw Exponential.
 	 * @param kappa the kappa to set

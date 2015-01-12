@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type Linear.
@@ -36,6 +37,8 @@ import java.io.Serializable;
 public class DamageLawLinear extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Linear";
 
 	private double kf;
 	private double k0;
@@ -48,6 +51,31 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 		super.setKappa0(0.0);
 	}
 
+	/**
+	 * Constructs a DamageLaw Linear.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawLinear(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawLinear");
+		super.setInelasticLawValues(parameters);
+		
+		this.setKf(parameters.get(InelasticLaw.KF));
+		this.setK0(parameters.get(InelasticLaw.K0));
+		super.setKappa0(parameters.get(InelasticLaw.K0));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(2);
+		parametersDefault.put(InelasticLaw.KF, 0.00325);
+		parametersDefault.put(InelasticLaw.K0, 0.0001);
+		return parametersDefault;
+	}
+		
 	/** {@inheritDoc} */
 	public double getDamage(double e11) {
 		double w = 0.0;

@@ -168,7 +168,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 	}
 
 	/** {@inheritDoc} */
-	public String[] getComplementConstModelTypes() {
+	public String[] getConstitutiveModelTypes() {
 		String[] types = new String[2];
 		types[0] = "Fixed smeared crack";
 		types[1] = "Rotating smeared crack";
@@ -439,9 +439,9 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {		
 		String text = null;		
 		
-		if (this.getComplementOfConstModel().equals("Fixed smeared crack")) {
+		if (this.getConstitutiveModelLabel().equals("Fixed smeared crack")) {
 			text = "MLFOCM_SCM_FD";
-		} else if (this.getComplementOfConstModel().equals("Rotating smeared crack")) {
+		} else if (this.getConstitutiveModelLabel().equals("Rotating smeared crack")) {
 			text = "MLFOCM_SCM_RD";
 		}
 		
@@ -939,7 +939,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 			}
 		}
 		
-		if (this.getComplementOfConstModel() == null) {
+		if (this.getConstitutiveModelLabel() == null) {
 			g++;
 		}
 		
@@ -980,7 +980,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking extends Com
 		}
 		
 		if (g != 0) {
-			msg += "The complement of constitutive model wasn't chosen.\n";
+			msg += "The constitutive model wasn't chosen.\n";
 		}
 		
 		return msg;

@@ -107,7 +107,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseComplementOfConstitutiveModelCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
@@ -236,7 +236,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdChooseLoadingsToShow = new VisibleLoadCombinationCommand(this);
 	private Command cmdListElements = new ListElementsCommand(this);
 
-	private Command cmdChooseCompConstModel = new ChooseComplementOfConstitutiveModelCommand(this);
+	private Command cmdChooseConstitutiveModel = new ChooseConstitutiveModelCommand(this);
 	
 	private Command cmdCheckData = new VerifyDataConsistenceCommand(this);
 	//private Command cmdExportFemModel = new ExportXMLCommand(intFrame);
@@ -339,7 +339,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu itemListData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu itemCheckData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdMenu itemExportFEM = new CmdMenu();
-	private static CmdMenu itemSetCompConstModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	private static CmdMenu itemSetConstitutiveModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 
 	// Menu Node
 	private static JMenu menuNode = new JMenu();
@@ -455,8 +455,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static JToolBar modelToolBar = new JToolBar();
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
-	private static CmdButton btnSetCompConstModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-
+	private static CmdButton btnSetConstitutiveModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	
 	// ToolBar OnOff
 	private static JToolBar onOffToolBar = new JToolBar();
 	private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
@@ -824,8 +824,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
-		itemSetCompConstModel.setText(bundle.getString("uiMesh_SetAttributes"));
-		btnSetCompConstModel.setToolTipText(bundle.getString("uiMesh_SetAttributes"));	
+		itemSetConstitutiveModel.setText(bundle.getString("uiMesh_SetAttributes"));
+		btnSetConstitutiveModel.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
 
 		// Menu Element
 		menuElement.setText(bundle.getString("uiFem_Element"));
@@ -1360,20 +1360,20 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		menuModel.removeAll();
 		menuModel.setMnemonic(KeyEvent.VK_M);
 
-		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
+		if (this.getCombinable().getConstitutiveModelTypes().length != 0) {
 			menuModel.addSeparator();
 
-			menuModel.add(itemSetCompConstModel);
-			itemSetCompConstModel.removeListeners();
-			itemSetCompConstModel.setCommand(cmdChooseCompConstModel);
-			itemSetCompConstModel.addActionListener(this);			
+			menuModel.add(itemSetConstitutiveModel);
+			itemSetConstitutiveModel.removeListeners();
+			itemSetConstitutiveModel.setCommand(cmdChooseConstitutiveModel);
+			itemSetConstitutiveModel.addActionListener(this);			
 		}
 		
 		menuModel.add(itemModelMatList);
 		itemModelMatList.removeListeners();
 		itemModelMatList.setCommand(cmdMaterialList);
 		itemModelMatList.addActionListener(this);
-
+		
 		menuModel.add(itemModelSecList);
 		itemModelSecList.removeListeners();
 		itemModelSecList.setCommand(cmdCrossSectionList);
@@ -1698,12 +1698,12 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		secmatToolBar.removeAll();
 		secmatToolBar.setFloatable(true);
 
-		if (this.getCombinable().getComplementConstModelTypes().length != 0) {
-			secmatToolBar.add(btnSetCompConstModel);
-			setDimensionButtons(btnSetCompConstModel);
-			btnSetCompConstModel.removeListeners();
-			btnSetCompConstModel.setCommand(cmdChooseCompConstModel);
-			btnSetCompConstModel.addActionListener(this);
+		if (this.getCombinable().getConstitutiveModelTypes().length != 0) {
+			secmatToolBar.add(btnSetConstitutiveModel);
+			setDimensionButtons(btnSetConstitutiveModel);
+			btnSetConstitutiveModel.removeListeners();
+			btnSetConstitutiveModel.setCommand(cmdChooseConstitutiveModel);
+			btnSetConstitutiveModel.addActionListener(this);
 		}
 		
 		secmatToolBar.add(btnMaterialList);
@@ -1711,7 +1711,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnMaterialList.removeListeners();
 		btnMaterialList.setCommand(cmdMaterialList);
 		btnMaterialList.addActionListener(this);
-
+		
 		secmatToolBar.add(btnSectionList);
 		setDimensionButtons(btnSectionList);
 		btnSectionList.removeListeners();

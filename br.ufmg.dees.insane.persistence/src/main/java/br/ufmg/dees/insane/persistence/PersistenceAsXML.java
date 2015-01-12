@@ -3540,6 +3540,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			inelasticLaw = new HardeningLawSouza();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponentialGeneral")) {
 			inelasticLaw = new HardeningLawExponentialGeneral();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotentialSimplified")) {
+			inelasticLaw = new DamageLawPotentialSimplified();
 		}
 		return inelasticLaw;
 	}

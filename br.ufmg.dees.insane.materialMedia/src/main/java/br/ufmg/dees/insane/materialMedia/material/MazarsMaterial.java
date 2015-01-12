@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class MazarsMaterial extends Material implements Serializable {
+public class MazarsMaterial extends Material implements Damageable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -101,12 +102,16 @@ public class MazarsMaterial extends Material implements Serializable {
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param ko ko
 	 */
-	public MazarsMaterial(double e0, double ni) {
+	public MazarsMaterial(double e0, double ni, double ko) {
 		this.setLabel("MazarsMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(new HashMap<String, Double>(5));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
+		// this.setMaterialValues(MazarsMaterial.ALPHA, alpha);	
+		// this.setMaterialValues(MazarsMaterial.BETHA, betha);
+		this.setMaterialValues(MazarsMaterial.KAPPA_0, ko);
 	}
 
 	/** {@inheritDoc} */

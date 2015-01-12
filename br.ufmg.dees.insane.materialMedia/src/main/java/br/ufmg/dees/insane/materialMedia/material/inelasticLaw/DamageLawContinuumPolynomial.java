@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type Continuum Polynomial (Carreira and Chu, 1985).
@@ -36,6 +37,8 @@ import java.io.Serializable;
 public class DamageLawContinuumPolynomial extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Damage Law Continuum Polynomial";
 
 	private double tLim;
 	private double dLim;
@@ -49,6 +52,33 @@ public class DamageLawContinuumPolynomial extends InelasticLaw implements Serial
 		super.setKappa0(0.0);
 	}
 
+	/**
+	 * Constructs a DamageLaw Continuum Polynomial.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public DamageLawContinuumPolynomial(HashMap<String, Double> parameters) {
+		this.setLabel("DamageLawContinuumPolynomial");
+		super.setInelasticLawValues(parameters);
+		
+		this.setTLim(parameters.get(InelasticLaw.TLIM));
+		this.setDLim(parameters.get(InelasticLaw.DLIM));
+		super.setKappa0(parameters.get(InelasticLaw.DLIM));
+		this.setEeq(parameters.get(InelasticLaw.EEQ));
+	}
+	
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.TLIM, 1.95);
+		parametersDefault.put(InelasticLaw.DLIM, 0.00024);
+		parametersDefault.put(InelasticLaw.EEQ, 16666.67);
+		return parametersDefault;
+	}
+	
 	/** {@inheritDoc} */
 	public double getDamage(double e11) {
 		double k = 1.0 / (1.0 - (tLim / (eEq * dLim)));

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material.inelasticLaw;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type BiLinear.
@@ -36,6 +37,9 @@ import java.io.Serializable;
 public class HardeningLawExponential extends InelasticLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static final String DESCRIPTION = "Hardening Law Exponential";
+	
 	private double alpha;
 	private double betha;
 	private double kappa;
@@ -47,6 +51,33 @@ public class HardeningLawExponential extends InelasticLaw implements Serializabl
 		this.setLabel("HSEExponential");
 	}
 
+	/**
+	 * Constructs a DamageLaw Exponential.
+	 * @param parameters The parameters of the Inelastic Law
+	 */
+	public HardeningLawExponential(HashMap<String, Double> parameters) {
+		this.setLabel("HSEExponential");
+		super.setInelasticLawValues(parameters);
+		
+		this.setAlpha(parameters.get(InelasticLaw.ALPHA));
+		this.setBetha(parameters.get(InelasticLaw.BETHA));
+		this.setKappa(parameters.get(InelasticLaw.KAPPA));
+		//super.setKappa0(parameters.get(InelasticLaw.KAPPA));
+	}
+
+	/**
+	 * Return the list of parameters default.
+	 * 
+	 * @return the list of parameters default.
+	 */
+	public static final HashMap<String, Double> getParametersDefault() {
+		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+		parametersDefault.put(InelasticLaw.ALPHA, 0.0);
+		parametersDefault.put(InelasticLaw.BETHA, 0.0);
+		parametersDefault.put(InelasticLaw.KAPPA, 0.0);
+		return parametersDefault;
+	}
+		
 	/** {@inheritDoc} */
 	public double getInelasticModulus(double e) {
 		double dw = InelasticLaw.ZERO;

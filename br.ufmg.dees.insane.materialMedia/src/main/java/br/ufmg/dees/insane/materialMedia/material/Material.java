@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -318,13 +319,13 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));		// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
 		imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));						// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
 		imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));							// double e0, double ni, double aT, double aC, double bT, double bC, double ko
-		imats.add(new DeVreeMaterial(0.0, 0.0, 0.0));																// double e0, double ni, double kr
-		imats.add(new LemaitreChabocheMaterial(0.0, 0.0));															// double e0, double ni
-		imats.add(new MazarsLemaitreMaterial(0.0, 0.0));															// double e0, double ni
-		imats.add(new SimoJuMaterial(0.0, 0.0));																	// double e0, double ni
-		imats.add(new IFIMaterial(0.0, 0.0));																		// double e0, double ni
-		imats.add(new JuMaterial(0.0, 0.0));																		// double e0, double ni
-		imats.add(new MazarsMaterial(0.0, 0.0));																	// double e0, double ni
+		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0, 0.05));													// double e0, double ni, double kr, double shearFactor
+		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2, 0.05));												// double e0, double ni, double shearFactor
+		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2, 0.05));													// double e0, double ni, double shearFactor
+		imats.add(new SimoJuMaterial(20000.0, 0.2, 0.05));															// double e0, double ni, double shearFactor
+		imats.add(new IFIMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
+		imats.add(new JuMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
+		imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));														// double e0, double ni, double ko
 		return imats;
 	}
 
@@ -666,4 +667,174 @@ public abstract class Material implements Serializable, Documentable {
 		return null;	
 	}
 
+	/**
+	 * Return if the material requires damage law.
+	 * 
+	 * @param mat The material to which it is determined whether damage law is required.
+	 *            
+	 * @return If damage law is required
+	 */
+	public static boolean requiresDamageLaw(Material mat) {
+		if (mat instanceof LinearElasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof PolarLinearElasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof StretchPolarLinearElasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof LinearElasticOrthotropic) {
+			return false;
+		}
+		if (mat instanceof LinearPlasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof BilinearPlasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof ConcreteNB1) {
+			return false;
+		}
+		if (mat instanceof ConcreteEC2) {
+			return false;
+		}
+		if (mat instanceof ConcreteCarreira) {
+			return false;
+		}
+		if (mat instanceof ConcreteIzzudin2002) {
+			return false;
+		}
+		if (mat instanceof ConcreteSun1993) {
+			return false;
+		}
+		if (mat instanceof VonMises) {
+			return true;
+		}
+		if (mat instanceof PolarVonMises) {
+			return false;
+		}
+		if (mat instanceof Ozbolt) {
+			return false;
+		}
+		if (mat instanceof Leukart) {
+			return false;
+		}
+		if (mat instanceof LeukartRammMaterial) {
+			return true;
+		}
+		if (mat instanceof StretchPolarMicroplaneDamage) {
+			return false;
+		}
+		if (mat instanceof PolarMicroplaneDamage) {
+			return false;
+		}
+		if (mat instanceof FMBMBilinear) {
+			return false;
+		}
+		if (mat instanceof FMBMCarreiraIngraffea) {
+			return false;
+		}
+		if (mat instanceof FMBMCarreira) {
+			return false;
+		}
+		if (mat instanceof FMBMCarreiraBilinear) {
+			return false;
+		}
+		if (mat instanceof FMBMBilinearIngraffea) {
+			return false;
+		}
+		if (mat instanceof FMBMBilinearCarreira) {
+			return false;
+		}
+		if (mat instanceof StretchPolarLinearElasticIsotropic) {
+			return false;
+		}
+		if (mat instanceof FMBMTrilinear) {
+			return false;
+		}
+		if (mat instanceof FMBMStandardTrilinear) {
+			return false;
+		}
+		if (mat instanceof FMBMShearMaterial) {
+			return false;
+		}
+		if (mat instanceof ExponentialDamage) {
+			return false;
+		}
+		if (mat instanceof ExponentialSoftening) {
+			return false;
+		}
+		if (mat instanceof ThermoForceMaterial) {
+			return true;
+		}
+		if (mat instanceof PseudoRankineDamage) {
+			return false;
+		}
+		if (mat instanceof MazarsDamage) {
+			return false;
+		}
+		if (mat instanceof SimoJuMaterial) {
+			return true;
+		}
+		if (mat instanceof LemaitreMaterial) {
+			return true;
+		}
+		if (mat instanceof IFIMaterial) {
+			return true;
+		}
+		if (mat instanceof JuMaterial) {
+			return true;
+		}
+		if (mat instanceof MazarsMaterial) {
+			return true;
+		}
+		if (mat instanceof MazarsLemaitreMaterial) {
+			return true;
+		}
+		if (mat instanceof DeVreeMaterial) {
+			return true;
+		}
+		if (mat instanceof LemaitreChabocheMaterial) {
+			return true;
+		}
+		if (mat instanceof BidissipativeMaterial) {
+			return false;
+		}
+		if (mat instanceof VolumetricMaterial) {
+			return true;
+		}
+		if (mat instanceof VolumetricDeviatoricMaterial) {
+			return true;
+		}
+		if (mat instanceof ConcreteCohesiveCrack) {
+			return false;
+		}
+		if (mat instanceof ThermalMaterial) {
+			return false;
+		}
+		if (mat instanceof BondMaterial) {
+			return false;
+		}
+		if (mat instanceof MomentCurvatureMaterial) {
+			return false;
+		}
+		return false;
+	}
+	
+	/**
+	 * Return the DamageLaw.
+	 * @return the damageLaw the DamageLaw.
+	 */
+	public InelasticLaw getDamageLaw() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}	
+	
+	/**
+	 * Set the DamageLaw to damageLaw.
+	 * @param damageLaw the damageLaw to set
+	 */
+	public void setDamageLaw(InelasticLaw damageLaw) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 }
