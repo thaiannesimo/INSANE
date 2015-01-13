@@ -82,7 +82,6 @@ public class DrawMultilineMouseCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		controller.setModel(dataStructure.clone());
 		clicks++;
 		countClicks();
 		da.recompose();
