@@ -31,7 +31,7 @@ import java.io.Serializable;
  * A class representing a curve.
  *
  */
-public class Curve implements Serializable {
+public class Curve implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private IPoint3d[] discrete;
@@ -88,6 +88,17 @@ public class Curve implements Serializable {
 	 */
 	public IPoint3d[] getDiscrete() {
 		return discrete;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Object clone() {
+		try {
+			Curve newCurve = (Curve) super.clone();
+			return newCurve;
+		} catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
 	}
 
 }

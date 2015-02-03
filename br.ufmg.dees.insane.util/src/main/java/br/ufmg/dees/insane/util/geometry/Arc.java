@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing an arc.
  */
-public class Arc extends Curve implements Serializable {
+public class Arc extends Curve implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private IPoint3d center;

@@ -77,8 +77,8 @@ public class Trilinear {
 		int cont = 0;
 
 		TrilinearProjector tp = new TrilinearProjector(c1, c2, c3, d);
-		for (int i = 0; i < d + 1; i++) {
-			for (int j = 0; j < d + 1 - i; j++) {
+		for (int j = 0; j < d + 1; j++) {
+			for (int i = 0; i < d + 1 - j; i++) {
 				int lastVertexId = this.getDataStructure().getVerticesList().size();
 				Vertex vAux = new Vertex((lastVertexId + 1) + "", tp.project(i, j));
 				boolean alreadyExists = false;

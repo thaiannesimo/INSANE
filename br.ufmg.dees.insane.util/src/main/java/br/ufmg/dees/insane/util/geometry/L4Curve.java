@@ -32,7 +32,7 @@ import java.io.Serializable;
  * @author gabriel
  * 
  */
-public class L4Curve extends Curve implements Serializable {
+public class L4Curve extends Curve implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private IPoint3d p1;

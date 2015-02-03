@@ -302,7 +302,7 @@ public class Delaunay extends Triangulation {
 	 * The method expand the triangulation.
 	 * @param e The edge that will be used for this expansion.
 	 * @param nd The new node of the triangulation.
-	 * @param type Th type.
+	 * @param type The type.
 	 */
 	private void expandTri(EdgeD e, NodeD nd, int type) {
 		EdgeD e1 = e;

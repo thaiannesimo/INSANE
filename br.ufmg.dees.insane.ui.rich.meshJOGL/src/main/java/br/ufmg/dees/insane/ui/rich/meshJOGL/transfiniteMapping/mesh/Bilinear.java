@@ -77,8 +77,8 @@ public class Bilinear {
 		int cont = 0;
 		
 		BilinearProjector bp = new BilinearProjector(c1, c2, c3, c4, h, t);
-		for (int i = 0; i < t + 1; i++) {
-			for (int j = 0; j < h + 1; j++) {
+		for (int j = 0; j < t + 1; j++) {
+			for (int i = 0; i < h + 1; i++) {
 				int lastVertexId = this.getDataStructure().getVerticesList().size();
 				Vertex vAux = new Vertex((lastVertexId + 1) + "", bp.project(i, j));
 				boolean alreadyExists = false;

@@ -31,7 +31,7 @@ import java.io.Serializable;
  * A class representing a quadratic curve.
  *
  */
-public class QuadraticCurve extends Curve implements Serializable {
+public class QuadraticCurve extends Curve implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private IPoint3d pIni;

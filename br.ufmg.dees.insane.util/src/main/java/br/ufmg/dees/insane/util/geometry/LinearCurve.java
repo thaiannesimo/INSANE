@@ -32,7 +32,7 @@ import java.io.Serializable;
  * A class representing a cubic curve.
  *
  */
-public class LinearCurve extends Curve implements Serializable {
+public class LinearCurve extends Curve implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
 	private IPoint3d pIni;

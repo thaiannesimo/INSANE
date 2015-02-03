@@ -144,7 +144,7 @@ public class TransfiniteMeshConstructor {
 							face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
 							pIni = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[0];
 							pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().getDiscrete()[1];
-						} catch (NullPointerException e) {
+						} catch (Exception e) {
 							// TODO: handle exception
 						}
 
@@ -163,27 +163,27 @@ public class TransfiniteMeshConstructor {
 
 						if (invert) {
 							if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
-								L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L3Curve) {
-								L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof CubicCurve) {
-								CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof QuadraticCurve) {
-								QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
-								Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
@@ -196,23 +196,23 @@ public class TransfiniteMeshConstructor {
 						} else {
 
 							if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
-								L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L3Curve) {
-								L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof CubicCurve) {
-								CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof QuadraticCurve) {
-								QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
-								Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else {
@@ -284,27 +284,27 @@ public class TransfiniteMeshConstructor {
 
 						if (invert) {
 							if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
-								L4Curve curve = (L4Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L4Curve curve = (L4Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L3Curve) {
-								L3Curve curve = (L3Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L3Curve curve = (L3Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof CubicCurve) {
-								CubicCurve curve = (CubicCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								CubicCurve curve = (CubicCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof QuadraticCurve) {
-								QuadraticCurve curve = (QuadraticCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								QuadraticCurve curve = (QuadraticCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
-								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curve.invert();
 								curveList[t] = curve;
 
@@ -317,23 +317,23 @@ public class TransfiniteMeshConstructor {
 						} else {
 
 							if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L4Curve) {
-								L4Curve curve = (L4Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L4Curve curve = (L4Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof L3Curve) {
-								L3Curve curve = (L3Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								L3Curve curve = (L3Curve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof CubicCurve) {
-								CubicCurve curve = (CubicCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								CubicCurve curve = (CubicCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof QuadraticCurve) {
-								QuadraticCurve curve = (QuadraticCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								QuadraticCurve curve = (QuadraticCurve) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else if (faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve() instanceof Arc) {
-								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve();
+								Arc curve = (Arc) faceAux.getLoopList().getFirst().getHalfEdgeList().get(t).getEdge().getShapeCurve().clone();
 								curveList[t] = curve;
 
 							} else {
