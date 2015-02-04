@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Collections;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -42,6 +44,7 @@ public class Arc extends Curve implements Serializable, Cloneable {
 	private IPoint3d[] auxiliarPoints;
 	private double angStart;
 	private double angArc;
+	private boolean invert = false;
 
 	/** 
 	 * The default constructor. 
@@ -264,6 +267,10 @@ public class Arc extends Curve implements Serializable, Cloneable {
 			y = (r * Math.sin(angle * Math.PI / 180)) + this.getCenter().getY();
 			mapping[i] = new IPoint3d(x, y, z);
 		} // for
+		
+		if (invert) {
+			Collections.reverse(Arrays.asList(mapping));
+		}
 
 		this.setDiscrete(mapping);
 	}
@@ -286,9 +293,7 @@ public class Arc extends Curve implements Serializable, Cloneable {
 	 *  A method that inverts the curve.
 	 */
 	public void invert() {
-		IPoint3d aux = (IPoint3d) start.clone();
-		start = (IPoint3d) end.clone();
-		end = (IPoint3d) aux;
+		invert = !invert;
 	}
 
 }
