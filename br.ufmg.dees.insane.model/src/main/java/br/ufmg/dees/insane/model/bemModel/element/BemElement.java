@@ -691,7 +691,7 @@ public class BemElement extends ParametricElement {
 
 	}
 
-	/** Get the less distance from a given point to the element's incidences and element's boundary poins.
+	/** Get the less distance from a given point to the element's incidences and element's boundary points.
 	 * @param p An IPoint3d p.
 	 * @return A double dR. */
 	public double getMinDistanceToAnIncidenceOrBoundaryPoint(IPoint3d p) {

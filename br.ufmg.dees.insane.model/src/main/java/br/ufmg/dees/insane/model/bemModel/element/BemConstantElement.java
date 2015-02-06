@@ -88,59 +88,73 @@ public class BemConstantElement extends BemElement {
 	
 	@Override
 	public void init() {
-
-		// (* Store geometric coords and create new node *)
-
-		BemNode n = new BemNode();
-
-		n.setLabel("N" + this.getLabel());
-
-		double[] nodeCoords = new double[this.getAnalysisModel().getDominion()];
-		double[][] geometricNodeCoords = new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
-
-		for (int i = 0; i < this.getIncidence().size(); i++) {
-			for (int k = 0; k < nodeCoords.length; k++) {
-				geometricNodeCoords[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
-				nodeCoords[k] = nodeCoords[k] + geometricNodeCoords[i][k];
-			}
-		}
-
-		for (int k = 0; k < nodeCoords.length; k++) {
-			nodeCoords[k] = nodeCoords[k] / this.getIncidence().size();
-		}
-
-		n.setPoint(new IPoint3d(nodeCoords));
-
-		// (* TEMPORARY CODE:
-
-		if (!(getShape() instanceof BL1)) {
-			n.setInternal(true);
-		} else {
-			BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0).getNode().getNodeValues(Node.RESTRAINTS);
-			BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode().getNodeValues(Node.RESTRAINTS);
-			BooleanPointValues bpvN = new BooleanPointValues();
-			if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
-				bpvN.addPointValue(true);
-			} else {
-				bpvN.addPointValue(false);
-			}
-			if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
-				bpvN.addPointValue(true);
-			} else {
-				bpvN.addPointValue(false);
-			}
-			n.setNodeValues(Node.RESTRAINTS, bpv1);
-		}
-
-		// *)
 		
-		defineGeometricShape();
-		setGeometricIncidences(this.getIncidence());
-		this.getIncidence().clear();
+		if (this.getIncidence().size() != 1) {
 
-		elmNode = new ElementNode();
-		elmNode.setNode(n);
-		this.getIncidence().add(elmNode);
+			// (* Store geometric coords and create new node *)
+
+			BemNode n = new BemNode();
+
+			n.setLabel("N" + this.getLabel());
+
+			double[] nodeCoords = new double[this.getAnalysisModel().getDominion()];
+			double[][] geometricNodeCoords = new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
+
+			for (int i = 0; i < this.getIncidence().size(); i++) {
+				for (int k = 0; k < nodeCoords.length; k++) {
+					geometricNodeCoords[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
+					nodeCoords[k] = nodeCoords[k] + geometricNodeCoords[i][k];
+				}
+			}
+
+			for (int k = 0; k < nodeCoords.length; k++) {
+				nodeCoords[k] = nodeCoords[k] / this.getIncidence().size();
+			}
+
+			n.setPoint(new IPoint3d(nodeCoords));
+
+			// (* TEMPORARY CODE:
+
+			if (!(getShape() instanceof BL1)) {
+				n.setInternal(true);
+			} else {
+				BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0).getNode().getNodeValues(Node.RESTRAINTS);
+				BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode().getNodeValues(Node.RESTRAINTS);
+				BooleanPointValues bpvN = new BooleanPointValues();
+				if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
+					bpvN.addPointValue(true);
+				} else {
+					bpvN.addPointValue(false);
+				}
+				if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
+					bpvN.addPointValue(true);
+				} else {
+					bpvN.addPointValue(false);
+				}
+				n.setNodeValues(Node.RESTRAINTS, bpv1);
+			}
+
+			// *)
+		
+			// (* NEXT LINES IMPOSED FOR PROGRESSIVE CELL ACTIVATION ONLY:
+		
+			for (int i = 0; i < this.getIncidence().size(); i++) {
+				if (!((BemNode) this.getIncidence().get(i).getNode()).isActive()) {
+					n.setActive(false);
+				}
+			}
+		
+			// *)
+		
+			defineGeometricShape();
+			setGeometricIncidences(this.getIncidence());
+			this.getIncidence().clear();
+
+			elmNode = new ElementNode();
+			elmNode.setNode(n);
+			this.getIncidence().add(elmNode);
+			
+		}
 
 		// --------------------------------
 		//
@@ -529,6 +543,24 @@ public class BemConstantElement extends BemElement {
 
 		return limitPoints;
 
+	}
+	
+	@Override
+	public IPoint3d[] getElementsBoundaryPointsList() {
+
+		IPoint3d[] bPoints = new IPoint3d[getGeometricIncidences().size()];
+
+		for (int i = 0; i < getGeometricIncidences().size(); i++) {
+
+			double[] coords = new double[getAnalysisModel().getDominion()];
+			coords[0] = geometricIncidences.get(i).getX();
+			coords[1] = geometricIncidences.get(i).getY();
+			if (coords.length > 2) { coords[2] = geometricIncidences.get(i).getZ(); }
+			
+			bPoints[i] = new IPoint3d(coords);
+		}
+
+		return bPoints;
 	}
 
 }

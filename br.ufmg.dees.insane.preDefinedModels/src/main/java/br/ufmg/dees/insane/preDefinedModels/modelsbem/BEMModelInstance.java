@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -93,7 +94,7 @@ public abstract class BEMModelInstance {
 			for (int i = 0; i < bemMesh.size(); i++) { bemMesh.get(i).createDomainNodesAndElements(); }
 		}
 
-		AnalysisSelector.changeModelDueToChosenSolution(model);
+		AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());
 
 		// ---------------------------------------------------------------
 
@@ -270,6 +271,7 @@ public abstract class BEMModelInstance {
 			if (model.getGlobalAnalysisModel().getDominion() == 2) {
 				if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) { s += "QuaCe_"; }
 				if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) { s += "TriCe_"; }
+				if (Solver.getShapeType2D().equals(ShapeTypeSelector.CONSTANT)) { s += "CONSTCell_"; }
 			}
 		}
 

@@ -118,8 +118,9 @@ public abstract class AnalysisSelector {
 
 	}
 
-	/**@param model A BemModel. */
-	public static void changeModelDueToChosenSolution(BemModel model) {
+	/**@param model A BemModel.
+	 * @param progressiveCellActivation A boolean.*/
+	public static void changeModelDueToChosenSolution(BemModel model, boolean progressiveCellActivation) {
 
 		if (Solver.getAnalysis().equals(STEADY_STATE)) {
 
@@ -131,6 +132,9 @@ public abstract class AnalysisSelector {
 		}
 
 		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+			if (progressiveCellActivation) {
+				model.deactivateAllInternalElementsAndItsIncidences();
+			}
 		}
 
 	}

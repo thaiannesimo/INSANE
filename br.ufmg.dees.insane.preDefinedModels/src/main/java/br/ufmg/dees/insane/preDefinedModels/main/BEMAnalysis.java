@@ -189,9 +189,9 @@ public class BEMAnalysis implements Observer {
 	/** */
 	private void printInputFile() {
 
-		//        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
-		//        persistence.fillFileFromModelInputData();
-		//        persistence.serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
+//		        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath)).mkdirs();
+//		        persistence.fillFileFromModelInputData();
+//		        persistence.serializeTreeIntoXMLDocument(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\input_" + modelId2 + ".xml");
 
 	}
 

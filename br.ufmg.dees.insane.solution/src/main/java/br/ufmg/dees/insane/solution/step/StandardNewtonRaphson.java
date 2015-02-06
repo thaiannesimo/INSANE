@@ -124,6 +124,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		currentIteration = 1;
 
 		for (int j = 0; j < numMaxIterations; j++) {
+			
+			System.out.print(".");
+			
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
@@ -149,15 +152,32 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			this.assignStepState(lf);
 
 			this.f = assembler.getFp();
+			
+			boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+			
+			if (updatedAssembler) {
+				this.setProportionalLoad(this.getAssembler().setProportionalLoad());
+				this.setConstantLoad(this.getAssembler().setConstantLoad());
+				this.setR(p.scale2(loadFactorTotal));
+				this.setX(assembler.getXu());
+				if (r.getSize() != f.getSize()) { f.setSize(r.getSize()); }
+				if (r.getSize() != q.getSize()) { q.setSize(r.getSize()); }
+				if (x.getSize() != dx.getSize()) { dx.setSize(x.getSize()); }
+				if (x.getSize() != dxp.getSize()) { dxp.setSize(x.getSize()); }
+				if (x.getSize() != dxq.getSize()) { dxq.setSize(x.getSize()); }
+				this.f = assembler.getFp();
+			}
+			
 			q.sub(r, this.f);
 
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers();
+
 			if (!convResult) {
+//				System.out.print("\nError = " + currentError + "\n");
 				currentIteration++;
-				//System.out.print("Error = " + currentError + "\n");
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;

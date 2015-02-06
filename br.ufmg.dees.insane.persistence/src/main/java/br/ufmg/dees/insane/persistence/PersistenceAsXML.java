@@ -9169,6 +9169,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			ListIterator<Node> nodes = model.getNodesList().listIterator();
 			while (nodes.hasNext()) {
 				bemNode = (BemNode) nodes.next();
+				
+				if (bemNode.isActive()) {
+				
 				OMElement elmBemNode = fac.createOMElement("BemNode", "http://www.dees.ufmg.br", null);
 				elmBemNode.addAttribute("label", "" + bemNode.getLabel(), null);
 				elmNodeList.addChild(elmBemNode);
@@ -9342,12 +9345,23 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmBemNodeValues.addChild(elmReactions);
 					}
 				}
+				
+				}
+			
 			} // End of creating element "Node"
 			
 			// Creating elements "geometricNode"
 			ListIterator<Node> geometricNodes = ((BemModel) model).getGeometricNodesList().listIterator();
 			while (geometricNodes.hasNext()) {
 				bemNode = (BemNode) geometricNodes.next();
+				ArrayList<BemElement> activeBemElements = ((BemModel) model).getActiveElementsList();
+				int geomNodeNumOfActiveElements = 0;
+				for (BemElement be : activeBemElements) {
+					if (be.coincidesWithAnElementBoundaryPoint(bemNode)) {
+						geomNodeNumOfActiveElements++;
+					}
+				}
+				if (geomNodeNumOfActiveElements != 0) {
 				OMElement elmBemNode = fac.createOMElement("BemNode", "http://www.dees.ufmg.br", null);
 				elmBemNode.addAttribute("label", "" + bemNode.getLabel(), null);
 				elmNodeList.addChild(elmBemNode);
@@ -9521,6 +9535,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						elmBemNodeValues.addChild(elmReactions);
 					}
 				}
+			}
 			} // End of creating element "geometricNode"
 
 			docOutput = root;
@@ -9741,6 +9756,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 			while (elms.hasNext()) {
 				elm = elms.next();
+				if (!(elm instanceof BemElement) || (elm instanceof BemElement && ((BemElement) elm).isActive())) {
 				OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);
 				if (elm instanceof FrameElement) {
 					String auxShape = elm.getShape().getClass().getSimpleName();
@@ -10902,6 +10918,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 
 				}
+			}
 			} // End of creating elements "Element"
 
 			docOutput = root;

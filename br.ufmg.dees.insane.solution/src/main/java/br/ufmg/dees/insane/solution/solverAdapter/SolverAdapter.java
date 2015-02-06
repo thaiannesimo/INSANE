@@ -65,6 +65,13 @@ public abstract class SolverAdapter {
 	 * */
 	public void assignAndUpdateSolverVariables(double lambda) {
 	}
+	
+	/** Updates the solver adaptor variables for new active nodes in the model.
+	 * @param factor A double.
+	 * @return A boolean indicating if new nodes were activated. */
+	public boolean updateAssemblerForNewNodes(double factor) {
+		return false;
+	}
 
 	/** @return the assembler */
 	public Assembler getAssembler() {

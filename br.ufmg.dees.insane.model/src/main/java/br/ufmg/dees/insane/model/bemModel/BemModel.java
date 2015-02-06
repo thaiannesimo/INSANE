@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /** A class representing a BEM model.
  * @since May 2011 */
@@ -380,6 +379,21 @@ public class BemModel extends Model implements java.io.Serializable {
 			if (e.isInternal()) { e.setActive(false); }
 		}
 	}
+	
+	/**Deactivate all internal elements (cells) and its incidences. */
+	public void deactivateAllInternalElementsAndItsIncidences() {
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+			if (e.isInternal()) {
+				e.setActive(false);
+				for (int i = 0; i < e.getIncidence().size(); i++) {
+					if (((BemNode) e.getIncidence().get(i).getNode()).isInternal()) {
+						((BemNode) e.getIncidence().get(i).getNode()).setActive(false);
+					}
+				}
+			}
+		}
+	}
 
 	/**Activate all internal elements (cells) and sets the given field as the integration field for each one.
 	 * @param fieldLabel A string.*/
@@ -390,6 +404,21 @@ public class BemModel extends Model implements java.io.Serializable {
 			if (be.isInternal()) {
 				be.setActive(true);
 				be.setFieldLabel(fieldLabel);
+			}
+		}
+	}
+	
+	/** Activate a list of internal elements and its incidences if this model contains the element and its status is inactive.
+	 * @param newbes A list of internal elements. */
+	public void activateGivenInternalElements(ArrayList<BemElement> newbes) {
+		for (BemElement be : newbes) {
+			if (be.isInternal() && !be.isActive() && getElementsList().contains(be)) {
+				be.setActive(true);
+			}
+			for (int i = 0; i < be.getIncidence().size(); i++) {
+				if (!((BemNode) be.getIncidence().get(i).getNode()).isActive()) {
+					((BemNode) be.getIncidence().get(i).getNode()).setActive(true);
+				}
 			}
 		}
 	}
@@ -504,6 +533,23 @@ public class BemModel extends Model implements java.io.Serializable {
 		return nie;
 
 	}
+	
+	/** @param node A BemNode
+	 * @return The active internal elements which share the given node. */
+	public ArrayList<BemElement> getNodeActiveInternalElements(BemNode node) {
+
+		ArrayList<BemElement> niae = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+			if (e.isInternal() && e.isActive() && e.containNodeAsIncidence(node)) {
+				niae.add(e);
+			}
+		}
+
+		return niae;
+
+	}
 
 	/** @param node A BemNode
 	 * @return The inactive internal elements which share the given node. */
@@ -521,6 +567,39 @@ public class BemModel extends Model implements java.io.Serializable {
 		return niie;
 
 	}
+
+	/** @return The inactive internal elements list. */
+	public ArrayList<BemElement> getInactiveInternalElementsList() {
+		
+		ArrayList<BemElement> niie = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+			if (e.isInternal() && !e.isActive()) {
+				niie.add(e);
+			}
+		}
+
+		return niie;
+				
+	}
+	
+	/** @return The active elements list. */
+	public ArrayList<BemElement> getActiveElementsList() {
+		
+		ArrayList<BemElement> ae = new ArrayList<BemElement>();
+
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+			if (e.isActive()) {
+				ae.add(e);
+			}
+		}
+
+		return ae;
+				
+	}
+
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -839,6 +918,24 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 		}
 	}
+	
+	/**@param vIDisp The vector containing the solution for internal displacements.
+	 * @param nodes The list of nodes. */
+	public void setInternalDisplacementSolutionOnNewNodes(IVector vIDisp, ArrayList<BemNode> nodes) {
+
+		for (BemNode bn : nodes) {
+
+			if (bn.isActive() && bn.isInternal()) {
+
+				int size = bn.getNodeValues(Node.EQUATIONS).getSize();
+				int iRow = bn.getNodeValues(Node.EQUATIONS).getIntPointValue(0) - 1;
+				IVector vNodalDisp = vIDisp.getVector(iRow, size);
+
+				setSolutionOnNode(bn, vNodalDisp, Node.STATE_VARIABLE);
+
+			}
+		}
+	}
 
 
 	/**@param node A BemNode.
@@ -859,6 +956,24 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		for (Node n : this.getNodesList()) {
 			BemNode bn = (BemNode) n;
+			if (nodeActiveInitialField(bn)) {
+
+				int size = bn.getNodeValues(Node.DIVEQUATIONS).getSize();
+				int iRow = bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(0) - 1;
+				IVector vNodalSecondVariables = vSecondVariableVector.getVector(iRow, size);
+
+				setSolutionOnNodeDegenerationConstitutiveVariables(bn, vNodalSecondVariables, key);
+
+			}
+		}
+	}
+	
+	/**@param vSecondVariableVector The vector containing the solution for the second BIE.
+	 * @param key The key defining where to store the solution. (Degeneration.IVAR or Degeneration.DIVAR.)
+	 * @param nodes The list of nodes. */
+	public void setSecondVariableSolutionOnNewNodes(IVector vSecondVariableVector, String key, ArrayList<BemNode> nodes) {
+
+		for (BemNode bn : nodes) {
 			if (nodeActiveInitialField(bn)) {
 
 				int size = bn.getNodeValues(Node.DIVEQUATIONS).getSize();
