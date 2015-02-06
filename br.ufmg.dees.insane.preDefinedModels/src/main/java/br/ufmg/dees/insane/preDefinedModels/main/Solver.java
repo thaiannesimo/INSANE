@@ -48,32 +48,32 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	public static final String MAIN_FOLDER = "D:\\INSANE\\ARQUIVOS\\";
+	public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
 
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_PRESSURIZED_CYLINDER_4;
+	private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
 
-	private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
+	private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
 	private static int threadsToAssembly = 4;
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
 	private static String solverType = AnalysisSelector.CROUT;
 
-	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+	private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
 
 	private static int maxNumberOfIterations = 100;
 	private static double convergenceTolerance = 1E-4;
-	private static int convergenceType = 1;
+	private static int convergenceType = 2;
 
 	private static boolean toleranceControl = false;
 	private static int numberOfIterationsToChangeTolerance = 30;
@@ -88,23 +88,23 @@ public class Solver {
 	private static FirstBIEFormulation firstBieBoundaryFormulation = FirstBIEFormulation.C;
 	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
-	private static SecondBIESelector secondBie = SecondBIESelector.DIVBIE;
+	private static SecondBIESelector secondBie = SecondBIESelector.IVBIE;
 	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
 	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
 
-	private static String nonLinearInitialField = Degeneration.DIVAR;
+	private static String nonLinearInitialField = Degeneration.IVAR;
 
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 9;
-	private static Integer discretizationFactorFinal = 9;
+	private static Integer discretizationFactorInitial = 2;
+	private static Integer discretizationFactorFinal = 4;
 	private static Integer discretizationFactorStep = 1;
 
-	private static Integer numberOfStepsInitial = 20;
-	private static Integer numberOfStepsFinal = 20;
-	private static Integer numberOfStepsStep = 20;
+	private static Integer numberOfStepsInitial = 70;
+	private static Integer numberOfStepsFinal = 110;
+	private static Integer numberOfStepsStep = 40;
 
 	private static Integer sizeFactorInitial = 1;
 	private static Integer sizeFactorFinal = 1;
@@ -120,7 +120,7 @@ public class Solver {
 	// same approximation.
 
 	private static String shapeType1D = ShapeTypeSelector.LINEAR;
-	private static String shapeType2D = ShapeTypeSelector.LINEAR;
+	private static String shapeType2D = ShapeTypeSelector.CONSTANT;
 	private static String shapeType3D = ShapeTypeSelector.NONE;
 
 	private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -128,7 +128,9 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static boolean domainDiscretization = false;
+	private static boolean domainDiscretization = true;
+	
+	private static boolean progressiveCellActivation = true;
 
 	private static boolean allowStrayNodes = false;
 
@@ -652,12 +654,23 @@ public class Solver {
 		elementsGeometry3D = pElementsGeometry3D;
 
 	}
-
+	
 	/**@param pDomainDiscretization A boolean.
 	 * @param pAllowStrayNodes A boolean. */
 	public static void setDomainDiscretization(boolean pDomainDiscretization, boolean pAllowStrayNodes) {
 
 		domainDiscretization = pDomainDiscretization;
+		allowStrayNodes = pAllowStrayNodes;
+
+	}
+
+	/**@param pDomainDiscretization A boolean.
+	 * @param pProgressiveCellActivation A boolean.
+	 * @param pAllowStrayNodes A boolean. */
+	public static void setDomainDiscretization(boolean pDomainDiscretization, boolean pProgressiveCellActivation, boolean pAllowStrayNodes) {
+
+		domainDiscretization = pDomainDiscretization;
+		progressiveCellActivation = pProgressiveCellActivation;
 		allowStrayNodes = pAllowStrayNodes;
 
 	}
@@ -679,6 +692,9 @@ public class Solver {
 
 	/**@return The domainDiscretization. */
 	public static boolean getDomainDiscretization() { return domainDiscretization; }
+	
+	/**@return The progressiveCellActivation. */
+	public static boolean getProgressiveCellActivation() { return progressiveCellActivation; }
 
 	/**@return The allowStrayNodes. */
 	public static boolean getAllowStrayNodes() { return allowStrayNodes; }
@@ -965,7 +981,7 @@ public class Solver {
 
 		BEM_3D_RECTANGULAR_STRIP_8,
 		BEM_3D_PERFORATED_STRIP_8,
-		BEM_3D_PRESSURIZED_CYLINDER_4;
+		BEM_3D_PRESSURIZED_CYLINDER_4,
 
 	}
 
