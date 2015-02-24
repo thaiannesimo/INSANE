@@ -50,6 +50,8 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 	/** The isotropic hardening modulus of this Material.*/
 	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 	
+	public static final String KINEMATIC_HARDENING_MODULUS = "KINEMATIC_HARDENING_MODULUS";
+	
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
 	
@@ -88,6 +90,11 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 		return inelasticLaw.getInelasticModulus(eps);
 	}
 
+	/** {@inheritDoc} */
+	public double getKinematicModulus(double eps) {
+		return this.getMaterialValues(VonMises.KINEMATIC_HARDENING_MODULUS);
+	}
+	
 	/**
 	 * @return return the hardening evolution law.
 	 */

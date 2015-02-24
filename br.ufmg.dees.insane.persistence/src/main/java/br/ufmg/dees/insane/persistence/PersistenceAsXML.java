@@ -2458,6 +2458,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
+						// Read "<KinematicHardeningModulus ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KinematicModulus"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, Double.parseDouble(text));
+						}
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
@@ -3566,7 +3572,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
-				mat.setMaterialValues(MicromorphicMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+				mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+			}
+			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KinematicModulus"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				mat.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, Double.parseDouble(text));
 			}
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
 			if (!(internalXMLElement == null)) {
@@ -3790,7 +3801,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				text = internalXMLElement.getText().trim();
 				((HardeningLawLinear) inl).setInelaticModulus(Double.parseDouble(text));
 			}
-
+			/*internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "KinematicModulus"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HardeningLawLinear) inl).setInelaticModulus(Double.parseDouble(text));
+			}*/
+			
 			internalXMLElement = inlXMLElement.getFirstChildWithName(new QName(ns, "Yielding"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
@@ -7118,7 +7134,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS))));
 					elmMaterial.addChild(elmHardeningModulus);
 				}
-
+				
+				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS)) {
+					// Creating element "HardeningModulus"
+					OMElement elmHardeningModulus = fac.createOMElement("KinematicModulus", "http://www.dees.ufmg.br", null);
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))));
+					elmMaterial.addChild(elmHardeningModulus);
+				}
+				
 				if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
 					// Creating element "Fck"
 					OMElement elmFck = fac.createOMElement("Fck", "http://www.dees.ufmg.br", null);
@@ -8014,6 +8037,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinear) inelasticLaw).getInelaticModulus())));
 			elmILV.addChild(elmMatPar);
 		}
+		
 		if (inelasticLaw instanceof HardeningLawExponential) {
 			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
 			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);

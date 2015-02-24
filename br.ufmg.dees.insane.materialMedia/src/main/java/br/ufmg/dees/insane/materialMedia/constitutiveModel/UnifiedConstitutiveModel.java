@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
@@ -207,6 +208,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
 			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		} else if (this.getFilter() instanceof SLFEPCMVMisesMixHardening) {
+			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
@@ -415,6 +420,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFEPCM_MP_VonMises")) {
 			filter = new SLFEPCMMaterialPointVonMises();
+			return filter;
+		} else if (constModel.equals("SLFEPCM_Mix_Hardening_VonMises")) {
+			filter = new SLFEPCMVMisesMixHardening();
 			return filter;
 		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();

@@ -68,6 +68,26 @@ public class VonMises extends ElastoPlasticMaterial {
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 	}
+	
+	/**
+	 * Constructs a Von Mises Material and sets its type to "VonMises",
+	 * its elasticity modulus to elast, its poisson ratio to ni, 
+	 * its yielding stress to fy Kinematic Hardening to mixed hardening and its hardening modulus to hardening.
+	 * @param elast elast
+	 * @param hardening hardening
+	 * @param kinematichardening kinematichardening
+	 * @param ni ni
+	 * @param fy fy
+	 */
+	public VonMises(double elast, double hardening, double kinematichardening, double ni, double fy) {
+		this.setLabel("VonMises");
+		this.setMaterialValues(new HashMap<String, Double>(4));
+		this.setMaterialValues(Material.ELASTICITY, elast);
+		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
+		this.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, kinematichardening);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
+	}
 
 	/** {@inheritDoc} */
 	@Override
