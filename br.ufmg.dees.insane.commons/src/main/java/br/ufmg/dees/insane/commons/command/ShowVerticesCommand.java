@@ -59,7 +59,8 @@ public class ShowVerticesCommand implements Command {
 			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		}
 		
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();	
 		
 	}
 

@@ -355,5 +355,47 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		return isInside;
 	}
-	
+
+
+
+
+
+
+
+
+	public boolean isPointInPolygon(List<IPoint3d> vertices) {
+
+		int verticesNum = vertices.size();		
+
+		if (verticesNum < 3) {
+			return false;
+		}
+		double px = this.getX();
+		double py = this.getY();
+		boolean oddNodes = false;
+		double x2 = vertices.get(verticesNum - 1).getX();
+		double y2 = vertices.get(verticesNum - 1).getY();
+		double x1, y1;
+		for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+			x1 = vertices.get(i).getX();
+			y1 = vertices.get(i).getY();
+			if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+				if ((py - y1) / (y2 - y1)
+						* (x2 - x1) < (px - x1)) {
+					oddNodes = !oddNodes;
+				}
+			}
+				
+		}
+		return oddNodes;
+	}
+
+
+
+
+
+
+
+
+
 }

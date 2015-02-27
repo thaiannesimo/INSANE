@@ -31,6 +31,7 @@ import java.util.LinkedList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * 
@@ -94,6 +95,7 @@ public class Delaunay extends Triangulation {
 	public void insert(double px, double py, double pz) {
 		int eid;
 		NodeD nd = new NodeD(px, py, pz);
+		nd.setValues(new HashMap<String, Object>());
 		nodes.addElement(nd);
 
 		if (nodes.size() < 3) {
@@ -507,8 +509,8 @@ public class Delaunay extends Triangulation {
 	 */
 	private NodeD nearest(double x, double y) {
 		// locate a node nearest to (px,py)
-		double dismin = 0.0, s;
-		NodeD nd = null;
+		double dismin = (nodes.elementAt(0)).distance(x, y), s;
+		NodeD nd = nodes.elementAt(0);
 		for (int i = 0; i < nodes.size(); i++) {
 			s = (nodes.elementAt(i)).distance(x, y);
 			if (s < dismin || nd == null) {
@@ -533,6 +535,18 @@ public class Delaunay extends Triangulation {
 	 */
 	public void setTris(Vector<TriangleD> tris) {
 		this.tris = tris;
+	}
+
+	/**
+	 * A method to obtain the baricenter of a triangle of this triangulation.
+	 * @param i The position of the triangle in the list.
+	 * @return The baricenter of the triangle.
+	 */
+	public IPoint3d getTriBaricenter(int i) {
+		TriangleD t = this.getTris().elementAt(i);
+		return new IPoint3d((t.getEdge().getP1().getX() + t.getEdge().getNextE().getP1().getX() + t.getEdge().getNextE().getNextE().getP1().getX()) / 3.0, 
+				(t.getEdge().getP1().getY() + t.getEdge().getNextE().getP1().getY() + t.getEdge().getNextE().getNextE().getP1().getY()) / 3.0, 
+				(t.getEdge().getP1().getZ() + t.getEdge().getNextE().getP1().getZ() + t.getEdge().getNextE().getNextE().getP1().getZ()) / 3.0);
 	}
 
 	/** 
@@ -658,7 +672,7 @@ class NodeD {
 	public void setY(double y) {
 		this.y = y;
 	}
-	
+
 	/**
 	 * The method return the z.
 	 * @return the z

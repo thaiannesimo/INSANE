@@ -71,7 +71,7 @@ public class DivideAndCreateMeshCommand implements Command {
 		controller.deSelectAll();
 		da.recompose();
 		da.display();
-//		clearAll();
+		//clearAll();
 
 	}
 	
