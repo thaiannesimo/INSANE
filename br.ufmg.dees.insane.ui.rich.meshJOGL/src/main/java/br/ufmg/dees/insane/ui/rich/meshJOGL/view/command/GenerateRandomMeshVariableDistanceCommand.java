@@ -25,18 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Boundary;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.VariableDistanceBoundary;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.VariableDistanceCavendish;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfacePlaneMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.DefineRefiningGenerateMeshDialog;
 
 /**
  * @author gabriel
@@ -67,25 +62,29 @@ public class GenerateRandomMeshVariableDistanceCommand implements Command {
 
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		controller.deSelectAll();
-		VariableDistanceBoundary boundary = new VariableDistanceBoundary(controller.getModel().getFacesList().getFirst(), controller.getModel());
-		boundary.divideBoundary();
-		VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
-		cavendish.fillNodes();
-		cavendish.fillHEDS();
-		LinkedList<Vertex> inverted = new LinkedList<Vertex>();
-		int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
-		do {
-			inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
-			i += -1;
-		} while (i >= 0);
-		Delaunay delaunay = new Delaunay(inverted);
-		delaunay.compute();
-		controller.setModel(delaunay.fillHalfEdge());
-		intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
-		controller.deSelectAll();
-		da.recompose();
-		da.display();
+		
+		DefineRefiningGenerateMeshDialog dlg = new DefineRefiningGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame, false);
+		dlg.setVisible(true);
+		
+//		controller.deSelectAll();
+//		VariableDistanceBoundary boundary = new VariableDistanceBoundary(controller.getModel().getFacesList().getFirst(), controller.getModel(), true);
+//		boundary.divideBoundary();
+//		VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
+//		cavendish.fillNodes();
+//		cavendish.fillHEDS();
+//		LinkedList<Vertex> inverted = new LinkedList<Vertex>();
+//		int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
+//		do {
+//			inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
+//			i += -1;
+//		} while (i >= 0);
+//		Delaunay delaunay = new Delaunay(inverted);
+//		delaunay.compute();
+//		controller.setModel(delaunay.fillHalfEdge());
+//		intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
+//		controller.deSelectAll();
+//		da.recompose();
+//		da.display();
 //		clearAll();
 
 	}

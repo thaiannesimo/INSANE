@@ -29,11 +29,13 @@ public class VariableDistanceBoundary {
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
 	private double minDist;
 	private double percentageTol = 0.8;
+	private boolean exp;
 
-	public VariableDistanceBoundary(Face initial, HalfEdgeDataStructure dataStructure) {
+	public VariableDistanceBoundary(Face initial, HalfEdgeDataStructure dataStructure, boolean exp) {
 		super();
 		this.initial = initial;
 		this.dataStructure = dataStructure;
+		this.exp = exp;
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			try {
 				if (dataStructure.getVerticesList().get(i).getValues().containsKey("nodalDistance")) {
@@ -80,7 +82,7 @@ public class VariableDistanceBoundary {
 	public LinkedList<IPoint3d> getNewNodes() {
 		return newNodes;
 	}
-	
+
 
 	public double getMinDist() {
 		return minDist;
@@ -93,18 +95,32 @@ public class VariableDistanceBoundary {
 
 
 
+	public boolean isExp() {
+		return exp;
+	}
+
+
+
+	public void setExp(boolean exp) {
+		this.exp = exp;
+	}
+
+
+
 	public void divideBoundary(){
-		
-		double l = (Double) references.get(0).getValue("nodalDistance");
+
+		//refineNodalDistances(500);
+
+		double l = getNodalDistance(references.get(0).getCoords());
 		for (int i = 0; i < references.size(); i++) {
-			if (l > (Double) references.get(i).getValue("nodalDistance")) {
-				l = (Double) references.get(i).getValue("nodalDistance");
+			if (l > getNodalDistance(references.get(i).getCoords())) {
+				l = getNodalDistance(references.get(i).getCoords());
 			}
 		}
 		minDist = l;
 		l = l / 10;
-		
-		
+
+
 
 		ArrayList<Edge> edgeList = new ArrayList<Edge>();
 
@@ -232,6 +248,7 @@ public class VariableDistanceBoundary {
 
 				}
 
+				int cont = 0;
 				for (int k = 0; k <= np; k++) {
 					boolean add = false;
 					if (k == 0 || k == np) {
@@ -248,8 +265,8 @@ public class VariableDistanceBoundary {
 						}
 					}
 					double nd = getNodalDistance(curveList[j].getDiscrete()[k]);
-					for (int m = 0; m < newNodes.size(); m++) {
-						if (curveList[j].getDiscrete()[k].distance(newNodes.get(m)) < nd * 0.8) {
+					for (int m = 0; m < cont; m++) {
+						if (curveList[j].getDiscrete()[k].distance(newNodes.get(newNodes.size() - m - 1)) < nd * 0.8) {
 							add = false;
 							break;
 						}
@@ -264,6 +281,7 @@ public class VariableDistanceBoundary {
 					}
 					if (add) {
 						newNodes.add(curveList[j].getDiscrete()[k]);
+						cont++;
 					}
 				}
 			}		
@@ -292,19 +310,64 @@ public class VariableDistanceBoundary {
 				newDataStructure.getVerticesList().add(i, dataStructure.getVerticesList().get(i));
 			}
 		}	
-		
+
 	}
 
 	public double getNodalDistance(IPoint3d candidate) {
+
+
 		double dist = 0.0;
-		double totalDist = 0.0;
-		for (int i = 0; i < references.size(); i++) {
-			double aux = (Double) references.get(i).getValue("nodalDistance");
-			dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
-			totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+
+		if (exp) {
+			
+			double totalDist = 0.0;
+			for (int i = 0; i < references.size(); i++) {
+				double aux = (Double) references.get(i).getValue("nodalDistance");
+				dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+				totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+			}
+			dist = dist / totalDist;
+			
+		} else {
+
+			for (int i = 0; i < references.size(); i++) {
+				double aux1 = 1.0;
+				double aux2 = 1.0;
+				for (int j = 0; j < references.size(); j++) {
+					if (i != j) {
+						aux1 = aux1 * (candidate.distance(references.get(j).getCoords()));
+						aux2 = aux2 * (references.get(i).getCoords().distance(references.get(j).getCoords()));
+					}
+				}
+				double aux3 = (Double) references.get(i).getValue("nodalDistance");
+				dist += (aux3 * aux1 / aux2);
+			}
 		}
-		return dist / totalDist;
+		
+		return dist;
 	}
 
+	public void refineNodalDistances(int n) {
+		for (int i = 0; i < references.size(); i++) {
+			double aux = (Double) references.get(i).getValue("nodalDistance");
+			references.get(i).setValue("originalNodalDistance", aux);
+			System.out.println(i + "     " + aux);
+		}
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < references.size(); j++) {
+				double oND = (Double) references.get(j).getValue("originalNodalDistance");
+				double nD = (Double) references.get(j).getValue("nodalDistance");
+				double rND =  getNodalDistance(references.get(j).getCoords());
+				double nodalDistance = nD * oND / rND;
+				System.out.println(j + "      " + i + "     " + oND);
+				System.out.println(nD);
+				System.out.println(rND);
+				System.out.println(nodalDistance);
+				System.out.println("");
+
+				references.get(j).setValue("nodalDistance", nodalDistance);
+			}
+		}
+	}
 
 }

@@ -17,12 +17,14 @@ public class VariableDistanceCavendish {
 	private HalfEdgeDataStructure dataStructure;
 	private LinkedList<IPoint3d> boundary = new LinkedList<IPoint3d>();
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
-	private LinkedList<Vertex> references = new LinkedList<Vertex>();	
+	private LinkedList<Vertex> references = new LinkedList<Vertex>();
+	private boolean exp;
 
 	public VariableDistanceCavendish(VariableDistanceBoundary boundary) {
 		super();
 		this.d = boundary.getMinDist();
 		this.boundary = boundary.getNewNodes();
+		this. exp = boundary.isExp();
 		for (int i = 0; i < boundary.getReferences().size(); i++) {
 			this.references.add(new Vertex("", boundary.getReferences().get(i).getCoords().clone()));
 			this.references.getLast().setValues(boundary.getReferences().get(i).getValues());
@@ -126,7 +128,7 @@ public class VariableDistanceCavendish {
 		//		references.add(v3);
 		//		references.add(v4);
 		//		references.add(v5);
-		
+
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			boolean add = true;
 			if (dataStructure.getVerticesList().get(i).isCtrlVertex()) {
@@ -184,27 +186,26 @@ public class VariableDistanceCavendish {
 					double xAl = dx + (d * Math.random());
 					double yAl = dy + (d * Math.random());
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
-					System.out.println("");
-					System.out.println("X " + dx + "    Y " + dy + "    attempt:" + cont);
-					System.out.println(candidate.getX());
-					System.out.println(candidate.getY());
-					double nd = getNodalDistance(candidate);
-					boolean ok = true;
-					for (int i = 0; i < nodes.size(); i++) {
-						if (candidate.distance(nodes.get(i)) < nd * percentageTol) {
-							ok = false;
-							System.out.println("TOO CLOSE: " + nodes.get(i).distance(candidate));
-							break;
+					//System.out.println("");
+					//System.out.println("X " + dx + "    Y " + dy + "    attempt:" + cont);
+					//System.out.println(candidate.getX());
+					//System.out.println(candidate.getY());
+					if (candidate.isPointInPolygon(boundary)) {
+						double nd = getNodalDistance(candidate);
+						boolean ok = true;
+						for (int i = 0; i < nodes.size(); i++) {
+							if (candidate.distance(nodes.get(i)) < nd * percentageTol) {
+								ok = false;
+								//System.out.println("TOO CLOSE: " + nodes.get(i).distance(candidate));
+								break;
+							}
 						}
-					}
-
-					if (ok) {
-						if (candidate.isPointInPolygon(boundary)) {
+						if (ok) {
 							nodes.add(candidate);
-							System.out.println("ADDED");
+							//System.out.println("ADDED");
 							break;
 						} else {
-							System.out.println("IS OUTSIDE");
+							//System.out.println("IS OUTSIDE");
 						}
 					}
 					cont++;
@@ -231,47 +232,35 @@ public class VariableDistanceCavendish {
 
 	public double getNodalDistance(IPoint3d candidate){
 
-
-
 		double dist = 0.0;
-		double totalDist = 0.0;
-		for (int i = 0; i < references.size(); i++) {
-			double aux = (Double) references.get(i).getValue("nodalDistance");
-			dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
-			totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+
+		if (exp) {
+
+			double totalDist = 0.0;
+			for (int i = 0; i < references.size(); i++) {
+				double aux = (Double) references.get(i).getValue("nodalDistance");
+				dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+				totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+			}
+			dist = dist / totalDist;
+
+		} else {
+
+			for (int i = 0; i < references.size(); i++) {
+				double aux1 = 1.0;
+				double aux2 = 1.0;
+				for (int j = 0; j < references.size(); j++) {
+					if (i != j) {
+						aux1 = aux1 * (candidate.distance(references.get(j).getCoords()));
+						aux2 = aux2 * (references.get(i).getCoords().distance(references.get(j).getCoords()));
+					}
+				}
+				double aux3 = (Double) references.get(i).getValue("nodalDistance");
+				dist += (aux3 * aux1 / aux2);
+			}
 		}
 
-
-		//		double distx = 0.0;
-		//		for (int i = 0; i < references.size(); i++) {
-		//			double aux1x = 1.0;
-		//			double aux2x = 1.0;
-		//			for (int j = 0; j < references.size(); j++) {
-		//				if (i != j) {
-		//					aux1x = aux1x * (candidate.getX() - references.get(j).getCoords().getX());
-		//					aux2x = aux2x * (references.get(i).getCoords().getX() - references.get(j).getCoords().getX());
-		//				}
-		//			}
-		//			double aux3x = (Double) references.get(i).getValue("nodalDistance");
-		//			distx += (aux3x * aux1x / aux2x);
-		//		}
-		//		
-		//		double disty = 0.0;
-		//		for (int i = 0; i < references.size(); i++) {
-		//			double aux1y = 1.0;
-		//			double aux2y = 1.0;
-		//			for (int j = 0; j < references.size(); j++) {
-		//				if (i != j) {
-		//					aux1y = aux1y * (candidate.getY() - references.get(j).getCoords().getY());
-		//					aux2y = aux2y * (references.get(i).getCoords().getY() - references.get(j).getCoords().getY());
-		//				}
-		//			}
-		//			double aux3y = (Double) references.get(i).getValue("nodalDistance");
-		//			disty += (aux3y * aux1y / aux2y);
-		//		}
-		//		dist = (distx + disty) / 2;		
-
-		return dist / totalDist;
+		return dist;
 	}
 
 }

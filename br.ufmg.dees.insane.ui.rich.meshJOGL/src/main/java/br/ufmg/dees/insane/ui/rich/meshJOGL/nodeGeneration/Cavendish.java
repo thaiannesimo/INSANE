@@ -149,7 +149,9 @@ public class Cavendish {
 //					System.out.println("X " + dx + "    Y " + dy + "    attempt:" + cont);
 //					System.out.println(candidate.getX());
 //					System.out.println(candidate.getY());
-					boolean ok = true;
+					if (candidate.isPointInPolygon(boundaryNodes)) {
+						boolean ok = true;
+
 					for (int i = 0; i < nodes.size(); i++) {
 						if (candidate.distance(nodes.get(i)) < d) {
 							ok = false;
@@ -159,7 +161,6 @@ public class Cavendish {
 					}
 
 					if (ok) {
-						if (candidate.isPointInPolygon(boundaryNodes)) {
 							nodes.add(candidate);
 							break;
 							//System.out.println("ADDED");
@@ -169,9 +170,9 @@ public class Cavendish {
 					}
 					cont++;
 				}
-				dy += d / Math.sqrt(2.0);
+				dy += d / (Math.sqrt(2.0) * percentageTol);
 			} while (dy < yMax);
-			dx += d / Math.sqrt(2.0);;
+			dx += d /(Math.sqrt(2.0) * percentageTol);
 		} while (dx < xMax);
 	}
 

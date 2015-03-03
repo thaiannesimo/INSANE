@@ -363,6 +363,10 @@ public class IPoint3d implements Serializable, Cloneable {
 
 
 
+	/**
+	 * @param vertices 
+	 * @return .
+	 */
 	public boolean isPointInPolygon(List<IPoint3d> vertices) {
 
 		int verticesNum = vertices.size();		

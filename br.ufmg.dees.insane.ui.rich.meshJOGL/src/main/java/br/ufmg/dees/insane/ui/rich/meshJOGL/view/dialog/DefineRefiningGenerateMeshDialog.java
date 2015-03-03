@@ -1,0 +1,240 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.LinkedList;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfacePlaneMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.VariableDistanceBoundary;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.VariableDistanceCavendish;
+
+/**
+ * @author gabriel
+ * 
+ */
+public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionListener {
+
+
+	/**
+	 * @param parent 
+	 * @param modal 
+	 */
+	public DefineRefiningGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		clearAll();
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		initComponents();
+	}
+
+	private static final long serialVersionUID = 1L;
+
+	// buttons
+		private JRadioButton exp;
+		private JRadioButton pol;
+		private JButton okButton;
+		private JButton closeButton;
+
+		// panel
+		private JPanel panelCenterDecision;
+
+
+		private InternalInterfacePlaneMesh intFrame;
+		private ControllerJOGL controller;
+		private DrawingAreaJOGL da;
+		//private ResourceBundle bundle;
+
+		/**
+		 * 
+		 */
+		public void initComponents() {
+			Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+			this.setIconImage(ico);
+
+
+			Dimension dim = new Dimension(300, 160);
+			this.setSize(dim);
+			this.setPreferredSize(dim);
+			this.setMaximumSize(dim);
+			this.setMinimumSize(dim);
+
+			this.setResizable(false);
+			this.setTitle("");
+			this.setLocationRelativeTo(this.intFrame.getOwner());
+			setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+			getContentPane().setLayout(null);
+
+			// panel center decision
+			panelCenterDecision = new JPanel();
+			panelCenterDecision.setLayout(null);
+			panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining algorithms", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+			panelCenterDecision.setBounds(5, 5, 275, 80);
+			getContentPane().add(panelCenterDecision);
+
+			// transfiniteMapping radio button
+			exp = new JRadioButton();
+			exp.setText("EXP");
+			exp.setFont(new Font("Arial", Font.PLAIN, 11));
+			exp.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+			exp.setSelected(true);
+			exp.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent e) {
+					if (exp.isSelected()) {
+						exp.setSelected(true);
+						pol.setSelected(false);							
+					} else if (!pol.isSelected()) {
+						exp.setSelected(true);
+					}
+				}
+			});
+			exp.setMargin(new Insets(0, 0, 0, 0));
+			panelCenterDecision.add(exp);
+			exp.setBounds(20, 20, 260, 20);
+
+			// randomNodeGeneration radio button
+			pol = new JRadioButton();
+			pol.setText("POL");
+			pol.setFont(new Font("Arial", Font.PLAIN, 11));
+			pol.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+			pol.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent e) {
+					if (pol.isSelected()) {
+						pol.setSelected(true);							
+						exp.setSelected(false);							
+					} else if (!exp.isSelected()) {
+						pol.setSelected(true);
+					}
+				}
+			});
+			pol.setMargin(new Insets(0, 0, 0, 0));
+			panelCenterDecision.add(pol);
+			pol.setBounds(20, 50, 260, 20);
+
+
+			// ok button
+			okButton = new JButton();
+			okButton.setText("OK");
+			okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+			getContentPane().add(okButton);
+			okButton.setBounds(35, 90, 80, 25);		
+
+			okButton.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {	
+
+					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
+					controller.deSelectAll();
+
+					VariableDistanceBoundary boundary = new VariableDistanceBoundary(controller.getModel().getFacesList().getFirst(), controller.getModel(), exp.isSelected());
+					boundary.divideBoundary();
+					VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
+					cavendish.fillNodes();
+					cavendish.fillHEDS();
+					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
+					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
+					do {
+						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
+						i += -1;
+					} while (i >= 0);
+					Delaunay delaunay = new Delaunay(inverted);
+					delaunay.compute();
+					controller.setModel(delaunay.fillHalfEdge());
+
+					intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
+					controller.deSelectAll();
+					da.recompose();
+					da.display();
+					close();
+				}
+			});
+
+			// close button
+			closeButton = new JButton();
+			closeButton.setText("Close");
+			closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+			getContentPane().add(closeButton);
+			closeButton.setBounds(180, 90, 80, 25);
+			closeButton.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
+					clearAll();
+					close();
+				}
+			});
+		}
+
+		/**
+		 * The method disposes this dialog.
+		 */
+		private void close() {
+			this.dispose();
+		}
+
+		/**
+		 * Clears the initial variables.
+		 */
+		private void clearAll() {
+			intFrame = null;
+			controller = null;
+			da = null;
+			//bundle = null;
+
+		}
+
+		/* 
+		 * 
+		 */
+		public void actionPerformed(ActionEvent e) {
+			// TODO Auto-generated method stub
+
+		}
+
+	}
