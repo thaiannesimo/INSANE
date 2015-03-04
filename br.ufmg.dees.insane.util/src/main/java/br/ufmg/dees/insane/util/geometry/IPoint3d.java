@@ -357,7 +357,24 @@ public class IPoint3d implements Serializable, Cloneable {
 	}
 
 
-
+	/**
+     * Return true if the given point is contained inside the boundary.
+     * See: http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+     * @param vertices The polygon to check
+     * @return true if the point is inside the boundary, false otherwise
+     */
+    public boolean isPointInPolygon2(List<IPoint3d> vertices) {
+      int i;
+      int j;
+      boolean result = false;
+      for (i = 0, j = vertices.size() - 1; i < vertices.size(); j = i++) {
+        if ((vertices.get(i).y > this.y) != (vertices.get(j).y > this.y)
+        		&& (this.x < (vertices.get(j).x - vertices.get(i).x) * (this.y - vertices.get(i).y) / (vertices.get(j).y - vertices.get(i).y) + vertices.get(i).x)) {
+          result = !result;
+         }
+      }
+      return result;
+    }
 
 
 

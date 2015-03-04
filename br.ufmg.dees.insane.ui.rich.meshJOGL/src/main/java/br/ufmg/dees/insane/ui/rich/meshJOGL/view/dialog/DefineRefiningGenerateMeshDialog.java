@@ -32,6 +32,7 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Date;
 import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
@@ -122,7 +123,6 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 			exp.setText("EXP");
 			exp.setFont(new Font("Arial", Font.PLAIN, 11));
 			exp.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-			exp.setSelected(true);
 			exp.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent e) {
@@ -143,6 +143,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 			pol.setText("POL");
 			pol.setFont(new Font("Arial", Font.PLAIN, 11));
 			pol.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+			pol.setSelected(true);
 			pol.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent e) {
@@ -172,22 +173,62 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 
 					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 					controller.deSelectAll();
+					
+					double tStart = new Date().getTime();
 
 					VariableDistanceBoundary boundary = new VariableDistanceBoundary(controller.getModel().getFacesList().getFirst(), controller.getModel(), exp.isSelected());
 					boundary.divideBoundary();
+					
+					double tEnd = new Date().getTime();
+					double executionTime = (tEnd - tStart) / 1000.0;
+					System.out.println("boundary: " + executionTime);
+
+					tStart = new Date().getTime();
+
 					VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
 					cavendish.fillNodes();
 					cavendish.fillHEDS();
+					
+					tEnd = new Date().getTime();
+					executionTime = (tEnd - tStart) / 1000.0;
+					System.out.println("cavendish: " + executionTime);
+					
+					tStart = new Date().getTime();
+					
 					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
 					do {
 						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
 						i += -1;
 					} while (i >= 0);
+					
+					tEnd = new Date().getTime();
+					executionTime = (tEnd - tStart) / 1000.0;
+					System.out.println("invert: " + executionTime);
+					
+					tStart = new Date().getTime();
+					
 					Delaunay delaunay = new Delaunay(inverted);
 					delaunay.compute();
 					controller.setModel(delaunay.fillHalfEdge());
 
+					tEnd = new Date().getTime();
+					executionTime = (tEnd - tStart) / 1000.0;
+					System.out.println("delaunay: " + executionTime);
+					
+					tStart = new Date().getTime();
+					
+					for (int j = 0; j < delaunay.getTris().size(); j++) {
+						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
+							delaunay.getTris().remove(j);
+						}
+					}					
+					controller.setModel(delaunay.fillHalfEdge());
+					
+					tEnd = new Date().getTime();
+					executionTime = (tEnd - tStart) / 1000.0;
+					System.out.println("remove: " + executionTime);
+					
 					intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
 					controller.deSelectAll();
 					da.recompose();

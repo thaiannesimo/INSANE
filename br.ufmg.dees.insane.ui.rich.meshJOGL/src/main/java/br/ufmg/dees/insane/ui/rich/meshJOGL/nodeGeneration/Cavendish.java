@@ -21,16 +21,16 @@ public class Cavendish {
 		super();
 		this.d = d * percentageTol;
 		this.boundaryNodes = boundary.getNewNodes();
-//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
-//			this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
-//		}
+		//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
+		//			this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
+		//		}
 		for (int i = 0; i < boundary.getNewDataStructure().getVerticesList().size(); i++) {
 			this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
 
 		}
 	}
-	
-	
+
+
 
 	public double getD() {
 		return d;
@@ -112,7 +112,6 @@ public class Cavendish {
 		double yMax = boundaryNodes.get(0).getY();
 
 		for (int i = 0; i < boundaryNodes.size(); i++) {
-
 			if (boundaryNodes.get(i).getX() < xMin) {
 				xMin = boundaryNodes.get(i).getX();
 			}
@@ -128,63 +127,86 @@ public class Cavendish {
 		}
 
 		double dx = xMin;
-		double dy = yMin;		
-		
-//		System.out.println("");
+		double dy = yMin;
 
-//		System.out.println(xMin);
-//		System.out.println(yMin);
-//		System.out.println(xMax);
-//		System.out.println(yMax);
+		int last = 0;		
+		int cont = 0;
 
 		do {
+
+			last = cont;
+			cont = 0;
 			dy = yMin;
+
 			do {
-				int cont = 0;
-				while (cont < attemptsTol) {
-					double xAl = dx + (d * Math.random());
-					double yAl = dy + (d * Math.random());
+
+				int attempts = 0;
+
+				while (attempts < attemptsTol) {
+
+					double xAl = dx + (d * Math.random() / (Math.sqrt(2.0)));
+					double yAl = dy + (d * Math.random() / (Math.sqrt(2.0)));
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
-//					System.out.println("");
-//					System.out.println("X " + dx + "    Y " + dy + "    attempt:" + cont);
-//					System.out.println(candidate.getX());
-//					System.out.println(candidate.getY());
+
 					if (candidate.isPointInPolygon(boundaryNodes)) {
+
 						boolean ok = true;
 
-					for (int i = 0; i < nodes.size(); i++) {
-						if (candidate.distance(nodes.get(i)) < d) {
-							ok = false;
-							//System.out.println("TOO CLOSE: " + nodes.get(i).distance(candidate));
-							break;
+						for (int i = 0; i < boundaryNodes.size(); i++) {
+							if (candidate.distance(boundaryNodes.get(i)) < d) {
+								ok = false;
+								break;
+							}
 						}
-					}
 
-					if (ok) {
+						if (ok) {
+							if (candidate.distance(nodes.getLast()) < d) {
+								ok = false;
+							}
+						}
+
+						if (ok) {
+							for (int i = nodes.size() - last - cont - 1; i < nodes.size() - cont; i++) {
+								if (candidate.distance(nodes.get(i)) < d) {
+									ok = false;
+									break;
+								}
+							}
+						}
+
+						if (ok) {
 							nodes.add(candidate);
+							cont++;
 							break;
-							//System.out.println("ADDED");
-						} else {
-							//System.out.println("IS OUTSIDE");
 						}
 					}
-					cont++;
+
+					attempts++;
+
 				}
-				dy += d / (Math.sqrt(2.0) * percentageTol);
+
+				dy += d / (Math.sqrt(2.0));
+
 			} while (dy < yMax);
-			dx += d /(Math.sqrt(2.0) * percentageTol);
+
+			dx += d / (Math.sqrt(2.0));
+
 		} while (dx < xMax);
+
 	}
 
 
 
-	public HalfEdgeDataStructure fillHEDS() {
-		newDataStructure = new HalfEdgeDataStructure();
-		ConstructVertex opMV = new ConstructVertex(newDataStructure);
-		for (int i = 0; i < nodes.size(); i++) {
-			opMV.addVertex(nodes.get(i));
-		}		
-		return newDataStructure;
-	}
+	/**
+	 * @return .
+	 */
+	 public HalfEdgeDataStructure fillHEDS() {
+		 newDataStructure = new HalfEdgeDataStructure();
+		 ConstructVertex opMV = new ConstructVertex(newDataStructure);
+		 for (int i = 0; i < nodes.size(); i++) {
+			 opMV.addVertex(nodes.get(i));
+		 }		
+		 return newDataStructure;
+	 }
 
 }

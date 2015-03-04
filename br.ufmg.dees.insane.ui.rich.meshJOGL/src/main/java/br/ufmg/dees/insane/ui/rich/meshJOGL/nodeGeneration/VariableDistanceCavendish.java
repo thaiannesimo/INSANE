@@ -111,24 +111,6 @@ public class VariableDistanceCavendish {
 
 	public void fillNodes() {
 
-		//		references = new LinkedList<Vertex>();
-		//		
-		//		Vertex v1 = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
-		//		Vertex v2 = new Vertex("", new IPoint3d(10.0, 0.0, 0.0));
-		//		Vertex v3 = new Vertex("", new IPoint3d(0.0, 10.0, 0.0));
-		//		Vertex v4 = new Vertex("", new IPoint3d(-10.0, 0.0, 0.0));
-		//		Vertex v5 = new Vertex("", new IPoint3d(0.0, -10.0, 0.0));
-		//		v1.setValue("nodalDistance", 0.1);
-		//		v2.setValue("nodalDistance", 1.0);
-		//		v3.setValue("nodalDistance", 1.0);
-		//		v4.setValue("nodalDistance", 1.0);
-		//		v5.setValue("nodalDistance", 1.0);
-		//		references.add(v1);
-		//		references.add(v2);
-		//		references.add(v3);
-		//		references.add(v4);
-		//		references.add(v5);
-
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			boolean add = true;
 			if (dataStructure.getVerticesList().get(i).isCtrlVertex()) {
@@ -153,7 +135,6 @@ public class VariableDistanceCavendish {
 		double yMax = boundary.get(0).getY();
 
 		for (int i = 0; i < boundary.size(); i++) {
-
 			if (boundary.get(i).getX() < xMin) {
 				xMin = boundary.get(i).getX();
 			}
@@ -169,52 +150,95 @@ public class VariableDistanceCavendish {
 		}
 
 		double dx = xMin;
-		double dy = yMin;		
+		double dy = yMin;
 
-		//		System.out.println("");
-
-		//		System.out.println(xMin);
-		//		System.out.println(yMin);
-		//		System.out.println(xMax);
-		//		System.out.println(yMax);
+		LinkedList<Double[]> num = new LinkedList<Double[]>();
+		int cont = 0;
 
 		do {
+			
+			Double[] aux = new Double[2];				
+			aux[0] = (double) cont;
+			aux[1] = dx;
+			num.add(aux);
+			double dYMin = 0.0;
+			
+			cont = 0;
 			dy = yMin;
-			do {
-				int cont = 0;
-				while (cont < attemptsTol) {
-					double xAl = dx + (d * Math.random());
-					double yAl = dy + (d * Math.random());
+			
+			
+			
+			do {				
+
+				double ndDx = getNodalDistance(new IPoint3d(dx, dy));
+				int back = 0;				
+
+				if (!num.isEmpty()) {
+					double dBack = 0.0;
+					int it = 1;
+					do {
+						back += (int) (double) num.get(num.size() - it)[0];
+						dBack = num.get(num.size() - it)[1];
+						it += 1;
+					} while (dBack > dx - ndDx && it <= num.size());
+				}
+				
+				if (dy == yMin) {
+					dYMin = ndDx;
+				} else if (ndDx < dYMin) {
+					dYMin = ndDx;
+				}
+				
+				int attempts = 0;
+				
+				while (attempts < attemptsTol) {
+					
+					double xAl = dx + (d * Math.random() / Math.sqrt(2.0));
+					double yAl = dy + (d * Math.random() / Math.sqrt(2.0));
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
-					//System.out.println("");
-					//System.out.println("X " + dx + "    Y " + dy + "    attempt:" + cont);
-					//System.out.println(candidate.getX());
-					//System.out.println(candidate.getY());
+					double nd = getNodalDistance(candidate);
+					
 					if (candidate.isPointInPolygon(boundary)) {
-						double nd = getNodalDistance(candidate);
+						
 						boolean ok = true;
-						for (int i = 0; i < nodes.size(); i++) {
-							if (candidate.distance(nodes.get(i)) < nd * percentageTol) {
+						
+						for (int i = 0; i < boundary.size(); i++) {
+							if (candidate.distance(boundary.get(i)) < nd * percentageTol) {
 								ok = false;
-								//System.out.println("TOO CLOSE: " + nodes.get(i).distance(candidate));
 								break;
 							}
 						}
+						
+						if (ok) {
+							for (int i = nodes.size() - back - cont - 1; i < nodes.size(); i++) {
+								if (candidate.distance(nodes.get(i)) < nd * percentageTol) {
+									ok = false;
+									break;
+								}
+							}
+						}
+						
 						if (ok) {
 							nodes.add(candidate);
-							//System.out.println("ADDED");
+							cont++;
 							break;
-						} else {
-							//System.out.println("IS OUTSIDE");
 						}
 					}
-					cont++;
+					
+					attempts++;
+					
 				}
+				
+				//dy += ndDx / Math.sqrt(2.0);
 				dy += d / Math.sqrt(2.0);
+				
 			} while (dy < yMax);
+			
+			//dx += dYMin / Math.sqrt(2.0);
 			dx += d / Math.sqrt(2.0);
-			//dx += getNodalDistance(new IPoint3d(dx, dy)) / Math.sqrt(2.0);
+			
 		} while (dx < xMax);
+		
 	}
 
 

@@ -109,7 +109,9 @@ public class VariableDistanceBoundary {
 
 	public void divideBoundary(){
 
-		//refineNodalDistances(500);
+		if (exp) {
+			refineNodalDistances(100);
+		}
 
 		double l = getNodalDistance(references.get(0).getCoords());
 		for (int i = 0; i < references.size(); i++) {
@@ -351,7 +353,7 @@ public class VariableDistanceBoundary {
 		for (int i = 0; i < references.size(); i++) {
 			double aux = (Double) references.get(i).getValue("nodalDistance");
 			references.get(i).setValue("originalNodalDistance", aux);
-			System.out.println(i + "     " + aux);
+//			System.out.println(i + "     " + aux);
 		}
 		for (int i = 0; i < n; i++) {
 			for (int j = 0; j < references.size(); j++) {
@@ -359,12 +361,11 @@ public class VariableDistanceBoundary {
 				double nD = (Double) references.get(j).getValue("nodalDistance");
 				double rND =  getNodalDistance(references.get(j).getCoords());
 				double nodalDistance = nD * oND / rND;
-				System.out.println(j + "      " + i + "     " + oND);
-				System.out.println(nD);
-				System.out.println(rND);
-				System.out.println(nodalDistance);
-				System.out.println("");
-
+//				System.out.println(j + "      " + i + "     " + oND);
+//				System.out.println(nD);
+//				System.out.println(rND);
+//				System.out.println(nodalDistance);
+//				System.out.println("");
 				references.get(j).setValue("nodalDistance", nodalDistance);
 			}
 		}
