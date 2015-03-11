@@ -31,7 +31,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
-import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -259,8 +258,8 @@ public class FemAssembler implements Assembler, Serializable {
 			IMatrix c = element.getC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+				int a = redEquations[i];
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -321,14 +320,18 @@ public class FemAssembler implements Assembler, Serializable {
 		IVector aux = new IVector(this.getSizeOfXu());
 		aux.zero();
 		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
-		int j = 0;
+		//int j = 0;
+		int k;
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-						aux.setElement(j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-						j++;
+					k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (k > 0) {
+						aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+//					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {						
+//						aux.setElement(j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+//						j++;
 					}
 				}
 			}
@@ -608,8 +611,8 @@ public class FemAssembler implements Assembler, Serializable {
 			IMatrix c = element.getIncrementalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+				int a = redEquations[i];
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -710,8 +713,8 @@ public class FemAssembler implements Assembler, Serializable {
 			IMatrix c = element.getTotalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+				int a = redEquations[i];
 				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int a = redEquations[i];
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -735,69 +738,14 @@ public class FemAssembler implements Assembler, Serializable {
 		return (kr);
 	}
 
-	/**
-	 * Returns the nodal incidence to be used by a reordering algorithm.
-	 * @param elementsList The list of elements.
-	 * @return adjacency A list containing the nodal adjacency.
-	 */
-	@SuppressWarnings("unused")
-	private int[][] findAdjacency(ArrayList<Element> elementsList) {
-		Iterator<Element> elements = elementsList.iterator();
-		int n = femModel.getNumberOfNodes();
-		
-		// For each row in the array, stores the columns of the reduced stiffness matrix as a TreeSet.
-		ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
-
-		// Init each row with a new Tree Set. A tree is a dynamic data structure which avoids inserting repeated elements.
-		for (int i = 0; i < n; i++) {
-			graph.add(i, new TreeSet<Integer>());
-		}
-
-		// Loop over elements' incidence
-		while (elements.hasNext()) {
-			Element e = elements.next();
-			ArrayList<ElementNode> incidence = e.getIncidence();
-			for (int i = 0; i < incidence.size(); i++) {
-				int a = Integer.parseInt(incidence.get(i).getLabel());
-				for (int j = 0; j < incidence.size(); j++) {
-					int b = Integer.parseInt(incidence.get(j).getLabel());
-					if (a > 0 && b > 0) {
-						if (a != b) {
-							graph.get(a - 1).add(b - 1);
-						} // end if
-					} // end if
-				} // end for j
-			} // end for i
-		}
-		
-		// Loop over each row to create the data structure suitable to the renumbering algorithm 
-		int[][] adjacency = new int[n][];
-		for (int i = 0; i < n; i++) {
-			Object[] col = graph.get(i).toArray();
-			adjacency[i] = new int[col.length];
-			for (int j = 0; j < col.length; j++) {
-				adjacency[i][j] = (Integer) col[j];
-			} // end for j
-		} // end for i
-		
-		return adjacency;
-	}
-
 	/** {@inheritDoc} */
 	public void numberEquations() {
 		initEquations();
 		
-		// Addtional steps to renumber the nodes prior to numbering the nodal equations
-//		int[][] adjacency = findAdjacency(femModel.getElementsList());
-//		SymmRCM rcm = new SymmRCM();
-//		int[] permutation = rcm.reverseCuthillMcKee(adjacency, true);
-		
-		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations 
 		Node node;
 		ArrayList<Node> listNodes = femModel.getNodesList();
 		for (int k = 0; k < listNodes.size(); k++) {
 			node = listNodes.get(k);
-//			node = listNodes.get(permutation[k]);
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
 					this.setSizeOfXu(this.getSizeOfXu() + 1);
@@ -810,9 +758,8 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 		}
 	}
-
+	
 	/** {@inheritDoc} */
-
 	public void initEquations() {
 		this.setSizeOfX(0);
 		this.setSizeOfXu(0);

@@ -594,8 +594,8 @@ public class MfreeModel extends FemModel {
 
 		// Add Protected Segment - for visibility in meshless
 		// Begin Test
-		//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
-		//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
+//				this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
+//				this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
 		//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
 		//this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
 		// one should do the trick

@@ -37,12 +37,15 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
@@ -82,7 +85,7 @@ public class SolverClass implements Runnable {
 	public void run() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
-			Assembler a;
+			Assembler a = null;
 			ArrayList<Assembler> al = new ArrayList<Assembler>();
 			if (p.getModel() instanceof XFemModel) {
 				a = new XFemAssembler();
@@ -91,15 +94,23 @@ public class SolverClass implements Runnable {
 			} else if (p.getModel() instanceof GFemModel) {
 				a = new GFemAssembler();
 			} else if (p.getModel() instanceof MfreeModel) {
-				a = new MfreeAssembler();
+				if (p.getSolution().getSolverType() == 9) {
+					a = new MfreeAssemblerSkyline();
+				} else {
+					a = new MfreeAssembler();
+				}
 			} else if (p.getModel() instanceof BemModel) {
 				if (p.getSolution() instanceof BemSteadyState) {
 					a = new BemExplicit();
 				} else {
 					a = new BemImplicit();
 				}
-			} else {
-				a = new FemAssembler();
+			} else if (p.getModel() instanceof FemModel) {
+				if (p.getSolution().getSolverType() == 9) {
+					a = new FemAssemblerSkyline();
+				} else {
+					a = new FemAssembler();
+				}
 			}
 
 			p.setId("Main");

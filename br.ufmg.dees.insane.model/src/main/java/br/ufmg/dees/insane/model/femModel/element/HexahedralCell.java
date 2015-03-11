@@ -85,13 +85,9 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 
 	/** {@inheritDoc} */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
-															// incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-																	// iterator
+		ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
 		// Asks each domain node whether it is inside the influence domain of
 		// cell's incidence nodes
@@ -99,40 +95,18 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				if (node.isInside(incidence.get(i).getPoint())) {
-					// if (node.isInside(incidence.get(i).getPoint()) &&
-					// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
-					// {
 					sn.add(node);
 				}
 			}
 		}
-		// // Asks each incidence node whether it is inside the influence domain
-		// of cell's incidence nodes
-		// for (int i = 0; i < incidence.size(); i++) {
-		// Iterator<MfreeNode> in = (((MfreeNode)
-		// incidence.get(i)).getSupportDomain()).iterator();
-		// while (nodes.hasNext()) {
-		// sn.add(nodes.next());
-		// }
-		// }
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
-		// TODO Think about changing this decision by replacing these methods'
-		// signatures
+		// methods expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
 		Iterator<MfreeNode> nodeIterator = sn.iterator();
-		// int eqn = 0;
 		while (nodeIterator.hasNext()) {
 			MfreeNode node = nodeIterator.next();
-			// Number the equations of this node
-			// int nDOF = node.getNumberOfDegreesOfFreedom();
-			// for (int j = 0; j < nDOF; j++) {
-			// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j,
-			// eqn);
-			// eqn++;
-			// }
 			dn.add(node);
 		}
 		return dn;
@@ -141,24 +115,16 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
-															// incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-																	// iterator
+		ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
 		// Asks each domain node whether it is inside the influence domain of
 		// cell's incidence nodes
-		// System.out.println("Checking intersection for Cell # " +
-		// this.getLabel());
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
-				// if (node.isInside(incidence.get(i).getPoint())) {
-				// if (mfNode.isInside(node)) {
 				if (node.isInside(mfNode)) {
 					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
 					ListIterator<Segment> segments = listOfSegments.listIterator();
@@ -166,20 +132,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 					while (segments.hasNext() && !intersects) {
 						Segment seg = segments.next();
 						if (sAB.properIntersection(seg)) {
-							intersects = true; // intersects || true;
-							// // System.out.println("Segment (" +
-							// node.getLabel() + "," +
-							// incidence.get(i).getLabel() +
-							// ") intercepts segment ([" +
-							// System.out.println("   Node " + node.getLabel() +
-							// " is inside the domain of influence of node " +
-							// incidence.get(i).getLabel() +
-							// " their segment intercepts segment ([" +
-							// seg.getFirstPoint().getX() + "," +
-							// seg.getFirstPoint().getY() + "],["+
-							// seg.getSecondPoint().getX() + "," +
-							// seg.getSecondPoint().getY() + "]) ==> node " +
-							// node.getLabel() + " not added (Q)");
+							intersects = true; 
 						}
 					}
 					if (!intersects) {
@@ -189,11 +142,8 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			}
 		}
 
-		// // Debug
-		// System.out.print("Support for cell # " + this.getLabel() + " [");
 		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
+		// methods expect such an object
 		// TODO Think about changing this decision by replacing these methods'
 		// signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
@@ -201,20 +151,15 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		while (nodeIterator.hasNext()) {
 			MfreeNode node = nodeIterator.next();
 			dn.add(node);
-			// System.out.print(" " + node.getLabel());
 		}
-		// System.out.println("]");
 		return dn;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
-															// incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
+		ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
 		Iterator<MfreeNode> nodes = domainNodes.iterator(); // a node iterator
 
 		// Asks each domain node whether it is inside the influence domain of
@@ -223,67 +168,32 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
-				// if (node.isInside(incidence.get(i).getPoint())) {
 				if (mfNode.isInside(node)) {
 					sn.add(node);
 				}
 			}
 		}
 
-		// System.out.println("cell # " + this.getLabel() + " contains :");
-		// Iterator<MfreeNode> sni = sn.iterator();
-		// while (sni.hasNext()) {
-		// MfreeNode node = sni.next();
-		// System.out.print("  " + node.getLabel());
-		// }
-		// System.out.println();
-
-		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
-		// TODO Think about changing this decision by replacing these methods'
-		// signatures
-		// ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		// Iterator<MfreeNode> nodeIterator = sn.iterator();
-		// int eqn = 0;
-		// while (nodeIterator.hasNext()) {
-		// MfreeNode node = nodeIterator.next();
-		// // Number the equations of this node
-		// int nDOF = node.getNumberOfDegreesOfFreedom();
-		// for (int j = 0; j < nDOF; j++) {
-		// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
-		// eqn++;
-		// }
-		// dn.add(node);
-		// }
 		return sn;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a
-																			// node
-																			// iterator
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a node iterator
 
 		// Asks whether point x is inside the influence domain of each node
 		// given in domainNodes
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(x)) {
-				// if (node.isInside(x) &&
-				// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
-				// {
 				sn.add(node);
 			}
 		}
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
+		// methods expect such an object
 		// TODO Think about changing this decision by replacing these methods'
 		// signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
@@ -302,21 +212,14 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	 * @return mf nodes
 	 */
 	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes, List<Segment> listOfSegments) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a
-																			// node
-																			// iterator
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator(); // a node iterator
 
 		// Asks whether point x is inside the influence domain of each node
 		// given in domainNodes
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(x)) {
-				// if (node.isInside(x) &&
-				// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
-				// {
 				Segment sAB = new Segment(node.getPoint(), x);
 				ListIterator<Segment> segments = listOfSegments.listIterator();
 				boolean intersects = false;
@@ -324,19 +227,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 					Segment seg = segments.next();
 					if (sAB.properIntersection(seg)) {
 						intersects = true; // intersects || true;
-						// // System.out.println("Segment (" + node.getLabel() +
-						// "," + incidence.get(i).getLabel() +
-						// ") intercepts segment ([" +
-						// System.out.println("   Point ([" + x.getX() + "," +
-						// x.getY() + ")]"
-						// + " is inside the domain of influence of node " +
-						// node.getLabel() +
-						// " their segment intercepts segment ([" +
-						// seg.getFirstPoint().getX() + "," +
-						// seg.getFirstPoint().getY() + "],["+
-						// seg.getSecondPoint().getX() + "," +
-						// seg.getSecondPoint().getY() + "]) ==> node " +
-						// node.getLabel() + " not added (P)");
 					}
 				}
 				if (!intersects) {
@@ -346,8 +236,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		}
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
-		// methods
-		// expect such an object
+		// methods expect such an object
 		// TODO Think about changing this decision by replacing these methods'
 		// signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
@@ -362,11 +251,8 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	/** {@inheritDoc} */
 	@Override
 	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
-															// making the cell's
-															// support domain
-		Iterator<MfreeNode> nodes = cellSupportNodes.iterator(); // a node
-																	// iterator
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+		Iterator<MfreeNode> nodes = cellSupportNodes.iterator(); // a node iterator
 
 		// Asks whether point x is inside the influence domain of each node
 		// given in domainNodes
@@ -377,18 +263,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			}
 		}
 
-		// // Eventually, I should convert the TreeSet to an ArrayList since
-		// some methods
-		// // expect such an object
-		// // TODO Think about changing this decision by replacing these
-		// methods' signatures
-		// ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		// Iterator<MfreeNode> nodeIterator = sn.iterator();
-		// while (nodeIterator.hasNext()) {
-		// MfreeNode node = nodeIterator.next();
-		// dn.add(node);
-		// }
-		// return dn;
 		return sn;
 	}
 
@@ -421,23 +295,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	public int getNumberOfDegreesOfFreedom() {
 		return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
 	}
-
-	// /**
-	// * Inits this element.
-	// */
-	// @Override
-	// public void init() {
-	// super.init();
-	// this.initDegenerations();
-	// ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
-	// // this.degenerations.listIterator();
-	// while (dgs.hasNext()) {
-	// Degeneration dgn = dgs.next();
-	// dgn.init();
-	// }
-	// this.setDOFLabels();
-	// this.setElementGlobalIndexes();
-	// }
 
 	/**
 	 * Sets DOF labels.
@@ -578,20 +435,8 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	/** {@inheritDoc} */
 	@Override
 	public void initDegenerations() {
-		// begin debug
-		// if (this.getLabel().equalsIgnoreCase("C44")) {
-		// System.exit(0);
-		// }
-		// System.out.print("Cell " + this.getLabel() + " has " +
-		// this.getSupportDomain().size() +
-		// " nodes inside its support domain: ");
-		// Iterator <MfreeNode> cellSupp = this.getSupportDomain().iterator();
-		// while (cellSupp.hasNext()) {
-		// MfreeNode node = cellSupp.next();
-		// System.out.print(node.getLabel() + " ");
-		// }
-		// System.out.println();
-		// end debug
+		// A new set of this element support domain will be build from its degenerations
+		TreeSet<MfreeNode> elemSupportDomain = new TreeSet<MfreeNode>();
 		MfreeShape mfShape = this.getMfreeShape();
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
@@ -613,56 +458,37 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 					HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
 					meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
 					IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
-					// System.out.print("*");
-					// TODO Pesquisa segmento (ponto gauss + n��) interceptando
-					// lista de segmentos determinante pr��ximo de zero.
-					// verificar
-					ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
-					// System.out.print("%");
-					// ArrayList<MfreeNode> degsd =
-					// this.findPointSupportDomain(xq, this.getSupportDomain());
+					// TODO Pesquisa segmento (ponto gauss + não) interceptando
+					// lista de segmentos determinante próximo de zero.
+					// ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq, this.getSupportDomain());
 					// ArrayList<MfreeNode> degsd = this.getSupportDomain();
-
-					// // Begin debug
-					// System.out.format("IP%d(%d) @(%6.3f, %6.3f) [", k,
-					// degsd.size(), xq.getX(), xq.getY());
-					// System.out.println((this.getDegenerations().get(k -
-					// 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2()
-					// + "): i = " + i + " j = " + j + " has => " + degsd.size()
-					// + " nodes");
-					// System.out.println((this.getDegenerations().get(k -
-					// 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2()
-					// + ") / (" + xq.getX() + "," + xq.getY() + ") => has " +
-					// degsd.size() + " nodes inside its support domain");
-					// Iterator <MfreeNode> itNodes = degsd.iterator();
-					// while (itNodes.hasNext()) {
-					// MfreeNode node = itNodes.next();
-					// System.out.print(node.getLabel() + " ");
-					// }
-					// System.out.println("]");
-					// End debug
-
+					ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
+					// Adds this degeneration support domain to this element support domain set 
+					for (int ii = 0; ii < degsd.size(); ii++) {
+						elemSupportDomain.add(degsd.get(ii));
+					}
 					meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
 					meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
 					if ((i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1)) && (m == 0 || m == (this.getIntegrationOrder()[1] - 1))) {
-						meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); // persists
-																				// only
-																				// corners
-																				// values
+						meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); // persists only corners values
 					} else {
 						meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
 					}
-					// System.out.println((this.getDegenerations().get(k -
-					// 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2()
-					// + "): i = " + i + " j = " + j + " => " +
-					// meshFreeValues.get(Degeneration.SHOULD_PERSIST));
 					(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
 					// end mesh free settings
 					k++;
 				}
 			}
 		}
-		// System.out.println();
+		// This element will now contain the support domain of its degenerations
+		this.getSupportDomain().clear();
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(elemSupportDomain.size());
+		Iterator<MfreeNode> nodeIter = elemSupportDomain.iterator();
+		while (nodeIter.hasNext()) {
+			MfreeNode node = nodeIter.next();
+			dn.add(node);
+		}
+		this.setSupportDomain(dn);
 	}
 
 	/**
@@ -685,9 +511,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 				// aNodeNatCoord[j] = natCoords.getElement(j, i);
 				aNodeNatCoord[j] = c.getElement(i, j);
 			}
-			// nodalInternalVar.setColumn(i,
-			// this.getPointInternalVariables((MfreeNode)
-			// this.getIncidence().get(i).getNode()));
+			// nodalInternalVar.setColumn(i, this.getPointInternalVariables((MfreeNode) this.getIncidence().get(i).getNode()));
 			nodalInternalVar.setColumn(i, this.getPointInternalVariables(aNodeNatCoord));
 		}
 		return nodalInternalVar;
@@ -752,9 +576,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			}
 		}
 		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), numDegToExtrapolate);
-		// IMatrix allValues = new
-		// IMatrix(getAnalysisModel().getNumberOfInternalVariables(),
-		// degenerations.size());
+		// IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), degenerations.size());
 		int count = 0;
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = (degenerations.get(i));
@@ -796,9 +618,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			}
 		}
 		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), numDegToExtrapolate);
-		// IMatrix allValues = new
-		// IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(),
-		// degenerations.size());
+		// IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), degenerations.size());
 		int count = 0;
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = (degenerations.get(i));
@@ -840,9 +660,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			}
 		}
 		IMatrix allValues = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), numDegToExtrapolate);
-		// IMatrix allValues = new IMatrix(((IVector)
-		// degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(),
-		// degenerations.size());
+		// IMatrix allValues = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), degenerations.size());
 		int count = 0;
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = degenerations.get(i);
@@ -882,8 +700,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	 * @return state variables array (e.g. displacements).
 	 */
 	public double[] getStateVariables() {
-		// System.out.println("getStateVariables() called for cell # " +
-		// this.getLabel());
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<MfreeNode> nodes = getSupportDomain().listIterator();
 		// ListIterator<ElementNode> nodes = getIncidence().listIterator();
@@ -898,12 +714,10 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			for (int i = 0; i < nDOF; i++) {
 				if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-					// elmNodeStateVariables[k + j] =
-					// node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+					// elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
 				} else {
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
-					// elmNodeStateVariables[k + j] =
-					// node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+					// elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				}
 				k++;
 			}
@@ -920,8 +734,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	public double[] getStateVariables(ArrayList<MfreeNode> sd) {
 		double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
 		ListIterator<MfreeNode> nodes = sd.listIterator();
-		// double[] elmNodeStateVariables = new
-		// double[(this.getNumberOfDegreesOfFreedom())];
+		// double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		// ListIterator<MfreeNode> nodes = getSupportDomain().listIterator();
 		// ListIterator<ElementNode> nodes = getIncidence().listIterator();
 		int j = 0;
@@ -935,12 +748,10 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			for (int i = 0; i < nDOF; i++) {
 				if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
-					// elmNodeStateVariables[k + j] =
-					// node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+					// elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
 				} else {
 					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
-					// elmNodeStateVariables[k + j] =
-					// node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+					// elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				}
 				k++;
 			}
@@ -957,36 +768,22 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	 *         point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
-		// System.out.println("getPointInternalVariables(double[" + a[0] + "," +
-		// a[1] + "," + a[2] + "]) called for cell # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IPoint3d xq = new IPoint3d(a[0], a[1], a[2]);
 		ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());
 		IVector displ = new IVector(this.getStateVariables(sd));
 		// IVector displ = new IVector(this.getStateVariables());
 		AnalysisModel am = getAnalysisModel();
-		// Element couplingElement = ((QuadrilateralCell)
-		// this).getCouplingElement();
+		// Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
 		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
-		IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, couplingElement); // aux
-																					// to
-																					// phi,
-																					// dphi
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), couplingElement); // aux to phi, dphi
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), this.getCouplingElementsList()); // aux to phi,
-		// dphi
-		IVector phi = new IVector(aux.getNumCol()); // shape function in global
-													// coordinates
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, couplingElement); // aux to phi, dphi
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement); // aux to phi, dphi
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), this.getCouplingElementsList()); // aux to phi, dphi
+		IVector phi = new IVector(aux.getNumCol()); // shape function in global coordinates
 		aux.getRow(0, phi);
-		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first
-																			// derivatives
-																			// of
-																			// phi
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first derivatives of phi
 		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-		// IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a,
-		// c), c);
+		// IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
 			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
@@ -995,10 +792,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {
 			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
-			// matrixB =
-			// am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c),
-			// sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a,
-			// c), c);
+			// matrixB = am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c), sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a, c), c);
 		}
 		matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 		// IVector intVarFem = matrixB.mul(t.mul(displ));
@@ -1008,22 +802,18 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		// Gathers element's contribution
 		if (couplingElement != null) {
 			// Since couplingElement coincides with the integration cell, there
-			// is no
-			// need to map global to natural space. Use the
+			// is no need to map global to natural space. Use the
 			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
 			// double[] elemNaturalCoords = a;
 
 			// Check whether node is inside this element
 			// No need anymore, since if it is a coupled element and coincides
-			// with the integration cell,
-			// then xq is already inside it.
+			// with the integration cell, then xq is already inside it.
 			boolean insideElement = true;
 			for (int i = 0; i < elemNaturalCoords.length; i++) {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				// insideElement = insideElement &&
-				// (Math.abs(elemNaturalCoords[i]) <= 1.0);
-				// insideElement = insideElement &&
-				// (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
+				// insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+				// insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
 			}
 
 			if (insideElement) {
@@ -1037,8 +827,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
 				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
 				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-				// femB =
-				// couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+				// femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
 
@@ -1079,28 +868,16 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		AnalysisModel am = getAnalysisModel();
 		IPoint3d xq = node.getPoint();
 		double[] a = node.getCoords();
-		// IPoint3d xq = new IPoint3d();
-		// xq.setX(a[0]);
-		// xq.setY(a[1]);
-		// Element couplingElement = ((QuadrilateralCell)
-		// this).getCouplingElement();
+		// Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
 		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
 		IMatrix aux = node.getShapeFunctions();
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), couplingElement); // aux to phi, dphi
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), this.getCouplingElementsList()); // aux to phi,
-		// dphi
-		IVector phi = new IVector(aux.getNumCol()); // shape function in global
-													// coordinates
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement); // aux to phi, dphi
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), this.getCouplingElementsList()); // aux to phi, dphi
+		IVector phi = new IVector(aux.getNumCol()); // shape function in global coordinates
 		aux.getRow(0, phi);
-		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first
-																			// derivatives
-																			// of
-																			// phi
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first derivatives of phi
 		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-		// IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a,
-		// c), c);
+		// IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
 			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
@@ -1109,10 +886,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {
 			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
-			// matrixB =
-			// am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c),
-			// sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a,
-			// c), c);
+			// matrixB = am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c), sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a, c), c);
 		}
 		matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 		// IVector intVarFem = matrixB.mul(t.mul(displ));
@@ -1122,25 +896,9 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		// Gathers element's contribution
 		if (couplingElement != null) {
 			// Since couplingElement coincides with the integration cell, there
-			// is no
-			// need to map global to natural space. Use the
-			// double[] elemNaturalCoords =
-			// couplingElement.getNaturalCoords(xq).getCoords();
+			// is no need to map global to natural space. Use the
+			// double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
 			double[] elemNaturalCoords = a;
-
-			// Check whether node is inside this element
-			// No need anymore, since if it is a coupled element and coincides
-			// with the integration cell,
-			// then xq is already inside it.
-			// boolean insideElement = true;
-			// for (int i = 0; i < elemNaturalCoords.length; i++) {
-			// insideElement = insideElement && (Math.abs(elemNaturalCoords[i])
-			// <= (1.0 + 1.0e-8));
-			// // insideElement = insideElement &&
-			// (Math.abs(elemNaturalCoords[i]) <= 1.0);
-			// // insideElement = insideElement &&
-			// (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
-			// }
 
 			// if (insideElement) {
 			Shape femShape = couplingElement.getShape();
@@ -1153,8 +911,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
 			IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
 			femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-			// femB =
-			// couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+			// femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 			IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
 			IVector femDispl = new IVector(couplingElement.getStateVariables());
 
@@ -1189,8 +946,6 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 	 */
 	@SuppressWarnings("unchecked")
 	public IVector getPointInternalVariables(Degeneration dg) {
-		// System.out.println("getPointInternalVariables(Degeneration dg) called for cell # "
-		// + this.getLabel());
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
@@ -1198,28 +953,19 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		AnalysisModel am = getAnalysisModel();
 		IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
 
-		// Element couplingElement = ((QuadrilateralCell)
-		// this).getCouplingElement();
-		// Element couplingElement = this.getElementContainingPoint(xq,
-		// this.getCouplingElementsList());
+		// Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
+		// Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
 
 		Element couplingElement = (Element) dg.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
 		IMatrix aux = (IMatrix) dg.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), couplingElement); // aux to phi, dphi
-		// IMatrix aux = getMfreeShape().getShapeFunction(xq,
-		// getSupportDomain(), getCouplingElementsList()); // aux to phi, dphi
-		IVector phi = new IVector(aux.getNumCol()); // shape function in global
-													// coordinates
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement); // aux to phi, dphi
+		// IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), getCouplingElementsList()); // aux to phi, dphi
+		IVector phi = new IVector(aux.getNumCol()); // shape function in global coordinates
 		aux.getRow(0, phi);
-		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first
-																			// derivatives
-																			// of
-																			// phi
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first derivatives of phi
 		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
-		// IMatrix t =
-		// am.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
+		// IMatrix t = am.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
 			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
@@ -1227,10 +973,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c), ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c), bs.getDerivedShapeFunction(a, c), bs.getSecondDerivedShapeFunction(a, c), bs.getShapeFunction(a, c), c);
 		} else {
 			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
-			// matrixB =
-			// am.getInternalVariablesOperator(shape.getDerivedShapeFunction(a,
-			// c), shape.getSecondDerivedShapeFunction(a, c),
-			// shape.getShapeFunction(a, b), b);
+			// matrixB = am.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, b), b);
 		}
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		IVector intVarMls = matrixB.mul(displ);
@@ -1239,22 +982,18 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 		// Gathers element's contribution
 		if (couplingElement != null) {
 			// Since couplingElement coincides with the integration cell, there
-			// is no
-			// need to map global to natural space. Use the
+			// is no need to map global to natural space. Use the
 			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
 			// double[] elemNaturalCoords = a;
 
 			// Check whether node is inside this element
 			// No need anymore, since if it is a coupled element and coincides
-			// with the integration cell,
-			// then xq is already inside it.
+			// with the integration cell, then xq is already inside it.
 			boolean insideElement = true;
 			for (int i = 0; i < elemNaturalCoords.length; i++) {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				// insideElement = insideElement &&
-				// (Math.abs(elemNaturalCoords[i]) <= 1.0);
-				// insideElement = insideElement &&
-				// (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
+				// insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+				// insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
 			}
 
 			if (insideElement) {
@@ -1269,8 +1008,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
 				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
 				femB = dg.internalVariableOperatorModifier(femB);
-				// femB =
-				// couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+				// femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
 

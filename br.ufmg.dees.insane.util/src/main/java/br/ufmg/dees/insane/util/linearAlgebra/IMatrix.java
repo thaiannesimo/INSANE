@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.util.linearAlgebra;
 
 import java.io.Serializable;
@@ -45,6 +46,13 @@ public class IMatrix implements Serializable, Cloneable {
 	private int numCol;
 	private double[][] matrix;
 
+	/**
+	 * Default constructor for IMatrix.
+	 */
+	public IMatrix() {
+		
+	}
+	
 	/**
 	 * Constructs a new IMatrix and copies the initial values from the parameter matrix.
 	 * @param matrix the source of the initial values of the new IMatrix
@@ -392,7 +400,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param column the column number to be retrieved (zero indexed)
 	 * @return the value at the indexed element
 	 */
-	public final double getElement(int row, int column) {
+	public double getElement(int row, int column) {
 		return matrix[row][column];
 	}
 
@@ -400,7 +408,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Returns the number of columns in this matrix.
 	 * @return number of columns in this matrix
 	 */
-	public final int getNumCol() {
+	public int getNumCol() {
 		return numCol;
 	}
 
@@ -408,7 +416,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Returns the number of rows in this matrix.
 	 * @return number of rows in this matrix
 	 */
-	public final int getNumRow() {
+	public int getNumRow() {
 		return numRow;
 	}
 
@@ -428,18 +436,19 @@ public class IMatrix implements Serializable, Cloneable {
 	 */
 	public double determinantLU() {
 
-		if (this.numRow != this.numCol) {
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.determinant() demands a square matrix."));
 		}
 
 		IMatrix lu = new IMatrix(this);
-		IVector permutation = new IVector(this.numCol);
+		IVector permutation = new IVector(this.getNumCol());
 
-		for (int i = 0; i < this.numRow; i++) {
-			for (int j = 0; j < this.numCol; j++) {
-				lu.setElement(i, j, this.matrix[i][j]);
-			}
-		}
+		// This step is redundant, since lu is constructed from this matrix.
+//		for (int i = 0; i < this.getNumRow(); i++) {
+//			for (int j = 0; j < this.getNumCol(); j++) {
+//				lu.setElement(i, j, this.getElement(i, j));
+//			}
+//		}
 
 		double det;
 		int n = lu.getNumRow() - 1;
@@ -494,23 +503,23 @@ public class IMatrix implements Serializable, Cloneable {
 	 * the same size as this matrix. The matrix LU will be overwritten as the combination of a lower
 	 * diagonal and upper diagonal matrix decompostion of this matrix; the diagonal elements of L
 	 * (unity) are not stored. The IVector parameter records the row permutation effected by the
-	 * partial pivoting, and is used as a parameter to the Iector method LUDBackSolve to solve sets
+	 * partial pivoting, and is used as a parameter to the IVector method LUDBackSolve to solve sets
 	 * of linear equations.
 	 * @param lu The matrix into which the lower and upper decompositions will be placed.
 	 * @param permutation The row permutation effected by the partial pivoting
 	 */
 	public final void lud(IMatrix lu, IVector permutation) {
 
-		if (this.numRow != this.numCol) {
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.LUD() demands a square matrix."));
 		}
-		if (this.numRow != lu.getNumRow() || this.numCol != lu.getNumCol() || this.numRow != permutation.getSize()) {
-			throw (new MismatchedSizeException());
+		if (this.getNumRow() != lu.getNumRow() || this.getNumCol() != lu.getNumCol() || this.getNumRow() != permutation.getSize()) {
+			throw (new MismatchedSizeException("IMatrix.LUD() demands a square matrix, as well as a permutation vector of equal size."));
 		}
 
-		for (int i = 0; i < this.numRow; i++) {
-			for (int j = 0; j < this.numCol; j++) {
-				lu.setElement(i, j, this.matrix[i][j]);
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				lu.setElement(i, j, this.getElement(i, j));
 			}
 		}
 
@@ -545,7 +554,7 @@ public class IMatrix implements Serializable, Cloneable {
 				det = -det;
 			}
 			det = det * lu.getElement(j, j);
-			if (Math.abs(lu.getElement(j, j)) != 0) {
+			if (Math.abs(lu.getElement(j, j)) != 0.0) {
 				double r = 1 / lu.getElement(j, j);
 				for (int i = j + 1; i <= n; i++) {
 					double m = lu.getElement(i, j) * r;
@@ -562,21 +571,28 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Cholesky Decomposition: this matrix must be a symetric square matrix and the L IMatrix
+	 * Cholesky Decomposition: this matrix must be a symmetric square matrix and the L IMatrix
 	 * parameter must be the same size as this matrix. The matrix L will be overwritten as the lower
-	 * diagonal matrix obtained from the decompostion of this matrix; The upper diagonal matrix is
+	 * diagonal matrix obtained from the decomposition of this matrix; The upper diagonal matrix is
 	 * the transpose of the lower diagonal one.
 	 * @param l The matrix into which the lower decomposition will be placed.
 	 */
-	public final void choleskyD(IMatrix l) {
+	public void choleskyD(IMatrix l) {
 
-		if (this.numRow != this.numCol) {
+//		if (this.numRow != this.numCol) {
+//			throw (new MismatchedSizeException("IMatrix.choleskyD() demands a square matrix."));
+//		}
+//		if (this.numRow != l.getNumRow() || this.numCol != l.getNumCol()) {
+//			throw (new MismatchedSizeException());
+//		}
+
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.choleskyD() demands a square matrix."));
 		}
-		if (this.numRow != l.getNumRow() || this.numCol != l.getNumCol()) {
+		if (this.getNumRow() != l.getNumRow() || this.getNumCol() != l.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-
+		
 		l.setZero();
 
 		double det = 1;
@@ -595,7 +611,7 @@ public class IMatrix implements Serializable, Cloneable {
 				error = true;
 			}
 			if (error) {
-				throw new SingularMatrixException();
+				throw new SingularMatrixException("IMatrix.choleskyD() this matrix is not positive definite.");
 			} else {
 				l.setElement(j, j, Math.sqrt(t));
 				r = 1 / l.getElement(j, j);
@@ -613,7 +629,7 @@ public class IMatrix implements Serializable, Cloneable {
 		double higher = l.getElement(0, 0);
 		double lower = l.getElement(0, 0);
 		double division = 0;
-		for (int i = 0; i < numRow; i++) {
+		for (int i = 0; i < getNumRow(); i++) {
 			if (l.getElement(i, i) > higher) {
 				higher = l.getElement(i, i);
 			}
@@ -623,7 +639,7 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		division = lower / higher;
 		if (division < 1e-5) {
-			throw new SingularMatrixException();
+			throw new SingularMatrixException("IMatrix.choleskyD()");
 		}
 
 	}
@@ -635,7 +651,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 */
 	public final double determinantCho() {
 
-		if (this.numRow != this.numCol) {
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.determinantCho() demands a square matrix."));
 		}
 
@@ -658,7 +674,7 @@ public class IMatrix implements Serializable, Cloneable {
 				error = true;
 			}
 			if (error) {
-				throw new SingularMatrixException();
+				throw new SingularMatrixException("*** IMatrix determinantCho(): this matrix is not positive definite.");
 			} else {
 				l.setElement(j, j, Math.sqrt(t));
 				r = 1 / l.getElement(j, j);
@@ -681,14 +697,14 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param v1 the given vector.
 	 * @return The result in a new IVector (new IVector toReturn = this * v1).
 	 */
-	public final IVector mul(IVector v1) {
-		if (this.numCol != v1.getSize()) {
-			throw (new MismatchedSizeException());
+	public IVector mul(IVector v1) {
+		if (this.getNumCol() != v1.getSize()) {
+			throw (new MismatchedSizeException("Error in IMatrix mul(IVector): the number of rows of Ivector is different than the number of columns of this matrix"));
 		}
-		IVector aux = new IVector(this.numRow);
-		for (int i = 0; i < this.numRow; i++) {
-			for (int k = 0; k < this.numCol; k++) {
-				aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
+		IVector aux = new IVector(this.getNumRow());
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int k = 0; k < this.getNumCol(); k++) {
+				aux.setElement(i, aux.getElement(i) + this.getElement(i, k) * v1.getElement(k));
 			}
 		}
 		return aux;
@@ -793,14 +809,14 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @return matrix.
 	 */
 	public final IMatrix mul2(IMatrix m1) {
-		if (this.numCol != m1.getNumRow()) {
-			throw (new MismatchedSizeException());
+		if (this.getNumCol() != m1.getNumRow()) {
+			throw (new MismatchedSizeException("*** Error in IMatrix mul2(IMatrix): incompatible number of columns and rows."));
 		}
-		IMatrix aux = new IMatrix(this.numRow, m1.getNumCol());
-		for (int i = 0; i < this.numRow; i++) {
+		IMatrix aux = new IMatrix(this.getNumRow(), m1.getNumCol());
+		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < m1.getNumCol(); j++) {
-				for (int k = 0; k < this.numCol; k++) {
-					aux.setElement(i, j, aux.getElement(i, j) + this.matrix[i][k] * m1.getElement(k, j));
+				for (int k = 0; k < this.getNumCol(); k++) {
+					aux.setElement(i, j, aux.getElement(i, j) + this.getElement(i, k) * m1.getElement(k, j));
 				}
 			}
 		}
@@ -1050,7 +1066,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param column the column number to be modified (zero indexed)
 	 * @param value the new matrix element value
 	 */
-	public final void setElement(int row, int column, double value) {
+	public void setElement(int row, int column, double value) {
 		this.matrix[row][column] = value;
 	}
 	
@@ -1493,16 +1509,26 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param c matL's value of the diagonal line
 	 */
 	public final void genericL(IMatrix matL, IMatrix matU, double c) {
-		if (this.numRow != this.numCol) {
+//		if (this.numRow != this.numCol) {
+//			throw (new MismatchedSizeException("IMatrix.genericL() demands a square matrix."));
+//		}
+//		if (this.numRow != matL.getNumRow() || this.numCol != matL.getNumCol()) {
+//			throw (new MismatchedSizeException());
+//		}
+//		if (this.numRow != matU.getNumRow() || this.numCol != matU.getNumCol()) {
+//			throw (new MismatchedSizeException());
+//		}
+//		int n = this.numRow;
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.genericL() demands a square matrix."));
 		}
-		if (this.numRow != matL.getNumRow() || this.numCol != matL.getNumCol()) {
+		if (this.getNumRow() != matL.getNumRow() || this.getNumCol() != matL.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		if (this.numRow != matU.getNumRow() || this.numCol != matU.getNumCol()) {
+		if (this.getNumRow() != matU.getNumRow() || this.getNumCol() != matU.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		int n = this.numRow;
+		int n = this.getNumRow();
 		for (int i = 0; i < n; i++) {
 			matL.setElement(i, i, c);
 		}
@@ -1513,14 +1539,14 @@ public class IMatrix implements Serializable, Cloneable {
 				for (int j = 0; j < i; j++) {
 					soma += matL.getElement(k, j) * matU.getElement(j, i);
 				}
-				matL.setElement(k, i, (this.matrix[k][i] - soma) / matU.getElement(i, i));
+				matL.setElement(k, i, (this.getElement(k, i) - soma) / matU.getElement(i, i));
 			}
 			for (int j = k; j < n; j++) {
 				soma = 0;
 				for (int i = 0; i < k; i++) {
 					soma += matL.getElement(k, i) * matU.getElement(i, j);
 				}
-				matU.setElement(k, j, (this.matrix[k][j] - soma) / matL.getElement(j, j));
+				matU.setElement(k, j, (this.getElement(k, j) - soma) / matL.getElement(j, j));
 			}
 		}
 	}
@@ -1533,16 +1559,26 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param c matU's value of the diagonal line
 	 */
 	public final void genericU(IMatrix matL, IMatrix matU, double c) {
-		if (this.numRow != this.numCol) {
+//		if (this.numRow != this.numCol) {
+//			throw (new MismatchedSizeException("IMatrix.genericU() demands a square matrix."));
+//		}
+//		if (this.numRow != matL.getNumRow() || this.numCol != matL.getNumCol()) {
+//			throw (new MismatchedSizeException());
+//		}
+//		if (this.numRow != matU.getNumRow() || this.numCol != matU.getNumCol()) {
+//			throw (new MismatchedSizeException());
+//		}
+//		int n = this.numRow;
+		if (this.getNumRow() != this.getNumCol()) {
 			throw (new MismatchedSizeException("IMatrix.genericU() demands a square matrix."));
 		}
-		if (this.numRow != matL.getNumRow() || this.numCol != matL.getNumCol()) {
+		if (this.getNumRow() != matL.getNumRow() || this.getNumCol() != matL.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		if (this.numRow != matU.getNumRow() || this.numCol != matU.getNumCol()) {
+		if (this.getNumRow() != matU.getNumRow() || this.getNumCol() != matU.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		int n = this.numRow;
+		int n = this.getNumRow();
 		for (int i = 0; i < n; i++) {
 			matU.setElement(i, i, c);
 		}
@@ -1553,14 +1589,14 @@ public class IMatrix implements Serializable, Cloneable {
 				for (int j = 0; j < i; j++) {
 					soma += matL.getElement(k, j) * matU.getElement(j, i);
 				}
-				matL.setElement(k, i, (this.matrix[k][i] - soma) / matU.getElement(i, i));
+				matL.setElement(k, i, (this.getElement(k, i) - soma) / matU.getElement(i, i));
 			}
 			for (int j = k + 1; j < n; j++) {
 				soma = 0;
 				for (int i = 0; i < k; i++) {
 					soma += matL.getElement(k, i) * matU.getElement(i, j);
 				}
-				matU.setElement(k, j, (this.matrix[k][j] - soma) / matL.getElement(k, k));
+				matU.setElement(k, j, (this.getElement(k, j) - soma) / matL.getElement(k, k));
 			}
 		}
 	}
@@ -1769,7 +1805,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 */
 	public void write(String text) {
 		Map<String, String> envMap = System.getenv();
-		boolean debug = false;
+		boolean debug = true;
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 			debug = true;
 		}
@@ -1777,7 +1813,7 @@ public class IMatrix implements Serializable, Cloneable {
 			System.out.println(text);
 			for (int j = 0; j < this.getNumRow(); j++) {
 				for (int k = 0; k < this.getNumCol(); k++) {
-					System.out.format("  %12.9f  ", this.getElement(j, k));
+					System.out.format("  %16.8f", this.getElement(j, k));
 				}
 				System.out.println();
 			}

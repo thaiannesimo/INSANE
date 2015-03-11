@@ -371,6 +371,52 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
+	 * Generic L Decomposition Back Solve;
+	 * This method takes matL and matU matrices produced by the IMatrix method genericL
+	 * and solves the equation L*(U*x) = b by placing the solution vector x into this vector.
+	 * This vector should be the same length or longer than b.
+	 * @param l The matrix into which the lower decompostion has been placed, unity diagonal
+	 * @param u The matrix into which the upper decompostion has been placed
+	 * @param b The b vector in the equation (LU)*x = b
+	 */
+	public final void genericLBackSolve(IMatrix l, IMatrix u, IVector b) {
+
+		if (l.getNumRow() != l.getNumCol()) {
+			throw (new MismatchedSizeException("L isn't a square matrix"));
+		}
+		if (u.getNumRow() != u.getNumCol()) {
+			throw (new MismatchedSizeException("U isn't a square matrix"));
+		}
+		if (this.size != l.getNumRow() || this.size != u.getNumRow() || this.size != b.getSize()) {
+			throw (new MismatchedSizeException("Size of b vector mismatch"));
+		}
+
+		int n = l.getNumRow() - 1;
+		this.zero();
+
+		// Solving the system L*y=b
+		IVector y = new IVector(l.getNumRow());
+		y.setElement(0, b.getElement(0));
+		for (int i = 1; i <= n; i++) {
+			double sum = 0;
+			for (int j = 0; j <= (i - 1); j++) {
+				sum = sum + l.getElement(i, j) * y.getElement(j);
+			}
+			y.setElement(i, (b.getElement(i) - sum));
+		}
+
+		// Solving the system L.transpose()*x=y
+		this.setElement(n, y.getElement(n) / u.getElement(n, n));
+		for (int i = n - 1; i >= 0; i--) {
+			double sum = 0;
+			for (int j = i + 1; j <= n; j++) {
+				sum = sum + u.getElement(i, j) * this.getElement(j);
+			}
+			this.setElement(i, (y.getElement(i) - sum) / u.getElement(i, i));
+		}
+	}
+
+	/**
 	 * Multiplies matrix m1 times Vector v1 and places the result into this vector (this = m1*v1).
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is multiplied
@@ -1090,14 +1136,14 @@ public class IVector implements Serializable, Cloneable {
 	public void write(String text) {
 		// get the system environment variables    
 		Map<String, String> envMap = System.getenv();
-		boolean debug = false;
+		boolean debug = true;
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 			debug = true;
 		}
 		if (debug) {
 			System.out.print(text);
 			for (int i = 0; i < this.getSize(); i++) {
-				System.out.format("  %12.9f  ", this.getElement(i));
+				System.out.format("  %16.8f", this.getElement(i));
 				//				System.out.print(this.getElement(i) + ", ");
 			}
 			System.out.println();

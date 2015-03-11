@@ -143,8 +143,8 @@ public class MlsShape2DShifted extends MfreeShape {
 //				}
 				aux.mul(jacobian.inverse(), femDerivedShapeFunction);
 				femDerivedShapeFunction.set(aux);
-				femDerivedShapeFunction.write("*** Element (" + el.getLabel() + ") global derived shape function");
-				femShapeFunction.write("*** Element (" + el.getLabel() + ") shape function ");
+//				femDerivedShapeFunction.write("*** Element (" + el.getLabel() + ") global derived shape function");
+//				femShapeFunction.write("*** Element (" + el.getLabel() + ") shape function ");
 
 				if (debug) {
 					System.out.println(" *** Element: " + el.getLabel());
@@ -163,7 +163,7 @@ public class MlsShape2DShifted extends MfreeShape {
 				 phdnx.zero();
 				 phdny.zero();
 				 dphnh.setZero();
-				 xq.toVector().write(" --> (xq): = ");
+//				 xq.toVector().write(" --> (xq): = ");
 				 
 				for (int i = 0; i < el.getIncidence().size(); i++) {
 					mfNode = (MfreeNode) el.getIncidence().get(i).getNode();
@@ -198,13 +198,13 @@ public class MlsShape2DShifted extends MfreeShape {
 // begin test
 				phdnx.add(dphnh.getColumn(0));
 				phdny.add(dphnh.getColumn(1));
-				phdnx.write(" --> (phdnx): ");
-				phdny.write(" --> (phdny): ");
+//				phdnx.write(" --> (phdnx): ");
+//				phdny.write(" --> (phdny): ");
 // end test				
 				// dphnh now holds dnh.ph + (nh.dph) * 0  <== incluir qdo usar shift 
 				dphnh.setColumn(0, phdnx);
 				dphnh.setColumn(1, phdny);
-				dphnh.write(" --> (dphnh): ");
+//				dphnh.write(" --> (dphnh): ");
 			} // end if outOfBoundary
 		} // end while
 
