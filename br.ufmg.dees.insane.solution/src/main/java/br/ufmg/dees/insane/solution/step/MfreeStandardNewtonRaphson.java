@@ -126,6 +126,19 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 * @throws Exception e
 	 */
 	private void setXPXQ() throws Exception {
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+		}
+
+		// Cholesky
+//		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+//		this.cuu.choleskyD(lu);
+//		dxpMfree = sel.choleskySolver(this.cuu, p, lu);
+//		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
+//		dxqMfree = sel.choleskySolver(this.cuu, q, lu);
+//		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
+
+		// LU with pivoting
 		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
@@ -133,6 +146,14 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
 		dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
 		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
+
+		// Uses skyline storage, solver LDL^T
+//		IVector x = new IVector(p);
+//		dxpMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
+//		dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
+//		x = new IVector(q);
+//		dxqMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
+//		dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
 	}
 
 	/** {@inheritDoc} */
@@ -582,6 +603,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
+
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
@@ -589,6 +611,14 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
+			
+//			if (equilibriumType == (byte) 1) {
+//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
+//			} else if (equilibriumType == (byte) 2) {
+//				this.cuu = (SkylineMatrix) assembler.getCuu();
+//			} else {
+//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
+//			}
 
 			this.setXPXQ();
 

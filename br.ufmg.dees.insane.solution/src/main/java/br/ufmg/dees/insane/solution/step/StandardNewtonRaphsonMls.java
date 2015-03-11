@@ -121,11 +121,22 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 * @throws Exception e
 	 */
 	private void setXPXQ() throws Exception {
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+		}
+
+		// LU with pivoting
 		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
 		dxp = sel.croutSolver(this.cuu, p, lu, permutation);
 		dxq = sel.croutSolver(this.cuu, q, lu, permutation);
+		
+		// Uses skyline storage, solver LDL^T
+//		IVector x = new IVector(p);
+//		dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
+//		x = new IVector(q);
+//		dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
 	}
 	
 	/** {@inheritDoc} */
@@ -513,6 +524,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
+			
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
@@ -520,6 +532,14 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
+
+//			if (equilibriumType == (byte) 1) {
+//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
+//			} else if (equilibriumType == (byte) 2) {
+//				this.cuu = (SkylineMatrix) assembler.getCuu();
+//			} else {
+//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
+//			}
 
 			this.setXPXQ();
 
