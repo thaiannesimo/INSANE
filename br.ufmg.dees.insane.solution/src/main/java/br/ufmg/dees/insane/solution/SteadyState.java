@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -135,9 +136,49 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				}
 			}
 
-			IMatrix cuu = assembler.getCuu();
+			IMatrix cuu;
+			if (this.getSolverType() == 9) {
+				cuu = (SkylineMatrix) assembler.getCuu();	
+			} else {
+				cuu = assembler.getCuu();
+			}
 			sel.setAMatrix(cuu);
 			
+//			// begin debug  -rps  (I will need this for a while. (10/03/2015)
+//			// get the system environment variables    
+//			Map<String, String> envMap = System.getenv();
+//			boolean debug = false;
+//			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+//				debug = true;
+//			}
+//
+//			if (debug) {
+//				try {
+//					FileWriter write = new FileWriter("matriz.txt", false);
+//					PrintWriter line = new PrintWriter(write);
+//
+//					for (int i = 0; i < cuu.getNumRow(); i++) {
+//						for (int j = 0; j < cuu.getNumCol(); j++) {
+//							line.printf("%4d  %4d  %20.12f%n", i + 1, j + 1, cuu.getElement(i, j));
+////							if (cuu.getElement(i, j) != 0) {
+////								if (i == j) {
+////									line.printf(" D");
+////								} else {
+////									line.printf(" X");
+////								}
+////							} else {
+////								line.printf("  ");
+////							}
+//						}
+////						line.printf(" %d%n", (i + 1));
+//					}
+//					line.close();
+//				} catch (IOException e) {
+//					System.out.println("*** Error exporting matrix to file SteadyState::getCuu() ***");
+//				}
+//			}
+//			// end debug
+
 			// Choice of the solver:
 			if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
@@ -160,6 +201,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
+			} else if (this.getSolverType() == 9) { // LDL^T Skyline
+				//sel.croutSolver(cuu, sel.getBVector());
+				sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+				
 			} else {
 				sel.croutSolver(cuu, sel.getBVector());
 			}
