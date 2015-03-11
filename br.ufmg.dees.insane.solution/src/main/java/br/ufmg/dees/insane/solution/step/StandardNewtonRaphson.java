@@ -132,6 +132,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
+//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
 				this.cuu = assembler.getTotalCuu();
 			} else if (equilibriumType == (byte) 3) {
@@ -141,6 +142,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 
 			this.getXPXQ();
+//			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {
@@ -216,6 +218,38 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	}
 
+	/** Evaluates XP and XQ. */
+	@SuppressWarnings("unused")
+	private void getXPandXQ() {
+		
+		// LDL^T with skyline storage
+//		SkylineMatrix lu = new SkylineMatrix((SkylineMatrix) this.cuu);
+//		IVector x = new IVector(p);
+//		dxp = lu.ldltSolver(x, 3);
+//		x = new IVector(q);
+//		dxq = lu.ldltSolver(x, 2);
+				
+		// LU with pivoting
+		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+		IVector permutation = new IVector(this.cuu.getNumRow());
+		this.cuu.lud(lu, permutation);
+//		dxp = new IVector(lu.getNumRow());
+//		dxp.ludBackSolve(lu, this.getP(), permutation);
+		dxp.ludBackSolve(lu, p, permutation);
+
+//		dxq = new IVector(lu.getNumRow());
+//		dxq.ludBackSolve(lu, this.getQ(), permutation);
+		dxq.ludBackSolve(lu, q, permutation);
+
+		// Cholesky
+//		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+//		this.cuu.choleskyD(lu);
+//		dxp = new IVector(lu.getNumRow());
+//		dxp.choleskyDBackSolve(lu, p);
+//		dxq = new IVector(lu.getNumRow());
+//		dxq.choleskyDBackSolve(lu, q);
+	}
+	
 	/** {@inheritDoc} */
 	public IVector getXP() {
 		dxp = this.solverAdapter.getXP(this.cuu, this.p);
