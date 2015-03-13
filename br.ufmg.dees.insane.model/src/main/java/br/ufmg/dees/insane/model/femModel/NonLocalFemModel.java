@@ -50,6 +50,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	private DistributionFunction distributionFunction;
+	private NonLocalDataManager domain;
 
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.model.femModel.FemModel#init()
@@ -79,7 +80,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 			}
 		}
 		//initializing the nonlocal domain
-		NonLocalDataManager domain = new NonLocalDataManager(this);
+		domain = new NonLocalDataManager(this);
 		domain.setDimL(distributionFunction.getDimL());
 		domain.init();
 	}
