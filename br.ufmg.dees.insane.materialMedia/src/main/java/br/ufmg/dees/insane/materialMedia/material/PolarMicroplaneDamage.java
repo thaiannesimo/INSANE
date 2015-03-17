@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina
  * @since 04/08/2008
  */
-public class PolarMicroplaneDamage extends MicromorphicMaterial {
+public class PolarMicroplaneDamage extends Material implements MicromorphicMaterial {
 
 	private static final long serialVersionUID = 1L;
 	

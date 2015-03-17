@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.generalValue;
 
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.shape.Q16;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.model.femModel.shape.T6;
 
 /**
  * A class representing a distributed value.<br>
- * @author  Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author  Felï¿½cio Barros, Phillipe Alves, Roque Pitangueira
  * @since  May 2011
  */
 public class ElementAreaValue extends ElementValue implements java.io.Serializable {
@@ -89,6 +90,9 @@ public class ElementAreaValue extends ElementValue implements java.io.Serializab
 			break;
 		case 10:
 			this.setShape(new T10());
+			break;
+		case 11:
+			this.setShape(new Q16());
 			break;
 		default:
 			break;

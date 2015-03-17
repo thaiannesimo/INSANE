@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMicropolarVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
@@ -482,6 +483,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Mix_Hardening_VonMises");
 			SLFEPCMVMisesMixHardening filter = new SLFEPCMVMisesMixHardening();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFEPCM_Micromorphic_Plasticity_VonMises")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Micromorphic_Plasticity_VonMises");
+			SLFEPCMMicropolarVonMises filter = new SLFEPCMMicropolarVonMises();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {

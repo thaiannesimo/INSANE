@@ -31,11 +31,10 @@ package br.ufmg.dees.insane.materialMedia.material;
  *
  * @author Jamile Fuina
  * @since 12/06/2008
+ * @version january 2015
  */
-public abstract class MicromorphicMaterial extends Material {
-	
-	private static final long serialVersionUID = 1L;
-	
+public interface MicromorphicMaterial {
+
 	/* The keys for the Map. */
     /** Proportionality coefficient among strain and stress antisymmetric tensors.*/
 	public static final String ALPHA = "ALPHA";

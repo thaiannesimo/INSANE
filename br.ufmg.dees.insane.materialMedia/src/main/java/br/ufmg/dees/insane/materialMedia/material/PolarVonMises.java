@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified June 2008
  */
-public class PolarVonMises extends MicromorphicMaterial {
+public class PolarVonMises extends ElastoPlasticMaterial implements MicromorphicMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -66,9 +67,9 @@ public class PolarVonMises extends MicromorphicMaterial {
 		super();
 		this.setLabel("PolarVonMises");
 		this.setMaterialValues(new HashMap<String, Double>(11));
-		this.setMaterialValues(VonMises.ELASTICITY, elast);
+		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
-		this.setMaterialValues(VonMises.POISSON, ni);
+		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
 		this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
 		this.setMaterialValues(MicromorphicMaterial.ETA, eta);
@@ -80,21 +81,21 @@ public class PolarVonMises extends MicromorphicMaterial {
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 3, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
 		pt.setElement(0, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(0, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(1, 4, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
 		pt.setElement(1, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
+		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(2, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(2, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
 		pt.setElement(2, 5, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
@@ -118,6 +119,7 @@ public class PolarVonMises extends MicromorphicMaterial {
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
 		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
 		al.add(new PolarVonMisesConstModel());
+		al.add(new UCMSingleLoadingFunction());
 		return al;
 	}
 	
@@ -127,6 +129,15 @@ public class PolarVonMises extends MicromorphicMaterial {
 		if (a instanceof PolarVonMisesConstModel) {
 			return true;
 		}
+		if (a instanceof UCMSingleLoadingFunction) {
+			return true;
+		}
 		return false;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public double getBulkModulus() {
+		return 0;
 	}
 }

@@ -298,6 +298,7 @@ public abstract class Shape {
 		is.add(new Q8QPC());
 		is.add(new Q9());
 		is.add(new Q9H());
+		is.add(new Q16());
 		is.add(new RMCIQ4());
 		is.add(new RMCIQ8());
 		is.add(new RMCIQ9());
@@ -399,6 +400,9 @@ public abstract class Shape {
 		}
 		if (s.equals(Q9H.class.getSimpleName())) {
 			return new Q9H();
+		}
+		if (s.equals(Q16.class.getSimpleName())) {
+			return new Q16();
 		}
 		if (s.equals(RMCIQ4.class.getSimpleName())) {
 			return new RMCIQ4();

@@ -1371,6 +1371,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.Quadrilateral")) {
 			return new Quadrilateral();
 		}
+		
+		if (s.equals("SubParametricElement.Quadrilateral")) {
+			return new Quadrilateral();
+		}
 
 		if (s.equals("CompositeElement.ReinforcedElement")) {
 			return new ReinforcedElement();

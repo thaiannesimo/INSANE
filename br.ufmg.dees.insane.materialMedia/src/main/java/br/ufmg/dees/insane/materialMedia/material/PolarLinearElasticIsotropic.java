@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified June 2008
  */
-public class PolarLinearElasticIsotropic extends MicromorphicMaterial {
+public class PolarLinearElasticIsotropic extends Material implements MicromorphicMaterial {
 
 	private static final long serialVersionUID = 1L;
 

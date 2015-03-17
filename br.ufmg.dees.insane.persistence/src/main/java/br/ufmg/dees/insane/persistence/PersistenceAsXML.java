@@ -4610,7 +4610,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		Element elm;
 		Shape shp;
 		ConstitutiveModel cm;
-
+		
+		SubParametricElement subPar;
+		SubParametricElement.setInitialNodes(model.getNodesList());
+		
+		
 		try {
 			OMElement root = readXmlFile(fileName);
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4690,6 +4694,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 										elm.addNode(model.getNode(incidenceListIterator.next()));
 									}
 								}
+							} else if (elmID.equals("SubParametricElement.Quadrilateral")) { 
+								subPar = SubParametricQuadrilateral.createInstance(shapeID);
+								subPar.setModel(model); 
+								subPar.setElement(elm); 
+								while (stk.hasMoreTokens()) { 
+									subPar.addNode(model.getNode(stk.nextToken())); 
+								} 
+								subPar.init();
+								subPar.generatesNodes();
 							} else {
 								while (stk.hasMoreTokens()) {
 									if (this.getModel() instanceof MfreeModel) {
@@ -9597,9 +9610,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				elm = elms.next();
 				OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);
 				if (elm instanceof FrameElement) {
-					String auxShape = elm.getShape().getClass().getSimpleName();									//INCLUSÃO!
-					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + auxShape, null);	//INCLUSÃO!							
-//					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);					//EXCLUSÃO!
+					String auxShape = elm.getShape().getClass().getSimpleName();									//INCLUSï¿½O!
+					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + auxShape, null);	//INCLUSï¿½O!							
+//					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);					//EXCLUSï¿½O!
 				} else {
 					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
 						elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + elm.getShape().getClass().getSimpleName(), null);
@@ -11278,7 +11291,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		
 			}
 
-			// End of creating elements "ScalarFunctions"	//REVISÃO: LoadCombination --> ScalarFunctions
+			// End of creating elements "ScalarFunctions"	//REVISï¿½O: LoadCombination --> ScalarFunctions
 
 			// ***LOADCOMBINATIONS TREE***
 

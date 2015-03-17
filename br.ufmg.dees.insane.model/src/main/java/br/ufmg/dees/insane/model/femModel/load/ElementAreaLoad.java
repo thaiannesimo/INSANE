@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
+import br.ufmg.dees.insane.model.femModel.shape.Q16;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
@@ -80,6 +81,9 @@ public class ElementAreaLoad extends ElementLoad implements java.io.Serializable
 			break;
 		case 10:
 			this.setShape(new T10());
+			break;
+		case 11:
+			this.setShape(new Q16());
 			break;
 		default:
 			break;
