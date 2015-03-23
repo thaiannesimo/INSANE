@@ -35,27 +35,26 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.consistence.Divisions;
 
 /**
- * @author gabriel
- * 
+ * A class to represent the mesh the local coordinate system for triangles.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * @since March, 2014.
  */
 public class IsoParametricMeshConstructor {
 
 	private HalfEdgeDataStructure dataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
-	private LinkedList<Vertex> outerVertices = null;
 
 	/**
-	 * @param dataStructure 
+	 * The default constructor.
+	 * @param dataStructure The dataStructure to be set.
 	 */
 	public IsoParametricMeshConstructor(HalfEdgeDataStructure dataStructure) {
 		super();
 		this.dataStructure = new HalfEdgeDataStructure();
 		this.outerEdges = new LinkedList<Edge>();
-		this.outerVertices = new LinkedList<Vertex>();
 	}
 
 	/**
@@ -66,7 +65,7 @@ public class IsoParametricMeshConstructor {
 	}
 
 	/**
-	 * @param dataStructure 
+	 * @param dataStructure The dataStructure to be set.
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
@@ -80,29 +79,15 @@ public class IsoParametricMeshConstructor {
 	}
 
 	/**
-	 * @param outerEdges 
+	 * @param outerEdges The outerEdges to be set.
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
-	}
+	}	
 
 	/**
-	 * @return outerVertices
-	 */
-	public LinkedList<Vertex> getOuterVertices() {
-		return outerVertices;
-	}
-
-	/**
-	 * @param outerVertices 
-	 */
-	public void setOuterVertices(LinkedList<Vertex> outerVertices) {
-		this.outerVertices = outerVertices;
-	}
-
-	/**
-	 * @param initial
-	 *            initial þoints
+	 * A method to generate the global mesh.
+	 * @param initial The initial HEDS.
 	 */
 	public void meshFromExistingDivisions(HalfEdgeDataStructure initial) {
 

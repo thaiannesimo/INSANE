@@ -64,7 +64,6 @@ public class GenerateRandomMeshCommand implements Command {
 	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
 	 */
 	public void execute() {
-		
 		CavendishDialog dlg = new CavendishDialog(intFrame, false);
 		dlg.setVisible(true);
 		

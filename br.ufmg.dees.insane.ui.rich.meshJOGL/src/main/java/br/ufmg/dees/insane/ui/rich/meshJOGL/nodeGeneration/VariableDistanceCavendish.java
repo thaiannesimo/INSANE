@@ -11,6 +11,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class VariableDistanceCavendish {
 
 	private double d;
+	private double minDist;
+	private double maxDist;
 	private int attemptsTol = 3;
 	private double percentageTol = 0.8;
 	private HalfEdgeDataStructure newDataStructure;
@@ -18,19 +20,23 @@ public class VariableDistanceCavendish {
 	private LinkedList<IPoint3d> boundary = new LinkedList<IPoint3d>();
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
+	private int initialNodeNumber;
 	private boolean exp;
 
 	public VariableDistanceCavendish(VariableDistanceBoundary boundary) {
 		super();
-		this.d = boundary.getMinDist();
+		this.d = boundary.getMinDist() * percentageTol;
+		this.minDist = boundary.getMinDist();
+		this.maxDist = boundary.getMaxDist();
 		this.boundary = boundary.getNewNodes();
-		this. exp = boundary.isExp();
+		this.exp = boundary.isExp();
 		for (int i = 0; i < boundary.getReferences().size(); i++) {
 			this.references.add(new Vertex("", boundary.getReferences().get(i).getCoords().clone()));
 			this.references.getLast().setValues(boundary.getReferences().get(i).getValues());
 		}
-		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
-			this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
+		initialNodeNumber = boundary.getNewDataStructure().getVerticesList().size();
+		for (int i = 0; i < initialNodeNumber; i++) {
+			this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
 		}
 		this.dataStructure = boundary.getDataStructure();
 	}
@@ -164,9 +170,7 @@ public class VariableDistanceCavendish {
 			double dYMin = 0.0;
 			
 			cont = 0;
-			dy = yMin;
-			
-			
+			dy = yMin;			
 			
 			do {				
 
@@ -202,15 +206,15 @@ public class VariableDistanceCavendish {
 						
 						boolean ok = true;
 						
-						for (int i = 0; i < boundary.size(); i++) {
-							if (candidate.distance(boundary.get(i)) < nd * percentageTol) {
+						for (int i = 0; i < initialNodeNumber; i++) {
+							if (candidate.distance(nodes.get(i)) < nd) {
 								ok = false;
 								break;
 							}
 						}
 						
 						if (ok) {
-							for (int i = nodes.size() - back - cont - 1; i < nodes.size(); i++) {
+							for (int i = nodes.size() - back - cont - 2; i < nodes.size(); i++) {
 								if (candidate.distance(nodes.get(i)) < nd * percentageTol) {
 									ok = false;
 									break;
@@ -230,12 +234,12 @@ public class VariableDistanceCavendish {
 				}
 				
 				//dy += ndDx / Math.sqrt(2.0);
-				dy += d / Math.sqrt(2.0);
+				dy += d * percentageTol / Math.sqrt(2.0);
 				
 			} while (dy < yMax);
 			
 			//dx += dYMin / Math.sqrt(2.0);
-			dx += d / Math.sqrt(2.0);
+			dx += d * percentageTol / Math.sqrt(2.0);
 			
 		} while (dx < xMax);
 		
@@ -282,6 +286,13 @@ public class VariableDistanceCavendish {
 				double aux3 = (Double) references.get(i).getValue("nodalDistance");
 				dist += (aux3 * aux1 / aux2);
 			}
+		}
+		
+		if (dist < minDist) {
+			dist = minDist;
+		}
+		if (dist > maxDist) {
+			dist = maxDist;
 		}
 
 		return dist;

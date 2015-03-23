@@ -29,14 +29,15 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.consistence;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 
 /**
- * @author gabriel
- * 
+ * A class to guarantee the consistency of isoparametric and transfinite meshes.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * @since March, 2014.
  */
 public class Divisions {
 
 	/**
-	 * @param edge
-	 *            The edge to be inquired.
+	 * A method that returns the previous set number of divisions in an edge. If this number has not been set, returns 1.
+	 * @param edge The edge to be inquired.
 	 * @return The number of divisions of the edge.
 	 */
 	public static int getNumberOfDivisions(Edge edge) {
@@ -48,10 +49,9 @@ public class Divisions {
 	}
 
 	/**
-	 * @param edge
-	 *            The edge to have it's number of divisions changed.
-	 * @param divisions
-	 *            The number of divisions to set.
+	 * A method that sets the number of divisions in an edge.
+	 * @param edge The edge to have it's number of divisions set.
+	 * @param divisions The number of divisions to set.
 	 */
 	public static void setNumberOfDivisions(Edge edge, int divisions) {
 

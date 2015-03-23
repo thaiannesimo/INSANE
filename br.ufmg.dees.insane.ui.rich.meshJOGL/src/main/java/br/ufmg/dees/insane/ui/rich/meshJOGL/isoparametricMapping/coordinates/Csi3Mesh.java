@@ -1,10 +1,36 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.coordinates;
 
 /**
- * @author gabriel
- * 
+ * A class to represent the mesh in the local coordinate system for triangles.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * @since March, 2014.
  */
-
 public class Csi3Mesh {
 	private Csi3[] mesh = null;
 	private Csi3Element[] elementList = null;
@@ -13,110 +39,115 @@ public class Csi3Mesh {
 	private int nElements = 0;
 
 	/**
-	 * @return
+	 * @return mesh
 	 */
 	public Csi3[] getMesh() {
 		return mesh;
 	}
 
 	/**
-	 * @param m
+	 * @param m The mesh to be set.
 	 */
 	public void setMesh(Csi3[] m) {
 		this.mesh = m;
 	}
 
 	/**
-	 * @return
+	 * @return elementList
 	 */
 	public Csi3Element[] getElementList() {
 		return elementList;
 	}
 
 	/**
-	 * @param l
+	 * @param l The elementList to be set.
 	 */
 	public void setElementList(Csi3Element[] l) {
 		this.elementList = l;
 	}
 
 	/**
-	 * @return
+	 * @return nPoints
 	 */
 	public int getnPoints() {
 		return nPoints;
 	}
 
 	/**
-	 * @param nPoints
+	 * @param nPoints The nPoints to be set.
 	 */
 	public void setnPoints(int nPoints) {
 		this.nPoints = nPoints;
 	}
 
 	/**
-	 * @return
+	 * @return divisions
 	 */
 	public int getDivisions() {
 		return divisions;
 	}
 
 	/**
-	 * @param divisions
+	 * @param d The divisions to be set.
 	 */
-	public void setDivisions(int divisions) {
-		this.divisions = divisions;
+	public void setDivisions(int d) {
+		this.divisions = d;
 	}
 
 	/**
-	 * @return
+	 * @return nElements
 	 */
 	public int getnElements() {
 		return nElements;
 	}
 
 	/**
-	 * @param nElements
+	 * @param n The nElements to be set.
 	 */
-	public void setnElements(int nElements) {
-		this.nElements = nElements;
+	public void setnElements(int n) {
+		this.nElements = n;
 	}
 
 	/**
-	 * @param p
-	 * @return
+	 * A method to return the knot at a desired position in the mesh.
+	 * @param p The position of the desired knot to be returned.
+	 * @return The knot at position k.
 	 */
 	public Csi3 getPoint(int p) {
 		return this.mesh[p];
 	}
 
 	/**
-	 * @param e
-	 * @return
+	 * A method to return the element at a desired position in the elementList.
+	 * @param e The position of the desired element to be returned.
+	 * @return The knot at position k.
 	 */
 	public Csi3Element getElement(int e) {
 		return this.elementList[e];
 	}
 
 	/**
-	 * @param n
-	 * @param p
+	 * A method to set a knot at a desired position in the mesh.
+	 * @param n The position at which the desired knot will be set.
+	 * @param p The knot to be set at position n.
 	 */
 	public void setPoint(int n, Csi3 p) {
 		this.mesh[n] = p;
 	}
 
 	/**
-	 * @param n
-	 * @param e
+	 * A method to set a element at a desired position in the elementList.
+	 * @param n The position at which the desired element will be set.
+	 * @param e The element to be set at position n.
 	 */
 	public void setElement(int n, Csi3Element e) {
 		this.elementList[n] = e;
 	}
 
 	/**
-	 * @param d
-	 * @param p
+	 * The default constructor.
+	 * @param d The divisions to be set.
+	 * @param p The nPoints to be set.
 	 */
 	public Csi3Mesh(int d, int p) {
 		super();
@@ -126,7 +157,7 @@ public class Csi3Mesh {
 	}
 
 	/**
-	 * 
+	 * The default constructor.
 	 */
 	public Csi3Mesh() {
 		super();
@@ -136,21 +167,24 @@ public class Csi3Mesh {
 	}
 
 	/**
-	 * @param n
+	 * A method to create the mesh.
+	 * @param n The size of the mesh to be created.
 	 */
 	public void createMesh(int n) {
 		this.mesh = new Csi3[n + 1];
 	}
 
 	/**
-	 * @param n
+	 * A method to create the elementList.
+	 * @param n The size of the elementList to be created.
 	 */
 	public void createElementList(int n) {
 		this.elementList = new Csi3Element[n + 1];
 	}
 
 	/**
-	 * @param d
+	 * A method that generates the local mesh.
+	 * @param d The number of divisions at the edges of the original triangle.
 	 */
 	public void generateMesh(int d) {
 		int n = (int) ((d + 2) * (d + 1)) / 2;
@@ -191,22 +225,22 @@ public class Csi3Mesh {
 
 				int nElement = conte;
 				Csi3Element e = new Csi3Element(10, nElement);
-				
+
 				double csi1o = this.getPoint(contp + 1).getCsi1();
 				double csi2o = this.getPoint(contp + 2).getCsi2();
 				double csi3o = this.getPoint(contp + d + 3 - i).getCsi3();
-				double delta = 1.0 / (3*auxD);
-								
-				e.setKnot(1,	new Csi3	(csi1o,          	csi2o - 3*delta,    csi3o - 3*delta,	1));
-				e.setKnot(2,	new Csi3	(csi1o - 1*delta,	csi2o - 2*delta,	csi3o - 3*delta,	2));
-				e.setKnot(3,	new Csi3	(csi1o - 2*delta,	csi2o - 1*delta,	csi3o - 3*delta,	3));
-				e.setKnot(4,	new Csi3	(csi1o - 3*delta,	csi2o,          	csi3o - 3*delta,	4));
-				e.setKnot(5,	new Csi3	(csi1o - 3*delta,	csi2o - 1*delta,	csi3o - 2*delta,	5));
-				e.setKnot(6,	new Csi3	(csi1o - 3*delta,	csi2o - 2*delta,	csi3o - 1*delta,	6));
-				e.setKnot(7,	new Csi3	(csi1o - 3*delta,	csi2o - 3*delta,	csi3o,          	7));
-				e.setKnot(8,	new Csi3	(csi1o - 2*delta,	csi2o - 3*delta,	csi3o - 1*delta,	8));
-				e.setKnot(9,	new Csi3	(csi1o - 1*delta,	csi2o - 3*delta,	csi3o - 2*delta,	9));
-				e.setKnot(10,	new Csi3	(csi1o - 2*delta,	csi2o - 2*delta,	csi3o - 2*delta,	10));
+				double delta = 1.0 / (3 * auxD);
+
+				e.setKnot(1,	new Csi3(csi1o,          	csi2o - 3 * delta,  csi3o - 3 * delta,	1));
+				e.setKnot(2,	new Csi3(csi1o - 1 * delta,	csi2o - 2 * delta,	csi3o - 3 * delta,	2));
+				e.setKnot(3,	new Csi3(csi1o - 2 * delta,	csi2o - 1 * delta,	csi3o - 3 * delta,	3));
+				e.setKnot(4,	new Csi3(csi1o - 3 * delta,	csi2o,          	csi3o - 3 * delta,	4));
+				e.setKnot(5,	new Csi3(csi1o - 3 * delta,	csi2o - 1 * delta,	csi3o - 2 * delta,	5));
+				e.setKnot(6,	new Csi3(csi1o - 3 * delta,	csi2o - 2 * delta,	csi3o - 1 * delta,	6));
+				e.setKnot(7,	new Csi3(csi1o - 3 * delta,	csi2o - 3 * delta,	csi3o,          	7));
+				e.setKnot(8,	new Csi3(csi1o - 2 * delta,	csi2o - 3 * delta,	csi3o - 1 * delta,	8));
+				e.setKnot(9,	new Csi3(csi1o - 1 * delta,	csi2o - 3 * delta,	csi3o - 2 * delta,	9));
+				e.setKnot(10,	new Csi3(csi1o - 2 * delta,	csi2o - 2 * delta,	csi3o - 2 * delta,	10));
 
 				this.setElement(nElement, e);
 				conte += 1;
@@ -214,22 +248,22 @@ public class Csi3Mesh {
 				if (j != d + 1 - i) {
 					int nElement2 = conte;
 					Csi3Element e2 = new Csi3Element(10, nElement2);
-					
+
 					csi1o = this.getPoint(contp + 2).getCsi1();
 					csi2o = this.getPoint(contp + d + 4 - i).getCsi2();
 					csi3o = this.getPoint(contp + d + 3 - i).getCsi3();
-					
-					e2.setKnot(1,	new Csi3	(csi1o,          	csi2o - 3*delta,    csi3o - 3*delta,	1));
-					e2.setKnot(2,	new Csi3	(csi1o - 1*delta,	csi2o - 2*delta,	csi3o - 3*delta,	2));
-					e2.setKnot(3,	new Csi3	(csi1o - 2*delta,	csi2o - 1*delta,	csi3o - 3*delta,	3));
-					e2.setKnot(4,	new Csi3	(csi1o - 3*delta,	csi2o,          	csi3o - 3*delta,	4));
-					e2.setKnot(5,	new Csi3	(csi1o - 3*delta,	csi2o - 1*delta,	csi3o - 2*delta,	5));
-					e2.setKnot(6,	new Csi3	(csi1o - 3*delta,	csi2o - 2*delta,	csi3o - 1*delta,	6));
-					e2.setKnot(7,	new Csi3	(csi1o - 3*delta,	csi2o - 3*delta,	csi3o,          	7));
-					e2.setKnot(8,	new Csi3	(csi1o - 2*delta,	csi2o - 3*delta,	csi3o - 1*delta,	8));
-					e2.setKnot(9,	new Csi3	(csi1o - 1*delta,	csi2o - 3*delta,	csi3o - 2*delta,	9));
-					e2.setKnot(10,	new Csi3	(csi1o - 2*delta,	csi2o - 2*delta,	csi3o - 2*delta,	10));
-					
+
+					e2.setKnot(1,	new Csi3(csi1o,          	csi2o - 3 * delta,  csi3o - 3 * delta,	1));
+					e2.setKnot(2,	new Csi3(csi1o - 1 * delta,	csi2o - 2 * delta,	csi3o - 3 * delta,	2));
+					e2.setKnot(3,	new Csi3(csi1o - 2 * delta,	csi2o - 1 * delta,	csi3o - 3 * delta,	3));
+					e2.setKnot(4,	new Csi3(csi1o - 3 * delta,	csi2o,          	csi3o - 3 * delta,	4));
+					e2.setKnot(5,	new Csi3(csi1o - 3 * delta,	csi2o - 1 * delta,	csi3o - 2 * delta,	5));
+					e2.setKnot(6,	new Csi3(csi1o - 3 * delta,	csi2o - 2 * delta,	csi3o - 1 * delta,	6));
+					e2.setKnot(7,	new Csi3(csi1o - 3 * delta,	csi2o - 3 * delta,	csi3o,          	7));
+					e2.setKnot(8,	new Csi3(csi1o - 2 * delta,	csi2o - 3 * delta,	csi3o - 1 * delta,	8));
+					e2.setKnot(9,	new Csi3(csi1o - 1 * delta,	csi2o - 3 * delta,	csi3o - 2 * delta,	9));
+					e2.setKnot(10,	new Csi3(csi1o - 2 * delta,	csi2o - 2 * delta,	csi3o - 2 * delta,	10));
+
 					this.setElement(nElement2, e2);
 					conte += 1;
 				}

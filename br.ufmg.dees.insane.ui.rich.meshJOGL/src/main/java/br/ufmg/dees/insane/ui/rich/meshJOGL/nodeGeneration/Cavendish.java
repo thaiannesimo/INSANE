@@ -12,21 +12,21 @@ public class Cavendish {
 	private int attemptsTol = 5;
 	private double percentageTol = 0.8;
 	private HalfEdgeDataStructure newDataStructure;
-	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
+	private LinkedList<IPoint3d> boundary = new LinkedList<IPoint3d>();
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
-
+	private int initialNodeNumber;
 
 
 	public Cavendish(double d, Boundary boundary) {
 		super();
 		this.d = d * percentageTol;
-		this.boundaryNodes = boundary.getNewNodes();
+		this.boundary = boundary.getNewNodes();
 		//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
 		//			this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
 		//		}
-		for (int i = 0; i < boundary.getNewDataStructure().getVerticesList().size(); i++) {
+		initialNodeNumber = boundary.getNewDataStructure().getVerticesList().size();
+		for (int i = 0; i < initialNodeNumber; i++) {
 			this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
-
 		}
 	}
 
@@ -81,13 +81,13 @@ public class Cavendish {
 
 
 	public LinkedList<IPoint3d> getBoundary() {
-		return boundaryNodes;
+		return boundary;
 	}
 
 
 
 	public void setBoundary(LinkedList<IPoint3d> boundary) {
-		this.boundaryNodes = boundary;
+		this.boundary = boundary;
 	}
 
 
@@ -106,23 +106,23 @@ public class Cavendish {
 
 	public void fillNodes() {
 
-		double xMin = boundaryNodes.get(0).getX();
-		double xMax = boundaryNodes.get(0).getX();
-		double yMin = boundaryNodes.get(0).getY();
-		double yMax = boundaryNodes.get(0).getY();
+		double xMin = boundary.get(0).getX();
+		double xMax = boundary.get(0).getX();
+		double yMin = boundary.get(0).getY();
+		double yMax = boundary.get(0).getY();
 
-		for (int i = 0; i < boundaryNodes.size(); i++) {
-			if (boundaryNodes.get(i).getX() < xMin) {
-				xMin = boundaryNodes.get(i).getX();
+		for (int i = 0; i < boundary.size(); i++) {
+			if (boundary.get(i).getX() < xMin) {
+				xMin = boundary.get(i).getX();
 			}
-			if (boundaryNodes.get(i).getX() > xMax) {
-				xMax = boundaryNodes.get(i).getX();
+			if (boundary.get(i).getX() > xMax) {
+				xMax = boundary.get(i).getX();
 			}
-			if (boundaryNodes.get(i).getY() < yMin) {
-				yMin = boundaryNodes.get(i).getY();
+			if (boundary.get(i).getY() < yMin) {
+				yMin = boundary.get(i).getY();
 			}
-			if (boundaryNodes.get(i).getY() > yMax) {
-				yMax = boundaryNodes.get(i).getY();
+			if (boundary.get(i).getY() > yMax) {
+				yMax = boundary.get(i).getY();
 			}
 		}
 
@@ -130,10 +130,12 @@ public class Cavendish {
 		double dy = yMin;
 
 		int last = 0;		
+		int last2 = 0;		
 		int cont = 0;
 
 		do {
 
+			last2 = last;
 			last = cont;
 			cont = 0;
 			dy = yMin;
@@ -148,12 +150,12 @@ public class Cavendish {
 					double yAl = dy + (d * Math.random() / (Math.sqrt(2.0)));
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
 
-					if (candidate.isPointInPolygon(boundaryNodes)) {
+					if (candidate.isPointInPolygon(boundary)) {
 
 						boolean ok = true;
 
-						for (int i = 0; i < boundaryNodes.size(); i++) {
-							if (candidate.distance(boundaryNodes.get(i)) < d) {
+						for (int i = 0; i < initialNodeNumber; i++) {
+							if (candidate.distance(nodes.get(i)) < d) {
 								ok = false;
 								break;
 							}
@@ -166,7 +168,7 @@ public class Cavendish {
 						}
 
 						if (ok) {
-							for (int i = nodes.size() - last - cont - 1; i < nodes.size() - cont; i++) {
+							for (int i = nodes.size() - last - last2 - cont - 1; i < nodes.size() - cont; i++) {
 								if (candidate.distance(nodes.get(i)) < d) {
 									ok = false;
 									break;
@@ -185,11 +187,11 @@ public class Cavendish {
 
 				}
 
-				dy += d / (Math.sqrt(2.0));
+				dy += d * percentageTol / (Math.sqrt(2.0));
 
 			} while (dy < yMax);
 
-			dx += d / (Math.sqrt(2.0));
+			dx += d * percentageTol / (Math.sqrt(2.0));
 
 		} while (dx < xMax);
 

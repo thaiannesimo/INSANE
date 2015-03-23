@@ -358,31 +358,30 @@ public class IPoint3d implements Serializable, Cloneable {
 
 
 	/**
-     * Return true if the given point is contained inside the boundary.
-     * See: http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
-     * @param vertices The polygon to check
-     * @return true if the point is inside the boundary, false otherwise
-     */
-    public boolean isPointInPolygon2(List<IPoint3d> vertices) {
-      int i;
-      int j;
-      boolean result = false;
-      for (i = 0, j = vertices.size() - 1; i < vertices.size(); j = i++) {
-        if ((vertices.get(i).y > this.y) != (vertices.get(j).y > this.y)
-        		&& (this.x < (vertices.get(j).x - vertices.get(i).x) * (this.y - vertices.get(i).y) / (vertices.get(j).y - vertices.get(i).y) + vertices.get(i).x)) {
-          result = !result;
-         }
-      }
-      return result;
-    }
-
-
-
+	 * Return true if the given point is contained inside the boundary.
+	 * See: http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+	 * @param vertices The polygon to check.
+	 * @return true if the point is inside the boundary, false otherwise.
+	 */
+	public boolean isPointInPolygon3(List<IPoint3d> vertices) {
+		int i;
+		int j;
+		boolean result = false;
+		for (i = 0, j = vertices.size() - 1; i < vertices.size(); j = i++) {
+			if ((vertices.get(i).y > this.y) != (vertices.get(j).y > this.y)
+					&& (this.x < (vertices.get(j).x - vertices.get(i).x) * (this.y - vertices.get(i).y) / (vertices.get(j).y - vertices.get(i).y) + vertices.get(i).x)) {
+				result = !result;
+			}
+		}
+		return result;
+	}
 
 
 	/**
-	 * @param vertices 
-	 * @return .
+	 * Return true if the given point is contained inside the boundary.
+	 * See: http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html
+	 * @param vertices The polygon to check.
+	 * @return true if the point is inside the boundary, false otherwise.
 	 */
 	public boolean isPointInPolygon(List<IPoint3d> vertices) {
 
@@ -406,17 +405,61 @@ public class IPoint3d implements Serializable, Cloneable {
 					oddNodes = !oddNodes;
 				}
 			}
-				
+
 		}
 		return oddNodes;
 	}
 
+	/**
+	 * Returns true if the given point is contained inside the boundary.
+	 * See: http://geomalgorithms.com/a03-_inclusion.html
+	 * @param poly The polygon to check.
+	 * @return true if the point is inside the boundary, false otherwise.
+	 */
+	public boolean isPointInPolygon2(List<IPoint3d> poly) {
+		int n = poly.size();
 
+		poly.add(new IPoint3d(poly.get(0).getX(), poly.get(0).getY()));
 
+		int wn = 0;
 
+		for (int i = 0; i < n; i++) {
+			if (poly.get(i).getX() <= this.getX()) {
+				if (poly.get(i + 1).getX() > this.getX()) {
+					if (this.isLeft(poly.get(i), poly.get(i + 1)) > 0) {
+						++wn;
+					}
+				}
+			} else {
+				if (poly.get(i + 1).getX() <= this.getX()) {
+					if (this.isLeft(poly.get(i), poly.get(i + 1)) < 0) {
+						--wn;
+					}
+				}
+			}
+		}
+		return (wn != 0);
+	}
 
-
-
-
+	/**
+	 * Tests if a point is Left|On|Right of an infinite line.
+	 * See: http://geomalgorithms.com/a03-_inclusion.html
+	 * @param p0 The first point of the line.
+	 * @param p1 The second point of the line.
+	 * @return  >0 for left of the line through P0 and P1.
+	 * 			=0 for on the line.
+	 * 			<0 for right of the line. 
+	 */
+	private int isLeft(IPoint3d p0, IPoint3d p1) {
+		double calc = ((p1.getY() - p0.getY()) * (this.getX() - p0.getX())
+				- (this.getY() - p0.getY()) * (p1.getX() - p0.getX()));
+		if (calc > 0) {
+			return 1;
+		} else if (calc < 0) {
+			return -1;
+		} else {
+			return 0;
+		}
+	}
 
 }

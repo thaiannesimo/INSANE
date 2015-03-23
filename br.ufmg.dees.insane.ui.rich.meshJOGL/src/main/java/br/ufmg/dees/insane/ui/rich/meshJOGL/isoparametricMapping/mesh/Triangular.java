@@ -49,23 +49,23 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * @author gabriel
- * 
+ * A class to represent the mesh in the global coordinate system for triangles.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * @since March, 2014.
  */
 public class Triangular {
 
 	private HalfEdgeDataStructure dataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
-	private LinkedList<Vertex> outerVertices = null;
 
 	/**
-	 * @param isoParametricMeshConstructor 
+	 * The default constructor.
+	 * @param isoParametricMeshConstructor The isoParametricMeshConstructor whose dataStructure and outerEdges will be used.
 	 */
 	public Triangular(IsoParametricMeshConstructor isoParametricMeshConstructor) {
 		super();
 		this.dataStructure = isoParametricMeshConstructor.getDataStructure();
 		this.outerEdges = isoParametricMeshConstructor.getOuterEdges();
-		this.outerVertices = isoParametricMeshConstructor.getOuterVertices();
 	}
 
 	/**
@@ -76,7 +76,7 @@ public class Triangular {
 	}
 
 	/**
-	 * @param dataStructure 
+	 * @param dataStructure The dataStructure to be set.
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
@@ -90,33 +90,16 @@ public class Triangular {
 	}
 
 	/**
-	 * @param outerEdges 
+	 * @param outerEdges The outerEdges to be set.
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
 
 	/**
-	 * @return outerVertices
-	 */
-	public LinkedList<Vertex> getOuterVertices() {
-		return outerVertices;
-	}
-
-	/**
-	 * @param outerVertices 
-	 */
-	public void setOuterVertices(LinkedList<Vertex> outerVertices) {
-		this.outerVertices = outerVertices;
-	}
-
-	/**
-	 * @param face
-	 * @param d
-	 */
-	/**
-	 * @param face 
-	 * @param d 
+	 * A method that generates the global mesh.
+	 * @param face The face to be divided.
+	 * @param d The number of divisions at the edges of the original triangle.
 	 */
 	public void generateTriangularMesh(Face face, int d) {
 

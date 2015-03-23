@@ -73,6 +73,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 	private JRadioButton transfiniteMapping;
 	private JRadioButton randomNodeGeneration;
 	private JRadioButton randomNodeGenerationVariableDistance;
+	private JRadioButton gridBased;
 	private JButton okButton;
 	private JButton closeButton;
 
@@ -93,7 +94,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 		this.setIconImage(ico);
 
 
-		Dimension dim = new Dimension(300, 190);
+		Dimension dim = new Dimension(300, 210);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -110,7 +111,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 		panelCenterDecision = new JPanel();
 		panelCenterDecision.setLayout(null);
 		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Mesh types", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelCenterDecision.setBounds(5, 5, 275, 110);
+		panelCenterDecision.setBounds(5, 5, 275, 140);
 		getContentPane().add(panelCenterDecision);
 
 		// transfiniteMapping radio button
@@ -126,7 +127,8 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 					transfiniteMapping.setSelected(true);
 					randomNodeGeneration.setSelected(false);							
 					randomNodeGenerationVariableDistance.setSelected(false);
-				} else if (!randomNodeGeneration.isSelected() && !randomNodeGenerationVariableDistance.isSelected()) {
+					gridBased.setSelected(false);
+				} else if (!randomNodeGeneration.isSelected() && !randomNodeGenerationVariableDistance.isSelected() && !gridBased.isSelected()) {
 					transfiniteMapping.setSelected(true);
 				}
 			}
@@ -147,7 +149,8 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 					randomNodeGeneration.setSelected(true);							
 					transfiniteMapping.setSelected(false);							
 					randomNodeGenerationVariableDistance.setSelected(false);
-					} else if (!transfiniteMapping.isSelected() && !randomNodeGenerationVariableDistance.isSelected()) {
+					gridBased.setSelected(false);
+				} else if (!transfiniteMapping.isSelected() && !randomNodeGenerationVariableDistance.isSelected() && !gridBased.isSelected()) {
 					randomNodeGeneration.setSelected(true);
 				}
 			}
@@ -168,7 +171,8 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 					randomNodeGenerationVariableDistance.setSelected(true);							
 					transfiniteMapping.setSelected(false);							
 					randomNodeGeneration.setSelected(false);							
-				} else if (!transfiniteMapping.isSelected() && !randomNodeGeneration.isSelected()) {
+					gridBased.setSelected(false);							
+				} else if (!transfiniteMapping.isSelected() && !randomNodeGeneration.isSelected() && !gridBased.isSelected()) {
 					randomNodeGenerationVariableDistance.setSelected(true);
 				}
 			}
@@ -177,12 +181,34 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 		panelCenterDecision.add(randomNodeGenerationVariableDistance);
 		randomNodeGenerationVariableDistance.setBounds(20, 80, 260, 20);
 
+		// gridBased radio button
+		gridBased = new JRadioButton();
+		gridBased.setText("Grid Based Mesh");
+		gridBased.setFont(new Font("Arial", Font.PLAIN, 11));
+		gridBased.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		gridBased.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (gridBased.isSelected()) {
+					gridBased.setSelected(true);							
+					transfiniteMapping.setSelected(false);							
+					randomNodeGeneration.setSelected(false);							
+					randomNodeGenerationVariableDistance.setSelected(false);							
+				} else if (!transfiniteMapping.isSelected() && !randomNodeGeneration.isSelected() && !randomNodeGenerationVariableDistance.isSelected()) {
+					gridBased.setSelected(true);
+				}
+			}
+		});
+		gridBased.setMargin(new Insets(0, 0, 0, 0));
+		panelCenterDecision.add(gridBased);
+		gridBased.setBounds(20, 110, 260, 20);
+
 		// ok button
 		okButton = new JButton();
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(35, 120, 80, 25);		
+		okButton.setBounds(35, 150, 80, 25);
 
 		okButton.addActionListener(new ActionListener() {
 
@@ -200,9 +226,13 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 					//controller.getModel().setValue("meshType", "transfiniteMapping");
 					intFrame.setMeshType("randomNodeGenerationVariableDistance");
 				}
+				if (gridBased.isSelected()) {
+					//controller.getModel().setValue("meshType", "transfiniteMapping");
+					intFrame.setMeshType("gridBased");
+				}
 
-				intFrame.getMenuList();
-				intFrame.getNorthToolBarList();
+				//				intFrame.getMenuList();
+				//				intFrame.getNorthToolBarList();
 
 				intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
 				controller.deSelectAll();
@@ -219,7 +249,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 		closeButton.setText("Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 120, 80, 25);
+		closeButton.setBounds(180, 150, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

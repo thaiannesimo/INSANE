@@ -48,35 +48,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveEdge;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Boundary;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Cavendish;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author gabriel
  * 
  */
 public class CavendishDialog extends JDialog implements ActionListener {
-
-
-	/**
-	 * @param parent
-	 * @param modal
-	 */
-	public CavendishDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		initComponents();
-	}
 
 	private static final long serialVersionUID = 1L;
 
@@ -97,11 +78,31 @@ public class CavendishDialog extends JDialog implements ActionListener {
 	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
 	private double elementSize;
+	private CavendishDialog thisObject;
+
+
+	/**
+	 * The default constructor.
+	 * @param parent The parent to be set.
+	 * @param modal The modal to be set.
+	 */
+	public CavendishDialog(InternalInterface parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		clearAll();
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		thisObject = this;
+		initComponents();
+	}
 
 	/**
 	 * 
 	 */
 	public void initComponents() {
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -110,6 +111,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
+		this.setAlwaysOnTop(true);
 
 		this.setResizable(false);
 		this.setTitle("Random Node Generation");
@@ -125,16 +127,9 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		getContentPane().add(label1);
 		label1.setBounds(20, 30, 150, 25);
 
-		//		// label 2
-		//		label2 = new JLabel();
-		//		label2.setText(bundle.getString("dlgIsoMapping_msg2"));
-		//		label2.setFont(new Font("Arial", Font.PLAIN, 11));
-		//		getContentPane().add(label2);
-		//		label2.setBounds(225, 30, 50, 25);
-
 		// field number of divisions
 		fieldElementSize = new DecimalField();
-		fieldElementSize.setText("0");
+		fieldElementSize.setText("1.0");
 		fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(fieldElementSize);
 		fieldElementSize.setBounds(120, 55, 100, 25);
@@ -159,6 +154,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		okButton.setBounds(35, 105, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
+
 			public void actionPerformed(ActionEvent event) {
 
 				boolean ok = true;
@@ -171,117 +167,69 @@ public class CavendishDialog extends JDialog implements ActionListener {
 
 				if (ok) {
 
-
 					double tStart = new Date().getTime();
-					
-					Boundary boundary = new Boundary(controller.getModel().getFacesList().getFirst(), controller.getModel());					
+
+					Boundary boundary = new Boundary(controller.getModel().getFacesList().getFirst(), controller.getModel());
 					boundary.divideBoundary(elementSize);
-					
+
 					double tEnd = new Date().getTime();
 					double executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("boundary: " + executionTime);
-					
+
 					tStart = new Date().getTime();
 
 					Cavendish cavendish = new Cavendish(elementSize, boundary);
 					cavendish.fillNodes();
 					cavendish.fillHEDS();
-					
+
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("cavendish: " + executionTime);
-					
+
 					tStart = new Date().getTime();
-					
+
 					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
 					do {
 						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
 						i += -1;
 					} while (i >= 0);
-					
+
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("invert: " + executionTime);
-					
+
 					tStart = new Date().getTime();
-					
+
 					Delaunay delaunay = new Delaunay(inverted);
-					delaunay.compute();					
-					
-					
+					delaunay.compute();
+
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("delaunay: " + executionTime);
-					
+
 					tStart = new Date().getTime();
 
-					
-//					for (int j = 0; j < controller.getModel().getEdgesList().size(); j++) {
-//						double x = (controller.getModel().getEdgesList().get(j).getVStart().getCoords().getX() + controller.getModel().getEdgesList().get(j).getVEnd().getCoords().getX()) / 2;
-//						double y = (controller.getModel().getEdgesList().get(j).getVStart().getCoords().getY() + controller.getModel().getEdgesList().get(j).getVEnd().getCoords().getY()) / 2;
-//						IPoint3d aux = new IPoint3d(x, y);
-//						if (!aux.isPointInPolygon(boundary.getNewNodes())) {							
-//							RemoveEdge opKE = new RemoveEdge(controller.getModel());
-//							opKE.removeEdge(controller.getModel().getEdgesList().get(j).getId());
-//						}
-//					}
-					
 					for (int j = 0; j < delaunay.getTris().size(); j++) {
 						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
 							delaunay.getTris().remove(j);
+							j--;
 						}
-					}					
+					}
 					controller.setModel(delaunay.fillHalfEdge());
 
-//					for (int j = 0; j < controller.getModel().getFacesList().size(); j++) {				
-//						
-//						
-//						IPoint3d aux;
-//						
-//						Edge edge1 = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(0).getEdge();
-//						Edge edge2 = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(1).getEdge();
-//						Edge edge3 = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(2).getEdge();
-//						
-//						aux = new IPoint3d((edge1.getVStart().getCoords().getX() + edge1.getVEnd().getCoords().getX()) / 2,
-//								(edge1.getVStart().getCoords().getY() + edge1.getVEnd().getCoords().getY()) / 2,
-//								(edge1.getVStart().getCoords().getY() + edge1.getVEnd().getCoords().getY()) / 2);
-//						
-//						if (!aux.isPointInPolygon(boundary.getNewNodes())) {
-//							RemoveEdge opKE = new RemoveEdge(controller.getModel());
-//							opKE.removeEdge(edge1.getId());
-//						}
-//						
-//						aux = new IPoint3d((edge2.getVStart().getCoords().getX() + edge2.getVEnd().getCoords().getX()) / 2,
-//								(edge2.getVStart().getCoords().getY() + edge2.getVEnd().getCoords().getY()) / 2,
-//								(edge2.getVStart().getCoords().getY() + edge2.getVEnd().getCoords().getY()) / 2);
-//						
-//						if (!aux.isPointInPolygon(boundary.getNewNodes())) {
-//							RemoveEdge opKE = new RemoveEdge(controller.getModel());
-//							opKE.removeEdge(edge2.getId());
-//						}
-//						
-//						aux = new IPoint3d((edge3.getVStart().getCoords().getX() + edge3.getVEnd().getCoords().getX()) / 2,
-//								(edge3.getVStart().getCoords().getY() + edge3.getVEnd().getCoords().getY()) / 2,
-//								(edge3.getVStart().getCoords().getY() + edge3.getVEnd().getCoords().getY()) / 2);
-//						
-//						if (!aux.isPointInPolygon(boundary.getNewNodes())) {
-//							RemoveEdge opKE = new RemoveEdge(controller.getModel());
-//							opKE.removeEdge(edge3.getId());
-//						}
-//					}
-
-					
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("remove: " + executionTime);
-					
+
 					intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
 					controller.deSelectAll();
 					da.recompose();
 					da.display();
+
 					clearAll();
 					close();
+
 				}
 
 			}
@@ -300,7 +248,6 @@ public class CavendishDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-
 	}
 
 	/**
@@ -323,9 +270,17 @@ public class CavendishDialog extends JDialog implements ActionListener {
 
 	}
 
-	/* 
-	 * 
+	/**
+	 * Cancel the dialog.
 	 */
+	public void cancel() {
+		clearAll();
+		close();
+	}
+
+	/**
+	 *@param e 
+	 */	
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
 

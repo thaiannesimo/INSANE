@@ -103,6 +103,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.DivideAndCreateMeshCommand;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.GenerateGridBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.GenerateRandomMeshCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.GenerateRandomMeshVariableDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.OpenMeshCommand;
@@ -202,6 +203,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command				cmdCavendish			= new GenerateRandomMeshCommand(this);
 	private Command				cmdSetNodalDistance		= new SetNodalDistanceCommand(this);
 	private Command				cmdVDCavendish			= new GenerateRandomMeshVariableDistanceCommand(this);
+	private Command				cmdGridBased			= new GenerateGridBasedMeshCommand(this);
 
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
@@ -319,6 +321,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdMenu		itemCavendish			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 	private static CmdMenu		itemSetNodalDistance	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdMenu		itemCavendishVD			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdMenu		itemGridBased			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 
 	// ****************************************************************************
 	// ToolBars Butons
@@ -395,6 +398,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdButton	btnCavendish 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 	private static CmdButton	btnSetNodalDistance			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton	btnCavendishVD 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton	btnGridBased 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar		onOffToolBar				= new JToolBar();
@@ -419,7 +423,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	 */
 	public InternalInterfacePlaneMesh() {
 
-		DefineMeshTypeDialog dlg = new DefineMeshTypeDialog(this, false);
+		DefineMeshTypeDialog dlg = new DefineMeshTypeDialog(this, true);
 		dlg.setVisible(true);		
 
 		this.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
@@ -1277,6 +1281,13 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 			itemCavendishVD.setCommand(cmdVDCavendish);
 			itemCavendishVD.addActionListener(this);
 		}
+		
+		if (meshType.equalsIgnoreCase("gridBased")) {
+			menuMesh.add(itemGridBased);
+			itemGridBased.removeListeners();
+			itemGridBased.setCommand(cmdGridBased);
+			itemGridBased.addActionListener(this);
+		}
 
 
 		menuMesh.addSeparator();
@@ -1429,6 +1440,18 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 			btnCavendishVD.addActionListener(this);
 
 			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setMarkOn(false);
+			this.getView().getDrawingAreaJOGL().recompose();
+			this.getView().getDrawingAreaJOGL().display();
+		}
+		
+		if (meshType.equalsIgnoreCase("gridBased")) {
+			meshToolBar.add(btnGridBased);
+			setDimensionButtons(btnGridBased);
+			btnGridBased.removeListeners();
+			btnGridBased.setCommand(cmdGridBased);
+			btnGridBased.addActionListener(this);
+
 			((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setMarkOn(false);
 			this.getView().getDrawingAreaJOGL().recompose();
 			this.getView().getDrawingAreaJOGL().display();

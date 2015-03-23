@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.meshJOGL.isoparametricMapping.mesh;
 
 import java.util.ArrayList;
@@ -23,8 +49,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * @author gabriel
- * 
+ * A class to represent the mesh in the global coordinate system for triangles.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * @since March, 2014.
  */
 public class Quadrilateral {
 
@@ -32,7 +59,8 @@ public class Quadrilateral {
 	private LinkedList<Edge> outerEdges = null;
 
 	/**
-	 * @param isoParametricMeshConstructor
+	 * The default constructor.
+	 * @param isoParametricMeshConstructor The isoParametricMeshConstructor whose dataStructure and outerEdges will be used.
 	 */
 	public Quadrilateral(IsoParametricMeshConstructor isoParametricMeshConstructor) {
 		super();
@@ -48,7 +76,7 @@ public class Quadrilateral {
 	}
 
 	/**
-	 * @param dataStructure 
+	 * @param dataStructure The dataStructure to be set.
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.dataStructure = dataStructure;
@@ -62,17 +90,17 @@ public class Quadrilateral {
 	}
 
 	/**
-	 * @param outerEdges 
+	 * @param outerEdges The outerEdges to be set.
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
-	
 
 	/**
-	 * @param face 
-	 * @param h 
-	 * @param v 
+	 * A method that generates the global mesh.
+	 * @param face The face to be divided.
+	 * @param h The number of horizontal divisions.
+	 * @param v The number of vertical divisions.
 	 */
 	public void generateQuadrilateralMesh(Face face, int h, int v) {
 
@@ -207,7 +235,7 @@ public class Quadrilateral {
 			}
 
 		}
-		
+
 		System.out.println(this.getDataStructure().getVerticesList().size());
 		int lastFaceId = this.getDataStructure().getFacesList().size();
 
@@ -227,33 +255,33 @@ public class Quadrilateral {
 				knot3 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h]);
 				knot4 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h - 1]);
 
-//				IPoint3d[] auxiliarPoints = new IPoint3d[13];
-//
-//				for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
-//					if (k != 1 && k != 4 && k != 7 && k != 10) {
-//						double[] naturalCoords = new double[2];
-//						naturalCoords[0] = basis.getElement(nElement).getKnot(k).getCoordCsi();
-//						naturalCoords[1] = basis.getElement(nElement).getKnot(k).getCoordEta();
-//
-//						Q12 q12 = new Q12();
-//						IVector formFunctions = q12.getShapeFunction(naturalCoords, boundaryKnots);
-//
-//						IVector cartesianCoordinates = new IVector(3);
-//						cartesianCoordinates.mult(formFunctions, boundaryKnots);
-//
-//						auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
-//					}
-//				}
+				//				IPoint3d[] auxiliarPoints = new IPoint3d[13];
+				//
+				//				for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
+				//					if (k != 1 && k != 4 && k != 7 && k != 10) {
+				//						double[] naturalCoords = new double[2];
+				//						naturalCoords[0] = basis.getElement(nElement).getKnot(k).getCoordCsi();
+				//						naturalCoords[1] = basis.getElement(nElement).getKnot(k).getCoordEta();
+				//
+				//						Q12 q12 = new Q12();
+				//						IVector formFunctions = q12.getShapeFunction(naturalCoords, boundaryKnots);
+				//
+				//						IVector cartesianCoordinates = new IVector(3);
+				//						cartesianCoordinates.mult(formFunctions, boundaryKnots);
+				//
+				//						auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
+				//					}
+				//				}
 
 				Edge newEdge1 = new Edge(knot1, knot2);
 				Edge newEdge2 = new Edge(knot2, knot3);
 				Edge newEdge3 = new Edge(knot3, knot4);
 				Edge newEdge4 = new Edge(knot4, knot1);
 
-//				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
-//				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
-//				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot4.getCoords()));
-//				newEdge4.setShapeCurve(new L4Curve(knot4.getCoords(), auxiliarPoints[11], auxiliarPoints[12], knot1.getCoords()));
+				//				newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(), auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
+				//				newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(), auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
+				//				newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(), auxiliarPoints[8], auxiliarPoints[9], knot4.getCoords()));
+				//				newEdge4.setShapeCurve(new L4Curve(knot4.getCoords(), auxiliarPoints[11], auxiliarPoints[12], knot1.getCoords()));
 
 				boolean alreadyExists1 = false;
 				boolean alreadyExists2 = false;

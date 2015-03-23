@@ -221,6 +221,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 					for (int j = 0; j < delaunay.getTris().size(); j++) {
 						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
 							delaunay.getTris().remove(j);
+							j--;
 						}
 					}					
 					controller.setModel(delaunay.fillHalfEdge());
