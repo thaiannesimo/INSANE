@@ -824,5 +824,5 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
 	} // end of "closest point" method
-
+	
 }

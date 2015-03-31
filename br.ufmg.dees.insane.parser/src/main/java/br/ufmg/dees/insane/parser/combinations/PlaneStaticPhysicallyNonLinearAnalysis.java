@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -123,7 +124,10 @@ public class PlaneStaticPhysicallyNonLinearAnalysis extends Combinable implement
 	private static final String SLFICM_SIMO_JU = "Isotropic Damage - SLFICM_SimoJu";
 	private static final String SLFICM_IFI_DAMAGE = "Isotropic Damage - SLFICM_IFIDamage";
 	private static final String SLFICM_JU = "Isotropic Damage - SLFICM_Ju";
-	private static final String SLFICM_SI_DAMAGE_MAZARS = "Isotropic Damage - SLFICM_SIDamage_Mazars";	
+	private static final String SLFICM_SI_DAMAGE_MAZARS = "Isotropic Damage - SLFICM_SIDamage_Mazars";
+	private static final String SLFEPCM_VON_MISES = "ELastoplastic Model - SLFECMVonMises";
+	private static final String SLFEPCM_VON_MISES_MIX_HARDENING = "ELastoplastic Model - SLFECMVMisesMixHardening";
+	private static final String SLFEPCM_DRUCKER_PRAGER = "ELastoplastic Model - SLFECMDruckerPrager";
 
 	/**
 	 * Constructor default.
@@ -177,7 +181,7 @@ public class PlaneStaticPhysicallyNonLinearAnalysis extends Combinable implement
 
 	/** {@inheritDoc} */
 	public String[] getConstitutiveModelTypes() {
-		String[] types = new String[10];
+		String[] types = new String[13];
 		types[0] = PlaneStaticPhysicallyNonLinearAnalysis.FIXED_SMEARED_CRACKING;
 		types[1] = PlaneStaticPhysicallyNonLinearAnalysis.ROTATING_SMEARED_CRACKING;
 		types[2] = PlaneStaticPhysicallyNonLinearAnalysis.SLFICM_MAZARS;
@@ -188,6 +192,9 @@ public class PlaneStaticPhysicallyNonLinearAnalysis extends Combinable implement
 		types[7] = PlaneStaticPhysicallyNonLinearAnalysis.SLFICM_IFI_DAMAGE;
 		types[8] = PlaneStaticPhysicallyNonLinearAnalysis.SLFICM_JU;
 		types[9] = PlaneStaticPhysicallyNonLinearAnalysis.SLFICM_SI_DAMAGE_MAZARS;
+		types[10] = PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES;
+		types[11] = PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES_MIX_HARDENING;
+		types[12] = PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_DRUCKER_PRAGER;
 		return types;
 	}
 	
@@ -475,7 +482,14 @@ public class PlaneStaticPhysicallyNonLinearAnalysis extends Combinable implement
 			text = "SLFICM_Ju";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
 			text = "SLFICM_SIDamage_Mazars";
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES)) {
+			text = "SLFOCM_Plasticity_VonMises";
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES_MIX_HARDENING)) {
+			text = "SLFEPCM_Mix_Hardening_VonMises";
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
+			text = "SLFEPCM_DruckerPrager";
 		}
+		
 		
 		this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 		
@@ -1190,6 +1204,39 @@ public class PlaneStaticPhysicallyNonLinearAnalysis extends Combinable implement
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
 			
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES)) {
+			text = "SLFOCM_Plasticity_VonMises";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the defaut Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_VON_MISES_MIX_HARDENING)) {
+			text = "SLFEPCM_Mix_Hardening_VonMises";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the defaut Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");	
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticPhysicallyNonLinearAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
+			text = "SLFEPCM_DruckerPrager";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the defaut Material
+			this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");	
 		}
 	}
 }

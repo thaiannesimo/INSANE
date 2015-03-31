@@ -124,6 +124,7 @@ import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DoerrBondLaw;
+import br.ufmg.dees.insane.materialMedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
@@ -151,7 +152,6 @@ import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
@@ -2463,6 +2463,18 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, Double.parseDouble(text));
+						}
+						// Read "<Yielding ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Frictional"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DruckerPrager.FRICTIONAL_ANGLE, Double.parseDouble(text));
+						}
+						// Read "<Yielding ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dilatancy"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DruckerPrager.DILATANCY_ANGLE, Double.parseDouble(text));
 						}
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
@@ -7154,6 +7166,20 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))));
 					elmMaterial.addChild(elmHardeningModulus);
 				}
+
+				if (material.getMaterialValues().containsKey(DruckerPrager.FRICTIONAL_ANGLE)) {
+					// Creating element "HardeningModulus"
+					OMElement elmHardeningModulus = fac.createOMElement("Frictional", "http://www.dees.ufmg.br", null);
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE))));
+					elmMaterial.addChild(elmHardeningModulus);
+				}
+
+				if (material.getMaterialValues().containsKey(DruckerPrager.DILATANCY_ANGLE)) {
+					// Creating element "HardeningModulus"
+					OMElement elmHardeningModulus = fac.createOMElement("Dilatancy", "http://www.dees.ufmg.br", null);
+					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DruckerPrager.DILATANCY_ANGLE))));
+					elmMaterial.addChild(elmHardeningModulus);
+				}
 				
 				if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
 					// Creating element "Fck"
@@ -8043,7 +8069,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		if (inelasticLaw instanceof HardeningLawLinear) {
 			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
 			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.YIELDING))));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
@@ -8054,7 +8080,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		if (inelasticLaw instanceof HardeningLawExponential) {
 			elmILV = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
 			OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
-			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(VonMises.YIELDING))));
+			elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
 			elmILV.addChild(elmMatPar);
 
 			elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);

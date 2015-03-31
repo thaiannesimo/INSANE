@@ -634,5 +634,5 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
 		return null;
 	}
-
+	
 }

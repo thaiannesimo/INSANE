@@ -61,7 +61,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
 	public static final String KAPPA = "KAPPA";
 	public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
-
+	
+	
 	/** Constructs this Constitutive Model. */
 	public ElastoPlasticConstitutiveModelFilter() {
 
@@ -116,6 +117,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
 		double dGamma = 0.0;
 		IVector q = null;
+	
 		do {
 			// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
 			// hardening law

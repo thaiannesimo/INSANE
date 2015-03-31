@@ -337,6 +337,8 @@
 				<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
 				<xs:element minOccurs="0" ref="KinematicModulus"/>
+				<xs:element minOccurs="0" ref="Frictional"/>
+				<xs:element minOccurs="0" ref="Dilatancy"/>
 				<xs:element minOccurs="0" ref="Fck"/>
 				<xs:element minOccurs="0" ref="Fc"/>
 				<xs:element minOccurs="0" ref="Ft"/>
@@ -480,6 +482,8 @@
 	<xs:element name="Yielding" type="xs:double"/>
 	<xs:element name="HardeningModulus" type="xs:double"/>
 	<xs:element name="KinematicModulus" type="xs:double"/>
+	<xs:element name="Frictional" type="xs:double"/>
+	<xs:element name="Dilatancy" type="xs:double"/>
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>
 	<xs:element name="Ft" type="xs:double"/>

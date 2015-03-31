@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotation
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMDruckerPrager;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
@@ -216,6 +217,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else if (this.getFilter() instanceof SLFEPCMVMisesMixHardening) {
+			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		} else if (this.getFilter() instanceof SLFEPCMDruckerPrager) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
@@ -432,6 +437,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFEPCM_Mix_Hardening_VonMises")) {
 			filter = new SLFEPCMVMisesMixHardening();
+			return filter;
+		} else if (constModel.equals("SLFEPCM_DruckerPrager")) {
+			filter = new SLFEPCMDruckerPrager();
 			return filter;
 		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();

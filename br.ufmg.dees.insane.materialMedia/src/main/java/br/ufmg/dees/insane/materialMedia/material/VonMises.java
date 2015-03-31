@@ -30,7 +30,10 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -390,6 +393,10 @@ public class VonMises extends ElastoPlasticMaterial {
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof VonMisesConstModel) {
 			return true;
+		} else  if (a instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises || ((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening)  {
+				return true;				
+			}
 		}
 		return false;
 	}

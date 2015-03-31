@@ -308,7 +308,8 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new Ozbolt());
 		imats.add(new PolarLinearElasticIsotropic());
 		imats.add(new PolarVonMises());
-		imats.add(new VonMises());
+		imats.add(new VonMises(0.0, 0.0, 0.0, 0.0, 0.0));
+		imats.add(new DruckerPrager(200000.0, 2000.0, 0.2, 150.0, 0.54, 0.54));										// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
 		imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); 							// double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
 		imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); 						// double e0, double ni, double e2, double fc, double ft, double et, double bth
 		imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));					// double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
@@ -400,6 +401,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (VonMises.class.getSimpleName().equals(mat)) {
 			material = new VonMises();
+		}
+		if (DruckerPrager.class.getSimpleName().equals(mat)) {
+			material = new DruckerPrager();
 		}
 		if (PolarVonMises.class.getSimpleName().equals(mat)) {
 			material = new PolarVonMises();
@@ -556,6 +560,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof VonMises) {
 			return VonMises.class.getSimpleName();
 		}
+		if (mat instanceof DruckerPrager) {
+			return DruckerPrager.class.getSimpleName();
+		}
 		if (mat instanceof PolarVonMises) {
 			return PolarVonMises.class.getSimpleName();
 		}
@@ -709,6 +716,9 @@ public abstract class Material implements Serializable, Documentable {
 			return false;
 		}
 		if (mat instanceof VonMises) {
+			return true;
+		}
+		if (mat instanceof DruckerPrager) {
 			return true;
 		}
 		if (mat instanceof PolarVonMises) {

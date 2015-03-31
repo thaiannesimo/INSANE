@@ -1235,4 +1235,3 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 
 }
 
-

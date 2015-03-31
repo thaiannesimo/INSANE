@@ -439,7 +439,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
 		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
 			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
-				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(0, 0);// d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
+				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(0, 0);
 				heissian.setElement(i, j, value);
 			}
 		}
