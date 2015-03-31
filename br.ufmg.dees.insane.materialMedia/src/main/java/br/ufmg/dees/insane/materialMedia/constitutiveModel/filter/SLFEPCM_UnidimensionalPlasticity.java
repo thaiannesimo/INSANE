@@ -111,17 +111,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 
 		Tensor sig = new Tensor(2);
 		sig.setValue(1.0);
-/*		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS_TENSOR));
-		double trSig = sig.getElement(0, 0);
-		if (trSig != 0) {
-			Tensor d = new Tensor(0);
-			d.getTensor().setIdentity();
-			d.scale(-(1.0 / 3.0) * trSig);
-			Tensor s = sig.add2(d);
-			double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
-			s.scale(Math.sqrt(3.0 / 2.0) * (1.0 / norm));
-			return s;
-		}*/
 		return sig;
 	}
 
@@ -132,7 +121,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 		Tensor n = this.getLoadingFunctionPotential(cpm, mat, cv);
 		Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
 
-		//Tensor dH = m.scale(n.scale(elasticTensor.getValue()).getValue());
+		
 		Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
 
 		Tensor h = new Tensor(0);
@@ -163,12 +152,10 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	 */
 	protected double getLoadingFunction(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
-		//Tensor h = this.getHardeningSofteningPotential(cpm, mat, cv); h.getElement(0, 0)
 		Tensor sig = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
-		double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
-		//double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
+		//double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
-		double phi = sig.getValue(1) - (sy); //+ alpha * h.getElement(0, 0));
+		double phi = sig.getValue(1) - (sy);
 		return phi;
 	}
 
@@ -179,8 +166,6 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 	private Tensor getActiveInternalVariablesTensor(IVector e) {
 		Tensor strains = new Tensor(1);
 		strains.setElement(0, 0, e.getElement(0));
-		//strains.setElement(0, 1, e.getElement(1));
-		//strains.setElement(0, 2, e.getElement(2));
 		strains.setElement(1, 0, e.getElement(1));
 		strains.setElement(2, 0, e.getElement(2));
 		return strains;
@@ -226,15 +211,12 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
 			double secantModulus = (alpha * hsModulus + (mat.getMaterialValues(VonMises.YIELDING))) / strainTensor.getValue();
 			mat.setMaterialValues(VonMises.ELASTICITY, secantModulus);
 			elasticStrains = strainTensor.getValue() - alpha;
-			//stress = secantModulus * elasticStrains;
 			stress = secantModulus * strainTensor.getValue();
 			Tensor s = new Tensor(1);
 			s.setValue(1, stress);
 			cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, s);
-			mat.setMaterialValues(VonMises.YIELDING,stress);
-			
-		}
-
+			mat.setMaterialValues(VonMises.YIELDING, stress);
+			}
 		this.unLoadLaw(e, cpm, mat, cv, previous);
 	}
 
