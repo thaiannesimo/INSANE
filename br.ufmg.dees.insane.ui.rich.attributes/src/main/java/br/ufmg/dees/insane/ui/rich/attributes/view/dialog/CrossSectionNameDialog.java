@@ -93,7 +93,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// TextFields
-		txtfName = new JTextField(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
+		txtfName = new JTextField("Section" + (listNames.size() + 1));
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

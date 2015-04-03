@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionNastranToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XMLWritterNastranToMeshlessModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
@@ -133,7 +133,7 @@ public class ImportMeshlessnodesCommand implements Command {
 		intFrame.setModelName(name);
 		intFrame.validate();
 
-		PlaneStaticLinearAnalysis combinable = new PlaneStaticLinearAnalysis();
+		PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
 		combinable.setAnalysisModel("PlaneStress");
 		intFrame.setCombinable(combinable);
 

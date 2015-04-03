@@ -170,4 +170,22 @@ public class Face implements Serializable {
 	public void setValues(HashMap<String, Object> values) {
 		this.values = values;
 	}
+
+	/**
+	 * Returns true if the face contains the vertex.
+	 * @param vertex The vertex
+	 * @return If the face contains the vertex
+	 */
+	public boolean contains(Vertex vertex) {
+		boolean contains = false;
+		for (int i = 0; i < this.loopList.size(); i++) {
+			for (int j = 0; j < this.loopList.get(i).getHalfEdgeList().size(); j++) {
+				if (vertex.equals(this.loopList.get(i).getHalfEdgeList().get(j).getVertex())) {
+					contains = true;
+					break;
+				}
+			}
+		}
+		return contains;
+	}
 }

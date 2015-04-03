@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -58,13 +60,14 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param shearFactor shearFactor
 	 */
-	public ThermoForceMaterial(double e0, double ni) {
+	public ThermoForceMaterial(double e0, double ni, double shearFactor) {
 		this.setLabel("ThermoForceMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
-		
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */
@@ -139,7 +142,12 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 
 	/**{@inheritDoc} */
 	protected double getPs(double e11) {
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e0;
+		try {
+			e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		} catch (NullPointerException e) {
+			e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		}
 		return e0;
 	}
 	
@@ -193,7 +201,11 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 	 * @return true or false
 	 */
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMMultipleLoadingFunction) {
+			if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFOCMThemodynamicalForceDamageModelFilter) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

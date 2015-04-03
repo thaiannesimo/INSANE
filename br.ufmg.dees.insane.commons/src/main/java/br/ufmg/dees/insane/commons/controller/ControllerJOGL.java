@@ -69,7 +69,7 @@ public abstract class ControllerJOGL {
 	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
 	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
 	
-	/** Controls the calculation of the limits  */
+	/** Controls the calculation of the limits.  */
 	private boolean first = true;
 	private Rectangle2D.Double limits = null;
 

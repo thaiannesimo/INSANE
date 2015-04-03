@@ -528,13 +528,13 @@ public abstract class ConstitutiveModel {
 			MLFICMVolumetricDeviatoricDamageModelFilter filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
 			MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
 			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
@@ -552,13 +552,13 @@ public abstract class ConstitutiveModel {
 			MLFOCMFixedSCSolidFilter filter = new MLFOCMFixedSCSolidFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStress")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
 			MLFOCMRotationalSCPlaneStressFilter filter = new MLFOCMRotationalSCPlaneStressFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_GFemPlaneStrain")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
 			MLFOCMRotationalSCPlaneStrainFilter filter = new MLFOCMRotationalSCPlaneStrainFilter();

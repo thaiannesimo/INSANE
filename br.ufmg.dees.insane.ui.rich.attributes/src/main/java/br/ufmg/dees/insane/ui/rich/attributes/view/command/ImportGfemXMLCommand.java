@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
@@ -117,7 +117,7 @@ public class ImportGfemXMLCommand implements Command {
 		intFrame.setModelName(fileChooser.getSelectedFile().getName());
 		intFrame.validate();
 		
-		PlaneStaticLinearAnalysis combinable = new PlaneStaticLinearAnalysis();
+		PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
 		combinable.setAnalysisModel("PlaneStress");
 		intFrame.setCombinable(combinable);
 		

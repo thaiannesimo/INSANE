@@ -544,6 +544,13 @@ public class CrackEnrichment extends EnrichmentType {
 	}
 
 	/**
+	 * @return initialPoint
+	 */
+	public ArrayList<Double> getInitialPoint() {
+		return initialPoint;
+	}
+	
+	/**
 	 * @param initialPoint points.
 	 */
 	public void setInitialPoint(ArrayList<Double> initialPoint) {

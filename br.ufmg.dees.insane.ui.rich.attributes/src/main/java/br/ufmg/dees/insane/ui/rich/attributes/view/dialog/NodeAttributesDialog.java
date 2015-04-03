@@ -31,6 +31,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -44,6 +45,7 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -57,24 +59,24 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set node attributes.
- * @author Carlos Vilela, Roque Pitangueira.
+ * @author Carlos Vilela, Roque Pitangueira, Leandro Lopes
  * @since 1 September 2009   Last Update: December 2012
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
 	private static final long serialVersionUID = 1L;
 
+	private JButton btnAcceptEnrichment;
+	private JButton btnModifyEnrichment;
 	private JButton btnCancel;
 	private JButton btnOk;
 
@@ -85,6 +87,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private TwoPanelsTable tableConstraints;
 	private TwoPanelsTable tableAngles;
 	private TwoPanelsTable tableEnrichment;
+	
+	private JComboBox<String> comboCS;
 
 	private/* General */InternalInterfaceAttributes intFrame;
 	private int w;
@@ -99,6 +103,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	private static Dimension dimPanelImg = new Dimension(160, 190);
 	private static Dimension dimButtons = new Dimension(100, 25);
+	
+	private String panelGFEMEnrichmentName = "panelGFEMEnrichment";
 
 	// ****************************************************************************
 
@@ -138,7 +144,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
-		if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticLinearAnalysis) && !(combinable instanceof PlateStaticLinearAnalysis) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysis)) {
+		if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis) && !(combinable instanceof PlateStaticLinearAnalysis)) {
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
 		}
@@ -146,8 +152,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame") || combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneTruss")) {
 			tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
 		}
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg44"), getTabEnrichment());
-
+		
+		if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis) && !(combinable instanceof PlateStaticLinearAnalysis)) {
+			tabbedPane.add(bundle.getString("dlgNodeAttr_msg44"), getTabEnrichment());			
+		}
+		
+		if (combinable instanceof PlaneStaticAnalysis) {
+			tabbedPane.add("GFEM Enrichment", getTabGFEMEnrichment());			
+		}
+		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
 		container.add(BorderLayout.CENTER, getAnalysisPanel());
@@ -199,7 +212,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
-				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) { //REVISÃO: "RESTRAINT-" --> "RESTRAINTS-"
+				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
 					tableRestraints.setComponentValue(i, true);
 				} else {
 					tableRestraints.setComponentValue(i, false);
@@ -384,7 +397,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 * @return panelEnrichment
 	 */
 	private JPanel getTabEnrichment() {
-
 		JPanel panelEnrichment = new JPanel();
 		panelEnrichment.setLayout(new BoxLayout(panelEnrichment, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelEnrichment, new Dimension(w, 190));
@@ -399,7 +411,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
-				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("ENRICHMENT-" + leftList.get(i))) { //REVISÃO: "RESTRAINT-" --> "ENRICHMENT-"
+				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("ENRICHMENT-" + leftList.get(i))) {
 					tableEnrichment.setComponentValue(i, true);
 				} else {
 					tableEnrichment.setComponentValue(i, false);
@@ -414,6 +426,98 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	// ****************************************************************************
 
+	/**
+	 * Return the tab GFEMEnrichment.
+	 * @return panelEnrichment
+	 */
+	private JPanel getTabGFEMEnrichment() {
+		JPanel panelGFEMEnrichment = new JPanel();
+		panelGFEMEnrichment.setName(panelGFEMEnrichmentName);
+		panelGFEMEnrichment.setLayout(new BoxLayout(panelGFEMEnrichment, BoxLayout.X_AXIS));
+		this.setDimensionComponent(panelGFEMEnrichment, new Dimension(w, 190));
+		ArrayList<String> idEnrichmentsList = combinable.getEnrichmentsKeys();
+
+		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		panelGFEMEnrichment.add(getImagePanel(img));
+
+		JPanel panelC1 = new JPanel();
+		Dimension dimPanelC1 = new Dimension(270, 190);
+		this.setDimensionComponent(panelC1, dimPanelC1);
+
+		JLabel label1 = new JLabel();
+		label1.setText("Choose the node's enrichment:");		
+		
+		comboCS = new JComboBox<String>();
+		Dimension dimComboBox = new Dimension(250, 25);
+		comboCS.setAutoscrolls(true);
+		comboCS.setBackground(Color.white);
+		comboCS.setForeground(Color.black);
+		
+		comboCS.addItem("No enrichment.");
+		for (int i = 0; i < idEnrichmentsList.size(); i++) {
+			comboCS.addItem(idEnrichmentsList.get(i));
+		}
+		if (comboCS.getItemCount() == 0) {
+			comboCS.addItem("No enrichment to select!");
+			comboCS.setSelectedIndex(0);
+		} else {
+			if (vertexList.get(0).getValues().containsKey("ENRICHMENT_TYPE")) {
+				comboCS.setSelectedItem(((EnrichmentType) vertexList.get(0).getValues().get("ENRICHMENT_TYPE")).getLabel());
+			} else {
+				comboCS.setSelectedItem(0);
+			}
+		}
+		
+		comboCS.setPreferredSize(dimComboBox);
+		comboCS.setEnabled(false);
+
+		btnAcceptEnrichment = new JButton(bundle2.getString("accept"));
+		this.setDimensionComponent(btnAcceptEnrichment, dimButtons);
+		btnAcceptEnrichment.addActionListener(this);
+		btnAcceptEnrichment.setEnabled(false);
+		
+		btnModifyEnrichment = new JButton(bundle2.getString("modify"));
+		this.setDimensionComponent(btnModifyEnrichment, dimButtons);
+		btnModifyEnrichment.addActionListener(this);
+		btnModifyEnrichment.setEnabled(true);
+		
+		JPanel panelButtons = new JPanel();
+		this.setDimensionComponent(panelButtons, new Dimension(270, 35));
+		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+		
+		panelButtons.add(btnAcceptEnrichment);
+		panelButtons.add(btnModifyEnrichment);
+		
+		// warnings
+		JLabel warning1 = new JLabel();
+		warning1.setText("If no node is selected, all will be considered selected.");
+		warning1.setFont(new Font("Arial", Font.ITALIC, 9));
+		
+		JLabel warning2 = new JLabel();
+		warning2.setText("If more than one node is selected when 'ok' from this tab,");
+		warning2.setFont(new Font("Arial", Font.ITALIC, 9));
+		
+		JLabel warning3 = new JLabel();	
+		warning3.setText("only the nodal enrichment will be assigned, allowing");
+		warning3.setFont(new Font("Arial", Font.ITALIC, 9));
+		
+		JLabel warning4 = new JLabel();
+		warning4.setText("conservation of boundary conditions.");
+		warning4.setFont(new Font("Arial", Font.ITALIC, 9));
+				
+		panelC1.add(label1);
+		panelC1.add(comboCS);
+		panelC1.add(panelButtons);
+		panelC1.add(warning1);
+		panelC1.add(warning2);
+		panelC1.add(warning3);
+		panelC1.add(warning4);
+
+		panelGFEMEnrichment.add(panelC1);
+
+		return panelGFEMEnrichment;
+	}
+	
 	/**
 	 * Returns a panel with a image.
 	 * @param img The ImageIcon
@@ -478,6 +582,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 			try {
 
+				if (panelGFEMEnrichmentName.equals(this.getTabbedPane().getSelectedComponent().getName()) && vertexList.size() > 1) {
+					this.intFrame.getView().getControllerJOGL().deSelectAll();
+					vertexList.clear();
+				}
+
 				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
 
 				for (int i = 0; i < vertexList.size(); i++) {
@@ -495,17 +604,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						Double valueP = (Double) tablePre.getComponentValue(j);
 						this.vertexList.get(i).setValue("PREDISPLACEMENT-" + direction, valueP);
 
-						Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
-						this.vertexList.get(i).setValue("ENRICHMENT-" + direction, valueE); //REVISÃO: "RESTRAINT-" --> "ENRICHMENT-"
-
-						if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticLinearAnalysis) && !(combinable instanceof PlateStaticLinearAnalysis) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage) && !(combinable instanceof PlaneStaticPhysicallyNonLinearAnalysis)) {
+						if (!(combinable instanceof FramedStaticLinearAnalysis) && !(combinable instanceof PlaneStaticAnalysis) && !(combinable instanceof PlateStaticLinearAnalysis)) {
 							Double valueM = (Double) tableMass.getComponentValue(j);
 							this.vertexList.get(i).setValue("MASS-" + direction, valueM);
 
 							Double valueC = (Double) tableConstraints.getComponentValue(j);
 							this.vertexList.get(i).setValue("CONSTRAINT-" + direction, valueC);
+							
+							Boolean valueE = (Boolean) tableEnrichment.getComponentValue(j);
+							this.vertexList.get(i).setValue("ENRICHMENT-" + direction, valueE);	
 						}
-
 					}
 
 					if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame") || combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneTruss")) {
@@ -535,6 +643,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 
+		} else if (e.getSource() == btnAcceptEnrichment) {
+			
+			try {
+				btnCancel.setEnabled(true);
+				btnOk.setEnabled(true);
+				btnAcceptEnrichment.setEnabled(false);
+				btnModifyEnrichment.setEnabled(true);
+				comboCS.setEnabled(false);
+							
+				String enrichmentName = (String) this.comboCS.getSelectedItem();
+				for (int i = 0; i < vertexList.size(); i++) {
+					if (!enrichmentName.equals("No enrichment.")) {
+						this.vertexList.get(i).setValue("ENRICHMENT_TYPE", combinable.getEnrichmentMap().get(enrichmentName));
+					} else {
+						if (this.vertexList.get(i).getValues().containsKey("ENRICHMENT_TYPE")) {
+							this.vertexList.get(i).getValues().remove("ENRICHMENT_TYPE");
+						}
+					}
+				}
+				
+			}  catch (NumberFormatException exc2) {
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+			}
+		} else if (e.getSource() == btnModifyEnrichment) {
+			
+			btnCancel.setEnabled(false);
+			btnOk.setEnabled(false);
+			btnAcceptEnrichment.setEnabled(true);
+			btnModifyEnrichment.setEnabled(false);
+			comboCS.setEnabled(true);
+			
 		}
 
 	}

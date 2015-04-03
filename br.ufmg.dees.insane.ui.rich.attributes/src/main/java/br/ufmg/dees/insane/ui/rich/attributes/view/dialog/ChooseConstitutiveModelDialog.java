@@ -91,7 +91,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 	
     /** Initializes the components of the dialog. */
     public void init() {    	
-    	this.setTitle(bundle.getString("dlgAnalysis_msg0"));
+    	this.setTitle(bundle.getString("cmdElemAttributes_msg10"));
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);		
     	container = getContentPane();
@@ -109,7 +109,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     	
     	JPanel compCMTypePanel = new JPanel();
     	compCMTypePanel.setLayout(new BoxLayout(compCMTypePanel, BoxLayout.Y_AXIS));
-    	compCMTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
+    	compCMTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
   		this.setDimensionComponent(compCMTypePanel, dimCompConstModelPanel);
   		
   		compConstModelList = new JList<String>();

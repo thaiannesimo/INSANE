@@ -38,6 +38,7 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -53,19 +54,26 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
- * This class allows the user to create new materials.
- * @author Cordeiro, Debora & Pitangueira, Roque
+ * This class allows the user to create new enrichments.
+ * @author Cordeiro, Debora & Pitangueira, Roque & Lopes, Leandro
  * @since 01/10/2007
- * @version 08/07/2009
+ * @version 25/03/2015
  */
 public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
@@ -76,51 +84,55 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	private JButton btnAdd, btnRemove, btnModify, btnApply;
 
 	private JPanel propertiesPanel;
-	private JPanel propMonPanel;
+	private JPanel panelMonomios;
+	private JLabel label1;
+	private JTextField textMon;
+	private JPanel parametersPanel;
 	private JPanel sectionPanel;
-	private JScrollPane jScrollPane;
 
 	private JList<String> listPanel;
 	private GeneralPanelsTable table;
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
+	private Combinable combinable;
 	private int w;
 	private Container container;
 	private NumberFormat nf;
 	private ResourceBundle bundle;
 	private ArrayList<String> enrichmentList;
-	private ArrayList<String> sectionsList;
 	private int enrIndex;
 	private String[] enrichmentNames;
-	private JComboBox<String> cmbMatMedia;
-	private ArrayList<String> keys = new ArrayList<String>();
+	private JComboBox<String> cmbEnrType;
 	private ArrayList<String> header;
 	private int numMon;
-
-	// Gambiarra
-	private ArrayList<String> gambiarra = new ArrayList<String>();
+	private int dominion;
+	private ArrayList<String> coordsLabel = new ArrayList<String>();
+	private int dimCrackColumn = 73;
+	private int dimPolyColumn = 290;
+	private int dimTrigoColumn = 290;
 
 	/**
 	 * Default constructor.
-	 * @param parent The InternalInterfaceCrossSection
+	 * @param parent The GeneralInternalInterfaceAttributes
 	 */
 	public SettingEnrichmentDialog(InternalInterface parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.combinable = intFrame.getCombinable();
+		this.enrichmentList = combinable.getEnrichmentsKeys();
+		this.dominion = combinable.getAnalysisModel().getDominion();
+		this.coordsLabel.add(" X ");
+		this.coordsLabel.add(" Y ");
+		this.coordsLabel.add(" Z ");		
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.gambiarra.add("E1-Polinomial");
-		this.enrichmentList = new ArrayList<String>();
-		enrichmentList.add(bundle.getString("dlgEnrichment_msg0"));
-		enrichmentList.add(bundle.getString("dlgEnrichment_msg1"));
-		enrichmentList.add(bundle.getString("dlgEnrichment_msg2"));
 		this.w = 500;
+		init();
 		this.setTitle(bundle.getString("dlgEnrichment_msg3"));
 		this.setDimensionComponent(this, new Dimension(w, 355));
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		init();
 	}
 
 	/** Initializes the components of the dialog. */
@@ -131,13 +143,16 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 		this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+		
+		// ......................................................................
+		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getEnrichmentPanel());
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
 	}
 
 	/**
-	 * Return the tab Restraints.
+	 * Return the tab sectionPanel.
 	 * @return sectionPanel
 	 */
 	private JPanel getEnrichmentPanel() {
@@ -152,7 +167,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * @return materialPanel
+	 * @return enrichmentPanel
 	 */
 	private JPanel getEnrichmentListPanel() {
 		Dimension dimMaterialPanel = new Dimension(200, 220);
@@ -169,19 +184,15 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panel1, dimPanelCombo);
 
 		// ComboBox
-		ArrayList<String> idEnrichmentList = new ArrayList<String>();
-		idEnrichmentList.add(bundle.getString("dlgEnrichment_msg0"));
-		idEnrichmentList.add(bundle.getString("dlgEnrichment_msg1"));
-		idEnrichmentList.add(bundle.getString("dlgEnrichment_msg2"));
-
-		cmbMatMedia = new JComboBox<String>();
+		ArrayList<String> idEnrichmentList = EnrichmentType.getInstanciables();
+		
+		cmbEnrType = new JComboBox<String>();
 		for (int i = 0; i < idEnrichmentList.size(); i++) {
-			cmbMatMedia.addItem(idEnrichmentList.get(i));
+			cmbEnrType.addItem(idEnrichmentList.get(i));
 		}
-		cmbMatMedia.setPreferredSize(dimComboBox);
-		cmbMatMedia.setSelectedIndex(0);
+		cmbEnrType.setPreferredSize(dimComboBox);
 
-		panel1.add(cmbMatMedia);
+		panel1.add(cmbEnrType);
 
 		// ----------------------------------------------------------------------
 
@@ -207,8 +218,9 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
 					enrIndex = listPanel.getSelectedIndex();
 
-					ArrayList<String> enrList = gambiarra;
+					ArrayList<String> enrList = enrichmentList;
 					String enr = enrList.get(enrIndex);
+					setEnrichmentTypeToShow(enr);
 					updateEnrPropertiesPanel(enr);
 				}
 			}
@@ -222,6 +234,10 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
 		panel2.add(scrollPanel);
 
+		// ----------------------------------------------------------------------
+		
+		setEnrichmentTypeToShow(enrichmentList.get(listPanel.getSelectedIndex()));
+		
 		// ----------------------------------------------------------------------
 
 		JPanel enrichmentPanel = new JPanel();
@@ -238,99 +254,251 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		propMonPanel = new JPanel();
 		Dimension dimPanelP = new Dimension(290, 220);
-		propMonPanel.setLayout(new BoxLayout(propMonPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(propMonPanel, dimPanelP);
-
-		propertiesPanel = new JPanel();
-		Dimension dimPanelC2 = new Dimension(290, 170);
-		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
-		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.X_AXIS));
-		this.setDimensionComponent(propertiesPanel, dimPanelC2);
-
-		jScrollPane = new JScrollPane();
-		jScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-		jScrollPane.setSize(290, 220);
-		jScrollPane.setPreferredSize(new Dimension(290, 220));
-		jScrollPane.setAutoscrolls(true);
-
-		propertiesPanel.add(jScrollPane);
-
-		header = new ArrayList<String>();
-		header.add("X");
-		header.add("Y");
-		header.add("Z");
-		keys = new ArrayList<String>();
-		keys.add("");
-
-		table = new GeneralPanelsTable(header, keys, GeneralPanelsTable.COMPONENT_JTEXTFIELD, 85);
-
-		jScrollPane.setViewportView(table);
-
-		// if (enrichmentList.isEmpty()) {
-		// intFrame.getCombinable().addMaterial("Material", "LinearElasticIsotropic",
-		// intFrame.getCombinable().getValidMaterialMap("LinearElasticIsotropic"));
-		// }
-
-		JPanel panelMonomios = new JPanel();
 		Dimension dimPanelM = new Dimension(290, 50);
-		panelMonomios.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgEnrichment_msg5")));
+		Dimension dimPanelC2 = new Dimension(290, 170);
+		
+		propertiesPanel = new JPanel();
+		propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
+		this.setDimensionComponent(propertiesPanel, dimPanelP);
+
+		parametersPanel = new JPanel();
+		parametersPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
+		parametersPanel.setLayout(new BoxLayout(parametersPanel, BoxLayout.X_AXIS));
+		this.setDimensionComponent(parametersPanel, dimPanelC2);
+	
+		EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
+
+		if (enrichment instanceof CrackEnrichment) {
+			ArrayList<Double> initialPoint = ((CrackEnrichment) enrichment).getInitialPoint();
+			double lambda = ((CrackEnrichment) enrichment).getLambda();
+			double q = ((CrackEnrichment) enrichment).getQ();
+			double theta0 = ((CrackEnrichment) enrichment).getTheta0();
+		
+			int numRows = 1;
+			int numColumns = dominion + 3;
+			
+			table = new GeneralPanelsTable(parametersPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimCrackColumn, numRows, numColumns);
+			header = new ArrayList<String>();
+			for (int i = 0; i < dominion; i++) {
+				header.add(" CrackTip " + coordsLabel.get(i) + "");
+			}
+			header.add(" Lambda ");
+			header.add(" Q ");
+			header.add(" Theta ");
+			table.setHeader(header);
+			table.setColors(Color.BLACK, Color.GREEN);
+			table.enable();
+			table.setEnabled(false);
+			
+			table.setZero();
+			
+			if (initialPoint.size() == 3) {
+				for (int i = 0; i < dominion; i++) {
+					table.setComponentValue(0, i, initialPoint.get(i));					
+				}
+			} else {
+				for (int i = 0; i < dominion; i++) {
+					table.setComponentValue(0, i, 0.0);					
+				}				
+			}			
+			table.setComponentValue(0, (dominion), lambda);
+			table.setComponentValue(0, (dominion + 1), q);
+			table.setComponentValue(0, (dominion + 2), theta0);
+				
+		} else if (enrichment instanceof GlobalLocalEnrichment) {
+			
+		} else if (enrichment instanceof PolynomialEnrichment) {
+			ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
+			ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
+			ArrayList<Integer> parametersZ = ((PolynomialEnrichment) enrichment).getEnrichmentParametersZ();
+			
+			int numRows;
+			if (parametersX != null) {
+				numRows = parametersX.size();				
+			} else {
+				numRows = 1; 
+			}
+			int numColumns = dominion;			
+		
+			table = new GeneralPanelsTable(parametersPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimPolyColumn, numRows, numColumns);
+			header = new ArrayList<String>();
+			for (int i = 0; i < dominion; i++) {
+				header.add(coordsLabel.get(i));
+			}						
+			table.setHeader(header);
+			table.setColors(Color.BLACK, Color.GREEN);
+			table.enable();
+			table.setEnabled(false);
+			
+			table.setZero();
+			
+			if (parametersX != null) {
+				for (int i = 0; i < parametersX.size(); i++) {
+					table.setComponentValue(i, 0, parametersX.get(i));
+				}				
+			}
+			if (dominion >= 2) {
+				if (parametersY != null) {
+					for (int i = 0; i < parametersY.size(); i++) {
+						table.setComponentValue(i, 1, parametersY.get(i));
+					}				
+				}				
+			}
+			if (dominion == 3) {
+				if (parametersZ != null) {
+					for (int i = 0; i < parametersZ.size(); i++) {
+						table.setComponentValue(i, 2, parametersZ.get(i));
+					}				
+				}				
+			}
+				
+		} else if (enrichment instanceof TrigonometricEnrichment) {
+			ArrayList<Double> associateFrequency = ((TrigonometricEnrichment) enrichment).getAssociateFrequency();
+			
+			int numRows;
+			if (associateFrequency != null) {
+				numRows = associateFrequency.size();				
+			} else {
+				numRows = 1; 
+			}
+			
+			table = new GeneralPanelsTable(parametersPanel, GeneralPanelsTable.COMPONENT_JTEXTFIELD, dimTrigoColumn, numRows, 1);
+			header = new ArrayList<String>();
+			header.add(" Associate Frequency ");						
+			table.setHeader(header);
+			table.setColors(Color.BLACK, Color.GREEN);
+			table.enable();
+			table.setEnabled(false);
+			
+			table.setZero();
+			
+			if (associateFrequency != null) {
+				for (int i = 0; i < associateFrequency.size(); i++) {
+					table.setComponentValue(i, 0, associateFrequency.get(i));
+				}				
+			} else {
+				table.setComponentValue(0, 0, 0.0);					
+			}
+		}
+	
+		panelMonomios = new JPanel();
+		panelMonomios.setBorder(BorderFactory.createTitledBorder("Rows"));
 		this.setDimensionComponent(panelMonomios, dimPanelM);
 		panelMonomios.setLayout(null);
+		panelMonomios.setEnabled(false);
 
-		JLabel label1 = new JLabel(bundle.getString("dlgEnrichment_msg6"));
+		label1 = new JLabel("Number of rows:");
 		label1.setBounds(10, 15, 200, 25);
-		panelMonomios.add(label1);
-
-		JTextField textMon = new JTextField();
+		label1.setEnabled(false);
+		
+		textMon = new JTextField();
 		textMon.setBounds(175, 13, 75, 30);
 		textMon.setForeground(Color.black);
+		textMon.setEnabled(false);
 		textMon.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent evt) {
 				try {
-					// propertiesPanel.removeAll();
 					String s = evt.getActionCommand();
-					numMon = Integer.parseInt(s);
-					keys = new ArrayList<String>(numMon);
-					for (int i = 0; i < numMon; i++) {
-						keys.add("");
-					}
-					header = new ArrayList<String>();
-
-					header.add("X");
-					header.add("Y");
-					header.add("Z");
-
-					jScrollPane.remove(table);
-					// propertiesPanel.remove(table.getjScrollPane());
-					// table.getjScrollPane().removeAll();
-					table = new GeneralPanelsTable(header, keys, GeneralPanelsTable.COMPONENT_JTEXTFIELD, 85);
-
-					jScrollPane.setViewportView(table);
-
-					jScrollPane.repaint();
-					jScrollPane.updateUI();
+					numMon = Integer.parseInt(s);				
+					
+					EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
+					
+					if (enrichment instanceof PolynomialEnrichment) {						
+						ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
+						ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
+						ArrayList<Integer> parametersZ = ((PolynomialEnrichment) enrichment).getEnrichmentParametersZ();
+						
+						header = new ArrayList<String>();
+						for (int i = 0; i < dominion; i++) {
+							header.add(coordsLabel.get(i));
+						}
+						
+						int numColumns = dominion;
+						
+						table.updateTable(dimPolyColumn, numMon, numColumns, header);
+						
+						table.setZero();
+						
+						if (parametersX != null) {
+							for (int i = 0; i < numMon; i++) {
+								if (i < parametersX.size()) {
+									table.setComponentValue(i, 0, parametersX.get(i));								
+								}
+							}						
+						}
+						if (dominion >= 2) {
+							if (parametersY != null) {
+								for (int i = 0; i < numMon; i++) {
+									if (i < parametersY.size()) {									
+										table.setComponentValue(i, 1, parametersY.get(i));								
+									}
+								}					
+							}							
+						}
+						if (dominion == 3) {
+							if (parametersZ != null) {
+								for (int i = 0; i < numMon; i++) {
+									if (i < parametersZ.size()) {	
+										table.setComponentValue(i, 2, parametersZ.get(i));							
+									}
+								}						
+							}							
+						}
+						
+						table.repaint();
+						
+					} else if (enrichment instanceof TrigonometricEnrichment) {
+						ArrayList<Double> associateFrequency = ((TrigonometricEnrichment) enrichment).getAssociateFrequency();
+						
+						header = new ArrayList<String>();
+						header.add(" Associate Frequency ");
+						
+						table.updateTable(dimTrigoColumn, numMon, 1, header);
+						
+						table.setZero();
+						
+						if (associateFrequency != null) {
+							for (int i = 0; i < numMon; i++) {
+								if (i < associateFrequency.size()) {
+									table.setComponentValue(i, 0, associateFrequency.get(i));									
+								}
+							}				
+						} else {
+							for (int i = 0; i < numMon; i++) {
+								table.setComponentValue(i, 0, 0.0);							
+							}		
+						}
+						
+						table.repaint();
+					}		
 				} catch (Exception e) {
-					JOptionPane.showMessageDialog(propMonPanel, bundle.getString("dlgEnrichment_msg7"));
+					JOptionPane.showMessageDialog(propertiesPanel, bundle.getString("dlgEnrichment_msg7"));
 				}
 			}
-
 		});
-		panelMonomios.add(textMon);
+		
+		if (enrichment instanceof PolynomialEnrichment) {
+			if (((PolynomialEnrichment) enrichment).getEnrichmentParametersX() != null && ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size() > 1) {
+				textMon.setText("" + ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size());				
+			} else {
+				textMon.setText("" + 1);
+			}
+		} else if (enrichment instanceof TrigonometricEnrichment) {
+			if (((TrigonometricEnrichment) enrichment).getAssociateFrequency() != null && ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size() > 1) {
+				textMon.setText("" + ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size());				
+			} else {
+				textMon.setText("" + 1);
+			}			
+		}
+		
+		panelMonomios.add(label1);
+		panelMonomios.add(textMon);	
 
-		propMonPanel.add(panelMonomios);
-		propMonPanel.add(propertiesPanel);
+		propertiesPanel.add(panelMonomios);
+		propertiesPanel.add(parametersPanel);
 
-		// HashMap<String, Double> matValues = combinable.getMaterialValues(enrichmentList.get(0));
-		// Iterator<String> itr = matValues.keySet().iterator();
-		// while (itr.hasNext()) {
-		// String st = itr.next();
-		// keys.add(st);
-		// }
-
-		return propMonPanel;
+		return propertiesPanel;
 	}
 
 	/**
@@ -378,12 +546,8 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 
 		btnClose = new JButton(bundle.getString("btnClose"));
 		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent evt) {
-				dispose();
-
-			}
-		});
+		btnClose.addActionListener(this);
+		getRootPane().setDefaultButton(btnClose);
 
 		JPanel panelButtons2 = new JPanel();
 		this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
@@ -397,19 +561,20 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Updates the material names.
-	 * @return materialNames
+	 * Updates the enrichment names.
+	 * @return enrichmentNames
 	 */
 	private String[] updatesEnrichmentNames() {
-		// materialsList = combinable.getMaterialsKeys();
-		int nEnrch = gambiarra.size();
+		enrichmentList = combinable.getEnrichmentsKeys();
+		
+		int nEnrch = enrichmentList.size();
 		enrichmentNames = new String[nEnrch];
 
 		for (int i = 0; i < nEnrch; i++) {
-			enrichmentNames[i] = gambiarra.get(i);
+			enrichmentNames[i] = enrichmentList.get(i);
 		}
+		
 		return enrichmentNames;
-
 	}
 
 	/**
@@ -417,117 +582,227 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	 * @param enr The MeshMaterial
 	 */
 	private void updateEnrPropertiesPanel(String enr) {
+		EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
+		
+		if (enrichment instanceof CrackEnrichment) {
+			ArrayList<Double> initialPoint = ((CrackEnrichment) enrichment).getInitialPoint();
+			double lambda = ((CrackEnrichment) enrichment).getLambda();
+			double q = ((CrackEnrichment) enrichment).getQ();
+			double theta0 = ((CrackEnrichment) enrichment).getTheta0();
+		
+			int numRows = 1;
+			int numColumns = dominion + 3;
+			
+			header = new ArrayList<String>();
+			for (int i = 0; i < dominion; i++) {
+				header.add(" CrackTip " + coordsLabel.get(i) + "");
+			}
+			header.add(" Lambda ");
+			header.add(" Q ");
+			header.add(" Theta ");
+				
+			table.updateTable(dimCrackColumn, numRows, numColumns, header);
+			
+			table.setZero();
+			
+			if (initialPoint.size() == 3) {
+				for (int i = 0; i < dominion; i++) {
+					table.setComponentValue(0, i, initialPoint.get(i));
+				}
+			} else {
+				for (int i = 0; i < dominion; i++) {
+					table.setComponentValue(0, i, 0.0);					
+				}
+			}			
+			table.setComponentValue(0, (dominion), lambda);
+			table.setComponentValue(0, (dominion + 1), q);
+			table.setComponentValue(0, (dominion + 2), theta0);
+			
+			textMon.setText("");
+			
+		} else if (enrichment instanceof GlobalLocalEnrichment) {
+			
+		} else if (enrichment instanceof PolynomialEnrichment) {
+			ArrayList<Integer> parametersX = ((PolynomialEnrichment) enrichment).getEnrichmentParametersX();
+			ArrayList<Integer> parametersY = ((PolynomialEnrichment) enrichment).getEnrichmentParametersY();
+			ArrayList<Integer> parametersZ = ((PolynomialEnrichment) enrichment).getEnrichmentParametersZ();
+			
+			int numRows;
+			if (parametersX != null) {
+				numRows = parametersX.size();				
+			} else {
+				numRows = 1; 
+			}
+			int numColumns = dominion; 
+			
+			header = new ArrayList<String>();
+			for (int i = 0; i < dominion; i++) {
+				header.add(coordsLabel.get(i));
+			}
+			
+			table.updateTable(dimPolyColumn, numRows, numColumns, header);
+			
+			table.setZero();
+			
+			if (parametersX != null) {
+				for (int i = 0; i < parametersX.size(); i++) {
+					table.setComponentValue(i, 0, parametersX.get(i));
+				}						
+			}
+			if (dominion >= 2) {
+				if (parametersY != null) {
+					for (int i = 0; i < parametersY.size(); i++) {
+						table.setComponentValue(i, 1, parametersY.get(i));
+					}					
+				}				
+			}
+			if (dominion == 3) {
+				if (parametersZ != null) {
+					for (int i = 0; i < parametersZ.size(); i++) {
+						table.setComponentValue(i, 2, parametersZ.get(i));
+					}						
+				}				
+			}
+			
+			if (numRows > 1) {
+				textMon.setText("" + numRows);				
+			} else {
+				textMon.setText("" + 1);
+			}
 
-		// HashMap<String, Double> matValues = combinable.getMaterialValues(enr);
-		//
-		// if (matValues != null) {
-		// ArrayList<String> keys = new ArrayList<String>();
-		//
-		// Iterator<String> itr = matValues.keySet().iterator();
-		// while (itr.hasNext()) {
-		// String st = itr.next();
-		// keys.add(st);
-		// }
-		// Collections.sort(keys);
-		//
-		//
-		// for (int i = 0; i < keys.size(); i++) {
-		// table.setComponentValue(i, matValues.get(keys.get(i)));
-		// }
-		//
-		// table.setEnabled(false);
-		// table.setForeground(new Color(0, 255, 0));
-		// table.setBackground(new Color(0, 0, 0));
-		//
-		// table.repaint();
-		// }
-	}
+		} else if (enrichment instanceof TrigonometricEnrichment) {
+			ArrayList<Double> associateFrequency = ((TrigonometricEnrichment) enrichment).getAssociateFrequency();
+			
+			int numRows;
+			if (associateFrequency != null) {
+				numRows = associateFrequency.size();				
+			} else {
+				numRows = 1; 
+			}
+			
+			header = new ArrayList<String>();
+			header.add(" Associate Frequency ");	
+						
+			table.updateTable(dimTrigoColumn, numRows, 1, header);
+			
+			table.setZero();
+					
+			if (associateFrequency != null) {
+				for (int i = 0; i < associateFrequency.size(); i++) {
+					table.setComponentValue(i, 0, associateFrequency.get(i));
+				}				
+			} else {
+				table.setComponentValue(0, 0, 0.0);					
+			}
+			
+			if (numRows > 1) {
+				textMon.setText("" + numRows);				
+			} else {
+				textMon.setText("" + 1);	
+			}
 
-	/**
-	 * Adds a new material.
-	 */
-	private void addEnriquecimento() {
-		String currentEnrMedia = (String) (cmbMatMedia.getSelectedItem());
-		EnrichmentNameDialog dlg = new EnrichmentNameDialog(frame, this, this.enrichmentNames, currentEnrMedia);
-
-		if (dlg.getOptionButton() == 0) {
-			String newName = dlg.getName();
-
-			// combinable.addMaterial(newName, currentMatMedia,
-			// combinable.getValidMaterialMap(currentMatMedia));
-
-			gambiarra.add(newName);
-
-			listPanel.setListData(this.updatesEnrichmentNames());
-			listPanel.repaint();
-			listPanel.setSelectedValue(newName, true);
-			enrIndex = listPanel.getSelectedIndex();
-
-			table.setEnabled(true);
-			table.setForeground(new Color(0, 0, 0));
-			table.setBackground(Color.WHITE);
-
-			btnApply.setEnabled(true);
-			btnAdd.setEnabled(false);
-			btnRemove.setEnabled(false);
-			btnModify.setEnabled(false);
 		}
-
+		
+		table.setEnabled(false);
+		table.setForeground(new Color(0, 255, 0));
+		table.setBackground(new Color(0, 0, 0));
+		
+		table.repaint();
 	}
 
 	/**
-	 * Removes a material from the list, as long as it's not used.
+	 * Adds a new enrichment.
+	 */
+	private void addEnrichment() {
+		String currentEnrType = (String) (cmbEnrType.getSelectedItem());
+		
+		if (!(EnrichmentType.createInstance(currentEnrType) instanceof GlobalLocalEnrichment) && !(EnrichmentType.createInstance(currentEnrType) instanceof TrigonometricEnrichment)) {
+			EnrichmentNameDialog dlg = new EnrichmentNameDialog(frame, this, this.enrichmentNames, currentEnrType);
+
+			if (dlg.getOptionButton() == 0) {
+				
+				String newName = dlg.getName();
+
+				combinable.addEnrichment(newName, currentEnrType);
+
+				listPanel.setListData(this.updatesEnrichmentNames());	
+				listPanel.repaint();
+				listPanel.setSelectedValue(newName, true);
+				enrIndex = listPanel.getSelectedIndex();
+				
+				table.setEnabled(true);
+				table.setForeground(new Color(0, 0, 0));
+				table.setBackground(Color.WHITE);
+
+				btnApply.setEnabled(true);
+				btnAdd.setEnabled(false);
+				btnRemove.setEnabled(false);
+				btnModify.setEnabled(false);
+				cmbEnrType.setEnabled(false);
+				listPanel.setEnabled(false);
+				
+				if (cmbEnrType.getSelectedItem().equals("PolynomialEnrichment") || cmbEnrType.getSelectedItem().equals("TrigonometricEnrichment")) {
+					panelMonomios.setEnabled(true);
+					label1.setEnabled(true);
+					textMon.setEnabled(true);
+				}		
+			}			
+		} else {
+			JOptionPane.showMessageDialog(propertiesPanel, "In development!");
+		}
+	}
+
+	/**
+	 * Removes a enrichment from the list, as long as it's not used.
 	 */
 	@SuppressWarnings("deprecation")
-	private void removeMaterial() {
+	private void removeEnrichment() {
+		LinkedList<Vertex> verticesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getVerticesList();
+		
 		if (listPanel.getSelectedValues().length != 0) {
-			String matName = gambiarra.get(enrIndex);
-
+			String enrName = enrichmentList.get(enrIndex);
 			int value;
-			value = JOptionPane.showConfirmDialog(this, "" + matName, "", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			value = JOptionPane.showConfirmDialog(this, "Remove the enrichment: " + enrName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
 			if (value == JOptionPane.YES_OPTION) {
-				int total = 0;
+				int total = 0;				
+				if (!verticesList.isEmpty()) {
+					for (int i = 0; i < verticesList.size(); i++) {
+						if (verticesList.get(i).getValues().containsKey("ENRICHMENT_TYPE")) {
+							if (((EnrichmentType) verticesList.get(i).getValues().get("ENRICHMENT_TYPE")).getLabel().equals(enrichmentList.get(enrIndex))) {
+								total++;
+								i = verticesList.size();
+							}							
+						}
+					}
 
-				if ((!sectionsList.isEmpty())) {
-
-					// for (int i = 0; i < combinable.getUsedMaterialsList().size(); i++) {
-					// if (combinable.getUsedMaterialsList().get(i).equals(gambiarra.get(enrIndex)))
-					// {
-					// total++;
-					// i = sectionsList.size();
-					// }
-					// }
-
-					if ((total != 0) || (gambiarra.size() == 1.0)) {
-						String msg = "";
+					if ((total != 0) || (enrichmentList.size() == 1.0)) {
+						String msg = "This enrichment is being used, can not be removed!";
 						frame.getStatusBar().addText(msg);
-						JOptionPane.showMessageDialog(this, msg, "", JOptionPane.WARNING_MESSAGE);
+						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
-						// combinable.removeMaterial(gambiarra.get(enrIndex));
-						// enrichmentList = combinable.getMaterialsKeys();
+						combinable.removeEnrichment(enrichmentList.get(enrIndex));
+						enrichmentList = combinable.getEnrichmentsKeys();
 						listPanel.setListData(this.updatesEnrichmentNames());
 						listPanel.repaint();
 						listPanel.setSelectedIndex(0);
 					}
 				} else {
-					// combinable.removeMaterial(gambiarra.get(enrIndex));
-					// enrichmentList = combinable.getMaterialsKeys();
+					combinable.removeEnrichment(enrichmentList.get(enrIndex));
+					enrichmentList = combinable.getEnrichmentsKeys();
 					listPanel.setListData(this.updatesEnrichmentNames());
 					listPanel.repaint();
-					listPanel.setSelectedIndex(0);
+					listPanel.setSelectedIndex(0);					
 				}
-
 			}
 		}
-
 	}
 
 	/**
-	 * Modifies a cross section from a FEM Model.
+	 * Modifies a enrichment.
 	 */
 	@SuppressWarnings("deprecation")
-	private void modifyMaterial() {
+	private void modifyEnrichment() {
 		if (listPanel.getSelectedValues().length != 0) {
 			enrIndex = listPanel.getSelectedIndex();
 
@@ -538,8 +813,15 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
+			cmbEnrType.setEnabled(false);
+			listPanel.setEnabled(false);
+			
+			if (cmbEnrType.getSelectedItem().equals("PolynomialEnrichment") || cmbEnrType.getSelectedItem().equals("TrigonometricEnrichment")) {
+				panelMonomios.setEnabled(true);
+				label1.setEnabled(true);
+				textMon.setEnabled(true);
+			}	
 		}
-
 	}
 
 	/**
@@ -558,32 +840,104 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnApply) {
-			table.setEnabled(false);
+			try {
+				EnrichmentType enrichment = combinable.getEnrichmentMap().get(enrichmentList.get(enrIndex));
+				
+				if (enrichment instanceof CrackEnrichment) {
+					ArrayList<Double> initialPoint = new ArrayList<Double>();
+					double lambda;
+					double q;
+					double theta0;
+					
+					for (int i = 0; i < dominion; i++) {
+						initialPoint.add((Double) table.getComponentValue(0, i));
+					}
+					for (int i = 0; i < (3 - dominion); i++) {
+						initialPoint.add(0.0);
+					}				
+					lambda = (Double) table.getComponentValue(0, (dominion));
+					q = (Double) table.getComponentValue(0, (dominion + 1));
+					theta0 = (Double) table.getComponentValue(0, (dominion + 2));
+					
+					((CrackEnrichment) enrichment).setInitialPoint(initialPoint);
+					((CrackEnrichment) enrichment).setLambda(lambda);
+					((CrackEnrichment) enrichment).setQ(q);
+					((CrackEnrichment) enrichment).setTheta0(theta0);
+					
+				} else if (enrichment instanceof GlobalLocalEnrichment) {
+					
+				} else if (enrichment instanceof PolynomialEnrichment) {
+					ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+					ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+					ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();	
+					
+					for (int i = 0; i < table.getNumRows(); i++) {
+						enrichmentParametersX.add((Integer) table.getComponentIntegerValue(i, 0));
+						if (dominion >= 2) {
+							enrichmentParametersY.add((Integer) table.getComponentIntegerValue(i, 1));							
+						} else {
+							enrichmentParametersY.add(0);
+						}
+						if (dominion == 3) {
+							enrichmentParametersZ.add((Integer) table.getComponentIntegerValue(i, 2));							
+						} else {
+							enrichmentParametersZ.add(0);
+						}
+					}
+					
+					((PolynomialEnrichment) enrichment).setEnrichmentParameters(enrichmentParametersX, enrichmentParametersY, enrichmentParametersZ);
+						
+				} else if (enrichment instanceof TrigonometricEnrichment) {
+					ArrayList<Double> associateFrequency = new ArrayList<Double>();
+					
+					for (int i = 0; i < table.getNumRows(); i++) {
+						associateFrequency.add((Double) table.getComponentValue(i, 0));
+					}
+					
+					((TrigonometricEnrichment) enrichment).setAssossiateFrequency(associateFrequency);
+				}
+			
+				table.setEnabled(false);
 
-			btnApply.setEnabled(false);
-			btnAdd.setEnabled(true);
-			btnRemove.setEnabled(true);
-			btnModify.setEnabled(true);
-
-			this.setVisible(true);
+				btnApply.setEnabled(false);
+				btnAdd.setEnabled(true);
+				btnRemove.setEnabled(true);
+				btnModify.setEnabled(true);
+				cmbEnrType.setEnabled(true);
+				listPanel.setEnabled(true);
+				panelMonomios.setEnabled(false);
+				label1.setEnabled(false);
+				textMon.setEnabled(false);
+				
+			} catch (Exception f) {
+				JOptionPane.showMessageDialog(propertiesPanel, bundle.getString("dlgEnrichment_msg7"));
+			}
+			
 		} else if (e.getSource() == btnAdd) {
-			this.addEnriquecimento();
+			this.addEnrichment();
+			
 		} else if (e.getSource() == btnRemove) {
-			this.removeMaterial();
+			this.removeEnrichment();
+			
 		} else if (e.getSource() == btnModify) {
-			this.modifyMaterial();
+			this.modifyEnrichment();
+			
 		} else {
 			this.setVisible(false);
 			this.dispose();
 		}
 	}
-
-	// public static void main(String[] args) {
-	//
-	// InternalInterface intInt = new InternalInterface();
-	// SettingEnrichmentDialog dlg = new SettingEnrichmentDialog(intInt);
-	// dlg.setVisible(true);
-	//
-	// }
-
+	
+	/** 
+	 * Sets an enrichment type to show. 
+	 * @param enr The enrichment
+	 */			
+	private void setEnrichmentTypeToShow(String enr) {
+		for (int i = 0; i < cmbEnrType.getItemCount(); i++) {
+			if (cmbEnrType.getItemAt(i).equals(EnrichmentType.getNameOfInstance(combinable.getEnrichmentMap().get(enr)))) {
+				cmbEnrType.setSelectedIndex(i);
+				i = cmbEnrType.getItemCount();
+			}
+		}
+	}
 }

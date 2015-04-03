@@ -35,10 +35,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 
 /**
@@ -65,20 +62,14 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 			in =  new InternalInterfaceFramedStaticLinearMesh();
 		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
-		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
-		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
-			in =  new InternalInterfacePlaneMesh();
+		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
+			in =  new InternalInterfaceUnidimensionalMesh();
+		} else if (combinable instanceof PlaneStaticAnalysis) {
+			in = new InternalInterfacePlaneMesh();
 		} else if (combinable instanceof PlateStaticLinearAnalysis) {
 			in =  new InternalInterfacePlaneMesh();			
-		} else if (combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking) {
-			in = new InternalInterfacePlaneMesh();
-		} else if (combinable instanceof PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage) {
-			in = new InternalInterfacePlaneMesh();
-		} else if (combinable instanceof PlaneStaticPhysicallyNonLinearAnalysis) {
-			in = new InternalInterfacePlaneMesh();
 		}
 		
 		return in;

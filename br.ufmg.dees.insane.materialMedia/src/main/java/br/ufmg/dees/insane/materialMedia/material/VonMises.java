@@ -393,8 +393,8 @@ public class VonMises extends ElastoPlasticMaterial {
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof VonMisesConstModel) {
 			return true;
-		} else  if (a instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises || ((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening)  {
+		} else if (a instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises || ((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening) {
 				return true;				
 			}
 		}

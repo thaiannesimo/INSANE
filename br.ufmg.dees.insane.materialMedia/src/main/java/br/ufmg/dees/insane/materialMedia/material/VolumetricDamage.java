@@ -61,10 +61,34 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public VolumetricDamage() {
-		this.setLabel("BidissipativeMaterial");
+		this.setLabel("VolumetricDamage");
 		this.setMaterialValues(new HashMap<String, Double>(18, 1));
 	}
 
+	/**
+	 * Constructs a Volumetric Damage Material and sets its keys.
+	 * @param e0 e0
+	 * @param ni ni
+	 * @param a1 a1
+	 * @param p1 p1
+	 * @param a a
+	 * @param p p
+	 * @param b b
+	 * @param q q  
+	 */
+	public VolumetricDamage(double e0, double ni, double a1, double p1, double a, double p, double b, double q) {
+		this.setLabel("VolumetricDamage");
+		this.setMaterialValues(new HashMap<String, Double>(18, 1));
+		this.setMaterialValues(Material.ELASTICITY, e0);		
+		this.setMaterialValues(Material.POISSON, ni);		
+		this.setMaterialValues(MicroplaneMaterial.A1, a1);
+		this.setMaterialValues(MicroplaneMaterial.P1, p1);		
+		this.setMaterialValues(MicroplaneMaterial.A, a);		
+		this.setMaterialValues(MicroplaneMaterial.P, p);
+		this.setMaterialValues(MicroplaneMaterial.B, b);
+		this.setMaterialValues(MicroplaneMaterial.Q, q);				
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -189,7 +213,7 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 	}
 
 	@Override
-	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {		
 		return false;
 	}
 

@@ -337,6 +337,7 @@ public class Vertex implements Serializable {
 	 * polygonal this method must be reviewed. 
 	 * By Breno Faria.
 	 * @param polygonal The sequenced closed polygonal.
+	 * @param tol tolerance
 	 * @return true if the vertex is inside the polygonal.  False otherwise.
 	 */
 	public boolean isInsidePoints(List<Vertex> polygonal, double tol) {
@@ -404,5 +405,24 @@ public class Vertex implements Serializable {
 		}
 
 		return isTheSame;
+	}
+	
+	/** The method receives a vertex and calculates the distance between
+	 * this vertex and the vertex object that calls this method.
+	 * @param vertex The vertex with respect to which the distance is calculated
+	 * @return dist The calculated distance
+	 */
+	
+	public double distanceTo(Vertex vertex) {
+		
+		IPoint3d p1 = this.getCoords();
+		IPoint3d p2 = vertex.getCoords();
+		
+		double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
+		double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
+		double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
+		double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
+		
+		return dist;	
 	}
 }

@@ -50,9 +50,15 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
@@ -385,7 +391,16 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 				combinable.setSolutionMap(map);
 
 				FemModel femModel = intFrame.getFemModel();
-				femAssembler = new FemAssembler();
+				
+				if (femModel instanceof XFemModel) {
+					femAssembler = new XFemAssembler();
+				} else if (femModel instanceof NonLocalFemModel) {
+					femAssembler = new NonLocalFemAssembler();
+				} else if (femModel instanceof GFemModel) {
+					femAssembler = new GFemAssembler();
+				} else {
+					femAssembler = new FemAssembler();
+				}
 				femAssembler.setModel(femModel);
 
 				solution = intFrame.getCombinable().getSolution();

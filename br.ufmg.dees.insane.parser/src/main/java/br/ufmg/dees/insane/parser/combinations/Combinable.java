@@ -33,12 +33,14 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -66,7 +68,8 @@ public abstract class Combinable implements Serializable {
 
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
-	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
+	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;	
+	private HashMap<String, EnrichmentType> enrichmentMap;
 
 	private HashMap<String, Object> solutionMap;
 
@@ -171,7 +174,7 @@ public abstract class Combinable implements Serializable {
 				i = materialList.size();
 			}
 		}
-		if (this instanceof FramedStaticLinearAnalysis || this instanceof PlaneStaticLinearAnalysis || this instanceof PlateStaticLinearAnalysis) {
+		if (this instanceof FramedStaticLinearAnalysis || (this instanceof PlaneStaticAnalysis && this.getConstitutiveModel() instanceof LinearElasticConstModel) || this instanceof PlateStaticLinearAnalysis) {
 			return mat.getMaterialValues(analysisModel);			
 		} else {
 			return mat.getMaterialValues();			
@@ -186,7 +189,7 @@ public abstract class Combinable implements Serializable {
 	 * @return the usedMaterialslist
 	 */
 	public abstract ArrayList<String> getUsedMaterialsList();
-
+	
 	/**
 	 * Allows the material creation.
 	 * @param label the material's label.
@@ -237,6 +240,25 @@ public abstract class Combinable implements Serializable {
 	 */
 	public abstract Object getValidDegenerationMap(String s);
 
+	/**
+	 * Allows the enrichment creation.
+	 * @param label the enrichment's label.
+	 * @param instance the enrichment's instance.
+	 */
+	public void addEnrichment(String label, String instance) {
+		EnrichmentType enr = EnrichmentType.createInstance(instance);
+		enr.setLabel(label);
+		this.enrichmentMap.put(label, enr);
+	}
+	
+	/**
+	 * The method removes the enrichment of the enrichments map.
+	 * @param s the label of the enrichment
+	 */
+	public void removeEnrichment(String s) {
+		enrichmentMap.remove(s);
+	}
+	
 	/**
 	 * A method to get an array of the DOF labels of the analysis model.
 	 * @return an array of the DOF labels of the analysis model
@@ -344,22 +366,16 @@ public abstract class Combinable implements Serializable {
 	public static Combinable getInstance(String s) {
 		if (s.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis();
-		} else if (s.equals("Plane Static Linear Analysis")) {
-			return new PlaneStaticLinearAnalysis();		
-		} else if (s.equals("Plate Static Linear Analysis")) {
-			return new PlateStaticLinearAnalysis();		
 		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
-		} else if (s.equals("Plane Static Physically Non-Linear Analysis by Smeared Cracking")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking();
-		} else if (s.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage();
-		} else if (s.equals("Plane Static Physically Non-Linear Analysis")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysis();
 		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis();
 		} else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
 			return new FramedDynamicLinearModalAnalysis();
+		} else if (s.equals("Plane Static Analysis")) {
+			return new PlaneStaticAnalysis();
+		} else if (s.equals("Plate Static Linear Analysis")) {
+			return new PlateStaticLinearAnalysis();		
 		}
 		return null;
 	}
@@ -373,22 +389,16 @@ public abstract class Combinable implements Serializable {
 	public static Combinable getInstance(String combinableLabel, String analysisModelLabel) {
 		if (combinableLabel.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis(analysisModelLabel);
-		} else if (combinableLabel.equals("Plane Static Linear Analysis")) {
-			return new PlaneStaticLinearAnalysis(analysisModelLabel);		
-		} else if (combinableLabel.equals("Plate Static Linear Analysis")) {
-			return new PlateStaticLinearAnalysis(analysisModelLabel);		
 		} else if (combinableLabel.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis(analysisModelLabel);
-		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis by Smeared Cracking")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysisBySmearedCracking(analysisModelLabel);
-		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis by Isotropic Damage")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysisByIsotropicDamage(analysisModelLabel);
-		} else if (combinableLabel.equals("Plane Static Physically Non-Linear Analysis")) {
-			return new PlaneStaticPhysicallyNonLinearAnalysis(analysisModelLabel);
-		} else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
+		}  else if (combinableLabel.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis(analysisModelLabel);
 		} else if (combinableLabel.equals("Framed Dynamic Linear Modal Analysis")) {
 			return new FramedDynamicLinearModalAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Plane Static Analysis")) {
+			return new PlaneStaticAnalysis(analysisModelLabel);
+		} else if (combinableLabel.equals("Plate Static Linear Analysis")) {
+			return new PlateStaticLinearAnalysis(analysisModelLabel);		
 		}
 		return null;
 	}
@@ -404,8 +414,6 @@ public abstract class Combinable implements Serializable {
 		s.add("Framed Dynamic Linear Modal Analysis");
 		s.add("Framed Dynamic Linear Time History Analysis by Modal Superposition");
 		s.add("Framed Dynamic Non-Linear Analysis");
-		// s.add("Plane Static Linear Analysis");
-		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}
 
@@ -414,12 +422,8 @@ public abstract class Combinable implements Serializable {
 	 */
 	public static ArrayList<String> getInstanciablesPlane() {
 		ArrayList<String> s = new ArrayList<String>();
-		s.add("Plane Static Linear Analysis");
-		s.add("Plate Static Linear Analysis");	
-		// s.add("Plane Static Physically Non-Linear Analysis by Smeared Cracking");
-		// s.add("Plane Static Physically Non-Linear Analysis by Isotropic Damage");
-		s.add("Plane Static Physically Non-Linear Analysis");		
-		// s.add("Plane Non-Linear Analysis");
+		s.add("Plane Static Analysis");
+		s.add("Plate Static Linear Analysis");		
 		return s;
 	}
 	
@@ -438,7 +442,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * @return the materialsMap
+	 * @return the materialsMapKeys
 	 */
 	public ArrayList<String> getMaterialsKeys() {
 		ArrayList<String> list = new ArrayList<String>();
@@ -448,7 +452,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * @return the degenerationsMaps
+	 * @return the degenerationsMap
 	 */
 	public HashMap<String, Degeneration> getDegenerationsMap() {
 		return degenerationsMap;
@@ -462,7 +466,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * @return the materialsMap
+	 * @return the degenerationsMapKey
 	 */
 	public ArrayList<String> getDegenerationsKeys() {
 		ArrayList<String> list = new ArrayList<String>();
@@ -471,6 +475,30 @@ public abstract class Combinable implements Serializable {
 		return list;
 	}
 
+	/**
+	 * @return the enrichmentMap
+	 */
+	public HashMap<String, EnrichmentType> getEnrichmentMap() {
+		return enrichmentMap;
+	}
+
+	/**
+	 * @param enrichmentMap the enrichmentMap to set
+	 */
+	public void setEnrichmentMap(HashMap<String, EnrichmentType> enrichmentMap) {
+		this.enrichmentMap = enrichmentMap;
+	}
+
+	/**
+	 * @return the EnrichmentMapKey
+	 */
+	public ArrayList<String> getEnrichmentsKeys() {
+		ArrayList<String> list = new ArrayList<String>();
+		list.addAll(enrichmentMap.keySet());
+
+		return list;
+	}	
+	
 	/**
 	 * Returns the label of the given material.
 	 * @param obj the object

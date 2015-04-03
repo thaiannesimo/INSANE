@@ -35,13 +35,20 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBiDissipativeMo
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -166,12 +173,12 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 			return true;
 		}
 		if (a instanceof UCMMultipleLoadingFunction) {
-			if (!(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCAxisymmetricFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCAxisymmetricFilter)) {
+			if (!(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCAxisymmetricFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStressFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStrainFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCAxisymmetricFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMThemodynamicalForceDamageModelFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMBiDissipativeDamageModelFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMVolumetricDamageModelFilter) && !(((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFICMVolumetricDeviatoricDamageModelFilter)) {
 				return true;				
 			}
 		}
 		if (a instanceof UCMSingleLoadingFunction) {
-			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)) {
+			if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine) && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
 				return true;			
 			}
 		}

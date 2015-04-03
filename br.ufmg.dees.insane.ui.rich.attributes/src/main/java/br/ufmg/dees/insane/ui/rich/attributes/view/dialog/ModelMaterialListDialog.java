@@ -61,14 +61,16 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
 /**
  * This class allows the user to create new materials.
- * @author Cordeiro, Debora & Pitangueira, Roque
+ * @author Cordeiro, Debora & Pitangueira, Roque & Lopes, Leandro
  * @since 01/10/2007
- * @version 08/07/2009
+ * @version 01/04/2015
  */
 public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
@@ -81,8 +83,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private JPanel propertiesPanel;
 
 	private JList<String> listPanel;
-	private TwoPanelsTable table;
-	private TwoPanelsTable table1;
+	private TwoPanelsTable tableMaterial;
+	private TwoPanelsTable tableDamageLaw;
+	private TwoPanelsTable tableTensionLaw;
+	private TwoPanelsTable tableCompressionLaw;
+	private TwoPanelsTable tableDeviatoricLaw;
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
 	private Combinable combinable;
@@ -97,6 +102,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private String[] materialNames;
 	private JComboBox<String> cmbMatMedia;
 	private JComboBox<String> cmbDamageLaw;
+	private JComboBox<String> cmbTensionLaw;	
+	private JComboBox<String> cmbCompressionLaw;	
+	private JComboBox<String> cmbDeviatoricLaw;	
 	
 	/**
 	 * Default constructor.
@@ -114,8 +122,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		columnName[0] = bundle.getString("dlgMaterial_msg5");
 		columnName[1] = bundle.getString("dlgMaterial_msg6");
 		init();
-		this.setTitle(bundle.getString("dlgMaterial_msg0"));
-		this.setDimensionComponent(this, new Dimension(w, 455));
+		this.setTitle(bundle.getString("dlgMaterial_msg0"));	
+		if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+			this.setDimensionComponent(this, new Dimension(w, 455));			
+		} else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
+			this.setDimensionComponent(this, new Dimension(w, 550));			
+		} else {
+			this.setDimensionComponent(this, new Dimension(w, 710));			
+		}	
 		this.setLocationRelativeTo(frame);
 		this.setResizable(false);
 		this.setModal(true);
@@ -143,7 +157,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
-		this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
+		if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+			this.setDimensionComponent(sectionPanel, new Dimension(w, 320));			
+		} else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
+			this.setDimensionComponent(sectionPanel, new Dimension(w, 415));			
+		} else {
+			this.setDimensionComponent(sectionPanel, new Dimension(w, 575));			
+		}	
 		sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
 		sectionPanel.add(getMaterialListPanel());
 		sectionPanel.add(getPropertiesPanel());
@@ -155,12 +175,25 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return materialPanel
 	 */
 	private JPanel getMaterialListPanel() {
-		Dimension dimMaterialPanel = new Dimension(200, 320);
 		Dimension dimPanelCombo = new Dimension(200, 60);
 		Dimension dimComboBox = new Dimension(180, 25);
-		Dimension dimPanelList = new Dimension(200, 260);
-		Dimension dimScrollPanel = new Dimension(180, 225);
-
+		Dimension dimMaterialPanel;
+		Dimension dimPanelList;
+		Dimension dimScrollPanel;
+		if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+			dimMaterialPanel = new Dimension(200, 320);
+			dimPanelList = new Dimension(200, 260);
+			dimScrollPanel = new Dimension(180, 225);		
+		} else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
+			dimMaterialPanel = new Dimension(200, 415);
+			dimPanelList = new Dimension(200, 355);
+			dimScrollPanel = new Dimension(180, 320);			
+		} else {
+			dimMaterialPanel = new Dimension(200, 575);
+			dimPanelList = new Dimension(200, 515);
+			dimScrollPanel = new Dimension(180, 480);			
+		}
+			
 		// ---------------------------------------------------------------------
 
 		JPanel panel1 = new JPanel();
@@ -239,7 +272,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	 * @return propertiesPanel
 	 */
 	private JPanel getPropertiesPanel() {
-		Dimension dimPanelC2 = new Dimension(290, 340);
+		Dimension dimPanelC2;	
+		if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
+			dimPanelC2 = new Dimension(290, 320);			
+		} else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
+			dimPanelC2 = new Dimension(290, 415);			
+		} else {
+			dimPanelC2 = new Dimension(290, 575);			
+		}
 	
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
@@ -260,23 +300,24 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		
 		Collections.sort(keys);
 		
-		table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
-		table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-		table.setColors(Color.BLACK, Color.GREEN);
-		table.enable();
-		table.setEnabled(false);
+		tableMaterial = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+		tableMaterial.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+		tableMaterial.setColors(Color.BLACK, Color.GREEN);
+		tableMaterial.enable();
+		tableMaterial.setEnabled(false);
 		
 		for (int i = 0; i < keys.size(); i++) {
-			table.setComponentValue(i, matValues.get(keys.get(i)));
+			tableMaterial.setComponentValue(i, matValues.get(keys.get(i)));
 		}
 		
 		if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(0)))) {
 			
 			// ---------------------------------------------------------------------
-			Dimension dimPanelCombo = new Dimension(290, 35);
+			Dimension dimPanelCombo = new Dimension(290, 50);
 			Dimension dimComboBox = new Dimension(270, 20);
 			
 			JPanel panel1 = new JPanel();
+			panel1.setBorder(BorderFactory.createTitledBorder("Inelastic Law"));
 			panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
 			this.setDimensionComponent(panel1, dimPanelCombo);
 
@@ -322,23 +363,225 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 			Collections.sort(keys1);
 			
-			table1 = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
-			table1.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-			table1.setColors(Color.BLACK, Color.GREEN);
-			table1.enable();
-			table1.setEnabled(false);
+			tableDamageLaw = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+			tableDamageLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+			tableDamageLaw.setColors(Color.BLACK, Color.GREEN);
+			tableDamageLaw.enable();
+			tableDamageLaw.setEnabled(false);
 			
 			try {
 				for (int i = 0; i < keys1.size(); i++) {
-					table1.setComponentValue(i, damValues.get(keys1.get(i)));
+					tableDamageLaw.setComponentValue(i, damValues.get(keys1.get(i)));
 				}				
 			} catch (NullPointerException e) {
 				for (int i = 0; i < keys1.size(); i++) {
-					table1.setComponentValue(i, keys1.get(i));
+					tableDamageLaw.setComponentValue(i, keys1.get(i));
 				}	
 			}
 		}
+
+		if (combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) {
+			
+			Dimension dimPanelCombo = new Dimension(290, 50);
+			Dimension dimComboBox = new Dimension(270, 20);			
+				
+			ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
+			
+			// VolumetricTensionLaw
+			// ---------------------------------------------------------------------
 	
+			JPanel panel1 = new JPanel();
+			panel1.setBorder(BorderFactory.createTitledBorder("Volumetric Tension Law"));
+			panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+			this.setDimensionComponent(panel1, dimPanelCombo);
+
+			// ComboBox	
+			cmbTensionLaw = new JComboBox<String>();
+			for (int i = 0; i < idDamageLawList.size(); i++) {
+				cmbTensionLaw.addItem(idDamageLawList.get(i));
+			}		
+			
+			try {
+				cmbTensionLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getVolumetricTensionLaw()));
+			} catch (NullPointerException e) {
+				// cmbTensionLaw.setSelectedIndex(0);
+			}
+			
+			cmbTensionLaw.setPreferredSize(dimComboBox);
+			cmbTensionLaw.setEnabled(false);
+			cmbTensionLaw.addActionListener(this);
+			panel1.add(cmbTensionLaw);
+			
+			propertiesPanel.add(panel1);
+			
+			// ----------------------------------------------------------------------
+			
+			ArrayList<String> keys1 = new ArrayList<String>();
+			HashMap<String, Double> tensionLawValues;
+			
+			try {
+				tensionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getVolumetricTensionLaw().getInelasticLawValues();
+				Iterator<String> itr1 = tensionLawValues.keySet().iterator();
+				while (itr1.hasNext()) {
+					String st = itr1.next();
+					keys1.add(st);
+				}			
+			} catch (NullPointerException e) {
+				tensionLawValues = null;
+				for (int i = 0; i < 6; i++) {
+					keys1.add(" ");
+				}			
+			}
+			
+			Collections.sort(keys1);
+			
+			tableTensionLaw = new TwoPanelsTable(propertiesPanel, keys1, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+			tableTensionLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+			tableTensionLaw.setColors(Color.BLACK, Color.GREEN);
+			tableTensionLaw.enable();
+			tableTensionLaw.setEnabled(false);
+			
+			try {
+				for (int i = 0; i < keys1.size(); i++) {
+					tableTensionLaw.setComponentValue(i, tensionLawValues.get(keys1.get(i)));
+				}				
+			} catch (NullPointerException e) {
+				for (int i = 0; i < keys1.size(); i++) {
+					tableTensionLaw.setComponentValue(i, keys1.get(i));
+				}	
+			}
+		
+			// VolumetricCompressionLaw
+			// ---------------------------------------------------------------------
+	
+			JPanel panel2 = new JPanel();
+			panel2.setBorder(BorderFactory.createTitledBorder("Volumetric Compression Law"));
+			panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+			this.setDimensionComponent(panel2, dimPanelCombo);
+
+			// ComboBox	
+			cmbCompressionLaw = new JComboBox<String>();
+			for (int i = 0; i < idDamageLawList.size(); i++) {
+				cmbCompressionLaw.addItem(idDamageLawList.get(i));
+			}		
+			
+			try {
+				cmbCompressionLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getVolumetricCompressionLaw()));
+			} catch (NullPointerException e) {
+				// cmbCompressionLaw.setSelectedIndex(0);
+			}
+			
+			cmbCompressionLaw.setPreferredSize(dimComboBox);
+			cmbCompressionLaw.setEnabled(false);
+			cmbCompressionLaw.addActionListener(this);
+			panel2.add(cmbCompressionLaw);
+			
+			propertiesPanel.add(panel2);
+			
+			// ----------------------------------------------------------------------
+			
+			ArrayList<String> keys2 = new ArrayList<String>();
+			HashMap<String, Double> compressionLawValues;
+			
+			try {
+				compressionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getVolumetricCompressionLaw().getInelasticLawValues();
+				Iterator<String> itr2 = compressionLawValues.keySet().iterator();
+				while (itr2.hasNext()) {
+					String st = itr2.next();
+					keys2.add(st);
+				}			
+			} catch (NullPointerException e) {
+				compressionLawValues = null;
+				for (int i = 0; i < 6; i++) {
+					keys2.add(" ");
+				}			
+			}
+			
+			Collections.sort(keys2);
+			
+			tableCompressionLaw = new TwoPanelsTable(propertiesPanel, keys2, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+			tableCompressionLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+			tableCompressionLaw.setColors(Color.BLACK, Color.GREEN);
+			tableCompressionLaw.enable();
+			tableCompressionLaw.setEnabled(false);
+			
+			try {
+				for (int i = 0; i < keys2.size(); i++) {
+					tableCompressionLaw.setComponentValue(i, compressionLawValues.get(keys2.get(i)));
+				}				
+			} catch (NullPointerException e) {
+				for (int i = 0; i < keys2.size(); i++) {
+					tableCompressionLaw.setComponentValue(i, keys2.get(i));
+				}	
+			}		
+		
+			// DeviatoricLaw
+			// ---------------------------------------------------------------------
+			if (combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial) {
+				
+				JPanel panel3 = new JPanel();
+				panel3.setBorder(BorderFactory.createTitledBorder("Deviatoric Law"));
+				panel3.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+				this.setDimensionComponent(panel3, dimPanelCombo);
+
+				// ComboBox	
+				cmbDeviatoricLaw = new JComboBox<String>();
+				for (int i = 0; i < idDamageLawList.size(); i++) {
+					cmbDeviatoricLaw.addItem(idDamageLawList.get(i));
+				}		
+				
+				try {
+					cmbDeviatoricLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getDeviatoricLaw()));
+				} catch (NullPointerException e) {
+					// cmbDeviatoricLaw.setSelectedIndex(0);
+				}
+				
+				cmbDeviatoricLaw.setPreferredSize(dimComboBox);
+				cmbDeviatoricLaw.setEnabled(false);
+				cmbDeviatoricLaw.addActionListener(this);
+				panel3.add(cmbDeviatoricLaw);
+				
+				propertiesPanel.add(panel3);
+				
+				// ----------------------------------------------------------------------
+				
+				ArrayList<String> keys3 = new ArrayList<String>();
+				HashMap<String, Double> deviatoricLawValues;
+				
+				try {
+					deviatoricLawValues = ((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getDeviatoricLaw().getInelasticLawValues();
+					Iterator<String> itr3 = deviatoricLawValues.keySet().iterator();
+					while (itr3.hasNext()) {
+						String st = itr3.next();
+						keys3.add(st);
+					}			
+				} catch (NullPointerException e) {
+					deviatoricLawValues = null;
+					for (int i = 0; i < 6; i++) {
+						keys3.add(" ");
+					}			
+				}
+				
+				Collections.sort(keys3);
+				
+				tableDeviatoricLaw = new TwoPanelsTable(propertiesPanel, keys3, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+				tableDeviatoricLaw.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+				tableDeviatoricLaw.setColors(Color.BLACK, Color.GREEN);
+				tableDeviatoricLaw.enable();
+				tableDeviatoricLaw.setEnabled(false);
+				
+				try {
+					for (int i = 0; i < keys3.size(); i++) {
+						tableDeviatoricLaw.setComponentValue(i, deviatoricLawValues.get(keys3.get(i)));
+					}				
+				} catch (NullPointerException e) {
+					for (int i = 0; i < keys3.size(); i++) {
+						tableDeviatoricLaw.setComponentValue(i, keys3.get(i));
+					}	
+				}						
+			}
+		}		
+		
 		return propertiesPanel;
 	}
 
@@ -435,17 +678,17 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 			Collections.sort(keys);
 			
-			table.updateLeftList(keys);
+			tableMaterial.updateLeftList(keys);
 			
 			for (int i = 0; i < keys.size(); i++) {
-				table.setComponentValue(i, matValues.get(keys.get(i)));
+				tableMaterial.setComponentValue(i, matValues.get(keys.get(i)));
 			}
 
-			table.setEnabled(false);
-			table.setForeground(new Color(0, 255, 0));
-			table.setBackground(new Color(0, 0, 0));
+			tableMaterial.setEnabled(false);
+			tableMaterial.setForeground(new Color(0, 255, 0));
+			tableMaterial.setBackground(new Color(0, 0, 0));
 			
-			table.repaint();
+			tableMaterial.repaint();
 			
 			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(mat))) {	
 				try {
@@ -475,24 +718,172 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				
 				Collections.sort(keys1);
 				
-				table1.updateLeftList(keys1);
+				tableDamageLaw.updateLeftList(keys1);
 				
 				try {
 					for (int i = 0; i < keys1.size(); i++) {
-						table1.setComponentValue(i, damValues.get(keys1.get(i)));
+						tableDamageLaw.setComponentValue(i, damValues.get(keys1.get(i)));
 					}					
 				} catch (NullPointerException e) {
 					for (int i = 0; i < keys1.size(); i++) {
-						table1.setComponentValue(i, keys1.get(i));
+						tableDamageLaw.setComponentValue(i, keys1.get(i));
 					}					
 				}
 				
-				table1.setEnabled(false);
-				table1.setForeground(new Color(0, 255, 0));
-				table1.setBackground(new Color(0, 0, 0));
+				tableDamageLaw.setEnabled(false);
+				tableDamageLaw.setForeground(new Color(0, 255, 0));
+				tableDamageLaw.setBackground(new Color(0, 0, 0));
 				
-				table1.repaint();
+				tableDamageLaw.repaint();
 			}
+			
+			if (combinable.getMaterialsMap().get(mat) instanceof VolumetricMaterial) {
+				
+				// VolumetricTensionLaw
+				// ---------------------------------------------------------------------			
+				try {
+					cmbTensionLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricTensionLaw()));
+				} catch (NullPointerException e) {
+					// cmbTensionLaw.setSelectedIndex(0);
+				}
+				
+				// ----------------------------------------------------------------------
+				
+				ArrayList<String> keys1 = new ArrayList<String>();
+				HashMap<String, Double> tensionLawValues;
+				
+				try {
+					tensionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricTensionLaw().getInelasticLawValues();
+					Iterator<String> itr1 = tensionLawValues.keySet().iterator();
+					while (itr1.hasNext()) {
+						String st = itr1.next();
+						keys1.add(st);
+					}			
+				} catch (NullPointerException e) {
+					tensionLawValues = null;
+					for (int i = 0; i < 6; i++) {
+						keys1.add(" ");
+					}			
+				}
+				
+				Collections.sort(keys1);
+				
+				tableTensionLaw.updateLeftList(keys1);
+				
+				try {
+					for (int i = 0; i < keys1.size(); i++) {
+						tableTensionLaw.setComponentValue(i, tensionLawValues.get(keys1.get(i)));
+					}					
+				} catch (NullPointerException e) {
+					for (int i = 0; i < keys1.size(); i++) {
+						tableTensionLaw.setComponentValue(i, keys1.get(i));
+					}					
+				}
+				
+				tableTensionLaw.setEnabled(false);
+				tableTensionLaw.setForeground(new Color(0, 255, 0));
+				tableTensionLaw.setBackground(new Color(0, 0, 0));
+				
+				tableTensionLaw.repaint();		
+				
+				// VolumetricCompressionLaw
+				// ---------------------------------------------------------------------			
+				try {
+					cmbCompressionLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricCompressionLaw()));
+				} catch (NullPointerException e) {
+					// cmbCompressionLaw.setSelectedIndex(0);
+				}
+				
+				// ----------------------------------------------------------------------
+				
+				ArrayList<String> keys2 = new ArrayList<String>();
+				HashMap<String, Double> compressionLawValues;
+				
+				try {
+					compressionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricCompressionLaw().getInelasticLawValues();
+					Iterator<String> itr2 = compressionLawValues.keySet().iterator();
+					while (itr2.hasNext()) {
+						String st = itr2.next();
+						keys2.add(st);
+					}			
+				} catch (NullPointerException e) {
+					compressionLawValues = null;
+					for (int i = 0; i < 6; i++) {
+						keys2.add(" ");
+					}			
+				}
+				
+				Collections.sort(keys2);
+				
+				tableCompressionLaw.updateLeftList(keys2);
+				
+				try {
+					for (int i = 0; i < keys2.size(); i++) {
+						tableCompressionLaw.setComponentValue(i, compressionLawValues.get(keys2.get(i)));
+					}					
+				} catch (NullPointerException e) {
+					for (int i = 0; i < keys2.size(); i++) {
+						tableCompressionLaw.setComponentValue(i, keys2.get(i));
+					}					
+				}
+				
+				tableCompressionLaw.setEnabled(false);
+				tableCompressionLaw.setForeground(new Color(0, 255, 0));
+				tableCompressionLaw.setBackground(new Color(0, 0, 0));
+				
+				tableCompressionLaw.repaint();
+			
+				// DeviatoricLaw
+				// ---------------------------------------------------------------------
+				if (combinable.getMaterialsMap().get(mat) instanceof VolumetricDeviatoricMaterial) {
+					
+					try {
+						cmbDeviatoricLaw.setSelectedItem(InelasticLaw.getDescription(((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(mat)).getDeviatoricLaw()));
+					} catch (NullPointerException e) {
+						// cmbDeviatoricLaw.setSelectedIndex(0);
+					}
+					
+					// ----------------------------------------------------------------------
+					
+					ArrayList<String> keys3 = new ArrayList<String>();
+					HashMap<String, Double> deviatoricLawValues;
+					
+					try {
+						deviatoricLawValues = ((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(mat)).getDeviatoricLaw().getInelasticLawValues();
+						Iterator<String> itr3 = deviatoricLawValues.keySet().iterator();
+						while (itr3.hasNext()) {
+							String st = itr3.next();
+							keys3.add(st);
+						}			
+					} catch (NullPointerException e) {
+						deviatoricLawValues = null;
+						for (int i = 0; i < 6; i++) {
+							keys3.add(" ");
+						}			
+					}
+					
+					Collections.sort(keys3);
+					
+					tableDeviatoricLaw.updateLeftList(keys3);
+					
+					try {
+						for (int i = 0; i < keys3.size(); i++) {
+							tableDeviatoricLaw.setComponentValue(i, deviatoricLawValues.get(keys3.get(i)));
+						}					
+					} catch (NullPointerException e) {
+						for (int i = 0; i < keys3.size(); i++) {
+							tableDeviatoricLaw.setComponentValue(i, keys3.get(i));
+						}					
+					}
+					
+					tableDeviatoricLaw.setEnabled(false);
+					tableDeviatoricLaw.setForeground(new Color(0, 255, 0));
+					tableDeviatoricLaw.setBackground(new Color(0, 0, 0));
+					
+					tableDeviatoricLaw.repaint();
+					
+				}	
+			}				
 		}
 	}
 
@@ -524,13 +915,121 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 			Collections.sort(keys1);
 			
-			table1.updateLeftList(keys1);
+			tableDamageLaw.updateLeftList(keys1);
 			
 			for (int i = 0; i < keys1.size(); i++) {
-				table1.setComponentValue(i, damValues.get(keys1.get(i)));
+				tableDamageLaw.setComponentValue(i, damValues.get(keys1.get(i)));
 			}
 		}
 	}	
+
+	/** 
+	 * Updates the parameters of the volumetric tension law. 
+	 * @param dam The VolumetricTensionLaw description
+	 */
+	private void updateVolumetricTensionLawParameters(String dam) {
+		HashMap<String, Double> tensionLawValues;
+		
+		try {
+			if (dam.equals(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getVolumetricTensionLaw()))) {
+				tensionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getVolumetricTensionLaw().getInelasticLawValues();
+			} else {
+				tensionLawValues = combinable.getInelasticLawParametersDefault(dam);	
+			}
+		} catch (NullPointerException e) {
+			tensionLawValues = combinable.getInelasticLawParametersDefault(dam);
+		}
+		 
+		if (tensionLawValues != null) {
+			ArrayList<String> keys1 = new ArrayList<String>();
+
+			Iterator<String> itr = tensionLawValues.keySet().iterator();
+			while (itr.hasNext()) {
+				String st = itr.next();
+				keys1.add(st);
+			}
+			
+			Collections.sort(keys1);
+			
+			tableTensionLaw.updateLeftList(keys1);
+			
+			for (int i = 0; i < keys1.size(); i++) {
+				tableTensionLaw.setComponentValue(i, tensionLawValues.get(keys1.get(i)));
+			}
+		}
+	}
+
+	/** 
+	 * Updates the parameters of the volumetric compression law. 
+	 * @param dam The VolumetricCompressionLaw description
+	 */
+	private void updateVolumetricCompressionLawParameters(String dam) {
+		HashMap<String, Double> compressionLawValues;
+		
+		try {
+			if (dam.equals(InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getVolumetricCompressionLaw()))) {
+				compressionLawValues = ((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getVolumetricCompressionLaw().getInelasticLawValues();
+			} else {
+				compressionLawValues = combinable.getInelasticLawParametersDefault(dam);	
+			}
+		} catch (NullPointerException e) {
+			compressionLawValues = combinable.getInelasticLawParametersDefault(dam);
+		}
+		 
+		if (compressionLawValues != null) {
+			ArrayList<String> keys2 = new ArrayList<String>();
+
+			Iterator<String> itr = compressionLawValues.keySet().iterator();
+			while (itr.hasNext()) {
+				String st = itr.next();
+				keys2.add(st);
+			}
+			
+			Collections.sort(keys2);
+			
+			tableCompressionLaw.updateLeftList(keys2);
+			
+			for (int i = 0; i < keys2.size(); i++) {
+				tableCompressionLaw.setComponentValue(i, compressionLawValues.get(keys2.get(i)));
+			}
+		}
+	}
+
+	/** 
+	 * Updates the parameters of the deviatoric law. 
+	 * @param dam The DeviatoricLaw description
+	 */
+	private void updateDeviatoricLawParameters(String dam) {
+		HashMap<String, Double> deviatoricLawValues;
+		
+		try {
+			if (dam.equals(InelasticLaw.getDescription(((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getDeviatoricLaw()))) {
+				deviatoricLawValues = ((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(materialsList.get(matIndex))).getDeviatoricLaw().getInelasticLawValues();
+			} else {
+				deviatoricLawValues = combinable.getInelasticLawParametersDefault(dam);	
+			}
+		} catch (NullPointerException e) {
+			deviatoricLawValues = combinable.getInelasticLawParametersDefault(dam);
+		}
+		 
+		if (deviatoricLawValues != null) {
+			ArrayList<String> keys3 = new ArrayList<String>();
+
+			Iterator<String> itr = deviatoricLawValues.keySet().iterator();
+			while (itr.hasNext()) {
+				String st = itr.next();
+				keys3.add(st);
+			}
+			
+			Collections.sort(keys3);
+			
+			tableDeviatoricLaw.updateLeftList(keys3);
+			
+			for (int i = 0; i < keys3.size(); i++) {
+				tableDeviatoricLaw.setComponentValue(i, deviatoricLawValues.get(keys3.get(i)));
+			}
+		}
+	}
 	
 	/**
 	 * Adds a new material.
@@ -550,15 +1049,34 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			listPanel.setSelectedValue(newName, true);
 			matIndex = listPanel.getSelectedIndex();
 
-			table.setEnabled(true);
-			table.setForeground(new Color(0, 0, 0));
-			table.setBackground(Color.WHITE);
+			tableMaterial.setEnabled(true);
+			tableMaterial.setForeground(new Color(0, 0, 0));
+			tableMaterial.setBackground(Color.WHITE);
 			
 			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
 				cmbDamageLaw.setEnabled(true);
-				table1.setEnabled(true);
-				table1.setForeground(new Color(0, 0, 0));
-				table1.setBackground(Color.WHITE);			
+				tableDamageLaw.setEnabled(true);
+				tableDamageLaw.setForeground(new Color(0, 0, 0));
+				tableDamageLaw.setBackground(Color.WHITE);			
+			}
+			
+			if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricMaterial) {
+				cmbTensionLaw.setEnabled(true);
+				tableTensionLaw.setEnabled(true);
+				tableTensionLaw.setForeground(new Color(0, 0, 0));
+				tableTensionLaw.setBackground(Color.WHITE);
+				
+				cmbCompressionLaw.setEnabled(true);
+				tableCompressionLaw.setEnabled(true);
+				tableCompressionLaw.setForeground(new Color(0, 0, 0));
+				tableCompressionLaw.setBackground(Color.WHITE);				
+				
+				if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricDeviatoricMaterial) {
+					cmbDeviatoricLaw.setEnabled(true);
+					tableDeviatoricLaw.setEnabled(true);
+					tableDeviatoricLaw.setForeground(new Color(0, 0, 0));
+					tableDeviatoricLaw.setBackground(Color.WHITE);						
+				}		
 			}
 			
 			btnApply.setEnabled(true);
@@ -623,15 +1141,34 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
 			
-			table.setEnabled(true);
-			table.setForeground(new Color(0, 0, 0));
-			table.setBackground(Color.WHITE);
+			tableMaterial.setEnabled(true);
+			tableMaterial.setForeground(new Color(0, 0, 0));
+			tableMaterial.setBackground(Color.WHITE);
 			
 			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
 				cmbDamageLaw.setEnabled(true);
-				table1.setEnabled(true);
-				table1.setForeground(new Color(0, 0, 0));
-				table1.setBackground(Color.WHITE);			
+				tableDamageLaw.setEnabled(true);
+				tableDamageLaw.setForeground(new Color(0, 0, 0));
+				tableDamageLaw.setBackground(Color.WHITE);			
+			}
+				
+			if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricMaterial) {
+				cmbTensionLaw.setEnabled(true);
+				tableTensionLaw.setEnabled(true);
+				tableTensionLaw.setForeground(new Color(0, 0, 0));
+				tableTensionLaw.setBackground(Color.WHITE);
+				
+				cmbCompressionLaw.setEnabled(true);
+				tableCompressionLaw.setEnabled(true);
+				tableCompressionLaw.setForeground(new Color(0, 0, 0));
+				tableCompressionLaw.setBackground(Color.WHITE);				
+				
+				if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricDeviatoricMaterial) {
+					cmbDeviatoricLaw.setEnabled(true);
+					tableDeviatoricLaw.setEnabled(true);
+					tableDeviatoricLaw.setForeground(new Color(0, 0, 0));
+					tableDeviatoricLaw.setBackground(Color.WHITE);						
+				}		
 			}
 			
 			btnApply.setEnabled(true);
@@ -671,7 +1208,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 			int cont = combinable.getMaterialValues(mat).keySet().size();
 			for (int i = 0; i < cont; i++) {
-				Double value = ((Double) table.getComponentValue(i));
+				Double value = ((Double) tableMaterial.getComponentValue(i));
 				combinable.getMaterialValues(mat).put(keys.get(i), value);
 			}
 			
@@ -690,7 +1227,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 					Collections.sort(keys1);
 					
 					for (int i = 0; i < keys1.size(); i++) {
-						Double value = ((Double) table1.getComponentValue(i));
+						Double value = ((Double) tableDamageLaw.getComponentValue(i));
 						parameters.put(keys1.get(i), value);
 					}
 					
@@ -698,11 +1235,94 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				}
 			}
 			
-			table.setEnabled(false);
+			if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricMaterial) {			
+				// VolumetricTensionLaw
+				if (cmbTensionLaw.getSelectedItem() != null) {
+					String tensionLaw = (String) cmbTensionLaw.getSelectedItem();
+					
+					HashMap<String, Double> parametersTension = new HashMap<String, Double>();
+					
+					ArrayList<String> keys1 = new ArrayList<String>();
+					Iterator<String> itr1 = InelasticLaw.getParameters(tensionLaw).keySet().iterator();
+					while (itr1.hasNext()) {
+						keys1.add(itr1.next());
+					}
+					
+					Collections.sort(keys1);
+					
+					for (int i = 0; i < keys1.size(); i++) {
+						Double value = ((Double) tableTensionLaw.getComponentValue(i));
+						parametersTension.put(keys1.get(i), value);
+					}
+					
+					((VolumetricMaterial) this.combinable.getMaterialsMap().get(mat)).setVolumetricTensionLaw(InelasticLaw.createInstance(tensionLaw, parametersTension));	
+				}
+				
+				// VolumetricCompressionLaw
+				if (cmbCompressionLaw.getSelectedItem() != null) {
+					String compressionLaw = (String) cmbCompressionLaw.getSelectedItem();
+					
+					HashMap<String, Double> parametersCompression = new HashMap<String, Double>();
+					
+					ArrayList<String> keys2 = new ArrayList<String>();
+					Iterator<String> itr2 = InelasticLaw.getParameters(compressionLaw).keySet().iterator();
+					while (itr2.hasNext()) {
+						keys2.add(itr2.next());
+					}
+					
+					Collections.sort(keys2);
+					
+					for (int i = 0; i < keys2.size(); i++) {
+						Double value = ((Double) tableCompressionLaw.getComponentValue(i));
+						parametersCompression.put(keys2.get(i), value);
+					}
+					
+					((VolumetricMaterial) this.combinable.getMaterialsMap().get(mat)).setVolumetricCompressionLaw(InelasticLaw.createInstance(compressionLaw, parametersCompression));	
+				}
+				
+				// DeviatoricLaw
+				if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricDeviatoricMaterial) {
+					if (cmbDeviatoricLaw.getSelectedItem() != null) {
+						String deviatoricLaw = (String) cmbDeviatoricLaw.getSelectedItem();
+						
+						HashMap<String, Double> parametersDeviatoric = new HashMap<String, Double>();
+						
+						ArrayList<String> keys3 = new ArrayList<String>();
+						Iterator<String> itr3 = InelasticLaw.getParameters(deviatoricLaw).keySet().iterator();
+						while (itr3.hasNext()) {
+							keys3.add(itr3.next());
+						}
+						
+						Collections.sort(keys3);
+						
+						for (int i = 0; i < keys3.size(); i++) {
+							Double value = ((Double) tableDeviatoricLaw.getComponentValue(i));
+							parametersDeviatoric.put(keys3.get(i), value);
+						}
+						
+						((VolumetricDeviatoricMaterial) this.combinable.getMaterialsMap().get(mat)).setDeviatoricLaw(InelasticLaw.createInstance(deviatoricLaw, parametersDeviatoric));	
+					}					
+				}	
+			}
+			
+			tableMaterial.setEnabled(false);
 			
 			if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(matIndex)))) {
 				cmbDamageLaw.setEnabled(false);
-				table1.setEnabled(false);
+				tableDamageLaw.setEnabled(false);
+			}
+					
+			if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricMaterial) {
+				cmbTensionLaw.setEnabled(false);
+				tableTensionLaw.setEnabled(false);
+				
+				cmbCompressionLaw.setEnabled(false);
+				tableCompressionLaw.setEnabled(false);			
+				
+				if (combinable.getMaterialsMap().get(materialsList.get(matIndex)) instanceof VolumetricDeviatoricMaterial) {
+					cmbDeviatoricLaw.setEnabled(false);
+					tableDeviatoricLaw.setEnabled(false);					
+				}		
 			}
 			
 			btnApply.setEnabled(false);
@@ -725,6 +1345,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			
 		} else if (e.getSource() == cmbDamageLaw) {
 			this.updateDamageLawParameters((String) cmbDamageLaw.getSelectedItem()); 
+			
+		} else if (e.getSource() == cmbTensionLaw) {
+			this.updateVolumetricTensionLawParameters((String) cmbTensionLaw.getSelectedItem()); 
+			
+		} else if (e.getSource() == cmbCompressionLaw) {
+			this.updateVolumetricCompressionLawParameters((String) cmbCompressionLaw.getSelectedItem()); 
+			
+		} else if (e.getSource() == cmbDeviatoricLaw) {
+			this.updateDeviatoricLawParameters((String) cmbDeviatoricLaw.getSelectedItem()); 
 			
 		} else {
 			this.setVisible(false);

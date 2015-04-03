@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -79,14 +81,20 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 	 * Constructs a Concrete bilinear Material and sets its keys.
 	 * @param e0 e0
 	 * @param ni ni
-	 * @param r0 r0
+	 * @param ft ft
+	 * @param bth bth
+	 * @param b b
+	 * @param gf gf
 	 */
-	public PseudoRankineDamage(double e0, double ni, double r0) {
+	public PseudoRankineDamage(double e0, double ni, double ft, double bth, double b, double gf) {
 		this.setLabel("PseudoRankineDamage");
 		this.setMaterialValues(new HashMap<String, Double>(8, 1));
 		this.setMaterialValues(Material.ELASTICITY, e0);
-		this.setMaterialValues(PseudoRankineDamage.R_0, r0);
-		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
+		this.setMaterialValues(PseudoRankineDamage.POISSON, ni);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
+		this.setMaterialValues(PseudoRankineDamage.SURFACE_SHAPE, b);
+		this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
 	}
 
 	/** {@inheritDoc} */
@@ -266,7 +274,11 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMPseudoRankine) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

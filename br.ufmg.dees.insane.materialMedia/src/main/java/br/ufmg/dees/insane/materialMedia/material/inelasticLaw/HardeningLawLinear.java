@@ -68,9 +68,9 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 	 */
 	public static final HashMap<String, Double> getParametersDefault() {
 		HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
-		parametersDefault.put(InelasticLaw.HARDENING_MODULUS, 0.0);
-		parametersDefault.put(InelasticLaw.FY, 0.0);
-		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 0.0);
+		parametersDefault.put(InelasticLaw.HARDENING_MODULUS, -2000.0);
+		parametersDefault.put(InelasticLaw.FY, 2.0);
+		parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 20000.0);
 		return parametersDefault;
 	}
 	

@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -109,13 +111,19 @@ public class ExponentialDamage extends Material implements Damageable, Serializa
 	 * @param e0 e0
 	 * @param ni ni
 	 * @param ko ko
+	 * @param bth bth
+	 * @param alpha alpa
+	 * @param betha betha
 	 */
-	public ExponentialDamage(double e0, double ni, double ko) {
+	public ExponentialDamage(double e0, double ni, double ko, double bth, double alpha, double betha) {
 		this.setLabel("ExponentialDamage");
 		this.setMaterialValues(new HashMap<String, Double>(8, 1));
 		this.setMaterialValues(ExponentialDamage.E0, e0);
 		this.setMaterialValues(ExponentialDamage.KAPPA_0, ko);
 		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(ExponentialDamage.BTH, bth);
+		this.setMaterialValues(ExponentialDamage.ALPHA, alpha);		
+		this.setMaterialValues(ExponentialDamage.BETHA, betha);		
 	}
 
 	/** {@inheritDoc} */
@@ -327,7 +335,11 @@ public class ExponentialDamage extends Material implements Damageable, Serializa
 
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMSODamageDeBorstFilter) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

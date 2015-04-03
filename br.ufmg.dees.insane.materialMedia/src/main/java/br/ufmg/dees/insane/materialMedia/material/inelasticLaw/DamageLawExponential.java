@@ -90,6 +90,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 		this.setKappa(kappa);
 		this.setAlpha(alpha);
 		this.setBetha(betha);
+		super.setKappa0(kappa);
 	}
 
 	/** {@inheritDoc} */

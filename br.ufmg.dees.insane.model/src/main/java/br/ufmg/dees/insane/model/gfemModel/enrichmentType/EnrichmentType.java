@@ -135,7 +135,11 @@ public abstract class EnrichmentType {
 	 * @return A instance of PEnrichmentType according with its label
 	 */
 	public static EnrichmentType createInstance(String s) {
-		if (s.equals("PolynomialEnrichment")) {
+		if (s.equals("CrackEnrichment")) {
+			return new CrackEnrichment();
+		} else if (s.equals("GlobalLocalEnrichment")) {
+			return new GlobalLocalEnrichment();
+		} else if (s.equals("PolynomialEnrichment")) {
 			return new PolynomialEnrichment();
 		} else if (s.equals("TrigonometricEnrichment")) {
 			return new TrigonometricEnrichment();
@@ -171,5 +175,41 @@ public abstract class EnrichmentType {
 	 * @return ZDerivedEnrichmentMultipliers
 	 */
 	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
-
+	
+	/**
+	 * Returns a list with all instanciable enrichments.
+	 * 
+	 * @return A list with all instanciable enrichments.
+	 */
+	public static ArrayList<String> getInstanciables() {
+		ArrayList<String> instanciables = new ArrayList<String>();
+		instanciables.add("CrackEnrichment");
+		instanciables.add("GlobalLocalEnrichment");
+		instanciables.add("PolynomialEnrichment");
+		instanciables.add("TrigonometricEnrichment");
+		return instanciables;
+	}
+	
+	/**
+	 * Get the name of instance of the enrichment.
+	 * 
+	 * @param enr The enrichment whose the name of instance is required.
+	 *            
+	 * @return The name of instance of the enrichment
+	 */
+	public static String getNameOfInstance(EnrichmentType enr) {
+		if (enr instanceof CrackEnrichment) {
+			return CrackEnrichment.class.getSimpleName();
+		}
+		if (enr instanceof GlobalLocalEnrichment) {
+			return GlobalLocalEnrichment.class.getSimpleName();
+		}
+		if (enr instanceof PolynomialEnrichment) {
+			return PolynomialEnrichment.class.getSimpleName();
+		}
+		if (enr instanceof TrigonometricEnrichment) {
+			return TrigonometricEnrichment.class.getSimpleName();
+		}
+		return null;
+	}
 }

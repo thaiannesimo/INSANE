@@ -30,7 +30,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -79,7 +81,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	 * @param s Constant
 	 */
 	public LemaitreMaterial(double elast, double hardening, double ni, double fy, double r, double s) {
-		this.setLabel("Lemaitre");
+		this.setLabel("LemaitreMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(Material.ELASTICITY, elast); 
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening); 
@@ -391,6 +393,10 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof VonMisesConstModel) {
 			return true;
+		} else if (a instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMLemaitre) {
+				return true;				
+			}			
 		}
 		return false;
 	}

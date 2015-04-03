@@ -151,8 +151,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.setDimensionComponent(this, new Dimension(w, 460));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(false);
+		this.setModal(true);
 		this.validate();
+		this.setVisible(false);
 		this.setTitle(bundle2.getString("dlgElementAttTitle"));
 	}
 

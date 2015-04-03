@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
@@ -73,7 +73,7 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 
-		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
+		} else if (combinable instanceof PlaneStaticAnalysis) {
 			in = new GFEMInternalInterfaceAttributes();
 		} else {
 			in = new GFEMInternalInterfaceAttributes();

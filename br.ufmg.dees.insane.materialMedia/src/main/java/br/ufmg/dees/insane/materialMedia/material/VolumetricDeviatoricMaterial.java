@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -57,13 +59,14 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param shearFactor shearFactor
 	 */
-	public VolumetricDeviatoricMaterial(double e0, double ni) {
+	public VolumetricDeviatoricMaterial(double e0, double ni, double shearFactor) {
 		this.setLabel("VolumetricDeviatoricMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);
-		
+		this.setMaterialValues(Material.SHEAR_FACTOR, shearFactor);
 	}
 
 	/** {@inheritDoc} */
@@ -138,7 +141,12 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
 	/**{@inheritDoc} */
 	protected double getPs(double e11) {
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e0;
+		try {
+			e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		} catch (NullPointerException e) {
+			e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		}
 		return e0;
 	}
 		
@@ -192,7 +200,11 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	 * @return true or false
 	 */
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-		// TODO Auto-generated method stub
+		if (constModel instanceof UCMMultipleLoadingFunction) {
+			if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFICMVolumetricDeviatoricDamageModelFilter) {
+				return true;				
+			}
+		}
 		return false;
 	}
 

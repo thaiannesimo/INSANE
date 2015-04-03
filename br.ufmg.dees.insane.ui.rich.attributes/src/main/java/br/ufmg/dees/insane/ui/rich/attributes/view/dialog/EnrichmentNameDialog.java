@@ -32,6 +32,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -57,8 +58,9 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 	private int optionButton = CANCEL_OPTION;
 	private JTextField txtfName;
 	private Container container;
+	private ResourceBundle bundle;
 	private String[] enrichmentNames;
-	private String currentMatMedia;
+	private String currentEnrType;
 
 	/**
 	 * Default constructor.
@@ -70,7 +72,8 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 	public EnrichmentNameDialog(InsaneInterface frame, JDialog dlg, String[] enrichmentNames, String matType) {
 		super(dlg, null, true);
 		this.enrichmentNames = enrichmentNames;
-		this.currentMatMedia = matType;
+		this.currentEnrType = matType;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		this.setTitle("New Enrichment");
 		initialize();
 		this.setDimensionComponent(this, new Dimension(290, 100));
@@ -87,22 +90,22 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Labels
-		JLabel lblName = new JLabel("Name");
+		JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
 		this.setDimensionComponent(lblName, dimLabels);
 
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (enrichmentNames.length + 1);
-		txtfName = new JTextField("M" + next + "-" + currentMatMedia);
+		txtfName = new JTextField("E" + next + "-" + currentEnrType);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------
 		// Buttons
-		btnOk = new JButton("Ok");
+		btnOk = new JButton(bundle.getString("btnOk"));
 		this.setDimensionComponent(btnOk, dimButtons);
 		btnOk.addActionListener(this);
 
-		btnCancel = new JButton("Cancel");
+		btnCancel = new JButton(bundle.getString("btnCancel"));
 		this.setDimensionComponent(btnCancel, dimButtons);
 		btnCancel.addActionListener(this);
 		getRootPane().setDefaultButton(btnCancel);
@@ -183,8 +186,8 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 
 				if (name.equalsIgnoreCase(txtfName.getText())) {
 
-					String message = "Erro";
-					JOptionPane.showMessageDialog(this, message, "Erro", JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle.getString("dlgMaterial_msg10");
+					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 			} // end for

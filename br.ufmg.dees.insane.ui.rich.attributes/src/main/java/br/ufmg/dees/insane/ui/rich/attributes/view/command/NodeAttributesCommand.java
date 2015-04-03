@@ -73,6 +73,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
 				selected.add(controller.getSelectedVerticesList().get(i));
 			}
+			
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 		}
 
 		if (!selected.isEmpty()) {
@@ -82,7 +85,6 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		} else {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
 		}
-		
 		
 		controller.deSelectAll();
 	}

@@ -123,6 +123,9 @@ public class ElementAttributesCommand implements Command, Cloneable {
 				for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
 					selectedEdge.add(controller.getSelectedEdgesList().get(i));
 				}
+				
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			}			
 		}
 		
@@ -134,6 +137,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
 		}
 		
+		controller.deSelectAll();
 	}
 	
 	/** Impossible to undo - not implemented. */

@@ -105,7 +105,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 				PlaneInternalInterfaceGeo intFrame = new PlaneInternalInterfaceGeo();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
-
+				
 				((PlaneInternalInterfaceGeo) intFrame).getModel().setId(modelName);
 
 				// Saving the model.

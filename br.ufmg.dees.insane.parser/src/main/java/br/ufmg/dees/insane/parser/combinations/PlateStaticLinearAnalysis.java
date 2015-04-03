@@ -112,13 +112,13 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		
 		//Setting the defaut Degeneration
-		this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
+		this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 		
 		//setting the defaut Material
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		
 		//setting the default Material at default Degeneration
-		this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");		
+		this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
 		
 		//setting problemDriver
 		super.setProblemDriver(new Parametric());

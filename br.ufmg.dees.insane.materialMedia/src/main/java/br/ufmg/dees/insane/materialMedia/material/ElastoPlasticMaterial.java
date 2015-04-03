@@ -55,7 +55,7 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
 	
-		private InelasticLaw inelasticLaw;
+	private InelasticLaw inelasticLaw;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -109,12 +109,18 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 		this.inelasticLaw = inelasticLaw;
 	}
 	
-	/** {@inheritDoc} */
+	/**
+	 * Return the inelasticLaw.
+	 * @return the inelasticLaw the inelasticLaw.
+	 */
 	public InelasticLaw getDamageLaw() {
 		return inelasticLaw;
 	}
 
-	/** {@inheritDoc} */
+	/**
+	 * Set the inelasticLaw to inelasticLaw.
+	 * @param inelasticLaw the inelasticLaw to set
+	 */
 	public void setDamageLaw(InelasticLaw inelasticLaw) {
 		this.inelasticLaw = inelasticLaw;
 	}

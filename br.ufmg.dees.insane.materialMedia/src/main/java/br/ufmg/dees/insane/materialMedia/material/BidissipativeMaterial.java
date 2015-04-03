@@ -31,6 +31,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -82,6 +84,71 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 		this.setMaterialValues(new HashMap<String, Double>(18, 1));
 	}
 
+	/**
+	 * Constructs a Bidissipative Material and sets its keys.
+	 * @param e0 e0
+	 * @param ni ni
+	 * @param ft0 ft0
+	 * @param fte fte
+	 * @param dt0 dt0
+	 * @param ct ct
+	 * @param btht btht
+	 * @param fc0 fc0
+	 * @param fce fce
+	 * @param dc0 dc0
+	 * @param cc cc
+	 * @param bthc bthc
+	 * @param a1 a1
+	 * @param p1 p1
+	 * @param a a
+	 * @param p p
+	 * @param b b
+	 * @param q q 
+	 * @param a2 a2
+	 * @param p2 p2
+	 * @param at at
+	 * @param bt bt
+	 * @param ac ac
+	 * @param bc bc 
+	 * @param kt kt
+	 * @param kc kc
+	 * @param alpha alpha  
+	 */
+	public BidissipativeMaterial(double e0, double ni, double ft0, double fte, double dt0, double ct, double btht,
+			double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p,
+			double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt,
+			double kc, double alpha) {
+		this.setLabel("BidissipativeMaterial");
+		this.setMaterialValues(new HashMap<String, Double>(18, 1));
+		this.setMaterialValues(Material.ELASTICITY, e0);
+		this.setMaterialValues(Material.POISSON, ni);
+		this.setMaterialValues(BidissipativeMaterial.F_T_0, ft0);		
+		this.setMaterialValues(BidissipativeMaterial.F_T_E, fte);
+		this.setMaterialValues(BidissipativeMaterial.D_T_0, dt0);
+		this.setMaterialValues(BidissipativeMaterial.C_T, ct);
+		this.setMaterialValues(BidissipativeMaterial.BTH_T, btht);
+		this.setMaterialValues(BidissipativeMaterial.F_C_0, fc0);		
+		this.setMaterialValues(BidissipativeMaterial.F_C_E, fce);
+		this.setMaterialValues(BidissipativeMaterial.D_C_0, dc0);
+		this.setMaterialValues(BidissipativeMaterial.C_C, cc);
+		this.setMaterialValues(BidissipativeMaterial.BTH_C, bthc);
+		this.setMaterialValues(MicroplaneMaterial.A1, a1);
+		this.setMaterialValues(MicroplaneMaterial.P1, p1);
+		this.setMaterialValues(MicroplaneMaterial.A, a);		
+		this.setMaterialValues(MicroplaneMaterial.P, p);
+		this.setMaterialValues(MicroplaneMaterial.B, b);
+		this.setMaterialValues(MicroplaneMaterial.Q, q);
+		this.setMaterialValues(MicroplaneMaterial.A2, a2);
+		this.setMaterialValues(MicroplaneMaterial.P2, p2);
+		this.setMaterialValues(BidissipativeMaterial.A_T, at);
+		this.setMaterialValues(BidissipativeMaterial.B_T, bt);
+		this.setMaterialValues(BidissipativeMaterial.A_C, ac);
+		this.setMaterialValues(BidissipativeMaterial.B_C, bc);
+		this.setMaterialValues(BidissipativeMaterial.KA_T, kt);
+		this.setMaterialValues(BidissipativeMaterial.KA_C, kc);	
+		this.setMaterialValues(BidissipativeMaterial.ALPHA, alpha);			
+	}	
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -392,6 +459,11 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
 	@Override
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+		if (constModel instanceof UCMMultipleLoadingFunction) {
+			if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFICMBiDissipativeDamageModelFilter) {
+				return true;				
+			}
+		}
 		return false;
 	}
 
