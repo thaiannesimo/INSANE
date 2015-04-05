@@ -7741,6 +7741,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
 				}
 				
+				if (material instanceof DruckerPrager) {
+					OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+					elmHardLaw.addAttribute("class", "" + ((DruckerPrager) material).getInelasticLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmHardLaw);
+
+					InelasticLaw inelasticLaw = ((DruckerPrager) material).getInelasticLaw();
+					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+				}
+				
 				if (material instanceof ThermoForceMaterial) {
 					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
 					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);

@@ -310,14 +310,11 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros default do aco: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/Cº; densidade especifica = 7850.0 kg/m³  
-		imats.add(new LinearElasticOrthotropic());
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/Cº; densidade especifica = 7850.0 kg/m³  
+		imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));			// double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());
 		imats.add(new PolarLinearElasticIsotropic());
-		imats.add(new PolarVonMises());
-		// imats.add(new VonMises(0.0, 0.0, 0.0, 0.0, 0.0));
-		imats.add(new DruckerPrager(200000.0, 2000.0, 0.2, 150.0, 0.54, 0.54));										// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
 		imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); 							// double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
 		imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); 						// double e0, double ni, double e2, double fc, double ft, double et, double bth
 		imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));					// double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
@@ -338,6 +335,9 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ExponentialDamage(20000.0, 0.2, 0.0001, 0.05, 0.85, 5000.0));									// double e0, double ni, double ko, double bth, double alpha, double betha
 		imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));								// double elast, double hardening, double ni, double fy, double r, double s
 		imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));														// double elast, double hardening, double ni, double fy
+		imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));													// double elast, double hardening, double kinematichardening, double ni, double fy
+		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54));										// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
+		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 0.0, 0.0, 0.0, 0.0));								// double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
 		imats.add(new ThermoForceMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
 		imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));									// double e0, double ni, double ft, double bth, double b, double gf																													
 		imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3,				// double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha

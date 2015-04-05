@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMicropolarVonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -128,9 +129,10 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof PolarVonMisesConstModel) {
 			return true;
-		}
-		if (a instanceof UCMSingleLoadingFunction) {
-			return true;
+		} else if (a instanceof UCMSingleLoadingFunction) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMMicropolarVonMises) {
+				return true;				
+			}				
 		}
 		return false;
 	}

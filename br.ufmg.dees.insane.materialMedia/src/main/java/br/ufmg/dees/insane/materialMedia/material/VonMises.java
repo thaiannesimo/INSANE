@@ -394,16 +394,19 @@ public class VonMises extends ElastoPlasticMaterial {
 		if (a instanceof VonMisesConstModel) {
 			return true;
 		} else if (a instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises || ((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises && !(this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))) {
 				return true;				
 			}
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening && this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS)) {
+				return true;
+			}		
 		}
 		return false;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
+	public double getBulkModulus() { // Bulk Modulus - Modulo Volumetrico
 		return 0;
 	}
 }
