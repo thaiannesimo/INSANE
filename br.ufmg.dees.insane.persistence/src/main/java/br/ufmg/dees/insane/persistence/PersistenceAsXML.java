@@ -144,6 +144,7 @@ import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MomentCurvatureMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
@@ -7747,6 +7748,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					elmMaterial.addChild(elmHardLaw);
 
 					InelasticLaw inelasticLaw = ((DruckerPrager) material).getInelasticLaw();
+					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+				}
+				
+				if (material instanceof PolarVonMises) {
+					OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+					elmHardLaw.addAttribute("class", "" + ((PolarVonMises) material).getInelasticLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmHardLaw);
+
+					InelasticLaw inelasticLaw = ((PolarVonMises) material).getInelasticLaw();
 					fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
 				}
 				

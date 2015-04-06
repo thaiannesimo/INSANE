@@ -212,7 +212,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
 	/** {@inheritDoc} */
 	public String[] getConstitutiveModelTypes() {
-		String[] types = new String[21];
+		String[] types = new String[20];
 		types[0] = PlaneStaticAnalysis.LINAR_ANALYSIS;		
 		types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
 		types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
@@ -229,12 +229,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		types[13] = PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES;
 		types[14] = PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES;
 		types[15] = PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER;
-		types[16] = PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES;
-		types[17] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
-		types[18] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
-//		types[19] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
-		types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
-		types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
+//		types[] = PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES;
+		types[16] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
+		types[17] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
+//		types[] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
+		types[18] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
+		types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
 		return types;
 	}
 
@@ -1640,6 +1640,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 			//setting the defaut Material
 			this.addMaterial("Material", "PolarVonMises", this.getValidMaterialMap("PolarVonMises"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 			
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		

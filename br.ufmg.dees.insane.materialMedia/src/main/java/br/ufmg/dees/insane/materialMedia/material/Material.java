@@ -337,7 +337,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));														// double elast, double hardening, double ni, double fy
 		imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));													// double elast, double hardening, double kinematichardening, double ni, double fy
 		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54));										// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
-		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 0.0, 0.0, 0.0, 0.0));								// double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
+		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));							// double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
 		imats.add(new ThermoForceMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
 		imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));									// double e0, double ni, double ft, double bth, double b, double gf																													
 		imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3,				// double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
@@ -740,7 +740,7 @@ public abstract class Material implements Serializable, Documentable {
 			return true;
 		}
 		if (mat instanceof PolarVonMises) {
-			return false;
+			return true;
 		}
 		if (mat instanceof Ozbolt) {
 			return false;
