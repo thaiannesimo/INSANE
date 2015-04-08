@@ -188,9 +188,9 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 
 					tStart = new Date().getTime();
 
-					SemiGrid cavendish = new SemiGrid(elementSize, boundary, hex.isSelected());
-					cavendish.fillNodes();
-					cavendish.fillHEDS();
+					SemiGrid nodes = new SemiGrid(elementSize, boundary, hex.isSelected());
+					nodes.fillNodes();
+					nodes.fillHEDS();
 
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
@@ -199,9 +199,9 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 					tStart = new Date().getTime();
 
 					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
-					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
+					int i = nodes.getNewDataStructure().getVerticesList().size() - 1;
 					do {
-						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
+						inverted.add(nodes.getNewDataStructure().getVerticesList().get(i));
 						i += -1;
 					} while (i >= 0);
 
@@ -221,7 +221,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 					tStart = new Date().getTime();
 
 					for (int j = 0; j < delaunay.getTris().size(); j++) {
-						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
+						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
 							delaunay.getTris().remove(j);
 							j--;
 						}

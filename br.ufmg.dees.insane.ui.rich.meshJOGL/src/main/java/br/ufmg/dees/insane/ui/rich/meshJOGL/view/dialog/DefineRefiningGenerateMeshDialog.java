@@ -189,6 +189,8 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 					cavendish.fillNodes();
 					cavendish.fillHEDS();
 					
+					controller.setModel(cavendish.getNewDataStructure());
+					
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("cavendish: " + executionTime);
@@ -219,7 +221,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 					tStart = new Date().getTime();
 					
 					for (int j = 0; j < delaunay.getTris().size(); j++) {
-						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
+						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
 							delaunay.getTris().remove(j);
 							j--;
 						}

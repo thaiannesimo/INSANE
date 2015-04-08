@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Boundary;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Cavendish;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author gabriel
@@ -211,12 +212,38 @@ public class CavendishDialog extends JDialog implements ActionListener {
 					tStart = new Date().getTime();
 
 					for (int j = 0; j < delaunay.getTris().size(); j++) {
-						if (!delaunay.getTriBaricenter(j).isPointInPolygon(boundary.getNewNodes())) {
+						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
 							delaunay.getTris().remove(j);
 							j--;
 						}
 					}
+
 					controller.setModel(delaunay.fillHalfEdge());
+					
+					//
+					//					for (int j = 0; j < controller.getModel().getFacesList().size(); j++) {
+					//						
+					//						double x = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getX() +
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(1).getVertex().getCoords().getX() + 
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(2).getVertex().getCoords().getX();
+					//						double y = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getY() +
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(1).getVertex().getCoords().getY() + 
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(2).getVertex().getCoords().getY();
+					//						double z = controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords().getZ() +
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(1).getVertex().getCoords().getZ() + 
+					//								controller.getModel().getFacesList().get(j).getLoopList().getFirst().getHalfEdgeList().get(2).getVertex().getCoords().getZ();
+					//
+					//						x = x / 3.0;
+					//						y = y / 3.0;
+					//						z = z / 3.0;
+					//						IPoint3d p = new IPoint3d(x, y, z);
+					//						
+					//						if (!boundary.checkBoundary(p)) {
+					//							controller.getModel().getFacesList().remove(j);
+					//							j--;
+					//						}
+					//						
+					//					}
 
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;

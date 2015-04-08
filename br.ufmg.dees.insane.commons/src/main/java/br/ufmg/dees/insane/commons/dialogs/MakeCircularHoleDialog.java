@@ -655,7 +655,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 		}
 		if (pos == 75) {
 			p.setX(center.getX());
-			p.setY(center.getX() - ray);
+			p.setY(center.getY() - ray);
 			p.setZ(center.getZ());
 		}
 		opMV.addVertex(p);

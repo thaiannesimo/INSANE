@@ -268,7 +268,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		Face aux = null;
 		for (int i = 0; i < facesList.size(); i++) {
 			Face face = facesList.get(i);
-			if (face.equals(id)) {
+			if (face.getId().equals(id)) {
 				aux = face;
 				break;
 			}
@@ -1998,7 +1998,7 @@ public class HalfEdgeDataStructure implements Serializable {
 			f.setLoopList(this.getFacesList().get(i).getLoopList());
 			newFacesList.add(f);
 		}
-
+		
 		for (int i = 0; i < newFacesList.size(); i++) {
 			copyFace(newFacesList.get(i));
 		}
@@ -2008,7 +2008,7 @@ public class HalfEdgeDataStructure implements Serializable {
 		for (int i = 0; i < newVerticesList.size(); i++) {
 			copyVertex(newVerticesList.get(i));
 		}
-
+		
 		return newDataStructure;
 
 	}
@@ -2237,7 +2237,8 @@ public class HalfEdgeDataStructure implements Serializable {
 			} else { // if internal loop, add hole to the face
 				Loop loop = new Loop();
 				loop.setHalfEdgeList(heList);
-				face.getLoopList().add(loop);
+				newDataStructure.getFacesList().getLast().getLoopList().add(loop);
+				loop.setFace(newDataStructure.getFacesList().getLast());
 				if (isCircle) {
 					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
 					newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());

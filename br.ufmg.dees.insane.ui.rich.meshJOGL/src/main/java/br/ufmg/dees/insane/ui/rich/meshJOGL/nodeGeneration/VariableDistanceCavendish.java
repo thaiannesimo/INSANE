@@ -16,8 +16,9 @@ public class VariableDistanceCavendish {
 	private int attemptsTol = 3;
 	private double percentageTol = 0.8;
 	private HalfEdgeDataStructure newDataStructure;
-	private HalfEdgeDataStructure dataStructure;
-	private LinkedList<IPoint3d> boundary = new LinkedList<IPoint3d>();
+	private HalfEdgeDataStructure originalDataStructure;
+	private VariableDistanceBoundary boundary;
+	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
 	private int initialNodeNumber;
@@ -28,7 +29,8 @@ public class VariableDistanceCavendish {
 		this.d = boundary.getMinDist() * percentageTol;
 		this.minDist = boundary.getMinDist();
 		this.maxDist = boundary.getMaxDist();
-		this.boundary = boundary.getNewNodes();
+		this.boundary = boundary;
+		this.boundaryNodes = boundary.getBoundaryNodes();
 		this.exp = boundary.isExp();
 		for (int i = 0; i < boundary.getReferences().size(); i++) {
 			this.references.add(new Vertex("", boundary.getReferences().get(i).getCoords().clone()));
@@ -38,7 +40,8 @@ public class VariableDistanceCavendish {
 		for (int i = 0; i < initialNodeNumber; i++) {
 			this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
 		}
-		this.dataStructure = boundary.getDataStructure();
+		this.originalDataStructure = boundary.getOriginalDataStructure();
+		System.out.println(initialNodeNumber);
 	}
 
 
@@ -92,13 +95,13 @@ public class VariableDistanceCavendish {
 
 
 	public LinkedList<IPoint3d> getBoundary() {
-		return boundary;
+		return boundaryNodes;
 	}
 
 
 
 	public void setBoundary(LinkedList<IPoint3d> boundary) {
-		this.boundary = boundary;
+		this.boundaryNodes = boundary;
 	}
 
 
@@ -117,41 +120,41 @@ public class VariableDistanceCavendish {
 
 	public void fillNodes() {
 
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			boolean add = true;
-			if (dataStructure.getVerticesList().get(i).isCtrlVertex()) {
-				add = false;
-			}
-			for (int j = 0; j < nodes.size(); j++) {
-				if (dataStructure.getVerticesList().get(i).getCoords().distance(nodes.get(j)) < 0.000000000001) {
-					add = false;
-					if (!add) {
-						break;
-					}
-				}
-			}
-			if (add) {
-				nodes.add(dataStructure.getVerticesList().get(i).getCoords());
-			}
-		}
+//		for (int i = 0; i < originalDataStructure.getVerticesList().size(); i++) {
+//			boolean add = true;
+//			if (originalDataStructure.getVerticesList().get(i).isCtrlVertex()) {
+//				add = false;
+//			}
+//			for (int j = 0; j < nodes.size(); j++) {
+//				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(nodes.get(j)) < 0.000000000001) {
+//					add = false;
+//					if (!add) {
+//						break;
+//					}
+//				}
+//			}
+//			if (add) {
+//				nodes.add(originalDataStructure.getVerticesList().get(i).getCoords());
+//			}
+//		}
 
-		double xMin = boundary.get(0).getX();
-		double xMax = boundary.get(0).getX();
-		double yMin = boundary.get(0).getY();
-		double yMax = boundary.get(0).getY();
+		double xMin = boundaryNodes.get(0).getX();
+		double xMax = boundaryNodes.get(0).getX();
+		double yMin = boundaryNodes.get(0).getY();
+		double yMax = boundaryNodes.get(0).getY();
 
-		for (int i = 0; i < boundary.size(); i++) {
-			if (boundary.get(i).getX() < xMin) {
-				xMin = boundary.get(i).getX();
+		for (int i = 0; i < boundaryNodes.size(); i++) {
+			if (boundaryNodes.get(i).getX() < xMin) {
+				xMin = boundaryNodes.get(i).getX();
 			}
-			if (boundary.get(i).getX() > xMax) {
-				xMax = boundary.get(i).getX();
+			if (boundaryNodes.get(i).getX() > xMax) {
+				xMax = boundaryNodes.get(i).getX();
 			}
-			if (boundary.get(i).getY() < yMin) {
-				yMin = boundary.get(i).getY();
+			if (boundaryNodes.get(i).getY() < yMin) {
+				yMin = boundaryNodes.get(i).getY();
 			}
-			if (boundary.get(i).getY() > yMax) {
-				yMax = boundary.get(i).getY();
+			if (boundaryNodes.get(i).getY() > yMax) {
+				yMax = boundaryNodes.get(i).getY();
 			}
 		}
 
@@ -197,12 +200,12 @@ public class VariableDistanceCavendish {
 				
 				while (attempts < attemptsTol) {
 					
-					double xAl = dx + (d * Math.random() / Math.sqrt(2.0));
-					double yAl = dy + (d * Math.random() / Math.sqrt(2.0));
+					double xAl = dx + (d * percentageTol * Math.random() / 2.0);
+					double yAl = dy + (d * percentageTol * Math.random() / 2.0);
 					IPoint3d candidate = new IPoint3d(xAl, yAl);
 					double nd = getNodalDistance(candidate);
 					
-					if (candidate.isPointInPolygon(boundary)) {
+					if (boundary.checkBoundary(candidate)) {
 						
 						boolean ok = true;
 						
@@ -233,13 +236,13 @@ public class VariableDistanceCavendish {
 					
 				}
 				
-				//dy += ndDx / Math.sqrt(2.0);
-				dy += d * percentageTol / Math.sqrt(2.0);
+				dy += ndDx * percentageTol  / 2.0;
+				//dy += d * percentageTol / 2.0;
 				
 			} while (dy < yMax);
 			
-			//dx += dYMin / Math.sqrt(2.0);
-			dx += d * percentageTol / Math.sqrt(2.0);
+			dx += dYMin * percentageTol  / 2.0;
+			//dx += d * percentageTol  / 2.0;
 			
 		} while (dx < xMax);
 		
