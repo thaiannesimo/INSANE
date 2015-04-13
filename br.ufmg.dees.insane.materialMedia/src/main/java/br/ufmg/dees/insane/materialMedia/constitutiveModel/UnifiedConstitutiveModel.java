@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSI
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
@@ -327,6 +328,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		if (constModel.equals("SLFICM_MazarsLemaitre")) {
 			filter = new SLFICMMazarsLemaitre();
 			return filter;
+		} else if (constModel.equals("SLFICM_Micropolar_MazarsLemaitre")) {
+			filter = new SLFICMMicropolarMazarsLemaitre();
 		} else if (constModel.equals("SLFICM_SimoJu")) {
 			filter = new SLFICMSimoJu();
 			return filter;

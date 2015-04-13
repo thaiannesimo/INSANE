@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** 
  * A class representing Material's Polar Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
- * @since 15/11/2005, last modified June 2008
+ * @since 15/11/2005, last modified april 2015
  */
 public class PolarVonMises extends ElastoPlasticMaterial implements MicromorphicMaterial {
 
@@ -81,37 +81,93 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
+		/*
+		 * Returns the 6 x 6 matrix of material values
+		 * 
+		 * |  E       v      v   Lt   eta   eta |
+		 * |  v       E      v   eta   Lt   eta |
+		 * |  v       v      E   eta  eta    Lf |
+		 * |  Lf    alpha  alpha  G   0      0  |
+		 * | alpha    Lf   alpha  0   G      0  |
+		 * | alpha  alpha   Lf    0   0      G  |
+		 */
+		
+		double elasticity = 0.0;
+		double poisson = 0.0;
+		double shearModulus = 0.0;
+		double bendingLength = 0.0;
+		double alpha = 0.0;
+		double torsionLength = 0.0;
+		double eta = 0.0;
+		
+		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
+			elasticity = this.getMaterialValues(Material.ELASTICITY);
+		}
+		
+		if (this.getMaterialValues().containsKey(Material.POISSON)) {
+			poisson = this.getMaterialValues(Material.POISSON);
+		}
+		
+		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+			shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
+		} else {
+			shearModulus = this.getShearModulus();
+		}
+		
+		if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_BENDING)) {
+			bendingLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
+		}
+		
+		if (this.getMaterialValues().containsKey(MicromorphicMaterial.ALPHA)) {
+			alpha = this.getMaterialValues(MicromorphicMaterial.ALPHA);
+		}
+		
+		if (this.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TORSION)) {
+			torsionLength = this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION);
+		}
+		
+		if (this.getMaterialValues().containsKey(MicromorphicMaterial.ETA)) {
+			eta = this.getMaterialValues(MicromorphicMaterial.ETA);
+		}
+		
 		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(0, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(0, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(1, 4, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(1, 5, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(2, 3, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(2, 4, (this.getMaterialValues(MicromorphicMaterial.ETA).doubleValue()));
-		pt.setElement(2, 5, (this.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION).doubleValue()));
-		pt.setElement(3, 0, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(3, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
-		pt.setElement(4, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 1, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(4, 2, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
-		pt.setElement(5, 0, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 1, (this.getMaterialValues(MicromorphicMaterial.ALPHA).doubleValue()));
-		pt.setElement(5, 2, (this.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
+		
+		pt.setElement(0, 0, elasticity);
+		pt.setElement(0, 1, poisson);
+		pt.setElement(0, 2, poisson);
+		pt.setElement(0, 3, bendingLength);
+		pt.setElement(0, 4, eta);
+		pt.setElement(0, 5, eta);
+		
+		pt.setElement(1, 0, poisson);
+		pt.setElement(1, 1, elasticity);
+		pt.setElement(1, 2, poisson);
+		pt.setElement(1, 3, eta);
+		pt.setElement(1, 4, torsionLength);
+		pt.setElement(1, 5, eta);
+		
+		pt.setElement(2, 0, poisson);
+		pt.setElement(2, 1, poisson);
+		pt.setElement(2, 2, elasticity);
+		pt.setElement(2, 3, eta);
+		pt.setElement(2, 4, eta);
+		pt.setElement(2, 5, torsionLength);
+		
+		pt.setElement(3, 0, bendingLength);
+		pt.setElement(3, 1, alpha);
+		pt.setElement(3, 2, alpha);
+		pt.setElement(3, 3, shearModulus);
+		
+		pt.setElement(4, 0, alpha);
+		pt.setElement(4, 1, bendingLength);
+		pt.setElement(4, 2, alpha);
+		pt.setElement(4, 4, shearModulus);
+		
+		pt.setElement(5, 0, alpha);
+		pt.setElement(5, 1, alpha);
+		pt.setElement(5, 2, bendingLength);
+		pt.setElement(5, 5, shearModulus);
+		
 		return pt;
 	}	
 

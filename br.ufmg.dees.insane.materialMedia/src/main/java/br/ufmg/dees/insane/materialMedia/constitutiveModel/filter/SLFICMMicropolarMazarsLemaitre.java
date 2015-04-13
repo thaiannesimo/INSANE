@@ -1,0 +1,233 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
+
+import java.io.Serializable;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+
+/**
+ * A class representing an isotropic Mazars-Lemaitre constitutive
+ * model for a micro-polar continuum.
+ * @author Lapo Gori
+ * @since march 2015
+ *
+ */
+public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFilter implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+	
+	/**
+	 * The equivalent measure of deformation.
+	 */
+	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+
+	/**
+	 * The generalized strain tensor of the micro-polar continuum.
+	 */
+	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+
+	/** Constructs this Constitutive Model. */
+	public SLFICMMicropolarMazarsLemaitre() {
+
+	}
+	
+	/** {@inheritDoc} */
+	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR)));
+		Tensor m = new Tensor(elasticTensor.cont(strainTensor));
+		m.scale(-1.0);
+		return m;
+	}
+	
+	/** {@inheritDoc} */
+	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor strainTensor = new Tensor((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR));
+		double eqvs = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN);
+		Tensor n;
+		if (eqvs > 0) {
+			n = new Tensor(strainTensor.scale(1.0 / eqvs));
+		} else {
+			n = new Tensor(2, 6);
+		}
+		return n;
+	}
+	
+	/** {@inheritDoc} */
+	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor h = new Tensor(0);
+		double dwdk = ((Double) cv.get(SLFICMMicropolarMazarsLemaitre.TDAMAGE));
+		h.setElement(0, 0, dwdk);
+		return h;
+	}
+	
+	/**
+	 * Evaluates and returns the equivalent strain.
+	 * @param strainTensor the generalized strain tensor
+	 * @return eqv the equivalent strain
+	 */
+	private double getEquivalentStrain(Tensor strainTensor) {
+		
+		/*
+		 * For the Mazars-Lemaitre model extended to the micro-polar 
+		 * continuum we refer to the following equivalent strain
+		 * 
+		 *  eq = sqrt(gamma_ij gamma_ij + kappa_ij kappa_ij)
+		 * 
+		 */
+		
+		Tensor eqvs = new Tensor(strainTensor.cont(strainTensor));
+		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
+		return value;
+	}
+	
+	/** {@inheritDoc} */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		
+		//The generalized strain tensor of the micro-polar continuum
+		Tensor strainTensor = new Tensor(2, 6);
+		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+
+		double eqvs = this.getEquivalentStrain(strainTensor);
+		cv.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strainTensor);
+		cv.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
+
+		// Computing the historical variable.
+		double preMaxStrain = (Double) previous.get(SLFICMMicropolarMazarsLemaitre.KAPPA);
+		if (preMaxStrain <= eqvs) {
+			cv.put(SLFICMMicropolarMazarsLemaitre.KAPPA, eqvs);
+		} else {
+			cv.put(SLFICMMicropolarMazarsLemaitre.KAPPA, preMaxStrain);
+		}
+		this.unLoadLaw(e, am, mat, cv, previous);
+	}
+	
+	/**
+	 * The method computes the unload law.
+	 * @param e strain eigenvalues.
+	 * @param am analysis model.
+	 * @param mat material.
+	 * @param cv constitutive variables.
+	 * @param previous constitutive variables.
+	 */
+	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		double curEQVStrain = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN);
+		double curSDAMAGE = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.TDAMAGE);
+		double prevSDAMAGE = (Double) previous.get(SLFICMMicropolarMazarsLemaitre.SDAMAGE);
+
+		double k0 = ((MazarsLemaitreMicropolarMaterial) mat).getDamageLaw().getKappa0();
+		double kcur = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.KAPPA);
+		double kprev = (Double) previous.get(SLFICMMicropolarMazarsLemaitre.KAPPA);
+
+		double f = curEQVStrain - kcur;
+		double kp = kcur - kprev;
+		double fp = f - ((Double) previous.get(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION));
+
+		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+			// Elastic behavior
+			curSDAMAGE = 0.0;
+			curTDAMAGE = 0.0;
+		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+			// Loading with damage
+			curSDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsLemaitreMicropolarMaterial) mat).getInelasticModulus(curEQVStrain);
+		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+			// Unloading
+			curSDAMAGE = prevSDAMAGE;
+			curTDAMAGE = 0.0;
+		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+			// Reloading
+			curSDAMAGE = prevSDAMAGE;
+			curTDAMAGE = 0.0;
+		} else {
+			// System.out.println("Tilt");
+		}
+
+		cv.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, f);
+		cv.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, curSDAMAGE);
+		cv.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
+	}
+	
+	/** {@inheritDoc} */
+	public int getNumberOfPreviousVariables() {
+		return 6;
+	}
+
+	/** {@inheritDoc} */
+	public int getNumberOfVariables() {
+		return 6;
+	}
+
+	/** {@inheritDoc} */
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+		previous.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
+		previous.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
+		previous.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
+		Tensor strp = new Tensor(2, 6);
+		previous.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strp);
+
+		previous.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+		double k0 = ((MazarsLemaitreMicropolarMaterial) mat).getDamageLaw().getKappa0();
+		previous.put(SLFICMMicropolarMazarsLemaitre.KAPPA, k0);
+
+		cv.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
+		cv.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
+		cv.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
+		Tensor strcv = new Tensor(2, 6);
+		cv.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strcv);
+
+		cv.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+		cv.put(SLFICMMicropolarMazarsLemaitre.KAPPA, k0);
+
+		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+	}
+
+	/** {@inheritDoc} */
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		previous.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN));
+		previous.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, cv.get(SLFICMMicropolarMazarsLemaitre.SDAMAGE));
+		previous.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, cv.get(SLFICMMicropolarMazarsLemaitre.TDAMAGE));
+		previous.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR));
+		previous.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, cv.get(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION));
+		previous.put(SLFICMMicropolarMazarsLemaitre.KAPPA, cv.get(SLFICMMicropolarMazarsLemaitre.KAPPA));
+	}
+
+}

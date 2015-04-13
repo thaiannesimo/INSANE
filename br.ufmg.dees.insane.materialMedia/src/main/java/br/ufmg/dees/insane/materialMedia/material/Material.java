@@ -310,7 +310,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/m²; G = 7.7e7 kN/m²; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/Cº; densidade especifica = 7850.0 kg/m³  
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/mï¿½; G = 7.7e7 kN/mï¿½; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/Cï¿½; densidade especifica = 7850.0 kg/mï¿½  
 		imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));			// double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());
@@ -328,6 +328,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0, 0.05));													// double e0, double ni, double kr, double shearFactor
 		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2, 0.05));												// double e0, double ni, double shearFactor
 		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2, 0.05));													// double e0, double ni, double shearFactor
+		imats.add(new MazarsLemaitreMicropolarMaterial());
 		imats.add(new SimoJuMaterial(20000.0, 0.2, 0.05));															// double e0, double ni, double shearFactor
 		imats.add(new IFIMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
 		imats.add(new JuMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
@@ -503,6 +504,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (MazarsLemaitreMaterial.class.getSimpleName().equals(mat)) {
 			material = new MazarsLemaitreMaterial();
+		}
+		if (MazarsLemaitreMicropolarMaterial.class.getSimpleName().equals(mat)) {
+			material = new MazarsLemaitreMicropolarMaterial();
 		}
 		if (DeVreeMaterial.class.getSimpleName().equals(mat)) {
 			material = new DeVreeMaterial();

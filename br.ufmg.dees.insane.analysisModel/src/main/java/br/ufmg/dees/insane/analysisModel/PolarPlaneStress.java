@@ -217,6 +217,31 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
+		
+		/*
+		 * Returns the fourth-order tensor with dimension 6 that performs
+		 * the operation
+		 * 
+		 * | sxx sxy 0 0 0   0   |	   | exx exy  0  0 0   0   |
+		 * | syx syy 0 0 0   0   |     | eyx eyy  0  0 0   0   | 
+		 * |  0   0  0 0 0   0   | = E |  0   0  ezz 0 0   0   |
+		 * |  0   0  0 0 0 mxz/Lf|     |  0   0   0  0 0 kxz*Lf|
+		 * |  0   0  0 0 0 myz/Lf|     |  0   0   0  0 0 kyz*Lf|
+		 * |  0   0  0 0 0   0   |     |  0   0   0  0 0   0   |
+		 * 
+		 * The only non-zero components of this tensor are:
+		 * E1111 = E/(1-v^2)
+		 * E1122 = Ev/(1-v^2)
+		 * E2211 = Ev/(1-v^2)
+		 * E2222 = E/(1-v^2)
+		 * E1212 = G + a
+		 * E1221 = G - a
+		 * E2112 = G - a
+		 * E2121 = G + a
+		 * E4646 = 2G
+		 * E5656 = 2G
+		 */
+		
 		Tensor s = new Tensor(4, 6);
 		
 		double el = e.getElement(0, 0);
@@ -280,6 +305,31 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
+		
+		/*
+		 * Returns the compliance tensor, e.i. the tensor that 
+		 * performs the operation
+		 * 
+		 * | exx exy  0  0 0   0   |	 | sxx sxy 0 0 0   0   |
+		 * | eyx eyy  0  0 0   0   |     | syx syy 0 0 0   0   |
+		 * |  0   0  ezz 0 0   0   | = C |  0   0  0 0 0   0   |
+		 * |  0   0   0  0 0 kxz*Lf|     |  0   0  0 0 0 mxz/Lf|
+		 * |  0   0   0  0 0 kyz*Lf|     |  0   0  0 0 0 myz/Lf|
+		 * |  0   0   0  0 0   0   |     |  0   0  0 0 0   0   |
+		 * 
+		 * The only non-zero components if this tensor are
+		 * C1111 = 1/E
+		 * C1122 = -v/E
+		 * C2211 = -v/E
+		 * C2222 = 1/E
+		 * C1212 = (G + a)/(4Ga)
+		 * C1221 = - (G - a)/(4Ga)
+		 * C2112 = - (G - a)/(4Ga)
+		 * C2121 = (G + a)/(4Ga)
+		 * C4646 = 1/(2G)
+		 * C5656 = 1/(2G)
+		 */
+		
 		Tensor c = new Tensor(4, 6);
 		
 		double el = e.getElement(0, 0);
@@ -306,6 +356,20 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		
+		/*
+		 * Returns the 6 x 6 matrix
+		 * 
+		 * | exx exy  0  0 0   0   |
+		 * | eyx eyy  0  0 0   0   |   
+		 * |  0   0  ezz 0 0   0   | 
+		 * |  0   0   0  0 0 kxz*Lf|    
+		 * |  0   0   0  0 0 kyz*Lf|     
+		 * |  0   0   0  0 0   0   | 
+		 * 
+		 * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
+		 */
+		
 		IMatrix tn = new IMatrix(6, 6);
 		
 		tn.setElement(0, 0, a.getElement(0)); //exx
@@ -323,6 +387,20 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		
+		/*
+		 * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] 
+		 * taking the values from the 6 x 6 matrix
+		 * 
+		 * | sxx sxy  0  0 0   0   |
+		 * | syx syy  0  0 0   0   |   
+		 * |  0   0   0  0 0   0   | 
+		 * |  0   0   0  0 0 mxz/Lf|    
+		 * |  0   0   0  0 0 myz/Lf|     
+		 * |  0   0   0  0 0   0   | 
+		 * 
+		 */
+		
 		IVector vec = new IVector(6);
 
 		vec.setElement(0, a.getElement(0, 0)); //sxx
@@ -341,8 +419,16 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	public IMatrix reduceToMatrix(Tensor tn) {
 		/*
 		 * Reduce a fourth order tensor with dimension equal to 6
-		 * to a 6 x 6 matrix
+		 * to a 6 x 6 matrix, compatible with the format
+		 * 
+		 * |  sxx   |          |  exx   |
+		 * |  sxy   |		   |  exy   |	
+		 * |  syx   | = Matrix |  eyx   |
+		 * |  syy   |          |  eyy   | 
+		 * | mxz/Lf |          | kxz*Lf |
+		 * | myz/Lf |          | kxz*Lf |
 		 */
+		
 		IMatrix s = new IMatrix(6, 6);
 
 		s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
@@ -393,6 +479,20 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		
+		/*
+		 * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] 
+		 * taking the values from the 6 x 6 matrix
+		 * 
+		 * | exx exy  0  0 0   0   |
+		 * | eyx eyy  0  0 0   0   |   
+		 * |  0   0  ezz 0 0   0   | 
+		 * |  0   0   0  0 0 kxz*Lf|    
+		 * |  0   0   0  0 0 kyz*Lf|     
+		 * |  0   0   0  0 0   0   | 
+		 * 
+		 */
+		
 		IVector vec = new IVector(6);
 		
 		vec.setElement(0, a.getElement(0, 0)); //exx
