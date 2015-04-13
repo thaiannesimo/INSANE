@@ -57,11 +57,11 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 		// Parcel Volumetric
 		Tensor vol = new Tensor(2);
 		vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-		Tensor eV = vol.ijDOTji(strainTensor);
+		Tensor eV = vol.ijDOTij(strainTensor);
 		// Parcel Deviatoric
 		Tensor dev = new Tensor(3);
 		dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(MicroplaneMaterialPoint.NORMAL));
-		Tensor eD = dev.ijkDOTji(strainTensor);
+		Tensor eD = dev.ijkDOTij(strainTensor);
 		// Strain Vector with V-D Split
 		IVector splitStrain = new IVector(4);
 		splitStrain.setElement(0, eV.getValue());
