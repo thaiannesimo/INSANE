@@ -156,7 +156,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return yielding function
 	 */
-	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double j2 = this.getJ2(cv);
 		double q = ((IVector) cv.get(SLFEPCMVMisesMixHardening.INTERNAL_VARIABLES)).getElement(0);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
@@ -174,7 +174,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return vector.
 	 */
-	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = new IVector(2);
 		double alpha = ((IVector) cv.get(SLFEPCMVMisesMixHardening.ALPHA)).getElement(0);
 		double h = ((Hardenable) mat).getInelasticModulus(alpha);
@@ -194,7 +194,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double dGamma = (Double) cv.get(SLFEPCMVMisesMixHardening.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
 		fYG.scale(dGamma);
@@ -240,7 +240,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector dfds = this.getYieldGradStress(am, mat, cv, previous);
 		IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
 		int size = dfds.getSize() + dfdq.getSize();
@@ -276,7 +276,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return vector
 	 */
-	private IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// df/dq = 1.0 -> see book "Computational Methods for Plasticity: Theory and Applications" -
 		// authors: Souza Neto; Peric; Owen page 204
 		IVector fYGIV = new IVector(2);
@@ -293,7 +293,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] * norm[s[n+1]ij]
 		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 		// m = [(3/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
@@ -384,7 +384,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
 		if (this.getNumHardeningInternalVariables() != 0) {
 			double alpha = ((IVector) cv.get(SLFEPCMVMisesMixHardening.ALPHA)).getElement(0);
@@ -405,7 +405,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// compliance is the matrix that applied to the stress vector, returns the strain vector
 		// for plane stress:
 		//
@@ -456,7 +456,7 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
 		int size = compliance.getNumCol() + d.getNumCol();
 
@@ -480,14 +480,14 @@ public class SLFEPCMVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
 	}
 
 	@Override
-	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
+	public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
 		Tensor dep = new Tensor(2);
 		dep.setTensor(am.getActiveInternalVariablesTensor(vector));
 		return dep;
 	}
 
 	@Override
-	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+	public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
 		int size = am.getNumberOfInternalVariables();
 		IVector dalpha = new IVector(getNumHardeningInternalVariables());
 		for (int i = size; i < vector.getSize(); i++) {

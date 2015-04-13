@@ -31,6 +31,7 @@
 	        	    	<xs:element minOccurs="0" ref="Step"/>
 	       	        	<xs:element minOccurs="0" ref="ToleranceControl"/>
                		 	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
+               		 	<xs:element minOccurs="0" ref="ReturnMappingAlgorithm"/>
                		 	<xs:element minOccurs="0" ref="StepNumber"/>
                		 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
                		 	<xs:element minOccurs="0" ref="ModalProblem"/>
@@ -144,6 +145,7 @@
 	<xs:element name="DirectionControl" type="xs:string"/>
 	<xs:element name="StepNumber" type="xs:integer"/>
 	<xs:element name="FinalLoadFactor" type="xs:double"/>
+	<xs:element name="ReturnMappingAlgorithm" type="xs:string"/>
 		
 	<xs:element name="ModalProblem">
 	    	<xs:complexType>

@@ -259,7 +259,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return Loading function F
 	 */
 	@Override
-	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//					double j2 = this.getJ2(cv);
 		//					double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 		//					double v1 = 1.0 / (1.0 - d); 
@@ -303,7 +303,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return vector.
 	 */
 	@Override
-	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		IVector q = new IVector(1);
 		//		//		//IVector q = new IVector(2);
 		//		double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);  
@@ -386,7 +386,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return Function F's yield gradient
 	 */
 	@Override
-	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		IVector dfds = this.getYieldGradStress(am, mat, cv, previous); 
 		//		IVector dfdp = this.getYieldGradInternalVar(am, mat, cv, previous); 
 		//		IVector dqdy = this.getDamageGrad(am, mat, cv, previous);
@@ -416,7 +416,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return vector
 	 */
 	@Override
-	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		double dGamma = (Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER); // ElastoPlasticConstitutiveModelFilter
 		//		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
 		//		fYG.scale(dGamma);
@@ -477,7 +477,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	//	 * @param previous pr
 	//	 * @return vector
 	//	 */
-	//	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	//	public IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 	//		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 	//		double v1 = 1.0 / (1.0 - d); 
 	//		double qvm = Math.sqrt(3.0 * this.getJ2(cv)) * v1;
@@ -646,7 +646,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return matrix
 	 */
 	@Override
-	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
 		//		if (this.getNumHardeningInternalVariables() != 0) {
 		//			double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
@@ -668,7 +668,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return matrix
 	 */
 	@Override
-	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		IMatrix compliance = am.getCompliance(mat.getPs());
 		//		IMatrix y = this.getY(am, mat, cv);
 		//		int size = compliance.getNumCol() + d.getNumCol() + y.getNumCol();
@@ -722,7 +722,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	 * @return matrix
 	 */
 	@Override
-	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		//		IMatrix compliance = am.getCompliance(mat.getPs());
 		//		IMatrix y = this.getY(am, mat, cv); 
 		//		int size = compliance.getNumCol() + d.getNumCol() + y.getNumCol();
@@ -756,7 +756,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	}
 
 	@Override
-	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) { 
+	public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) { 
 		//		Tensor dep = new Tensor(2);
 		//		dep.setTensor(am.getActiveInternalVariablesTensor(vector));
 		//		return dep;
@@ -764,7 +764,7 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 	}
 
 	@Override
-	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) { 
+	public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) { 
 		//		int size = am.getNumberOfInternalVariables();
 		//		IVector dalpha = new IVector(getNumHardeningInternalVariables() + getNumDamageInternalVariables());
 		//		for (int i = size; i < vector.getSize() - getNumHardeningInternalVariables(); i++) {
@@ -1231,6 +1231,18 @@ public class SLFEPCMLemaitre2 extends ElastoPlasticConstitutiveModelFilter imple
 		previous.put(SLFEPCMLemaitre2.STRESS_TENSOR, cv.get(SLFEPCMLemaitre2.STRESS_TENSOR));
 		previous.put(SLFEPCMLemaitre2.SCALAR_DAMAGE, cv.get(SLFEPCMLemaitre2.SCALAR_DAMAGE));
 		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR)));
+	}
+
+	@Override
+	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

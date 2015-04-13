@@ -570,14 +570,14 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	}
 
 	@Override
-	protected Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
+	public Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
 		Tensor dep = new Tensor(2);
 		dep.setTensor(cpm.getActiveInternalVariablesTensor(vector));
 		return dep;
 	}
 
 	@Override
-	protected IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
+	public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
 		int size = cpm.getNumberOfInternalVariables();
 		IVector dalpha = new IVector(getNumHardeningInternalVariables());
 		for (int i = size; i < vector.getSize(); i++) {
@@ -687,37 +687,37 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 	}
 
 	@Override
-	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
 	@Override
-	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 
@@ -824,5 +824,17 @@ public class SLFEPCMMaterialPointVonMises extends ElastoPlasticConstitutiveModel
 		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
 	} // end of "closest point" method
+
+	@Override
+	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

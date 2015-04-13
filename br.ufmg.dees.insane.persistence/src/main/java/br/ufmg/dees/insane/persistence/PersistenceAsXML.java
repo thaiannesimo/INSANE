@@ -95,6 +95,9 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -369,6 +372,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 	/** The Solution of this persistence. */
 	private Solution solution;
+
+	private ReturnMappingAlgorithm returnMappingAlgorithm;
 
 	private String path = "";
 
@@ -1209,6 +1214,16 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
 			} // end of if (!(iterStragListElement==null)){
 
+			// Read "<ReturnMappingAlgorithm ...>"
+						xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							returnMappingAlgorithm = ReturnMappingAlgorithm.createInstance(text);
+							if (returnMappingAlgorithm == null) {
+								throw new Exception("Invalid ReturnMappingAlgorithm");
+							}
+						} // end of if (!(xmlElement==null))
+	
 			// Read "<ModalProblem ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
 			if (!(xmlElement == null)) {
@@ -4633,7 +4648,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 		Element elm;
 		Shape shp;
 		ConstitutiveModel cm;
-		
+				
 		SubParametricElement subPar;
 		SubParametricElement.setInitialNodes(model.getNodesList());
 		
@@ -4772,6 +4787,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 
 							cm = ConstitutiveModel.createInstance(text, anlModel);
+							if (cm instanceof UnifiedConstitutiveModel){
+								if (((UnifiedConstitutiveModel)cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+									((ElastoPlasticConstitutiveModelFilter)((UnifiedConstitutiveModel)cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+								}
+							}
 							if (cm != null) {
 								model.add(cm);
 							} else {
@@ -4797,7 +4817,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<AnalysisModel...>"
-
+											
 						// Leitura da orientacao dos elementos de mola end a Read "<angle>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Angle"));
 						if (!(xmlElement == null)) {
@@ -4875,7 +4895,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									}
 									layer.setAnalysisModel(model.getAnalysisModel(text));
 								} // end of read "<LayerAnalysisModel...>"
-
+								
 								// Read "<LayerConstitutiveModel...>"
 								layerElement = omElement.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 								if (!(layerElement == null)) {
@@ -4890,7 +4910,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									cm = model.getConstitutiveModel(text);
 									layer.setConstitutiveModel(cm);
 								} // end of read "<LayerConstitutiveModel...>"
-
+								
 								// Read "<BondConstitutiveModel...>"
 								layerElement = omElement.getFirstChildWithName(new QName(ns, "BondConstitutiveModel"));
 								if (!(layerElement == null)) {

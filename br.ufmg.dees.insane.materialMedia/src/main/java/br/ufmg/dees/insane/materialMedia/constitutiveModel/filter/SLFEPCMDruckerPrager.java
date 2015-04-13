@@ -46,6 +46,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	private static final long serialVersionUID = 1L;
 
 	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
+	public static final String APEX = "APEX";
 	private int numHardeningInternalVar = 1;
 	
 	/** Constructs this Constitutive Model. */
@@ -58,17 +59,25 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		Tensor m = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
 		double trSig = m.getElement(0, 0) + m.getElement(1, 1) + m.getElement(2, 2);
 		if (trSig != 0) {
-			Tensor d = new Tensor(2);
-			d.getTensor().setIdentity();
-			d.scale(-(1.0 / 3.0) * trSig);
-			Tensor s = m.add2(d);
-			double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
-			s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
-			Tensor i = new Tensor(2);
-			i.getTensor().setIdentity();
-			i.scale((1.0 / 3.0) * this.getEtat(mat, cv));
-			s.add2(i);
-			return s;
+			boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
+			if (!apex) {
+				Tensor d = new Tensor(2);
+				d.getTensor().setIdentity();
+				d.scale(-(1.0 / 3.0) * trSig);
+				Tensor s = m.add2(d);
+				double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+				s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
+				Tensor i = new Tensor(2);
+				i.getTensor().setIdentity();
+				i.scale((1.0 / 3.0) * this.getEtat(mat, cv));
+				s.add2(i);
+				return s;
+			} else {
+				Tensor s = new Tensor(2);
+				s.getTensor().setIdentity();
+				s.scale((1.0 / 3.0) * this.getEtat(mat, cv));
+				return s;
+			}
 		}
 		//Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain based
 		m.scale(-1.0);
@@ -80,22 +89,29 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));  // n = stress based
 		double trSig = n.getElement(0, 0) + n.getElement(1, 1) + n.getElement(2, 2);
 		if (trSig != 0) {
-			Tensor d = new Tensor(2);
-			d.getTensor().setIdentity();
-			d.scale(-(1.0 / 3.0) * trSig);
-			Tensor s = n.add2(d);
-			double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
-			s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
-			Tensor i = new Tensor(2);
-			i.getTensor().setIdentity();
-			i.scale((1.0 / 3.0) * this.getEta(mat, cv));
-			s.add2(i);
-			return s;
+			boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
+			if (!apex) {
+				Tensor d = new Tensor(2);
+				d.getTensor().setIdentity();
+				d.scale(-(1.0 / 3.0) * trSig);
+				Tensor s = n.add2(d);
+				double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+				s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
+				Tensor i = new Tensor(2);
+				i.getTensor().setIdentity();
+				i.scale((1.0 / 3.0) * this.getEta(mat, cv));
+				s.add2(i);
+				return s;
+			} else {
+				Tensor s = new Tensor(2);
+				s.getTensor().setIdentity();
+				s.scale((1.0 / 3.0) * this.getEta(mat, cv));
+				return s;
+			}
 		}
 		//Tensor nb = this.getLoadingFunctionPotentialGrad(am, mat, cv).ijklDOTkl(n); // nb = strain based
 		return n;
 	}
-
 	/** {@inheritDoc} */
 	
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -194,26 +210,23 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		return etat;
 	}
 	
-	/*(non-Javadoc).
+	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
-	 * @param previous pr
-	 * @return Appropriate return mapping
-	 
-	public boolean isApex(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	 */
+	public void getApex(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double norms = Math.sqrt(this.getJ2(cv));
-		double g0 = 0.0;
-		g0 = mat.getMaterialValues(Material.SHEAR_MODULUS);
+		double g0 = mat.getShearModulus();
 		double dGamma = (Double) cv.get(SLFEPCMDruckerPrager.PLASTIC_MULTIPLIER);
 		double a = norms - g0 * dGamma;
+		boolean apex = false;
 		if (a < 0) {
-			return true;
-		} else  {
-		return false; 
-		}
-	}*/
+			apex = true;
+		} 
+		cv.put(SLFEPCMDruckerPrager.APEX, apex);
+	}
 	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
@@ -223,7 +236,9 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return yielding function
 	 */
-	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
+		if (!apex) {
 		double j2 = this.getJ2(cv);
 		double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
 		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
@@ -231,6 +246,14 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		double alpha = p * (this.getEta(mat, cv));
 		double phi = Math.sqrt(j2) + alpha - q; 
 		return phi;
+		} else {
+		double q = ((IVector) cv.get(SLFEPCMDruckerPrager.INTERNAL_VARIABLES)).getElement(0);
+		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+		double p = (sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2)) / 3.0;
+		double alpha = p * (this.getEta(mat, cv));
+		double phi =  alpha - q; 
+		return phi;
+		}
 	}
 
 
@@ -242,7 +265,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return vector.
 	 */
-	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = new IVector(1);
 		double alpha = ((IVector) cv.get(SLFEPCMDruckerPrager.ALPHA)).getElement(0);
 		double h = ((Hardenable) mat).getInelasticModulus(alpha);
@@ -261,7 +284,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double dGamma = (Double) cv.get(SLFEPCMDruckerPrager.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
 		fYG.scale(dGamma);
@@ -307,7 +330,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector dfds = this.getYieldGradStress(am, mat, cv, previous);
 		IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
 		int size = dfds.getSize() + dfdq.getSize();
@@ -345,7 +368,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return vector
 	 */
-	private IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
 		IVector fYGIV = new IVector(1);
 		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
@@ -361,48 +384,68 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return vector
 	 */
-	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// qvm = [(1/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(1/2) ^ 0.5] * norm[s[n+1]ij]
-		double qvm = Math.sqrt(this.getJ2(cv));
-		// m = [(1/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
-		Tensor n = this.getLoadingFunctionPotential(am, mat, cv);
-		// normM = (1/2) * 0.5
-		double normM = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
-		// a = s[n+1]ij / norm[s[n+1]ij]
-		Tensor a = n.scale2(1.0 / normM);
-
-		Tensor d = new Tensor(2);
-		d.getTensor().setIdentity();
-		Tensor i = new Tensor(4);
-		// i is the 4th order identity tensor:
-		// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
-		// where d(ij) is the Kronecker Delta
-		i.setTensor((d.ikVECjl(d)).getTensor());
-
-		// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
-		// 2nd order identity tensor
-		Tensor aux = d.ijVECkl(d);
-		// aux1 = I(ijkl) - 1(ij) VEC 1(kl)
-
-		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-		//		if (am instanceof PlaneStress) {
-		//			Tensor p = new Tensor(4);
-		//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-		//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-		//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-		//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-		//			p.setValue(3, 3, 3, 3, 2.0);
-		//			aux1 = p;
-		//		}
-
-		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
-		Tensor d2fds2 = new Tensor(4);
-		// ((1/2) / [(1/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
-		d2fds2 = aux2.scale2(1.0 / (qvm * 2.0));
-
-		return am.reduceToMatrix(d2fds2);
+		boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
+		if (!apex) {
+			double qvm = Math.sqrt(this.getJ2(cv));
+			// m = [(1/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
+			Tensor n = this.getLoadingFunctionPotential(am, mat, cv);
+			// normM = (1/2) * 0.5
+			double normM = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
+			// a = s[n+1]ij / norm[s[n+1]ij]
+			Tensor a = n.scale2(1.0 / normM);
+	
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			Tensor i = new Tensor(4);
+			// i is the 4th order identity tensor:
+			// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
+			// where d(ij) is the Kronecker Delta
+			i.setTensor((d.ikVECjl(d)).getTensor());
+	
+			// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
+			// 2nd order identity tensor
+			Tensor aux = d.ijVECkl(d);
+			// aux1 = I(ijkl) - 1(ij) VEC 1(kl)
+	
+			Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+			//		if (am instanceof PlaneStress) {
+			//			Tensor p = new Tensor(4);
+			//			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+			//			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+			//			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+			//			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+			//			p.setValue(3, 3, 3, 3, 2.0);
+			//			aux1 = p;
+			//		}
+	
+			// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
+			//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+			Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+			Tensor d2fds2 = new Tensor(4);
+			// ((1/2) / [(1/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
+			d2fds2 = aux2.scale2(1.0 / (qvm * 2.0));
+	
+			return am.reduceToMatrix(d2fds2);
+				} else {
+		 
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			Tensor i = new Tensor(4);
+			// i is the 4th order identity tensor:
+			// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
+			// where d(ij) is the Kronecker Delta
+			i.setTensor((d.ikVECjl(d)).getTensor());
+	
+			// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
+			// 2nd order identity tensor
+			Tensor aux = d.ijVECkl(d);
+			// aux1 = I(ijkl) - 1(ij) VEC 1(kl)
+	
+			Tensor d2fds2 = i.sub3(aux.scale2(1.0 / 3.0)); 
+			return am.reduceToMatrix(d2fds2);
+		}
 	}
 
 	/**(non-Javadoc).
@@ -413,7 +456,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor d2fdq2 = new Tensor(4);
 		return am.reduceToMatrix(d2fdq2);
 	}
@@ -426,7 +469,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getD2FDSDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getD2FDSDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor d2fdsdq = new Tensor(4);
 		d2fdsdq.getTensor().setIdentity();
 		return am.reduceToMatrix(d2fdsdq);
@@ -454,7 +497,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
 		if (this.getNumHardeningInternalVariables() != 0) {
 			double alpha = ((IVector) cv.get(SLFEPCMDruckerPrager.ALPHA)).getElement(0);
@@ -473,7 +516,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// compliance is the matrix that applied to the stress vector, returns the strain vector
 		// for plane stress:
 		//
@@ -542,7 +585,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @param previous pr
 	 * @return matrix
 	 */
-	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
 		int size = compliance.getNumCol() + d.getNumCol();
 
@@ -566,14 +609,14 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	}
 
 	@Override
-	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
+	public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
 		Tensor dep = new Tensor(2);
 		dep.setTensor(am.getActiveInternalVariablesTensor(vector));
 		return dep;
 	}
 
 	@Override
-	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+	public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
 		int size = am.getNumberOfInternalVariables();
 		IVector dalpha = new IVector(getNumHardeningInternalVariables());
 		for (int i = size; i < vector.getSize(); i++) {
@@ -653,6 +696,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		cv.put(SLFEPCMDruckerPrager.PLASTIC_MULTIPLIER, 0.0);
 		cv.put(SLFEPCMDruckerPrager.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFEPCMDruckerPrager.KAPPA, k0);
+		cv.put(SLFEPCMDruckerPrager.APEX, new Boolean(false));
 		
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

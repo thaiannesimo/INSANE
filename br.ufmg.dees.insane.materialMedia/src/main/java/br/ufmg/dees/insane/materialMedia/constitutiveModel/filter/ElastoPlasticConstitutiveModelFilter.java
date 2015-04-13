@@ -30,7 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
+//import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -47,12 +48,12 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 
 	/** The tolerance used to verify plastification. */
 	
-	private final double tol1 = 0.00001;
-	private final double tol2 = 0.00000001;
+	//private final double tol1 = 0.00001;
+	//private final double tol2 = 0.00000001;
 	/** The number maximum of iteractions. */
-	private final int maxIte = 1000;
-	private boolean conv = false;
-
+	//private final int maxIte = 1000;
+	//private boolean conv = false;
+    private ReturnMappingAlgorithm returnMappingAlgorithm;
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
 	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
@@ -98,108 +99,32 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 		return this.getElasticTensor(am, mat, cv);
 	}
 
-	/** Closest point projection algorithm.
-	 * @param e strain vector
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	  */
+	public void getApex(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		}
+	
+	/**
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
 	 * @param previous pr
-	 * @throws ReturnNotAchieved exception
+	 * @return the vector of yielding grad.
 	 */
-	public void closestPointProjection(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
-		// Simo and Hughes "Closest Point" Algorithm
-		Tensor totalStrain = new Tensor(2);
-		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
+	public abstract IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
-		// 1. - Initializing the variables
-		int k = 0;
-		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
-		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
-		double dGamma = 0.0;
-		IVector q = null;
-	
-		do {
-			// 2. - Checking the yielding condition and evaluating the residuals flow rule and the
-			// hardening law
-			// computing the elastic stresses
-			Tensor elasticStrain = totalStrain.sub3(plasticStrain);
-			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
-			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-			// computing hardening law
-			q = this.getInternalVariables(am, mat, cv, previous);
-			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
-			// computing the yielding condition
-			double f = this.getLoadingFunction(am, mat, cv, previous);
-			// computing the residual flow rule
-			IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return the vector of yielding grad.
+	 */
+	public abstract IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
-			// checking the convergence of the process
-			if (k == 0 && f <= tol1) {
-				conv = true;
-				break;
-			} else {
-				conv = false;
-			}
-			if (k > maxIte) {
-				conv = false;
-				throw new ReturnNotAchieved(" Closest Point ");
-			}
-			if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
-				conv = true;
-				break;
-			} else {
-				conv = false;
-			}
-
-			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of
-			// [A] matrix
-			IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
-			IMatrix invA = this.getHeissianMatrix(d, am, mat, cv, previous);
-			IMatrix a = invA.inverse();
-
-			// 4. Computing the increment of consistency parameter
-			IVector yieldGrad = this.getYieldGrad(am, mat, cv, previous);
-			double aux1 = f - yieldGrad.dot(a.mul(r));
-			double aux2 = yieldGrad.dot(a.mul(yieldGrad));
-			double d2Gamma = aux1 / aux2;
-
-			// 5. Obtain incremental plastic strains and internal variables
-			IVector aux3 = yieldGrad.scale2(d2Gamma);
-			IVector aux4 = r.add2(aux3);
-			IVector aux5 = a.mul(aux4);
-			IMatrix operator = this.getOperator(d, am, mat, cv, previous);
-			IVector aux6 = operator.mul(aux5);
-
-			Tensor plasticStrainsINC = this.getPlasticStrainsIncrements(aux6, am);
-			IVector internalVariablesINC = this.getInternalVariblesIncrements(aux6, am);
-
-			// 6. Updating the state variables and the consistency parameters
-			plasticStrain = plasticStrain.add2(plasticStrainsINC);
-			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
-
-			alpha = alpha.add2(internalVariablesINC);
-			cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
-
-			dGamma += d2Gamma;
-			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
-
-			k++;
-		} while (!conv);
-
-		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
-		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
-
-		double[] intvar = new double[3];
-		intvar[0] = alpha.getElement(0);
-		intvar[1] = q.getElement(0);
-		intvar[2] = dGamma;
-		IVector aux = new IVector(intvar);
-		cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-
-
-	} // end of "closest point" method
-	
 	/**
 	 * @param am am
 	 * @param mat mat
@@ -207,7 +132,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the value of yielding function.
 	 */
-	protected abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param am am
@@ -216,7 +141,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the vector of internal variables.
 	 */
-	protected abstract IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param am am
@@ -225,7 +150,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the vector of residual flow.
 	 */
-	protected abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param am am
@@ -234,7 +159,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the vector of yielding grad.
 	 */
-	protected abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param am am
@@ -243,7 +168,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the vector of yielding grad.
 	 */
-	protected abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param d matrix d.
@@ -253,7 +178,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the algorithm operator.
 	 */
-	protected abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param d matrix d.
@@ -263,14 +188,14 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param previous pr
 	 * @return the algorithm operator.
 	 */
-	protected abstract IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public abstract IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/**
 	 * @param vector vector
 	 * @param am am
 	 * @return the plastic strains increments
 	 */
-	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
+	public Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
@@ -279,7 +204,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param am am
 	 * @return the plastic strains increments
 	 */
-	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+	public IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
@@ -288,7 +213,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param cpm cpm
 	 * @return the plastic strains increments
 	 */
-	protected Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
+	public Tensor getPlasticStrainsIncrements(IVector vector, ContinuousPointModel cpm) {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 	
@@ -297,10 +222,23 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	 * @param cpm cpm
 	 * @return the plastic strains increments
 	 */
-	protected IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
+	public IVector getInternalVariblesIncrements(IVector vector, ContinuousPointModel cpm) {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 	
+	/**
+	  * @return the return mapping algorithm
+	 */
+	public ReturnMappingAlgorithm getReturnMappingAlgorithm() {
+		return returnMappingAlgorithm;
+	}
+	
+	/**
+	 * @param returnMappingAlgorithm the returnMappingAlgorithm to set
+	 */
+	public void setReturnMappingAlgorithm(ReturnMappingAlgorithm returnMappingAlgorithm) {
+		this.returnMappingAlgorithm = returnMappingAlgorithm;
+	}
 }
 
 /**
@@ -320,3 +258,4 @@ final class ReturnNotAchieved extends Exception {
 	}
 
 }
+
