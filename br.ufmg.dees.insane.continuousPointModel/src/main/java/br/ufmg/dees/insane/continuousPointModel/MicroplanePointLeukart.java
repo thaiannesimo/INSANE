@@ -95,7 +95,7 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
 		Tensor iDev = new Tensor(4);
-		iDev = iDev.deviatoricFourOrderTensor();
+		iDev = iDev.deviatoricIdentity();
 		dev = n.iDOTijkl(iDev);
 		return dev;
 	}
@@ -115,7 +115,7 @@ public class MicroplanePointLeukart extends MicroplanePoint { // Mudar nome da c
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
 		Tensor iDev = new Tensor(4);
-		iDev = iDev.deviatoricFourOrderTensor();
+		iDev = iDev.deviatoricIdentity();
 		devT = iDev.ijklDOTl(n);
 		return devT;
 	}

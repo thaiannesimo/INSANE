@@ -92,7 +92,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.pDOTp(eD)).getValue();
+		double tEd = (eD.iDOTi(eD)).getValue();
 		double aux2 = 1.5 * k2 * tEd;
 		double aux3 = aux0 + Math.sqrt(aux1 + aux2);
 		return aux3;
@@ -125,7 +125,7 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.pDOTp(eD)).getValue();
+		double tEd = (eD.iDOTi(eD)).getValue();
 		Tensor aux3 = new Tensor(1);
 		if (Math.abs(tEd) < this.zero) {
 			aux3.setZero();

@@ -211,7 +211,7 @@ public class TensorTestNew extends TestCase {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						assertEquals("error", 2.0, t4Test.ijklSCALE(2.0 * 1.0).getValue(i, j, k, l), 0.0);
+						assertEquals("error", 2.0, t4Test.scale2(2.0 * 1.0).getValue(i, j, k, l), 0.0);
 					}
 				}
 			}
@@ -224,10 +224,10 @@ public class TensorTestNew extends TestCase {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				if (i == j) {
-					assertEquals("error", 8.0, t2Test2.ijSCALE(2.0 * 2.0).getValue(i, j), 0.0);
+					assertEquals("error", 8.0, t2Test2.scale2(2.0 * 2.0).getValue(i, j), 0.0);
 				} else {
 					if (i != j) {
-						assertEquals("error", 0.0, t2Test2.ijSCALE(3.0).getValue(i, j), 0.0);
+						assertEquals("error", 0.0, t2Test2.scale2(3.0).getValue(i, j), 0.0);
 					}
 				}
 			}
@@ -314,7 +314,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (pDOTp) for contraction between a first order tensor with another firth order tensor, resulting in a zero order tensor.
 	 */
 	public void testTensorpDOTp() {
-		Tensor result = t1Test.pDOTp(t1Test);
+		Tensor result = t1Test.iDOTi(t1Test);
 		assertEquals("error", 3.0, result.getValue(), 0.0);
 	}
 	
@@ -322,7 +322,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijDOTji) for contraction between a second order tensor with another second order tensor, resulting in a zero order tensor.
 	 */
 	public void testTensorijDOTji() {
-		Tensor result = t2Test.ijDOTji(t2Test2);
+		Tensor result = t2Test.ijDOTij(t2Test2);
 		assertEquals("error", 6.0, result.getValue(), 0.0);
 	}
 	
@@ -330,7 +330,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijkDOTji) for contraction between a third order tensor with another second order tensor, resulting in a first order tensor.
 	 */
 	public void testTensorijkDOTji() {
-		Tensor result = t3Test2.ijkDOTji(t2Test);
+		Tensor result = t3Test2.ijkDOTij(t2Test);
 		for (int k = 1; k <= 3; k++) {
 			assertEquals("error", 6.0, result.getValue(k), 0.0);
 		}
@@ -345,11 +345,11 @@ public class TensorTestNew extends TestCase {
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
 						if (i == j & k == l & j == k) {
-							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
 						} else if (i == j & k == l & j != k) {
-								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
 							} else if (i == k & j == l | i == l & j == k) {
-									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
 								} else {
 									assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
 						}
@@ -364,7 +364,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijVECkl) for tensorial product between a second order tensor with another second order tensor, resulting in a fourth order tensor.
 	 */
 	public void testTensorijVECkl() {
-		Tensor result1 = t2Test.ijVECkl2(t2Test2);
+		Tensor result1 = t2Test.ijVECkl(t2Test2);
 		Tensor result2 = t2Test.ijVECkl(t2Test2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -385,7 +385,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijVECkl2) for tensorial product between a second order tensor with another second order tensor, resulting in a fourth order tensor.
 	 */
 	public void testTensorijVECkl2() {
-		Tensor result = t2Test.ijVECkl2(t2Test2);
+		Tensor result = t2Test.ijVECkl(t2Test2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {

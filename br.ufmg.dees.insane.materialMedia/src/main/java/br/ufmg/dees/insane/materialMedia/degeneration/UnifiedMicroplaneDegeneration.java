@@ -191,10 +191,10 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			mp.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 			Tensor aux1 = ((UnifiedConstitutiveModel) mp.getCm()).getFilter().getSecantTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
+			Tensor aux2 = aux1.scale2(mp.getWgt());
 			aux.ijklADDijkl(aux, aux2);
 		}
-		Tensor aux3 = aux.ijklSCALE(factor);
+		Tensor aux3 = aux.scale2(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		cs = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return cs;
@@ -212,10 +212,10 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			mp.getConstitutiveVariables().put(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL, repr.getAnalysisModel());
 			Tensor aux1 = mp.getCm().mountCtTensor(mp.getContinuousPointModel(), mp.getMaterial(), mp.getConstitutiveVariables());
-			Tensor aux2 = aux1.ijklSCALE(mp.getWgt());
+			Tensor aux2 = aux1.scale2(mp.getWgt());
 			aux.ijklADDijkl(aux, aux2);
 		}
-		Tensor aux3 = aux.ijklSCALE(factor);
+		Tensor aux3 = aux.scale2(factor);
 		IMatrix aux4 = repr.getAnalysisModel().reduceToMatrix(aux3);
 		ct = repr.getAnalysisModel().modifyDualInternalVariablesOperator(aux4, this.getGeometricProperties());
 		return ct;

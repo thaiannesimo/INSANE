@@ -61,7 +61,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.pDOTp(eD)).getValue();
+		double tEd = (eD.iDOTi(eD)).getValue();
 		double aux1 = (6.0 * tEd);
 		double aux2 = Math.sqrt(aux0 + aux1);
 		return aux2;
@@ -87,7 +87,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 		eD.setValue(1, splitStrain.getElement(1));
 		eD.setValue(2, splitStrain.getElement(2));
 		eD.setValue(3, splitStrain.getElement(3));
-		double tEd = (eD.pDOTp(eD)).getValue();
+		double tEd = (eD.iDOTi(eD)).getValue();
 		Tensor aux2 = new Tensor(1);
 		if (Math.abs(tEd) < this.zero) {
 			aux2.setZero();

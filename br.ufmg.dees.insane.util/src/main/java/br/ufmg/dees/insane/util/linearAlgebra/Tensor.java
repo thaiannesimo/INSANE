@@ -77,7 +77,6 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Constructs a new Tensor and copies the initial values from the parameter tensor.
-	 * 
 	 * @param tensor the source of the initial values of the new Tensor
 	 */
 	public Tensor(Tensor tensor) {
@@ -89,7 +88,6 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Constructs a new Tensor with the indicated order.
-	 * 
 	 * @param order the order of the constructed tensor.
 	 */
 	public Tensor(int order) {
@@ -99,7 +97,6 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Constructs a zero order Tensor with the parameter value.
-	 * 
 	 * @param t0 the element of the constructed tensor.
 	 */
 	public Tensor(double t0) {
@@ -328,16 +325,6 @@ public class Tensor implements Serializable {
 	public final void setElement(int row, int column, double value) {
 		this.tensor.setElement(row, column, value);
 	}
-
-	// /**
-	// * Places the tensor values into this matrix.
-	// * @param t the tensor.
-	// * @return the matrix.
-	// */
-	// private IMatrix toMatrix(Tensor t) {
-	// IMatrix matrix = new IMatrix(this.tensor);
-	// return matrix;
-	// }
 
 	/**
 	 * Places the matrix values into this tensor.
@@ -591,7 +578,7 @@ public class Tensor implements Serializable {
 	 * @param s The scalar value
 	 * @return The value of the scalar multiplication of the scale factor with the this tensor.
 	 */
-	public final Tensor scale(double s) {
+	public Tensor scale(double s) {
 		this.tensor.scale(s);
 		return this;
 	}
@@ -602,7 +589,7 @@ public class Tensor implements Serializable {
 	 * @param s The scalar value
 	 * @return The value of the scalar multiplication of the scale factor with the this tensor.
 	 */
-	public final Tensor scale2(double s) {
+	public Tensor scale2(double s) {
 		Tensor r = new Tensor(this.getOrder(), this.getDimension());
 		r.setTensor(this.getTensor());
 		r.scale(s);
@@ -615,7 +602,7 @@ public class Tensor implements Serializable {
 	 * @param t1 the tensor that will be zeroed.
 	 * @return all the values of the tensor t1 to zero.
 	 */
-	public final Tensor setZero(Tensor t1) {
+	public Tensor setZero(Tensor t1) {
 		t1.getTensor().setZero();
 		return t1;
 	}
@@ -1414,22 +1401,7 @@ public class Tensor implements Serializable {
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// New tensorial operations used for Microplanes Unified Models
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	/**
-	 * Returns the product scalar between one second order tensor and one scalar.
-	 * 
-	 * @param s The scale.
-	 * @return The second order tensor.
-	 */
-	public Tensor ijSCALE(double s) {
-		Tensor r = new Tensor(2);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				double value = this.getValue(i, j) * s;
-				r.setValue(i, j, value);
-			}
-		}
-		return r;
-	}
+	
 	/**
 	 * Returns the sum between one second order tensor and other second order tensor.
 	 * 
@@ -1447,27 +1419,7 @@ public class Tensor implements Serializable {
 		}
 		return t2;
 	}
-	/**
-	 * Returns the product scalar between one fourth order tensor and one scalar.
-	 * 
-	 * @param s The scale.
-	 * @return The fourth order tensor.
-	 */
-	public Tensor ijklSCALE(double s) {
-		int dim = this.dimension;
-		Tensor r = new Tensor(4, dim);
-		for (int i = 1; i <= dim; i++) {
-			for (int j = 1; j <= dim; j++) {
-				for (int k = 1; k <= dim; k++) {
-					for (int l = 1; l <= dim; l++) {
-						double value = this.getValue(i, j, k, l) * s;
-						r.setValue(i, j, k, l, value);
-					}
-				}
-			}
-		}
-		return r;
-	}
+
 	/**
 	 * Returns the sum between one fourth order tensor and other fourth order tensor.
 	 * 
@@ -1638,7 +1590,7 @@ public class Tensor implements Serializable {
 	 * @param t1 The first order tensor.
 	 * @return The zero order tensor.
 	 */
-	public Tensor pDOTp(Tensor t1) {
+	public Tensor iDOTi(Tensor t1) {
 		Tensor t0 = new Tensor(0);
 		double value = 0.0;
 		for (int p = 1; p <= 3; p++) {
@@ -1649,34 +1601,12 @@ public class Tensor implements Serializable {
 	}
 
 	/**
-	 * Returns the contractions between a second order tensor with another second order tensor, resulting in a first order tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (6-OK!!!!) Its method is equal the method ijDOTij
-	 * 
-	 * @param t2 The second order tensor.
-	 * @return The zero order tensor.
-	 */
-	public Tensor ijDOTji(Tensor t2) {
-		Tensor t0 = new Tensor(0);
-		double value = 0.0;
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				value += this.getValue(i, j) * t2.getValue(j, i);
-			}
-		}
-		t0.setValue(value);
-		return t0;
-	}
-
-	/**
 	 * Returns the contractions between a third order tensor with another second order tensor, resulting in a first order tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (7-OK!!!!) Its method is equal the method ijkDOTij
 	 * 
 	 * @param t2 The second order tensor.
 	 * @return The first order tensor.
 	 */
-	public Tensor ijkDOTji(Tensor t2) {
+	public Tensor ijkDOTij(Tensor t2) {
 		Tensor t1 = new Tensor(1);
 		for (int k = 1; k <= 3; k++) {
 			double value = 0.0;
@@ -1692,12 +1622,9 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the Deviatoric part of the Fourth Order Tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (8-OK!!!!) Its method is equal the method "deviatoricIdentity()"
-	 * 
 	 * @return The Deviatoric part of the the Fourth Order Tensor.
 	 */
-	public Tensor deviatoricFourOrderTensor() {
+	public Tensor deviatoricIdentity() {
 		Tensor iDev = new Tensor(4);
 		iDev.setZero();
 		iDev.setValue(1, 1, 1, 1, 2.0 / 3.0);
@@ -1726,9 +1653,6 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the volumetric part of the fourth order identity tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!)
-	 * 
 	 * @return The volumetric part of the fourth order identity tensor.
 	 */
 	public Tensor volumetricIdentity() {
@@ -1746,18 +1670,13 @@ public class Tensor implements Serializable {
 		return iVol;
 	}
 
-	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// The Unit Test didn't went to realized in next methods.
-	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!) Its method is equal the method "ijVECkl" ! Excluded ijVECkl.
 	 * 
 	 * @param m2 The second order tensor.
 	 * @return The fourth order tensor.
 	 */
-	public Tensor ijVECkl2(Tensor m2) {
+	public Tensor ijVECkl(Tensor m2) {
 		Tensor r = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -1816,26 +1735,6 @@ public class Tensor implements Serializable {
 		return m;
 	}
 
-	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// The next methods are duplicated.
-	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	/**
-	 * Returns the scalar product of a first order tensor (this) with another one of first order, resulting in a zero order tensor.
-	 * 
-	 * @param m2 The first order tensor.
-	 * @return the zero order tensor.
-	 */
-	public Tensor iDOTi(Tensor m2) {
-		IMatrix a = new IMatrix(this.tensor);
-		a.transpose();
-		IMatrix b = new IMatrix(m2.getTensor());
-		IMatrix ab = new IMatrix(1, 1);
-		ab.mul(a, b);
-		Tensor res = new Tensor(0);
-		res.setTensor(ab);
-		return res;
-	}
-
 	/**
 	 * Returns the scalar product of a second order tensor (this) with another one of second order, resulting in a zero order tensor.
 	 * 
@@ -1854,97 +1753,23 @@ public class Tensor implements Serializable {
 		return result;
 	}
 
-	/**
-	 * Returns the scalar product of a third order tensor (this) with another one of second order, resulting in a first order tensor.
-	 * 
-	 * @param m2 The second order tensor.
-	 * @return the first order tensor.
-	 */
-	public Tensor ijkDOTij(Tensor m2) {
-		Tensor result = new Tensor(1);
-		Tensor aux1 = new Tensor(2);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j));
-			}
-		}
-		result.setElement(0, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		aux1 = this.setZero(aux1);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 3));
-			}
-		}
-		result.setElement(1, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		aux1 = this.setZero(aux1);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 6));
-			}
-		}
-		result.setElement(2, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		return result;
-	}
+	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+		// The next methods are duplicated.
+		// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/**
-	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
-	 * 
-	 * @param m2 a second order tensor.
-	 * @return a fourth order tensor.
-	 */
-	public Tensor ijVECkl(Tensor m2) { // Its method is equal the ijVECkl2. Deleting!
-		Tensor r = new Tensor(4);
-		IMatrix p = this.secondOrderToVector();
-		IMatrix q = m2.secondOrderToVector();
-		q.transpose();
-
-		IMatrix aux = new IMatrix(p.getNumRow(), q.getNumCol());
-		aux.setZero();
-		int l = 0;
-		int c = 0;
-		int contC = 0;
-		int contL = 0;
-		for (int i = 0; i < p.getNumRow(); i++) {
-			for (int j = 0; j < q.getNumCol(); j++) {
-				aux.setElement(l + 3 * contL, c + 3 * contC, p.getElement(i, 0) * q.getElement(0, j));
-				if (c == 2) {
-					c = 0;
-					if (l == 2) {
-						l = 0;
-					} else {
-						l += 1;
-					}
-				} else {
-					c += 1;
-				}
-			}
-			if (contC == 2) {
-				contC = 0;
-				if (contL == 2) {
-					contL = 0;
-				} else {
-					contL++;
-				}
-			} else {
-				contC++;
-			}
-		}
-		r.setTensor(aux);
-		return r;
-	}
-
-	/**
-	 * Returns the deviatoric part of the fourth order identity tensor.
-	 * 
-	 * The Unit Testing was performed in this method. (OK!!!!) Its method is equal the method "deviatoricFourOrderTensor()". Deleting!
-	 * 
-	 * @return the deviatoric part of the fourth order identity tensor.
-	 */
-	public Tensor deviatoricIdentity() {
-		Tensor iSym = this.symmetricIdentity();
-		Tensor iVol = this.volumetricIdentity();
-		return this.sub(iSym, iVol);
-	}
+	
+//	/**
+//	 * Returns the deviatoric part of the fourth order identity tensor.
+//	 * 
+//	 * The Unit Testing was performed in this method. (OK!!!!) Its method is equal the method "deviatoricFourOrderTensor()". Deleting!
+//	 * 
+//	 * @return the deviatoric part of the fourth order identity tensor.
+//	 */
+//	public Tensor deviatoricIdentity() {
+//		Tensor iSym = this.symmetricIdentity();
+//		Tensor iVol = this.volumetricIdentity();
+//		return this.sub(iSym, iVol);
+//	}
 
 	@Override
 	public String toString() {
