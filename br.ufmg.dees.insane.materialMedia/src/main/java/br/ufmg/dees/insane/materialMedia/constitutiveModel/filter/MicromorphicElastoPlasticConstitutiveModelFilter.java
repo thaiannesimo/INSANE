@@ -54,8 +54,8 @@ ElastoPlasticConstitutiveModelFilter {
 	private final int maxIte = 1000;
 	private boolean conv = false;
 
-	/** {@inheritDoc} */
-	@Override
+	
+	
 	public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
 		// Simo and Hughes "Closest Point" Algorithm
 		Tensor totalStrain = new Tensor(2, 6);

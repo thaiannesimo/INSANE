@@ -88,7 +88,7 @@ public abstract class ReturnMappingAlgorithm {
 			returnMappingAlgorithm = new CuttingPlane();
 			return returnMappingAlgorithm;
 		}	else if (rm.equals("RadialReturn")) {
-			returnMappingAlgorithm = new RadialReturn();
+			//returnMappingAlgorithm = new RadialReturn();
 			return returnMappingAlgorithm;
 		}	else if (rm.equals("MicromorphicClosetPointProjection")) {
 			returnMappingAlgorithm = new MicromorphicClosetPointProjection();
