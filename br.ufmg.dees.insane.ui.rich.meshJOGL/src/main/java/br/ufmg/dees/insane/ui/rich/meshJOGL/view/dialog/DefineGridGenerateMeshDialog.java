@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.nodeGeneration.Boundary;
@@ -191,27 +192,51 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 					SemiGrid nodes = new SemiGrid(elementSize, boundary, hex.isSelected());
 					nodes.fillNodes();
 					nodes.fillHEDS();
-
+					
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("cavendish: " + executionTime);
 
 					tStart = new Date().getTime();
-
+					
+//					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
+//
+//					int d = 0;
+//					int r = nodes.getNewDataStructure().getVerticesList().size() - 1;
+//
+//					do {
+//
+//						nodes.getNewDataStructure().getVerticesList().get(d).setId("d" + inverted.size());
+//						inverted.add(nodes.getNewDataStructure().getVerticesList().get(d));
+//
+//						if (d != r) {
+//							
+//							nodes.getNewDataStructure().getVerticesList().get(r).setId("r" + inverted.size());
+//							inverted.add(nodes.getNewDataStructure().getVerticesList().get(r));
+//
+//						}
+//
+//						d++;
+//						r += -1.0;
+//
+//					} while (r >= d);
+					
 					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 					int i = nodes.getNewDataStructure().getVerticesList().size() - 1;
 					do {
 						inverted.add(nodes.getNewDataStructure().getVerticesList().get(i));
 						i += -1;
 					} while (i >= 0);
-
+					
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
 					System.out.println("invert: " + executionTime);
 
 					tStart = new Date().getTime();
 
+					double tol = elementSize * 0.000000001;
 					Delaunay delaunay = new Delaunay(inverted);
+					delaunay.setTolerance(tol);
 					delaunay.compute();
 
 					tEnd = new Date().getTime();
@@ -226,7 +251,33 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 							j--;
 						}
 					}
+
 					controller.setModel(delaunay.fillHalfEdge());
+
+
+//
+//					tEnd = new Date().getTime();
+//					executionTime = (tEnd - tStart) / 1000.0;
+//					System.out.println("invert: " + executionTime);
+//
+//					tStart = new Date().getTime();
+//
+//					Delaunay delaunay = new Delaunay(inverted);
+//					delaunay.compute();
+//
+//					tEnd = new Date().getTime();
+//					executionTime = (tEnd - tStart) / 1000.0;
+//					System.out.println("delaunay: " + executionTime);
+//
+//					tStart = new Date().getTime();
+//
+//					for (int j = 0; j < delaunay.getTris().size(); j++) {
+//						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
+//							delaunay.getTris().remove(j);
+//							j--;
+//						}
+//					}
+//					controller.setModel(delaunay.fillHalfEdge());
 
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;

@@ -118,7 +118,7 @@ public class Triangulation {
 	 * @return The halfedge data structure.
 	 */
 	public HalfEdgeDataStructure fillHalfEdge() {
-		HalfEdgeDataStructure he = new HalfEdgeDataStructure();
+		HalfEdgeDataStructure hEDS = new HalfEdgeDataStructure();
 		LinkedList<Edge> outerEdges = new LinkedList<Edge>();
 		int contEdge = 1;
 		int contFace = 1;
@@ -165,13 +165,13 @@ public class Triangulation {
 			}
 
 			if (!alreadyExists1) {
-				he.getVerticesList().add(v1);
+				hEDS.getVerticesList().add(v1);
 			}
 			if (!alreadyExists2) {
-				he.getVerticesList().add(v2);
+				hEDS.getVerticesList().add(v2);
 			}
 			if (!alreadyExists3) {
-				he.getVerticesList().add(v3);
+				hEDS.getVerticesList().add(v3);
 			}
 
 			Edge newEdge1 = new Edge(v1, v2);
@@ -200,19 +200,19 @@ public class Triangulation {
 			}
 
 			if (!alreadyExists1) {
-				he.getEdgesList().add(contEdge - 1, newEdge1);
+				hEDS.getEdgesList().add(contEdge - 1, newEdge1);
 				contEdge += 1;
 				outerEdges.add(newEdge1);
 			}
 
 			if (!alreadyExists2) {
-				he.getEdgesList().add(contEdge - 1, newEdge2);
+				hEDS.getEdgesList().add(contEdge - 1, newEdge2);
 				contEdge += 1;
 				outerEdges.add(newEdge2);
 			}
 
 			if (!alreadyExists3) {
-				he.getEdgesList().add(contEdge - 1, newEdge3);
+				hEDS.getEdgesList().add(contEdge - 1, newEdge3);
 				contEdge += 1;
 				outerEdges.add(newEdge3);
 			}
@@ -236,24 +236,29 @@ public class Triangulation {
 			aux.add(newEdge3);
 
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = he.getHalfEdgesToFace(aux);
+			heList = hEDS.getHalfEdgesToFace(aux);
 
 			Loop loopAux = new Loop("T" + contFace);
 			loopAux.setHalfEdgeList(heList);
 
-			heList.get(0).setLoop(loopAux);
-			heList.get(1).setLoop(loopAux);
-			heList.get(2).setLoop(loopAux);
+			//try {
+				heList.get(0).setLoop(loopAux);
+				heList.get(1).setLoop(loopAux);
+				heList.get(2).setLoop(loopAux);
+//			} catch (Exception e2) {
+//				// TODO: handle exception
+//				System.out.println("deu pau");
+//			}
 
 			Face faceAux = new Face(("T" + contFace) + "", loopAux);
 			loopAux.setFace(faceAux);
 
-			he.addFace(faceAux);
+			hEDS.addFace(faceAux);
 			contFace++;
 		}
-		this.setHalfEdge(he);
-		he.setId("DelaunayHalfEdgeModel");
-		return he;
+		this.setHalfEdge(hEDS);
+		hEDS.setId("DelaunayHalfEdgeModel");
+		return hEDS;
 	}
 
 

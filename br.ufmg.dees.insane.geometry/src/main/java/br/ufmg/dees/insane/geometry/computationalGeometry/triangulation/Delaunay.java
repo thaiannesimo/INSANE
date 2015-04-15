@@ -54,10 +54,11 @@ public class Delaunay extends Triangulation {
 	private Vector<TriangleD> tris;
 	private EdgeD hullStart;
 	private EdgeD actE;
+	private double tolerance = 0.000000001;
 
 	/**
 	 * The constructor of this class.
-	 * @param vertices The vertices to triagulate
+	 * @param vertices The vertices to triangulate
 	 */
 	public Delaunay(LinkedList<Vertex> vertices) {
 		super(vertices);
@@ -69,12 +70,19 @@ public class Delaunay extends Triangulation {
 
 	/**
 	 * The constructor of this class.
-	 * @param size The size of the triagulation.
+	 * @param size The size of the triangulation.
 	 */
 	public Delaunay(int size) {
 		tris = new Vector<TriangleD>();
 		nodes = new Vector<NodeD>();
 		edges = new Vector<EdgeD>();
+	}	
+
+	/**
+	 * @param tolerance The tolerance to be set.
+	 */
+	public void setTolerance(double tolerance) {
+		this.tolerance = tolerance;
 	}
 
 	/**
@@ -106,7 +114,7 @@ public class Delaunay extends Triangulation {
 			NodeD p1 = nodes.elementAt(0);
 			NodeD p2 = nodes.elementAt(1);
 			NodeD p3 = nodes.elementAt(2);
-			EdgeD e1 = new EdgeD(p1, p2);
+			EdgeD e1 = new EdgeD(p1, p2, tolerance);
 			if (e1.onSide(p3) == 0) {
 				nodes.removeElement(nd);
 				return;
@@ -114,10 +122,10 @@ public class Delaunay extends Triangulation {
 			if (e1.onSide(p3) == -1) { // right side
 				p1 = nodes.elementAt(1);
 				p2 = nodes.elementAt(0);
-				e1.update(p1, p2);
+				e1.update(p1, p2, tolerance);
 			}
-			EdgeD e2 = new EdgeD(p2, p3);
-			EdgeD e3 = new EdgeD(p3, p1);
+			EdgeD e2 = new EdgeD(p2, p3, tolerance);
+			EdgeD e3 = new EdgeD(p3, p1, tolerance);
 			e1.setNextH(e2);
 			e2.setNextH(e3);
 			e3.setNextH(e1);
@@ -164,7 +172,7 @@ public class Delaunay extends Triangulation {
 			NodeD p1 = nodes.elementAt(0);
 			NodeD p2 = nodes.elementAt(1);
 			NodeD p3 = nodes.elementAt(2);
-			EdgeD e1 = new EdgeD(p1, p2);
+			EdgeD e1 = new EdgeD(p1, p2, tolerance);
 			if (e1.onSide(p3) == 0) {
 				nodes.removeElement(nd);
 				return;
@@ -172,10 +180,10 @@ public class Delaunay extends Triangulation {
 			if (e1.onSide(p3) == -1) { // right side
 				p1 = nodes.elementAt(1);
 				p2 = nodes.elementAt(0);
-				e1.update(p1, p2);
+				e1.update(p1, p2, tolerance);
 			}
-			EdgeD e2 = new EdgeD(p2, p3);
-			EdgeD e3 = new EdgeD(p3, p1);
+			EdgeD e2 = new EdgeD(p2, p3, tolerance);
+			EdgeD e3 = new EdgeD(p3, p1, tolerance);
 			e1.setNextH(e2);
 			e2.setNextH(e3);
 			e3.setNextH(e1);
@@ -266,7 +274,7 @@ public class Delaunay extends Triangulation {
 				break;
 			}
 			if (e1.onSide(e2.getP2()) == 1) { // left side
-				e3 = new EdgeD(e2.getP2(), e1.getP1());
+				e3 = new EdgeD(e2.getP2(), e1.getP1(), tolerance);
 				curI += 2;
 				index[curN++] = e3.makeSymm();
 				tris.addElement(new TriangleD(edges, e1, e2, e3));
@@ -314,9 +322,9 @@ public class Delaunay extends Triangulation {
 		NodeD p2 = e2.getP1();
 		NodeD p3 = e3.getP1();
 		if (type == 2) { // nd is inside of the triangle
-			EdgeD e10 = new EdgeD(p1, nd);
-			EdgeD e20 = new EdgeD(p2, nd);
-			EdgeD e30 = new EdgeD(p3, nd);
+			EdgeD e10 = new EdgeD(p1, nd, tolerance);
+			EdgeD e20 = new EdgeD(p2, nd, tolerance);
+			EdgeD e30 = new EdgeD(p3, nd, tolerance);
 			e.getTri().removeEdges(edges);
 			tris.removeElement(e.getTri()); // remove old triangle
 			tris.addElement(new TriangleD(edges, e1, e20, e10.makeSymm()));
@@ -328,9 +336,9 @@ public class Delaunay extends Triangulation {
 		} else { // nd is on the edge e
 			EdgeD e4 = e1.getInvE();
 			if (e4 == null || e4.getTri() == null) { // one triangle involved
-				EdgeD e30 = new EdgeD(p3, nd);
-				EdgeD e02 = new EdgeD(nd, p2);
-				EdgeD e10 = new EdgeD(p1, nd);
+				EdgeD e30 = new EdgeD(p3, nd, tolerance);
+				EdgeD e02 = new EdgeD(nd, p2, tolerance);
+				EdgeD e10 = new EdgeD(p1, nd, tolerance);
 				EdgeD e03 = e30.makeSymm();
 				e10.asIndex();
 				e1.mostLeft().setNextH(e10);
@@ -352,10 +360,10 @@ public class Delaunay extends Triangulation {
 				EdgeD e5 = e4.getNextE();
 				EdgeD e6 = e5.getNextE();
 				NodeD p4 = e6.getP1();
-				EdgeD e10 = new EdgeD(p1, nd);
-				EdgeD e20 = new EdgeD(p2, nd);
-				EdgeD e30 = new EdgeD(p3, nd);
-				EdgeD e40 = new EdgeD(p4, nd);
+				EdgeD e10 = new EdgeD(p1, nd, tolerance);
+				EdgeD e20 = new EdgeD(p2, nd, tolerance);
+				EdgeD e30 = new EdgeD(p3, nd, tolerance);
+				EdgeD e40 = new EdgeD(p4, nd, tolerance);
 				tris.removeElement(e.getTri()); // remove oldtriangle
 				e.getTri().removeEdges(edges);
 				tris.removeElement(e4.getTri()); // remove old triangle
@@ -392,8 +400,8 @@ public class Delaunay extends Triangulation {
 			if (e.onSide(nd) == -1) { // right side
 				if (lastbe != null) {
 					e1 = e.makeSymm();
-					e2 = new EdgeD(e.getP1(), nd);
-					e3 = new EdgeD(nd, e.getP2());
+					e2 = new EdgeD(e.getP1(), nd, tolerance);
+					e3 = new EdgeD(nd, e.getP2(), tolerance);
 					if (comedge == null) {
 						hullStart = lastbe;
 						lastbe.setNextH(e2);
@@ -487,8 +495,8 @@ public class Delaunay extends Triangulation {
 		EdgeD e22 = e21.getNextE();
 		EdgeD e23 = e22.getNextE();
 		if (e11.getTri().inCircle(e22.getP2()) || e21.getTri().inCircle(e12.getP2())) {
-			e11.update(e22.getP2(), e12.getP2());
-			e21.update(e12.getP2(), e22.getP2());
+			e11.update(e22.getP2(), e12.getP2(), tolerance);
+			e21.update(e12.getP2(), e22.getP2(), tolerance);
 			e11.linkSymm(e21);
 			e13.getTri().update(e13, e22, e11);
 			e23.getTri().update(e23, e12, e21);
@@ -773,25 +781,29 @@ class EdgeD extends Object {
 	// line equation parameters. aX+bY+c=0   
 	private double a, b, c;
 	// numerical point float tolerance.
-	private final double tolerance = 0.000000000001;
+	private double tolerance = 0.000000000001;
 
 	/**
 	 * The constructor of this class.
 	 * @param p1 The first node.
 	 * @param p2 The second node.
+	 * @param tol The tolerance.
 	 */
-	public EdgeD(NodeD p1, NodeD p2) {
-		update(p1, p2);
+	public EdgeD(NodeD p1, NodeD p2, double tol) {
+		update(p1, p2, tol);
 	}
 
 	/**
 	 * The method update the edge data.
 	 * @param p1 The actual first node.
-	 * @param p2 The actual second node.
+	 * @param p2 The second node.
+	 * @param tol The tolerance.
+
 	 */
-	public void update(NodeD p1, NodeD p2) {
+	public void update(NodeD p1, NodeD p2, double tol) {
 		this.p1 = p1;
 		this.p2 = p2;
+		this.tolerance = tol;
 		setabc();
 		asIndex();
 	}
@@ -864,7 +876,7 @@ class EdgeD extends Object {
 	 * @return The edge.
 	 */
 	public EdgeD makeSymm() {
-		EdgeD e = new EdgeD(p2, p1);
+		EdgeD e = new EdgeD(p2, p1, tolerance);
 		linkSymm(e);
 		return e;
 	}

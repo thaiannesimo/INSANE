@@ -106,7 +106,7 @@ public class SetNodalDistanceSelectedDialog extends JDialog implements ActionLis
 		this.setMinimumSize(dim);
 
 		this.setResizable(false);
-		this.setTitle("Random Node Generation");
+		this.setTitle("Concentrated Asymmetric Mesh");
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 

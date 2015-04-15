@@ -51,7 +51,7 @@ public class Voronoi extends Delaunay {
 	private List<Edge> edges = new ArrayList<Edge>();
 	private List<Vertex> outerVertices = new ArrayList<Vertex>();
 	private HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-	private final double tolerance = 0.000000000001;
+	private double tolerance = 0.000000001;
 
 	/**
 	 * The constructor of this class.
@@ -70,6 +70,7 @@ public class Voronoi extends Delaunay {
 			this.outerVertices.add(outerVertices.get(i));
 		}
 	}
+
 
 	/**
 	 * Fills the List of Edges from the Half Edge Data Structure.

@@ -161,7 +161,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 
 		// randomNodeGenerationVariableDistance radio button
 		randomNodeGenerationVariableDistance = new JRadioButton();
-		randomNodeGenerationVariableDistance.setText("Random Node Generation with Variable Distance");
+		randomNodeGenerationVariableDistance.setText("Concentrated Asymmetric Mesh");
 		randomNodeGenerationVariableDistance.setFont(new Font("Arial", Font.PLAIN, 11));
 		randomNodeGenerationVariableDistance.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		randomNodeGenerationVariableDistance.addActionListener(new ActionListener() {

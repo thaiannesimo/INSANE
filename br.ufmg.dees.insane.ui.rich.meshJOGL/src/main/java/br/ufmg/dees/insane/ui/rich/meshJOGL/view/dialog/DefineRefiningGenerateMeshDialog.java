@@ -210,9 +210,11 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 					
 					tStart = new Date().getTime();
 					
+					double tol = boundary.getMinDist() * 0.000000001;
 					Delaunay delaunay = new Delaunay(inverted);
+					delaunay.setTolerance(tol);
 					delaunay.compute();
-					controller.setModel(delaunay.fillHalfEdge());
+
 
 					tEnd = new Date().getTime();
 					executionTime = (tEnd - tStart) / 1000.0;
@@ -225,7 +227,8 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 							delaunay.getTris().remove(j);
 							j--;
 						}
-					}					
+					}
+					
 					controller.setModel(delaunay.fillHalfEdge());
 					
 					tEnd = new Date().getTime();
