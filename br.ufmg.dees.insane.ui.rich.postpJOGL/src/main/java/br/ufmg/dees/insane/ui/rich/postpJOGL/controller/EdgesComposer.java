@@ -147,7 +147,7 @@ public class EdgesComposer implements Composable {
 //				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
 //				((LineDraw) draw).setBlend(this.edgeVisualizable.isBlend());
 				
-				if ( view.getControllerJOGL().getSelectedEdgesList().contains(draw.getRepresents())) {
+				if (view.getControllerJOGL().getSelectedEdgesList().contains(draw.getRepresents())) {
 					draw.setSelected(true);
 					draw.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
 					draw.setWidth(edgeVisualizable.getWidth());
@@ -168,7 +168,7 @@ public class EdgesComposer implements Composable {
 				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
 					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
-				} else if(draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())){
+				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
 					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
 					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
 				}

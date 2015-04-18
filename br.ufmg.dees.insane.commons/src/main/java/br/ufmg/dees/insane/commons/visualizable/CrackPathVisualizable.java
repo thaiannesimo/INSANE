@@ -26,188 +26,278 @@
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.io.Serializable;
 
-//import com.sun.opengl.util.GLUT;
+import com.sun.opengl.util.GLUT;
+
 
 /**
  * A class representing the visualization properties.
  * 
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Roque Pitangueira, Leandro Lopes
  * @since October 2007
+ * @version 17/04/2015
  */
 public class CrackPathVisualizable implements Visualizable, Serializable {
-
+	/**
+	 * 
+	 */
 	private static final long serialVersionUID = 1L;
 
 	private Color color;
 	private String label;
 	private Color labelColor;
+	private String labelFontType;
+	private int labelSize;
+	private byte labelStyle;
+	private boolean isLabelOn;
 	private boolean isOn;
-	private boolean isCrackOn;
+	private float width;
+	private float intensity;
+	private boolean isBlend;
+	private byte labelPlace;
+	private boolean isSelectable;
+	private int fontOpenGL;
+	private double offSetFactor;
 
 	/**
-	 * The constructor of this class..
+	 * The Constructor method for this class.
 	 */
 	public CrackPathVisualizable() {
 		setDefault();
 	}
 
 	/** {@inheritDoc} */
-
+	
 	public void setDefault() {
-		color = Color.WHITE;
+		color = Color.BLACK;
 		label = "";
-		labelColor = Color.RED;
+		labelColor = Color.BLACK;
+		labelFontType = "Arial";
+		labelSize = 10;
+		labelStyle = Font.PLAIN;
+		isLabelOn = false;
 		isOn = true;
-		isCrackOn = true;
+		width = 1.0f;
+		isSelectable = false;
+		labelPlace = (byte) 1;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
+		intensity = 1.0f;
+		isBlend = false;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getColor()
-	 * @return color.
-	 */
+	/** {@inheritDoc} */
+	
 	public Color getColor() {
 		return color;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabel()
-	 * @return label.
-	 */
-	public String getLabel() {
-		return label;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelColor()
-	 * @return color.
-	 */
-	public Color getLabelColor() {
-		// TODO Auto-generated method stub
-		return labelColor;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelFontType()
-	 * @return font
-	 */
-	public String getLabelFontType() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelSize()
-	 * @return int.
-	 */
-	public int getLabelSize() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelStyle()
-	 * @return byte.
-	 */
-	public byte getLabelStyle() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#isLabelOn()
-	 * @return true or false
-	 */
-	public boolean isLabelOn() {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#isOn()
-	 * @return true or false
-	 */
-	public boolean isOn() {
-		return isOn;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setColor(java.awt.Color)
-	 * @param color color.
-	 */
+	/** {@inheritDoc} */
+	
 	public void setColor(Color color) {
 		this.color = color;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setIsOn(boolean)
-	 * @param isOn true or false.
-	 */
-	public void setIsOn(boolean isOn) {
-
+	/** {@inheritDoc} */
+	
+	public String getLabel() {
+		return label;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabel(java.lang.String)
-	 * @param label label.
-	 */
+	/** {@inheritDoc} */
+	
 	public void setLabel(String label) {
-
+		this.label = label;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelColor(java.awt.Color)
-	 * @param color color
-	 */
-	public void setLabelColor(Color color) {
-
+	/** {@inheritDoc} */
+	
+	public Color getLabelColor() {
+		return labelColor;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelFontType(java.lang.String)
-	 * @param font font.
-	 */
-	public void setLabelFontType(String font) {
-
+	/** {@inheritDoc} */
+	
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelOn(boolean)
-	 * @param isOn true or false.
-	 */
-	public void setLabelOn(boolean isOn) {
-
+	/** {@inheritDoc} */
+	
+	public String getLabelFontType() {
+		return labelFontType;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelSize(int)
-	 * @param size int
-	 */
-	public void setLabelSize(int size) {
-
+	/** {@inheritDoc} */
+	
+	public void setLabelFontType(String labelFontType) {
+		this.labelFontType = labelFontType;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelStyle(byte)
-	 * @param style byte.
-	 */
-	public void setLabelStyle(byte style) {
+	/** {@inheritDoc} */
+	
+	public int getLabelSize() {
+		return labelSize;
+	}
 
+	/** {@inheritDoc} */
+	
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+
+	/** {@inheritDoc} */
+	
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
+
+	/** {@inheritDoc} */
+	
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
+
+	/** {@inheritDoc} */
+	
+	public boolean isLabelOn() {
+		return isLabelOn;
+	}
+
+	/** {@inheritDoc} */
+	
+	public void setLabelOn(boolean isLabelOn) {
+		this.isLabelOn = isLabelOn;
+	}
+
+	/** {@inheritDoc} */
+	
+	public boolean isOn() {
+		return isOn;
+	}
+
+	/** {@inheritDoc} */
+	
+	public void setIsOn(boolean isOn) {
+		this.isOn = isOn;
 	}
 
 	/**
-	 * @return true or false.
+	 * Gets the width of the edge.
+	 * 
+	 * @return The width of the edge
 	 */
-	public boolean isCrackOn() {
-		return isCrackOn;
+	public float getWidth() {
+		return width;
 	}
 
 	/**
-	 * @param isCrackOn true or false.
+	 * Sets the width of the edge.
+	 * 
+	 * @param width The width of the edge
 	 */
-	public void setCrackOn(boolean isCrackOn) {
-		this.isCrackOn = isCrackOn;
+	public void setWidth(float width) {
+		this.width = width;
 	}
 
-} // End Of This Class
+	/**
+	 * The method return if an edges is select or not.
+	 * 
+	 * @return true or false
+	 */
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	/**
+	 * The method sets if this entity is selected or not.
+	 * 
+	 * @param isSelectable The select variable.
+	 */
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
+	}
+
+	/**
+	 * The method return the label place.
+	 * 
+	 * @return the label place.
+	 */
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	/**
+	 * The method sets the label place.
+	 * 
+	 * @param labelPlace The label place.
+	 */
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+	
+	/**
+	 * Return the fontOpenGL.
+	 * @return the fontOpenGL
+	 */
+	public int getFontOpenGL() {
+		return fontOpenGL;
+	}
+
+	/**
+	 * @param fontOpenGL the fontOpenGL to set
+	 */
+	public void setFontOpenGL(int fontOpenGL) {
+		this.fontOpenGL = fontOpenGL;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the offSetFactor the double.
+	 */
+	public double getOffSetFactor() {
+		return offSetFactor;
+	}
+
+	/**
+	 * Set the double to offSetFactor.
+	 * @param offSetFactor the offSetFactor to set
+	 */
+	public void setOffSetFactor(double offSetFactor) {
+		this.offSetFactor = offSetFactor;
+	}
+
+	/**
+	 * Return the float.
+	 * @return the intensity the float.
+	 */
+	public float getIntensity() {
+		return intensity;
+	}
+
+	/**
+	 * Set the float to intensity.
+	 * @param intensity the intensity to set
+	 */
+	public void setIntensity(float intensity) {
+		this.intensity = intensity;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isBlend the boolean.
+	 */
+	public boolean isBlend() {
+		return isBlend;
+	}
+
+	/**
+	 * Set the boolean to isBlend.
+	 * @param isBlend the isBlend to set
+	 */
+	public void setBlend(boolean isBlend) {
+		this.isBlend = isBlend;
+	}
+	
+}

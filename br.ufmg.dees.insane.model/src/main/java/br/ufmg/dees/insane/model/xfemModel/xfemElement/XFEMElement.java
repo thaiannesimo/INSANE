@@ -786,7 +786,8 @@ public abstract class XFEMElement extends ParametricElement {
 		// If this XFEMElement is initially splited, computes new integration
 		// points and new degenerations
 		// using new Integration Rule with class SplitGaussLegendreQuadrature
-		if (this.isUpdated && (this.isCohesiveCrackSplited() || this.isPartitioned()) && this.wasUpdated) {
+		// if (this.isUpdated && (this.isCohesiveCrackSplited() || this.isPartitioned()) && this.wasUpdated) {
+		if (this.isUpdated && (this.isCohesiveCrackSplited() || this.isPartitioned()) && !this.wasUpdated) {	
 			Degeneration oldDg = super.getDegenerations().get(0);
 			Material oldDgMaterial = oldDg.getMaterial();
 			double oldDgThickness = ((PrescribedDegeneration) oldDg).getThickness();
@@ -924,7 +925,8 @@ public abstract class XFEMElement extends ParametricElement {
 			this.setWasUpdated(true);
 			this.setCohesiveCrackDirectionModified(false);
 
-		} else if (this.isUpdated && this.isCohesiveCrackOnEdge() && this.wasUpdated && !this.isPartitioned()) {
+		// } else if (this.isUpdated && this.isCohesiveCrackOnEdge() && this.wasUpdated && !this.isPartitioned()) {
+		} else if (this.isUpdated && this.isCohesiveCrackOnEdge() && !this.wasUpdated && !this.isPartitioned()) {
 
 			Degeneration oldDg = super.getDegenerations().get(0);
 			Material oldDgMaterial = oldDg.getMaterial();
@@ -1005,7 +1007,8 @@ public abstract class XFEMElement extends ParametricElement {
 			}
 			this.setUpdated(false);
 			this.setWasUpdated(true);
-		} else if (this.isUpdated && this.isCohesiveCrackOnNode() && this.wasUpdated && !this.isPartitioned()) {
+		// } else if (this.isUpdated && this.isCohesiveCrackOnNode() && this.wasUpdated && !this.isPartitioned()) {
+		} else if (this.isUpdated && this.isCohesiveCrackOnNode() && !this.wasUpdated && !this.isPartitioned()) {
 			Degeneration oldDg = super.getDegenerations().get(0);
 			Material oldDgMaterial = oldDg.getMaterial();
 			double oldDgThickness = ((PrescribedDegeneration) oldDg).getThickness();
@@ -2236,5 +2239,65 @@ public abstract class XFEMElement extends ParametricElement {
 			this.oldDegenerations.add(oldDegeneration);
 		}
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+		if (!this.wasUpdated()) {
+			IMatrix values = super.getExtrapolatedValues(key, nRow, nCols, isNormalized, supValue, infValue);
+			return values;
+		} else {
+			nCols = super.getIncidence().size();
+			ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>(nCols);
+			Node node;
+			for (int i = 0; i < super.getIncidence().size(); i++) {
+				node = super.getIncidence().get(i);
+				double dist = node.getPoint().distance(new IPoint3d(super.getCartesianPointCoords(super.getDegenerations().get(0).getRepresentation().getNaturalcoords().toDouble()).toDoubleArray()));
+				Degeneration dg = null;
+				IPoint3d point;
+				for (int j = 0; j < (super.getDegenerations().size() - 2); j++) {
+					point = new IPoint3d(super.getCartesianPointCoords(super.getDegenerations().get(j).getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
+					if (j == 0 || node.getPoint().distance(point) < dist) {
+						dist = node.getPoint().distance(point);						
+						dg = this.getDegenerations().get(j);						
+					}				
+				}
+				degenerations.add(dg);
+			}
+			
+			ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+			IMatrix allValues = new IMatrix(nRow, nCols);
+			for (int i = 0; i < nCols; i++) {
+				Degeneration dg = (degenerations.get(i));
+				coords.add(dg.getRepresentation().getNaturalcoords());
+				IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
+				for (int j = 0; j < iv.getSize(); j++) {
+					allValues.setElement(j, i, iv.getElement(j));
+				}
+			}
 
+			IMatrix values = new IMatrix(nRow, super.getIncidence().size());
+			for (int i = 0; i < allValues.getNumRow(); i++) {
+				ArrayList<Double> a = allValues.getRow(i);
+				IVector extrapolated = extrapolatesToNodes(coords, a);
+				if (isNormalized) {
+					double[] normalizing = new double[extrapolated.getSize()];
+					for (int cont = 0; cont < extrapolated.getSize(); cont++) {
+						double value = extrapolated.getElement(cont);
+						if (value > supValue) {
+							value = supValue;
+						}
+						if (value < infValue) {
+							value = infValue;
+						}
+						normalizing[cont] = value;
+					}
+					extrapolated = new IVector(normalizing);
+				}
+				values.setRow(i, extrapolated);
+			}
+
+			return values;			
+		}
+	}
 }

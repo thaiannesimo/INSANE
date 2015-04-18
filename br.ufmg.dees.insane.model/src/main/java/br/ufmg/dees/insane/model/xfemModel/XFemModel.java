@@ -401,7 +401,8 @@ public class XFemModel extends FemModel {
 						// result is true, the neighbor element reached
 						// tensile strength and the crack is allowed to
 						// propagate.
-						if (crackPropagation.verifyPhenomenonOccurrence(currentTipElm) && ((CrackTip) enrItem).isOnBoundaryMesh()) {
+						//if (crackPropagation.verifyPhenomenonOccurrence(currentTipElm) && ((CrackTip) enrItem).isOnBoundaryMesh()) {
+						if (crackPropagation.verifyPhenomenonOccurrence(currentTipElm)) {
 							((CrackTip) enrItem).updateMyGeometry(this);
 							currentTipElm.reinitializeStateOfElement();
 							if (((CrackTip) enrItem).isOnBoundaryMesh()) {

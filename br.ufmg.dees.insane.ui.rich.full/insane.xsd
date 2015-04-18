@@ -1274,6 +1274,7 @@
         		    	<!-- BEM begin -->
             			<xs:element minOccurs="0" ref="TractionPrescribed"/>
 				<!-- BEM end -->
+        		<xs:element minOccurs="0" ref="ElementCrackPropagation"/>
         		</xs:all>
         		<xs:attribute name="class" use="required"/>
         		<xs:attribute name="label" type="xs:string" use="required"/>
@@ -1531,6 +1532,18 @@
         		<xs:attribute name="node" type="xs:string" use="required"/>
     		</xs:complexType>
 	</xs:element>
+	
+	<xs:element name="ElementCrackPropagation">
+    		<xs:complexType>
+        		<xs:all>
+				<xs:element minOccurs="1" ref="CrackFirstPoint"/>
+				<xs:element minOccurs="1" ref="CrackSecondPoint"/>
+        		</xs:all>
+    		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="CrackFirstPoint" type="xs:string"/>
+	<xs:element name="CrackSecondPoint" type="xs:string"/>
 
 <!-- XML Schema for GEOMETRY_DESCRIPTION -->
 

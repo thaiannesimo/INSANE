@@ -78,7 +78,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private ContoursElementResultsComposer contoursElementsResultsComposer;
 	private DiagramsComposer diagramsComposer;
 	private InfluenceLineComposer influenceLineComposer;
-	private NodalLoadsComposer nodalLoadsComposer;
+	// private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
 	private VerticesComposer verticesComposer;
@@ -88,6 +88,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	// private ElementValuesComposer elementValuesComposer;
 	// private MeshTriangleComposer meshTriangleComposer;
 	private ScaleColorsComposer scaleColorsComposer;
+	private CrackPathComposer crackPathComposer;
 
 	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
@@ -187,6 +188,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 		scaleColorsComposer = new ScaleColorsComposer(this.view, this.model);
 		this.addComposer(scaleColorsComposer);
+		
+		crackPathComposer = new CrackPathComposer(this.view, this.model);
+		this.addComposer(crackPathComposer);
 	}
 
 	/** {@inheritDoc} */

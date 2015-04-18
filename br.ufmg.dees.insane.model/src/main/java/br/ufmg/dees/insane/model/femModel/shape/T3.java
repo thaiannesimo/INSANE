@@ -91,14 +91,14 @@ public class T3 extends NCSTriangular implements Serializable {
 		IMatrix natCoords = new IMatrix(2, 3);
 
 		// coordenadas naturais de xi_1
-		natCoords.setElement(0, 0, 1);
-		natCoords.setElement(0, 1, 0);
-		natCoords.setElement(0, 2, 0);
+		natCoords.setElement(0, 0, 0.0); //1);
+		natCoords.setElement(0, 1, 1.0); //0);
+		natCoords.setElement(0, 2, 0.0); //0);
 
 		// coordenadas naturais de xi_2
-		natCoords.setElement(1, 0, 0);
-		natCoords.setElement(1, 1, 1);
-		natCoords.setElement(1, 2, 0);
+		natCoords.setElement(1, 0, 0.0); //0);
+		natCoords.setElement(1, 1, 0.0); //1);
+		natCoords.setElement(1, 2, 1.0); //0);
 
 		return natCoords;
 	}

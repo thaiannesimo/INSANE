@@ -268,7 +268,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
 			while (enrFnDofLbls.hasNext()) {
 				String enrFnDofLbl = (String) enrFnDofLbls.next();
 				String myEnrDofLbl = new String();
-				myEnrDofLbl = myEnrDofLbl.concat(enrFnDofLbl).concat(" ").concat(this.getLabel());
+				myEnrDofLbl = myEnrDofLbl.concat(enrFnDofLbl).concat("-").concat(this.getLabel());
 				myEnrichedDofLabels.addPointValue(myEnrDofLbl);
 			}
 		}

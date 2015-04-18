@@ -10103,11 +10103,17 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					if (model instanceof GFemModel) {
 						auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
 						auxElm = ((GFemElement) elm).getElm().getClass().getSimpleName();
-
+					}
+					if (model instanceof XFemModel) {
+						auxShape = auxElm;
+						auxElm = elm.getClass().getSuperclass().getSimpleName();
 					}
 					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
 					if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
 						s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
+					}
+					if (model instanceof XFemModel) {
+						s = elm.getClass().getSuperclass().getSuperclass().getSuperclass().getSimpleName() + "." + elm.getClass().getSuperclass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
 					}
 					elmElement.addAttribute("class", "" + s, null);
 				}
@@ -11254,7 +11260,36 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 
 				}
-			}
+				if (elm instanceof XFEMElement) {
+					if (((XFEMElement) elm).wasUpdated()) {
+						// Creating element "ElementCrackPropagation"
+						OMElement elmCrackPropagationValues = fac.createOMElement("ElementCrackPropagation", "http://www.dees.ufmg.br", null);					
+						fmt.applyPattern("0.000000000E00"); // rps
+						
+						// Computing CrackFirstPoint
+						OMElement elmCrackFirstPoint = fac.createOMElement("CrackFirstPoint", "http://www.dees.ufmg.br", null);
+						IPoint3d crackFirstPoint = ((XFEMElement) elm).getMyCrackFirstPoint();
+						elmCrackFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackFirstPoint.getX()))));
+						elmCrackFirstPoint.addChild(fac.createOMText(" "));
+						elmCrackFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackFirstPoint.getY()))));
+						elmCrackFirstPoint.addChild(fac.createOMText(" "));
+						elmCrackFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackFirstPoint.getZ()))));
+						elmCrackPropagationValues.addChild(elmCrackFirstPoint);
+
+						// Computing CrackSecondPoint					
+						OMElement elmCrackSecondPoint = fac.createOMElement("CrackSecondPoint", "http://www.dees.ufmg.br", null);
+						IPoint3d crackSecondPoint = ((XFEMElement) elm).getMyCrackSecondPoint();
+						elmCrackSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackSecondPoint.getX()))));
+						elmCrackSecondPoint.addChild(fac.createOMText(" "));
+						elmCrackSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackSecondPoint.getY()))));
+						elmCrackSecondPoint.addChild(fac.createOMText(" "));
+						elmCrackSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(crackSecondPoint.getZ()))));
+						elmCrackPropagationValues.addChild(elmCrackSecondPoint);
+						
+						elmElement.addChild(elmCrackPropagationValues);
+					}				
+				}		
+			}			
 			} // End of creating elements "Element"
 
 			docOutput = root;

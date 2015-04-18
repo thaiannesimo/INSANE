@@ -110,20 +110,20 @@ public class T6 extends NCSTriangular {
 		IMatrix natCoords = new IMatrix(2, 6);
 
 		//natural coordinates of xi_1
-		natCoords.setElement(0, 0, 1);
-		natCoords.setElement(0, 1, 0.5);
-		natCoords.setElement(0, 2, 0);
-		natCoords.setElement(0, 3, 0);
-		natCoords.setElement(0, 4, 0);
-		natCoords.setElement(0, 5, 0.5);
+		natCoords.setElement(0, 0, 0.0); //1);
+		natCoords.setElement(0, 1, 0.5); //0.5);
+		natCoords.setElement(0, 2, 1.0); //0);
+		natCoords.setElement(0, 3, 0.5); //0);
+		natCoords.setElement(0, 4, 0.0); //0);
+		natCoords.setElement(0, 5, 0.0); //0.5);
 
 		//natural coordinates of xi_2
-		natCoords.setElement(1, 0, 0);
-		natCoords.setElement(1, 1, 0.5);
-		natCoords.setElement(1, 2, 1);
-		natCoords.setElement(1, 3, 0.5);
-		natCoords.setElement(1, 4, 0);
-		natCoords.setElement(1, 5, 0);
+		natCoords.setElement(1, 0, 0.0); //0);
+		natCoords.setElement(1, 1, 0.0); //0.5);
+		natCoords.setElement(1, 2, 0.0); //1);
+		natCoords.setElement(1, 3, 0.5); //0.5);
+		natCoords.setElement(1, 4, 1.0); //0);
+		natCoords.setElement(1, 5, 0.5); //0);
 
 		return natCoords;
 	}

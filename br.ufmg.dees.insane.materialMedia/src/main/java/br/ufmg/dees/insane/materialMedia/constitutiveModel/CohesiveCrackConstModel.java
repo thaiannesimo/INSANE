@@ -191,7 +191,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		}
 
 		t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
-		t22 = dinit;
+		// t22 = dinit;
+		t22 = dinit * e.getElement(1);
 
 		// //////////////////////////////////////////////////////////////////
 		DecimalFormat exp = new DecimalFormat("0.00E00");

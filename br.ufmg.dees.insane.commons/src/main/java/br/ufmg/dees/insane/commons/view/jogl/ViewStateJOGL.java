@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.BoundaryVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.CrackPathVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
@@ -85,6 +86,7 @@ public class ViewStateJOGL implements Serializable {
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
 	private MaterialsVisualizable materialsVisualizable = new MaterialsVisualizable();
+	private CrackPathVisualizable crackPathVisualizable = new CrackPathVisualizable();
 	private String path = "";
 	private boolean zLocked = true;
 	private double z = 0.0;
@@ -1397,4 +1399,18 @@ public class ViewStateJOGL implements Serializable {
 		this.layerVisualizable = layerVisualizable;
 	}
 
+	/**
+	 * @return the crackPathVisualizable
+	 */
+	public CrackPathVisualizable getCrackPathVisualizable() {
+		return crackPathVisualizable;
+	}
+
+	/**
+	 * @param crackPathVisualizable the crackPathVisualizable to set
+	 */
+	public void setCrackPathVisualizable(CrackPathVisualizable crackPathVisualizable) {
+		this.crackPathVisualizable = crackPathVisualizable;
+	}
+	
 }

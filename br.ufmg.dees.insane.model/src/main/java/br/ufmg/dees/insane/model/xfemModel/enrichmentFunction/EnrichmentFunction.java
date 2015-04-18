@@ -145,7 +145,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
 		while (enrDofLabels.hasNext()) {
 			String enrDofLabel = (String) enrDofLabels.next();
 			String enrDofLbl = new String();
-			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat(" ").concat(this.getLabel());
+			enrDofLbl = enrDofLbl.concat(enrDofLabel).concat("-").concat(this.getLabel());
 			enrDofLbls.addPointValue(enrDofLbl);
 		}
 		return enrDofLbls;

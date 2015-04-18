@@ -1469,6 +1469,42 @@ public class FillHEDSFromElementsData {
 							}
 						}
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
+						
+						// Read <ElementCrackPropagation>
+						LinkedList<Vertex> crackPoints = new LinkedList<Vertex>();
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementCrackPropagation"));
+						if (!(xmlElement == null)) {
+							// Read <CrackFirstPoint>
+							OMElement elmCrackFirstPoint = xmlElement.getFirstChildWithName(new QName(ns, "CrackFirstPoint"));					
+							if (!(elmCrackFirstPoint == null)) {
+								text = elmCrackFirstPoint.getText().trim();
+								IPoint3d coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								Vertex vertex = new Vertex("CrackFirstPoint", coord);
+								crackPoints.add(vertex);							
+							} // end of Read "<CrackFirstPoint>"
+							
+							// Read <CrackSecondPoint>
+							OMElement elmCrackSecondPoint = xmlElement.getFirstChildWithName(new QName(ns, "CrackSecondPoint"));					
+							if (!(elmCrackSecondPoint == null)) {
+								text = elmCrackSecondPoint.getText().trim();
+								IPoint3d coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								Vertex vertex = new Vertex("CrackSecondPoint", coord);
+								crackPoints.add(vertex);						
+							} // end of Read "<CrackSecondPoint>"
+							solid.setValue("ElementCrackPropagation", crackPoints);
+						} // end of Read "<ElementCrackPropagation>"	
 					} // end of each Element
 
 					// // ********************
