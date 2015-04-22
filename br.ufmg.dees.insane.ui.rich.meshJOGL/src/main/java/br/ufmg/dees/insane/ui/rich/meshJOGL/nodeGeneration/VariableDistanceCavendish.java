@@ -22,6 +22,7 @@ public class VariableDistanceCavendish {
 	private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
 	private int initialNodeNumber;
+	private double smoothLevel;
 	private boolean exp;
 
 	public VariableDistanceCavendish(VariableDistanceBoundary boundary) {
@@ -31,6 +32,7 @@ public class VariableDistanceCavendish {
 		this.maxDist = boundary.getMaxDist();
 		this.boundary = boundary;
 		this.boundaryNodes = boundary.getBoundaryNodes();
+		this.smoothLevel = boundary.getSmoothLevel();
 		this.exp = boundary.isExp();
 		for (int i = 0; i < boundary.getReferences().size(); i++) {
 			this.references.add(new Vertex("", boundary.getReferences().get(i).getCoords().clone()));
@@ -287,7 +289,7 @@ public class VariableDistanceCavendish {
 					}
 				}
 				double aux3 = (Double) references.get(i).getValue("nodalDistance");
-				dist += (aux3 * aux1 / aux2);
+				dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
 			}
 		}
 		

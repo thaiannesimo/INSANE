@@ -32,13 +32,15 @@ public class VariableDistanceBoundary {
 	private double minDist;
 	private double maxDist;
 	private double percentageTol = 0.67;
+	private double smoothLevel = 1.0;
 	private boolean exp;
 
-	public VariableDistanceBoundary(Face initial, HalfEdgeDataStructure dataStructure, boolean exp) {
+	public VariableDistanceBoundary(Face initial, HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel ) {
 		super();
 		this.initial = initial;
 		this.originalDataStructure = dataStructure;
 		this.exp = exp;
+		this.smoothLevel = smoothLevel;
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			try {
 				if (dataStructure.getVerticesList().get(i).getValues().containsKey("nodalDistance")) {
@@ -57,11 +59,9 @@ public class VariableDistanceBoundary {
 	}
 
 
-
 	public void setOriginalDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.originalDataStructure = dataStructure;
 	}
-
 
 
 	public Face getInitial() {
@@ -69,17 +69,14 @@ public class VariableDistanceBoundary {
 	}
 
 
-
 	public void setInitial(Face initial) {
 		this.initial = initial;
 	}
 
 
-
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
 	}
-
 
 
 	public LinkedList<IPoint3d> getBoundaryNodes() {
@@ -101,11 +98,19 @@ public class VariableDistanceBoundary {
 	}
 
 
+	public double getSmoothLevel() {
+		return smoothLevel;
+	}
+
+
+	public void setSmoothLevel(double smoothLevel) {
+		this.smoothLevel = smoothLevel;
+	}
+
 
 	public boolean isExp() {
 		return exp;
 	}
-
 
 
 	public void setExp(boolean exp) {
@@ -126,7 +131,7 @@ public class VariableDistanceBoundary {
 				maxDist = (Double) references.get(i).getValue("nodalDistance");
 			}
 		}
-		
+
 		if (exp) {
 			refineNodalDistances(100);
 		}
@@ -295,84 +300,92 @@ public class VariableDistanceBoundary {
 				}
 
 				int cont = 0;
-				
-//				for (int k = 0; k <= np; k++) {
-//					
-//					IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
-//					double nd = getNodalDistance(candidate);
-//					
-//					boolean add = false;
-//					
-//					if (k == 0 || k == np) {
-//						add = true;
-//					}
-//					
-//					if (boundaryNodes.isEmpty()) {
-//						add = true;
-//					} else {
-//						if (!(candidate.distance(boundaryNodes.getFirst()) < nd * percentageTol
-//								|| candidate.distance(boundaryNodes.getLast()) < nd * percentageTol)) {
-//							add = true;
-//						} else {
-//							add = false;
-//						}
-//					}
-//					
-//					for (int m = 0; m < cont - 1; m++) {
-//						if (candidate.distance(boundaryNodes.get(boundaryNodes.size() - m - 1)) < nd) {
-//							add = false;
-//							break;
-//						}
-//					}
-//					
-//					if (k != 0 && k != np) {
-//						for (int m = 0; m < originalDataStructure.getVerticesList().size(); m++) {
-//							if (candidate.distance(originalDataStructure.getVerticesList().get(m).getCoords()) < nd) {
-//								add = false;
-//								break;
-//							}
-//						}
-//					}
-				
-				
-				
+
+				//				for (int k = 0; k <= np; k++) {
+				//					
+				//					IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
+				//					double nd = getNodalDistance(candidate);
+				//					
+				//					boolean add = false;
+				//					
+				//					if (k == 0 || k == np) {
+				//						add = true;
+				//					}
+				//					
+				//					if (boundaryNodes.isEmpty()) {
+				//						add = true;
+				//					} else {
+				//						if (!(candidate.distance(boundaryNodes.getFirst()) < nd * percentageTol
+				//								|| candidate.distance(boundaryNodes.getLast()) < nd * percentageTol)) {
+				//							add = true;
+				//						} else {
+				//							add = false;
+				//						}
+				//					}
+				//					
+				//					for (int m = 0; m < cont - 1; m++) {
+				//						if (candidate.distance(boundaryNodes.get(boundaryNodes.size() - m - 1)) < nd) {
+				//							add = false;
+				//							break;
+				//						}
+				//					}
+				//					
+				//					if (k != 0 && k != np) {
+				//						for (int m = 0; m < originalDataStructure.getVerticesList().size(); m++) {
+				//							if (candidate.distance(originalDataStructure.getVerticesList().get(m).getCoords()) < nd) {
+				//								add = false;
+				//								break;
+				//							}
+				//						}
+				//					}
+
+
+
 				for (int k = 0; k <= np; k++) {
 
 					IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
 					double nd = getNodalDistance(candidate);
 
 					boolean add = false;
-					
+
 					if (k == 0 || k == np) {
 						add = true;
 					}
-					
+
 					if (boundaryNodes.isEmpty()) {
 						add = true;
 					} else {
-					
-					double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
-					double auxDist;
-					if (lastDist <= 1.34 * nd) {
-						auxDist = nd * percentageTol;
-					} else {
-						auxDist = nd;
+
+						double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
+						double auxDist;
+						if (lastDist <= 1.54 * nd) {
+							auxDist = nd * percentageTol;
+						} else {
+							auxDist = nd;
+						}
+
+						if (k == 0 || k == np) {
+							
+							add = true;		
+							
+						} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * percentageTol
+								|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * percentageTol
+								|| candidate.distance(boundaryNodes.getLast()) < auxDist)) {
+
+							add = true;
+
+							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
+								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * percentageTol) {
+									add = false;
+									break;
+								}
+							}
+
+						} else {
+							add = false;
+						}							
 					}
 
-					if (k == 0 || k == np) {
-						add = true;							
-					} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.67 * percentageTol
-							|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * percentageTol
-							|| candidate.distance(boundaryNodes.getLast()) < auxDist)) {
-						add = true;
-					} else {
-						add = false;
-					}
-					
-					}
-					
-					
-					
 					if (add) {
 						boundaryNodes.add(candidate);
 						cont++;
@@ -459,10 +472,10 @@ public class VariableDistanceBoundary {
 					}
 				}
 				double aux3 = (Double) references.get(i).getValue("nodalDistance");
-				dist += (aux3 * aux1 / aux2);
+				dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
 			}
 		}
-		
+
 		if (dist < minDist) {
 			dist = minDist;
 		}
@@ -538,12 +551,22 @@ public class VariableDistanceBoundary {
 							add = true;
 						}
 
-					}				
+						if (add) {
+							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
+								if (curve.getDiscrete()[k].distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.67 * percentageTol) {
+									add = false;
+									break;
+								}
+							}
+						}
+					}					
 
 					if (add) {
 						pList.add(curve.getDiscrete()[k]);
 						newDataStructure.getVerticesList().add(new Vertex("", curve.getDiscrete()[k]));
 					}
+
+
 				}
 
 				holes.add(new Hole(pList));
@@ -678,17 +701,17 @@ public class VariableDistanceBoundary {
 
 
 					//double lastDist = curveList[i].getDiscrete()[0].distance(curveList[i].getDiscrete()[np]);
-					
+
 					for (int k = 0; k <= np; k++) {
 
 						IPoint3d candidate = new IPoint3d(curveList[i].getDiscrete()[k]);
 						double nd = getNodalDistance(candidate);
 
 						boolean add = false;
-						
+
 						double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
 						double auxDist;
-						if (lastDist <= 1.34 * nd) {
+						if (lastDist <= 1.54 * nd) {
 							auxDist = nd * percentageTol;
 						} else {
 							auxDist = nd;
@@ -696,13 +719,22 @@ public class VariableDistanceBoundary {
 
 						if (k == 0 || k == np) {
 							add = true;							
-						} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.67 * percentageTol
+						} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * percentageTol
 								|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * percentageTol
 								|| candidate.distance(newDataStructure.getVerticesList().getLast().getCoords()) < auxDist)) {
+
 							add = true;
+
+							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
+								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * percentageTol) {
+									add = false;
+									break;
+								}
+							}
+
 						} else {
 							add = false;
-						}
+						}						
 
 						//							for (int m = 0; m < cont; m++) {
 						//								if (candidate.distance(newDataStructure.getVerticesList().get(newDataStructure.getVerticesList().size() - m - 1)) < nd * percentageTol) {
