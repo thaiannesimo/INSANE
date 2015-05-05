@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfacePlaneMesh;
 
 /**
- * @author gabriel
+ * @author
  * 
  */
 public class DefineMeshTypeDialog extends JDialog implements ActionListener {
