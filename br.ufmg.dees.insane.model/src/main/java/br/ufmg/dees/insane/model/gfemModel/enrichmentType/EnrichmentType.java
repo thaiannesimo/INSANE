@@ -143,6 +143,8 @@ public abstract class EnrichmentType {
 			return new PolynomialEnrichment();
 		} else if (s.equals("TrigonometricEnrichment")) {
 			return new TrigonometricEnrichment();
+		} else if (s.equals("DiscontinuousEnrichment")) {
+			return new DiscontinuousEnrichment();
 		}
 		return null;
 	}
@@ -187,6 +189,7 @@ public abstract class EnrichmentType {
 		instanciables.add("GlobalLocalEnrichment");
 		instanciables.add("PolynomialEnrichment");
 		instanciables.add("TrigonometricEnrichment");
+		// instanciables.add("DiscontinuousEnrichment");
 		return instanciables;
 	}
 	
@@ -209,6 +212,9 @@ public abstract class EnrichmentType {
 		}
 		if (enr instanceof TrigonometricEnrichment) {
 			return TrigonometricEnrichment.class.getSimpleName();
+		}
+		if (enr instanceof DiscontinuousEnrichment) {
+			return DiscontinuousEnrichment.class.getSimpleName();
 		}
 		return null;
 	}

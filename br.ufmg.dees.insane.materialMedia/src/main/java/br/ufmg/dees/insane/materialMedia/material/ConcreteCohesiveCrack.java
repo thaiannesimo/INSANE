@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+
 /**
  * @author Kelson Wolff
  * 
@@ -40,17 +42,17 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	/**
 	 * The fracture energy parameter for this material.
 	 */
-	public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
+	public static final String FRACTURE_ENERGY = "Gf";
 
 	/**
 	 * The tensile strength for this material.
 	 */
-	public static final String TENSILE_STRENGTH = "TENSILE_STRENGTH";
+	public static final String TENSILE_STRENGTH = "Ft";
 
 	/**
 	 * The initial crack shear stiffness for this material.
 	 */
-	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
 
 	private List<Double> kapaList;
 
@@ -73,17 +75,18 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 * @param ni v
 	 * @param gf fracture energy
 	 * @param ft resitence limit
+	 * @param dint Initial Crack Shear Stiffness
 	 */
-	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double gf, double ft) {
+	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double gf, double ft, double dint) {
 		// super(elast, shearmod, ni);
 		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
 		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
 		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
 		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);		
 		this.setLabel("ConcreteCohesiveCrack");
 	}
-
 	
 	/**
 	 * The constructor of this class.
@@ -93,8 +96,9 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 * @param thermalcoeff alpha
 	 * @param gf Gf
 	 * @param ft resistence limit
+	 * @param dint Initial Crack Shear Stiffness
 	 */
-	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft) {
+	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft, double dint) {
 		// super(elast, shearmod, ni, thermalcoeff);
 		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
 		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
@@ -102,9 +106,27 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 		this.setMaterialValues(ConcreteCohesiveCrack.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
 		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);		
 		this.setLabel("ConcreteCohesiveCrack");
 	}
-
+	
+	/**
+	 * The constructor of this class.
+	 * @param elast Elasticity
+	 * @param ni Poisson
+	 * @param gf Fracture Energy
+	 * @param ft Tensile Strength
+	 * @param dint Initial Crack Shear Stiffness
+	 */
+	public ConcreteCohesiveCrack(double elast, double ni, double gf, double ft, double dint) {
+		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, gf);
+		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, ft);
+		this.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, dint);
+		this.setLabel("ConcreteCohesiveCrack");
+	}
+	
 	/**
 	 * 
 	 * @param i index
@@ -144,4 +166,11 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 		this.maxKapa = maxKapa;
 	}
 
+	
+	/** {@inheritDoc} */
+	@Override	
+	public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
+		return super.getMaterialValues();
+	}
+	
 }

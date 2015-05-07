@@ -346,6 +346,7 @@ public abstract class Material implements Serializable, Documentable {
 				3.0, 9.1, 370.0, 0.3));
 		imats.add(new VolumetricMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
 		imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2, 0.05));											// double e0, double ni, double shearFactor
+		imats.add(new ConcreteCohesiveCrack(100.0, 0.0, 0.02, 1.0, 0.0001));										// double elast, double ni, double gf, double ft, double dint
 		return imats;
 	}
 
@@ -385,6 +386,9 @@ public abstract class Material implements Serializable, Documentable {
 	 */
 	public static Material createInstance(String mat) {
 		Material material = null;
+		if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
+			material = new ConcreteCohesiveCrack();
+		}
 		if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
 			material = new LinearElasticIsotropic();
 		}
@@ -523,9 +527,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (VolumetricMaterial.class.getSimpleName().equals(mat)) {
 			material = new VolumetricMaterial();
 		}
-		if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
-			material = new ConcreteCohesiveCrack();
-		}
 		if (ThermalMaterial.class.getSimpleName().equals(mat)) {
 			material = new ThermalMaterial();
 		}
@@ -546,6 +547,9 @@ public abstract class Material implements Serializable, Documentable {
 	 * @return The name of instance of the material
 	 */
 	public static String getNameOfInstance(Material mat) {
+		if (mat instanceof ConcreteCohesiveCrack) {
+			return ConcreteCohesiveCrack.class.getSimpleName();
+		}
 		if (mat instanceof LinearElasticIsotropic) {
 			return LinearElasticIsotropic.class.getSimpleName();
 		}
@@ -681,9 +685,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof VolumetricMaterial) {
 			return VolumetricMaterial.class.getSimpleName();
 		}
-		if (mat instanceof ConcreteCohesiveCrack) {
-			return ConcreteCohesiveCrack.class.getSimpleName();
-		}
 		if (mat instanceof ThermalMaterial) {
 			return ThermalMaterial.class.getSimpleName();
 		}
@@ -704,6 +705,9 @@ public abstract class Material implements Serializable, Documentable {
 	 * @return If damage law is required
 	 */
 	public static boolean requiresDamageLaw(Material mat) {
+		if (mat instanceof ConcreteCohesiveCrack) {
+			return false;
+		}
 		if (mat instanceof LinearElasticIsotropic) {
 			return false;
 		}
@@ -838,9 +842,6 @@ public abstract class Material implements Serializable, Documentable {
 		}			
 		if (mat instanceof VolumetricMaterial) {
 			return false;	// requer mais de uma
-		}
-		if (mat instanceof ConcreteCohesiveCrack) {
-			return false;
 		}
 		if (mat instanceof ThermalMaterial) {
 			return false;

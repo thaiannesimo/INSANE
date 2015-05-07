@@ -4787,9 +4787,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							}
 
 							cm = ConstitutiveModel.createInstance(text, anlModel);
-							if (cm instanceof UnifiedConstitutiveModel){
-								if (((UnifiedConstitutiveModel)cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-									((ElastoPlasticConstitutiveModelFilter)((UnifiedConstitutiveModel)cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+							if (cm instanceof UnifiedConstitutiveModel) {
+								if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+									((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
 								}
 							}
 							if (cm != null) {
@@ -6507,8 +6507,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					ListIterator<Material> matListIter = ((XFemModel) model).getMaterialsList().listIterator();
 					while (matListIter.hasNext()) {
 						Material mat = matListIter.next();
-						if (mat.getMaterialValues().containsKey("TENSILE_STRENGTH")) {
-							((CohesiveCrackPropagation) crackPropagation).setTensileStrength(((ConcreteCohesiveCrack) mat).getMaterialValues("TENSILE_STRENGTH"));
+						if (mat.getMaterialValues().containsKey(ConcreteCohesiveCrack.TENSILE_STRENGTH)) {
+							((CohesiveCrackPropagation) crackPropagation).setTensileStrength(((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH));
 						}
 					}
 				} else {
@@ -11362,6 +11362,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							if (i != ndf - 1) {
 								elmNodeLoad.addChild(fac.createOMText(" "));
 							}
+						}
+						if (model instanceof GFemModel) {
+							for (int i = ndf; i < node.getNumberOfDegreesOfFreedom(); i++) {
+								elmNodeLoad.addChild(fac.createOMText(" "));
+								elmNodeLoad.addChild(fac.createOMText(String.valueOf(fmt.format(loading.getNodalValues(node).getDoublePointValue(i)))));
+							}						
 						}
 						elmLoading.addChild(elmNodeLoad);
 					}

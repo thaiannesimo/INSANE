@@ -987,8 +987,23 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			ArrayList<String> keysNodal = new ArrayList<String>();
 			keysNodal.addAll(loading.getNodalLoads().keySet());
 			HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
-			for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-				mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
+			if (!isGFEM) {
+				for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
+					mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));					
+				}
+			} else {
+				for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
+					int cont = model.getNode(keysNodal.get(j)).getNumberOfDegreesOfFreedom() - loading.getNodalLoads().get(keysNodal.get(j)).getSize();
+					if (cont == 0) {
+						mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));						
+					} else {
+						DoublePointValues nodalLoad = new DoublePointValues(loading.getNodalLoads().get(keysNodal.get(j)));				
+						for (int k = 0; k < cont; k++) {
+							nodalLoad.addPointValue(0.0);
+						}
+						mapNodal.put(model.getNode(keysNodal.get(j)), nodalLoad);
+					}									
+				}
 			}
 			newLoading.setNodalValues(mapNodal);
 			

@@ -80,7 +80,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/**
 	 * The initial crack shear stifness used in this constitutive model.
 	 */
-	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "dinit";
 
 	/**
 	 * The constructor of this class..
