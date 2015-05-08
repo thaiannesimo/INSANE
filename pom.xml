@@ -30,14 +30,14 @@
 	<module>br.ufmg.dees.insane.preDefinedModels</module>
 	<module>br.ufmg.dees.insane.ui.rich.full</module>
 	<module>br.ufmg.dees.insane.ui.rich.solution</module>
-	<module>br.ufmg.dees.insane.ui.rich.meshJOGL</module>
+	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
 	<module>br.ufmg.dees.insane.ui.rich.attributes</module>
-	<module>br.ufmg.dees.insane.ui.rich.geoJOGL</module>
+	<module>br.ufmg.dees.insane.ui.rich.geo</module>
 	<module>br.ufmg.dees.insane.util</module>
-	<module>br.ufmg.dees.insane.xyzPlotJOGL</module>
-	<module>br.ufmg.dees.insane.drawJOGL</module>
+	<module>br.ufmg.dees.insane.xyzPlot</module>
+	<module>br.ufmg.dees.insane.draw</module>
 	<module>br.ufmg.dees.insane.ui.rich.crossSection</module>
-	<module>br.ufmg.dees.insane.ui.rich.postpJOGL</module>
+	<module>br.ufmg.dees.insane.ui.rich.postp</module>
   </modules>
   
   <!-- Build properties -->
@@ -217,6 +217,7 @@
         <enabled>false</enabled>
       </snapshots>
     </repository>
+	
     <!--
     <repository>
       <id>central2</id>
