@@ -1,0 +1,30 @@
+<projectDescription>
+  <name>ui.rich.mesh</name>
+  <comment>Insane Rich Interface Mesh Pre-Processor JOGL</comment>
+  <projects>
+    <project>analysisModel</project>
+    <project>assembler</project>
+    <project>commons</project>
+    <project>continuousPointModel</project>
+    <project>geometry</project>
+    <project>images</project>
+    <project>langPack</project>
+    <project>materialMedia</project>
+    <project>model</project>
+    <project>model.postp</project>
+    <project>parser</project>
+    <project>persistence</project>
+    <project>solution</project>
+    <project>ui.rich.crossSection</project>
+    <project>ui.rich.geo</project>
+    <project>util</project>
+  </projects>
+  <buildSpec>
+    <buildCommand>
+      <name>org.eclipse.jdt.core.javabuilder</name>
+    </buildCommand>
+  </buildSpec>
+  <natures>
+    <nature>org.eclipse.jdt.core.javanature</nature>
+  </natures>
+</projectDescription>

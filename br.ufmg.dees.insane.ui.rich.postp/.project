@@ -1,0 +1,30 @@
+<projectDescription>
+  <name>ui.rich.postp</name>
+  <comment>Insane Rich Interface Post Processor JOGL</comment>
+  <projects>
+    <project>analysisModel</project>
+    <project>assembler</project>
+    <project>commons</project>
+    <project>continuousPointModel</project>
+    <project>geometry</project>
+    <project>images</project>
+    <project>langPack</project>
+    <project>materialMedia</project>
+    <project>model</project>
+    <project>model.postp</project>
+    <project>parser</project>
+    <project>persistence</project>
+    <project>report</project>
+    <project>solution</project>
+    <project>util</project>
+    <project>xyzPlot</project>
+  </projects>
+  <buildSpec>
+    <buildCommand>
+      <name>org.eclipse.jdt.core.javabuilder</name>
+    </buildCommand>
+  </buildSpec>
+  <natures>
+    <nature>org.eclipse.jdt.core.javanature</nature>
+  </natures>
+</projectDescription>
