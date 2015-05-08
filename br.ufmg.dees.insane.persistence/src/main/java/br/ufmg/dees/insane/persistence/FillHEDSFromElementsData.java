@@ -1140,7 +1140,7 @@ public class FillHEDSFromElementsData {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							StringTokenizer stk = new StringTokenizer(text, " ");
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 							int[] io = new int[stk.countTokens()];
 							int i = 0;
 							while (stk.hasMoreTokens()) {
@@ -1177,7 +1177,7 @@ public class FillHEDSFromElementsData {
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
 									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
 										intVar.addPointValue(stk.nextToken());
@@ -1187,7 +1187,7 @@ public class FillHEDSFromElementsData {
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
 									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
 										intDualVar.addPointValue(stk.nextToken());
@@ -1198,7 +1198,7 @@ public class FillHEDSFromElementsData {
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
 									damageVar = new StringPointValues();
 									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
 										damageVar.addPointValue(stk.nextToken());
@@ -1209,7 +1209,7 @@ public class FillHEDSFromElementsData {
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("ConstitutiveVariablesLabels"))) {
 									constVar = new StringPointValues();
 									text = elmIntVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
 										constVar.addPointValue(stk.nextToken());
@@ -1247,7 +1247,7 @@ public class FillHEDSFromElementsData {
 										// Read <NodalGeneralizedStrains>
 										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
 											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intVar.getPointValue(i);
@@ -1278,7 +1278,7 @@ public class FillHEDSFromElementsData {
 										// Read <NodalGeneralizedStresses>
 										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalDualVariableLabel()))) {
 											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intDualVar.getPointValue(i);
@@ -1310,7 +1310,7 @@ public class FillHEDSFromElementsData {
 										// Read <NodalConstitutiveVariables>
 										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalConstitutiveVariables"))) {
 											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = constVar.getPointValue(i);
@@ -1345,7 +1345,7 @@ public class FillHEDSFromElementsData {
 										// Read <NodalDamage>
 										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalDamage"))) {
 											text = elmNode.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = damageVar.getPointValue(i);
@@ -1383,7 +1383,7 @@ public class FillHEDSFromElementsData {
 								// Read <Liberations>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
 									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									BooleanPointValues bpv = new BooleanPointValues();
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
@@ -1395,7 +1395,7 @@ public class FillHEDSFromElementsData {
 								// Read <ElmPreDisplacements>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPre" + prbDriver.getStateVariableLabel()))) {
 									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
+									StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 									DoublePointValues dpv = new DoublePointValues();
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
@@ -1436,7 +1436,7 @@ public class FillHEDSFromElementsData {
 										// Read <IPCoord>
 										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("IPCoord"))) {
 											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 											double x = Double.parseDouble(stk.nextToken());
 											double y = Double.parseDouble(stk.nextToken());
 											double z = Double.parseDouble(stk.nextToken());
@@ -1447,7 +1447,7 @@ public class FillHEDSFromElementsData {
 										// Read <GeneralizedStrains>
 										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalVariableLabel()))) {
 											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 											int tokens = stk.countTokens();
 											for (int i = 0; i < tokens; i++) {
 												gaussPoint.setValue(intVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
@@ -1457,7 +1457,7 @@ public class FillHEDSFromElementsData {
 										// Read <GeneralizedStresses>
 										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalDualVariableLabel()))) {
 											text = dgValue.getText().trim();
-											StringTokenizer stk = new StringTokenizer(text, " ");
+											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 											int tokens = stk.countTokens();
 											for (int i = 0; i < tokens; i++) {
 												gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));

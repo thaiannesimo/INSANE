@@ -17,6 +17,14 @@
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
     </dependency>
+    
+   <dependency>
+    <groupId>com.googlecode.matrix-toolkits-java</groupId>
+    <artifactId>mtj</artifactId>
+    <version>1.0.2</version>
+	</dependency>
+    
+    
   </dependencies>
   
   <!-- More Project Information -->
