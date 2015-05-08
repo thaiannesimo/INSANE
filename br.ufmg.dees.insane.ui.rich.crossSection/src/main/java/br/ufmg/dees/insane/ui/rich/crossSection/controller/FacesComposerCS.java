@@ -32,14 +32,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUtessellator;
-import javax.media.opengl.glu.GLUtessellatorCallback;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -59,7 +53,12 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUtessellator;
+import com.jogamp.opengl.glu.GLUtessellatorCallback;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a face.
@@ -234,7 +233,7 @@ public class FacesComposerCS implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
+		GL2 gl = drawable.getGL().getGL2();
 		float[] colorsB = new float[3];
 
 		glu = new GLU();
@@ -250,7 +249,7 @@ public class FacesComposerCS implements Composable {
 		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux) * 2;
 
-		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
 		gl.glPolygonOffset(1f, 1f);
 
 		for (int i = 0; i < facesList.size(); i++) {
@@ -323,8 +322,8 @@ public class FacesComposerCS implements Composable {
 
 			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_POSITIVE);
 
-			gl.glNewList(startList + i, GL.GL_COMPILE);
-			gl.glShadeModel(GL.GL_FLAT);
+			gl.glNewList(startList + i, GL2.GL_COMPILE);
+			gl.glShadeModel(GL2.GL_FLAT);
 
 			// start the face
 			glu.gluTessBeginPolygon(tobj, null);
@@ -374,9 +373,9 @@ public class FacesComposerCS implements Composable {
 			glu.gluDeleteTess(tobj);
 
 			//
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
+			gl.glEnable(GL2.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL2.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL2.GL_COLOR_MATERIAL);
 			//
 			gl.glNormal3d(0, 0, 1);
 			fD.getColor().getRGBColorComponents(colorsB);
@@ -384,11 +383,11 @@ public class FacesComposerCS implements Composable {
 			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
 
-			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glDisable(GL.GL_COLOR_MATERIAL);
+			gl.glDisable(GL2.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL2.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL2.GL_COLOR_MATERIAL);
 
-			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
 
 			gl.glFlush();
 
@@ -577,11 +576,11 @@ public class FacesComposerCS implements Composable {
 	}
 
 	/**
-	 * Tessellator callback implemenation with all the callback routines. You
-	 * could use GLUtesselatorCallBackAdapter instead. But
+	 * Tessellator callback implemenation with all the callback routines. You could use
+	 * GLUtesselatorCallBackAdapter instead. But
 	 */
 	class TessellCallBack implements GLUtessellatorCallback {
-		private GL gl;
+		private GL2 gl;
 
 		// private GLU glu;
 
@@ -590,7 +589,7 @@ public class FacesComposerCS implements Composable {
 		 * @param gl gl
 		 * @param glu glu
 		 */
-		public TessellCallBack(GL gl, GLU glu) {
+		public TessellCallBack(GL2 gl, GLU glu) {
 			this.gl = gl;
 			// this.glu = glu;
 		}
@@ -636,10 +635,9 @@ public class FacesComposerCS implements Composable {
 		}
 
 		/**
-		 * CombineCallback is used to create a new vertex when edges intersect.
-		 * coordinate location is trivial to calculate, but weight[4] may be
-		 * used to average color, normal, or texture coordinate data. In this
-		 * program, color is weighted.
+		 * CombineCallback is used to create a new vertex when edges intersect. coordinate location
+		 * is trivial to calculate, but weight[4] may be used to average color, normal, or texture
+		 * coordinate data. In this program, color is weighted.
 		 * 
 		 * @param coords coords
 		 * @param data Object[] data

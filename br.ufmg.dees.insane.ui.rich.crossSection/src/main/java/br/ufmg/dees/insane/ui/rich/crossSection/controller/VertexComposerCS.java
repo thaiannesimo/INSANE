@@ -32,11 +32,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -47,7 +44,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a vertex.
@@ -57,17 +56,17 @@ import com.sun.opengl.util.GLUT;
 public class VertexComposerCS implements Composable {
 
 	private CrossSectionGeometricModel crossSection;
-	private DrawingAreaJOGL 		da;
-	private IViewJOGL 			    view;
-	private CrossSectionController	controller;
-	private VertexVisualizable 		vertexVisualizable;
-	private ArrayList<PointDraw> 	vertexList;
-	private LinkedList<Vertex> 		vList;
-	private GLUT 					glut = new GLUT();
-	public static final String		VERTEX_COMPOSER	= "VERTEX_COMPOSER";
-	
+	private DrawingAreaJOGL da;
+	private IViewJOGL view;
+	private CrossSectionController controller;
+	private VertexVisualizable vertexVisualizable;
+	private ArrayList<PointDraw> vertexList;
+	private LinkedList<Vertex> vList;
+	private GLUT glut = new GLUT();
+	public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+
 	// ****************************************************************************
-	
+
 	/**
 	 * This is the default constructor.
 	 * @param view the view
@@ -81,17 +80,15 @@ public class VertexComposerCS implements Composable {
 		this.crossSection = crossSection;
 		vertexVisualizable.setSelectable(true);
 	}
-	
-		
-	
+
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void compose() {
 		controller.setCrossSection(crossSection);
 		vertexList = new ArrayList<PointDraw>();
 		vList = this.crossSection.getDataStructure().getVerticesList();
-		
+
 		for (int i = 0; i < vList.size(); i++) {
 			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
 				IPoint3d coords = vList.get(i).getCoords();
@@ -102,7 +99,7 @@ public class VertexComposerCS implements Composable {
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
@@ -110,81 +107,81 @@ public class VertexComposerCS implements Composable {
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public String getLabel() {
-		
+
 		return VERTEX_COMPOSER;
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
-			
+
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
-					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-					} // end of "if"
-				} // end of "for"
+				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				} // end of "if"
+			} // end of "for"
 			da.recompose();
-		} //end of "if"	
+		} // end of "if"
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		if (vertexVisualizable.isSelectable()) {
-			
+
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw draw = vertexList.get(i);
-					if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-					} // end of "if"
-				} // end of "for"
+				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+				} // end of "if"
+			} // end of "for"
 			da.recompose();
-		} //end of "if"	
-		
+		} // end of "if"
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public void selectAll() {
-				
-			for (int i = 0; i < vertexList.size(); i++) {
-				PointDraw draw = vertexList.get(i);
-					if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-						controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-					}
-				}	
-			da.recompose();
-		
+
+		for (int i = 0; i < vertexList.size(); i++) {
+			PointDraw draw = vertexList.get(i);
+			if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+				controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+			}
+		}
+		da.recompose();
+
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
-		
-		//getting delta value
+		GL2 gl = drawable.getGL().getGL2();
+
+		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = da.getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
 		double delta = aux.distance(aux2);
-		
+
 		for (int i = 0; i < vertexList.size(); i++) {
 			PointDraw pD = vertexList.get(i);
 			Vertex v = (Vertex) pD.getRepresents();
-			
+
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 			} else if (vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && this.crossSection.getDataStructure().getEdges(v).isEmpty()) {
 					pD.setSize(1);
-					pD.setColor(vertexVisualizable.getCtrlPtsColor());	
+					pD.setColor(vertexVisualizable.getCtrlPtsColor());
 				} else {
 					pD.setColor(vertexVisualizable.getColor());
 				}
@@ -195,79 +192,71 @@ public class VertexComposerCS implements Composable {
 					pD.setColor(vertexVisualizable.getColor());
 				}
 			}
-			
+
 			pD.draw(gl);
-			
+
 			if (this.getVisualizable().isLabelOn()) {
-											
-				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
-						(float) (vertexList.get(i).getPoint().getY() - delta),
-						(float) (vertexList.get(i).getPoint().getZ()));
-				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());	
+
+				gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta), (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, ((Vertex) vertexList.get(i).getRepresents()).getId());
 			}
-			
+
 			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-					float x = (float) (v.getCoords().getX());
-					float y = (float) (v.getCoords().getY());
-					float z = (float) (v.getCoords().getZ());
-					
-					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-					numberFormat.setMaximumFractionDigits(3);
-					
-					gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-					glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-								
+				float x = (float) (v.getCoords().getX());
+				float y = (float) (v.getCoords().getY());
+				float z = (float) (v.getCoords().getZ());
+
+				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+				numberFormat.setMaximumFractionDigits(3);
+
+				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+
 			}
-			
+
 		}
-			
-				
+
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public boolean isOn() {
 		return true;
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
-		
-		
+
 	}
 
-	
-	
-	
-
 	// ****************************************************************************
-	
+
 	/** {@inheritDoc} */
 	public void deSelectAll() {
 		controller.getSelectedVerticesList().clear();
@@ -275,7 +264,7 @@ public class VertexComposerCS implements Composable {
 	}
 
 	// ****************************************************************************
-	
+
 	/**
 	 * Return the vertexList.
 	 * @return the vertexList
@@ -297,22 +286,22 @@ public class VertexComposerCS implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void removeAll() {
 		vertexList = new ArrayList<PointDraw>();
-		
+
 	}
-	
+
 	/**
 	 * Sets the crossSection's data structure.
 	 * @param dataStructure the {@link HalfEdgeDataStructure}
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.crossSection.setDataStructure(dataStructure);
-		
+
 	}
-	
+
 	/**
 	 * Gets the crossSection's data structure.
 	 * @return this.crossSection.getDataStructure()
@@ -327,6 +316,5 @@ public class VertexComposerCS implements Composable {
 	public void setVertexList(ArrayList<PointDraw> vertexList) {
 		this.vertexList = vertexList;
 	}
-
 
 }

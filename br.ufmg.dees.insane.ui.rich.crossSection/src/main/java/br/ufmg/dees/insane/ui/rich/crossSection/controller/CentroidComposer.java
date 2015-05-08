@@ -31,12 +31,9 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -47,7 +44,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a centroid.
@@ -58,15 +57,15 @@ public class CentroidComposer implements Composable {
 	private int control;
 	private CrossSectionGeometricModel crossSection;
 	private DiscreteCrossSectionModel discreteCrossSection;
-	private IViewJOGL 			    view;
-	private ControllerJOGL	        controller;
-	private CentroidVisualizable 	visualizable;
-	private ArrayList<PointDraw> 	pList;
-	private GLUT 					glut = new GLUT();
-	public static final String		CENTROID_COMPOSER	= "CENTROID_COMPOSER";
-	
+	private IViewJOGL view;
+	private ControllerJOGL controller;
+	private CentroidVisualizable visualizable;
+	private ArrayList<PointDraw> pList;
+	private GLUT glut = new GLUT();
+	public static final String CENTROID_COMPOSER = "CENTROID_COMPOSER";
+
 	// ****************************************************************************
-	
+
 	/**
 	 * This is the default constructor.
 	 * @param view the view
@@ -78,9 +77,9 @@ public class CentroidComposer implements Composable {
 		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
 		this.crossSection = crossSection;
 		this.control = 1;
-		
+
 	}
-	
+
 	/**
 	 * This is the default constructor.
 	 * @param view the view
@@ -92,23 +91,20 @@ public class CentroidComposer implements Composable {
 		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
 		this.discreteCrossSection = discreteCrossSection;
 		this.control = 2;
-		
-	}
-	
-	
 
-	
+	}
+
 	/** {@inheritDoc} */
 	public void compose() {
 		pList = new ArrayList<PointDraw>();
-		
+
 		if (control == 1) {
 			if (crossSection.getCentroid() != null) {
 				PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(), crossSection.getCentroid().getZ()));
 				pList.add(pD);
 			}
 		}
-		
+
 		if (control == 2) {
 			if (discreteCrossSection.getCentroid() != null) {
 				PointDraw pD = new PointDraw(new IPoint3d(discreteCrossSection.getCentroid().getX(), discreteCrossSection.getCentroid().getY(), discreteCrossSection.getCentroid().getZ()));
@@ -117,100 +113,84 @@ public class CentroidComposer implements Composable {
 		}
 	}
 
-
-	
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-
-	
 	/** {@inheritDoc} */
 	public String getLabel() {
-		
+
 		return CENTROID_COMPOSER;
 	}
 
-
-	
 	/** {@inheritDoc} */
 	public void select(Point p) {
-		
+
 	}
 
-
-	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		
+
 	}
 
-
-	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
-		
-		//getting delta value
+		GL2 gl = drawable.getGL().getGL2();
+
+		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2);
-		
+
 		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
-		
+
 		for (int i = 0; i < pList.size(); i++) {
 			PointDraw pD = pList.get(i);
 			pD.setColor(visualizable.getColor());
 			pD.setSize(5);
-			pD.draw(gl);		
+			pD.draw(gl);
 			gl.glRasterPos3f((float) (pD.getPoint().getX() + delta), (float) (pD.getPoint().getY() + delta), (float) pD.getPoint().getZ());
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", " + numberFormat.format(pD.getPoint().getY()) + ", " + numberFormat.format(pD.getPoint().getZ()) + ")");
-												
+
 		}
-		
+
 	}
 
-	
 	/** {@inheritDoc} */
 	public boolean isOn() {
 		return true;
 	}
 
-	
 	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return visualizable;
 	}
 
-		
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable arg0) {
-		
-		
+
 	}
 
-	
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		
+
 	}
 
 	/**
@@ -226,24 +206,24 @@ public class CentroidComposer implements Composable {
 	public void setCrossSection(CrossSectionGeometricModel crossSection) {
 		this.crossSection = crossSection;
 	}
-	
+
 	/**
 	 * Erases the draw list.
 	 */
 	public void removeAll() {
 		pList = new ArrayList<PointDraw>();
-		
+
 	}
-	
+
 	/**
 	 * Sets the crossSection's data structure.
 	 * @param dataStructure the {@link HalfEdgeDataStructure}
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.crossSection.setDataStructure(dataStructure);
-		
+
 	}
-	
+
 	/**
 	 * Gets the crossSection's data structure.
 	 * @return this.crossSection.getDataStructure()
@@ -279,14 +259,13 @@ public class CentroidComposer implements Composable {
 	public void setController(ControllerJOGL controller) {
 		this.controller = controller;
 	}
-	
+
 	/**
 	 * @param p the point
 	 */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
 
 }

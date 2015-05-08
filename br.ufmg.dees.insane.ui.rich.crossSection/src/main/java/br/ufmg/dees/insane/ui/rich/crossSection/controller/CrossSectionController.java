@@ -34,8 +34,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -48,6 +46,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.GenericPolygonCrossSection
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 /**
  * The controller for this application.
  * @author Penna, Samuel & Pitangueira, Roque & Cordeiro,Debora
@@ -59,23 +59,23 @@ public class CrossSectionController extends ControllerJOGL {
 	private CrossSectionView view;
 
 	private CrossSectionGeometricModel model;
-	
+
 	private EdgesComposerCS edgesComposer;
-	
+
 	private FacesComposerCS facesComposer;
-	
+
 	private VertexComposerCS verticesComposer;
-	
+
 	private CentroidComposer centroidComposer;
 
 	private GLAutoDrawable drawable;
 
 	private NumberFormat numberFormat;
-			
+
 	private boolean showAxis = true;
-	
+
 	private boolean alreadyHasCS = false;
-	
+
 	/**
 	 * The constructor of this class.
 	 * 
@@ -83,7 +83,7 @@ public class CrossSectionController extends ControllerJOGL {
 	public CrossSectionController() {
 		setUpFormat();
 	}
-	
+
 	/**
 	 * The constructor of this class.
 	 * @param vs the view.
@@ -99,39 +99,38 @@ public class CrossSectionController extends ControllerJOGL {
 	@Override
 	public synchronized void init() {
 		this.clearComposers();
-	
+
 		facesComposer = new FacesComposerCS(view, model);
 		this.getComposers().add(facesComposer);
-				
+
 		((FaceVisualizable) facesComposer.getVisualizable()).getColorBodyList().put("colorCrossSection", ((FaceVisualizable) facesComposer.getVisualizable()).getColor());
-		
-		
+
 		edgesComposer = new EdgesComposerCS(view, model);
 		this.getComposers().add(edgesComposer);
-		
+
 		verticesComposer = new VertexComposerCS(view, model);
 		this.getComposers().add(verticesComposer);
-		
+
 		centroidComposer = new CentroidComposer(view, model);
 		this.getComposers().add(centroidComposer);
 	}
-	
+
 	/**
 	 * Sets an empty model in every composer.
 	 */
 	public void clearCS() {
-		//Setting an empty model in all composers
+		// Setting an empty model in all composers
 		CrossSectionGeometricModel clearCS = new GenericPolygonCrossSectionGeometricModel();
 		this.setCrossSection(clearCS);
 		this.getEdgesComposer().setCrossSection(clearCS);
 		this.getVertexComposer().setCrossSection(clearCS);
 		this.getFacesComposer().setCrossSection(clearCS);
 		this.getCentroidComposer().setCrossSection(clearCS);
-		
-		//Clearing the draw lists
+
+		// Clearing the draw lists
 		removeAll();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IViewJOGL getView() {
@@ -140,7 +139,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/**
 	 * The method get LearnView .
-	 * @param newView a new LearnView 
+	 * @param newView a new LearnView
 	 */
 	public void setView(CrossSectionView newView) {
 		this.view = newView;
@@ -152,7 +151,7 @@ public class CrossSectionController extends ControllerJOGL {
 		// TODO Auto-generated method stub
 
 	}
-	
+
 	/**
 	 * The method setUpFormat.
 	 */
@@ -173,7 +172,7 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 
-	} //end of compose
+	} // end of compose
 
 	/** {@inheritDoc} */
 	@Override
@@ -186,16 +185,15 @@ public class CrossSectionController extends ControllerJOGL {
 	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
-		
 
-		//computeBarycenter();
-		
-		/* clear all pixels  */
-//		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
-//		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
-//		gl.glDepthFunc(GL.GL_LEQUAL);
-//		gl.glEnable(GL.GL_DEPTH_TEST);
-		
+		// computeBarycenter();
+
+		/* clear all pixels */
+		// gl.glClear(GL.GL_COLOR_BUFFER_BIT);
+		// gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
+		// gl.glDepthFunc(GL.GL_LEQUAL);
+		// gl.glEnable(GL.GL_DEPTH_TEST);
+
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -204,9 +202,8 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 		if (showAxis) {
-			
-	
-		}		   
+
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -296,7 +293,7 @@ public class CrossSectionController extends ControllerJOGL {
 	@Override
 	public void setModel(HalfEdgeDataStructure dataStructure) {
 		this.model.setDataStructure(dataStructure);
-		
+
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -305,7 +302,7 @@ public class CrossSectionController extends ControllerJOGL {
 			}
 		}
 	}
-	
+
 	/**
 	 * @return the crossSection
 	 */
@@ -319,7 +316,7 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setCrossSection(CrossSectionGeometricModel model) {
 		this.model = model;
 	}
-	
+
 	/**
 	 * @return the drawable
 	 */
@@ -333,22 +330,20 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-			ArrayList<Vertex> vList = new ArrayList<Vertex>();
-				for (int i = 0; i < this.model.getAllPointsList().size(); i++) {
-					vList.add(new Vertex("", this.model.getAllPointsList().get(i)));
-				}
-		
-			this.setBarycenter(ComputationalGeometry.barycentre(vList));
-		
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+		for (int i = 0; i < this.model.getAllPointsList().size(); i++) {
+			vList.add(new Vertex("", this.model.getAllPointsList().get(i)));
+		}
+
+		this.setBarycenter(ComputationalGeometry.barycentre(vList));
+
 		return this.getBarycenter();
 	}
 
-
-	
 	/**
 	 * @return the edgesComposer
 	 */
@@ -362,7 +357,6 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setEdgesComposer(EdgesComposerCS edgesComposer) {
 		this.edgesComposer = edgesComposer;
 	}
-	
 
 	/**
 	 * @return the facesComposer
@@ -433,6 +427,5 @@ public class CrossSectionController extends ControllerJOGL {
 	public void setCentroidComposer(CentroidComposer centroidComposer) {
 		this.centroidComposer = centroidComposer;
 	}
-	
 
 }

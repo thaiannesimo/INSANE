@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * A dialog to manage the settings (attributes).

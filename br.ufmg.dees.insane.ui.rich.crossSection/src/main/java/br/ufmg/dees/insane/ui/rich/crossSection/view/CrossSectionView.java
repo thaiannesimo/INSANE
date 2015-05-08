@@ -25,12 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
-import javax.media.opengl.GLCapabilities;
-
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
+
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
 
 /**
  * @author Roque TODO To change the template for this generated type comment go
@@ -48,10 +49,12 @@ public class CrossSectionView extends IViewJOGL {
 		this.parent = parent;
 		super.setViewStateJOGL(new CrossSectionViewState());
 
-		GLCapabilities caps = new GLCapabilities();
+		// Get the default OpenGL profile, reflecting the best for your running platform
+		GLProfile glp = GLProfile.getDefault();
+		// Specifies a set of OpenGL capabilities, based on your profile.
+		GLCapabilities caps = new GLCapabilities(glp);
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
-		caps.setPbufferFloatingPointBuffers(true);
 
 		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 

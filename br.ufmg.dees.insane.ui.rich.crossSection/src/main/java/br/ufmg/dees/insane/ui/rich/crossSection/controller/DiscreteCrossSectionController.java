@@ -32,9 +32,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -42,6 +39,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The controller for the InternalInterfaceDiscreteCrossSection .
@@ -54,30 +54,31 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	private DiscreteCrossSectionView view;
 
 	private DiscreteCrossSectionModel model;
-	
+
 	private DiscretizationComposer discretizationComposer;
-	
+
 	private CentroidComposer centroidComposer;
-	
+
 	private MaterialPointComposer materialPointComposer;
-	
+
 	private GLAutoDrawable drawable;
-	
+
 	/**
 	 * The Constructor method for this class.
 	 * @param vs the {@link DiscreteCrossSectionView}
-   	 */ 
+	 */
 	public DiscreteCrossSectionController(DiscreteCrossSectionView vs) {
 		this.view = vs;
 
 	}
+
 	/** {@inheritDoc} */
 	@Override
 	public void add(Object obj) {
 		// TODO Auto-generated method stub
 
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void compose() {
@@ -91,21 +92,21 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		}
 
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d po) {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 		GL gl = drawable.getGL();
 
-		/* clear all pixels  */
+		/* clear all pixels */
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT);
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT);
 		gl.glDepthFunc(GL.GL_LEQUAL);
@@ -120,49 +121,47 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		}
 
 	}
-		
+
 	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D po) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Object> getSelection() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		discretizationComposer = new DiscretizationComposer(view, this.model);
 		this.getComposers().add(discretizationComposer);
-		
+
 		materialPointComposer = new MaterialPointComposer(view, this.model);
 		this.getComposers().add(materialPointComposer);
-		
+
 		centroidComposer = new CentroidComposer(view, model);
 		this.getComposers().add(centroidComposer);
-		
-		
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
 	public void fit() {
-		 ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));
-		
+		ArrayList<IPoint3d> pointsList = ((ArrayList<IPoint3d>) model.getMap().get("Points"));
+
 		double maxX = calculeMaxX(pointsList);
 		double minX = calculeMinX(pointsList);
 		double maxY = calculeMaxY(pointsList);
 		double minY = calculeMinY(pointsList);
-		
-		//sets the appropriate scale
+
+		// sets the appropriate scale
 		double limX = 1.05 * Math.abs(maxX - minX);
 		double limY = 1.05 * Math.abs(maxY - minY);
 		double limZ = 50;
@@ -172,37 +171,37 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-				
+
 	}
-	
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Point pick(Point p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void remove(Object obj) {
 		// TODO Auto-generated method stub
 
 	}
+
 	/** {@inheritDoc} */
 	@Override
 	public void removeAll() {
 		// TODO Auto-generated method stub
 
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public List<ArrayList<Object>> removeSelection() {
@@ -261,7 +260,6 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		this.discretizationComposer = discretizationComposer;
 	}
 
-
 	/**
 	 * @return the materialPointComposer
 	 */
@@ -275,7 +273,7 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setMaterialPointComposer(MaterialPointComposer materialPointComposer) {
 		this.materialPointComposer = materialPointComposer;
 	}
-		
+
 	/**
 	 * @return the drawable
 	 */
@@ -289,29 +287,29 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 	public void setDrawable(GLAutoDrawable drawable) {
 		this.drawable = drawable;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-			ArrayList<Vertex> vList = new ArrayList<Vertex>();
-				for (int i = 0; i < this.model.getDiscreteDataStructure().getFacesList().size(); i++) {
-					vList.add(new Vertex("", this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
-				}
-		
-			this.setBarycenter(ComputationalGeometry.barycentre(vList));
-		
+		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+		for (int i = 0; i < this.model.getDiscreteDataStructure().getFacesList().size(); i++) {
+			vList.add(new Vertex("", this.model.getDiscreteDataStructure().getFacesList().get(i).getValue("point")));
+		}
+
+		this.setBarycenter(ComputationalGeometry.barycentre(vList));
+
 		return this.getBarycenter();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Double findMinMax() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/**
-	 * Calculates the maxX. 
+	 * Calculates the maxX.
 	 * @param pointList the points list.
 	 * @return maxX the maximum x.
 	 */
@@ -323,13 +321,13 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 				maxX = pointList.get(i).getX();
 
-			} //end of if
+			} // end of if
 		} // end of for
 		return maxX;
 	} // end of cauculeMaxX
-	
+
 	/**
-	 * Calculates the maxY. 
+	 * Calculates the maxY.
 	 * @param pointList the points list.
 	 * @return maxY the maximum y.
 	 */
@@ -341,13 +339,13 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 				maxY = pointList.get(i).getY();
 
-			} //end of if
+			} // end of if
 		} // end of for
 		return maxY;
 	} // end of cauculeMaxY
-	
+
 	/**
-	 * Calculates the minX. 
+	 * Calculates the minX.
 	 * @param pointList the points list.
 	 * @return minX the minimum x.
 	 */
@@ -359,14 +357,14 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 				minX = pointList.get(i).getX();
 
-			} //end of if
+			} // end of if
 		} // end of for
-		
+
 		return minX;
 	} // end of cauculeMinX
-	
+
 	/**
-	 * Calculates the minY. 
+	 * Calculates the minY.
 	 * @param pointList the points list.
 	 * @return minY the minimum y.
 	 */
@@ -378,10 +376,9 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 
 				minY = pointList.get(i).getY();
 
-			} //end of if
+			} // end of if
 		} // end of for
-		
+
 		return minY;
 	} // end of cauculeMinY
 }
-
