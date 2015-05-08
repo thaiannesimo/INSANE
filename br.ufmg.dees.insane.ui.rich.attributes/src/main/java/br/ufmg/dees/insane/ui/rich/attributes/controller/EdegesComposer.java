@@ -30,13 +30,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
-import com.sun.opengl.util.GLUT;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
@@ -44,6 +39,10 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * The elements composer for the mesh model (OpenGL).
@@ -58,7 +57,7 @@ public class EdegesComposer implements Composable {
 	private AttributesController controller;
 	private EdgeVisualizable edgeVisualizable;
 	private ArrayList<LineDraw> edgesList;
-	private GLUT 					glut = new GLUT();
+	private GLUT glut = new GLUT();
 	private LinkedList<Edge> eList;
 	public static final String ELEMENTS_COMPOSER = "EDGES_COMPOSER";
 
@@ -150,7 +149,7 @@ public class EdegesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
+		GL2 gl = drawable.getGL().getGL2();
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = da.getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
@@ -171,12 +170,10 @@ public class EdegesComposer implements Composable {
 			}
 
 			lD.draw(gl);
-			
+
 			if (this.getVisualizable().isLabelOn()) {
-				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2)  - delta),
-						(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta),
-						(float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));
-				glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());	
+				gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta), (float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2));
+				glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
 			}
 
 			// if (((EdgeVisualizable) this.getVisualizable()).isTemperatureOn()) {

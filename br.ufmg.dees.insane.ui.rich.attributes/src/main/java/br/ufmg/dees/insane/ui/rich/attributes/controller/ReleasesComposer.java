@@ -31,11 +31,8 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.ReleaseDraw;
+import br.ufmg.dees.insane.commons.draw.ReleaseDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -46,6 +43,9 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * This class composes the elements releases.
@@ -62,7 +62,7 @@ public class ReleasesComposer implements Composable {
 	private AttributesViewState meshViewState;
 	private ReleasesVisualizable releasesVisualizable;
 	private Combinable combinable;
-	
+
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -92,13 +92,14 @@ public class ReleasesComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		//if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
-		//	if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-		//		restraintsCompose();
-		//	} else {
-		//		restraintsComposeSelection();
-		//	}
-		//}
+		// if (this.releasesVisualizable.isOn() && !this.viewState.isInAction()) {
+		// if (((MeshJOGLPrepController) ((IViewJOGL)
+		// view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+		// restraintsCompose();
+		// } else {
+		// restraintsComposeSelection();
+		// }
+		// }
 		if (this.releasesVisualizable.isOn()) {
 			releasesCompose();
 		}
@@ -108,207 +109,204 @@ public class ReleasesComposer implements Composable {
 	 * The method compose the String.
 	 */
 	private void releasesCompose() {
-//		ViewStateJOGL viewState;
-//		
-//		try {
-//			viewState = meshViewState;
-//		} catch (NullPointerException e) {
-//			viewState = attributesViewState;
-//		}
-		
+		// ViewStateJOGL viewState;
+		//
+		// try {
+		// viewState = meshViewState;
+		// } catch (NullPointerException e) {
+		// viewState = attributesViewState;
+		// }
+
 		releasesDraw = new ArrayList<ReleaseDraw>();
 		Edge edge = new Edge();
 
 		Iterator<Edge> itr = this.edges.iterator();
 		while (itr.hasNext()) {
 			edge = itr.next();
-			double[][] m = {{edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ()},
-			{edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ()}};
+			double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
 			IMatrix matrix = new IMatrix(m);
-			
-			//if (!viewState.getedgeVisualizable().getInvisibleList().contains(edge)) {
-				boolean rdxi = false;
-				boolean rdyi = false;
-				boolean rdzi = false;
-				boolean rrxi = false;
-				boolean rryi = false;
-				boolean rrzi = false;
-				
-				boolean rdxf = false;
-				boolean rdyf = false;
-				boolean rdzf = false;
-				boolean rrxf = false;
-				boolean rryf = false;
-				boolean rrzf = false;
 
-				// adding releases
-				if (edge.getValues().containsKey("RELEASE-Dx-I")) {
-					rdxi = (Boolean) edge.getValue("RELEASE-Dx-I");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Dy-I")) {
-					rdyi = (Boolean) edge.getValue("RELEASE-Dy-I");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Dz-I")) {
-					rdzi = (Boolean) edge.getValue("RELEASE-Dz-I");
-				}
+			// if (!viewState.getedgeVisualizable().getInvisibleList().contains(edge)) {
+			boolean rdxi = false;
+			boolean rdyi = false;
+			boolean rdzi = false;
+			boolean rrxi = false;
+			boolean rryi = false;
+			boolean rrzi = false;
 
-				if (edge.getValues().containsKey("RELEASE-Rx-I")) {
-					rrxi = (Boolean) edge.getValue("RELEASE-Rx-I");
-				}				
+			boolean rdxf = false;
+			boolean rdyf = false;
+			boolean rdzf = false;
+			boolean rrxf = false;
+			boolean rryf = false;
+			boolean rrzf = false;
 
-				if (edge.getValues().containsKey("RELEASE-Ry-I")) {
-					rryi = (Boolean) edge.getValue("RELEASE-Ry-I");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Rz-I")) {
-					rrzi = (Boolean) edge.getValue("RELEASE-Rz-I");
-				}
+			// adding releases
+			if (edge.getValues().containsKey("RELEASE-Dx-I")) {
+				rdxi = (Boolean) edge.getValue("RELEASE-Dx-I");
+			}
 
-				// RELEASE DX
-				if (rdxi) {
-					ReleaseDraw draw = new ReleaseDraw.DXI(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Dy-I")) {
+				rdyi = (Boolean) edge.getValue("RELEASE-Dy-I");
+			}
 
-				// RELEASE DY
-				if (rdyi) {
-					ReleaseDraw draw = new ReleaseDraw.DYI(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Dz-I")) {
+				rdzi = (Boolean) edge.getValue("RELEASE-Dz-I");
+			}
 
-				// RELEASE DZ
-				if (rdzi) {
-					ReleaseDraw draw = new ReleaseDraw.DZI(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Rx-I")) {
+				rrxi = (Boolean) edge.getValue("RELEASE-Rx-I");
+			}
 
-				// RELEASE RX
-				if (rrxi) {
-					ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Ry-I")) {
+				rryi = (Boolean) edge.getValue("RELEASE-Ry-I");
+			}
 
-				// RELEASE RY
-				if (rryi) {
-					ReleaseDraw draw = new ReleaseDraw.RYI(edge, this.view);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Rz-I")) {
+				rrzi = (Boolean) edge.getValue("RELEASE-Rz-I");
+			}
 
-				// RELEASE RZ
-				if (rrzi) {
-					ReleaseDraw draw = new ReleaseDraw.RZI(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
-				
-				// adding releases
-				if (edge.getValues().containsKey("RELEASE-Dx-F")) {
-					rdxf = (Boolean) edge.getValue("RELEASE-Dx-F");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Dy-F")) {
-					rdyf = (Boolean) edge.getValue("RELEASE-Dy-F");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Dz-F")) {
-					rdzf = (Boolean) edge.getValue("RELEASE-Dz-F");
-				}
+			// RELEASE DX
+			if (rdxi) {
+				ReleaseDraw draw = new ReleaseDraw.DXI(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
 
-				if (edge.getValues().containsKey("RELEASE-Rx-F")) {
-					rrxf = (Boolean) edge.getValue("RELEASE-Rx-F");
-				}
+			// RELEASE DY
+			if (rdyi) {
+				ReleaseDraw draw = new ReleaseDraw.DYI(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
 
-				if (edge.getValues().containsKey("RELEASE-Ry-F")) {
-					rryf = (Boolean) edge.getValue("RELEASE-Ry-F");
-				}
-				
-				if (edge.getValues().containsKey("RELEASE-Rz-F")) {
-					rrzf = (Boolean) edge.getValue("RELEASE-Rz-F");
-				}
+			// RELEASE DZ
+			if (rdzi) {
+				ReleaseDraw draw = new ReleaseDraw.DZI(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
 
-				// RELEASE DX
-				if (rdxf) {
-					ReleaseDraw draw = new ReleaseDraw.DXF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
+			// RELEASE RX
+			if (rrxi) {
+				ReleaseDraw draw = new ReleaseDraw.RXI(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
 
-				// RELEASE DY
-				if (rdyf) {
-					ReleaseDraw draw = new ReleaseDraw.DYF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
+			// RELEASE RY
+			if (rryi) {
+				ReleaseDraw draw = new ReleaseDraw.RYI(edge, this.view);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
 
-				// RELEASE DZ
-				if (rdzf) {
-					ReleaseDraw draw = new ReleaseDraw.DZF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			// RELEASE RZ
+			if (rrzi) {
+				ReleaseDraw draw = new ReleaseDraw.RZI(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
 
-				// RELEASE RX
-				if (rrxf) {
-					ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			// adding releases
+			if (edge.getValues().containsKey("RELEASE-Dx-F")) {
+				rdxf = (Boolean) edge.getValue("RELEASE-Dx-F");
+			}
 
-				// RELEASE RY
-				if (rryf) {
-					ReleaseDraw draw = new ReleaseDraw.RYF(edge, this.view);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					draw.setAngles(combinable.getRotationAngles(matrix));
-					releasesDraw.add(draw);
-				}
+			if (edge.getValues().containsKey("RELEASE-Dy-F")) {
+				rdyf = (Boolean) edge.getValue("RELEASE-Dy-F");
+			}
 
-				// RELEASE RZ
-				if (rrzf) {
-					ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					releasesDraw.add(draw);
-				}
-			//}
+			if (edge.getValues().containsKey("RELEASE-Dz-F")) {
+				rdzf = (Boolean) edge.getValue("RELEASE-Dz-F");
+			}
 
-		} 
+			if (edge.getValues().containsKey("RELEASE-Rx-F")) {
+				rrxf = (Boolean) edge.getValue("RELEASE-Rx-F");
+			}
+
+			if (edge.getValues().containsKey("RELEASE-Ry-F")) {
+				rryf = (Boolean) edge.getValue("RELEASE-Ry-F");
+			}
+
+			if (edge.getValues().containsKey("RELEASE-Rz-F")) {
+				rrzf = (Boolean) edge.getValue("RELEASE-Rz-F");
+			}
+
+			// RELEASE DX
+			if (rdxf) {
+				ReleaseDraw draw = new ReleaseDraw.DXF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
+
+			// RELEASE DY
+			if (rdyf) {
+				ReleaseDraw draw = new ReleaseDraw.DYF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
+
+			// RELEASE DZ
+			if (rdzf) {
+				ReleaseDraw draw = new ReleaseDraw.DZF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
+
+			// RELEASE RX
+			if (rrxf) {
+				ReleaseDraw draw = new ReleaseDraw.RXF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
+
+			// RELEASE RY
+			if (rryf) {
+				ReleaseDraw draw = new ReleaseDraw.RYF(edge, this.view);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				draw.setAngles(combinable.getRotationAngles(matrix));
+				releasesDraw.add(draw);
+			}
+
+			// RELEASE RZ
+			if (rrzf) {
+				ReleaseDraw draw = new ReleaseDraw.RZF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				releasesDraw.add(draw);
+			}
+			// }
+
+		}
 	}
-
-	
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {
-			GL gl = dr.getGL();
+			GL2 gl = dr.getGL().getGL2();
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}			
+			}
 		}
 	}
 
@@ -361,14 +359,14 @@ public class ReleasesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -379,7 +377,7 @@ public class ReleasesComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub

@@ -32,15 +32,12 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.Draw;
-import br.ufmg.dees.insane.commons.drawJOGL.ElementLineLoadDraw;
-import br.ufmg.dees.insane.commons.drawJOGL.LoadDraw;
+import br.ufmg.dees.insane.commons.draw.Draw;
+import br.ufmg.dees.insane.commons.draw.ElementLineLoadDraw;
+import br.ufmg.dees.insane.commons.draw.LoadDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -62,10 +59,13 @@ import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+
 /**
  * The class compose the element loads.
  * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
- * @since 13 November 2009    Last Update: December 2012.
+ * @since 13 November 2009 Last Update: December 2012.
  */
 public class ElementLoadsComposer implements Composable {
 
@@ -95,13 +95,13 @@ public class ElementLoadsComposer implements Composable {
 		this.edges = model.getEdgesList();
 		this.faces = model.getFacesList();
 
-		 try {
-			 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
-		 } catch (ClassCastException e) {
-			 this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-			 this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
-		 }
+		try {
+			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
+		} catch (ClassCastException e) {
+			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -111,40 +111,39 @@ public class ElementLoadsComposer implements Composable {
 			elementLoadsCompose();
 		}
 		if (this.elementLoadVisualizable.isAxisOn()) {
-			
+
 			Edge edge = new Edge();
 			Iterator<Edge> itr = this.edges.iterator();
 			while (itr.hasNext()) {
 				edge = itr.next();
-				
-			double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
-			IMatrix matrix = new IMatrix(m);
-			IMatrix rot = combinable.getRotationMatrix(matrix);
-			IPoint3d v1 = new IPoint3d(edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ());
 
-			
-			LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
-			draw1.setRepresents(edges);
-			draw1.setOrientation(1);
-			draw1.setLabelOn(false);
-			
-			loadDraw.add(draw1);
-			
-			LoadDraw draw2 = new LoadDraw.DYA(v1, view, null, rot);
-			draw2.setRepresents(edges);
-			draw2.setOrientation(1);
-			draw2.setLabelOn(false);
-			
-			loadDraw.add(draw2);
-			
-			LoadDraw draw3 = new LoadDraw.DZA(v1, view, null, rot);
-			draw3.setRepresents(edges);
-			draw3.setOrientation(1);
-			draw3.setLabelOn(false);
-			
-			loadDraw.add(draw3);
+				double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
+				IMatrix matrix = new IMatrix(m);
+				IMatrix rot = combinable.getRotationMatrix(matrix);
+				IPoint3d v1 = new IPoint3d(edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ());
+
+				LoadDraw draw1 = new LoadDraw.DXA(v1, view, null, rot);
+				draw1.setRepresents(edges);
+				draw1.setOrientation(1);
+				draw1.setLabelOn(false);
+
+				loadDraw.add(draw1);
+
+				LoadDraw draw2 = new LoadDraw.DYA(v1, view, null, rot);
+				draw2.setRepresents(edges);
+				draw2.setOrientation(1);
+				draw2.setLabelOn(false);
+
+				loadDraw.add(draw2);
+
+				LoadDraw draw3 = new LoadDraw.DZA(v1, view, null, rot);
+				draw3.setRepresents(edges);
+				draw3.setOrientation(1);
+				draw3.setLabelOn(false);
+
+				loadDraw.add(draw3);
+			}
 		}
-	}
 	}
 
 	/**
@@ -154,10 +153,10 @@ public class ElementLoadsComposer implements Composable {
 		try {
 
 			LoadCombination loadCombinationUtil = null;
-			
+
 			// the directions
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
-			
+
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
@@ -199,7 +198,7 @@ public class ElementLoadsComposer implements Composable {
 										if (values.get(g) instanceof DomainPontualLoad) {
 
 											IPoint3d vo = this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
-											
+
 											HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
 											for (int i = 0; i < directions.size(); i++) {
@@ -348,7 +347,7 @@ public class ElementLoadsComposer implements Composable {
 												}
 												loadDraw.add(draw);
 											}
-											
+
 										} else if (values.get(g) instanceof DomainLineLoad) {
 
 											// list with all the X
@@ -359,7 +358,7 @@ public class ElementLoadsComposer implements Composable {
 
 											IPoint3d va = new IPoint3d(values.get(g).getList().get(0).getCoord());
 											IPoint3d vb = new IPoint3d(values.get(g).getList().get(1).getCoord());
-											
+
 											listVo.add(this.toGlobal(new IPoint3d(va.getX(), va.getY(), va.getZ()), rot, edge));
 											listXLocal.add(va.getX());
 
@@ -373,7 +372,7 @@ public class ElementLoadsComposer implements Composable {
 												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
 												listVo.add(vo);
 											}
-											
+
 											for (int i = 1; i <= size; i++) {
 												IPoint3d vLocal = new IPoint3d(vb.getX(), va.getY(), va.getZ());
 												listXLocal.add(vLocal.getX());
@@ -533,27 +532,28 @@ public class ElementLoadsComposer implements Composable {
 
 												}
 												loadDraw.add(draw);
-												
+
 											}
 										}
 									}
 								}
 							}
-							
+
 							Iterator<Face> faceIterator = this.faces.iterator();
 							while (faceIterator.hasNext()) {
 								face = faceIterator.next();
 								double delta1 = delta;
 								double heigth = 3 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-								
-								//Calculating the area of the face - Only one point Gauss is required
+
+								// Calculating the area of the face - Only one point Gauss is
+								// required
 								if (face.getLoopList().get(0).getHalfEdgeList().size() == 4) {
 									IMatrix dl = new IMatrix(2, 4);
 									IMatrix cn = new IMatrix(4, 2);
 									IMatrix j = new IMatrix(2, 2);
 									double detJ;
 									double area;
-									
+
 									dl.setElement(0, 0, -0.25);
 									dl.setElement(0, 1, 0.25);
 									dl.setElement(0, 2, 0.25);
@@ -562,31 +562,31 @@ public class ElementLoadsComposer implements Composable {
 									dl.setElement(1, 1, -0.25);
 									dl.setElement(1, 2, 0.25);
 									dl.setElement(1, 3, 0.25);
-									
+
 									cn.setElement(0, 0, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
 									cn.setElement(0, 1, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
 									cn.setElement(1, 0, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX());
-									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());									
+									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());
 									cn.setElement(2, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX());
 									cn.setElement(2, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
 									cn.setElement(3, 0, face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getX());
 									cn.setElement(3, 1, face.getLoopList().get(0).getHalfEdgeList().get(3).getVertex().getCoords().getY());
-									
+
 									j.mul(dl, cn);
 									detJ = j.determinantLU();
-									
+
 									area = 2 * 2 * detJ;
-									
+
 									delta1 = (0.2 * Math.pow(area, 0.5)) / 4;
-									
-									heigth = 0.5 * 0.2 * Math.pow(area, 0.5);								
+
+									heigth = 0.5 * 0.2 * Math.pow(area, 0.5);
 								} else if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
 									IMatrix dl = new IMatrix(2, 4);
 									IMatrix cn = new IMatrix(4, 2);
 									IMatrix j = new IMatrix(2, 2);
 									double detJ;
 									double area;
-									
+
 									dl.setElement(0, 0, -0.25);
 									dl.setElement(0, 1, 0.25);
 									dl.setElement(0, 2, 0.25);
@@ -595,23 +595,23 @@ public class ElementLoadsComposer implements Composable {
 									dl.setElement(1, 1, -0.25);
 									dl.setElement(1, 2, 0.25);
 									dl.setElement(1, 3, 0.25);
-									
+
 									cn.setElement(0, 0, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
 									cn.setElement(0, 1, face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
 									cn.setElement(1, 0, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX());
-									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());									
+									cn.setElement(1, 1, face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY());
 									cn.setElement(2, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX() + face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getX() - face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getX());
 									cn.setElement(2, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY() + face.getLoopList().get(0).getHalfEdgeList().get(1).getVertex().getCoords().getY() - face.getLoopList().get(0).getHalfEdgeList().get(0).getVertex().getCoords().getY());
 									cn.setElement(3, 0, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getX());
 									cn.setElement(3, 1, face.getLoopList().get(0).getHalfEdgeList().get(2).getVertex().getCoords().getY());
-									
+
 									j.mul(dl, cn);
 									detJ = j.determinantLU();
-									
+
 									area = 2 * 2 * detJ;
-									
+
 									delta1 = (0.1 * Math.pow(area, 0.5)) / 4;
-									
+
 									heigth = 0.5 * 0.2 * Math.pow(area, 0.5);
 								}
 
@@ -632,7 +632,7 @@ public class ElementLoadsComposer implements Composable {
 											IPoint3d vi = this.center(face);
 											vi.setX(vi.getX() - 2 * delta1);
 											vi.setY(vi.getY() - 2 * delta1);
-											
+
 											HashMap<String, Double> vdMap = new HashMap<String, Double>();
 
 											for (int i = 0; i < directions.size(); i++) {
@@ -674,7 +674,7 @@ public class ElementLoadsComposer implements Composable {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
-														
+
 														LoadDraw draw = new LoadDraw.DX(vo, view, null, rot);
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
@@ -688,7 +688,7 @@ public class ElementLoadsComposer implements Composable {
 															draw.setLabelOn(false);
 
 														}
-														loadDraw.add(draw);															
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -697,8 +697,8 @@ public class ElementLoadsComposer implements Composable {
 											if (rdy != 0.0) {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
-														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());												
-														
+														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
+
 														LoadDraw draw = new LoadDraw.DY(vo, view, null, rot);
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
@@ -713,7 +713,7 @@ public class ElementLoadsComposer implements Composable {
 
 														}
 
-														loadDraw.add(draw);													
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -723,7 +723,7 @@ public class ElementLoadsComposer implements Composable {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
-														
+
 														LoadDraw draw = new LoadDraw.DZ(vo, view, null, rot);
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
@@ -737,7 +737,7 @@ public class ElementLoadsComposer implements Composable {
 															draw.setLabelOn(false);
 
 														}
-														loadDraw.add(draw);													
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -747,7 +747,7 @@ public class ElementLoadsComposer implements Composable {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
-													
+
 														LoadDraw draw;
 														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 															draw = new LoadDraw.RXPlate(vo, view, null, rot);
@@ -766,7 +766,7 @@ public class ElementLoadsComposer implements Composable {
 															draw.setLabelOn(false);
 
 														}
-														loadDraw.add(draw);													
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -776,7 +776,7 @@ public class ElementLoadsComposer implements Composable {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
-														
+
 														LoadDraw draw;
 														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 															draw = new LoadDraw.RYPlate(vo, view, null, rot);
@@ -795,7 +795,7 @@ public class ElementLoadsComposer implements Composable {
 															draw.setLabelOn(false);
 
 														}
-														loadDraw.add(draw);														
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -805,7 +805,7 @@ public class ElementLoadsComposer implements Composable {
 												for (int i = 0; i < 5; i++) {
 													for (int j = 0; j < 5; j++) {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
-														
+
 														LoadDraw draw = new LoadDraw.RZ(vo, view, null, rot);
 														draw.setRepresents(faces);
 														draw.setDelta(heigth);
@@ -819,7 +819,7 @@ public class ElementLoadsComposer implements Composable {
 															draw.setLabelOn(false);
 
 														}
-														loadDraw.add(draw);	
+														loadDraw.add(draw);
 													}
 												}
 											}
@@ -837,8 +837,8 @@ public class ElementLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {			
-			GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {
+			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = loadDraw.listIterator();
@@ -846,10 +846,9 @@ public class ElementLoadsComposer implements Composable {
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}			
+			}
 		}
 	}
-	
 
 	/**
 	 * Transforms a point from local to global coordinate system.
@@ -860,15 +859,15 @@ public class ElementLoadsComposer implements Composable {
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
-		if (combinable.getAnalysisModel() instanceof Plane || combinable.getAnalysisModel() instanceof Plate)	{
+		if (combinable.getAnalysisModel() instanceof Plane || combinable.getAnalysisModel() instanceof Plate) {
 			double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
 			IMatrix matrix = new IMatrix(m);
 			if (combinable.getAnalysisModel() instanceof Plane) {
-				rot = ((Plane) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);				
+				rot = ((Plane) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);
 			} else if (combinable.getAnalysisModel() instanceof Plate) {
-				rot = ((Plate) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);				
+				rot = ((Plate) combinable.getAnalysisModel()).getEdgeRotationMatrix(matrix);
 			}
-		}	
+		}
 		IVector pVector = p.toVector();
 		IPoint3d initialNode = edge.getVStart().getCoords();
 		IMatrix rotation = new IMatrix(rot.getMatrix());
@@ -893,21 +892,21 @@ public class ElementLoadsComposer implements Composable {
 		double y = 0;
 		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
-			//IMatrix m = new IMatrix(4, 4);
-			//m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			// IMatrix m = new IMatrix(4, 4);
+			// m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
 			pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
 			pt.setElement(0, 3, 1);
-			//pt.mul(m);
+			// pt.mul(m);
 			x += pt.getElement(0, 0);
 			y += pt.getElement(0, 1);
 			z += pt.getElement(0, 2);
 		}
 		return (new IPoint3d(x / verticesList.size(), y / verticesList.size(), z / verticesList.size()));
-	}	
-	
+	}
+
 	/** {@inheritDoc} */
 	public void select(Point arg0) {
 		// TODO Auto-generated method stub
@@ -956,7 +955,8 @@ public class ElementLoadsComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 * @return label
 	 */
@@ -976,16 +976,18 @@ public class ElementLoadsComposer implements Composable {
 		return false;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
 	 * @param isOn true or false
-	 */ 
+	 */
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
 	 * @param visualizable visualizable
 	 */

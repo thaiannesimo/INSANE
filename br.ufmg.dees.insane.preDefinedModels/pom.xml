@@ -67,13 +67,13 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.postpJOGL</artifactId>
+      <artifactId>ui.rich.postp</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
      <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.geoJOGL</artifactId>
+      <artifactId>ui.rich.geo</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
@@ -85,7 +85,7 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>ui.rich.meshJOGL</artifactId>
+      <artifactId>ui.rich.mesh</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
     </dependency>
@@ -97,17 +97,25 @@
     </dependency>
     
     <dependency>
-      <groupId>opengl</groupId>
-      <artifactId>jogl</artifactId>
-      <version>1.1.2</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>opengl</groupId>
-      <artifactId>gluegen-rt</artifactId>
-      <version>1.1.2</version>
-      <type>jar</type>
-    </dependency>
+     <groupId>org.jogamp.gluegen</groupId>
+     <artifactId>gluegen-rt-main</artifactId>
+     <version>2.3.0</version>
+   </dependency>
+   <dependency>
+     <groupId>org.jogamp.jogl</groupId>
+     <artifactId>jogl-all-main</artifactId>
+     <version>2.3.0</version>
+   </dependency>
+   <dependency>
+     <groupId>org.jogamp.jocl</groupId>
+     <artifactId>jocl-main</artifactId>
+     <version>2.3.0</version>
+   </dependency>
+   <dependency>
+     <groupId>org.jogamp.joal</groupId>
+     <artifactId>joal-main</artifactId>
+     <version>2.3.0</version>
+   </dependency>
         
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
@@ -164,30 +172,6 @@
       <type>jar</type>
     </dependency>
     <!-- Axis 2 dependencies -->
-	
-<!--	
-	<dependency>
-		<groupId>org.apache.axis2</groupId>
-		<artifactId>axis2</artifactId>
-		<version>1.6.1</version>
-	</dependency>
-	<dependency>
-		<groupId>org.apache.axis2</groupId>
-		<artifactId>axis2-adb</artifactId>
-		<version>1.6.1</version>
-	</dependency>
-	<dependency>
-		<groupId>org.apache.ws.commons.axiom</groupId>
-		<artifactId>axiom-api</artifactId>
-		<version>1.2.13</version>
-	</dependency>
-	<dependency>
-		<groupId>org.apache.ws.commons.axiom</groupId>
-		<artifactId>axiom-impl</artifactId>
-		<version>1.2.13</version>
-	</dependency>
--->
-
 		<dependency>
 			<groupId>org.apache.axis2</groupId>
 			<artifactId>axis2</artifactId>

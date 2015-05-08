@@ -31,13 +31,10 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.Draw;
-import br.ufmg.dees.insane.commons.drawJOGL.NodalLoadDraw;
+import br.ufmg.dees.insane.commons.draw.Draw;
+import br.ufmg.dees.insane.commons.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -45,6 +42,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the edges.
@@ -83,11 +83,12 @@ public class NodalLoadsComposer implements Composable {
 
 	public void compose() {
 		if (this.nodalLoadsVisualizable.isOn() && !this.attributesViewState.isInAction()) {
-//			if (((AttributesViewState) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-				nodalLoadsCompose();
-//			} else {
-				//nodalLoadsComposeSelection();
-//			}
+			// if (((AttributesViewState) ((IViewJOGL)
+			// view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+			nodalLoadsCompose();
+			// } else {
+			// nodalLoadsComposeSelection();
+			// }
 		}
 	}
 
@@ -231,7 +232,7 @@ public class NodalLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
+		GL2 gl = dr.getGL().getGL2();
 		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewStateJOGL().isInAction()) {
 			// Draws supports
 			Draw draw;
@@ -292,14 +293,14 @@ public class NodalLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -310,7 +311,7 @@ public class NodalLoadsComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub

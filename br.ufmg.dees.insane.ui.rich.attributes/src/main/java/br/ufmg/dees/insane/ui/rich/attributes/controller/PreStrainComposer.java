@@ -31,11 +31,8 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.PreStrainDraw;
+import br.ufmg.dees.insane.commons.draw.PreStrainDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -46,6 +43,9 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the edges.
@@ -66,7 +66,6 @@ public class PreStrainComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 */
-
 
 	/**
 	 * The Constructor method for this class.
@@ -105,246 +104,245 @@ public class PreStrainComposer implements Composable {
 		Iterator<Edge> itr = this.edges.iterator();
 		while (itr.hasNext()) {
 			edge = itr.next();
-			double[][] m = {{edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ()},
-			{edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ()}};
+			double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
 			IMatrix matrix = new IMatrix(m);
-			//if (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertices)) {
-				double rdxi = 0.0;
-				double rdyi = 0.0;
-				double rdzi = 0.0;
-				double rrxi = 0.0;
-				double rryi = 0.0;
-				double rrzi = 0.0;
-				
-				double rdxf = 0.0;
-				double rdyf = 0.0;
-				double rdzf = 0.0;
-				double rrxf = 0.0;
-				double rryf = 0.0;
-				double rrzf = 0.0; 
+			// if
+			// (!attributesViewState.getVertexVisualizable().getInvisibleList().contains(vertices))
+			// {
+			double rdxi = 0.0;
+			double rdyi = 0.0;
+			double rdzi = 0.0;
+			double rrxi = 0.0;
+			double rryi = 0.0;
+			double rrzi = 0.0;
 
-				if (edge.getValues().containsKey("PreStrain-Dx-I")) {
-					rdxi = (Double) edge.getValue("PreStrain-Dx-I");
-				}
-				if (edge.getValues().containsKey("PreStrain-Dy-I")) {
-					rdyi = (Double) edge.getValue("PreStrain-Dy-I");
-				}
-				if (edge.getValues().containsKey("PreStrain-Dz-I")) {
-					rdzi = (Double) edge.getValue("PreStrain-Dz-I");
-				}
+			double rdxf = 0.0;
+			double rdyf = 0.0;
+			double rdzf = 0.0;
+			double rrxf = 0.0;
+			double rryf = 0.0;
+			double rrzf = 0.0;
 
-				if (edge.getValues().containsKey("PreStrain-Rx-I")) {
-					rrxi = (Double) edge.getValue("PreStrain-Rx-I");
-				}
+			if (edge.getValues().containsKey("PreStrain-Dx-I")) {
+				rdxi = (Double) edge.getValue("PreStrain-Dx-I");
+			}
+			if (edge.getValues().containsKey("PreStrain-Dy-I")) {
+				rdyi = (Double) edge.getValue("PreStrain-Dy-I");
+			}
+			if (edge.getValues().containsKey("PreStrain-Dz-I")) {
+				rdzi = (Double) edge.getValue("PreStrain-Dz-I");
+			}
 
-				if (edge.getValues().containsKey("PreStrain-Ry-I")) {
-					rryi = (Double) edge.getValue("PreStrain-Ry-I");
-				}
-				if (edge.getValues().containsKey("PreStrain-Rz-I")) {
-					rrzi = (Double) edge.getValue("PreStrain-Rz-I");
-				}
+			if (edge.getValues().containsKey("PreStrain-Rx-I")) {
+				rrxi = (Double) edge.getValue("PreStrain-Rx-I");
+			}
 
-				if (rdxi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DXP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdxi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DXP(edge, this.view, edge);
-					draw.setRepresents(edge);
-				    draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
+			if (edge.getValues().containsKey("PreStrain-Ry-I")) {
+				rryi = (Double) edge.getValue("PreStrain-Ry-I");
+			}
+			if (edge.getValues().containsKey("PreStrain-Rz-I")) {
+				rrzi = (Double) edge.getValue("PreStrain-Rz-I");
+			}
 
-				// PREDISPLACEMENT DY
-				if (rdyi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DYP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdyi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DYN(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			if (rdxi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DXP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT DZ
-				if (rdzi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DZP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdzi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DZN(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			if (rdxi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DXP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RX
-				if (rrxi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RXP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rrxi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RXN(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			// PREDISPLACEMENT DY
+			if (rdyi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DYP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RY
-				if (rryi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RYP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rryi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RYN(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			if (rdyi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DYN(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RZ
-				if (rrzi > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RZP(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rrzi < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RZN(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (edge.getValues().containsKey("PreStrain-Dx-F")) {
-					rdxf = (Double) edge.getValue("PreStrain-Dx-F");
-				}
-				if (edge.getValues().containsKey("PreStrain-Dy-F")) {
-					rdyf = (Double) edge.getValue("PreStrain-Dy-F");
-				}
-				if (edge.getValues().containsKey("PreStrain-Dz-F")) {
-					rdzf = (Double) edge.getValue("PreStrain-Dz-F");
-				}
+			// PREDISPLACEMENT DZ
+			if (rdzi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DZP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				if (edge.getValues().containsKey("PreStrain-Rx-F")) {
-					rrxf = (Double) edge.getValue("PreStrain-Rx-F");
-				}
+			if (rdzi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DZN(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				if (edge.getValues().containsKey("PreStrain-Ry-F")) {
-					rryf = (Double) edge.getValue("PreStrain-Ry-F");
-				}
-				if (edge.getValues().containsKey("PreStrain-Rz-F")) {
-					rrzf = (Double) edge.getValue("PreStrain-Rz-F");
-				}
+			// PREDISPLACEMENT RX
+			if (rrxi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RXP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				if (rdxf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DXPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdxf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DXNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
+			if (rrxi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RXN(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT DY
-				if (rdyf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DYPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdyf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DYNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			// PREDISPLACEMENT RY
+			if (rryi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RYP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT DZ
-				if (rdzf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DZPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rdzf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.DZNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			if (rryi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RYN(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RX
-				if (rrxf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RXPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rrxf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RXNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			// PREDISPLACEMENT RZ
+			if (rrzi > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RZP(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RY
-				if (rryf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RYPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rryf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RYNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
+			if (rrzi < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RZN(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
 
-				// PREDISPLACEMENT RZ
-				if (rrzf > 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RZPF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
-				if (rrzf < 0.0) {
-					PreStrainDraw draw = new PreStrainDraw.RZNF(edge, this.view, edge);
-					draw.setRepresents(edge);
-					draw.setM(combinable.getRotationMatrix(matrix));
-					preStrainDraw.add(draw);
-				}
-				
+			if (edge.getValues().containsKey("PreStrain-Dx-F")) {
+				rdxf = (Double) edge.getValue("PreStrain-Dx-F");
+			}
+			if (edge.getValues().containsKey("PreStrain-Dy-F")) {
+				rdyf = (Double) edge.getValue("PreStrain-Dy-F");
+			}
+			if (edge.getValues().containsKey("PreStrain-Dz-F")) {
+				rdzf = (Double) edge.getValue("PreStrain-Dz-F");
+			}
+
+			if (edge.getValues().containsKey("PreStrain-Rx-F")) {
+				rrxf = (Double) edge.getValue("PreStrain-Rx-F");
+			}
+
+			if (edge.getValues().containsKey("PreStrain-Ry-F")) {
+				rryf = (Double) edge.getValue("PreStrain-Ry-F");
+			}
+			if (edge.getValues().containsKey("PreStrain-Rz-F")) {
+				rrzf = (Double) edge.getValue("PreStrain-Rz-F");
+			}
+
+			if (rdxf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DXPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rdxf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DXNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			// PREDISPLACEMENT DY
+			if (rdyf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DYPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rdyf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DYNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			// PREDISPLACEMENT DZ
+			if (rdzf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DZPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rdzf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.DZNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			// PREDISPLACEMENT RX
+			if (rrxf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RXPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rrxf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RXNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			// PREDISPLACEMENT RY
+			if (rryf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RYPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rryf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RYNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			// PREDISPLACEMENT RZ
+			if (rrzf > 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RZPF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
+			if (rrzf < 0.0) {
+				PreStrainDraw draw = new PreStrainDraw.RZNF(edge, this.view, edge);
+				draw.setRepresents(edge);
+				draw.setM(combinable.getRotationMatrix(matrix));
+				preStrainDraw.add(draw);
+			}
+
 		}
 	}
 
@@ -397,14 +395,14 @@ public class PreStrainComposer implements Composable {
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -415,7 +413,7 @@ public class PreStrainComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
@@ -423,14 +421,14 @@ public class PreStrainComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {		
-			GL gl = dr.getGL();
+		if (!(this.view.getViewStateJOGL().isInAction())) {
+			GL2 gl = dr.getGL().getGL2();
 			PreStrainDraw draw;
 			ListIterator<PreStrainDraw> sts = preStrainDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}			
+			}
 		}
-	}	
+	}
 }

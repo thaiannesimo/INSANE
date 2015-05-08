@@ -32,12 +32,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.Draw;
-import br.ufmg.dees.insane.commons.drawJOGL.TemperatureDraw;
+import br.ufmg.dees.insane.commons.draw.Draw;
+import br.ufmg.dees.insane.commons.draw.TemperatureDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.TemperatureVisualizable;
@@ -52,6 +49,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the nodal loads.
@@ -216,7 +216,7 @@ public class TemperatureComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {
-			GL gl = dr.getGL();
+			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = temperatureDraw.listIterator();
@@ -224,11 +224,9 @@ public class TemperatureComposer implements Composable {
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}			
+			}
 		}
 	}
-
-
 
 	/** {@inheritDoc} */
 	public void select(Point arg0) {

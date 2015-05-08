@@ -32,11 +32,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -45,7 +42,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * The vertex composer for the Mesh/FEM model (OpenGL).
@@ -54,23 +53,23 @@ import com.sun.opengl.util.GLUT;
  */
 public class VerticesComposer implements Composable {
 
-	private DrawingAreaJOGL			da;
-	private IViewJOGL				view;
-	private AttributesController	controller;
-	private HalfEdgeDataStructure	meshModel;
-	private ArrayList<PointDraw>	pointsDrawList;
-	private ArrayList<PointDraw>	visiblePointsDrawList;
-	private GLUT 					glut = new GLUT();
-	private VertexVisualizable		vertexVisualizable;
-	public static final String		NODES_COMPOSER	= "VERTEX_COMPOSER";
+	private DrawingAreaJOGL da;
+	private IViewJOGL view;
+	private AttributesController controller;
+	private HalfEdgeDataStructure meshModel;
+	private ArrayList<PointDraw> pointsDrawList;
+	private ArrayList<PointDraw> visiblePointsDrawList;
+	private GLUT glut = new GLUT();
+	private VertexVisualizable vertexVisualizable;
+	public static final String NODES_COMPOSER = "VERTEX_COMPOSER";
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** The default constructor. */
 	public VerticesComposer() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Default constructor.
@@ -85,14 +84,14 @@ public class VerticesComposer implements Composable {
 		this.vertexVisualizable = (view.getViewStateJOGL()).getVertexVisualizable();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void compose() {
 		pointsDrawList = new ArrayList<PointDraw>();
 		visiblePointsDrawList = new ArrayList<PointDraw>();
 		LinkedList<Vertex> vList = meshModel.getVerticesList();
-		
+
 		for (int i = 0; i < vList.size(); i++) {
 			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
 				if (vList.get(i).isCtrlVertex()) {
@@ -107,9 +106,9 @@ public class VerticesComposer implements Composable {
 					pointsDrawList.add(pD);
 				}
 			}
-		}		
-		
-		if (vertexVisualizable.isOn()) {		
+		}
+
+		if (vertexVisualizable.isOn()) {
 			visiblePointsDrawList = pointsDrawList;
 		} else {
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
@@ -130,51 +129,51 @@ public class VerticesComposer implements Composable {
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
-			
+
 			for (int i = 0; i < pointsDrawList.size(); i++) {
-			PointDraw draw = pointsDrawList.get(i);
+				PointDraw draw = pointsDrawList.get(i);
 				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
-		da.recompose();
-		} //end of "if"
+			da.recompose();
+		} // end of "if"
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		if (vertexVisualizable.isSelectable()) {
-			
+
 			for (int i = 0; i < pointsDrawList.size(); i++) {
-			PointDraw draw = pointsDrawList.get(i);
+				PointDraw draw = pointsDrawList.get(i);
 				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				}  else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+				} else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
 				}
 			} // end of "for"
-		da.recompose();
-		} //end of "if"
+			da.recompose();
+		} // end of "if"
 	}
 
-// ****************************************************************************
-	
+	// ****************************************************************************
+
 	/** {@inheritDoc} */
 	public void selectAll() {
 		if (vertexVisualizable.isSelectable()) {
-			
+
 			for (int i = 0; i < pointsDrawList.size(); i++) {
-			PointDraw draw = pointsDrawList.get(i);
+				PointDraw draw = pointsDrawList.get(i);
 				if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				}
-			}	
-		da.recompose();
+			}
+			da.recompose();
 		}
 	}
 
@@ -183,63 +182,60 @@ public class VerticesComposer implements Composable {
 		controller.getSelectedVerticesList().clear();
 		da.recompose();
 	}
-	
-// ****************************************************************************
+
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {				
+		if (!(this.view.getViewStateJOGL().isInAction())) {
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 			Point auxView = da.getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 			IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
-			
-			GL gl = drawable.getGL();
-			
+
+			GL2 gl = drawable.getGL().getGL2();
+
 			for (int i = 0; i < visiblePointsDrawList.size(); i++) {
 				PointDraw pD = visiblePointsDrawList.get(i);
 				Vertex v = (Vertex) pD.getRepresents();
-				
+
 				if (controller.getSelectedVerticesList().contains(v)) {
 					pD.setSelected(true);
 					pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 				}
 				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				pD.draw(gl);
-				
+
 				if (this.getVisualizable().isLabelOn()) {
-					gl.glRasterPos3f((float) (visiblePointsDrawList.get(i).getPoint().getX() - delta),
-							(float) (visiblePointsDrawList.get(i).getPoint().getY() - delta),
-							(float) (visiblePointsDrawList.get(i).getPoint().getZ()));
-					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) visiblePointsDrawList.get(i).getRepresents()).getId());	
+					gl.glRasterPos3f((float) (visiblePointsDrawList.get(i).getPoint().getX() - delta), (float) (visiblePointsDrawList.get(i).getPoint().getY() - delta), (float) (visiblePointsDrawList.get(i).getPoint().getZ()));
+					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) visiblePointsDrawList.get(i).getRepresents()).getId());
 				}
-				
+
 				if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
 					float x = (float) (v.getCoords().getX());
 					float y = (float) (v.getCoords().getY());
 					float z = (float) (v.getCoords().getZ());
-					
+
 					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 					numberFormat.setMaximumFractionDigits(3);
-					
+
 					gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
 					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-								
-				}	
-			}			
+
+				}
+			}
 		}
 	}
-	
-// ****************************************************************************
 
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public String getLabel() {
 		return VerticesComposer.NODES_COMPOSER;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Verifies if contains a 2d point.
@@ -250,7 +246,7 @@ public class VerticesComposer implements Composable {
 		return false;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Verifies if contains a 3d point.
@@ -261,7 +257,7 @@ public class VerticesComposer implements Composable {
 		return false;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * @return the pointsDrawList
@@ -281,7 +277,7 @@ public class VerticesComposer implements Composable {
 
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		return meshModel;
 	}
@@ -291,28 +287,28 @@ public class VerticesComposer implements Composable {
 		return true;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure meshModel) {
 		this.meshModel = meshModel;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 }

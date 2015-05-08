@@ -33,12 +33,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.commons.draw.LineDraw;
+import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -47,30 +45,33 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVer
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 /**
  * The mesh/attributes controller for the model.
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio Antunes
- * @since 24 July 2009    Last Update: December 2012
+ * @since 24 July 2009 Last Update: December 2012
  */
 public class AttributesController extends ControllerJOGL {
 
-	private IViewJOGL					view;
-	private FacesComposer	            facesComposer;
-	private EdegesComposer			    edgesComposer;
-	private VerticesComposer			nodesComposer;
-	private RestraintsComposer			restraintsComposer;
-	private SpringsComposer			    springsComposer;
-	private PreDiscplacementsComposer   preDiscplacementsComposer;
-	private ReleasesComposer			releasesComposer;
-	private TemperatureComposer         temperatureComposer;
-	private PreStrainComposer           preStrainComposer;
-	private NodalLoadsComposer			nodalLoadsComposer;
-	private ElementLoadsComposer        elementLoadsComposer;
+	private IViewJOGL view;
+	private FacesComposer facesComposer;
+	private EdegesComposer edgesComposer;
+	private VerticesComposer nodesComposer;
+	private RestraintsComposer restraintsComposer;
+	private SpringsComposer springsComposer;
+	private PreDiscplacementsComposer preDiscplacementsComposer;
+	private ReleasesComposer releasesComposer;
+	private TemperatureComposer temperatureComposer;
+	private PreStrainComposer preStrainComposer;
+	private NodalLoadsComposer nodalLoadsComposer;
+	private ElementLoadsComposer elementLoadsComposer;
 	private InternalInterfaceAttributes intFrame;
 	private LinkedList<Vertex> vertices;
-	
-//	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
-//	private String						visibleLoadCombination = "";
+
+	// private HashMap<String, ArrayList<String>> visibleLoads = new HashMap<String,
+	// ArrayList<String>>();
+	// private String visibleLoadCombination = "";
 	// ****************************************************************************
 
 	/**
@@ -81,20 +82,20 @@ public class AttributesController extends ControllerJOGL {
 	public AttributesController(IViewJOGL vs) {
 		this.view = vs;
 		super.setView(vs);
-//		this.setSelections(new ArrayList<Object>());
-//		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
+		// this.setSelections(new ArrayList<Object>());
+		// this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void init() {
 		this.clearComposers();
-		
+
 		facesComposer = new FacesComposer(this.view, this.getModel());
 		facesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(facesComposer);
-		
+
 		edgesComposer = new EdegesComposer(this.view, this.getModel());
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
@@ -118,11 +119,11 @@ public class AttributesController extends ControllerJOGL {
 		releasesComposer = new ReleasesComposer(this.view, this.getModel());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
-		
+
 		temperatureComposer = new TemperatureComposer(this.view, this.getModel());
 		temperatureComposer.getVisualizable().setIsOn(true);
 		this.addComposer(temperatureComposer);
-		
+
 		preStrainComposer = new PreStrainComposer(this.view, this.getModel());
 		preStrainComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preStrainComposer);
@@ -134,9 +135,8 @@ public class AttributesController extends ControllerJOGL {
 		elementLoadsComposer = new ElementLoadsComposer(this.view, this.getModel());
 		elementLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementLoadsComposer);
-		
+
 	}
-	
 
 	/** Composes the lists of draws. */
 	@Override
@@ -164,35 +164,34 @@ public class AttributesController extends ControllerJOGL {
 			}
 		}
 	}
-	
+
 	/**
 	 * The method set the half-edge models of this controller.
 	 * @param model model.
 	 */
 	public synchronized void setModel(HalfEdgeDataStructure model) {
 		super.setModel(model);
-		
+
 		this.init();
-		
-//		Iterator<Composable> it = this.getComposers().iterator();
-//		while (it.hasNext()) {
-//			Composable composable = it.next();
-//			if (composable.getVisualizable().isOn()) {
-//				composable.setDataStructure(model);
-//			}
-//		}
+
+		// Iterator<Composable> it = this.getComposers().iterator();
+		// while (it.hasNext()) {
+		// Composable composable = it.next();
+		// if (composable.getVisualizable().isOn()) {
+		// composable.setDataStructure(model);
+		// }
+		// }
 		this.vertices = model.getVerticesList();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 	}
 
-	
 	/** {@inheritDoc} */
 	public void add(Object obj) {
 	}
 
 	/** {@inheritDoc} */
 	public void remove(Object obj) {
-		
+
 	}
 
 	/** Remove all draw elements. */
@@ -248,7 +247,7 @@ public class AttributesController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	public boolean isSelected() {
 		boolean control = false;
-		
+
 		ListIterator<PointDraw> itPts = this.getPointsDraw().listIterator();
 		while (itPts.hasNext()) {
 			PointDraw draw = itPts.next();
@@ -260,7 +259,7 @@ public class AttributesController extends ControllerJOGL {
 		return control;
 	}
 
-	/** 
+	/**
 	 * Return the represents of an draw object.
 	 * @param pView A Point
 	 * @return drawObj.getRepresents()
@@ -280,14 +279,14 @@ public class AttributesController extends ControllerJOGL {
 
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public Object get(Point2D po) {
 		return null;
 	}
 
-	/** 
+	/**
 	 * Return the pointsDrawList.
 	 * @return composer.getPointsDrawList()
 	 */
@@ -296,16 +295,16 @@ public class AttributesController extends ControllerJOGL {
 		return composer.getPointsDrawList();
 	}
 
-	/** 
+	/**
 	 * Return the lineDrawList.
 	 * @return composer.getClosedFacesDrawList();
 	 */
 	public ArrayList<LineDraw> getLinesDraw() {
 		EdegesComposer composer = (EdegesComposer) this.getComposer(EdegesComposer.ELEMENTS_COMPOSER);
 		return composer.getLineDrawList();
-	}	
+	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * @return the intFrame
@@ -321,7 +320,6 @@ public class AttributesController extends ControllerJOGL {
 		this.intFrame = intFrame;
 	}
 
-
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
@@ -329,7 +327,7 @@ public class AttributesController extends ControllerJOGL {
 		return this.getBarycenter();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Select only all vertex. */
 	public void selectAllVertex() {
@@ -342,6 +340,5 @@ public class AttributesController extends ControllerJOGL {
 		EdegesComposer composer = (EdegesComposer) this.getComposer(EdegesComposer.ELEMENTS_COMPOSER);
 		composer.selectAll();
 	}
-	
-	
+
 } // end of this class

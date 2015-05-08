@@ -31,12 +31,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.drawJOGL.SpringDraw;
+import br.ufmg.dees.insane.commons.draw.SpringDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -44,6 +41,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the springs.
@@ -87,15 +87,16 @@ public class SpringsComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		//if (this.springsVisualizable.isOn() && !this.viewState.isInAction()) {
-		//	if (((MeshJOGLPrepController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-		//		restraintsCompose();
-		//	} else {
-		//		restraintsComposeSelection();
-		//	}
-		//}
+		// if (this.springsVisualizable.isOn() && !this.viewState.isInAction()) {
+		// if (((MeshJOGLPrepController) ((IViewJOGL)
+		// view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+		// restraintsCompose();
+		// } else {
+		// restraintsComposeSelection();
+		// }
+		// }
 		if (this.springsVisualizable.isOn()) {
-			springsCompose();			
+			springsCompose();
 		}
 	}
 
@@ -103,119 +104,117 @@ public class SpringsComposer implements Composable {
 	 * The method compose the String.
 	 */
 	private void springsCompose() {
-//		ViewStateJOGL viewState;
-//		
-//		try {
-//			viewState = meshViewState;
-//		} catch (NullPointerException e) {
-//			viewState = attributesViewState;
-//		}
-		
+		// ViewStateJOGL viewState;
+		//
+		// try {
+		// viewState = meshViewState;
+		// } catch (NullPointerException e) {
+		// viewState = attributesViewState;
+		// }
+
 		springsDraw = new ArrayList<SpringDraw>();
 		Vertex vertex = new Vertex();
 
 		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
-			//if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
-				double rdx = 0.0;
-				double rdy = 0.0;
-				double rdz = 0.0;
-				double rrx = 0.0;
-				double rry = 0.0;
-				double rrz = 0.0;
+			// if (!viewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
+			double rdx = 0.0;
+			double rdy = 0.0;
+			double rdz = 0.0;
+			double rrx = 0.0;
+			double rry = 0.0;
+			double rrz = 0.0;
 
-				// adding supports and springs
-				if (vertex.getValues().containsKey("SPRING-Dx")) {
-					rdx = (Double) vertex.getValue("SPRING-Dx");
-				}
-				if (vertex.getValues().containsKey("SPRING-Dy")) {
-					rdy = (Double) vertex.getValue("SPRING-Dy");
-				}
-				if (vertex.getValues().containsKey("SPRING-Dz")) {
-					rdz = (Double) vertex.getValue("SPRING-Dz");
-				}
+			// adding supports and springs
+			if (vertex.getValues().containsKey("SPRING-Dx")) {
+				rdx = (Double) vertex.getValue("SPRING-Dx");
+			}
+			if (vertex.getValues().containsKey("SPRING-Dy")) {
+				rdy = (Double) vertex.getValue("SPRING-Dy");
+			}
+			if (vertex.getValues().containsKey("SPRING-Dz")) {
+				rdz = (Double) vertex.getValue("SPRING-Dz");
+			}
 
-				if (vertex.getValues().containsKey("SPRING-Rx")) {
-					rrx = (Double) vertex.getValue("SPRING-Rx");
-				}
+			if (vertex.getValues().containsKey("SPRING-Rx")) {
+				rrx = (Double) vertex.getValue("SPRING-Rx");
+			}
 
-				if (vertex.getValues().containsKey("SPRING-Ry")) {
-					rry = (Double) vertex.getValue("SPRING-Ry");
-				}
-				if (vertex.getValues().containsKey("SPRING-Rz")) {
-					rrz = (Double) vertex.getValue("SPRING-Rz");
-				}
+			if (vertex.getValues().containsKey("SPRING-Ry")) {
+				rry = (Double) vertex.getValue("SPRING-Ry");
+			}
+			if (vertex.getValues().containsKey("SPRING-Rz")) {
+				rrz = (Double) vertex.getValue("SPRING-Rz");
+			}
 
-				// SPRING DX
-				if (rdx != 0.0) {
-					SpringDraw draw = new SpringDraw.DX(vertex.getCoords(), this.view, vertex);
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
-				}
+			// SPRING DX
+			if (rdx != 0.0) {
+				SpringDraw draw = new SpringDraw.DX(vertex.getCoords(), this.view, vertex);
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
 
-				// SPRING DY
-				if (rdy != 0.0) {
-					SpringDraw draw = new SpringDraw.DY(vertex.getCoords(), this.view, vertex);
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
-				}
+			// SPRING DY
+			if (rdy != 0.0) {
+				SpringDraw draw = new SpringDraw.DY(vertex.getCoords(), this.view, vertex);
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
 
-				// SPRING DZ
-				if (rdz != 0.0) {
-					SpringDraw draw = new SpringDraw.DZ(vertex.getCoords(), this.view, vertex);
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
-				}
+			// SPRING DZ
+			if (rdz != 0.0) {
+				SpringDraw draw = new SpringDraw.DZ(vertex.getCoords(), this.view, vertex);
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
 
-				// SPRING RX
-				if (rrx != 0.0) {
-					SpringDraw draw;
-					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
-						draw = new SpringDraw.RXPlate(vertex.getCoords(), this.view, vertex);
-					} else {
-						draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
-					}
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+			// SPRING RX
+			if (rrx != 0.0) {
+				SpringDraw draw;
+				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+					draw = new SpringDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+				} else {
+					draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
 				}
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
 
-				// SPRING RY
-				if (rry != 0.0) {
-					SpringDraw draw;
-					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
-						draw = new SpringDraw.RYPlate(vertex.getCoords(), this.view, vertex);
-					} else {
-						draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
-					}
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
+			// SPRING RY
+			if (rry != 0.0) {
+				SpringDraw draw;
+				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+					draw = new SpringDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+				} else {
+					draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
 				}
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
 
-				// SPRING RZ
-				if (rrz != 0.0) {
-					SpringDraw draw = new SpringDraw.RZ(vertex.getCoords(), this.view, vertex);
-					draw.setRepresents(vertex);
-					springsDraw.add(draw);
-				}
-			//}
+			// SPRING RZ
+			if (rrz != 0.0) {
+				SpringDraw draw = new SpringDraw.RZ(vertex.getCoords(), this.view, vertex);
+				draw.setRepresents(vertex);
+				springsDraw.add(draw);
+			}
+			// }
 
 		} // end loop of vertices
 	}
 
-	
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {
-			GL gl = dr.getGL();
+			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			SpringDraw draw;
 			ListIterator<SpringDraw> sts = springsDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
-			}			
+			}
 		}
 	}
 
@@ -268,14 +267,14 @@ public class SpringsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -286,7 +285,7 @@ public class SpringsComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
