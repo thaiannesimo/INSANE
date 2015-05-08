@@ -29,11 +29,11 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.PlaneInternalInterfaceGeo;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseCombinableDialog;
 
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision from the Geometric Model
