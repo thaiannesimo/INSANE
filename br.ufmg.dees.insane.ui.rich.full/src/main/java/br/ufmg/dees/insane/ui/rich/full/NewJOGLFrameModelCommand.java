@@ -43,10 +43,10 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /**
  * @author Samuel Silva Penna

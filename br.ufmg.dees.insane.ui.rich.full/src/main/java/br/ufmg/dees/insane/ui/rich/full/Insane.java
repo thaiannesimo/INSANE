@@ -45,11 +45,11 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessnodesCo
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommandJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.command.LoadXYZPlotCommand;
+import br.ufmg.dees.insane.xyzPlot.view.command.LoadXYZPlotCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers interface.
@@ -333,6 +333,8 @@ public class Insane {
 		System.out.println(System.getProperty("java.library.path"));
 		System.out.println(System.getProperty("java.class.path"));
 		System.out.println(System.getProperty("os.arch"));
+		System.out.println(System.getProperty("os.name"));
+
 
 		try {
 			Class<ClassLoader> clazz = ClassLoader.class;
@@ -354,7 +356,7 @@ public class Insane {
 				// System.out.println (System.getProperty ("java.library.path"));
 				System.out.println(System.getProperty("java.class.path"));
 				System.out.println(System.getProperty("java.home"));
-				System.loadLibrary("jogl");
+				System.loadLibrary("jogl_desktop");
 			} finally {
 				field.set(clazz, original);
 				field.setAccessible(accessible);

@@ -44,10 +44,10 @@ import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommandJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.command.LoadXYZPlotCommand;
+import br.ufmg.dees.insane.xyzPlot.view.command.LoadXYZPlotCommand;
 
 /**
  * @author Samuel Silva Penna

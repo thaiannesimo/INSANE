@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadXMLFileDialog;
+import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXMLFileDialog;
 
 /**
  * This command load the post-processor module.

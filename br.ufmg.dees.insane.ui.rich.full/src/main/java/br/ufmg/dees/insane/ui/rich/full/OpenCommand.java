@@ -51,10 +51,10 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its

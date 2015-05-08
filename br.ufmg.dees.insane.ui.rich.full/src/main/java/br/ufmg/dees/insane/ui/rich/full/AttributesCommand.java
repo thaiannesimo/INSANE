@@ -41,9 +41,9 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Rot
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceFramedStaticLinearMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision from the MeshModel

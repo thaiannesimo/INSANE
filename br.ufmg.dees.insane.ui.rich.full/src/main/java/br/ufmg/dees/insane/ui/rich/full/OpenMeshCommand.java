@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
