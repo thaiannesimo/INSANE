@@ -35,17 +35,17 @@ import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.text.NumberFormat;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.GLCapabilities;
-import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUquadric;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.BufferUtil;
+import com.jogamp.common.nio.Buffers;
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUquadric;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
@@ -124,7 +124,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// JOGL objects
 	private GLU glu = new GLU();
 	private GLUquadric quadratic;
-	private GL gl;
+	private GL2 gl;
 
 	// Rotations mapping.
 	private ArcBall arcBall = new ArcBall((float) DrawingAreaJOGL.WIDTH, (float) DrawingAreaJOGL.HEIGHT);
@@ -910,7 +910,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			thisRot.get(matrix);
 		}
 
-		GL gl = dr.getGL();
+		GL2 gl = dr.getGL().getGL2();
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
 		// setting lighting 
@@ -954,7 +954,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMultMatrixf(matrix, 0);
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 
-		gl.glRenderMode(GL.GL_RENDER);
+		gl.glRenderMode(GL2.GL_RENDER);
 		
 		// preview 2D box
 		if (this.getBox() != null) {
@@ -1038,7 +1038,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void init(GLAutoDrawable dr) {
-		gl = dr.getGL();
+		gl = dr.getGL().getGL2();
 
 		// initializing the shade aspect, shade style, and zbuffer (depth test).
 		gl.glEnable(GL.GL_DEPTH_TEST);
@@ -1054,8 +1054,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// gl.glDepthFunc(GL.GL_ALWAYS);
 
 		// gl.glShadeModel(GL.GL_SMOOTH);
-		gl.glShadeModel(GL.GL_FLAT);
-		gl.glHint(GL.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST);
+        gl.glShadeModel(GL2.GL_FLAT);
+		gl.glHint(GL2.GL_PERSPECTIVE_CORRECTION_HINT, GL2.GL_NICEST);
 		gl.glClearDepth(this.getZDim());
 
 		// quadratic: tool for modeling 3d objects.
@@ -1074,18 +1074,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// initializing the matrices of viewport (view), modelView (world),
 		// projection (model).
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
-		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glMatrixMode(GL2.GL_PROJECTION);
 		gl.glLoadIdentity();
 
 		setUpLimits(gl, glu);
 
-		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glMatrixMode(GL2.GL_MODELVIEW);
 		gl.glLoadIdentity();
 	}
 
 	/** {@inheritDoc} */
 	public void reshape(GLAutoDrawable dr, int arg1, int arg2, int arg3, int arg4) {
-		GL gl = dr.getGL();
+		GL2 gl = dr.getGL().getGL2();
 
 		ligthting(gl);
 
@@ -1099,12 +1099,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
 
-		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glMatrixMode(GL2.GL_PROJECTION);
 		gl.glLoadIdentity();
 
 		setUpLimits(gl, glu);
 
-		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glMatrixMode(GL2.GL_MODELVIEW);
 		gl.glLoadIdentity();
 
 		arcBall.setBounds((float) width, (float) height);
@@ -1122,7 +1122,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param gl the current gl.
 	 * @param glu the current glu.
 	 */
-	private void capturing(GL gl, GLU glu) {
+	private void capturing(GL2 gl, GLU glu) {
 		int x = 0;
 		int y = 0;
 
@@ -1158,18 +1158,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			y = e.getY();
 		}
 
-		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+		gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL2.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL2.GL_PROJECTION_MATRIX, projmatrix, 0);
 
 		realY = viewport[3] - (int) y - 1;
 
 		int winX = x;
 		int winY = realY;
 
-		gl.glReadBuffer(GL.GL_FRONT);
+		gl.glReadBuffer(GL2.GL_FRONT);
 		FloatBuffer buffer = FloatBuffer.allocate(1);
-		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
+		gl.glReadPixels(winX, winY, 1, 1, GL2.GL_DEPTH_COMPONENT, GL2.GL_FLOAT, buffer);
 		float[] pixels = new float[3];
 		pixels = buffer.array();
 
@@ -1192,9 +1192,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param glu utilities
 	 * @param dr drawable
 	 */
-	public void picking(GL gl, GLU glu, GLAutoDrawable dr) {
+	public void picking(GL2 gl, GLU glu, GLAutoDrawable dr) {
 		int[] selectBuf = new int[4];
-		IntBuffer selectBuffer = BufferUtil.newIntBuffer(4);
+		IntBuffer selectBuffer = Buffers.newDirectIntBuffer(4);
 //		int hits = 0;
 
 		int[] viewport = new int[4];
@@ -1232,9 +1232,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			y = e.getY();
 		}
 
-		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+		gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL2.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL2.GL_PROJECTION_MATRIX, projmatrix, 0);
 
 		realY = viewport[3] - (int) y - 1;
 
@@ -1242,13 +1242,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int winY = realY;
 
 		gl.glSelectBuffer(4, selectBuffer);
-		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		gl.glRenderMode(GL.GL_SELECT);
+		gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
+		gl.glRenderMode(GL2.GL_SELECT);
 
 		gl.glInitNames();
 		gl.glPushName(0);
 
-		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glMatrixMode(GL2.GL_PROJECTION);
 
 		gl.glPushMatrix();
 		gl.glLoadIdentity();
@@ -1258,16 +1258,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		this.setUpLimits(gl, glu);
 
-		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glMatrixMode(GL2.GL_MODELVIEW);
 		this.view.getControllerJOGL().display(dr);
 
-		gl.glMatrixMode(GL.GL_PROJECTION);
+		gl.glMatrixMode(GL2.GL_PROJECTION);
 
 		gl.glPopMatrix();
 		gl.glFlush();
 
-//		hits = gl.glRenderMode(GL.GL_RENDER);
-		gl.glRenderMode(GL.GL_RENDER);
+//		hits = gl.glRenderMode(GL2.GL_RENDER);
+		gl.glRenderMode(GL2.GL_RENDER);
 		selectBuffer.get(selectBuf);
 
 		int[] pixels = new int[4];
@@ -1286,7 +1286,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// processHits( hits, selectBuf ); //Only to verify the world coords and
 		// the pick coords;
 
-		gl.glMatrixMode(GL.GL_MODELVIEW);
+		gl.glMatrixMode(GL2.GL_MODELVIEW);
 	}
 
 	/**
@@ -1341,7 +1341,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param gl the current gl.
 	 * @param glu the current glu.
 	 */
-	private void capturingZoom(GL gl, GLU glu) {
+	private void capturingZoom(GL2 gl, GLU glu) {
 		int x = 0;
 		int y = 0;
 
@@ -1377,18 +1377,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			y = e.getY();
 		}
 
-		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
-		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+		gl.glGetIntegerv(GL2.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL2.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL2.GL_PROJECTION_MATRIX, projmatrix, 0);
 
 		realY = viewport[3] - (int) y - 1;
 
 		int winX = x;
 		int winY = realY;
 
-		gl.glReadBuffer(GL.GL_FRONT);
+		gl.glReadBuffer(GL2.GL_FRONT);
 		FloatBuffer buffer = FloatBuffer.allocate(3);
-		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
+		gl.glReadPixels(winX, winY, 1, 1, GL2.GL_DEPTH_COMPONENT, GL2.GL_FLOAT, buffer);
 		float[] pixels = new float[3];
 		pixels = buffer.array();
 
@@ -1401,34 +1401,34 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * 
 	 * @param gl gl.
 	 */
-	private void ligthting(GL gl) {
+	private void ligthting(GL2 gl) {
 		// if lighting is on this parameters must be set.
 		if (this.view.getViewStateJOGL().isLighting()) {
 			float[] ambient = { 1.0f, 1.0f, 1.0f, 0.0f };
 			float[] diffuse = { 1.0f, 1.0f, 1.0f, 0f };
 			float[] lightpos = { 0, 0, -10, 0.0f };
 
-			gl.glEnable(GL.GL_LIGHTING);
-			gl.glEnable(GL.GL_LIGHT0);
-			gl.glEnable(GL.GL_LIGHT1);
-			gl.glEnable(GL.GL_LIGHT2);
-			gl.glLightModeli(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, 0);
-			gl.glLightfv(GL.GL_LIGHT0, GL.GL_AMBIENT, ambient, 0);
-			gl.glLightfv(GL.GL_LIGHT0, GL.GL_DIFFUSE, diffuse, 0);
-			gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lightpos, 0);
+			gl.glEnable(GL2.GL_LIGHTING);
+			gl.glEnable(GL2.GL_LIGHT0);
+			gl.glEnable(GL2.GL_LIGHT1);
+			gl.glEnable(GL2.GL_LIGHT2);
+			gl.glLightModeli(GL2.GL_LIGHT_MODEL_LOCAL_VIEWER, 0);
+			gl.glLightfv(GL2.GL_LIGHT0, GL2.GL_AMBIENT, ambient, 0);
+			gl.glLightfv(GL2.GL_LIGHT0, GL2.GL_DIFFUSE, diffuse, 0);
+			gl.glLightfv(GL2.GL_LIGHT0, GL2.GL_POSITION, lightpos, 0);
 
 			// Brilho do material
 			float[] especularidade = { 1.0f, 1.0f, 1.0f, 1.0f };
 			int especMaterial = 60;
 
 			// Define a reflectancia do material
-			gl.glMaterialfv(GL.GL_FRONT, GL.GL_SPECULAR, especularidade, 0);
+			gl.glMaterialfv(GL2.GL_FRONT, GL2.GL_SPECULAR, especularidade, 0);
 
 			// Define a concentracao do brilho
-			gl.glMateriali(GL.GL_FRONT, GL.GL_SHININESS, especMaterial);
+			gl.glMateriali(GL2.GL_FRONT, GL2.GL_SHININESS, especMaterial);
 
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-//			gl.glColorMaterial(GL.GL_FRONT_AND_BACK, GL.GL_AMBIENT_AND_DIFFUSE);
+			gl.glEnable(GL2.GL_COLOR_MATERIAL);
+//			gl.glColorMaterial(GL2.GL_FRONT_AND_BACK, GL2.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
 
@@ -1663,6 +1663,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setPick(boolean pick) {
 		this.pick = pick;
+	}
+
+	/**(non-Javadoc).
+	 * @see com.jogamp.opengl.GLEventListener#dispose(com.jogamp.opengl.GLAutoDrawable)
+	 * @param arg0
+	 */
+	public void dispose(GLAutoDrawable arg0) {
+		// TODO Auto-generated method stub
+		
 	}
 
 } // End of the Class

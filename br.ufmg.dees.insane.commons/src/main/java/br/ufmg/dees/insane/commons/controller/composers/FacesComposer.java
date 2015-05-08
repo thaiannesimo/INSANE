@@ -31,15 +31,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUtessellator;
-import javax.media.opengl.glu.GLUtessellatorCallback;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -60,7 +54,13 @@ import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUtessellator;
+import com.jogamp.opengl.glu.GLUtessellatorCallback;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a face.
@@ -167,7 +167,7 @@ public class FacesComposer implements Composable {
 	 */
 	public void facesDrawT(GLAutoDrawable drawable) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {		
-			GL gl = drawable.getGL();
+			GL2 gl = drawable.getGL().getGL2();
 
 			glu = new GLU();
 			TessellCallBack tessCallback = new TessellCallBack(gl, glu);
@@ -206,8 +206,8 @@ public class FacesComposer implements Composable {
 
 				glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 
-				gl.glNewList(startList + i, GL.GL_COMPILE);
-				gl.glShadeModel(GL.GL_FLAT);
+				gl.glNewList(startList + i, GL2.GL_COMPILE);
+				gl.glShadeModel(GL2.GL_FLAT);
 
 				// start the face
 				glu.gluTessBeginPolygon(tobj, null);
@@ -256,9 +256,9 @@ public class FacesComposer implements Composable {
 				gl.glEndList();
 				glu.gluDeleteTess(tobj);
 
-				gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-				gl.glEnable(GL.GL_COLOR_MATERIAL);
+				gl.glEnable(GL2.GL_LIGHT0); // Enable Default Light
+				gl.glEnable(GL2.GL_LIGHTING); // Enable Lighting
+				gl.glEnable(GL2.GL_COLOR_MATERIAL);
 
 				float[] colorsB = new float[3];
 				if (!faceVisualizable.isOpaqueColors()) {
@@ -277,11 +277,11 @@ public class FacesComposer implements Composable {
 
 				}
 
-				gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
-				gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
-				gl.glDisable(GL.GL_COLOR_MATERIAL);
+				gl.glDisable(GL2.GL_LIGHT0); // Disable Default Light
+				gl.glDisable(GL2.GL_LIGHTING); // Disable Lighting
+				gl.glDisable(GL2.GL_COLOR_MATERIAL);
 
-				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
 
 				gl.glFlush();
 
@@ -339,9 +339,9 @@ public class FacesComposer implements Composable {
 	 */
 	public void facesDraw(GLAutoDrawable drawable) {
 		if (!(this.view.getViewStateJOGL().isInAction())) {		
-			GL gl = drawable.getGL();
+			GL2 gl = drawable.getGL().getGL2();
 
-			gl.glEnable(GL.GL_DEPTH_TEST);
+			gl.glEnable(GL2.GL_DEPTH_TEST);
 			for (int k = 0; k < this.facesDrawList.size(); k++) {
 				FaceDraw face = ((FaceDraw) this.facesDrawList.get(k));
 				Face f = (Face) face.getRepresents();
@@ -352,25 +352,25 @@ public class FacesComposer implements Composable {
 					face.setColor(faceVisualizable.getColor());
 				}
 
-				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
+				gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
 				gl.glPolygonOffset(0.6f, 0.6f);
 				face.setIntensity(faceVisualizable.getIntensity());
 				face.setBlend(faceVisualizable.isBlend());
 				face.draw(gl);
-				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
 
 				// drawing the faces labels
 				if (this.faceVisualizable.isLabelOn()) {
 					double[] center = center(f);
 					gl.glColor3i(255, 255, 255);
 					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-					gl.glEnable(GL.GL_DEPTH_TEST);
+					gl.glEnable(GL2.GL_DEPTH_TEST);
 					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
-					gl.glDisable(GL.GL_DEPTH_TEST);					
+					gl.glDisable(GL2.GL_DEPTH_TEST);					
 				}
 			}
-			gl.glDisable(GL.GL_DEPTH_TEST);			
+			gl.glDisable(GL2.GL_DEPTH_TEST);			
 		}
 	}
 
@@ -666,7 +666,7 @@ public class FacesComposer implements Composable {
 	 * GLUtesselatorCallBackAdapter instead. But
 	 */
 	class TessellCallBack implements GLUtessellatorCallback {
-		private GL gl;
+		private GL2 gl;
 
 		// private GLU glu;
 
@@ -675,7 +675,7 @@ public class FacesComposer implements Composable {
 		 * @param gl gl
 		 * @param glu glu
 		 */
-		public TessellCallBack(GL gl, GLU glu) {
+		public TessellCallBack(GL2 gl, GLU glu) {
 			this.gl = gl;
 			// this.glu = glu;
 		}

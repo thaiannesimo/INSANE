@@ -29,7 +29,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 
 /**

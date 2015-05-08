@@ -33,13 +33,14 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.event.MouseWheelListener;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLCanvas;
-import javax.media.opengl.GLCapabilities;
-import javax.media.opengl.GLEventListener;
-import javax.media.opengl.glu.GLU;
-
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLEventListener;
+import com.jogamp.opengl.awt.GLCanvas;
+import com.jogamp.opengl.glu.GLU;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
@@ -148,7 +149,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	/**
 	 * @param gl graphic library.
 	 */
-	protected void drawGrid(GL gl) {
+	protected void drawGrid(GL2 gl) {
 		//
 		// FloatBuffer lineRange = FloatBuffer.allocate(2);
 		// float actualLineWidth;
@@ -265,7 +266,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param gl gl
 	 * @param glu glu.
 	 */
-	public void setUpLimits(GL gl, GLU glu) {
+	public void setUpLimits(GL2 gl, GLU glu) {
 		// gl.glScaled(100000, 100000,100000);
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;

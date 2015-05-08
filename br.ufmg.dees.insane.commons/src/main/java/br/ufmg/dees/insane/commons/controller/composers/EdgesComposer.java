@@ -30,13 +30,10 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.drawJOGL.LineDraw;
-import br.ufmg.dees.insane.commons.drawJOGL.XMarkDraw;
+import br.ufmg.dees.insane.commons.draw.LineDraw;
+import br.ufmg.dees.insane.commons.draw.XMarkDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
@@ -54,7 +51,9 @@ import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes an edge.
@@ -237,7 +236,7 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		GL gl = drawable.getGL();
+		GL2 gl = drawable.getGL().getGL2();
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = da.getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);

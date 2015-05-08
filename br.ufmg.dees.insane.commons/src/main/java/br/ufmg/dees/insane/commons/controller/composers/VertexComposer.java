@@ -32,12 +32,9 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Locale;
 
-import javax.media.opengl.GL;
-import javax.media.opengl.GLAutoDrawable;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.drawJOGL.PointDraw;
+import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
@@ -47,7 +44,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import com.sun.opengl.util.GLUT;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a vertex.
@@ -109,7 +108,7 @@ public class VertexComposer implements Composable {
 			IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
 			double delta = aux2.distance(aux);
 
-			GL gl = drawable.getGL();
+			GL2 gl = drawable.getGL().getGL2();
 
 			for (int i = 0; i < vertexList.size(); i++) {
 				PointDraw pD = vertexList.get(i);
