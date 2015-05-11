@@ -31,17 +31,19 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.CavendishMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.transfiniteMapping.mesh.TransfiniteMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**
- * @author gabriel
+ * @author 
  * 
  */
 public class DivideAndCreateMeshCommand implements Command {
 
 	private InternalInterface intFrame;
 	private ControllerJOGL controller;
-	DrawingAreaJOGL da;
+	private DrawingAreaJOGL da;
 
 
 	/**
@@ -54,36 +56,50 @@ public class DivideAndCreateMeshCommand implements Command {
 		controller.deSelectAll();
 	}
 
-	/*
-	 * (non-Javadoc)	 * 
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	/**
+	 * The execute method.
 	 */
 	public void execute() {
 
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+//		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+//		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+//		controller.deSelectAll();
+//		TransfiniteMeshConstructor transfiniteMeshConstructor = new TransfiniteMeshConstructor(controller.getModel());
+//		transfiniteMeshConstructor.generateMesh();
+//		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
+//		controller.setModel(transfiniteMeshConstructor.getNewDataStructure());
+//		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
+//		controller.deSelectAll();
+//		da.recompose();
+//		da.display();
+//		
+//		clearAll();
+		
+		HalfEdgeDataStructure original = controller.getModel();
+		
 		controller.deSelectAll();
-		TransfiniteMeshConstructor transfiniteMeshConstructor = new TransfiniteMeshConstructor(new HalfEdgeDataStructure());
-		transfiniteMeshConstructor.meshFromExistingDivisions(controller.getModel());
-		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
-		controller.setModel(transfiniteMeshConstructor.getDataStructure());
-		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
-		controller.deSelectAll();
-		da.recompose();
-		da.display();
-		//clearAll();
+		
+		TransfiniteMeshConstructor meshConstructor = new TransfiniteMeshConstructor(controller, original);
+		Thread threadMesh = new Thread(meshConstructor);
 
+		GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+		meshConstructor.setDlg(dlg);
+		
+		threadMesh.start();
+		
+		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
+		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
 	}
 	
-//	/**
-//	 * Clears the initial variables.
-//	 */
-//	private void clearAll() {
-//		intFrame = null;
-//		controller = null;
-//		da = null;
-//
-//	}
+	/**
+	 * Clears the initial variables.
+	 */
+	private void clearAll() {
+		intFrame = null;
+		controller = null;
+		da = null;
+
+	}
 
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.command.Command#undo()

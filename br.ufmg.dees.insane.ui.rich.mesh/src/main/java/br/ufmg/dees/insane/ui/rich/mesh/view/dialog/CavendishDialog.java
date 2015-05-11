@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.Dimension;
@@ -33,8 +34,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.util.Date;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -45,17 +44,14 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.Boundary;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.Cavendish;
+import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.CavendishMeshConstructor;
 
 /**
- * @author gabriel
- * 
+ * The dialog associated to the random mesh.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since March, 2015.
  */
 public class CavendishDialog extends JDialog implements ActionListener {
 
@@ -63,7 +59,6 @@ public class CavendishDialog extends JDialog implements ActionListener {
 
 	// labels
 	private JLabel label1;
-	private JLabel label2;
 
 	// fields
 	private DecimalField fieldElementSize;
@@ -73,12 +68,9 @@ public class CavendishDialog extends JDialog implements ActionListener {
 	private JButton closeButton;
 
 	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
 	private double elementSize;
-	private CavendishDialog thisObject;
 
 
 	/**
@@ -91,15 +83,12 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		clearAll();
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		thisObject = this;
 		initComponents();
 	}
 
 	/**
-	 * 
+	 * Initializes the dialog's components.
 	 */
 	public void initComponents() {
 
@@ -127,7 +116,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		getContentPane().add(label1);
 		label1.setBounds(20, 30, 150, 25);
 
-		// field number of divisions
+		// field element size
 		fieldElementSize = new DecimalField();
 		fieldElementSize.setText("1.0");
 		fieldElementSize.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -167,74 +156,27 @@ public class CavendishDialog extends JDialog implements ActionListener {
 
 				if (ok) {
 
-					double tStart = new Date().getTime();
+					HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
-					Boundary boundary = new Boundary(controller.getModel().getFacesList().getFirst(), controller.getModel());
-					boundary.divideBoundary(elementSize);
-
-					double tEnd = new Date().getTime();
-					double executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("boundary: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					Cavendish cavendish = new Cavendish(elementSize, boundary);
-					cavendish.fillNodes();
-					cavendish.fillHEDS();
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("cavendish: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
-					
-					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
-					do {
-						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
-						i += -1;
-					} while (i >= 0);
-
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("invert: " + executionTime);
-
-					tStart = new Date().getTime();
-					
-					double tol = elementSize * 0.000000001;
-					Delaunay delaunay = new Delaunay(inverted);
-					delaunay.setTolerance(tol);
-					delaunay.compute();
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("delaunay: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					for (int j = 0; j < delaunay.getTris().size(); j++) {
-						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-							delaunay.getTris().remove(j);
-							j--;
-						}
+					if (controller.getModel().getValues().containsKey("originalDataStructure")) {
+						original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
+					} else {
+						original = controller.getModel();
 					}
 
-					controller.setModel(delaunay.fillHalfEdge());
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("remove: " + executionTime);
-
-					intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
+					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 					controller.deSelectAll();
-					da.recompose();
-					da.display();
+					
+					CavendishMeshConstructor meshConstructor = new CavendishMeshConstructor(controller, original, original.getFacesList().getFirst(), elementSize);
+					Thread threadMesh = new Thread(meshConstructor);
+
+					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+					meshConstructor.setDlg(dlg);
+					
+					threadMesh.start();					
 
 					clearAll();
 					close();
-
 				}
 
 			}
@@ -267,9 +209,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 	 */
 	private void clearAll() {
 		intFrame = null;
-		dataStructure = null;
 		controller = null;
-		da = null;
 		bundle = null;
 		elementSize = 0;
 
@@ -290,5 +230,4 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		// TODO Auto-generated method stub
 
 	}
-
 }

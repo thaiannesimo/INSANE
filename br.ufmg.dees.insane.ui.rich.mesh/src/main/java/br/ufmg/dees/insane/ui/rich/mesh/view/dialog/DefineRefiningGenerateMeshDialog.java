@@ -32,8 +32,6 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Date;
-import java.util.LinkedList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -46,19 +44,15 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.VariableDistanceBoundary;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.VariableDistanceCavendish;
+import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.VDCavendishMeshConstructor;
 
 /**
- * @author gabriel
- * 
+ * The dialog to choose the refining method and start the mesh generation.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since March, 2015.
  */
 public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionListener {
 
@@ -72,8 +66,6 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 		clearAll();
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -84,7 +76,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 	private JLabel label1;
 
 	// fields
-	private DecimalField fieldSmoothLevel;
+	//private DecimalField fieldSmoothLevel;
 
 	//sliders
 	private JSlider sliderSmoothLevel;
@@ -101,12 +93,10 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 
 	private InternalInterfacePlaneMesh intFrame;
 	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
-	private double smoothLevel;
-	//private ResourceBundle bundle;
 
+	
 	/**
-	 * 
+	 * Initializes the dialog's components.
 	 */
 	public void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -190,8 +180,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 		label1.setBounds(120, 70, 150, 25);
 		panelCenterDecision.add(label1);
 
-
-		//		// field number of divisions
+		//		// field smooth level
 		//		fieldSmoothLevel = new DecimalField();
 		//		fieldSmoothLevel.setText("1.0");
 		//		fieldSmoothLevel.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -215,11 +204,11 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 		//		});
 
 		sliderSmoothLevel = new JSlider(0, 20);		
-		
+
 		if (controller.getModel().getValues().containsKey("smooth")) {
 			sliderSmoothLevel.setValue((Integer) controller.getModel().getValue("smooth"));
 		}
-		
+
 		sliderSmoothLevel.setBounds(230, 70, 200, 40);
 		getContentPane().add(sliderSmoothLevel);
 		//sliderSmoothLevel.addChangeListener(this);
@@ -242,98 +231,31 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 
 			public void actionPerformed(ActionEvent event) {
 
-				boolean ok = true;
-				try {
-					double s = (double) 5 * sliderSmoothLevel.getValue();
-					smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
-					//smoothLevel = Double.parseDouble(fieldSmoothLevel.getText());
-				} catch (Exception e) {
-					smoothLevel = 0;
-					ok = false;
+				HalfEdgeDataStructure original = new HalfEdgeDataStructure();
+
+				if (controller.getModel().getValues().containsKey("originalDataStructure")) {
+					original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
+				} else {
+					original = controller.getModel();
 				}
 
-				if (ok) {
+				controller.setModel(original);
+				controller.getModel().setValue("originalDataStructure", original);
+				controller.getModel().setValue("smooth", sliderSmoothLevel.getValue());
 
-					HalfEdgeDataStructure original = new HalfEdgeDataStructure();
+				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
+				controller.deSelectAll();
 
-					if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-						original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
-					} else {
-						original = controller.getModel();
-					}
+				VDCavendishMeshConstructor meshConstructor = new VDCavendishMeshConstructor(controller, original, original.getFacesList().getFirst(), exp.isSelected(), sliderSmoothLevel.getValue());
+				Thread threadMesh = new Thread(meshConstructor);
 
-					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
-					controller.deSelectAll();
+				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+				meshConstructor.setDlg(dlg);
 
-					double tStart = new Date().getTime();
+				threadMesh.start();					
 
-					VariableDistanceBoundary boundary = new VariableDistanceBoundary(original.getFacesList().getFirst(), original, exp.isSelected(), smoothLevel);
-					boundary.divideBoundary();
-
-					double tEnd = new Date().getTime();
-					double executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("boundary: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
-					cavendish.fillNodes();
-					cavendish.fillHEDS();
-
-					controller.setModel(cavendish.getNewDataStructure());
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("cavendish: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					LinkedList<Vertex> inverted = new LinkedList<Vertex>();
-					int i = cavendish.getNewDataStructure().getVerticesList().size() - 1;
-					do {
-						inverted.add(cavendish.getNewDataStructure().getVerticesList().get(i));
-						i += -1;
-					} while (i >= 0);
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("invert: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					double tol = boundary.getMinDist() * 0.000000001;
-					Delaunay delaunay = new Delaunay(inverted);
-					delaunay.setTolerance(tol);
-					delaunay.compute();
-
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("delaunay: " + executionTime);
-
-					tStart = new Date().getTime();
-
-					for (int j = 0; j < delaunay.getTris().size(); j++) {
-						if (!boundary.checkBoundary(delaunay.getTriBaricenter(j))) {
-							delaunay.getTris().remove(j);
-							j--;
-						}
-					}
-
-					controller.setModel(delaunay.fillHalfEdge());
-					controller.getModel().setValue("originalDataStructure", original);
-					controller.getModel().setValue("smooth", sliderSmoothLevel.getValue());
-
-					tEnd = new Date().getTime();
-					executionTime = (tEnd - tStart) / 1000.0;
-					System.out.println("remove: " + executionTime);
-
-					intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
-					controller.deSelectAll();
-					da.recompose();
-					da.display();
-					close();
-				}
+				clearAll();
+				close();
 			}
 		});
 
@@ -365,13 +287,10 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 	private void clearAll() {
 		intFrame = null;
 		controller = null;
-		da = null;
-		//bundle = null;
-
 	}
 
-	/* 
-	 * 
+	/**
+	 *  @param e 
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub

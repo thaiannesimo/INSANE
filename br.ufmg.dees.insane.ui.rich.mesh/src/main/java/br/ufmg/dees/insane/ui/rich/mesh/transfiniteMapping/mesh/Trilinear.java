@@ -22,7 +22,7 @@ public class Trilinear {
 	 */
 	public Trilinear(TransfiniteMeshConstructor transfiniteMeshConstructor) {
 		super();
-		this.dataStructure = transfiniteMeshConstructor.getDataStructure();
+		this.dataStructure = transfiniteMeshConstructor.getNewDataStructure();
 		this.outerEdges = transfiniteMeshConstructor.getOuterEdges();
 	}
 

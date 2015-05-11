@@ -128,7 +128,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 
 		// field number of divisions
 		fieldNumberOfDivisions = new DecimalField();
-		fieldNumberOfDivisions.setText("0");
+		fieldNumberOfDivisions.setText("2");
 		fieldNumberOfDivisions.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(fieldNumberOfDivisions);
 		fieldNumberOfDivisions.setBounds(120, 30, 100, 25);

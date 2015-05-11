@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.transfiniteMapping.mesh;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -52,7 +53,7 @@ public class Lofting {
 	 */
 	public Lofting(TransfiniteMeshConstructor transfiniteMeshConstructor) {
 		super();
-		this.dataStructure = transfiniteMeshConstructor.getDataStructure();
+		this.dataStructure = transfiniteMeshConstructor.getNewDataStructure();
 		this.outerEdges = transfiniteMeshConstructor.getOuterEdges();
 	}
 

@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedList;
 
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -37,6 +38,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.isoparametricMapping.consistence.Divisions;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
@@ -47,37 +49,64 @@ import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
- * @author gabriel
- * 
+ * A class to organize the transfinite mapping mesh generator.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since September, 2014.
  */
-public class TransfiniteMeshConstructor {
+public class TransfiniteMeshConstructor implements Runnable {
 
-	private HalfEdgeDataStructure dataStructure = null;
+	private ControllerJOGL controller;
+	private HalfEdgeDataStructure newDataStructure = null;
+	private HalfEdgeDataStructure originalDataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
-	private LinkedList<Vertex> outerVertices = null;
+	private GeneratingMeshDialog dlg = null;
+
 
 	/**
-	 * @param dataStructure
+	 * A constructor for this class.
+	 * @param originalDataStructure The originalDataStructure to be set.
+	 * @param controller The controller to be set.
 	 */
-	public TransfiniteMeshConstructor(HalfEdgeDataStructure dataStructure) {
+	public TransfiniteMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure) {
 		super();
-		this.dataStructure = new HalfEdgeDataStructure();
+		this.controller = controller;
+		this.newDataStructure = new HalfEdgeDataStructure();
+		this.originalDataStructure = originalDataStructure;
 		this.outerEdges = new LinkedList<Edge>();
-		this.outerVertices = new LinkedList<Vertex>();
+	}
+
+
+	/**
+	 * A constructor for this class.
+	 * @param originalDataStructure The originalDataStructure to be set.
+	 */
+	public TransfiniteMeshConstructor(HalfEdgeDataStructure originalDataStructure) {
+		super();
+		this.newDataStructure = new HalfEdgeDataStructure();
+		this.originalDataStructure = originalDataStructure;
+		this.outerEdges = new LinkedList<Edge>();
+	}
+
+
+	/**
+	 * @param dlg The associated dialog to be set.
+	 */
+	public void setDlg(GeneratingMeshDialog dlg) {
+		this.dlg = dlg;
 	}
 
 	/**
-	 * @return dataStructure
+	 * @return originalDataStructure
 	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
+	public HalfEdgeDataStructure getOriginalDataStructure() {
+		return originalDataStructure;
 	}
 
 	/**
-	 * @param dataStructure
+	 * @return newDataStructure
 	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
+	public HalfEdgeDataStructure getNewDataStructure() {
+		return newDataStructure;
 	}
 
 	/**
@@ -88,38 +117,58 @@ public class TransfiniteMeshConstructor {
 	}
 
 	/**
-	 * @param outerEdges
+	 * @param outerEdges 
 	 */
 	public void setOuterEdges(LinkedList<Edge> outerEdges) {
 		this.outerEdges = outerEdges;
 	}
 
-	/**
-	 * @return outerVertices
-	 */
-	public LinkedList<Vertex> getOuterVertices() {
-		return outerVertices;
-	}
 
 	/**
-	 * @param outerVertices
+	 * A method to call the mesh generator and the dialog.
 	 */
-	public void setOuterVertices(LinkedList<Vertex> outerVertices) {
-		this.outerVertices = outerVertices;
+	@SuppressWarnings("deprecation")
+	public void generateMeshWithDialog() {
+
+		Thread threadDlg = new Thread(dlg);
+
+		try {		
+
+			dlg.run();
+
+		} catch (Exception e) {
+			// TODO: handle exception
+
+			generateMesh();
+			controller.setModel(newDataStructure);
+
+			controller.deSelectAll();
+			controller.getView().getDrawingAreaJOGL().recompose();
+			controller.getView().getDrawingAreaJOGL().display();
+
+
+			try {
+				dlg.dispose();
+				threadDlg.stop();
+			} catch (Exception e2) {
+				// TODO: handle exception
+			}
+
+		}
 	}
 
+
 	/**
-	 * @param initial
-	 *            initial þoints
+	 * A method to generate the mesh.
 	 */
-	public void meshFromExistingDivisions(HalfEdgeDataStructure initial) {
+	public void generateMesh() {
 
 		double tStart = new Date().getTime();
 
 		boolean ok = true;
 
-		for (int i = 0; i < initial.getFacesList().size(); i++) {
-			if ((initial.getFacesList().get(i).getLoopList().size() == 1) && ((initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3) || (initial.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
+		for (int i = 0; i < originalDataStructure.getFacesList().size(); i++) {
+			if ((originalDataStructure.getFacesList().get(i).getLoopList().size() == 1) && ((originalDataStructure.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 3) || (originalDataStructure.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size() == 4))) {
 			} else {
 				ok = false;
 			}
@@ -127,9 +176,9 @@ public class TransfiniteMeshConstructor {
 
 		if (ok) {
 
-			for (int i = 0; i < initial.getFacesList().size(); i++) {
+			for (int i = 0; i < originalDataStructure.getFacesList().size(); i++) {
 
-				Face face = initial.getFacesList().get(i);
+				Face face = originalDataStructure.getFacesList().get(i);
 
 				if (face.getLoopList().getFirst().getHalfEdgeList().size() == 3) {
 
@@ -230,8 +279,8 @@ public class TransfiniteMeshConstructor {
 
 					constructor.generateMesh(curveList[0], curveList[1], curveList[2], d);
 
-					this.setDataStructure(constructor.getDataStructure());
-					this.setOuterEdges(constructor.getOuterEdges());
+					newDataStructure = constructor.getDataStructure();
+					outerEdges = constructor.getOuterEdges();
 
 				}
 
@@ -246,7 +295,7 @@ public class TransfiniteMeshConstructor {
 					}
 
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = this.dataStructure.getHalfEdgesToFace(edgeList);
+					heList = this.newDataStructure.getHalfEdgesToFace(edgeList);
 
 					Loop loop = new Loop();
 					loop.setHalfEdgeList(heList);
@@ -349,8 +398,8 @@ public class TransfiniteMeshConstructor {
 
 					constructor.generateMesh(curveList[0], curveList[1], curveList[2], curveList[3], h, v);
 
-					this.setDataStructure(constructor.getDataStructure());
-					this.setOuterEdges(constructor.getOuterEdges());
+					newDataStructure = constructor.getDataStructure();
+					outerEdges = constructor.getOuterEdges();
 
 				}
 
@@ -364,4 +413,18 @@ public class TransfiniteMeshConstructor {
 		System.out.println("mesh Consturctor: " + executionTime);
 
 	}
+	
+	
+	/**
+	 * The run method.
+	 */
+	public void run() {
+		if (dlg == null) {
+			generateMesh();
+		} else {
+			generateMeshWithDialog();
+
+		}
+	}
+	
 }
