@@ -153,10 +153,20 @@ public class SemiGridMeshConstructor implements Runnable {
 		LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 
 		int i = nodes.getNewDataStructure().getVerticesList().size() - 1;
+		int half = (int) Math.round(i / 2.0);
+		
+		inverted.add(nodes.getNewDataStructure().getVerticesList().get(i));
+		inverted.add(nodes.getNewDataStructure().getVerticesList().get(half));
+		inverted.add(nodes.getNewDataStructure().getVerticesList().get(0));
+
+		i += -1;
+		
 		do {
-			inverted.add(nodes.getNewDataStructure().getVerticesList().get(i));
+			if (i != half) {
+				inverted.add(nodes.getNewDataStructure().getVerticesList().get(i));
+			}
 			i += -1;
-		} while (i >= 0);
+		} while (i > 0);
 
 
 		tEnd = new Date().getTime();
@@ -187,7 +197,7 @@ public class SemiGridMeshConstructor implements Runnable {
 		
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
-		System.out.println("remove: " + executionTime);	
+		System.out.println("remove: " + executionTime);
 
 	}
 	
