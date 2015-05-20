@@ -97,6 +97,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -1215,14 +1216,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			} // end of if (!(iterStragListElement==null)){
 
 			// Read "<ReturnMappingAlgorithm ...>"
-						xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							returnMappingAlgorithm = ReturnMappingAlgorithm.createInstance(text);
-							if (returnMappingAlgorithm == null) {
-								throw new Exception("Invalid ReturnMappingAlgorithm");
-							}
-						} // end of if (!(xmlElement==null))
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
+			returnMappingAlgorithm = new ClosestPointProjection();
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				returnMappingAlgorithm = ReturnMappingAlgorithm.createInstance(text);
+				if (returnMappingAlgorithm == null) {
+					throw new Exception("Invalid ReturnMappingAlgorithm");
+				}
+			} // end of if (!(xmlElement==null))
 	
 			// Read "<ModalProblem ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
@@ -4903,6 +4905,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									String anlModel = model.getGlobalAnalysisModel().getLabel();
 									cm = ConstitutiveModel.createInstance(text, anlModel);
 									if (cm != null) {
+										if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+											((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+										}
 										model.add(cm);
 									} else {
 										throw new Exception("Invalid ConstitutiveModel");
