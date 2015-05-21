@@ -125,6 +125,71 @@ public class Voronoi extends Delaunay {
 			List<Vertex> voronoiVertices = new ArrayList<Vertex>();
 			List<Vertex> finalVoronoiVertices = new ArrayList<Vertex>();
 
+			ArrayList<Edge> edgesToRemove = new ArrayList<Edge>(1);
+			for (Edge edge: vertexEdges) {
+				Vertex point = new Vertex();
+				double x = (edge.getVEnd().getCoords().getX() + edge.getVStart().getCoords().getX()) / 2;
+				double y = (edge.getVEnd().getCoords().getY() + edge.getVStart().getCoords().getY()) / 2;
+				double[] coords = {x, y};
+				point.setCoords(coords);
+				if (!point.isInsidePoints(this.outerVertices, this.tolerance)) {
+					edgesToRemove.add(edge);
+				}
+			}
+
+			ArrayList<TriangleD> trianglesToRemove = new ArrayList<TriangleD>(1);
+			if (!edgesToRemove.isEmpty()) {
+				for (Edge edge: edgesToRemove) {
+					double xStart = edge.getVStart().getCoords().getX();
+					double yStart = edge.getVStart().getCoords().getY();
+					double xEnd = edge.getVEnd().getCoords().getX();
+					double yEnd = edge.getVEnd().getCoords().getY();
+					for (TriangleD triangle: this.getTris()) {
+
+						EdgeD edgeD = triangle.getEdge();
+						double xTstart = edgeD.getP1().getX();
+						double yTstart = edgeD.getP1().getY();
+						double xTend = edgeD.getP2().getX();
+						double yTend = edgeD.getP2().getY();
+						
+						if (xStart == xTstart && yStart == yTstart && xEnd == xTend && yEnd == yTend) {
+							trianglesToRemove.add(triangle);
+						} else if (xStart == xTend && yStart == yTend && xEnd == xTstart && yEnd == yTstart) {
+							trianglesToRemove.add(triangle);
+						}
+						
+						EdgeD edgeD2 = triangle.getEdge().getNextE();
+						xTstart = edgeD2.getP1().getX();
+						yTstart = edgeD2.getP1().getY();
+						xTend = edgeD2.getP2().getX();
+						yTend = edgeD2.getP2().getY();
+						
+						if (xStart == xTstart && yStart == yTstart && xEnd == xTend && yEnd == yTend) {
+							trianglesToRemove.add(triangle);
+						} else if (xStart == xTend && yStart == yTend && xEnd == xTstart && yEnd == yTstart) {
+							trianglesToRemove.add(triangle);
+						}
+						
+						EdgeD edgeD3 = triangle.getEdge().getNextE().getNextE();
+						xTstart = edgeD3.getP1().getX();
+						yTstart = edgeD3.getP1().getY();
+						xTend = edgeD3.getP2().getX();
+						yTend = edgeD3.getP2().getY();
+						
+						if (xStart == xTstart && yStart == yTstart && xEnd == xTend && yEnd == yTend) {
+							trianglesToRemove.add(triangle);
+						} else if (xStart == xTend && yStart == yTend && xEnd == xTstart && yEnd == yTstart) {
+							trianglesToRemove.add(triangle);
+						}
+					}
+				}
+			}
+
+			for (TriangleD tr: trianglesToRemove) {
+				this.getTris().remove(tr);
+			}
+
+
 			for (int j = 0; j < vertexEdges.size(); j++) {
 				Edge edge = vertexEdges.get(j);
 				Vertex vStart = edge.getVStart();
@@ -375,19 +440,19 @@ public class Voronoi extends Delaunay {
 
 		analyseCollinearVetex();
 
-// rps		for (int i = 0; i < vertices.size(); i++) {
-//			vertex = vertices.get(i);
-//			List<IPoint3d> v = new ArrayList<IPoint3d>();
-//			v = (List<IPoint3d>) vertex.getValue("VoronoiPoints");
-//
-// 			System.out.println("VORONOI POINTS, VERTICE " + vertex.getId() + ":");
-//			for (int j = 0; j < v.size(); ++j) {
-//				System.out.println("P " + j + ": " + v.get(j).getX() + ", " + v.get(j).getY());
-//			}
-//
-//			System.out.println("End");
-//			System.out.println();
-//		}
+		// rps		for (int i = 0; i < vertices.size(); i++) {
+		//			vertex = vertices.get(i);
+		//			List<IPoint3d> v = new ArrayList<IPoint3d>();
+		//			v = (List<IPoint3d>) vertex.getValue("VoronoiPoints");
+		//
+		// 			System.out.println("VORONOI POINTS, VERTICE " + vertex.getId() + ":");
+		//			for (int j = 0; j < v.size(); ++j) {
+		//				System.out.println("P " + j + ": " + v.get(j).getX() + ", " + v.get(j).getY());
+		//			}
+		//
+		//			System.out.println("End");
+		//			System.out.println();
+		//		}
 	}
 
 	/**
