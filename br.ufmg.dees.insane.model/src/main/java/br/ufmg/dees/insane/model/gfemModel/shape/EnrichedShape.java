@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
@@ -205,6 +206,8 @@ public class EnrichedShape extends Shape implements Serializable {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 				} else {
 					// nodalParcialMultipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
@@ -1060,6 +1063,11 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 				} else {
 					// multipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,

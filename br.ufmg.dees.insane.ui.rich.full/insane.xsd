@@ -199,6 +199,7 @@
                			<xs:element ref="MaterialList"/>
                 		<xs:element ref="DegenerationList"/>
                 		<xs:element minOccurs="0" ref="EnrichmentList"/>
+                		<xs:element minOccurs="0" ref="DiscontinuityList"/>
                 		<xs:element minOccurs="0" ref="PenaltyParameter"/>
                 		<xs:element minOccurs="0" ref="IntegrationScheme"/>
 				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
@@ -1163,6 +1164,30 @@
 	<xs:element name="Q" type="xs:string"/>
 	<xs:element name="Theta" type="xs:string"/>
 	<xs:element name="AssociateFrequency" type="xs:string"/>
+     
+<!-- XML Schema for DISCONTINUITY_LIST -->
+	
+	<xs:element name="DiscontinuityList">
+    		<xs:complexType>
+        		<xs:sequence>
+            			<xs:element maxOccurs="unbounded" ref="Discontinuity"/>
+        		</xs:sequence>
+    		</xs:complexType>
+	</xs:element>
+
+ 	<xs:element name="Discontinuity">
+    		<xs:complexType>
+        		<xs:all>
+            			<xs:element minOccurs="1" ref="FirstPoint"/>
+            			<xs:element minOccurs="1" ref="SecondPoint"/>
+        		</xs:all>
+        		<xs:attribute name="class" type="xs:NCName" use="required"/>
+        		<xs:attribute name="label" type="xs:string" use="required"/>
+    		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="FirstPoint" type="xs:string"/>
+	<xs:element name="SecondPoint" type="xs:string"/>
     
 <!-- XML Schema for NODE_LIST -->
 	

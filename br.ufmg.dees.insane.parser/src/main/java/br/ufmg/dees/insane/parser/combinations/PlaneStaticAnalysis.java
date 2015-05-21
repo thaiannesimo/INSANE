@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.parser.combinations;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
@@ -69,6 +70,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
@@ -168,6 +170,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setEnrichmentMap(new HashMap<String, EnrichmentType>());
+		super.setDiscontinuityMap(new HashMap<String, LinkedList<Vertex>>());
 		
 		//Setting the defaut Degeneration
 		this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));	
@@ -590,13 +593,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 		
 		// Checks whether the analysis is by FEM or GFEM
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			if (dataStructure.getVerticesList().get(i).getValues().containsKey(Node.ENRICHMENT_TYPE)) {
-				isGFEM = true;
-				break;
-			}
+		if (super.getDiscontinuitiesKeys().size() != 0) {
+			isGFEM = true;
+		}		
+		if (!isGFEM) {
+			for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+				if (dataStructure.getVerticesList().get(i).getValues().containsKey(Node.ENRICHMENT_TYPE)) {
+					isGFEM = true;
+					break;
+				}
+			}			
 		}
-		
+			
 		if (!isGFEM) {
 			// The model
 			model = new FemModel();
@@ -1273,6 +1281,17 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			model.add(newLoadComb);
 		}
 		
+		if (isGFEM) {
+			for (int i = 0; i < super.getDiscontinuitiesKeys().size(); i++) {
+				IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
+				IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
+				String label = super.getDiscontinuitiesKeys().get(i);
+				
+				((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGFEM(firstPoint, secondPoint, label, model));
+			}
+		}
+		
+		
 		return model;
 	}
 	
@@ -1362,11 +1381,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
 		// Checks whether the analysis is by FEM or GFEM
 		boolean aux = false;
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			if (dataStructure.getVerticesList().get(i).getValues().containsKey(Node.ENRICHMENT_TYPE)) {
-				aux = true;
-				break;
-			}
+		if (super.getDiscontinuitiesKeys().size() != 0) {
+			aux = true;
+		}		
+		if (!aux) {
+			for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+				if (dataStructure.getVerticesList().get(i).getValues().containsKey(Node.ENRICHMENT_TYPE)) {
+					aux = true;
+					break;
+				}
+			}			
 		}
 		if (aux && (this.getAnalysisModel() instanceof Axisymmetric)) {
 			m++;

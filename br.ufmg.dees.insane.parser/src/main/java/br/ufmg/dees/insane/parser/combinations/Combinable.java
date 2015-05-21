@@ -28,10 +28,12 @@ package br.ufmg.dees.insane.parser.combinations;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -43,6 +45,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -70,6 +73,7 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, Degeneration> degenerationsMap;
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;	
 	private HashMap<String, EnrichmentType> enrichmentMap;
+	private HashMap<String, LinkedList<Vertex>> discontinuityMap;
 
 	private HashMap<String, Object> solutionMap;
 
@@ -257,6 +261,28 @@ public abstract class Combinable implements Serializable {
 	 */
 	public void removeEnrichment(String s) {
 		enrichmentMap.remove(s);
+	}
+
+	/**
+	 * Allows the discontinuity creation.
+	 * @param label the discontinuity's label.
+	 * @param instance the discontinuity's instance.
+	 */
+	public void addDiscontinuity(String label, String instance) {
+		LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+		Vertex firstPoint = new Vertex("FirstPoint", new IPoint3d());
+		Vertex lastPoint = new Vertex("LastPoint", new IPoint3d());
+		vertices.add(firstPoint);
+		vertices.add(lastPoint);
+		this.discontinuityMap.put(label, vertices);
+	}
+	
+	/**
+	 * The method removes the discontinuity of the discontinuities map.
+	 * @param s the label of the discontinuity
+	 */
+	public void removeDiscontinuity(String s) {
+		discontinuityMap.remove(s);
 	}
 	
 	/**
@@ -498,6 +524,34 @@ public abstract class Combinable implements Serializable {
 
 		return list;
 	}	
+
+	/**
+	 * @return the discontinuityMap
+	 */
+	public HashMap<String, LinkedList<Vertex>> getDiscontinuityMap() {
+		return discontinuityMap;
+	}
+
+	/**
+	 * @param discontinuityMap the discontinuityMap to set
+	 */
+	public void setDiscontinuityMap(HashMap<String, LinkedList<Vertex>> discontinuityMap) {
+		this.discontinuityMap = discontinuityMap;
+	}
+
+	/**
+	 * @return the DiscontinuityMapKey
+	 */
+	public ArrayList<String> getDiscontinuitiesKeys() {
+		ArrayList<String> list = new ArrayList<String>();
+		try {
+			list.addAll(discontinuityMap.keySet());			
+		} catch (NullPointerException e) {
+			
+		}
+		
+		return list;
+	}
 	
 	/**
 	 * Returns the label of the given material.

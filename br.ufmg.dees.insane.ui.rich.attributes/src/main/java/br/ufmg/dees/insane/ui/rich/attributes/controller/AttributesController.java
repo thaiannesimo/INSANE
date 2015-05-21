@@ -66,6 +66,7 @@ public class AttributesController extends ControllerJOGL {
 	private PreStrainComposer preStrainComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private ElementLoadsComposer elementLoadsComposer;
+	private DiscontinuityComposer discontinuitiesComposer;
 	private InternalInterfaceAttributes intFrame;
 	private LinkedList<Vertex> vertices;
 
@@ -135,6 +136,10 @@ public class AttributesController extends ControllerJOGL {
 		elementLoadsComposer = new ElementLoadsComposer(this.view, this.getModel());
 		elementLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(elementLoadsComposer);
+
+		discontinuitiesComposer = new DiscontinuityComposer(this.view, this.getModel());
+		discontinuitiesComposer.getVisualizable().setIsOn(true);
+		this.addComposer(discontinuitiesComposer);
 
 	}
 

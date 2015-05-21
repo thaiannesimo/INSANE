@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class for computational geometry.
- * @author Samuel Silva Penna
+ * @author Samuel Silva Penna, Leandro Lopes da Silva
  * @since 17/10/2006
  */
 public final class ComputationalGeometry {
@@ -223,7 +224,7 @@ public final class ComputationalGeometry {
 	}
 
 	/**
-	 * The method return the formed by three vertices.
+	 * The method return the angle formed by three vertices.
 	 * @param vrt1 The first vertex.
 	 * @param vrt2 The second vertex.
 	 * @param vrt3 The third vertex.
@@ -680,5 +681,244 @@ public final class ComputationalGeometry {
 
 		return false;
 	}
+	
+	/**
+	 * Return true if the given point is on the straight line.
+	 * @param point The point to check.
+	 * @param pInitial The initial point of the straight line
+	 * @param pFinal The final point of the straight line
+	 * @return true if the point is on the straight line, false otherwise.
+	 * Developed by Leandro Lopes
+	 */
+	public static boolean isPointOnStraightLine(IPoint3d point, IPoint3d pInitial, IPoint3d pFinal) {
+		// Checks whether the "pInitial" and "pFinal" form a line.
+		if (pFinal.getX() == pInitial.getX() && pFinal.getY() == pInitial.getY() && pFinal.getZ() == pInitial.getZ()) {
+			return false;
+		} else {
+			double [] v1 = {pFinal.getX() - pInitial.getX(), pFinal.getY() - pInitial.getY(), pFinal.getZ() - pInitial.getZ()};
+			double [] v2 = {point.getX() - pInitial.getX(), point.getY() - pInitial.getY(), point.getZ() - pInitial.getZ()};
+			
+			double tolerance = 1.0e-6;
+			
+			// Checks whether the straight line formed by "pInitial" and "pFinal" belongs to one of the planes formed by basis vectors and, if so, whether the "point" is outside of this plane.
+			if ((Math.abs(v1[0]) < tolerance && Math.abs(v2[0]) > tolerance) || (Math.abs(v1[1]) < tolerance && Math.abs(v2[1]) > tolerance) || (Math.abs(v1[2]) < tolerance && Math.abs(v2[2]) > tolerance)) {
+				return false;
+			} else {
+				ArrayList<Double> coeficientes = new ArrayList<Double>();
+				
+				for (int i = 0; i < 3; i++) {
+					if (Math.abs(v1[i]) > tolerance) {
+						coeficientes.add(v2[i] / v1[i]);
+					}
+				}
+				
+				// Checks whether the "point" is aligned with straight line formed by "pInitial" and "pFinal"
+				for (int i = 1; i < coeficientes.size(); i++) {
+					if (Math.abs(coeficientes.get(0) - coeficientes.get(i)) > tolerance) {
+						return false;
+					}
+				}
+				
+				// Checks whether the "point" is contained in the closed interval defined by "pInitial" and "pFinal"
+				if (coeficientes.get(0) < (-tolerance) || coeficientes.get(0) > (1 + tolerance)) { 
+					return false;
+				}				
+				
+				return true;	
+			}
+		}	
+	}
+	
+	/**
+	 * Return true if the given point is contained inside the boundary of the given polygon.
+	 * @param point The point to check.
+	 * @param vertices The polygon to check.
+	 * @return true if the point is inside the boundary, false otherwise.
+	 * Adapted from the class IPoint3d.
+	 */
+	public static boolean isPointInPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
 
+		int verticesNum = vertices.size();		
+
+		if (verticesNum < 3) {
+			return false;
+		}
+		
+		IPoint3d pInitial;
+		IPoint3d pFinal;	
+		for (int i = 0; i < vertices.size(); i++) {
+			pInitial = vertices.get(i);
+			if ((i + 1) != vertices.size()) {
+				pFinal = vertices.get(i + 1);
+			} else {
+				pFinal = vertices.get(0);
+			}			
+			if (isPointOnStraightLine(point, pInitial, pFinal)) {
+				return false;
+			}
+		}
+		
+		double px = point.getX();
+		double py = point.getY();
+		boolean oddNodes = false;
+		double x2 = vertices.get(verticesNum - 1).getX();
+		double y2 = vertices.get(verticesNum - 1).getY();
+		double x1, y1;
+		for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
+			x1 = vertices.get(i).getX();
+			y1 = vertices.get(i).getY();
+			if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
+				if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
+					oddNodes = !oddNodes;
+				}
+			}
+		}
+		return oddNodes;
+	}
+	
+	/**
+	 * Return true if the given point is contained inside or on the boundary of the given polygon.
+	 * @param point The point to check.
+	 * @param vertices The polygon to check.
+	 * @return true if the point is inside or on the boundary, false otherwise.
+	 * Developed by Leandro Lopes
+	 */	
+	public static boolean isPointInOrOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
+		if (isPointInPolygon(point, vertices)) {
+			return true;
+		}
+		
+		IPoint3d pInitial;
+		IPoint3d pFinal;	
+		for (int i = 0; i < vertices.size(); i++) {
+			pInitial = vertices.get(i);
+			if ((i + 1) != vertices.size()) {
+				pFinal = vertices.get(i + 1);
+			} else {
+				pFinal = vertices.get(0);
+			}			
+			if (isPointOnStraightLine(point, pInitial, pFinal)) {
+				return true;
+			}
+		}
+		
+		return false;		
+	}
+
+	/**
+	 * Returns True if there is intersection between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 or False if there isn't intersection.
+	 * Note1: Applicable to straight lines in the xy plane.
+	 * Note2: If a line only touches the other there is no intersection and the return is false.
+	 * @param pInitialL1 The initial point of the straight line L1
+	 * @param pFinalL1 The final point of the straight line L1
+	 * @param pInitialL2 The initial point of the straight line L2
+	 * @param pFinalL2 The final point of the straight line L2
+	 * @return True if there is intersection between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 or False if there isn't intersection.
+	 * Included by Leandro Lopes - Extracted from "Introducao a Geometria Computacional" (Luiz Henrique de Figueiredo and Paulo Cezar Pinto Carvalho)
+	 */
+	public static boolean intersects(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2) || isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+			return false;
+		}
+		IPoint3d ab = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+		IPoint3d ac = new IPoint3d(pInitialL2.getX() - pInitialL1.getX(), pInitialL2.getY() - pInitialL1.getY(), pInitialL2.getZ() - pInitialL1.getZ());
+		IPoint3d ad = new IPoint3d(pFinalL2.getX() - pInitialL1.getX(), pFinalL2.getY() - pInitialL1.getY(), pFinalL2.getZ() - pInitialL1.getZ());
+		
+		IPoint3d cd = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+		IPoint3d ca = new IPoint3d(pInitialL1.getX() - pInitialL2.getX(), pInitialL1.getY() - pInitialL2.getY(), pInitialL1.getZ() - pInitialL2.getZ());
+		IPoint3d cb = new IPoint3d(pFinalL1.getX() - pInitialL2.getX(), pFinalL1.getY() - pInitialL2.getY(), pFinalL1.getZ() - pInitialL2.getZ());
+		
+		double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+		double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
+		
+		double cdxca = cd.getX() * ca.getY() - cd.getY() * ca.getX();
+		double cdxcb = cd.getX() * cb.getY() - cd.getY() * cb.getX();
+		
+		if (abxac * abxad < 0 && cdxca * cdxcb < 0) {
+			return true;
+		}
+		return false;
+	}	
+	
+	/**
+	 * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 if exists intersection between them.
+	 * Note: Applicable to straight lines in the xy plane.
+	 * @param pInitialL1 The initial point of the straight line L1
+	 * @param pFinalL1 The final point of the straight line L1
+	 * @param pInitialL2 The initial point of the straight line L2
+	 * @param pFinalL2 The final point of the straight line L2
+	 * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 if exists intersection between them.
+	 * Adapted from the class Segment.
+	 */
+	public static IPoint3d intersection(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
+			IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+			IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+			
+			IMatrix m = new IMatrix(2, 2);
+			IVector v = new IVector(2);
+
+			m.setElement(0, 0, vectorL1.getX());
+			m.setElement(0, 1, -vectorL2.getX());
+			m.setElement(1, 0, vectorL1.getY());
+			m.setElement(1, 1, -vectorL2.getY());
+			v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
+			v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
+
+			IMatrix cho = new IMatrix(2, 2);
+			IVector perm = new IVector(2);
+			m.lud(cho, perm);
+			IVector fac = new IVector(2);
+			fac.ludBackSolve(cho, v, perm);
+
+			double x = pInitialL1.getX() + fac.getElement(0) * vectorL1.getX();
+			double y = pInitialL1.getY() + fac.getElement(0) * vectorL1.getY();
+			IPoint3d iPoint = new IPoint3d(x, y);
+			return iPoint;
+		} else {
+			return null;
+		}
+	}
+	
+	/**
+	 * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, including intersection in the extension, if exists intersection between them.
+	 * Note: Applicable to straight lines in the xy plane.
+	 * @param pInitialL1 The initial point of the straight line L1
+	 * @param pFinalL1 The final point of the straight line L1
+	 * @param pInitialL2 The initial point of the straight line L2
+	 * @param pFinalL2 The final point of the straight line L2
+	 * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and pFinalL2, including intersection in the extension, if exists intersection between them.
+	 * Adapted from the class Segment.
+	 */
+	public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+		IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+		IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+		
+		IMatrix m = new IMatrix(2, 2);
+		IVector v = new IVector(2);
+
+		m.setElement(0, 0, vectorL1.getX());
+		m.setElement(0, 1, -vectorL2.getX());
+		m.setElement(1, 0, vectorL1.getY());
+		m.setElement(1, 1, -vectorL2.getY());
+		
+		if (Math.abs(m.getElement(0, 0) * m.getElement(1, 1) - m.getElement(1, 0) * m.getElement(0, 1)) > 1.0e-6) {
+			v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
+			v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
+
+			IMatrix cho = new IMatrix(2, 2);
+			IVector perm = new IVector(2);
+			m.lud(cho, perm);
+			IVector fac = new IVector(2);
+			fac.ludBackSolve(cho, v, perm);
+
+			double x = pInitialL1.getX() + fac.getElement(0) * vectorL1.getX();
+			double y = pInitialL1.getY() + fac.getElement(0) * vectorL1.getY();
+			IPoint3d iPoint = new IPoint3d(x, y);
+			return iPoint;			
+		} else {
+			return null;
+		}
+	}
+	
 } // end of this class

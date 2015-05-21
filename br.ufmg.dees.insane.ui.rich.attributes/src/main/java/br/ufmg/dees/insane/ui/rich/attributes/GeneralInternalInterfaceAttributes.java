@@ -110,6 +110,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ChooseConstitutiveModelCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
@@ -211,6 +212,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdNodalLoads = new NodalLoadsCommand(this);
 	
 	private Command cmdEnrichmentList = new CreateEnrichmentCommand(this);
+	private Command cmdDiscontinuityList = new CreateDiscontinuityCommand(this);
 
 	// Element Attribute Commands
 	private Command cmdElementConcLoad = new ElementsConcentradedLoadsCommand(this);
@@ -345,14 +347,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu itemCheckData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdMenu itemExportFEM = new CmdMenu();
 	private static CmdMenu itemSetConstitutiveModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-
+	private static CmdMenu itemModelEnrList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
+	private static CmdMenu itemDiscontinuityList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+	
 	// Menu Node
 	private static JMenu menuNode = new JMenu();
 	private static CmdMenu itemNodeAttributes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
 	private static CmdMenu itemNodeRestraints = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
 	private static CmdMenu itemNodeSprings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
 	private static CmdMenu itemNodeDisplacement = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
-	private static CmdMenu itemModelEnrList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
 	private static CmdMenu itemNodeGFEMEnrichment = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	
 	// Menu Element
@@ -439,7 +442,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdButton btnNodeRestraints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Restraint16.gif")));
 	private static CmdButton btnNodeSprings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Spring16.gif")));
 	private static CmdButton btnNodeDisplacement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Displace16.gif")));
-	private static CmdButton btnEnrichmentList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
 	private static CmdButton btnNodeGFEMEnrichment = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	
 	private static JToolBar elmToolBar = new JToolBar();
@@ -465,6 +467,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
 	private static CmdButton btnSetConstitutiveModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	private static CmdButton btnEnrichmentList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
+	private static CmdButton btnDiscontinuityList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
 	
 	// ToolBar OnOff
 	private static JToolBar onOffToolBar = new JToolBar();
@@ -819,7 +823,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemNodeRestraints.setText(bundle.getString("uiFem_Restraints"));
 		itemNodeSprings.setText(bundle.getString("uiFem_Spring"));
 		itemNodeDisplacement.setText(bundle.getString("uiFem_PreDisplac"));
-		itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
 		itemNodeGFEMEnrichment.setText(bundle.getString("dlgNodeAttr_msg44"));
 		
 		nodeToolBar.setName(bundle.getString("uiFem_Node"));
@@ -827,7 +830,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnNodeRestraints.setToolTipText(bundle.getString("uiFem_Restraints"));
 		btnNodeSprings.setToolTipText(bundle.getString("uiFem_Spring"));
 		btnNodeDisplacement.setToolTipText(bundle.getString("uiFem_PreDisplac"));
-		btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
 		btnNodeGFEMEnrichment.setToolTipText(bundle.getString("dlgNodeAttr_msg44"));
 
 		// Menu Model
@@ -835,10 +837,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemListData.setText(bundle.getString("uiModel_DataStructute"));
 		itemCheckData.setText(bundle.getString("uiModel_CheckDate"));
 		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
+		itemSetConstitutiveModel.setText("Define constitutive model");	
+		itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
+		itemDiscontinuityList.setText("Create discontinuities");
+		
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
-		itemSetConstitutiveModel.setText("Define constitutive model");
 		btnSetConstitutiveModel.setToolTipText("Define constitutive model");
+		btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
+		btnDiscontinuityList.setToolTipText("Create discontinuities");
 
 		// Menu Element
 		menuElement.setText(bundle.getString("uiFem_Element"));
@@ -1397,7 +1404,13 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			itemModelEnrList.removeListeners();			
 			itemModelEnrList.setCommand(cmdEnrichmentList);
 			itemModelEnrList.addActionListener(this);
-			itemModelEnrList.setEnabled(true);			
+			itemModelEnrList.setEnabled(true);
+			
+			menuModel.add(itemDiscontinuityList);
+			itemDiscontinuityList.removeListeners();			
+			itemDiscontinuityList.setCommand(cmdDiscontinuityList);
+			itemDiscontinuityList.addActionListener(this);
+			itemDiscontinuityList.setEnabled(true);
 		}		
 
 		menuModel.addSeparator();
@@ -1760,7 +1773,13 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			setDimensionButtons(btnEnrichmentList);
 			btnEnrichmentList.removeListeners();
 			btnEnrichmentList.setCommand(cmdEnrichmentList);
-			btnEnrichmentList.addActionListener(this);				
+			btnEnrichmentList.addActionListener(this);
+			
+			secmatToolBar.add(btnDiscontinuityList);
+			setDimensionButtons(btnDiscontinuityList);
+			btnDiscontinuityList.removeListeners();
+			btnDiscontinuityList.setCommand(cmdDiscontinuityList);
+			btnDiscontinuityList.addActionListener(this);
 		}		
 		
 		return secmatToolBar;

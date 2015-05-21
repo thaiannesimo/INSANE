@@ -48,7 +48,7 @@ public class CreateEnrichmentCommand implements Command {
 	
 	/**
 	 * The execute method.<br>
-	 * Initializes the {@link ModelMaterialListDialog}.
+	 * Initializes the {@link SettingEnrichmentDialog}.
 	 */
 	public void execute() {
 			

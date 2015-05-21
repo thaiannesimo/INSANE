@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.geometry.automaticNodalDistribution;
+package br.ufmg.dees.insane.model.automaticNodalDistribution;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,45 +34,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
- * A class to automatic cartesian (rectangular) regular nodal distribution.
+ * A class to automatic cartesian (rectangular) irregular nodal distribution.
  * @author Breno Faria & Pitangueira, Roque
  * @since 04/2014        
  */
-public class RegularCartesianNodalDistribution extends AutomaticNodalDistribution {
-	
-	@Override
-	public void computeDomainLimits() {
-		List<Double> domainLimits = this.getDomainLimits();
-		List<IPoint3d> domainVertices = this.getDomainVertices();
-		
-		if (domainLimits.isEmpty()) {
-			double xMin = domainVertices.get(0).getX();
-			double xMax = domainVertices.get(0).getX();
-			double yMin = domainVertices.get(0).getY();
-			double yMax = domainVertices.get(0).getY();
-
-			for (int i = 1; i < domainVertices.size(); ++i) {
-				IPoint3d v = domainVertices.get(i);
-				if (v.getX() < xMin) {
-					xMin = v.getX();
-				}
-				if (v.getX() > xMax) {
-					xMax = v.getX();
-				}
-				if (v.getY() < yMin) {
-					yMin = v.getY();
-				}
-				if (v.getY() > yMax) {
-					yMax = v.getY();
-				}
-			}
-			
-			domainLimits.add(xMin);
-			domainLimits.add(xMax);
-			domainLimits.add(yMin);
-			domainLimits.add(yMax);
-		}
-	}
+public class IrregularCartesianNodalDistribution extends RegularCartesianNodalDistribution {
 	
 	@Override
 	protected List<Node> computeOuterNodes() {
@@ -112,12 +78,16 @@ public class RegularCartesianNodalDistribution extends AutomaticNodalDistributio
 		double dy = getDy();
 		double coordX = xMin + dx;
 		double coordY = yMin + dy;
+		double deltaX = 0.0;
+		double deltaY = 0.0;
 		boolean stop = false;
 
 		while (coordX < xMax) {
 			while (coordY < yMax) {
 				List<IPoint3d> domainVertices = this.getDomainVertices();
-				IPoint3d point = new IPoint3d(coordX, coordY);
+				deltaX = 2.0 * dx * (Math.random() - 0.5);
+				deltaY = 2.0 * dy * (Math.random() - 0.5);
+				IPoint3d point = new IPoint3d(coordX + deltaX, coordY + deltaY);
 				for (int j = 0; j < domainVertices.size(); ++j) {
 					IPoint3d p1 = domainVertices.get(j);
 					IPoint3d p2 = new IPoint3d();

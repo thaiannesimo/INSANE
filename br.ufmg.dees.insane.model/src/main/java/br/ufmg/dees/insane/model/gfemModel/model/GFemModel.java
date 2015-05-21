@@ -31,6 +31,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -57,6 +58,9 @@ public class GFemModel extends FemModel {
 
 	/** This FemModel's restraints list. */
 	private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
+	
+	/** This FemModel's discontinuity by GFEM list. */
+	private final ArrayList<DiscontinuityByGFEM> discontinuities = new ArrayList<DiscontinuityByGFEM>();
 
 	/**
 	 * @return Enrichment's list.
@@ -270,6 +274,13 @@ public class GFemModel extends FemModel {
 	 */
 	public void setPenaltyParameter(double penaltyParameter) {
 		this.penaltyParameter = penaltyParameter;
+	}
+
+	/**
+	 * @return the discontinuities
+	 */
+	public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
+		return discontinuities;
 	}
 	
 

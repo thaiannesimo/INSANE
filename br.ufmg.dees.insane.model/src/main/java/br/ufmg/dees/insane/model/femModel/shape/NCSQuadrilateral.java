@@ -143,7 +143,11 @@ public abstract class NCSQuadrilateral extends NaturalCoordsShape implements Ser
 			l.setShape(lineShape);
 			ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
 			for (int j = 0; j < numberOfNodesPerLine; j++) {
-				nodes.add(incidence.get(cont + j));
+				if ((cont + j) != 4 * (numberOfNodesPerLine - 1)) {
+					nodes.add(incidence.get(cont + j));					
+				} else {
+					nodes.add(incidence.get(0));					
+				}
 			}
 			cont += numberOfNodesPerLine - 1;
 			l.setNodes(nodes);
