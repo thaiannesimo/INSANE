@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.L1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -1690,6 +1691,11 @@ public class MfreeParametric extends SolidMech {
 			double jac = boundaryElementAnalysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double integrationFactor = globalAnalysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
+			if (shapeFEM instanceof L1) {
+				weight = 1.0;
+				jac = 1.0;
+				coeff = 1.0;
+			}
 			prescribedN.scale(weight * jac * coeff);
 
 			Iterator<MfreeNode> dgNodes = degsd.iterator();

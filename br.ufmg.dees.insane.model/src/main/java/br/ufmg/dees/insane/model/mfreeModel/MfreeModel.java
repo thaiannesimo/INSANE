@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.L1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -594,8 +595,8 @@ public class MfreeModel extends FemModel {
 
 		// Add Protected Segment - for visibility in meshless
 		// Begin Test
-//				this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
-//				this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
+		//				this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
+		//				this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
 		//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
 		//this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
 		// one should do the trick
@@ -980,6 +981,9 @@ public class MfreeModel extends FemModel {
 
 		for (int j = 0; j < mfNodes.size(); ++j) {
 			for (int i = 0; i < natElm.size(); ++i) {
+				if (natElm.get(i).getShape() instanceof L1) {
+					break;
+				}
 				BarCell elm = (BarCell) natElm.get(i);
 				ElementNode n1 = elm.getIncidence().get(0);
 				ElementNode n2 = elm.getIncidence().get(elm.getIncidence().size() - 1);
@@ -1031,27 +1035,27 @@ public class MfreeModel extends FemModel {
 
 					naturalCoords1[0] = (v1.distance(n1.getNode().getPoint()) - length * 0.5) * jac;
 					naturalCoords2[0] = (v2.distance(n1.getNode().getPoint()) - length * 0.5) * jac; 
-					
+
 					naturalCoords3[0] = (naturalCoords1[0] + naturalCoords2[0]) * 0.5;
 
 					//vorLength = v1.distance(v2);
-					
+
 					IVector shapeFunction1 = shapeFEM.getShapeFunction(naturalCoords1, null);
 					IVector shapeFunction2 = shapeFEM.getShapeFunction(naturalCoords2, null);
-					
+
 					IVector shapeFunction3 = shapeFEM.getShapeFunction(naturalCoords3, null);
 
 					force1.mult(shapeFunction1, prescribedT);
 					force2.mult(shapeFunction2, prescribedT);
-					
+
 					force3.mult(shapeFunction3, prescribedT);
 
 					force.setElement(0, (force1.getElement(0) + force2.getElement(0)) * 0.5);
 					force.setElement(1, (force1.getElement(1) + force2.getElement(1)) * 0.5);
-					
+
 					//force.setElement(0, (force1.getElement(0) / 3.0 + force2.getElement(0) / 3.0 + force3.getElement(0) * 4.0 / 3.0) / 2);
 					//force.setElement(1, (force1.getElement(1) / 3.0 + force2.getElement(1) / 3.0 + force3.getElement(1) * 4.0 / 3.0) / 2);
-					
+
 					ptLoad1.setCoord(v1);
 					ptLoad2.setCoord(v2);
 
@@ -1069,20 +1073,34 @@ public class MfreeModel extends FemModel {
 
 					elementLoads.add(elmLoad);
 				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-					System.out.println("*** ERRO: NÃºmero de vÃ©rtices de Voronoi por elemento de borda natural nÃ£o previsto: " + vertices.size());
+					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
 				}
 			}
 		}
 
-		this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES).clear();
-		this.getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).clear();
-		load.getElmLineLoads().clear();
+		boolean pontual = false;
+		boolean linear = false;
+		for (int i = 0; i < natElm.size(); ++i) {
+			if ((natElm.get(i).getShape() instanceof L1)) {
+				pontual = true;
+			} else {
+				linear = true;
+			}
+		}
 		
-		for (int i = 0; i < elementLoads.size(); ++i) {
-			ElementLineLoad elmLoad = elementLoads.get(i);
-			elmLoad.initShape();
-			Element elm = addMfreeBoundaryElement(elmLoad.toElementValue(), "Nat " + i, false, intOrders.get(i));
-			load.addLineLoad(elm, elmLoad);
+		if (!pontual && linear) {
+			this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES).clear();
+			this.getMfreeBoundaryNodesList(NATURAL_BOUNDARIES).clear();
+			load.getElmLineLoads().clear();
+
+			for (int i = 0; i < elementLoads.size(); ++i) {
+				ElementLineLoad elmLoad = elementLoads.get(i);
+				elmLoad.initShape();
+				Element elm = addMfreeBoundaryElement(elmLoad.toElementValue(), "Nat " + i, false, intOrders.get(i));
+				load.addLineLoad(elm, elmLoad);
+			}
+		} else if (pontual && linear){
+			System.out.println("*** ERRO: O sistema ainda não suporta cargas pontuais misturadas com cargas linearmente distribuídas.");
 		}
 	}
 }

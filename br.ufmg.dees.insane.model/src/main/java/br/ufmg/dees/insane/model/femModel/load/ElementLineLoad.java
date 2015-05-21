@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
+import br.ufmg.dees.insane.model.femModel.shape.L1;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
@@ -59,6 +60,9 @@ public class ElementLineLoad extends ElementLoad implements java.io.Serializable
 	 */
 	public void initShape() {
 		switch (this.getPointLoadsList().size()) {
+		case 1:
+			this.setShape(new L1());
+			break;
 		case 2:
 			this.setShape(new L2());
 			break;
