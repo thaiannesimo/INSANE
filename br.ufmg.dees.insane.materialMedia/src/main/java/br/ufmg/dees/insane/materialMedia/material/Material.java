@@ -515,6 +515,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (DeVreeMaterial.class.getSimpleName().equals(mat)) {
 			material = new DeVreeMaterial();
 		}
+		if (DeVreeMicropolarMaterial.class.getSimpleName().equals(mat)) {
+			material = new DeVreeMicropolarMaterial();
+		}
 		if (LemaitreChabocheMaterial.class.getSimpleName().equals(mat)) {
 			material = new LemaitreChabocheMaterial();
 		}
@@ -670,8 +673,14 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof MazarsLemaitreMaterial) {
 			return MazarsLemaitreMaterial.class.getSimpleName();
 		}
+		if (mat instanceof MazarsLemaitreMicropolarMaterial) {
+			return MazarsLemaitreMicropolarMaterial.class.getSimpleName();
+		}
 		if (mat instanceof DeVreeMaterial) {
 			return DeVreeMaterial.class.getSimpleName();
+		}
+		if (mat instanceof DeVreeMicropolarMaterial) {
+			return DeVreeMicropolarMaterial.class.getSimpleName();
 		}
 		if (mat instanceof LemaitreChabocheMaterial) {
 			return LemaitreChabocheMaterial.class.getSimpleName();
@@ -828,7 +837,13 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof MazarsLemaitreMaterial) {
 			return true;
 		}
+		if (mat instanceof MazarsLemaitreMicropolarMaterial) {
+			return true;
+		}
 		if (mat instanceof DeVreeMaterial) {
+			return true;
+		}
+		if (mat instanceof DeVreeMicropolarMaterial) {
 			return true;
 		}
 		if (mat instanceof LemaitreChabocheMaterial) {

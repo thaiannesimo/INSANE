@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitre
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMaterialPointLemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
@@ -425,6 +426,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree");
 			SLFICMDeVree filter = new SLFICMDeVree();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_DeVree");
+			SLFICMMicropolarDeVree filter = new SLFICMMicropolarDeVree();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {

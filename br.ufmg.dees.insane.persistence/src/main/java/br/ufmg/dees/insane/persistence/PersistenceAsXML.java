@@ -143,6 +143,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -3163,6 +3164,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((DeVreeMaterial) mat).setDamageLaw(dl);
+						}
+						// Read "<DeVreeMicropolarDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeMicropolarDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((DeVreeMicropolarMaterial) mat).setDamageLaw(dl);
 						}
 						// Read "<LemaitreChabocheDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheDamageLaw"));

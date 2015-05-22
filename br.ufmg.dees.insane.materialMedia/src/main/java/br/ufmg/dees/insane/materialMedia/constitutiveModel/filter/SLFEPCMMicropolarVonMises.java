@@ -39,7 +39,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing a unified Von Mises elasto-plastic constitutive model
- * for a micro-morphic continuum.
+ * for a micro-polar continuum. 
+ * This filter works only for polar plane-stress and polar plane-strain analysis models.
  * @author Lapo Gori
  * @since january 2015
  *
@@ -108,8 +109,14 @@ public class SLFEPCMMicropolarVonMises extends
 		Tensor aux1 = sigD.add2(sigD.transpose()).scale2(3.0 / (4.0 * Math.sqrt(3.0 * j2)));
 		
 		// aux2 = df / dmu
-		double lf = mat.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
-		Tensor aux2 = muD.scale2(3.0 / (2.0 * lf * lf * Math.sqrt(3.0 * j2)));
+		/*
+		 * The tensor aux2 has been corrected since the term Lf is already
+		 * presents in the scaled couple-stress tensor
+		 * 
+		double lf = mat.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING); !!!
+		Tensor aux2 = muD.scale2(3.0 / (2.0 * lf * lf * Math.sqrt(3.0 * j2)));  !!!
+		*/
+		Tensor aux2 = muD.scale2(3.0 / (2.0 * Math.sqrt(3.0 * j2)));
 		
 		Tensor t = new Tensor(2, 6);
 		IMatrix tMat = new IMatrix(6, 6);
@@ -169,11 +176,18 @@ public class SLFEPCMMicropolarVonMises extends
 		// 1/4 sigD * sigDT
 		Tensor s2 = sigD.cont(sigD.transpose()).scale2(0.25);
 		
-		// 1/2 muD * muD / Lf²
-		double lf = mat.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
-		Tensor s3 = muD.cont(muD).scale2(1.0 / (2.0 * lf * lf));
+		// 1/2 muD * muD / (Lf²)
+		/*
+		 * The tensor s3 representing the contribute to the J2 of the 
+		 * couple-stress tensor has been corrected, since the term Lf 
+		 * is already contained in the couple-stress tensor
+		 *  
+		double lf = mat.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING); !!!
+		Tensor s3 = muD.cont(muD).scale2(1.0 / (2.0 * lf * lf));                !!!
+		*/
+		Tensor s3 = muD.cont(muD).scale2(0.5);
 		
-		// 1/4 sigD * sigD + 1/4 sigD * sigDT + 1/2 muD * muD / Lf²
+		// 1/4 sigD * sigD + 1/4 sigD * sigDT + 1/2 muD * muD / (Lf²)
 		Tensor j2 = s1.add2(s2).add2(s3);
 		
 		return j2.getValue(1, 1);
@@ -358,27 +372,42 @@ public class SLFEPCMMicropolarVonMises extends
 		Tensor s1 = aux1.add2(aux2.scale2(-1.0 / (4.0 * j2))).scale2(3.0 / (4.0 * Math.sqrt(3.0 * j2)));
 		
 		/*
-		 * d2f/d2mu: 3/2 1/(Lf² sqrt(3 J2)) [ aux3 + (-1/(2 Lf² J2) aux4)
+		 * d2f/d2mu: 3/2 1/([Lf²] sqrt(3 J2)) [ aux3 + (-1/(2 [Lf²] J2) aux4)
 		 * aux3 = I(ijkl) - (1/3) * 1(ij) TENS 1(kl)
 		 * aux4 = muD TENS muD
 		 */
+		/*
+		 * The tensor s2 has been corrected since the terms Lf are already considered
+		 * in the couple-stress and micro-curvature tensors
+		 */
 		Tensor aux3 = Tensor.fourthOrdId(3).add2(Tensor.secondOrdId(3).tensProd(Tensor.secondOrdId(3)).scale2(-1.0 / 3.0));
 		Tensor aux4 = muD.tensProd(muD);
-		Tensor s2 = aux3.add2(aux4.scale2(-1.0 / (2.0 * lf * lf * j2))).scale2(3.0 / (2.0 * lf * lf * Math.sqrt(3.0 * j2)));
+		//Tensor s2 = aux3.add2(aux4.scale2(-1.0 / (2.0 * lf * lf * j2))).scale2(3.0 / (2.0 * lf * lf * Math.sqrt(3.0 * j2)));!!!
+		Tensor s2 = aux3.add2(aux4.scale2(-1.0 / (2.0 * j2))).scale2(3.0 / (2.0 * Math.sqrt(3.0 * j2)));
 		
 		/*
 		 * d2f/dsdmu: -9 / (8 lf^2 sqrt((3 Js)^3)) aux5
 		 * aux5 = (sigD + sigDT) TENS muD
 		 */
+		/*
+		 * The tensor s3 has been corrected since the terms Lf are already considered
+		 * in the couple-stress and micro-curvature tensors
+		 */
 		Tensor aux5 = (sigD.add2(sigD.transpose())).tensProd(muD);
-		Tensor s3 = aux5.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 * j2, 3))));
+		//Tensor s3 = aux5.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 * j2, 3)))); !!!
+		Tensor s3 = aux5.scale2(-9.0 / (8.0 * Math.sqrt(Math.pow(3.0 * j2, 3))));
 		
 		/*
 		 * d2f/dmuds: -9 / (8 lf^2 sqrt((3 Js)^3)) aux6
 		 * aux6 = muD TENS (sigD + sigDT)
 		 */
+		/*
+		 * The tensor s4 has been corrected since the terms Lf are already considered
+		 * in the couple-stress and micro-curvature tensors
+		 */
 		Tensor aux6 = muD.tensProd(sigD.add2(sigD.transpose()));
-		Tensor s4 = aux6.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 * j2, 3))));
+		//Tensor s4 = aux6.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 * j2, 3)))); !!!
+		Tensor s4 = aux6.scale2(-9.0 / (8.0 * Math.sqrt(Math.pow(3.0 * j2, 3))));
 		
 		Tensor d2fds2 = new Tensor(4, 6);
 		

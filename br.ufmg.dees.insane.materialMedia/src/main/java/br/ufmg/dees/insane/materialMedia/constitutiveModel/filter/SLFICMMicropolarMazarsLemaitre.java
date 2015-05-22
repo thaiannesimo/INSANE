@@ -65,7 +65,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.cont(strainTensor));
+		Tensor m = new Tensor(elasticTensor.cont(strainTensor)); //ijklDOTkl
 		m.scale(-1.0);
 		return m;
 	}
