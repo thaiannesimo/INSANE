@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postp.controller;
 
 import java.awt.Point;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -79,6 +80,17 @@ public class CrackPathComposer implements Composable {
 			if (solidsList.get(i).getValues().containsKey("ElementCrackPropagation")) {
 				cracks.add(new Edge(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(0), ((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).size() - 1)));
 			}
+		}
+		if (model.getValues().containsKey("DiscontinuitiesList")) {
+			ArrayList<String> keys = new ArrayList<String>();
+			keys.addAll(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).keySet());
+			Vertex firstPoint;
+			Vertex lastPoint;			
+			for (int i = 0; i < keys.size(); i++) {
+				firstPoint = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).get(0);
+				lastPoint = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).get(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).size() - 1);			
+				cracks.add(new Edge(firstPoint, lastPoint));
+			}			
 		}
 		this.crackPathVisualizable = view.getViewStateJOGL().getCrackPathVisualizable();
 	}
