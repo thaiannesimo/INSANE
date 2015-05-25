@@ -1052,6 +1052,12 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(PlaneStressMfree.class.getSimpleName())) {
 			return new PlaneStressMfree();
 		}
+		if (s.equals(HpCloudPlaneStrain.class.getSimpleName())) {
+			return new HpCloudPlaneStrain();
+		}
+		if (s.equals(HpCloudPlaneStress.class.getSimpleName())) {
+			return new HpCloudPlaneStress();
+		}
 		if (s.equals(PlaneStressMicroplane.class.getSimpleName())) {
 			return new PlaneStressMicroplane();
 		}
@@ -1084,6 +1090,9 @@ public abstract class AnalysisModel implements Serializable {
 		}
 		if (s.equals(SolidMfree.class.getSimpleName())) {
 			return new SolidMfree();
+		}
+		if (s.equals(HpCloudSolid.class.getSimpleName())) {
+			return new HpCloudSolid();
 		}
 		if (s.equals(SpaceFrame.class.getSimpleName())) {
 			return new SpaceFrame();

@@ -32,7 +32,9 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.TreeSet;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
@@ -1270,6 +1272,22 @@ public class MlsShape2D extends MfreeShape {
 		dphiT.transpose(dphi);
 
 		return dphiT;
+	}
+
+	@Override
+	public IMatrix getShapeFunction(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getShapeFunctionOnly(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

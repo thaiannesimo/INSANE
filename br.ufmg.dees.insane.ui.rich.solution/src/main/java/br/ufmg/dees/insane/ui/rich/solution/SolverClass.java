@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
@@ -48,6 +49,7 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -93,12 +95,14 @@ public class SolverClass implements Runnable {
 				a = new NonLocalFemAssembler();
 			} else if (p.getModel() instanceof GFemModel) {
 				a = new GFemAssembler();
+			} else if (p.getModel() instanceof HpCloudModel) {
+				a = new HpCloudAssembler();
 			} else if (p.getModel() instanceof MfreeModel) {
 				if (p.getSolution().getSolverType() == 9) {
 					a = new MfreeAssemblerSkyline();
 				} else {
 					a = new MfreeAssembler();
-				}
+				}	
 			} else if (p.getModel() instanceof BemModel) {
 				if (p.getSolution() instanceof BemSteadyState) {
 					a = new BemExplicit();

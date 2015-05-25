@@ -27,9 +27,12 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -277,6 +280,66 @@ public class TrigonometricEnrichment extends EnrichmentType {
 	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
 			IVector naturalCoordsInGlobalCoords, ElementNode currentNode,
 			Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode currentMfreeNode, Element element,
+			ParametricElement parametricElement, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
+			ParametricElement parametricElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
+			ParametricElement parametricElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
+			IVector coordsOfxq, MfreeNode mfreeNode, Element element,
+			ParametricElement parametricElement) {
 		// TODO Auto-generated method stub
 		return null;
 	}	

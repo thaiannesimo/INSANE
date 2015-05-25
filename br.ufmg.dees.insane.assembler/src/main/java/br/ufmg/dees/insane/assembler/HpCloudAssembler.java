@@ -746,7 +746,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			phi.transpose();
 			xuDofPhi.mul(xuDOF, phi);
 			displMatrix.mul(xuDofPhi, identity);			
-			displMatrix.setPrincipalDiagonal();			
+			//displMatrix.setPrincipalDiagonal();			
 			d.mul(displMatrix, unitary);									
 			//d.mul(xuDOF, phi);
 

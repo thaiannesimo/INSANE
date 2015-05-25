@@ -86,7 +86,10 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	public String getBoundaryElementType(String modelLabel) {
 		String elementRestType = "";
 		
-		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+		if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+			elementRestType = "ParametricElement.HpBarCell";
+			
+		}	else if (modelLabel.equalsIgnoreCase("MfreeModel")) {
 			elementRestType = "ParametricElement.BarCell";
 		}
 		
@@ -96,8 +99,23 @@ public class ElementLineValue extends ElementValue implements java.io.Serializab
 	@Override
 	public String getBoundaryElementAnalysisModelLabel(String modelLabel, int dominion) {
 		String elementRestAnalysisModelLabel = "";
-
-		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
+			
+		if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+			switch (dominion) {
+			case 1:	
+				elementRestAnalysisModelLabel = "Line_1D";
+				break;
+			case 2:
+				elementRestAnalysisModelLabel = "Line_2D";
+				break;
+			case 3:
+				elementRestAnalysisModelLabel = "Line_3D";
+				break;
+			default:
+				break;
+			}
+								
+	} else if (modelLabel.equalsIgnoreCase("MfreeModel")) {
 			switch (dominion) {
 			case 1:	
 				elementRestAnalysisModelLabel = "Line_1D";

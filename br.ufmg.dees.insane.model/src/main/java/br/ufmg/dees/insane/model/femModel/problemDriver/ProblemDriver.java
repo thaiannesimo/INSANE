@@ -34,6 +34,8 @@ import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
+import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametric;
+import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametricSCNI;
 import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -326,6 +328,9 @@ public abstract class ProblemDriver implements Serializable {
 	public static ProblemDriver createInstance(String s) {
 		if (s.equals("MfreeParametricSCNI")) {
 			return new MfreeParametricSCNI();
+		}		
+		if (s.equals("HpCloudParametricSCNI")) {
+			return new HpCloudParametricSCNI();
 		}
 		if (s.equals("FluidFlow")) {
 			return new FluidFlow();
@@ -393,6 +398,9 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("MfreeParametric")) {
 			return new MfreeParametric();
+		}
+		if (s.equals("HpCloudParametric")) {
+			return new HpCloudParametric();
 		}
 		if (s.equals("MfreePhysicallyNonLinear")) {
 			return new MfreePhysicallyNonLinear();

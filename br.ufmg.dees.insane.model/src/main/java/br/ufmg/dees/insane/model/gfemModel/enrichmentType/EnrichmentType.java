@@ -27,8 +27,11 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
@@ -143,8 +146,6 @@ public abstract class EnrichmentType {
 			return new PolynomialEnrichment();
 		} else if (s.equals("TrigonometricEnrichment")) {
 			return new TrigonometricEnrichment();
-		} else if (s.equals("DiscontinuousEnrichment")) {
-			return new DiscontinuousEnrichment();
 		}
 		return null;
 	}
@@ -177,7 +178,62 @@ public abstract class EnrichmentType {
 	 * @return ZDerivedEnrichmentMultipliers
 	 */
 	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement);
+		
 	
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods	 
+	 * @return EnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods	 
+	 * @return XDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods	 
+	 * @return YDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods	 
+	 * @return YDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode);
+
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param currentMfreeNode mfreeNode for Meshless Methods
+	 * @param parametricElement a parametric element for meshless method	 
+	 * @return EnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods
+	 * @param parametricElement a parametric element for meshless method	 
+	 * @return XDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods
+	 * @param parametricElement a parametric element for meshless method	 
+	 * @return YDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+	/**
+	 * @param coordsOfxq coordinates of IPoint3D
+	 * @param mfreeNode mfreeNode for Meshless Methods
+	 * @param parametricElement a parametric element for meshless method	 
+	 * @return ZDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement);
+			
 	/**
 	 * Returns a list with all instanciable enrichments.
 	 * 
@@ -189,7 +245,6 @@ public abstract class EnrichmentType {
 		instanciables.add("GlobalLocalEnrichment");
 		instanciables.add("PolynomialEnrichment");
 		instanciables.add("TrigonometricEnrichment");
-		// instanciables.add("DiscontinuousEnrichment");
 		return instanciables;
 	}
 	
@@ -212,9 +267,6 @@ public abstract class EnrichmentType {
 		}
 		if (enr instanceof TrigonometricEnrichment) {
 			return TrigonometricEnrichment.class.getSimpleName();
-		}
-		if (enr instanceof DiscontinuousEnrichment) {
-			return DiscontinuousEnrichment.class.getSimpleName();
 		}
 		return null;
 	}

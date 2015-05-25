@@ -30,7 +30,9 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Map;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange3d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Poly3d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
@@ -450,6 +452,22 @@ public class MlsShape3DShifted extends MfreeShape {
 	@Override
 	public IVector getShapeFunctionOnly(IPoint3d xq,
 			ArrayList<MfreeNode> nodes, Element couplingElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getShapeFunction(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getShapeFunctionOnly(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
 		// TODO Auto-generated method stub
 		return null;
 	}		

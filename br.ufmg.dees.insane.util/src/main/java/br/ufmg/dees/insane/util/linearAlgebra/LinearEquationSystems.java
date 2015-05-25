@@ -723,6 +723,7 @@ public class LinearEquationSystems implements Serializable {
 			ei  = croutSolver(ke, ri, lu, permutation);
 			ui.add(ei);
 			var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
+			System.out.println(" Babuska= " + Math.abs(var));
 		}
 		x = (IVector) tij.vecDotVec(ui);
 		return x;

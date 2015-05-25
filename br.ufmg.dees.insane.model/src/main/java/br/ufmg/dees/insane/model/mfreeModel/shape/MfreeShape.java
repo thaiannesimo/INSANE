@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -145,5 +147,49 @@ public abstract class MfreeShape {
 	//	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
 	//	 */
 	//	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
+
+	
+	/** 
+	 * Sets the PU shape (for Hp Cloud model).
+	 * @param oldShape The PU shape to be set.
+	 */
+	public void setOriginalShape(MfreeShape oldShape) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	/** 
+	 * Returns the OriginalShape (PU shape from original MFree Shape).
+	 * @return The OriginalShape (PU shape from original MFree Shape).
+	 */
+	public MfreeShape getOriginalShape() {
+		return null;
+	}
+	/** 
+	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq. Storage is like this:
+	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
+	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	 * @param nodesOfInfluenceDomain A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	 * @param elem A coupling finite element.
+	 * @param parametric a parametric element
+	 * @param analysisModel a type for analysis model: plane stress or plane strain
+	 * @return The IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq.
+	 */
+	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem, ParametricElement parametric, AnalysisModel analysisModel);
+	/** 
+	 * Returns the IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq. Storage is like this:
+	 * 1st row: shape function, 2nd row: d()/dx, 3rd row: d()/dy, 4th row: d()/dz
+	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	 * @param nodesOfInfluenceDomain A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	 * @param elem A coupling finite element.
+	 * @param parametric a parametric element
+	 * @param analysisModel a type for analysis model: plane stress or plane strain
+	 * @return The IMatrix containing the values of shape function and their first derivatives
+	 * evaluated at xq.
+	 */
+	public abstract IMatrix getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem, ParametricElement parametric, AnalysisModel analysisModel);
 
 }

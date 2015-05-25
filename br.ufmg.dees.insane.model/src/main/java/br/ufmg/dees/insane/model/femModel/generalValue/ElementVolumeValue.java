@@ -93,8 +93,9 @@ public class ElementVolumeValue extends ElementValue implements java.io.Serializ
 		
 		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
 			elementRestType = "ParametricElement.HexahedralCell";
+		} else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+			elementRestType = "ParametricElement.HpCloudHexahedralCell";
 		}
-		
 		return elementRestType;
 	}
 
@@ -104,6 +105,8 @@ public class ElementVolumeValue extends ElementValue implements java.io.Serializ
 		
 		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
 			elementRestAnalysisModelLabel = "SolidMfree";
+		} else if (modelLabel.equalsIgnoreCase("MHpCloudModel")) {
+			elementRestAnalysisModelLabel = "HpCloudSolid";
 		}
 		
 		return elementRestAnalysisModelLabel;

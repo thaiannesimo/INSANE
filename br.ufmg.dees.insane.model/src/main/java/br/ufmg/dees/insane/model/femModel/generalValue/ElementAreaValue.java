@@ -105,6 +105,8 @@ public class ElementAreaValue extends ElementValue implements java.io.Serializab
 		
 		if (modelLabel.equalsIgnoreCase("MfreeModel")) {
 			elementRestType = "ParametricElement.QuadrilateralCell";
+		} else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+			elementRestType = "ParametricElement.HpQuadrilateralCell";
 		}
 		
 		return elementRestType;
@@ -118,6 +120,14 @@ public class ElementAreaValue extends ElementValue implements java.io.Serializab
 			switch (dominion) {
 			case 2:
 				elementRestAnalysisModelLabel = "PlaneStressMfree";
+				break;
+			default:
+				break;
+			}
+		} else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
+			switch (dominion) {
+			case 2:
+				elementRestAnalysisModelLabel = "HpCloudPlaneStress";
 				break;
 			default:
 				break;

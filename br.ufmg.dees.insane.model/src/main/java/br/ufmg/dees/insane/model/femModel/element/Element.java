@@ -46,6 +46,11 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudHexahedralCell;
+import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudNodalIntegrationCell;
+import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpBarCell;
+import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpQuadrilateralCell;
+import br.ufmg.dees.insane.model.hpCloudModel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
@@ -69,7 +74,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/** The label of this Element. */
 	private String label;
-	
+
 	/** The label of this Element. */
 	private String info;
 
@@ -90,6 +95,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/** The Problem drive of this Element. */
 	private ProblemDriver problemDriver;
+	
+//	/** The parametric element for meshless method this Element. */
+//	private ParametricElement parametricElement;
 
 	/** The Degeneration list of this Element. */
 	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
@@ -506,7 +514,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the number of degress of freedom of this Element.
+	 * Return the number of degrees of freedom of this Element.
 	 * 
 	 * @return The number of degrees of freedom.
 	 */
@@ -1287,6 +1295,17 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			// important to construct
 			// the shapeFuction)
 			this.shape = newShape; // now the shape is enriched too
+		}	else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")) {
+			// changing	simple shape to enriched shape
+			MfreeShape oldShape = this.getMfreeShape(); // store the old shape
+			MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the
+			// shape is enriched)
+			newShape.setOriginalShape(oldShape); // store the old shape into the
+			// enrichedShape (will be
+			// important to construct
+			// the shapeFuction)
+			this.mfShape = newShape; // now the shape is enriched too
+
 		}
 	}
 
@@ -1315,6 +1334,20 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		// TODO Auto-generated method stub
 		return null;
 	}
+//	/**
+//	 * Gets the parametric element for meshless method element. * @return parametric element
+//	 */
+//	public ParametricElement getParametricElement() {
+//		return (this.parametricElement);
+//	}
+//	/**
+//	 * Sets the parametric element for meshless method.
+//	 * 
+//	 * @param parametricElement parametric element for meshless method
+//	 */
+//	public void setParametricElement(ParametricElement parametricElement) {
+//		this.parametricElement = parametricElement;
+//	}
 
 	/**
 	 * Checks if an given analysisModel is combinable with this element.
@@ -1383,6 +1416,13 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.QuadrilateralCell")) {
 			return new QuadrilateralCell();
 		}
+		if (s.equals("ParametricElement.HpQuadrilateralCell")) {
+			return new HpQuadrilateralCell();
+		}
+		if (s.equals("ParametricElement.HpBarCell")) {
+			return new HpBarCell();
+		}
+
 		if (s.equals("ParametricElement.BarCell")) {
 			return new BarCell();
 		}
@@ -1397,6 +1437,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		}
 		if (s.equals("ParametricElement.HexahedralCell")) {
 			return new HexahedralCell();
+		}
+		if (s.equals("ParametricElement.HpCloudHexahedralCell")) {
+			return new HpCloudHexahedralCell();
 		}
 		if (s.equals("ParametricElement.Tetrahedral")) {
 			return new Tetrahedral();
@@ -1439,7 +1482,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.NodalIntegrationCell")) {
 			return new NodalIntegrationCell();
 		}
-		
+		if (s.equals("ParametricElement.HpCloudNodalIntegrationCell")) {
+			return new HpCloudNodalIntegrationCell();
+		}
+
 		return null;
 	}
 

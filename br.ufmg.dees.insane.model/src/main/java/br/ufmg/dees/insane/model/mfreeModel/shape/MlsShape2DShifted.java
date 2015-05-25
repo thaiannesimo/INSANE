@@ -30,7 +30,9 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Map;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreSerendipity2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreTensorial2d;
@@ -454,5 +456,21 @@ public class MlsShape2DShifted extends MfreeShape {
 		IVector phi = new IVector(aux.getNumCol());
 		aux.getRow(0, phi);
 		return phi;
+	}
+
+	@Override
+	public IMatrix getShapeFunction(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getShapeFunctionOnly(IPoint3d xq,
+			ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem,
+			ParametricElement parametric, AnalysisModel analysisModel) {
+		// TODO Auto-generated method stub
+		return null;
 	}		
 }

@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -124,7 +125,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(assembler.getEp());		
 			sel.addToBVector(this.getCupXp());
 
-			if (this.assembler.getModel() instanceof MfreeModel) {
+			if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
 				if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
 					IVector f = null;
 					if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
@@ -180,35 +181,36 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //			// end debug
 
 			// Choice of the solver:
-			if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+						if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
+							sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 2) { // Babuska Method with Crout
-				sel.babuskaSolverWithCrout(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 2) { // Babuska Method with Crout
+							sel.babuskaSolverWithCrout(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
-				sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
+							sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
-				sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+							sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 5) { // Cholesky Method
-				sel.choleskySolver(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 5) { // Cholesky Method
+							sel.choleskySolver(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 6) { // Crout Method
-				sel.croutSolver(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 6) { // Crout Method
+							sel.croutSolver(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
-				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+						} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
+							sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (this.getSolverType() == 9) { // LDL^T Skyline
-				//sel.croutSolver(cuu, sel.getBVector());
-				sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
-				
-			} else {
-				sel.croutSolver(cuu, sel.getBVector());
-			}
+						} else if (this.getSolverType() == 9) { // LDL^T Skyline
+							//sel.croutSolver(cuu, sel.getBVector());
+							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							
+						} else {
+							sel.croutSolver(cuu, sel.getBVector());
+						}
 
+			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
 
 			sel.setAMatrix(assembler.getCpu());
@@ -224,11 +226,24 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.update();
 
 			if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-				IVector desl = assembler.getX();
+				IVector desl = null;
+				IVector desl1 = null;
+				if (this.assembler.getModel() instanceof HpCloudModel) {
+					desl = xuEn;
+					System.out.println("Displacement parameter = [" + xuEn + "]");
+					desl1 = assembler.getX();
+					System.out.println("Displacement = [" + desl1 + "]");
+				} else {
+					desl = assembler.getX();
+					System.out.println("Displacement = [" + desl + "]");
+				}
 				IVector forc = assembler.getE();
+				System.out.println("Force = [" + forc + "]");
 				forc.add(assembler.getN());
 				double strainEnergy = (desl.dot(forc)) / 2;
+				int nGL = forc.getSize();
 				System.out.println(" Strain Energy = " + strainEnergy);
+				System.out.println("Degrees of freedom = " + nGL);
 			}
 
 		} else {
