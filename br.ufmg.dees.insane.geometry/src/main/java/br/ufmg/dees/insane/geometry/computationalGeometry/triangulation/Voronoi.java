@@ -51,7 +51,7 @@ public class Voronoi extends Delaunay {
 	private List<Edge> edges = new ArrayList<Edge>();
 	private List<Vertex> outerVertices = new ArrayList<Vertex>();
 	private HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-	private double tolerance = 0.000000001;
+	private double tolerance = 0.0000001;
 
 	/**
 	 * The constructor of this class.
