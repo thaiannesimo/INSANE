@@ -128,7 +128,7 @@ public class CavendishMeshConstructor implements Runnable {
 
 		double tStart = new Date().getTime();		
 		
-		Boundary boundary = new Boundary(initial, originalDataStructure);
+		Boundary boundary = new Boundary(originalDataStructure);
 		boundary.divideBoundary(elementSize);
 
 		double tEnd = new Date().getTime();
