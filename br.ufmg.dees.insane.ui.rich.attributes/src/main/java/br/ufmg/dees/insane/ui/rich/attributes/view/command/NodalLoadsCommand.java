@@ -57,8 +57,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	public void execute() {
-		
+	public void execute() {		
 		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		
 		ArrayList<Vertex> selected = new ArrayList<Vertex>();
@@ -68,11 +67,13 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		verticesList.addAll(controller.getModel().getVerticesList());
 	
 		if (!selected.isEmpty()) {
-			new LoadingNodesDialog(intFrame, selected);
-			
+			new LoadingNodesDialog(intFrame, selected);			
 		} else {
-			new LoadingNodesDialog(intFrame, verticesList);
+			controller.getSelectedVerticesList().addAll(verticesList);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			
+			new LoadingNodesDialog(intFrame, verticesList);		
 		}
 		
 		controller.deSelectAll();

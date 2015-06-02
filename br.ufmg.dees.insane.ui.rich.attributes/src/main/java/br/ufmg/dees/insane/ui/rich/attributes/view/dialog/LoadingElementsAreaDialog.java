@@ -47,6 +47,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
@@ -69,7 +70,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set area load.
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
 public class LoadingElementsAreaDialog extends JDialog implements ActionListener, ChangeListener {
@@ -124,7 +125,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 		this.setDimensionComponent(this, new Dimension(w, 455));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(false);
+		this.setModal(true);
 		this.validate();
 		this.setVisible(true);
 	}
@@ -347,24 +348,42 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnClose) {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 		} else if (e.getSource() == btnNewLoading) {
-			btnNewAreaLoad.setEnabled(true);
 			JComboBox[] a = new JComboBox[1];
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
+			if (loadings.getItemCount() != 0) {
+				btnNewAreaLoad.setEnabled(true);				
+			}			
 		} else if (e.getSource() == btnNewAreaLoad) {
+			int verify = areaLoads.getItemCount();
 			Command cmd = new CreateNewAreaLoadCommand(intFrame, this);
 			cmd.execute();
-			btnModify.setEnabled(true);
-			areaLoads.setEnabled(false);
-			loadings.setEnabled(false);
+			if (areaLoads.getItemCount() != 0) {
+				btnModify.setEnabled(true);				
+			}
+			if (areaLoads.getItemCount() != verify) {
+				tableLoads.setEnabled(true);
+				loadings.setEnabled(false);
+				areaLoads.setEnabled(false);
+				btnModify.setEnabled(false);
+				btnClose.setEnabled(false);
+				btnAccept.setEnabled(true);
+				btnNewLoading.setEnabled(false);
+				btnNewAreaLoad.setEnabled(false);				
+			}		
 		} else if (e.getSource() == loadings) {
 			updateAreaLoadsID();
 			updateAreaLoads();
+			
+			//Habilita o botao modify se existir algum carregamento selecionado.
+			if (loadings.getSelectedItem() != null && areaLoads.getSelectedItem() != null) {
+				btnModify.setEnabled(true);
+			} else {
+				btnModify.setEnabled(false);
+			}
 		} else if (e.getSource() == areaLoads) {
 			updateValues();
 		} else if (e.getSource() == btnModify) {
@@ -377,53 +396,55 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 			btnNewLoading.setEnabled(false);
 			btnNewAreaLoad.setEnabled(false);
 		} else if (e.getSource() == btnAccept) {
-			tableLoads.setEnabled(false);
-			loadings.setEnabled(true);
-			areaLoads.setEnabled(true);
-			btnModify.setEnabled(true);
-			btnClose.setEnabled(true);
-			btnAccept.setEnabled(false);
-			btnNewLoading.setEnabled(true);
-			btnNewAreaLoad.setEnabled(true);
+			try {
+				for (int i = 0; i < faceList.size(); i++) {
+					ArrayList<PointLoad> list = new ArrayList<PointLoad>();				
+					
+					DoublePointValues values = new DoublePointValues();
 
+					for (int j = 0; j < leftList.size(); j++) {
+						values.addPointValue((Double) tableLoads.getComponentValue(j));
+						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+					}				
+					
+					for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
+						PointLoad pointLoad = new PointLoad();
+						pointLoad.setLoad(values);					
+						pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());					
+						list.add(pointLoad);
+					}
+					
+					DomainAreaLoad pl = new DomainAreaLoad((String) areaLoads.getSelectedItem());
+					pl.setList(list);
+					pl.setId((String) areaLoads.getSelectedItem());
 
-			for (int i = 0; i < faceList.size(); i++) {
-				ArrayList<PointLoad> list = new ArrayList<PointLoad>();				
-				
-				DoublePointValues values = new DoublePointValues();
-
-				for (int j = 0; j < leftList.size(); j++) {
-					values.addPointValue((Double) tableLoads.getComponentValue(j));
-					((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
-				}				
-				
-				for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-					PointLoad pointLoad = new PointLoad();
-					pointLoad.setLoad(values);					
-					pointLoad.setCoord(faceList.get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex().getCoords());					
-					list.add(pointLoad);
-				}
-				
-				DomainAreaLoad pl = new DomainAreaLoad((String) areaLoads.getSelectedItem());
-				pl.setList(list);
-				pl.setId((String) areaLoads.getSelectedItem());
-
-				try {
-					this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem()).setList(list);
-				} catch (NullPointerException n) {
 					try {
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(faceList.get(i).getId()).add(pl);
-					} catch (Exception f) {
-						ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-						loads.add(pl);
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(faceList.get(i).getId(), loads);
+						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(faceList.get(i).getId(), (String) areaLoads.getSelectedItem()).setList(list);
+					} catch (NullPointerException n) {
+						try {
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(faceList.get(i).getId()).add(pl);
+						} catch (Exception f) {
+							ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+							loads.add(pl);
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(faceList.get(i).getId(), loads);
+						}
 					}
 				}
+				
+				tableLoads.setEnabled(false);
+				loadings.setEnabled(true);
+				areaLoads.setEnabled(true);
+				btnModify.setEnabled(true);
+				btnClose.setEnabled(true);
+				btnAccept.setEnabled(false);
+				btnNewLoading.setEnabled(true);
+				btnNewAreaLoad.setEnabled(true);
+				
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			} catch (NumberFormatException exc) {
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
-			
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			this.intFrame.getView().getControllerJOGL().deSelectAll();
 		}
 	}
 
@@ -552,4 +573,46 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 	public void stateChanged(ChangeEvent e) {
 	}
 
+	/**
+	 * @return the allAreaLoadID
+	 */
+	public ArrayList<String> getAllAreaLoadID() {
+		ArrayList<String> allAreaLoadsID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				if (values.get(j) instanceof DomainAreaLoad) {
+					allAreaLoadsID.add(values.get(j).getId());
+				}
+			}			
+		}
+
+		return allAreaLoadsID;
+	}
+
+	/**
+	 * @return the allLoadID
+	 */
+	public ArrayList<String> getAllLoadID() {
+		ArrayList<String> allLoadID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				allLoadID.add(values.get(j).getId());
+			}			
+		}
+
+		return allLoadID;
+	}
+	
 }

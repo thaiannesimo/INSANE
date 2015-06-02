@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set nodal load.
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
 public class LoadingNodesDialog extends JDialog implements ActionListener, ChangeListener {
@@ -111,7 +111,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 		this.setDimensionComponent(this, new Dimension(w, 420));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(false);
+		this.setModal(true);
 		this.validate();
 		this.setVisible(true);
 	}
@@ -128,6 +128,13 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 		container.add(getPanelModify());
 		container.add(getAnalysisPanel());
 		container.add(getPanelButtons());
+			
+		//Habilita o botao modify se existir algum carregamento selecionado.
+		if (loadings.getSelectedItem() != null) {
+			btnModify.setEnabled(true);
+		} else {
+			btnModify.setEnabled(false);
+		}		
 	}
 
 	/**
@@ -308,24 +315,16 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnClose) {
-
-			try {
-
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-
-				this.dispose();
-
-			} catch (NumberFormatException exc) {
-				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLNWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-			}
+			this.dispose();
 
 		} else if (e.getSource() == btnNewLoading) {
 			JComboBox[] a = new JComboBox[1];
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
-			btnModify.setEnabled(true);
+			if (loadings.getItemCount() != 0) {
+				btnModify.setEnabled(true);
+			}
 
 		} else if (e.getSource() == btnModify) {
 			tableLoads.setEnabled(true);
@@ -336,31 +335,37 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 			btnNewLoading.setEnabled(false);
 
 		} else if (e.getSource() == btnAccept) {
-
-			tableLoads.setEnabled(false);
-			loadings.setEnabled(true);
-			btnModify.setEnabled(true);
-			btnClose.setEnabled(true);
-			btnAccept.setEnabled(false);
-			btnNewLoading.setEnabled(true);
-
-			for (int i = 0; i < vertexList.size(); i++) {
-
-				DoublePointValues values = new DoublePointValues();
-				for (int k = 0; k < leftList.size(); k++) {
-					values.addPointValue((Double) tableLoads.getComponentValue(k));
-					((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
+			try {
+				for (int i = 0; i < vertexList.size(); i++) {
+					DoublePointValues values = new DoublePointValues();
+					for (int k = 0; k < leftList.size(); k++) {
+						values.addPointValue((Double) tableLoads.getComponentValue(k));
+						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
+					}
+					this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
 				}
-				this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
-
-				for (int k = 0; k < leftList.size(); k++) {
-					vertexList.get(i).setValue("Force-" + leftList.get(k), values.getDoublePointValue(k));
-				}
+				
+				tableLoads.setEnabled(false);
+				loadings.setEnabled(true);
+				btnModify.setEnabled(true);
+				btnClose.setEnabled(true);
+				btnAccept.setEnabled(false);
+				btnNewLoading.setEnabled(true);
+				
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			} catch (NumberFormatException exc) {
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
-
 		} else if (e.getSource() == loadings) {
 			updateValues();
-			btnModify.setEnabled(true);
+			
+			//Habilita o botao modify se existir algum carregamento selecionado.
+			if (loadings.getSelectedItem() != null) {
+				btnModify.setEnabled(true);
+			} else {
+				btnModify.setEnabled(false);
+			}
 		}
 		this.intFrame.getView().getDrawingAreaJOGL().recompose();
 	}

@@ -71,7 +71,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set nodal load.
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
 public class LoadingElementsDistributedDialog extends JDialog implements ActionListener, ChangeListener {
@@ -131,7 +131,7 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		this.setDimensionComponent(this, new Dimension(w, 510));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(false);
+		this.setModal(true);
 		this.validate();
 		this.setVisible(true);
 	}
@@ -523,24 +523,49 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnClose) {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 		} else if (e.getSource() == btnNewLoading) {
-			btnNewLineLoad.setEnabled(true);
 			JComboBox[] a = new JComboBox[1];
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
+			if (loadings.getItemCount() != 0) {
+				btnNewLineLoad.setEnabled(true);
+			}		
 		} else if (e.getSource() == btnNewLineLoad) {
+			int verify = lineLoads.getItemCount();
 			Command cmd = new CreateNewLineLoadCommand(intFrame, this);
 			cmd.execute();
-			btnModify.setEnabled(true);
-			lineLoads.setEnabled(false);
-			loadings.setEnabled(false);
+			if (lineLoads.getItemCount() != 0) {
+				btnModify.setEnabled(true);			
+			}
+			if (lineLoads.getItemCount() != verify) {
+				tableLoads.setEnabled(true);
+				loadings.setEnabled(false);
+				lineLoads.setEnabled(false);
+				btnModify.setEnabled(false);
+				btnClose.setEnabled(false);
+				btnAccept.setEnabled(true);
+				btnNewLoading.setEnabled(false);
+				btnNewLineLoad.setEnabled(false);
+				if (edgeList.size() > 1) {
+					fieldDistA.setEnabled(false);
+					fieldDistB.setEnabled(false);				
+				} else {
+					fieldDistA.setEnabled(true);
+					fieldDistB.setEnabled(true);
+				}				
+			}			
 		} else if (e.getSource() == loadings) {
 			this.updateLineLoadsID();
 			this.updateLineLoads();
+			
+			//Habilita o botao modify se existir algum carregamento selecionado.
+			if (loadings.getSelectedItem() != null && lineLoads.getSelectedItem() != null) {
+				btnModify.setEnabled(true);
+			} else {
+				btnModify.setEnabled(false);
+			}
 		} else if (e.getSource() == lineLoads) {
 			this.updateValues();
 		} else if (e.getSource() == btnModify) {
@@ -560,17 +585,6 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 				fieldDistB.setEnabled(true);
 			}
 		} else if (e.getSource() == btnAccept) {
-			tableLoads.setEnabled(false);
-			loadings.setEnabled(true);
-			lineLoads.setEnabled(true);
-			btnModify.setEnabled(true);
-			btnClose.setEnabled(true);
-			btnAccept.setEnabled(false);
-			btnNewLoading.setEnabled(true);
-			btnNewLineLoad.setEnabled(true);
-			fieldDistA.setEnabled(false);
-			fieldDistB.setEnabled(false);
-
 			try {
 				if (edgeList.size() > 1) {
 					for (int i = 0; i < edgeList.size(); i++) {
@@ -612,13 +626,22 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 								loads.add(load);
 								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
 							}
-
 						}
 					}
-
+					
+					tableLoads.setEnabled(false);
+					loadings.setEnabled(true);
+					lineLoads.setEnabled(true);
+					btnModify.setEnabled(true);
+					btnClose.setEnabled(true);
+					btnAccept.setEnabled(false);
+					btnNewLoading.setEnabled(true);
+					btnNewLineLoad.setEnabled(true);
+					fieldDistA.setEnabled(false);
+					fieldDistB.setEnabled(false);
+					
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();	
-					this.intFrame.getView().getControllerJOGL().deSelectAll();
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 				} else {
 					boolean control = false;
 					
@@ -675,19 +698,28 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 								loads.add(load);
 								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(0).getId(), loads);
 							}
-
 						}
-					
+						
+						tableLoads.setEnabled(false);
+						loadings.setEnabled(true);
+						lineLoads.setEnabled(true);
+						btnModify.setEnabled(true);
+						btnClose.setEnabled(true);
+						btnAccept.setEnabled(false);
+						btnNewLoading.setEnabled(true);
+						btnNewLineLoad.setEnabled(true);
+						fieldDistA.setEnabled(false);
+						fieldDistB.setEnabled(false);
+						
 						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-						this.intFrame.getView().getControllerJOGL().deSelectAll();
 					} else {
 						fieldDistA.setText("0.0");
 						fieldDistB.setText("" + length);
 
 						JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 					}					
-				}				
+				}
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
@@ -729,4 +761,47 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 		// TODO Auto-generated method stub
 
 	}
+
+	/**
+	 * @return the allLineLoadsID
+	 */
+	public ArrayList<String> getAllLineLoadsID() {
+		ArrayList<String> allLineLoadsID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				if (values.get(j) instanceof DomainLineLoad) {
+					allLineLoadsID.add(values.get(j).getId());
+				}
+			}			
+		}
+
+		return allLineLoadsID;
+	}
+
+	/**
+	 * @return the allLoadID
+	 */
+	public ArrayList<String> getAllLoadID() {
+		ArrayList<String> allLoadID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				allLoadID.add(values.get(j).getId());
+			}			
+		}
+
+		return allLoadID;
+	}
+	
 }

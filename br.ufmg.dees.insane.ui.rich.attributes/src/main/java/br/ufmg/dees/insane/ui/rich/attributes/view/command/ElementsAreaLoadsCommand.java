@@ -58,8 +58,7 @@ public class ElementsAreaLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	public void execute() {
-		
+	public void execute() {	
 		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		this.selected = controller.getSelectedFacesList();
 	
@@ -69,8 +68,14 @@ public class ElementsAreaLoadsCommand implements Command, Cloneable {
 		if (!selected.isEmpty()) {
 			new LoadingElementsAreaDialog(intFrame, selected);
 		} else {
+			controller.getSelectedFacesList().addAll(facesList);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			
 			new LoadingElementsAreaDialog(intFrame, facesList);
 		}
+		
+		controller.deSelectAll();
 	}
 	
 // ****************************************************************************

@@ -71,7 +71,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * This class represents a dialog to set concentrated load.
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
 public class LoadingElementsConcentratedDialog extends JDialog implements ActionListener, ChangeListener {
@@ -128,7 +128,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 		this.setDimensionComponent(this, new Dimension(w, 515));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
-		this.setModal(false);
+		this.setModal(true);
 		this.validate();
 		this.setVisible(true);
 	}
@@ -400,24 +400,43 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnClose) {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			this.dispose();
 		} else if (e.getSource() == btnNewLoading) {
-			btnNewConcLoad.setEnabled(true);
 			JComboBox[] a = new JComboBox[1];
 			a[0] = loadings;
 			Command cmd = new CreateNewLoadingCommand(intFrame, a);
 			cmd.execute();
+			if (loadings.getItemCount() != 0) {
+				btnNewConcLoad.setEnabled(true);
+			}
 		} else if (e.getSource() == btnNewConcLoad) {
+			int verify = concLoads.getItemCount();
 			Command cmd = new CreateNewConcLoadCommand(intFrame, this);
 			cmd.execute();
-			btnModify.setEnabled(true);
-			concLoads.setEnabled(false);
-			loadings.setEnabled(false);
+			if (concLoads.getItemCount() != 0) {
+				btnModify.setEnabled(true);			
+			}
+			if (concLoads.getItemCount() != verify) {
+				tableLoads.setEnabled(true);
+				loadings.setEnabled(false);
+				concLoads.setEnabled(false);
+				btnModify.setEnabled(false);
+				btnClose.setEnabled(false);
+				btnAccept.setEnabled(true);
+				btnNewLoading.setEnabled(false);
+				btnNewConcLoad.setEnabled(false);
+				fieldDistA.setEnabled(true);				
+			}		
 		} else if (e.getSource() == loadings) {
 			updateConcLoadsID();
 			updateConcLoads();
+			
+			//Habilita o botao modify se existir algum carregamento selecionado.
+			if (loadings.getSelectedItem() != null && concLoads.getSelectedItem() != null) {
+				btnModify.setEnabled(true);
+			} else {
+				btnModify.setEnabled(false);
+			}	
 		} else if (e.getSource() == concLoads) {
 			updateValues();
 		} else if (e.getSource() == btnModify) {
@@ -431,68 +450,69 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 			btnNewConcLoad.setEnabled(false);
 			fieldDistA.setEnabled(true);
 		} else if (e.getSource() == btnAccept) {
-			tableLoads.setEnabled(false);
-			loadings.setEnabled(true);
-			concLoads.setEnabled(true);
-			btnModify.setEnabled(true);
-			btnClose.setEnabled(true);
-			btnAccept.setEnabled(false);
-			btnNewLoading.setEnabled(true);
-			btnNewConcLoad.setEnabled(true);
-			fieldDistA.setEnabled(false);
-
-			boolean control = false;
-			for (int i = 0; i < edgeList.size(); i++) {
-				
-				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(3);
-				String length = numberFormat.format(edgeList.get(i).getLength());				
-				
-				if (Double.parseDouble(fieldDistA.getText()) > 0.0 && Double.parseDouble(fieldDistA.getText()) < Double.parseDouble(length)) {
-					control = true;
-				} else {
-					control = false;
-					i = edgeList.size();
-				}
-			}
-
-			if (control) {
-
-				for (int i = 0; i < edgeList.size(); i++) {
-					DomainPontualLoad pl = new DomainPontualLoad((String) concLoads.getSelectedItem());
-					ArrayList<PointLoad> list = new ArrayList<PointLoad>();
-					PointLoad pointLoad = new PointLoad();
-					pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
-					DoublePointValues values = new DoublePointValues();
-
-					for (int j = 0; j < leftList.size(); j++) {
-						values.addPointValue((Double) tableLoads.getComponentValue(j));
-						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+			try {
+				boolean control = false;
+				for (int i = 0; i < edgeList.size(); i++) {					
+					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+					numberFormat.setMaximumFractionDigits(3);
+					String length = numberFormat.format(edgeList.get(i).getLength());				
+					
+					if (Double.parseDouble(fieldDistA.getText()) > 0.0 && Double.parseDouble(fieldDistA.getText()) < Double.parseDouble(length)) {
+						control = true;
+					} else {
+						control = false;
+						i = edgeList.size();
 					}
+				}
 
-					pointLoad.setLoad(values);
-					list.add(pointLoad);
-					pl.setList(list);
+				if (control) {
+					for (int i = 0; i < edgeList.size(); i++) {
+						DomainPontualLoad pl = new DomainPontualLoad((String) concLoads.getSelectedItem());
+						ArrayList<PointLoad> list = new ArrayList<PointLoad>();
+						PointLoad pointLoad = new PointLoad();
+						pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+						DoublePointValues values = new DoublePointValues();
 
-					try {
-						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
-					} catch (NullPointerException n) {
+						for (int j = 0; j < leftList.size(); j++) {
+							values.addPointValue((Double) tableLoads.getComponentValue(j));
+							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+						}
+
+						pointLoad.setLoad(values);
+						list.add(pointLoad);
+						pl.setList(list);
+
 						try {
-							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
-						} catch (Exception f) {
-							ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
-							loads.add(pl);
-							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
+						} catch (NullPointerException n) {
+							try {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
+							} catch (Exception f) {
+								ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
+								loads.add(pl);
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().put(edgeList.get(i).getId(), loads);
+							}
 						}
 					}
-				}
-				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-				this.intFrame.getView().getControllerJOGL().deSelectAll();
-			} else {
-				fieldDistA.setText("0.0");
-				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+					
+					tableLoads.setEnabled(false);
+					loadings.setEnabled(true);
+					concLoads.setEnabled(true);
+					btnModify.setEnabled(true);
+					btnClose.setEnabled(true);
+					btnAccept.setEnabled(false);
+					btnNewLoading.setEnabled(true);
+					btnNewConcLoad.setEnabled(true);
+					fieldDistA.setEnabled(false);
+					
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				} else {
+					fieldDistA.setText("0.0");
+					JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+				}				
+			} catch (NumberFormatException exc) {
+				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
@@ -628,4 +648,46 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 	public void stateChanged(ChangeEvent e) {
 	}
 
+	/**
+	 * @return the allConcLoadID
+	 */
+	public ArrayList<String> getAllConcLoadID() {
+		ArrayList<String> allConcLoadID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				if (values.get(j) instanceof DomainPontualLoad) {
+					allConcLoadID.add(values.get(j).getId());
+				}
+			}			
+		}
+
+		return allConcLoadID;
+	}
+
+	/**
+	 * @return the allLoadID
+	 */
+	public ArrayList<String> getAllLoadID() {
+		ArrayList<String> allLoadID = new ArrayList<String>();
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(l.getElementLoads().keySet());
+		
+		for (int i = 0; i < keys.size(); i++) {
+			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
+			for (int j = 0; j < values.size(); j++) {
+				allLoadID.add(values.get(j).getId());
+			}			
+		}
+
+		return allLoadID;
+	}
+	
 }

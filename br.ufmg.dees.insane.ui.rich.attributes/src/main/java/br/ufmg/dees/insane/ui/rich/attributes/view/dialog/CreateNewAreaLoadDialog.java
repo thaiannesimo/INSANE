@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog to create a new area load on the element. <br>
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  */
 public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 
@@ -61,7 +61,8 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
 	private LoadingElementsAreaDialog dlg;
-	private ArrayList<String> loadNames;
+	private ArrayList<String> areaLoadNames;
+	private ArrayList<String> allLoadNames;
 	private JComboBox<String> areaLoads;
 
 	/**
@@ -73,15 +74,15 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 		this.dlg = dlg;
 		this.areaLoads = dlg.getAreaLoads();
 		dlg.updateAreaLoadsID();
-		this.loadNames = dlg.getAreaLoadID();
+		this.areaLoadNames = dlg.getAllAreaLoadID();
+		this.allLoadNames = dlg.getAllLoadID();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("dlgCNALTitle"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
-		this.validate();
-		this.setVisible(true);
+		this.setModal(true);
 	}
 
 	// ****************************************************************************
@@ -103,7 +104,7 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// TextFields
-		int next = (loadNames.size() + 1);
+		int next = (areaLoadNames.size() + 1);
 		txtfName = new JTextField(bundle2.getString("dlgCNALTitle") + " " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
@@ -117,20 +118,10 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					dlg.updateAreaLoadsID();
 					if (areaLoads != null) {
-						loadNames.clear();
-						loadNames = dlg.getAreaLoadID();
-						loadNames.add(txtfName.getText());
-
-						areaLoads.removeAllItems();
-
-						for (int i = 0; i < loadNames.size(); i++) {
-							areaLoads.addItem(loadNames.get(i));
-						}
-
+						areaLoads.addItem(txtfName.getText());						
 						areaLoads.setSelectedItem(txtfName.getText());
 						areaLoads.repaint();
 					}
-
 					dispose();
 				}
 			}
@@ -192,26 +183,24 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 	// ****************************************************************************
 
 	/**
-	 * Verify if the name of the model already exist.
+	 * Verify if the name of the load already exist.
 	 * @return existName
 	 */
 	private boolean nameExist() {
 		this.existName = false;
 
-		if (loadNames.size() != 0) {
-			for (int i = 0; i < loadNames.size(); i++) {
-				String name = loadNames.get(i);
+		if (allLoadNames.size() != 0) {
+			for (int i = 0; i < allLoadNames.size(); i++) {
+				String name = allLoadNames.get(i);
 
 				if (name.equalsIgnoreCase(txtfName.getText())) {
-
-					String message = bundle2.getString("dlgCNALWarning");
+					String message = "There is already another load in this loading with this name!";
 					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
 			} // end for
 		}
 		return this.existName;
-
 	}
 
 	/**

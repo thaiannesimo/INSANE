@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -252,6 +253,20 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return (incidence);
 	}
 
+	/**
+	 * Returns the vertices of this Element.
+	 * 
+	 * @return The vertices of this Element.
+	 */
+	public ArrayList<ElementNode> getVertices() {
+		ArrayList<ElementNode> vertices = new ArrayList<ElementNode>();
+		ArrayList<ElementLine> edges = this.getShape().getLines(this.getIncidence());
+		for (int i = 0; i < edges.size(); i++) {
+			vertices.add(edges.get(i).getNodes().get(0));
+		}
+		return (vertices);
+	}
+	
 	/**
 	 * Sets the incidence of this Element.
 	 * 

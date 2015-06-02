@@ -365,20 +365,22 @@ public class ElementLoadsComposer implements Composable {
 											double vax = va.getX();
 											double length = Math.abs(vb.getX() - vax);
 											int size = (int) (length / delta);
+											if (size < 2) {
+												size = 2;
+											}
+											double delta1 = length / size;
 
-											for (int i = 1; i <= size; i++) {
-												IPoint3d vLocal = new IPoint3d(vax + i * delta, va.getY(), va.getZ());
+											for (int i = 1; i < size; i++) {
+												IPoint3d vLocal = new IPoint3d(vax + i * delta1, va.getY(), va.getZ());
 												listXLocal.add(vLocal.getX());
 												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
 												listVo.add(vo);
 											}
 
-											for (int i = 1; i <= size; i++) {
-												IPoint3d vLocal = new IPoint3d(vb.getX(), va.getY(), va.getZ());
-												listXLocal.add(vLocal.getX());
-												IPoint3d vo = this.toGlobal(vLocal, rot, edge);
-												listVo.add(vo);
-											}
+											IPoint3d vLocal = new IPoint3d(vb.getX(), vb.getY(), vb.getZ());
+											listXLocal.add(vLocal.getX());
+											IPoint3d vo = this.toGlobal(vLocal, rot, edge);
+											listVo.add(vo);
 
 											HashMap<String, Double> vdMapA = new HashMap<String, Double>();
 											HashMap<String, Double> vdMapB = new HashMap<String, Double>();

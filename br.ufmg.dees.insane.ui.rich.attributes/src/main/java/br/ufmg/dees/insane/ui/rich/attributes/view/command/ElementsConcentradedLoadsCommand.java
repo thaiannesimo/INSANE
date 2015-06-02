@@ -58,8 +58,7 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	public void execute() {
-		
+	public void execute() {		
 		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
 		this.selected = controller.getSelectedEdgesList();
 	
@@ -69,8 +68,14 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 		if (!selected.isEmpty()) {
 			new LoadingElementsConcentratedDialog(intFrame, selected);
 		} else {
+			controller.getSelectedEdgesList().addAll(edgesList);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			
 			new LoadingElementsConcentratedDialog(intFrame, edgesList);
 		}
+		
+		controller.deSelectAll();
 	}
 	
 // ****************************************************************************

@@ -87,7 +87,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
-
+		this.setModal(true);
 	}
 
 	/** Initializes the components of the dialog. */

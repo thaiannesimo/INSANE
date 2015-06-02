@@ -60,7 +60,7 @@ public class DiscontinuityNameDialog extends JDialog implements ActionListener {
 	private Container container;
 	private ResourceBundle bundle;
 	private String[] discontinuityNames;
-	private String currentDiscType;
+//	private String currentDiscType;
 
 	/**
 	 * Default constructor.
@@ -72,7 +72,7 @@ public class DiscontinuityNameDialog extends JDialog implements ActionListener {
 	public DiscontinuityNameDialog(InsaneInterface frame, JDialog dlg, String[] discontinuityNames, String discType) {
 		super(dlg, null, true);
 		this.discontinuityNames = discontinuityNames;
-		this.currentDiscType = discType;
+//		this.currentDiscType = discType;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		this.setTitle("New Discontinuity");
 		initialize();
@@ -96,7 +96,7 @@ public class DiscontinuityNameDialog extends JDialog implements ActionListener {
 		// ----------------------------------------------------------------------
 		// TextFields
 		int next = (discontinuityNames.length + 1);
-		txtfName = new JTextField("D" + next + "-" + currentDiscType);
+		txtfName = new JTextField("D" + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
 		// ----------------------------------------------------------------------

@@ -170,12 +170,31 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 			tabbedPane.add(bundle2.getString("dlgElementAttReleases"), getTabReleases());
 			tabbedPane.add(bundle2.getString("dlgElementAttPreStrains"), getTabPreStrains());
 			tabbedPane.add(bundle2.getString("dlgElementAttInitial"), getTabIniEq());
+		
+			//Habilita o botao ModifyTemp se existir algum carregamento selecionado.
+			if (loadingsTemp.getSelectedItem() != null) {
+				btnModifyTemp.setEnabled(true);
+			} else {
+				btnModifyTemp.setEnabled(false);
+			}	
+			//Habilita o botao ModifyPS se existir algum carregamento selecionado.
+			if (loadingsPS.getSelectedItem() != null) {
+				btnModifyPS.setEnabled(true);
+			} else {
+				btnModifyPS.setEnabled(false);
+			}
+			//Habilita o botao ModifyEN se existir algum carregamento selecionado.
+			if (loadingsEN.getSelectedItem() != null) {
+				btnModifyEN.setEnabled(true);
+			} else {
+				btnModifyEN.setEnabled(false);
+			}	
 		}
 
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, tabbedPane);
 		container.add(BorderLayout.CENTER, getAnalysisPanel());
-		container.add(BorderLayout.SOUTH, this.getPanelButtons());
+		container.add(BorderLayout.SOUTH, this.getPanelButtons());		
 	}
 
 	/**

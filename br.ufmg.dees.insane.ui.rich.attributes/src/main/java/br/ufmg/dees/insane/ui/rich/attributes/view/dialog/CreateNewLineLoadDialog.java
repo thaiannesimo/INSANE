@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog to create a new loading. <br>
- * @author Cordeiro, Debora
+ * @author Cordeiro, Debora; Lopes, Leandro
  */
 public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
@@ -64,7 +64,8 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
 	private JComboBox<String> lineLoads;
-	private ArrayList<String> loadNames;
+	private ArrayList<String> lineLoadNames;
+	private ArrayList<String> allLoadNames;	
 	private LoadingElementsDistributedDialog dlg;
 
 	/**
@@ -76,15 +77,15 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		this.dlg = dlg;
 		this.lineLoads = dlg.getLineLoads();
 		dlg.updateLineLoadsID();
-		this.loadNames = dlg.getLineLoadsID();
+		this.lineLoadNames = dlg.getAllLineLoadsID();
+		this.allLoadNames = dlg.getAllLoadID();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.setTitle(bundle2.getString("dlgCNLLTitle"));
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
-		this.validate();
-		this.setVisible(true);
+		this.setModal(true);
 	}
 
 	// ****************************************************************************
@@ -106,7 +107,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// TextFields
-		int next = (lineLoads.getItemCount() + 1);
+		int next = (lineLoadNames.size() + 1);
 		txtfName = new JTextField(bundle2.getString("dlgCNLLTitle") + " " + next);
 		this.setDimensionComponent(txtfName, dimTxtFields);
 
@@ -120,20 +121,10 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					dlg.updateLineLoadsID();
 					if (lineLoads != null) {
-						loadNames.clear();
-						loadNames = dlg.getLineLoadsID();
-						loadNames.add(txtfName.getText());
-
-						lineLoads.removeAllItems();
-
-						for (int i = 0; i < loadNames.size(); i++) {
-							lineLoads.addItem(loadNames.get(i));
-						}
-
+						lineLoads.addItem(txtfName.getText());
 						lineLoads.setSelectedItem(txtfName.getText());
-						lineLoads.repaint();
+						lineLoads.repaint();						
 					}
-
 					dispose();
 				}
 			}
@@ -205,18 +196,18 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 	// ****************************************************************************
 
 	/**
-	 * Verify if the name of the model already exist.
+	 * Verify if the name of the model load exist.
 	 * @return existName
 	 */
 	private boolean nameExist() {
 		this.existName = false;
-		if (loadNames.size() != 0) {
-			for (int i = 0; i < loadNames.size(); i++) {
-				String name = loadNames.get(i);
+		
+		if (allLoadNames.size() != 0) {
+			for (int i = 0; i < allLoadNames.size(); i++) {
+				String name = allLoadNames.get(i);
 
 				if (name.equalsIgnoreCase(txtfName.getText())) {
-
-					String message = bundle2.getString("dlgCNLLWarning");
+					String message = "There is already another load in this loading with this name!";
 					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
 				}
@@ -224,7 +215,6 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		}
 
 		return this.existName;
-
 	}
 
 	/**

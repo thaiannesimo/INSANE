@@ -58,24 +58,24 @@ public class ElementsDistributedLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
-	public void execute() {
+	public void execute() {			
+		controller = (AttributesController) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		selected = controller.getSelectedEdgesList();
+	
+		ArrayList<Edge> edgesList = new ArrayList<Edge>();
+		edgesList.addAll(controller.getModel().getEdgesList());
+	
+		if (!selected.isEmpty()) {
+			new LoadingElementsDistributedDialog(intFrame, selected);
+		} else {
+			controller.getSelectedEdgesList().addAll(edgesList);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			
-		Thread show = new Thread() {
-			public void run() {
-				controller = (AttributesController) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-				selected = controller.getSelectedEdgesList();
-			
-				ArrayList<Edge> edgesList = new ArrayList<Edge>();
-				edgesList.addAll(controller.getModel().getEdgesList());
-			
-				if (!selected.isEmpty()) {
-					new LoadingElementsDistributedDialog(intFrame, selected);
-				} else {
-					new LoadingElementsDistributedDialog(intFrame, edgesList);
-				}
-			}
-		};
-		show.run();
+			new LoadingElementsDistributedDialog(intFrame, edgesList);
+		}
+		
+		controller.deSelectAll();
 	}
 	
 // ****************************************************************************
