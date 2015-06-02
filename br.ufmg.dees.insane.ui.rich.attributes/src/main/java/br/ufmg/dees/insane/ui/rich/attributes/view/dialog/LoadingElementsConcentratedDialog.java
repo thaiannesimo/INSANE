@@ -661,7 +661,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 		for (int i = 0; i < keys.size(); i++) {
 			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
 			for (int j = 0; j < values.size(); j++) {
-				if (values.get(j) instanceof DomainPontualLoad) {
+				if (values.get(j) instanceof DomainPontualLoad && !allConcLoadID.contains(values.get(j).getId())) {
 					allConcLoadID.add(values.get(j).getId());
 				}
 			}			

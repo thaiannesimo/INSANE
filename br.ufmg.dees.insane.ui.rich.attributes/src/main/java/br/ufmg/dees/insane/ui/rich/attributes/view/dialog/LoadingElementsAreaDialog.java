@@ -586,7 +586,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 		for (int i = 0; i < keys.size(); i++) {
 			ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
 			for (int j = 0; j < values.size(); j++) {
-				if (values.get(j) instanceof DomainAreaLoad) {
+				if (values.get(j) instanceof DomainAreaLoad && !allAreaLoadsID.contains(values.get(j).getId())) {
 					allAreaLoadsID.add(values.get(j).getId());
 				}
 			}			

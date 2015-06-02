@@ -197,6 +197,7 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
 					String message = "There is already another load in this loading with this name!";
 					JOptionPane.showMessageDialog(this, message, bundle2.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
 					existName = true;
+					break;
 				}
 			} // end for
 		}
