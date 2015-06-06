@@ -230,6 +230,14 @@ public class FEMLoading implements Serializable {
 	public HashMap<Element, ArrayList<ElementLoad>> getElmVolumeLoads() {
 		return this.elmVolumeLoads;
 	}
+	
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<Element, ArrayList<ElementLoad>> getElmIniIntVarLoads() {
+		return this.elmIniIntVarLoads;
+	}
 
 	/**
 	 * The method set the field elmLineLoads from the parameter elmLineLoads.
