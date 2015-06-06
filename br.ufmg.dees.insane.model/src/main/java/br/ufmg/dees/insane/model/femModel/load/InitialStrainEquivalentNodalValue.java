@@ -131,7 +131,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 		int k = 0;
 		while (pointLoadsList.hasNext()) {
 			PointLoad pl = pointLoadsList.next();
-			DoublePointValues loadValues = pl.getLoads();
+			DoublePointValues loadValues = new  DoublePointValues(pl.getLoads());
 			loadValues.scale(shapeFunction.getElement(k));
 			initialStrain.add(loadValues);			
 			k++;
