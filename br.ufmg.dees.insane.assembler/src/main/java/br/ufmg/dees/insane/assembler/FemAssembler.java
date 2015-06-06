@@ -35,6 +35,7 @@ import java.util.Set;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
@@ -980,6 +981,24 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 			}
+			
+			// Setting element initial internal variable loads
+			HashMap<Element, ArrayList<ElementLoad>> eiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmIniIntVarLoads();
+			Set<Element> elmIniIntVarKeys = eiivlmap.keySet();
+			Iterator<Element> elmIniIntVarIter = elmIniIntVarKeys.iterator();
+			while (elmIniIntVarIter.hasNext()) {
+				Element elm = elmIniIntVarIter.next();
+				ArrayList<ElementLoad> elList =eiivlmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elIniIntVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementInitialStrainLoad el = new ElementInitialStrainLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elIniIntVarList.add(el);
+				}
+				elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);
+			}
+			
 			// Setting thermal loads
 			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 			Set<Element> tlKeys = tlmap.keySet();
@@ -1086,9 +1105,26 @@ public class FemAssembler implements Assembler, Serializable {
 				el.scale(lcase.getValue(time));
 				elVolumeList.add(el);
 			}
-			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
-
+			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);	
 		}
+		
+		// Setting element initial internal variable loads
+		HashMap<Element, ArrayList<ElementLoad>> eiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmIniIntVarLoads();
+		Set<Element> elmIniIntVarKeys = eiivlmap.keySet();
+		Iterator<Element> elmIniIntVarIter = elmIniIntVarKeys.iterator();
+		while (elmIniIntVarIter.hasNext()) {
+			Element elm = elmIniIntVarIter.next();
+			ArrayList<ElementLoad> elList = eiivlmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elIniIntVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementInitialStrainLoad el = new ElementInitialStrainLoad(elIter.next());				
+				el.scale(lcase.getValue(time));
+				elIniIntVarList.add(el);
+			}
+			elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);	
+		}		
+		
 		// Setting thermal loads
 		HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 		Set<Element> tlKeys = tlmap.keySet();
@@ -1120,6 +1156,7 @@ public class FemAssembler implements Assembler, Serializable {
 			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.INITIAL_INTERNAL_VARIABLE);
 			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
 			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
 			while (iteratorElmNode.hasNext()) {
