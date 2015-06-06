@@ -209,6 +209,7 @@ import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
 import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
@@ -5311,8 +5312,54 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								}
 								elmLoad.initShape();
 								load.addVolumeLoad(elm, elmLoad);
-							} // end of Read each "<AreaLoad ...>"
+							} // end of Read each "<VolumeLoad ...>"
 
+							// Read each "<InitialInternalVariableLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialInternalVariableLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementInitialStrainLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addIniIntVarLoad(elm, elmLoad);
+								//Ajuste para teste ate reuniao com o Roque:
+								HashMap hm = new HashMap<String, Object>();
+								ArrayList<ElementLoad> initialVariablesLoads = new ArrayList<ElementLoad>();
+								initialVariablesLoads.add(elmLoad);
+								hm.put(Element.INITIAL_INTERNAL_VARIABLE, initialVariablesLoads);
+								elm.setElementValues(hm);
+								
+								
+							} // end of Read each "<InitialInternalVariableLoad ...>"							
+							
 							// Read each "<ThermalLoad ...>"
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
 								text = xmlElement.getText().trim();

@@ -1770,6 +1770,7 @@
             		<xs:element maxOccurs="unbounded" minOccurs="0" ref="LineLoad"/>
             		<xs:element maxOccurs="unbounded" minOccurs="0" ref="AreaLoad"/>
             		<xs:element maxOccurs="unbounded" minOccurs="0" ref="VolumeLoad"/>
+            		<xs:element maxOccurs="unbounded" minOccurs="0" ref="InitialInternalVariableLoad"/>
             		<xs:element maxOccurs="unbounded" minOccurs="0" ref="ThermalLoad"/>
         		</xs:sequence>
         			<xs:attribute name="label" type="xs:string" use="required"/>
@@ -1829,6 +1830,15 @@
         			<xs:attribute name="elm" type="xs:string" use="required"/>
     		</xs:complexType>
 	</xs:element>
+
+	<xs:element name="InitialInternalVariableLoad">
+    		<xs:complexType>
+        		<xs:sequence>
+            		<xs:element maxOccurs="unbounded" minOccurs="0" ref="PointLoad"/>
+        		</xs:sequence>
+        			<xs:attribute name="elm" type="xs:string" use="required"/>
+    		</xs:complexType>
+	</xs:element>		
     
 	<xs:element name="ThermalLoad">
     		<xs:complexType mixed="true">

@@ -47,8 +47,10 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.InitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.TemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -155,6 +157,28 @@ public class Parametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
+		
+		// add Initial Strain Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.INITIAL_INTERNAL_VARIABLE)) {
+			ArrayList<ElementLoad> initialVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.INITIAL_INTERNAL_VARIABLE);
+			Iterator<ElementLoad> it = initialVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				EquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}		
+		
+		// add Temperature Variation Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.TEMPERATURE_VARIATION)) {
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.TEMPERATURE_VARIATION);
+			Iterator<ElementLoad> it = dualVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				EquivalentNodalValue equivalenteNodalValues = new TemperatureVariationEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}	
 		return e1;
 	}
 

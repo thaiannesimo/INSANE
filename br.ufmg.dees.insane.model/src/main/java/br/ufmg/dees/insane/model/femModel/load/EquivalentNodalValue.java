@@ -62,6 +62,7 @@ public abstract class EquivalentNodalValue {
 
 	private Element element;
 	private ElementLoad elmLoad;
+	
 
 	/**
 	 * The Constructor.
@@ -900,7 +901,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords natural coords
 	 * @return axisymetric factor
 	 */
-	private double getAxisymmetricFactor(double[] naturalCoords) {
+	protected double getAxisymmetricFactor(double[] naturalCoords) {
 		int nLoads = this.elmLoad.getPointLoadsList().size();
 		IVector vectorX = new IVector(nLoads);
 		PointLoad pf;
@@ -923,7 +924,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords The natural coordinates of the a point
 	 * @return the dual variable vector using an interpolation function
 	 */
-	private IVector getLoadVector(double[] naturalCoords) {
+	 protected IVector getLoadVector(double[] naturalCoords) {
 		IVector loadFunction = (this.elmLoad.getShape()).getShapeFunction(naturalCoords, null);
 		int nloads = loadFunction.getSize();
 

@@ -29,7 +29,9 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementInitialStrainValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -38,8 +40,8 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 /**
  * A class representing a distributed load.<br>
  * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
- * @author  Flavio Fonseca, Roque Pitangueira
- * @since  September 2003, modified August 2007
+ * @author  Flavio Fonseca, Roque Pitangueira, Guilherme Botelho
+ * @since  September 2003, modified May 2015
  */
 public abstract class ElementLoad implements java.io.Serializable {
 
@@ -147,6 +149,13 @@ public abstract class ElementLoad implements java.io.Serializable {
 		if (this instanceof ElementVolumeLoad) {
 			elmValue = new ElementVolumeValue(this);
 		}
+		if(this instanceof ElementInitialStrainLoad){
+			elmValue = new ElementInitialStrainValue(this);
+		}
+		
+		if (this instanceof ElementTemperatureVariationLoad) {
+			elmValue = new ElementTemperatureVariationValue(this);
+		}				
 		return elmValue;
 	}
 	

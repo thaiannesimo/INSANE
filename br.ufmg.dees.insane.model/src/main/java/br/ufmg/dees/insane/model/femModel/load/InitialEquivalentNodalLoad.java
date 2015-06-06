@@ -43,7 +43,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	/** The label of the node.*/
 	private String nodeLabel;
 
-	/** The forces of this lLoad.*/
+	/** The forces of this load.*/
 	private DoublePointValues load;
 
 	/**

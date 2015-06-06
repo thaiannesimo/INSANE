@@ -104,7 +104,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
 	/** The values of this Element. */
-	private HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
+	private HashMap<String, Object> elementValues = new HashMap<String, Object>(11);
 
 	/**
 	 * The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.
@@ -126,8 +126,15 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
 
-	/** The key for temperature variation of this Element. */
+	/**
+	* The key for temperature variation of this Element.
+	*/
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
+	
+	/**
+	 * The key for initial internal variable (Ex.: initial strain on structural analysis) of this Element.
+	 */
+	public static final String INITIAL_INTERNAL_VARIABLE = "INITIAL_INTERNAL_VARIABLE";	
 
 	/**
 	 * The key for point dual variable (Ex.: Concentrated restraint on structural analysis) of this Element.
