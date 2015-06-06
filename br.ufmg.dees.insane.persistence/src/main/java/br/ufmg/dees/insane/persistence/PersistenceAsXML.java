@@ -5349,15 +5349,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									}
 								}
 								elmLoad.initShape();
-								load.addIniIntVarLoad(elm, elmLoad);
-								//Ajuste para teste ate reuniao com o Roque:
-								HashMap hm = new HashMap<String, Object>();
-								ArrayList<ElementLoad> initialVariablesLoads = new ArrayList<ElementLoad>();
-								initialVariablesLoads.add(elmLoad);
-								hm.put(Element.INITIAL_INTERNAL_VARIABLE, initialVariablesLoads);
-								elm.setElementValues(hm);
-								
-								
+								load.addIniIntVarLoad(elm, elmLoad);																
 							} // end of Read each "<InitialInternalVariableLoad ...>"							
 							
 							// Read each "<ThermalLoad ...>"
