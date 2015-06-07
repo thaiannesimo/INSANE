@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -1139,6 +1140,10 @@ public abstract class AnalysisModel implements Serializable {
 				return am;
 			}	
 		
+		return null;
+	}
+	
+	public BooleanPointValues getTemperatureAffectedInternalVariables(){
 		return null;
 	}
 
