@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.LinkedList;
 
 /**
  * This class represents an half-edge of a half-edge data structure.
@@ -41,6 +42,7 @@ public class HalfEdge implements Serializable {
 	private Edge edge;
 	private Vertex vertex;
 	private Loop loop;
+	private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
 
 	/**
 	 * The constructor of this class.
@@ -124,5 +126,12 @@ public class HalfEdge implements Serializable {
 	 */
 	public void setId(String id) {
 		this.id = id;
+	}
+
+	/**
+	 * @return the internalVertices
+	 */
+	public LinkedList<Vertex> getInternalVertices() {
+		return internalVertices;
 	}
 }

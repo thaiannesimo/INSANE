@@ -51,10 +51,9 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Pitangueira, Roque & Belem, Carlos & Cordeiro,
- *         Debora.
+ * @author Penna, Samuel & Pitangueira, Roque & Belem, Carlos & Cordeiro, Debora & Lopes, Leandro.
  * @since 2006
- * @version 14/14/2012
+ * @version 04/06/2015
  */
 public class HalfEdgeDataStructure implements Serializable {
 
@@ -1973,31 +1972,9 @@ public class HalfEdgeDataStructure implements Serializable {
 		newEdgesList.clear();
 		newFacesList.clear();
 
-		for (int i = 0; i < this.getVerticesList().size(); i++) {
-			Vertex v = new Vertex();
-			v.setId(this.getVerticesList().get(i).getId());
-			v.setCoords(this.getVerticesList().get(i).getCoords());
-			v.setCtrlVertex(this.getVerticesList().get(i).isCtrlVertex());
-			newVerticesList.add(v);
-		}
-
-		for (int i = 0; i < this.getEdgesList().size(); i++) {
-			Edge e = new Edge();
-			e.setId(this.getEdgesList().get(i).getId());
-			e.setVStart(this.getEdgesList().get(i).getVStart());
-			e.setVEnd(this.getEdgesList().get(i).getVEnd());
-			e.setShapeCurve(this.getEdgesList().get(i).getShapeCurve());
-			e.setLeftHalfEdge(this.getEdgesList().get(i).getLeftHalfEdge());
-			e.setRightHalfEdge(this.getEdgesList().get(i).getRightHalfEdge());
-			newEdgesList.add(e);
-		}
-
-		for (int i = 0; i < this.getFacesList().size(); i++) {
-			Face f = new Face();
-			f.setIndex(this.getFacesList().get(i).getId());
-			f.setLoopList(this.getFacesList().get(i).getLoopList());
-			newFacesList.add(f);
-		}
+		newVerticesList.addAll(this.getVerticesList());
+		newEdgesList.addAll(this.getEdgesList());
+		newFacesList.addAll(this.getFacesList());
 		
 		for (int i = 0; i < newFacesList.size(); i++) {
 			copyFace(newFacesList.get(i));
@@ -2183,10 +2160,7 @@ public class HalfEdgeDataStructure implements Serializable {
 			Edge e = new Edge();
 			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
 			// coping the edges (and vertices) of the face
-			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
-																												// it's
-																												// a
-																												// circle
+			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
 				isCircle = true;
 				e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
 				newEdgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());

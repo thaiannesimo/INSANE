@@ -45,7 +45,7 @@ public class Face implements Serializable {
 	private ArrayList<String> keys;
 	private Solid planarSubdivision;
 	private String id;
-
+	private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
 	
 	/**
 	 * The constructor of this class.
@@ -187,5 +187,12 @@ public class Face implements Serializable {
 			}
 		}
 		return contains;
+	}
+
+	/**
+	 * @return the internalVertices
+	 */
+	public LinkedList<Vertex> getInternalVertices() {
+		return internalVertices;
 	}
 }

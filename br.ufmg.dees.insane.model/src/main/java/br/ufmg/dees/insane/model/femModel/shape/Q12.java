@@ -153,14 +153,14 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 
 		//coordenadas naturais de xi
 		natCoords.setElement(0, 0, -1.0);
-		natCoords.setElement(0, 1, -1.0 / 3.0);
-		natCoords.setElement(0, 2, 1.0 / 3.0);
+		natCoords.setElement(0, 1, -(0.333333333333333333));
+		natCoords.setElement(0, 2, (0.333333333333333333));
 		natCoords.setElement(0, 3, 1.0);
 		natCoords.setElement(0, 4, 1.0);
 		natCoords.setElement(0, 5, 1.0);
 		natCoords.setElement(0, 6, 1.0);
-		natCoords.setElement(0, 7, 1.0 / 3.0);
-		natCoords.setElement(0, 8, -1.0 / 3.0);
+		natCoords.setElement(0, 7, (0.333333333333333333));
+		natCoords.setElement(0, 8, -(0.333333333333333333));
 		natCoords.setElement(0, 9, -1.0);
 		natCoords.setElement(0, 10, -1.0);
 		natCoords.setElement(0, 11, -1.0);
@@ -171,14 +171,14 @@ public class Q12 extends NCSQuadrilateral implements Serializable {
 		natCoords.setElement(1, 1, -1.0);
 		natCoords.setElement(1, 2, -1.0);
 		natCoords.setElement(1, 3, -1.0);
-		natCoords.setElement(1, 4, -1.0 / 3.0);
-		natCoords.setElement(1, 5, 1.0 / 3.0);
+		natCoords.setElement(1, 4, -(0.333333333333333333));
+		natCoords.setElement(1, 5, (0.333333333333333333));
 		natCoords.setElement(1, 6, 1.0);
 		natCoords.setElement(1, 7, 1.0);
 		natCoords.setElement(1, 8, 1.0);
 		natCoords.setElement(1, 9, 1.0);
-		natCoords.setElement(1, 10, 1.0 / 3.0);
-		natCoords.setElement(1, 11, -1.0 / 3.0);
+		natCoords.setElement(1, 10, (0.333333333333333333));
+		natCoords.setElement(1, 11, -(0.333333333333333333));
 
 
 		return natCoords;

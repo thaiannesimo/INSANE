@@ -637,12 +637,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	 */
 	public void setDefault() {
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);		
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);		
-		if (this.getCombinable().getAnalysisModel() instanceof Plane || this.getCombinable().getAnalysisModel() instanceof Plate) {
-			((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);			
-		} else {
-			((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		}	
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);	
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);		
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getSpringsVisualizable().setIsOn(true);
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getPreDispVisualizable().setIsOn(true);

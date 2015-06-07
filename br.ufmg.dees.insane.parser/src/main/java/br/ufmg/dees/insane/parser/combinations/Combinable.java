@@ -41,6 +41,12 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.CCSUnidimensional;
+import br.ufmg.dees.insane.model.femModel.shape.NCSHexahedral;
+import br.ufmg.dees.insane.model.femModel.shape.NCSQuadrilateral;
+import br.ufmg.dees.insane.model.femModel.shape.NCSTetrahedral;
+import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
+import br.ufmg.dees.insane.model.femModel.shape.NCSUnidimensional;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.solution.Solution;
@@ -57,18 +63,29 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model,
  * materials and constitutive models.
- * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro & Carlos Belem
+ * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro & Carlos Belem & Leandro Lopes
  * @since 14/07/2009
+ * @version 06/06/2015
  */
 public abstract class Combinable implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
 	private AnalysisModel analysisModel;
+	
 	private ProblemDriver problemDriver;
+	
 	private ConstitutiveModel constitutiveModel;
 	private String constitutiveModelLabel;
+	
 	private Shape shape;
-
+	private CCSUnidimensional ccsUnidimensionalShape;
+	private NCSUnidimensional ncsUnidimensionalShape;
+	private NCSTriangular ncsTriangularShape;
+	private NCSQuadrilateral ncsQuadrilateralShape;
+	private NCSTetrahedral ncsTetrahedralShape;
+	private NCSHexahedral ncsHexahedralShape;
+	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;	
@@ -827,12 +844,75 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
+	 * @return the ccsUnidimensionalShape
+	 */
+	public CCSUnidimensional getCCSUnidimensionalShape() {
+		return ccsUnidimensionalShape;
+	}
+
+	/**
+	 * @return the ncsUnidimensionalShape
+	 */
+	public NCSUnidimensional getNCSUnidimensionalShape() {
+		return ncsUnidimensionalShape;
+	}
+
+	/**
+	 * @return the ncsTriangularShape
+	 */
+	public NCSTriangular getNCSTriangularShape() {
+		return ncsTriangularShape;
+	}
+
+	/**
+	 * @return the ncsQuadrilateralShape
+	 */
+	public NCSQuadrilateral getNCSQuadrilateralShape() {
+		return ncsQuadrilateralShape;
+	}
+
+	/**
+	 * @return the ncsTetrahedralShape
+	 */
+	public NCSTetrahedral getNCSTetrahedralShape() {
+		return ncsTetrahedralShape;
+	}
+
+	/**
+	 * @return the ncsHexahedralShape
+	 */
+	public NCSHexahedral getNCSHexahedralShape() {
+		return ncsHexahedralShape;
+	}
+	
+	/**
 	 * @param shape the shape to set
 	 */
 	public void setShape(Shape shape) {
 		this.shape = shape;
 	}
-
+	
+	/**
+	 * @param shapesList the list of shapes to set
+	 */
+	public void setShapeList(ArrayList<Shape> shapesList) {
+		for (int i = 0; i < shapesList.size(); i++) {
+			if (shapesList.get(i) instanceof CCSUnidimensional) {
+				ccsUnidimensionalShape = (CCSUnidimensional) shapesList.get(i);
+			} else if (shapesList.get(i) instanceof NCSUnidimensional) {
+				ncsUnidimensionalShape = (NCSUnidimensional) shapesList.get(i);
+			} else if (shapesList.get(i) instanceof NCSTriangular) {
+				ncsTriangularShape = (NCSTriangular) shapesList.get(i);				
+			} else if (shapesList.get(i) instanceof NCSQuadrilateral) {
+				ncsQuadrilateralShape = (NCSQuadrilateral) shapesList.get(i);				
+			} else if (shapesList.get(i) instanceof NCSTetrahedral) {
+				ncsTetrahedralShape = (NCSTetrahedral) shapesList.get(i);		
+			} else if (shapesList.get(i) instanceof NCSHexahedral) {
+				ncsHexahedralShape = (NCSHexahedral) shapesList.get(i);		
+			}
+		}
+	}
+	
 	/**
 	 * @return the degenerationsDataStructureMap
 	 */
@@ -962,4 +1042,5 @@ public abstract class Combinable implements Serializable {
 	public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
 		return InelasticLaw.createInstance(description, parameters);
 	}
+
 }

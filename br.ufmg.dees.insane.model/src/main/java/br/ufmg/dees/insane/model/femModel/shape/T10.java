@@ -135,28 +135,28 @@ public class T10 extends NCSTriangular implements Serializable {
 		IMatrix natCoords = new IMatrix(2, 10);
 
 		//coordenadas naturais de xi_1
-		natCoords.setElement(0, 0, 0.0); 				 //1);
-		natCoords.setElement(0, 1, (0.333333333333333)); //(0.666666666666667));
-		natCoords.setElement(0, 2, (0.666666666666667)); //(0.333333333333333));
-		natCoords.setElement(0, 3, 1.0); 				 //0);
-		natCoords.setElement(0, 4, (0.666666666666667)); //0);
-		natCoords.setElement(0, 5, (0.333333333333333)); //0);
-		natCoords.setElement(0, 6, 0.0); 				 //0);
-		natCoords.setElement(0, 7, 0.0); 				 //(0.333333333333333));
-		natCoords.setElement(0, 8, 0.0); 				 //(0.666666666666667));
-		natCoords.setElement(0, 9, (0.333333333333333)); //(0.333333333333333));
+		natCoords.setElement(0, 0, 0.0); 				 	//1);
+		natCoords.setElement(0, 1, (0.333333333333333333)); //(0.666666666666667));
+		natCoords.setElement(0, 2, (0.666666666666666667)); //(0.333333333333333));
+		natCoords.setElement(0, 3, 1.0); 				 	//0);
+		natCoords.setElement(0, 4, (0.666666666666666667)); //0);
+		natCoords.setElement(0, 5, (0.333333333333333333)); //0);
+		natCoords.setElement(0, 6, 0.0); 				 	//0);
+		natCoords.setElement(0, 7, 0.0); 				 	//(0.333333333333333));
+		natCoords.setElement(0, 8, 0.0); 				 	//(0.666666666666667));
+		natCoords.setElement(0, 9, (0.333333333333333333)); //(0.333333333333333));
 
 		//coordenadas naturais de xi_2
-		natCoords.setElement(1, 0, 0.0); 				 //0);
-		natCoords.setElement(1, 1, 0.0); 				 //(0.333333333333333));
-		natCoords.setElement(1, 2, 0.0); 				 //(0.666666666666667));
-		natCoords.setElement(1, 3, 0.0); 				 //1);
-		natCoords.setElement(1, 4, (0.333333333333333)); //(0.666666666666667));
-		natCoords.setElement(1, 5, (0.666666666666667)); //(0.333333333333333));
-		natCoords.setElement(1, 6, 1.0); 				 //0);
-		natCoords.setElement(1, 7, (0.666666666666667)); //0);
-		natCoords.setElement(1, 8, (0.333333333333333)); //0);
-		natCoords.setElement(1, 9, (0.333333333333333)); //(0.333333333333333));
+		natCoords.setElement(1, 0, 0.0); 				 	//0);
+		natCoords.setElement(1, 1, 0.0); 				 	//(0.333333333333333));
+		natCoords.setElement(1, 2, 0.0); 				 	//(0.666666666666667));
+		natCoords.setElement(1, 3, 0.0); 				 	//1);
+		natCoords.setElement(1, 4, (0.333333333333333333)); //(0.666666666666667));
+		natCoords.setElement(1, 5, (0.666666666666666667)); //(0.333333333333333));
+		natCoords.setElement(1, 6, 1.0); 				 	//0);
+		natCoords.setElement(1, 7, (0.666666666666666667)); //0);
+		natCoords.setElement(1, 8, (0.333333333333333333)); //0);
+		natCoords.setElement(1, 9, (0.333333333333333333)); //(0.333333333333333));
 
 		return natCoords;
 	}
@@ -194,7 +194,7 @@ public class T10 extends NCSTriangular implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public int[] getDerivedIntegrationOrder() {
-		int[] a = {4};
+		int[] a = {6};
 		return a;
 	}
 

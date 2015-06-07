@@ -56,9 +56,7 @@ import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
@@ -394,11 +392,13 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 		}
 	
 		// creating the elements
+		ArrayList<Vertex> incidence = new ArrayList<Vertex>();
+		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 			Face face = dataStructure.getFacesList().get(i);
 			ParametricElement element = null;
 
-			if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() == 3) {
+			if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
 				element = new Triangular();
 			} else {
 				element = new Quadrilateral();
@@ -409,9 +409,9 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 			element.setProblemDriver(super.getProblemDriver());
 			/*****************************************/
 			if (element instanceof Triangular) {
-				element.setShape(new T3());				
+				element.setShape(super.getNCSTriangularShape());				
 			} else {
-				element.setShape(new Q4());
+				element.setShape(super.getNCSQuadrilateralShape());
 			}
 			/*****************************************/
 			element.setConstitutiveModel(super.getConstitutiveModel());
@@ -430,22 +430,26 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 				model.add(super.getConstitutiveModel());
 			}
 			/*****************************************/
+			incidence.clear();
+			HalfEdge halfEdge;
+			for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+				halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(j);
+				incidence.add(halfEdge.getVertex());
+				incidence.addAll(halfEdge.getInternalVertices());
+			}
+			incidence.addAll(face.getInternalVertices());
 			
-			ArrayList<ElementNode> list = new ArrayList<ElementNode>();
-			
-			for (int j = 0; j < dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-				HalfEdge halfEdge = dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j);
-			
+			ArrayList<ElementNode> list = new ArrayList<ElementNode>();		
+			for (int j = 0; j < incidence.size(); j++) {		
 				ElementNode elementNode = new ElementNode();
-				elementNode.setNode(model.getNode(halfEdge.getVertex().getId()));
+				elementNode.setNode(model.getNode(incidence.get(j).getId()));
 				
 				DoublePointValues preDisplacements = new DoublePointValues();
-				preDisplacements.setPoint(halfEdge.getVertex().getCoords());
+				preDisplacements.setPoint(incidence.get(j).getCoords());
 				
-				for (int k = 0; k < dOFLabels.size(); k++) {
-					
+				for (int k = 0; k < dOFLabels.size(); k++) {					
 					try {
-						preDisplacements.addPointValue((Double) halfEdge.getVertex().getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+						preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
 					} catch (NullPointerException e) {
 						preDisplacements.addPointValue(0.0);
 					}
@@ -457,8 +461,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 				elementNode.setAngle(0.0);
 				/*****************************************/			
 
-				list.add(elementNode);
-				
+				list.add(elementNode);				
 			}
 		
 			element.setIncidence(list);

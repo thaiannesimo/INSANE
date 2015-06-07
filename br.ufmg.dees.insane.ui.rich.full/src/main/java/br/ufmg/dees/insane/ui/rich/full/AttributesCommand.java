@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import java.util.ArrayList;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -38,9 +40,12 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.SetsTwoDimensionalElementsDialog;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceFramedStaticLinearMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
@@ -87,7 +92,11 @@ public class AttributesCommand implements Command {
 			}
 		} else if (intFrame instanceof InternalInterfacePlaneMesh) {
 			if (intFrame.getCombinable().getAnalysisModel() != null) {
-				this.makeModel();
+				SetsTwoDimensionalElementsDialog dlg = new SetsTwoDimensionalElementsDialog(intFrame, true);
+				dlg.setVisible(true);
+				if (dlg.getNewDataStructure() != null) {
+					this.makeModel(dlg.getNewDataStructure(), dlg.getShapesList());				
+				}
 			} else {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
@@ -115,7 +124,7 @@ public class AttributesCommand implements Command {
 
 		//Completion of the creation of the Internal Interface Attributes:
 		newIntFrame.validate();
-		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel());		
+		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel().clone());		
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
 	
@@ -126,6 +135,32 @@ public class AttributesCommand implements Command {
 			Matrix4f thisRot = new Matrix4f(((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
 			((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
 		}
+	}
+
+	/**
+	 * Makes a model.
+	 * @param newDataStructure the HalfEdgeDataStructure
+	 * @param shapesList the shapesList
+	 */
+	private void makeModel(HalfEdgeDataStructure newDataStructure, ArrayList<Shape> shapesList) {
+		//Makes the Internal Interface Attributes:
+		InternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
+		
+		//Creating newCombinable from combinable and assigning to the newIntFrame:
+		Combinable combinable = intFrame.getCombinable();
+		Combinable newCombinable = Combinable.getInstance(combinable.getLabel(), combinable.getAnalysisModelLabel());
+		newCombinable.setShapeList(shapesList);
+		newIntFrame.setCombinable(newCombinable);
+		
+		//Setting location and model name in newIntFrame:
+		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
+		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());
+
+		//Completion of the creation of the Internal Interface Attributes:
+		newIntFrame.validate();
+		newIntFrame.setModel(newDataStructure);		
+		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
+		newIntFrame.toFront();
 		
 		if (newCombinable.getAnalysisModel() instanceof Plate) {
 			RotationInX rotationX = new RotationInX(70);
@@ -138,7 +173,7 @@ public class AttributesCommand implements Command {
 			((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setThisRot(thisRot);			
 		}
 	}
-
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */

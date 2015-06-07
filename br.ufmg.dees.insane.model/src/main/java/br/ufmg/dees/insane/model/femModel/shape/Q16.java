@@ -180,21 +180,21 @@ public class Q16 extends NCSQuadrilateral  implements Serializable {
 
 		//coordenadas naturais de xi
 		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, -1 / 3);
-		natCoords.setElement(0, 2, 1 / 3);
+		natCoords.setElement(0, 1, -(0.333333333333333333));
+		natCoords.setElement(0, 2, (0.333333333333333333));
 		natCoords.setElement(0, 3, 1);
 		natCoords.setElement(0, 4, 1);
 		natCoords.setElement(0, 5, 1);
 		natCoords.setElement(0, 6, 1);
-		natCoords.setElement(0, 7, 1 / 3);
-		natCoords.setElement(0, 8, -1 / 3);
+		natCoords.setElement(0, 7, (0.333333333333333333));
+		natCoords.setElement(0, 8, -(0.333333333333333333));
 		natCoords.setElement(0, 9, -1);
 		natCoords.setElement(0, 10, -1);
 		natCoords.setElement(0, 11, -1);
-		natCoords.setElement(0, 12, -1 / 3);
-		natCoords.setElement(0, 13, 1 / 3);
-		natCoords.setElement(0, 14, 1 / 3);
-		natCoords.setElement(0, 15, -1 / 3);
+		natCoords.setElement(0, 12, -(0.333333333333333333));
+		natCoords.setElement(0, 13, (0.333333333333333333));
+		natCoords.setElement(0, 14, (0.333333333333333333));
+		natCoords.setElement(0, 15, -(0.333333333333333333));
 
 		
 		//coodenadas naturais de eta
@@ -202,18 +202,18 @@ public class Q16 extends NCSQuadrilateral  implements Serializable {
 		natCoords.setElement(1, 1, -1);
 		natCoords.setElement(1, 2, -1);
 		natCoords.setElement(1, 3, -1);
-		natCoords.setElement(1, 4, -1 / 3);
-		natCoords.setElement(1, 5, 1 / 3);
+		natCoords.setElement(1, 4, -(0.333333333333333333));
+		natCoords.setElement(1, 5, (0.333333333333333333));
 		natCoords.setElement(1, 6, 1);
 		natCoords.setElement(1, 7, 1);
 		natCoords.setElement(1, 8, 1);
 		natCoords.setElement(1, 9, 1);
-		natCoords.setElement(1, 10, 1 / 3);
-		natCoords.setElement(1, 11, -1 / 3);
-		natCoords.setElement(1, 12, -1 / 3);
-		natCoords.setElement(1, 13,  -1 / 3);
-		natCoords.setElement(1, 14, 1 / 3);
-		natCoords.setElement(1, 15, 1 / 3);
+		natCoords.setElement(1, 10, (0.333333333333333333));
+		natCoords.setElement(1, 11, -(0.333333333333333333));
+		natCoords.setElement(1, 12, -(0.333333333333333333));
+		natCoords.setElement(1, 13, -(0.333333333333333333));
+		natCoords.setElement(1, 14, (0.333333333333333333));
+		natCoords.setElement(1, 15, (0.333333333333333333));
 
 		return natCoords;
 	}
