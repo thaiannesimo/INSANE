@@ -323,8 +323,48 @@ public class FillHEDSFromLoadingsData {
 									domainInitialInternalVariableLoad.setList(pointsLoad);
 									domainLoads.add(domainInitialInternalVariableLoad);
 									loading.getElementLoads().put(elmLabel, domainLoads);
-								}	// end of Read each "<InitialInternalVariableLoad ...>"							
-								
+								}	// end of Read each "<InitialInternalVariableLoad ...>"
+									
+								// Read each "<TemperatureVariationLoad ...>"
+								if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("TemperatureVariationLoad"))) {
+									ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
+									text = xmlElement.getText().trim();
+									String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+									Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+									while (elmLoadIter.hasNext()) {
+										OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+										if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+											text = xmlElement2.getText().trim();
+											ptLoad = new PointLoad();
+											OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+											if (!(coords == null)) {
+												text = coords.getText().trim();
+												StringTokenizer stk = new StringTokenizer(text, " ");
+												double x = Double.parseDouble(stk.nextToken());
+												double y = Double.parseDouble(stk.nextToken());
+												double z = Double.parseDouble(stk.nextToken());
+												ptLoad.setCoord(new IPoint3d(x, y, z));
+											}
+											OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+											if (!(loadValue == null)) {
+												text = loadValue.getText().trim();
+												StringTokenizer stk = new StringTokenizer(text, " ");
+												DoublePointValues dpv = new DoublePointValues();
+												int cont = stk.countTokens();
+												for (int i = 0; i < cont; i++) {
+													dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+												}
+												ptLoad.setLoad(dpv);
+											}
+											pointsLoad.add(ptLoad);
+										}
+									}																		
+									DomainLoad domainTemperatureVariationLoad = new DomainLoad();
+									domainTemperatureVariationLoad.setList(pointsLoad);
+									domainLoads.add(domainTemperatureVariationLoad);
+									loading.getElementLoads().put(elmLabel, domainLoads);
+								}	// end of Read each "<TemperatureVariationLoad ...>"								
+																		
 								// Read each "<ThermalLoad ...>"
 								if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
 									text = xmlElement.getText().trim();
