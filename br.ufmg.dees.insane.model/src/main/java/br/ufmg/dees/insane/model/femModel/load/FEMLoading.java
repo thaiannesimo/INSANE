@@ -52,6 +52,7 @@ public class FEMLoading implements Serializable {
 	private HashMap<Element, ArrayList<ElementLoad>> elmAreaLoads;
 	private HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads;
 	private HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads;
+	private HashMap<Element, ArrayList<ElementLoad>> elmTempVarLoads;
 	private HashMap<Element, DoublePointValues> elmThermalLoad;
 
 	/**
@@ -65,6 +66,7 @@ public class FEMLoading implements Serializable {
 		this.elmAreaLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 		this.elmVolumeLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 		this.elmIniIntVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+		this.elmTempVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
 		this.elmThermalLoad = new HashMap<Element, DoublePointValues>(2);
 	}
 
@@ -238,6 +240,14 @@ public class FEMLoading implements Serializable {
 	public HashMap<Element, ArrayList<ElementLoad>> getElmIniIntVarLoads() {
 		return this.elmIniIntVarLoads;
 	}
+	
+	/**
+	 * The method returns the nodalValues.
+	 * @return  Returns the nodalValues.
+	 */
+	public HashMap<Element, ArrayList<ElementLoad>> getElmTempVarLoads() {
+		return this.elmTempVarLoads;
+	}
 
 	/**
 	 * The method set the field elmLineLoads from the parameter elmLineLoads.
@@ -393,7 +403,7 @@ public class FEMLoading implements Serializable {
 	}
 	
 	/**
-	 * The method set the field elmVolumeLoads from the parameter elmIniIntVarLoads.
+	 * The method set the field elmIniIntVarLoads from the parameter elmIniIntVarLoads.
 	 * @param elmIniIntVarLoads The elmIniIntVarLoads to set.
 	 */
 	public void setElmIniIntVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads) {
@@ -443,6 +453,56 @@ public class FEMLoading implements Serializable {
 		elmIniIntVarLoads.put(key, list);
 	}	
 	
+	/**
+	 * The method set the field elmElmTempVarLoads from the parameter elmElmTempVarLoads.
+	 * @param elmIniIntVarLoads The elmIniIntVarLoads to set.
+	 */
+	public void setElmTempVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads) {
+		this.elmTempVarLoads = elmIniIntVarLoads;
+	}
+
+	/** 
+	 * Returns the element Temperature Variation loads list.
+	 * @param key An element.
+	 * @return The corresponding Temperature Variation loads list.
+	 */
+	public ArrayList<ElementLoad> getElmTempVarLoads(Element key) {
+		return elmTempVarLoads.get(key);
+	}
+
+	/** 
+	 * Returns true if the elmTempVarLoads has the element as key.
+	 * @param key An element.
+	 * @return True if the map has the element as key.
+	 */
+	public boolean elmTempVarLoadsContainsKey(Element key) {
+		return elmTempVarLoads.containsKey(key);
+	}
+
+	/** 
+	 * Sets an ArrayList of ElementLoad at a key of elmValues.
+	 * @param key An element.
+	 * @param obj The ArrayList of ElementLoad to set.
+	 */
+	public void setTempVarLoad(Element key, ArrayList<ElementLoad> obj) {
+		this.elmTempVarLoads.put(key, obj);
+	}
+
+	/**
+	 * This method adds an object to an ArrayList stored in the HashMap ElementValues.
+	 * @param key The key corresponding to the ArrayList in ElementValues.
+	 * @param value The object to be added to the ArrayList.
+	 */
+	public void addTempVarLoad(Element key, ElementLoad value) {
+		ArrayList<ElementLoad> list;
+		if (elmTempVarLoads.containsKey(key)) {
+			list = elmTempVarLoads.get(key);
+		} else {
+			list = new ArrayList<ElementLoad>();
+		}
+		list.add(value);
+		elmTempVarLoads.put(key, list);
+	}	
 	
 	/**
 	 * The method returns the elmThermalLoad.
