@@ -30,6 +30,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -80,6 +81,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
+			Material material = degeneration.getMaterial();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -101,7 +103,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 				IMatrix matrizBtransposeC = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 				matrizBtransposeC.mulTransposeLeft(matrixB, matrixC);				
 				//Calculate the initial strain at the active Gauss Point:
-				IVector initialStrain = this.getInitrialStrainAtNaturalCoordinate(analysisModel,shapeFunction);
+				IVector initialStrain = this.getInitrialStrainAtNaturalCoordinate(analysisModel, material, shapeFunction);
 				feqActiveGaussPoint.mul(matrizBtransposeC, initialStrain);			
 				double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 				double weight = degeneration.getRepresentation().getWeight();
@@ -118,7 +120,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 	}
 
 
-	protected IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, IVector shapeFunction){
+	protected IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){
 		int numInternalVariables = analysisModel.getNumberOfInternalVariables();		
 		DoublePointValues initialStrain = new DoublePointValues();
 		//Initialize the DoublePointValues to the desired size with zeros:
