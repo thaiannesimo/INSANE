@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -58,8 +59,8 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
  * | Apu | App | |X"p|   | Bpu | Bpp | |X'p|   | Cpu | Cpp | |Xp|   |Ru|   |Fu| <br>
  * 
- * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
- * @since July 2005, last modified September 2007
+ * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
+ * @since July 2005, last modified June 2015
  */
 public class FemAssembler implements Assembler, Serializable {
 
@@ -998,7 +999,24 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);
 			}
-			
+				
+			// Setting element temperature variation loads
+			HashMap<Element, ArrayList<ElementLoad>> etvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
+			Set<Element> elmTempVarKeys = etvmap.keySet();
+			Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
+			while (elmTempVarIter.hasNext()) {
+				Element elm = elmTempVarIter.next();
+				ArrayList<ElementLoad> elList =etvmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elTempVarList.add(el);
+				}
+				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, elTempVarList);
+			}			
+						
 			// Setting thermal loads
 			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 			Set<Element> tlKeys = tlmap.keySet();
@@ -1123,7 +1141,24 @@ public class FemAssembler implements Assembler, Serializable {
 				elIniIntVarList.add(el);
 			}
 			elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);	
-		}		
+		}
+		
+		// Setting element temperature variation loads
+		HashMap<Element, ArrayList<ElementLoad>> etvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
+		Set<Element> elmTempVarKeys = etvmap.keySet();
+		Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
+		while (elmTempVarIter.hasNext()) {
+			Element elm = elmTempVarIter.next();
+			ArrayList<ElementLoad> elList =etvmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+				el.scale(lcase.getValue(time));
+				elTempVarList.add(el);
+			}
+			elm.getElementValues().put(Element.TEMPERATURE_VARIATION, elTempVarList);
+		}
 		
 		// Setting thermal loads
 		HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
