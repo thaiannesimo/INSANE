@@ -136,7 +136,7 @@ Thread threadDlg = new Thread(dlg);
 
 		double tStart = new Date().getTime();
 
-		VariableDistanceBoundary boundary = new VariableDistanceBoundary(initial, originalDataStructure, exp, smoothLevel);
+		VariableDistanceBoundary boundary = new VariableDistanceBoundary(originalDataStructure, exp, smoothLevel);
 		boundary.divideBoundary();
 
 		double tEnd = new Date().getTime();

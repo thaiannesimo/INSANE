@@ -136,16 +136,17 @@ public class Boundary {
 
 					Edge edgeAux = originalDataStructure.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge();
 
-					boolean alreadyExists1 = false;	
+					boolean alreadyExists = false;	
 
 					for (int e = 0; e < outerEdges.size(); e++) {
 						if (edgeAux.isSimilarTo(outerEdges.get(e))) {
 							edgeAux = outerEdges.get(e);
-							alreadyExists1 = true;
+							alreadyExists = true;
+							break;
 						}
 					}
 
-					if (alreadyExists1) {
+					if (alreadyExists) {
 						outerEdges.remove(edgeAux);
 						innerEdges.add(edgeAux);
 					} else {
@@ -158,9 +159,9 @@ public class Boundary {
 			for (int i = 0; i < innerEdges.size(); i++) {
 
 				Curve curve = innerEdges.get(i).getShapeCurve();
+
 				if (curve == null) {
 					curve = new LinearCurve(innerEdges.get(i).getVStart().getCoords(), innerEdges.get(i).getVEnd().getCoords());
-
 				}
 
 				double edgeLenght = innerEdges.get(i).getLength();
@@ -178,8 +179,35 @@ public class Boundary {
 
 			}
 
+			ArrayList<Edge> outerEdgesInOrder = new ArrayList<Edge>();
+
+			outerEdgesInOrder.add(outerEdges.get(0));
+			outerEdges.remove(0);
+
+
+			while (outerEdges.size() > 0) {
+
+
+				for (int i = 0; i < outerEdges.size(); i++) {
+
+					if (outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart().isTheSame(outerEdges.get(i).getVStart())
+							|| outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVStart().isTheSame(outerEdges.get(i).getVEnd())
+							|| outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVEnd().isTheSame(outerEdges.get(i).getVStart())
+							|| outerEdgesInOrder.get(outerEdgesInOrder.size() - 1).getVEnd().isTheSame(outerEdges.get(i).getVEnd())) {
+
+						outerEdgesInOrder.add(outerEdges.get(i));
+						outerEdges.remove(i);
+						i += -1;
+						
+					}		
+
+				}
+
+			}
+
+
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-			heList = this.originalDataStructure.getHalfEdgesToFace(outerEdges);
+			heList = this.originalDataStructure.getHalfEdgesToFace(outerEdgesInOrder);
 
 			Loop loop = new Loop();
 			loop.setHalfEdgeList(heList);
