@@ -60,10 +60,12 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
+import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -145,6 +147,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 			sel.setAMatrix(cuu);
 			
+			SparseMatrix sm = null;
+			FlameMatrix fm = null;
+			if (this.getSolverType() == 100) {
+//				fm = new FlameMatrix(cuu);
+			} else if (this.getSolverType() == 200) {
+				sm = new SparseMatrix(cuu);
+			}
+			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
 //			// get the system environment variables    
 //			Map<String, String> envMap = System.getenv();
@@ -181,35 +191,61 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //			// end debug
 
 			// Choice of the solver:
+			long startTime = System.currentTimeMillis();
+			String solverName = new String();
 						if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
 							sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-
+							solverName = "babuskaSolverWithPCCGDiag";
 						} else if (this.getSolverType() == 2) { // Babuska Method with Crout
 							sel.babuskaSolverWithCrout(cuu, sel.getBVector());
+							solverName = "babuskaSolverWithCrout";
 
 						} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
 							sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+							solverName = "babuskaSolverWithCholesky";
 
 						} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
 							sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+							solverName = "babuskaSolverWithPCCGCholInc";
 
 						} else if (this.getSolverType() == 5) { // Cholesky Method
 							sel.choleskySolver(cuu, sel.getBVector());
+							solverName = "Cholesky";
 
 						} else if (this.getSolverType() == 6) { // Crout Method
 							sel.croutSolver(cuu, sel.getBVector());
+							solverName = "Crout";
 
 						} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
 							sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+							solverName = "preconditionedConjugateGradientsSolver";
+
+						} else if (this.getSolverType() == 8) { // Cholesky Skyline
+							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							solverName = "Cholesky Skyline";
 
 						} else if (this.getSolverType() == 9) { // LDL^T Skyline
-							//sel.croutSolver(cuu, sel.getBVector());
 							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							solverName = "LDL^T Skyline";
+
+						} else if (this.getSolverType() == 100) { // Flame 
+							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							solverName = "Flame";
+							
+						} else if (this.getSolverType() == 200) { // SuiteSparse
+							double[] w = new double[sel.getBVector().getSize()];
+							w = sm.sparseSolver(sel.getBVector().getVector(), w);
+							sel.setXVector(new IVector(w));
+							solverName = "SuiteSparse/umfpack";
 							
 						} else {
 							sel.croutSolver(cuu, sel.getBVector());
+							solverName = "Default (Crout)";
 						}
-
+						
+			long endTime = System.currentTimeMillis();
+			System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
+			
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
 

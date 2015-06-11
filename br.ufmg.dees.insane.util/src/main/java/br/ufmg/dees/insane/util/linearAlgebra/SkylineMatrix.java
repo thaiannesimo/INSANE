@@ -145,7 +145,6 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
 	 */
 	@Override
 	public int getNumCol() {
-//		public final int getNumCol() {
 		return this.numberOfColumns;
 	}
 

@@ -24,7 +24,25 @@
     <version>1.0.2</version>
 	</dependency>
     
-    
+	<dependency>
+  		<groupId>com.github.fommil.netlib</groupId>
+		<artifactId>all</artifactId>
+		<version>1.1.2</version>
+		<type>pom</type>
+	</dependency>
+
+	<dependency>
+		<groupId>org.la4j</groupId>
+		<artifactId>la4j</artifactId>
+		<version>0.5.5</version>
+	</dependency>
+
+	<dependency>
+		<groupId>org.jblas</groupId>
+		<artifactId>jblas</artifactId>
+		<version>1.2.4</version>
+	</dependency>
+
   </dependencies>
   
   <!-- More Project Information -->
