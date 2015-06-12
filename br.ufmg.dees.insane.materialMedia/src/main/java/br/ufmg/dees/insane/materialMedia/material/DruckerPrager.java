@@ -48,16 +48,18 @@ public class DruckerPrager extends ElastoPlasticMaterial {
 	public static final String FRICTIONAL_ANGLE = "FRICTIONAL_ANGLE";
 	
 	public static final String DILATANCY_ANGLE = "DILATANCY_ANGLE";
+	
+	public static final String MOHR_COULOMB_APROX = "MOHR_COULOMB_APROX";
 	/**
 	 * Constructs a Drucker Prager Material and sets its type to "DruckerPrager".
 	 */
 	public DruckerPrager() {
 		this.setLabel("DruckerPrager");
-		this.setMaterialValues(new HashMap<String, Double>(6));
+		this.setMaterialValues(new HashMap<String, Double>(7));
 	}
 
 	/**
-	 * Constructs a Von Mises Material and sets its type to "DruckerPrager",
+	 * Constructs a Drucker-Prager Material and sets its type to "DruckerPrager",
 	 * its elasticity modulus to elast, its poisson ratio to ni, 
 	 * its yielding stress to fy and its hardening modulus to hardening.
 	 * @param elast elast
@@ -67,12 +69,13 @@ public class DruckerPrager extends ElastoPlasticMaterial {
 	 * @param frictional frictional
 	 * @param dilatancy dilatancy
 	 */
-	public DruckerPrager(double elast, double hardening, double ni, double fy, double frictional, double dilatancy) {
+	public DruckerPrager(double elast, double hardening, double ni, double fy, double frictional, double dilatancy, double aprox) {
 		this.setLabel("DruckerPrager");
 		this.setMaterialValues(new HashMap<String, Double>(6));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(DruckerPrager.FRICTIONAL_ANGLE, frictional);
 		this.setMaterialValues(DruckerPrager.DILATANCY_ANGLE, dilatancy);
+		this.setMaterialValues(DruckerPrager.MOHR_COULOMB_APROX, aprox);
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy);
@@ -90,12 +93,13 @@ public class DruckerPrager extends ElastoPlasticMaterial {
 	 * @param frictional frictional
 	 * @param dilatancy dilatancy
 	 */
-	public DruckerPrager(double elast, double hardening, double kinematichardening, double ni, double fy, double frictional, double dilatancy) {
+	public DruckerPrager(double elast, double hardening, double kinematichardening, double ni, double fy, double frictional, double dilatancy, double aprox) {
 		this.setLabel("DruckerPrager");
-		this.setMaterialValues(new HashMap<String, Double>(7));
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(DruckerPrager.FRICTIONAL_ANGLE, frictional);
 		this.setMaterialValues(DruckerPrager.DILATANCY_ANGLE, dilatancy);
+		this.setMaterialValues(DruckerPrager.MOHR_COULOMB_APROX, aprox);
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, kinematichardening);
 		this.setMaterialValues(Material.POISSON, ni);

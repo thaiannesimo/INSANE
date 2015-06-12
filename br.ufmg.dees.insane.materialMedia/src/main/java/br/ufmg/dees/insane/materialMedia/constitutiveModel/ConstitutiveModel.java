@@ -48,8 +48,10 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMDruckerPrager;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMicropolarVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMOttosen;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMRankine;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
@@ -504,6 +506,18 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_DruckerPrager");
 			SLFEPCMDruckerPrager filter = new SLFEPCMDruckerPrager();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFEPCM_Rankine")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Rankine");
+			SLFEPCMRankine filter = new SLFEPCMRankine();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFEPCM_Ottosen")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Ottosen");
+			SLFEPCMOttosen filter = new SLFEPCMOttosen();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFEPCM_Micromorphic_Plasticity_VonMises")) {

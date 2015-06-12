@@ -337,7 +337,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));								// double elast, double hardening, double ni, double fy, double r, double s
 		imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));														// double elast, double hardening, double ni, double fy
 		imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));													// double elast, double hardening, double kinematichardening, double ni, double fy
-		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54));										// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
+		imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1));									// double elast, double hardening, double ni, double fy, double frictional, double dilatancy
 		imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));							// double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
 		imats.add(new ThermoForceMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
 		imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));									// double e0, double ni, double ft, double bth, double b, double gf																													
@@ -427,6 +427,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (DruckerPrager.class.getSimpleName().equals(mat)) {
 			material = new DruckerPrager();
+		}
+		if (Ottosen.class.getSimpleName().equals(mat)) {
+			material = new Ottosen();
 		}
 		if (PolarVonMises.class.getSimpleName().equals(mat)) {
 			material = new PolarVonMises();
@@ -592,6 +595,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof DruckerPrager) {
 			return DruckerPrager.class.getSimpleName();
 		}
+		if (mat instanceof Ottosen) {
+			return Ottosen.class.getSimpleName();
+		}
 		if (mat instanceof PolarVonMises) {
 			return PolarVonMises.class.getSimpleName();
 		}
@@ -754,6 +760,9 @@ public abstract class Material implements Serializable, Documentable {
 			return true;
 		}
 		if (mat instanceof DruckerPrager) {
+			return true;
+		}
+		if (mat instanceof Ottosen) {
 			return true;
 		}
 		if (mat instanceof PolarVonMises) {

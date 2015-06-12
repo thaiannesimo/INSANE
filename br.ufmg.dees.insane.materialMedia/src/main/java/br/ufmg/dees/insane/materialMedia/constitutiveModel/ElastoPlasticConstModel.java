@@ -123,8 +123,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 		IMatrix c1 = c.inverse();
 		IVector stress = new IVector(am.getNumberOfDualInternalVariables());
 		try {
-			this.cuttingPlane(e, c, am, mat, mp, previous, stress);
-			//this.closestPoint(e, c, c1, am, mat, mp, previous, stress);
+				this.closestPoint(e, c, c1, am, mat, mp, previous, stress);
 		} catch (ReturnNotAchieved exc) {
 			System.out.println(exc.getMessage() + "to try with cutting-plane");
 			try {

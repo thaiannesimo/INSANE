@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
 import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.DruckerPrager;
@@ -56,6 +57,21 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor m = this.getInelasticPotentialGrad(am, mat, cv); // m = stress based
+		Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain based
+		mb.scale(-1.0);
+		return mb;
+	}
+
+	/** {@inheritDoc} */
+	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv); // n = stress based
+		Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain based
+		return nb;
+	}
+	
+	/** {@inheritDoc} */
+	public Tensor getInelasticPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
 		double trSig = m.getElement(0, 0) + m.getElement(1, 1) + m.getElement(2, 2);
 		if (trSig != 0) {
@@ -79,13 +95,11 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 				return s;
 			}
 		}
-		//Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain based
-		m.scale(-1.0);
 		return m;
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getLoadingFunctionPotentialGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));  // n = stress based
 		double trSig = n.getElement(0, 0) + n.getElement(1, 1) + n.getElement(2, 2);
 		if (trSig != 0) {
@@ -109,7 +123,6 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 				return s;
 			}
 		}
-		//Tensor nb = this.getLoadingFunctionPotentialGrad(am, mat, cv).ijklDOTkl(n); // nb = strain based
 		return n;
 	}
 	/** {@inheritDoc} */
@@ -164,25 +177,42 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 */
 	private double getEta(Material mat, HashMap<Object, Object> cv) {
 		double phi = mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE);
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
 		double eta = 0.0;
 		//{Meridiano de Tração Theta = 0º}
-		if (sig.getElement(0, 0) > sig.getElement(1, 1)) {
-		if (sig.getElement(1, 1) == sig.getElement(2, 2)) {
+		if (aux==1) {
 			eta = (6.0 / Math.sqrt(3.0)) * (Math.sin(phi)) / (3.0 - Math.sin(phi));
-			}
 		}
 		//{Meridiano de Compressão Theta = 60º}	
-		if (sig.getElement(0, 0) == sig.getElement(1, 1)) {
-		if (sig.getElement(1, 1) > sig.getElement(2, 2)) {
+		if (aux==2) {
 			eta = (6.0 / Math.sqrt(3.0)) * (Math.sin(phi)) / (3.0 + Math.sin(phi));
-			}
 		} else {
 			eta = (3.0 * Math.sin(phi)) / Math.sqrt(3.0);
 		}
 		return eta;
 	}
 	
+	/**
+	 * @param mat mat.
+	 * @param cv cv.
+	 * @return xsi.
+	 */
+	/*private double getXsi(Material mat, HashMap<Object, Object> cv) {
+		double phi = mat.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE);
+		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
+		double xsi = 0.0;
+		//{Meridiano de Tração Theta = 0º}
+		if (aux==1) {
+			xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 - Math.sin(phi));
+		}
+		//{Meridiano de Compressão Theta = 60º}	
+		if (aux==2) {
+			xsi = (6.0 / Math.sqrt(3.0)) * (Math.cos(phi)) / (3.0 + Math.sin(phi));
+		} else {
+			xsi = (2.0 * Math.cos(phi)) / Math.sqrt(3.0);
+		}
+		return xsi;
+	}*/
 	
 	/**
 	 * @param mat mat
@@ -191,19 +221,15 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 */
 	private double getEtat(Material mat, HashMap<Object, Object> cv) {
 		double psi = mat.getMaterialValues(DruckerPrager.DILATANCY_ANGLE);
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+		double aux = mat.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX);
 		double etat = 0.0;
 		//{Meridiano de Tração Theta = 0º}
-		if (sig.getElement(0, 0) > sig.getElement(1, 1)) {
-		if (sig.getElement(1, 1) == sig.getElement(2, 2)) {
+		if (aux == 1) {
 			etat = (6.0 / Math.sqrt(3.0)) * (Math.sin(psi)) / (3.0 - Math.sin(psi));
 			}
-		}
 		//{Meridiano de Compressão Theta = 60º}	
-		if (sig.getElement(0, 0) == sig.getElement(1, 1)) {
-		if (sig.getElement(1, 1) > sig.getElement(2, 2)) {
+		if (aux == 2) {
 			etat = (6.0 / Math.sqrt(3.0)) * (Math.sin(psi)) / (3.0 + Math.sin(psi));
-			}
 		} else {
 			etat = (3.0 * Math.sin(psi)) / Math.sqrt(3.0);
 		}
@@ -354,11 +380,12 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @return vector
 	 */
 	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor t = this.getLoadingFunctionPotential(am, mat, cv);
+		Tensor t = this.getLoadingFunctionPotentialGrad(am, mat, cv);
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
 		return r;
 	}
 
+	
 	/**(non-Javadoc).
 	 * Para fluxo plástico não-associativo: Derivada do função potencial pelas variáveis internas.
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
@@ -369,10 +396,9 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 	 * @return vector
 	 */
 	public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
 		IVector fYGIV = new IVector(1);
-		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-		fYGIV.setElement(0, (-1.0 / 3.0) * trSig);
+		double eta = this.getEta(mat, cv);
+		fYGIV.setElement(0, (eta / 3.0) + (1.0 / Math.sqrt(3.0)));		
 		return fYGIV;
 	}
 
@@ -388,9 +414,9 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		// qvm = [(1/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(1/2) ^ 0.5] * norm[s[n+1]ij]
 		boolean apex = (Boolean) cv.get(SLFEPCMDruckerPrager.APEX);
 		if (!apex) {
-			double qvm = Math.sqrt(this.getJ2(cv));
+			double qvm = Math.sqrt(3.0 * this.getJ2(cv));
 			// m = [(1/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
-			Tensor n = this.getLoadingFunctionPotential(am, mat, cv);
+			Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv);
 			// normM = (1/2) * 0.5
 			double normM = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
 			// a = s[n+1]ij / norm[s[n+1]ij]
@@ -425,7 +451,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 			Tensor aux2 = aux1.sub3(a.ijVECkl(a));
 			Tensor d2fds2 = new Tensor(4);
 			// ((1/2) / [(1/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
-			d2fds2 = aux2.scale2(1.0 / (qvm * 2.0));
+			d2fds2 = aux2.scale2(3.0 / (Math.sqrt(3.0) * qvm * 2.0));
 	
 			return am.reduceToMatrix(d2fds2);
 				} else {

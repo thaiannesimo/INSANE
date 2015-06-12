@@ -57,6 +57,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMDrucker
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMaterialPointVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMMicropolarVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMOttosen;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
@@ -225,6 +227,17 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (this.getFilter() instanceof SLFEPCMDruckerPrager) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		} else if (this.getFilter() instanceof SLFEPCMRankine) {
+			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		}else if (this.getFilter() instanceof SLFEPCMOttosen) {
+			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			//IVector a = am.getActiveDualInternalVariablesVector(s.getTensor());
+			//IMatrix t = (IMatrix) cv.get(SLFEPCMOttosen.TRANSFORMATION_MATRIX);
+			
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
@@ -447,6 +460,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFEPCM_DruckerPrager")) {
 			filter = new SLFEPCMDruckerPrager();
+			return filter;
+		} else if (constModel.equals("SLFEPCM_Rankine")) {
+			filter = new SLFEPCMRankine();
+			return filter;
+		} else if (constModel.equals("SLFEPCM_Ottosen")) {
+			filter = new SLFEPCMOttosen();
 			return filter;
 		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();

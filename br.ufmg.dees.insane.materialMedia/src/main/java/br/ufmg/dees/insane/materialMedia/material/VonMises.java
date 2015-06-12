@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -394,9 +395,14 @@ public class VonMises extends ElastoPlasticMaterial {
 		if (a instanceof VonMisesConstModel) {
 			return true;
 		} else if (a instanceof UCMSingleLoadingFunction) {
-			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises && !(this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))) {
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVonMises  && !(this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))) {
 				return true;				
 			}
+		
+			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMRankine && !(this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))) {
+				return true;				
+			}
+			
 			if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMVMisesMixHardening && this.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS)) {
 				return true;
 			}		

@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ReturnMappingAlgorithm;
 //import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -53,7 +54,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SLFConstituti
 	/** The number maximum of iteractions. */
 	//private final int maxIte = 1000;
 	//private boolean conv = false;
-    private ReturnMappingAlgorithm returnMappingAlgorithm;
+    private ReturnMappingAlgorithm returnMappingAlgorithm = new ClosestPointProjection();
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
 	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";

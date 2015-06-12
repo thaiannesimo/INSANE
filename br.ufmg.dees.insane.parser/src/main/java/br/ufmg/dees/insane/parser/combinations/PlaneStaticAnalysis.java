@@ -143,6 +143,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	private static final String SLFOCM_PLASTICITY_VONMISES = "Plasticity - SLFOCM_Plasticity_VonMises";
 	private static final String SLFEPCM_MIX_HARDENING_VONMISES = "Plasticity - SLFEPCM_Mix_Hardening_VonMises";
 	private static final String SLFEPCM_DRUCKER_PRAGER = "Plasticity - SLFEPCM_DruckerPrager";
+	private static final String SLFEPCM_RANKINE = "Plasticity - SLFEPCM_Rankine";
 	private static final String SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES = "Plasticity - SLFEPCMMicropolarVonMises";
 	private static final String MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE = "Themodynamical Damage - MLFOCM_Themodynamical_Force_Damage";
 	private static final String SLFOCM_PSEUDO_RANKINE = "Orthotropic Damage - SLFOCM_PseudoRankine";
@@ -213,7 +214,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
 	/** {@inheritDoc} */
 	public String[] getConstitutiveModelTypes() {
-		String[] types = new String[20];
+		String[] types = new String[21];
 		types[0] = PlaneStaticAnalysis.LINAR_ANALYSIS;		
 		types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
 		types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
@@ -230,12 +231,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		types[13] = PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES;
 		types[14] = PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES;
 		types[15] = PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER;
+		types[16] = PlaneStaticAnalysis.SLFEPCM_RANKINE;
 //		types[] = PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES;
-		types[16] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
-		types[17] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
+		types[17] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
+		types[18] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
 //		types[] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
-		types[18] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
-		types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
+		types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
+		types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
 		return types;
 	}
 
@@ -574,6 +576,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			text = "SLFEPCM_Mix_Hardening_VonMises";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
 			text = "SLFEPCM_DruckerPrager";
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
+			text = "SLFEPCM_Rankine";	
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
 			text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
@@ -1675,6 +1679,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 			//setting the defaut Material
 			this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
+			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+			
+			//setting the default Material at default Degeneration
+			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
+		
+		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
+			text = "SLFEPCM_Rankine";
+			
+			this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+			
+			//setting the defaut Material
+			this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
 			this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 			
 			//setting the default Material at default Degeneration

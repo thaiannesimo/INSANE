@@ -77,6 +77,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 					Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
 					Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
 					cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
+					//
+					filter.getApex(am, mat, cv);
 					// computing hardening law
 					q = filter.getInternalVariables(am, mat, cv, previous);
 					cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
@@ -84,8 +86,7 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
 					double f = filter.getLoadingFunction(am, mat, cv, previous);
 					// computing the residual flow rule
 					IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
-					//
-					filter.getApex(am, mat, cv);
+					
 					// checking the convergence of the process
 					if (k == 0 && f <= tol1) {
 						conv = true;
