@@ -453,8 +453,7 @@ public class Ottosen extends ElastoPlasticMaterial {
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getBulkModulus() { // Bulk Modulus - Mï¿½dulo Volumï¿½trico
+	public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico
 		return 0;
 	}
 }
-

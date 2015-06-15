@@ -577,7 +577,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
 			text = "SLFEPCM_DruckerPrager";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
-			text = "SLFEPCM_Rankine";	
+			text = "SLFEPCM_Rankine";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
 			text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
@@ -1683,7 +1683,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-		
+
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
 			text = "SLFEPCM_Rankine";
 			
@@ -1695,7 +1695,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 			//setting the default Material at default Degeneration
 			this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");		
-			
+				
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
 			text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
 			

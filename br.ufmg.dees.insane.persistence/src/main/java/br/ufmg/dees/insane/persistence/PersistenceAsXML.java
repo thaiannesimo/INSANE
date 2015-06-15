@@ -126,6 +126,7 @@ import br.ufmg.dees.insane.materialMedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
+import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DoerrBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
@@ -143,7 +144,6 @@ import br.ufmg.dees.insane.materialMedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMicropolarMaterial;
-import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -1226,17 +1226,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			} // end of if (!(iterStragListElement==null)){
 
 			// Read "<ReturnMappingAlgorithm ...>"
-
-						xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
-						returnMappingAlgorithm = new ClosestPointProjection();
-						if (!(xmlElement == null)) {
-							text = xmlElement.getText().trim();
-							returnMappingAlgorithm = ReturnMappingAlgorithm.createInstance(text);
-							if (returnMappingAlgorithm == null) {
-								throw new Exception("Invalid ReturnMappingAlgorithm");
-							}
-						} // end of if (!(xmlElement==null))
-
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
 			returnMappingAlgorithm = new ClosestPointProjection();
 			if (!(xmlElement == null)) {
@@ -1246,7 +1235,6 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					throw new Exception("Invalid ReturnMappingAlgorithm");
 				}
 			} // end of if (!(xmlElement==null))
-
 	
 			// Read "<ModalProblem ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
@@ -3196,6 +3184,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((DeVreeMaterial) mat).setDamageLaw(dl);
+						}
+						// Read "<DeVreeMicropolarDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeMicropolarDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((DeVreeMicropolarMaterial) mat).setDamageLaw(dl);
 						}
 						// Read "<LemaitreChabocheDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheDamageLaw"));
@@ -5336,8 +5331,84 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								}
 								elmLoad.initShape();
 								load.addVolumeLoad(elm, elmLoad);
-							} // end of Read each "<AreaLoad ...>"
+							} // end of Read each "<VolumeLoad ...>"
 
+							// Read each "<InitialInternalVariableLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialInternalVariableLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementInitialStrainLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addIniIntVarLoad(elm, elmLoad);																
+							} // end of Read each "<InitialInternalVariableLoad ...>"							
+						
+							// Read each "<TemperatureVariationLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("TemperatureVariationLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementInitialStrainLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addTempVarLoad(elm, elmLoad);																
+							} // end of Read each "<TemperatureVariationLoad ...>"
+			
 							// Read each "<ThermalLoad ...>"
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
 								text = xmlElement.getText().trim();
@@ -9087,19 +9158,82 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			System.out.println("Error fill file from Enrichment");
 		}
 	}
+
+	/**
+	 * This Method fill a xml file with discontinuities by GFEM data.
+	 */
+	public void fillFileFromDiscontinuitiesByGFEM() {
+
+		try {
+			// Creating format
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			DiscontinuityByGFEM discontinuity;
+
+			// ***DISCONTINUITIES TREE***
+
+			// Creating element "DiscontinuityList"
+			OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+			elmModel.addChild(elmDiscontinuityList);
+
+			// Creating DOM elements "Discontinuity"
+			ListIterator<DiscontinuityByGFEM> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+			while (discontinuities.hasNext()) {
+				discontinuity = discontinuities.next();
+				// Creating element "Discontinuity"
+				OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+				elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+				elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+				elmDiscontinuityList.addChild(elmDiscontinuity);
+
+				// Creating element "firstPoint"
+				if (discontinuity.getFirstPoint() != null) {
+					OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("###0.000000");
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+					elmDiscontinuity.addChild(elmFirstPoint);					
+				}
+
+				// Creating element "secondPoint"
+				if (discontinuity.getSecondPoint() != null) {
+					OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("###0.000000");
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getX()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getY()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getZ()))));
+					elmDiscontinuity.addChild(elmSecondPoint);					
+				}				
+							
+			} // End of creating elements "Discontinuity"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from Discontinuity");
+		}
+	}
 	
 	/**
 	 * This Method fill a xml file with nodes output data.
 	 */
 	public void fillFileFromNodesInputData() {
-
 		try {
 			// Creating formator
 			DecimalFormat fmt = new DecimalFormat();
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 			fsym.setDecimalSeparator('.');
 			fmt.setDecimalFormatSymbols(fsym);
-
 			// All the objects which will be serializes are referenced here
 			Node node;
 
@@ -9113,6 +9247,14 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			ListIterator<Node> nodes = model.getNodesList().listIterator();
 			while (nodes.hasNext()) {
 				node = nodes.next();
+				
+				int numberOfDegreesOfFreedom = node.getNumberOfDegreesOfFreedom();
+				
+				ArrayList<Integer> positionsOfInterest = new ArrayList<Integer>();
+				for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+					positionsOfInterest.add(i);
+				}
+				
 				OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
 				elmNode.addAttribute("label", "" + node.getLabel(), null);
 				elmNodeList.addChild(elmNode);
@@ -9219,9 +9361,9 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
 					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.00000E00");
-					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
-						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+					for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(positionsOfInterest.get(i))))));
+						if (i != numberOfDegreesOfFreedom - 1) {
 							elmPreVelocities.addChild(fac.createOMText(" "));
 						}
 					}
@@ -9232,9 +9374,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 					OMElement elmEnrichmentType = fac.createOMElement("EnrichmentType", "http://www.dees.ufmg.br", null);
 					ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+					ArrayList<EnrichmentType> auxEnrich = new ArrayList<EnrichmentType>();
 					for (int i = 0; i < enrich.size(); i++) {
-						elmEnrichmentType.addChild(fac.createOMText(String.valueOf(enrich.get(i).getLabel())));
-						if (i != enrich.size() - 1) {
+						if (!(enrich.get(i) instanceof DiscontinuousEnrichment)) {
+							auxEnrich.add(enrich.get(i));
+						}
+					}				
+					for (int i = 0; i < auxEnrich.size(); i++) {
+						elmEnrichmentType.addChild(fac.createOMText(String.valueOf(auxEnrich.get(i).getLabel())));
+						if (i != auxEnrich.size() - 1) {
 							elmEnrichmentType.addChild(fac.createOMText(" "));
 						}
 					}

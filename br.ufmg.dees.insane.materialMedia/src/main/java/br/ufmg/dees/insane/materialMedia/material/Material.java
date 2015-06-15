@@ -1,4 +1,4 @@
-/*
+ /*
  * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
@@ -310,7 +310,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
 		imats.add(new LeukartRammMaterial());
-		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�  
+		imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); 								// Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�
 		imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));			// double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());

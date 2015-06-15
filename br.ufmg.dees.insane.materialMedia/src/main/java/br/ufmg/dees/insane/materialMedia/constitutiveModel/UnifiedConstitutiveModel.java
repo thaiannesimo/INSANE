@@ -462,10 +462,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			filter = new SLFEPCMDruckerPrager();
 			return filter;
 		} else if (constModel.equals("SLFEPCM_Rankine")) {
-			filter = new SLFEPCMRankine();
+			filter = new SLFEPCMDruckerPrager();
 			return filter;
 		} else if (constModel.equals("SLFEPCM_Ottosen")) {
-			filter = new SLFEPCMOttosen();
+			filter = new SLFEPCMDruckerPrager();
 			return filter;
 		} else if (constModel.equals("SLFMMLeukartRamm")) {
 			filter = new SLFMMLeukartRamm();
