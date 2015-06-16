@@ -433,7 +433,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/** {@inheritDoc} */
 	public IVector getNu() {
 		if (this.getSizeOfXp() == 0) {
-			IVector pr0 = new IVector(1);
+			IVector pr0 = new IVector(0);
 			pr0.zero();
 			return pr0;
 		}

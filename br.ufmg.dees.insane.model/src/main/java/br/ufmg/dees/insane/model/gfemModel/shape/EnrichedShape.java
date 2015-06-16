@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -204,7 +206,16 @@ public class EnrichedShape extends Shape implements Serializable {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
+				}
+				else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
+					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+				}
+				else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichment) {
+					((StableCrackEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+				}
+				else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
@@ -218,7 +229,8 @@ public class EnrichedShape extends Shape implements Serializable {
 					String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
 
 					if (localEnricher.equalsIgnoreCase("0")) {
-						nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+						(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+						nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					} else {
 						// Getting twins from son element (when there are not
 						// twins, the twin will be the own element)
@@ -228,7 +240,8 @@ public class EnrichedShape extends Shape implements Serializable {
 							// enricher
 							if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
 								Element elementEnricher = twinElements.get(i);
-								nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementEnricher);
+								(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+								nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
 							}
 						}
 					}
@@ -1058,6 +1071,18 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
+					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichment) {
+					((StableCrackEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
@@ -1085,9 +1110,10 @@ public class EnrichedShape extends Shape implements Serializable {
 					String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
 
 					if (localEnricher.equalsIgnoreCase("0")) {
-						multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-						xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-						yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+						(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+						multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+						xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+						yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					} else {
 						// Getting twins from element son (if there are not
 						// twins the twin is the own element)
@@ -1097,9 +1123,10 @@ public class EnrichedShape extends Shape implements Serializable {
 							// enricher
 							if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
 								Element elementEnricher = twinElements.get(i);
-								multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementEnricher);
-								xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-								yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+								(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+								multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+								xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+								yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 							}
 						}
 					}

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -90,14 +91,8 @@ public class PolynomialEnrichment extends EnrichmentType {
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 		double c = naturalCoordsInGlobalCoords.getElement(2);
 
-		ArrayList<Double> multipliers = new ArrayList<Double>(); // for each
-		// nodal Dof
-		// (in this
-		// case all
-		// the nodal
-		// dofs have
-		// the same
-		// multiplier
+		ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+																// the nodal dofs have the same multiplier)
 
 		double xi = currentNode.getX();
 		double yi = currentNode.getY();
@@ -391,6 +386,50 @@ public class PolynomialEnrichment extends EnrichmentType {
 	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getOriginalShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setOriginalShape(Shape originalShape) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override

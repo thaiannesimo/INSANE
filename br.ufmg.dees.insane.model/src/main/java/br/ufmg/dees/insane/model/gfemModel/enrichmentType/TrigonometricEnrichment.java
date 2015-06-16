@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -284,6 +285,50 @@ public class TrigonometricEnrichment extends EnrichmentType {
 		return null;
 	}
 
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Shape getOriginalShape() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setOriginalShape(Shape originalShape) {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
 			IVector coordsOfxq, MfreeNode mfreeNode) {

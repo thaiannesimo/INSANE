@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -270,4 +271,50 @@ public abstract class EnrichmentType {
 		}
 		return null;
 	}
+	
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param g Integration point
+	 * @param currentNode currentNode
+	 * @param element element
+	 * @return EnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element);
+	
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param g Integration point
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return XDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param g Integration point
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return YDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+
+	/**
+	 * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
+	 * @param g Integration point
+	 * @param currentNode currentNode
+	 * @param localElement localElement
+	 * @return ZDerivedEnrichmentMultipliers
+	 */
+	public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement);
+	
+	/**
+	 * @return the original shape
+	 */
+	public abstract Shape getOriginalShape();
+
+	/** Set the original shape.
+	 * @param originalShape original shape.
+	 */
+	public abstract void setOriginalShape(Shape originalShape);
 }

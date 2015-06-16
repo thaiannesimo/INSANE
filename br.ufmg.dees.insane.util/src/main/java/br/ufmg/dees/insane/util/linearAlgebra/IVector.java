@@ -1128,6 +1128,26 @@ public class IVector implements Serializable, Cloneable {
 		this.setSize(finalSize);
 		this.vector = fVector.getVector();
 	}
+	
+
+	//***Malekan
+	/** 
+	 * 
+	 * @param Col
+	 * @return
+	 */
+	public IVector delElem(int Elem) {
+		IVector mSel = new IVector(this.size - 1);
+		int p = 0;
+		for(int i = 0; i < this.size; ++i){
+			if (i == Elem)
+					continue;
+			
+			mSel.vector[p] = this.vector[i];
+			++p;
+			}
+		return mSel; 
+    }
 
 	/**
 	 * Prints this vector using text as header.

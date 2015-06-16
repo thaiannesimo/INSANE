@@ -1849,4 +1849,39 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 	
+	//***Malekan
+	public IMatrix delRow(int Row) {
+		IMatrix mSel = new IMatrix(this.numRow - 1, this.numCol);
+		int p = 0;
+		for(int i = 0; i < this.numRow; ++i){
+			if (i == Row)
+				continue;
+			
+			int q = 0;
+			for(int j = 0; j < this.numCol; ++j){
+				mSel.matrix[p][q] = this.matrix[i][j];
+				++q;
+				}
+			++p;
+			}
+		return mSel; 
+    }
+	
+	//***Malekan
+	public IMatrix delCol(int Col) {
+		IMatrix mSel = new IMatrix(this.numRow, this.numCol - 1);
+		int p = 0;
+		for(int i = 0; i < this.numRow; ++i){
+			int q = 0;
+			for(int j = 0; j < this.numCol; ++j){
+				if (j == Col)
+					continue;
+				
+				mSel.matrix[p][q] = this.matrix[i][j];
+				++q;
+				}
+			++p;
+			}
+		return mSel; 
+    }
 }

@@ -229,6 +229,8 @@ import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
@@ -6428,6 +6430,95 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								enrich.setEnrichmentParameterZ(enrichZ);
 							}
 						}
+						//---------------------------------------------------------
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StablePolynomialEnrichment")) {
+							enrich = new StablePolynomialEnrichment();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichX = new ArrayList<Integer>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichX.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterX(enrichX);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichY = new ArrayList<Integer>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichY.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterY(enrichY);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichZ = new ArrayList<Integer>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichZ.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterZ(enrichZ);
+							}
+						}
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichment")) {
+							enrich = new StableCrackEnrichment();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichment) enrich).setLambda(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichment) enrich).setQ(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> theta = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									theta.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichment) enrich).setTheta0(theta.get(0));
+							}
+						}
+						//---------------------------------------------------------
+
+						
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment")) {
 							enrich = new CrackEnrichment();
 							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
