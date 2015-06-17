@@ -317,11 +317,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdMenu		itemBreak				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu		itemDivideFramed		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdMenu		itemSetAttributes		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	private static CmdMenu		itemDivideAndCreateMesh	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdMenu		itemCavendish			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdMenu		itemDivideAndCreateMesh	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdMenu		itemCavendish			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu		itemSetNodalDistance	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdMenu		itemCavendishVD			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdMenu		itemGridBased			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdMenu		itemCavendishVD			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdMenu		itemGridBased			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 
 	// ****************************************************************************
 	// ToolBars Butons
@@ -394,11 +394,11 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdButton	btnBreak				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdButton	btnDivideFramed			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton	btnSetAttributes		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
-	private static CmdButton	btnDivideAndCreateMesh 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdButton	btnCavendish 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton	btnDivideAndCreateMesh 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdButton	btnCavendish 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton	btnSetNodalDistance			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton	btnCavendishVD 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdButton	btnGridBased 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton	btnCavendishVD 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdButton	btnGridBased 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar		onOffToolBar				= new JToolBar();

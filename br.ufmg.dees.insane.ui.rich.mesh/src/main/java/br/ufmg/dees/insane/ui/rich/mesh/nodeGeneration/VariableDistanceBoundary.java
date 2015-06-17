@@ -29,7 +29,8 @@ public class VariableDistanceBoundary {
 	private LinkedList<Vertex> references = new LinkedList<Vertex>();
 	private double minDist;
 	private double maxDist;
-	private double percentageTol = 0.67;
+	private double tol = 0.8;
+	private double innerTol = 0.9;
 	private double smoothLevel = 1.0;
 	private boolean exp;
 
@@ -84,6 +85,13 @@ public class VariableDistanceBoundary {
 		return references;
 	}
 
+	public double getTol() {
+		return tol;
+	}
+
+	public void setTol(double tol) {
+		this.tol = tol;
+	}
 
 	public double getSmoothLevel() {
 		return smoothLevel;
@@ -224,7 +232,7 @@ public class VariableDistanceBoundary {
 						double lastDist = curve.getDiscrete()[i].distance(curve.getDiscrete()[np]);
 						double auxDist;
 						if (lastDist <= 1.54 * nd) {
-							auxDist = nd * percentageTol;
+							auxDist = nd * tol * innerTol;
 						} else {
 							auxDist = nd;
 						}
@@ -233,14 +241,14 @@ public class VariableDistanceBoundary {
 
 							add = true;		
 
-						} else if (!(candidate.distance(curve.getDiscrete()[np]) < nd * 0.77 * percentageTol
-								|| candidate.distance(curve.getDiscrete()[0]) < nd * percentageTol
+						} else if (!(candidate.distance(curve.getDiscrete()[np]) < nd * 0.77 * tol
+								|| candidate.distance(curve.getDiscrete()[0]) < nd * tol
 								|| candidate.distance(originalDataStructure.getVerticesList().getLast().getCoords()) < auxDist)) {
 
 							add = true;
 
 							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * percentageTol) {
+								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * tol) {
 									add = false;
 									break;
 								}
@@ -465,7 +473,7 @@ public class VariableDistanceBoundary {
 						double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
 						double auxDist;
 						if (lastDist <= 1.54 * nd) {
-							auxDist = nd * percentageTol;
+							auxDist = nd * tol;
 						} else {
 							auxDist = nd;
 						}
@@ -474,14 +482,14 @@ public class VariableDistanceBoundary {
 
 							add = true;		
 
-						} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * percentageTol
-								|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * percentageTol
+						} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * tol
+								|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * tol
 								|| candidate.distance(boundaryNodes.getLast()) < auxDist)) {
 
 							add = true;
 
 							for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * percentageTol) {
+								if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * tol) {
 									add = false;
 									break;
 								}
@@ -517,7 +525,7 @@ public class VariableDistanceBoundary {
 				add = false;
 			}
 			for (int j = 0; j < newDataStructure.getVerticesList().size(); j++) {
-				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.7 * getNodalDistance(newDataStructure.getVerticesList().get(j).getCoords())) {
+				if (originalDataStructure.getVerticesList().get(i).getCoords().distance(newDataStructure.getVerticesList().get(j).getCoords()) < 0.67 * tol * getNodalDistance(newDataStructure.getVerticesList().get(j).getCoords())) {
 					add = false;
 					if (!add) {
 						break;
@@ -552,7 +560,7 @@ public class VariableDistanceBoundary {
 
 	}
 
-	public double getNodalDistance(IPoint3d candidate) {
+	public double getNodalDistance(IPoint3d candidate){
 
 		double dist = 0.0;
 
@@ -581,7 +589,7 @@ public class VariableDistanceBoundary {
 				dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
 			}
 		}
-
+		
 		if (dist < minDist) {
 			dist = minDist;
 		}
@@ -591,7 +599,6 @@ public class VariableDistanceBoundary {
 
 		return dist;
 	}
-
 
 	public void refineNodalDistances(int n) {
 		for (int i = 0; i < references.size(); i++) {
@@ -654,14 +661,14 @@ public class VariableDistanceBoundary {
 
 							double nd = getNodalDistance(curve.getDiscrete()[k]);
 
-							if (!(curve.getDiscrete()[k].distance(pList.getFirst()) < nd * percentageTol
+							if (!(curve.getDiscrete()[k].distance(pList.getFirst()) < nd * tol
 									|| curve.getDiscrete()[k].distance(pList.getLast()) < nd)) {
 								add = true;
 							}
 
 							if (add) {
 								for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-									if (curve.getDiscrete()[k].distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.67 * percentageTol) {
+									if (curve.getDiscrete()[k].distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.67 * tol) {
 										add = false;
 										break;
 									}
@@ -820,21 +827,21 @@ public class VariableDistanceBoundary {
 							double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
 							double auxDist;
 							if (lastDist <= 1.54 * nd) {
-								auxDist = nd * percentageTol;
+								auxDist = nd * tol;
 							} else {
 								auxDist = nd;
 							}
 
 							if (k == 0 || k == np) {
 								add = true;							
-							} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * percentageTol
-									|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * percentageTol
+							} else if (!(candidate.distance(curveList[i].getDiscrete()[np]) < nd * 0.77 * tol
+									|| candidate.distance(curveList[i].getDiscrete()[0]) < nd * tol
 									|| candidate.distance(newDataStructure.getVerticesList().getLast().getCoords()) < auxDist)) {
 
 								add = true;
 
 								for (int j = 0; j < originalDataStructure.getVerticesList().size(); j++) {
-									if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * percentageTol) {
+									if (candidate.distance(originalDataStructure.getVerticesList().get(j).getCoords()) < nd * 0.77 * tol) {
 										add = false;
 										break;
 									}

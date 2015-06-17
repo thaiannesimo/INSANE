@@ -9,8 +9,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class Cavendish {
 
 	private double d;
-	private int attemptsTol = 5;
-	private double percentageTol = 0.8;
+	private int attemptsTol = 3;
+	private double tol = 0.8;
 	private HalfEdgeDataStructure newDataStructure;
 	private Boundary boundary;
 	private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
@@ -20,7 +20,7 @@ public class Cavendish {
 
 	public Cavendish(double d, Boundary boundary) {
 		super();
-		this.d = d * percentageTol;
+		this.d = d * tol;
 		this.boundary = boundary;
 		this.boundaryNodes = boundary.getBoundaryNodes();
 		//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
@@ -59,13 +59,13 @@ public class Cavendish {
 
 
 	public double getPercentageTol() {
-		return percentageTol;
+		return tol;
 	}
 
 
 
 	public void setPercentageTol(double percentageTol) {
-		this.percentageTol = percentageTol;
+		this.tol = percentageTol;
 	}
 
 
@@ -189,11 +189,11 @@ public class Cavendish {
 
 				}
 
-				dy += d * percentageTol / (Math.sqrt(2.0));
+				dy += d * tol / (Math.sqrt(2.0));
 
 			} while (dy < yMax);
 
-			dx += d * percentageTol / (Math.sqrt(2.0));
+			dx += d * tol / (Math.sqrt(2.0));
 
 		} while (dx < xMax);
 
