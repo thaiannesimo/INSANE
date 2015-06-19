@@ -46,7 +46,6 @@ public class VDCavendishMeshConstructor implements Runnable {
 	private ControllerJOGL controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
-	private Face initial;
 	private int smoothLevelParam;
 	private double smoothLevel;
 	private boolean exp;
@@ -56,15 +55,13 @@ public class VDCavendishMeshConstructor implements Runnable {
 	 * The default constructor.
 	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param controller The controller to be set.
-	 * @param initial The initial face where the mesh will be generated.
 	 * @param exp The boolean to set the refining method.
 	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
 	 */
-	public VDCavendishMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, Face initial, boolean exp, int smoothLevelParam) {
+	public VDCavendishMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, boolean exp, int smoothLevelParam) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
-		this.initial = initial;
 		this.exp = exp;
 		this.smoothLevelParam = smoothLevelParam;
 		double s = (double) 5 * smoothLevelParam;

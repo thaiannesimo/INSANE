@@ -167,7 +167,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 					controller.deSelectAll();
 					
-					CavendishMeshConstructor meshConstructor = new CavendishMeshConstructor(controller, original, original.getFacesList().getFirst(), elementSize);
+					CavendishMeshConstructor meshConstructor = new CavendishMeshConstructor(controller, original, elementSize);
 					Thread threadMesh = new Thread(meshConstructor);
 
 					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

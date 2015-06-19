@@ -246,7 +246,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 				controller.deSelectAll();
 
-				VDCavendishMeshConstructor meshConstructor = new VDCavendishMeshConstructor(controller, original, original.getFacesList().getFirst(), exp.isSelected(), sliderSmoothLevel.getValue());
+				VDCavendishMeshConstructor meshConstructor = new VDCavendishMeshConstructor(controller, original, exp.isSelected(), sliderSmoothLevel.getValue());
 				Thread threadMesh = new Thread(meshConstructor);
 
 				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

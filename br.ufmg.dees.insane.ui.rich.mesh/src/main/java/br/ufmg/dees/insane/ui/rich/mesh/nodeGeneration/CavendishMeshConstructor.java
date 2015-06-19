@@ -46,7 +46,6 @@ public class CavendishMeshConstructor implements Runnable {
 	private ControllerJOGL controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
-	private Face initial;
 	private double elementSize;
 	private GeneratingMeshDialog dlg = null;
 
@@ -54,14 +53,12 @@ public class CavendishMeshConstructor implements Runnable {
 	 * The default constructor.
 	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param controller The controller to be set.
-	 * @param initial The initial face where the mesh will be generated.
 	 * @param elementSize The average size of the sides of the triangular elements.
 	 */
-	public CavendishMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, Face initial, double elementSize) {
+	public CavendishMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
-		this.initial = initial;
 		this.elementSize = elementSize;
 	}
 
