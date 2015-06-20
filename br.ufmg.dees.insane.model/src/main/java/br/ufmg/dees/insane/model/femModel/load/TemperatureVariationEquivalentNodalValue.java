@@ -59,7 +59,7 @@ InitialStrainEquivalentNodalValue {
 	}
 	
 	
-	protected IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){	
+	public IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){	
 		//Get the DoublePointValues associated with this ElementValue:
 		ElementLoad elementLoad = super.getElmLoad();
 		//Iterate the PointLoads adding the contribution of each node scaled by the shape function

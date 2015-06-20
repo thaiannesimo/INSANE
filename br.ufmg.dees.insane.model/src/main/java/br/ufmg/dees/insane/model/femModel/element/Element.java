@@ -40,6 +40,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialStrainEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.TemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -96,9 +101,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/** The Problem drive of this Element. */
 	private ProblemDriver problemDriver;
-	
-//	/** The parametric element for meshless method this Element. */
-//	private ParametricElement parametricElement;
+
+	//	/** The parametric element for meshless method this Element. */
+	//	private ParametricElement parametricElement;
 
 	/** The Degeneration list of this Element. */
 	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
@@ -127,10 +132,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
 
 	/**
-	* The key for temperature variation of this Element.
-	*/
+	 * The key for temperature variation of this Element.
+	 */
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
-	
+
 	/**
 	 * The key for initial internal variable (Ex.: initial strain on structural analysis) of this Element.
 	 */
@@ -273,7 +278,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		}
 		return (vertices);
 	}
-	
+
 	/**
 	 * Sets the incidence of this Element.
 	 * 
@@ -793,7 +798,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @param dg The Degeneration located in the point.
 	 * @return The IVector containing the Internal Variables in a provided point
 	 */
-	public IVector getPointInternalVariables(Degeneration dg) {
+	public IVector getPointInternalVariables(Degeneration dg) {		
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IMatrix b = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
@@ -891,7 +896,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
 		}
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
-		return (matrixB.mul(t.mul(displ)));
+		IVector res = (matrixB.mul(t.mul(displ)));		
+		return res;
 	}
 
 	/**
@@ -901,8 +907,36 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return sigma The IVector containing the dual internal variables in a provided point
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getPointDualInternalVariables(double[] a) throws Exception {
-		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+	public IVector getPointDualInternalVariables(double[] a) throws Exception {		
+		IVector pointInternalVariables = this.getPointInternalVariables(a);
+		//Verify if there are initial strains to be subtracted:
+				if(this.elementValuesContainsKey(INITIAL_INTERNAL_VARIABLE)){
+					//prescribed initial strain fields	
+					ArrayList<ElementLoad> initialInternalVariables = (ArrayList<ElementLoad>) this.getElementValues().get(Element.INITIAL_INTERNAL_VARIABLE);
+					Iterator<ElementLoad> it = initialInternalVariables.iterator();
+					while (it.hasNext()) {
+						ElementLoad el = it.next();
+						InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), this.getDegenerations().get(0).getMaterial(), shapeFunction);
+						pointInternalVariables.sub(initialStrainInternalVar);
+					}
+				}
+				if(this.elementValuesContainsKey(TEMPERATURE_VARIATION)){
+					//strain fields due to temperature variation
+					ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.TEMPERATURE_VARIATION);
+					Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+					while (iterator.hasNext()) {
+						ElementLoad el = iterator.next();
+						TemperatureVariationEquivalentNodalValue equivalenteNodalValues = new TemperatureVariationEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), this.getDegenerations().get(0).getMaterial(), shapeFunction);
+						pointInternalVariables.sub(initialStrainInternalVar);
+					}
+				}			
+		return degenerations.get(0).mountDualInternalVariableVector(pointInternalVariables);
 	}
 
 	/**
@@ -1117,8 +1151,37 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
+	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {		
+		IVector mpInternalVariables = this.getMPInternalVariables(dg, mplabel);
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();		
+		//Verify if there are initial strains to be subtracted:
+				if(this.elementValuesContainsKey(INITIAL_INTERNAL_VARIABLE)){
+					//prescribed initial strain fields	
+					ArrayList<ElementLoad> initialInternalVariables = (ArrayList<ElementLoad>) this.getElementValues().get(Element.INITIAL_INTERNAL_VARIABLE);
+					Iterator<ElementLoad> it = initialInternalVariables.iterator();
+					while (it.hasNext()) {
+						ElementLoad el = it.next();
+						InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), dg.getMaterial(), shapeFunction);
+						mpInternalVariables.sub(initialStrainInternalVar);
+					}
+				}
+				if(this.elementValuesContainsKey(TEMPERATURE_VARIATION)){
+					//strain fields due to temperature variation
+					ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.TEMPERATURE_VARIATION);
+					Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+					while (iterator.hasNext()) {
+						ElementLoad el = iterator.next();
+						TemperatureVariationEquivalentNodalValue equivalenteNodalValues = new TemperatureVariationEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), dg.getMaterial(), shapeFunction);
+						mpInternalVariables.sub(initialStrainInternalVar);
+					}
+				}		
+		return dg.getMPDualInternalVariables(mplabel, mpInternalVariables);
 	}
 
 	/**
@@ -1130,8 +1193,37 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return vector.
 	 * @throws Exception exception.
 	 */
-	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
-		return dg.getMPDualInternalVariables(mpLabel, this.getMPInternalVariables(dg, mpLabel, mp));
+	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {	
+		IVector mpInternalVariables = this.getMPInternalVariables(dg, mpLabel, mp);
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();		
+		//Verify if there are initial strains to be subtracted:
+				if(this.elementValuesContainsKey(INITIAL_INTERNAL_VARIABLE)){
+					//prescribed initial strain fields	
+					ArrayList<ElementLoad> initialInternalVariables = (ArrayList<ElementLoad>) this.getElementValues().get(Element.INITIAL_INTERNAL_VARIABLE);
+					Iterator<ElementLoad> it = initialInternalVariables.iterator();
+					while (it.hasNext()) {
+						ElementLoad el = it.next();
+						InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), dg.getMaterial(), shapeFunction);
+						mpInternalVariables.sub(initialStrainInternalVar);
+					}
+				}
+				if(this.elementValuesContainsKey(TEMPERATURE_VARIATION)){
+					//strain fields due to temperature variation
+					ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.TEMPERATURE_VARIATION);
+					Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+					while (iterator.hasNext()) {
+						ElementLoad el = iterator.next();
+						TemperatureVariationEquivalentNodalValue equivalenteNodalValues = new TemperatureVariationEquivalentNodalValue(this, el);
+						IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+						IVector shapeFunction = shape.getShapeFunction(a, cartesianNodalCoordsMatrix);				
+						IVector initialStrainInternalVar = equivalenteNodalValues.getInitrialStrainAtNaturalCoordinate(this.getAnalysisModel(), dg.getMaterial(), shapeFunction);
+						mpInternalVariables.sub(initialStrainInternalVar);
+					}
+				}
+		return dg.getMPDualInternalVariables(mpLabel, mpInternalVariables);
 	}
 
 	/**
@@ -1356,20 +1448,20 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		// TODO Auto-generated method stub
 		return null;
 	}
-//	/**
-//	 * Gets the parametric element for meshless method element. * @return parametric element
-//	 */
-//	public ParametricElement getParametricElement() {
-//		return (this.parametricElement);
-//	}
-//	/**
-//	 * Sets the parametric element for meshless method.
-//	 * 
-//	 * @param parametricElement parametric element for meshless method
-//	 */
-//	public void setParametricElement(ParametricElement parametricElement) {
-//		this.parametricElement = parametricElement;
-//	}
+	//	/**
+	//	 * Gets the parametric element for meshless method element. * @return parametric element
+	//	 */
+	//	public ParametricElement getParametricElement() {
+	//		return (this.parametricElement);
+	//	}
+	//	/**
+	//	 * Sets the parametric element for meshless method.
+	//	 * 
+	//	 * @param parametricElement parametric element for meshless method
+	//	 */
+	//	public void setParametricElement(ParametricElement parametricElement) {
+	//		this.parametricElement = parametricElement;
+	//	}
 
 	/**
 	 * Checks if an given analysisModel is combinable with this element.
@@ -1426,7 +1518,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.Quadrilateral")) {
 			return new Quadrilateral();
 		}
-		
+
 		if (s.equals("SubParametricElement.Quadrilateral")) {
 			return new Quadrilateral();
 		}

@@ -120,7 +120,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 	}
 
 
-	protected IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){
+	public IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){
 		int numInternalVariables = analysisModel.getNumberOfInternalVariables();		
 		DoublePointValues initialStrain = new DoublePointValues();
 		//Initialize the DoublePointValues to the desired size with zeros:
