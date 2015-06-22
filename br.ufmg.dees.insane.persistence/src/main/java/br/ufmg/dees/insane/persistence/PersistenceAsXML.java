@@ -241,6 +241,7 @@ import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Polygonal;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Radial;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Sphere;
@@ -347,6 +348,7 @@ import br.ufmg.dees.insane.util.weightFunction.Linear;
 import br.ufmg.dees.insane.util.weightFunction.ModifiedCubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.ModifiedQuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
+import br.ufmg.dees.insane.util.weightFunction.RFunction;
 import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
@@ -2156,12 +2158,42 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									}
 									mfnode.setNodeValues(MfreeNode.ACTIVE, bpv);
 								} // end of Read "<ActiveNode ...>"
+								
+								// Read "<Cloud ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Cloud"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									ArrayList<Object> mfreeNodeCloud = new ArrayList<Object>();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										mfreeNodeCloud.add(stk.nextToken());
+									}
+									mfnode.setNodeValues(Node.MFREE_NODAL_CLOUD, mfreeNodeCloud);
+								} // end of Read "<ActiveNode ...>"
 
 							} // end of Read "<NodeValues ...>
 						} // end of while (nodeValuesIter.hasNext())
 						((MfreeModel) model).add(mfnode);
 					} // end of each node
 				} // end of node list
+				
+				
+				ArrayList<MfreeNode> mFNList= ((MfreeModel) model).getMfreeNodesList();
+				
+				for (int i=0;i<mFNList.size();i++){
+					
+					ArrayList<Object> listS = (ArrayList<Object>) mFNList.get(i).getNodeValues().get(Node.MFREE_NODAL_CLOUD);
+					ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
+					
+					for (int j=0;j<listS.size();j++){
+						String a = ((String) listS.get(j));
+						listN.add(((MfreeModel) model).getMfreeNode(a));
+					}
+					
+					mFNList.get(i).getNodeValues().put(Node.MFREE_NODAL_CLOUD,listN); 
+				}
+				
 			}
 		} catch (Exception e) {
 			System.out.println("Error fill mesh free node list");
@@ -2207,6 +2239,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							id = new Circle();
 						} else if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Sphere")) {
 							id = new Sphere();
+						} else if (influenceDomainNode.getAttributeValue(new QName(null, "class")).trim().equals("Polygonal")) {
+							id = new Polygonal();
 						} else {
 							throw new Exception("Invalid Influence Domain Geometry Class");
 						}
@@ -2273,6 +2307,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								wf = new Linear();
 							} else if (text.equalsIgnoreCase("Constant")) {
 								wf = new Constant();
+							} else if (text.equalsIgnoreCase("RFunction")) {
+								wf = new RFunction();
 							} else {
 								throw new Exception("Invalid Weight Function");
 							}
@@ -12363,7 +12399,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				throw new Exception(validationMsg);
 			}
 			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
-
+			
 			// create the builder
 			StAXOMBuilder builder = new StAXOMBuilder(parser);
 			// todo: discover how to use schema with this parser

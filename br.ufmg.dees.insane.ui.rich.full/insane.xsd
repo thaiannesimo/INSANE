@@ -2058,12 +2058,14 @@
         	<xs:all>
             	<xs:element minOccurs="1" maxOccurs="1" ref="InfluenceDomain"/>
             	<xs:element minOccurs="0" maxOccurs="1" ref="ActiveNode"/>
+            	<xs:element minOccurs="0" maxOccurs="1" ref="Cloud"/>
 <!--            <xs:element minOccurs="1" maxOccurs="1" ref="NodeWeightFunction"/>-->
         	</xs:all>
     	</xs:complexType>
 	</xs:element>
 	<xs:element name="InfluenceDomain" type="xs:string"/>
 	<xs:element name="ActiveNode" type="xs:string"/>
+	<xs:element name="Cloud" type="xs:string"/>
 <!--	<xs:element name="NodeWeightFunction" type="xs:string"/>-->
     
 <!-- XML Schema for WEIGHT_FUNCTION_LIST -->
