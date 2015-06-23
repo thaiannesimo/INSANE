@@ -62,42 +62,40 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		return this.label;
 	}
 
-	// *************************************************************************************************************
-	public double DISTANCIA_RETA(double[] COORD_I, double[] COORD_J,
-			double[] COORD_P) {
-		double area = 0.5 * (COORD_J[0] * COORD_P[1] + COORD_P[0] * COORD_I[1]
-				+ COORD_I[0] * COORD_J[1] - COORD_I[1] * COORD_J[0]
-						- COORD_J[1] * COORD_P[0] - COORD_I[0] * COORD_P[1]);
-		double comprimento = ((COORD_I[0] - COORD_J[0]) * (COORD_I[1] - COORD_J[1]));
+	
+	/**
+	 * The distance function
+	 */
+	public double distLine(double[] coordI, double[] coordJ, double[] coordP) {
+		double area = 0.5 * (coordJ[0] * coordP[1] + coordP[0] * coordI[1]
+				+ coordI[0] * coordJ[1] - coordI[1] * coordJ[0]
+						- coordJ[1] * coordP[0] - coordI[0] * coordP[1]);
+		double comprimento = ((coordI[0] - coordJ[0]) * (coordI[1] - coordJ[1]));
 		return 2 * area / comprimento;
 	}
 
 
-	//	FunÃ§Ã£o que retorna:
-	//	-1.0 se o Ã¢ngulo entre os dois segmentos formados por 
-	//	NO_1-NO_2 e NO_2-NO_3 for positivo.
-	//	- 0.0 se for nulo.
-	//	- -1.0 se for negativo.
-	//	
-	//	FelÃ­cio Bruzzi Barros - 06 de novembro de 2005
-	//	
-	public int SINAL_ANGULO(double[] COORD_I, double[] COORD_J, double[] COORD_P) {
+
+	/**
+	 * The function that returns +1 if angle is +, -1 if angle is -, 0 if angle is 0 
+	 */
+	public int sigAngle(double[] coordI, double[] coordJ, double[] coordP) {
 
 		//init variables 
 		int sinal = 0;
 		double aux = 0.0;
 
-		double[] VEC_1 = new double[3];
-		double[] VEC_2 = new double[3];
+		double[] vec1 = new double[3];
+		double[] vec2 = new double[3];
 
 		for (int i = 0; i < 3; i++) {
 
-			VEC_1[i]=COORD_J[i]-COORD_I[i];
-			VEC_2[i]=COORD_P[i]-COORD_J[i];
+			vec1[i]=coordJ[i]-coordI[i];
+			vec2[i]=coordP[i]-coordJ[i];
 
 		}
 
-		aux = VEC_1[0]*VEC_2[1] - VEC_1[1]*VEC_2[0];
+		aux = vec1[0]*vec2[1] - vec1[1]*vec2[0];
 
 		if (aux>0){ 
 			sinal = 1;
@@ -109,235 +107,243 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		return sinal;
 	}
-
+	
 
 	//w function alpha for a given (x,y) 
-	public double wCinf(double x, double y, MfreeNode nodeAlfa) {
+		public double wCinf(double x, double y, MfreeNode nodeAlfa) {
 
-		// init variables
-		ArrayList<MfreeNode> cloud= (ArrayList<MfreeNode>)nodeAlfa.getNodeValues().get(Node.MFREE_NODAL_CLOUD);
-		// constants
-		double gama = 0.6;
-		double beta = 0.3;
+			// init variables
+			ArrayList<MfreeNode> cloud= (ArrayList<MfreeNode>)nodeAlfa.getNodeValues().get(Node.CLOUD);
+			// constants
+			double gama = 0.6;
+			double beta = 0.3;
 
-		// other variables
-		int m_alfa = 0; // number of cloud boundary function for each cloud
-		double c_alfa = 0.0; // scaling parameter
-		double w = 0.0; // weight function
+			// other variables
+			int m_alfa = 0; // number of cloud boundary function for each cloud
+			double c_alfa = 0.0; // scaling parameter
+			double w = 0.0; // weight function
 
-		// coordinates
-		double[] COORD_NO = new double[3]; 
-		double[] COORD_LOCAL = nodeAlfa.getCoords(); // cloud's central noeud coordinate
-		double[] COORD_I = new double[3];
-		double[] COORD_J = new double[3];
-		double[] COORD_K = new double[3];
-		double xi = 0.0; // parametric coordinate
+			// coordInates
+			double[] coordNO = new double[3]; 
+			double[] coordLOCAL = nodeAlfa.getCoords(); // cloud's central noeud coordInate
+			double[] coordI = new double[3];
+			double[] coordJ = new double[3];
+			double[] coordK = new double[3];
+			double xi = 0.0; // parametric coordInate
 
-		COORD_NO[0] = x;
-		COORD_NO[1] = y;
+			coordNO[0] = x;
+			coordNO[1] = y;
 
-		double produto = 1.0;
+			double produto = 1.0;
 
-		int lim_inicial = 0;
+			int lim_inicial = 0;
 
-		int lim_final = cloud.size() - 2;
+			int lim_final = cloud.size() - 2;
 
-		for (int i_lado = lim_inicial; i_lado <= lim_final; i_lado++) {
+			for (int i_lado = lim_inicial; i_lado <= lim_final; i_lado++) {
 
-			double sinalAnterior = 0;
+				double sinalAnterior = 0;
 
-			COORD_J = cloud.get(i_lado).getCoords();
-			COORD_K = cloud.get(i_lado + 1).getCoords();
+				coordJ = cloud.get(i_lado).getCoords();
+				coordK = cloud.get(i_lado + 1).getCoords();
 
-			if (i_lado == 0) {
-				// teste para ver se se trata de uma nuvem de contorno
-				// ou de uma nuvem interna
-				// if
-				// ((NUV_NO(i_no)%vetor(n_nos_nuv,1)==NUV_NO(i_no)%vetor(1,1)).AND.(NUV_NO(i_no)%vetor(n_nos_nuv,2)==NUV_NO(i_no)%vetor(1,2))){
-				// //Nuvem interna
-				COORD_I = cloud.get(cloud.size() - 1).getCoords();
-				sinalAnterior = SINAL_ANGULO(COORD_I, COORD_J, COORD_K);
-				// else{
-				// sinalAnterior = 1; // Nuvem de contorno (nÃ£o hÃ¡ como ter este lado cÃ´ncavo)
-				// }
-			} else {
-				COORD_I = cloud.get(i_lado - 1).getCoords();
-				sinalAnterior = SINAL_ANGULO(COORD_I, COORD_J, COORD_K);
+				if (i_lado == 0) {
+					// teste para ver se se trata de uma nuvem de contorno
+					// ou de uma nuvem interna
+					// if
+					// ((NUV_NO(i_no)%vetor(n_nos_nuv,1)==NUV_NO(i_no)%vetor(1,1)).AND.(NUV_NO(i_no)%vetor(n_nos_nuv,2)==NUV_NO(i_no)%vetor(1,2))){
+					// //Nuvem interna
+					coordI = cloud.get(cloud.size() - 1).getCoords();
+					sinalAnterior = sigAngle(coordI, coordJ, coordK);
+					// else{
+					// sinalAnterior = 1; // Nuvem de contorno (não há como ter este lado côncavo)
+					// }
+				} else {
+					coordI = cloud.get(i_lado - 1).getCoords();
+					sinalAnterior = sigAngle(coordI, coordJ, coordK);
+				}
+
+				if (sinalAnterior != 0) { // Somente calcula se o lado não estiver alinhado com o anterior.
+
+					double dist = distLine(coordJ, coordK, coordNO);
+
+					double distalfa = distLine(coordJ, coordK,coordLOCAL);
+
+					xi = (dist / Math.abs(distalfa))*Math.pow((1.0 - Math.pow(2.0, gama))/ Math.log(beta), (1.0 / gama));
+
+					double eps_n = Math.exp(-xi * (-gama));
+					double func_R = eps_n;
+					produto = produto * func_R;
+					m_alfa = m_alfa + 1;
+				}
+
 			}
 
-			if (sinalAnterior != 0) { // Somente calcula se o lado nÃ£o estiver alinhado com o anterior.
+			c_alfa = m_alfa * (Math.log(beta) / (1.0 - 2.0 * gama));
+			w = produto * Math.exp(c_alfa);
 
-				double dist = DISTANCIA_RETA(COORD_J, COORD_K, COORD_NO);
-
-				double distalfa = DISTANCIA_RETA(COORD_J, COORD_K,COORD_LOCAL);
-
-				xi = (dist / Math.abs(distalfa))*Math.pow((1.0 - Math.pow(2.0, gama))/ Math.log(beta), (1.0 / gama));
-
-				double eps_n = Math.exp(-xi * (-gama));
-				double func_R = eps_n;
-				produto = produto * func_R;
-				m_alfa = m_alfa + 1;
-			}
-
+			return w;
 		}
 
-		c_alfa = m_alfa * (Math.log(beta) / (1.0 - 2.0 * gama));
-		w = produto * Math.exp(c_alfa);
-
-		return w;
-	}
 
 
-	public double wCk(double x, double y, MfreeNode nodeAlfa) {
+		public double wCk(double x, double y, MfreeNode nodeAlfa) {
 
-		// init variables
-		ArrayList<MfreeNode> cloud= (ArrayList<MfreeNode>)nodeAlfa.getNodeValues().get(Node.MFREE_NODAL_CLOUD);
-		// constants
-		double gama = 0.6;
-		double beta_r = 0.3;
-		double kappa = 2.0;
+			// init variables
+			ArrayList<MfreeNode> cloud= (ArrayList<MfreeNode>) nodeAlfa.getNodeValues().get(Node.CLOUD);
+			
+			// constants
+			double gama = 0.6;
+			double beta_r = 0.3;
+			double kappa = 2.0;
 
-		double wCk = 0.0; // weight function
-		// coordinates
-		double[] COORD_NO = new double[3]; // node to whom we want to obtain the
-		double[] COORD_LOCAL = nodeAlfa.getCoords(); // cloud's central noeud coordinates	// coordinate
-		double[] COORD_I = new double[3];
-		double[] COORD_J = new double[3];
-		double[] COORD_K = new double[3];
-		double[] COORD_L = new double[3];
-		double xi = 0.0; // parametric coordinate
+			double wCk = 0.0; // weight function
+			// coordInates
+			double[] coordNO = new double[3]; // node to whom we want to obtain the
+			double[] coordLOCAL = nodeAlfa.getCoords(); // cloud's central noeud coordInates													
+			// coordInate
+			double[] coordI = new double[3];
+			double[] coordJ = new double[3];
+			double[] coordK = new double[3];
+			double[] coordL = new double[3];
+			double xi = 0.0; // parametric coordInate
 
-		COORD_NO[0] = x;
-		COORD_NO[1] = y;
+			coordNO[0] = x;
+			coordNO[1] = y;
 
-		double eps = 0.0;
-		double dist = 0.0;
-		double distalfa = 0.0;
-		double eps_xalfa = 0.0;
-		double eps_1 = 0.0;
-		double eps_1xalfa = 0.0;
-		double eps_m = 0.0;
-		double eps_mxalfa = 0.0;
-		double eps_n = 0.0;
-		double eps_nxalfa = 0.0;
-		double func_R = 0.0;
-		double func_Ralfa = 0.0;
+			double eps = 0.0;
+			double dist = 0.0;
+			double distalfa = 0.0;
+			double eps_xalfa = 0.0;
+			double eps_1 = 0.0;
+			double eps_1xalfa = 0.0;
+			double eps_m = 0.0;
+			double eps_mxalfa = 0.0;
+			double eps_n = 0.0;
+			double eps_nxalfa = 0.0;
+			double func_R = 0.0;
+			double func_Ralfa = 0.0;
 
 
-		int lim_inicial = 0;
-		int lim_final = cloud.size() - 2;
+			int lim_inicial = 0;
+			int lim_final = cloud.size() - 2;
 
-		double m_alfa = 0.0;
-		double produto = 1.0;
+			double m_alfa = 0.0;
+			double produto = 1.0;
 
-		// verificar valor defaut inicial
-		double nuv_interna = 0.0;
+			// verificar valor defaut inicial
+			double nuv_interna = 0.0;
 
-		for (int i_lado = lim_inicial; i_lado <= lim_final; i_lado++) {
+			for (int i_lado = lim_inicial; i_lado <= lim_final; i_lado++) {
 
-			if (i_lado == 0) {
-				if (cloud.get(0).equals(nodeAlfa)){
-					//Nuvem interna
-					nuv_interna = 1;
-					COORD_I = cloud.get(cloud.size()-1).getCoords();
-				}else{
-					// Nuvem de contorno	
-					nuv_interna = 0;
-					COORD_I = cloud.get(cloud.size()-1).getCoords();
-				}
-
-			} else {
-				COORD_I = cloud.get(i_lado - 1).getCoords();
-			}
-			COORD_J = cloud.get(i_lado).getCoords();
-			COORD_K = cloud.get(i_lado + 1).getCoords();
-
-			if (i_lado==lim_final){
-				// if
-				// ((NUV_NO(i_no)%vetor(n_nos_nuv,1)==NUV_NO(i_no)%vetor(1,1)).AND.(NUV_NO(i_no)%vetor(n_nos_nuv,2)==NUV_NO(i_no)%vetor(1,2))){
-				//Nuvem central
-				COORD_L = cloud.get(lim_inicial).getCoords();
-				// else{
-				// COORD_L = COORD_local; // Nuvem de contorno
-				// }
-				// else{
-				// COORD_L= NUV_NO(i_no)%vetor(i_lado+2,:)
-			}
-
-			dist = DISTANCIA_RETA(COORD_J, COORD_K, COORD_NO);
-
-			if (dist > 0) {
-
-				distalfa = DISTANCIA_RETA(COORD_J, COORD_K, COORD_LOCAL);
-				xi = (dist / Math.abs(distalfa))
-						* ((1.0 - 2.0 * gama) / Math.log(beta_r))
-						* (1.0 / gama);
-				eps = Math.exp(Math.pow(-xi, -gama));
-
-			} else { // Para posiÃ§Ãµes no contorno da nuvem ou no prolongamento de algum lado do mesmo
-				eps = 0.0;
-			}
-			double sinal_anterior = SINAL_ANGULO(COORD_I, COORD_J,COORD_K);
-			double sinal_posterior = SINAL_ANGULO(COORD_J, COORD_K,COORD_L);
-
-			if ((sinal_anterior >= 0) && (sinal_posterior >= 0)) {
-				if (sinal_anterior != 0) { // No caso de mesmo
-					// alinhamento nÃ£o se  acrescenta nada
-					produto = produto * eps; // NÃ£o se usa a funÃ§Ã£o R
-					m_alfa = m_alfa + 1; // Contabiliza o nÃºmero de lados em que a funÃ§Ã£o R nÃ£o foi usada
-				}
-			} else {
-				if (distalfa > 0) {
-					double xi_alfa = (distalfa / Math.abs(distalfa))*((1.0 - 2.0 * gama) / Math.log(beta_r))*(1.0/gama);
-					eps_xalfa = Math.exp(-xi_alfa*(-gama));
+				if (i_lado == 0) {
+					
+//					 if (isCloudIntern){
+						//Nuvem interna
+						nuv_interna = 1;
+						coordI = cloud.get(cloud.size()-1).getCoords();
+//					}else{
+						// Nuvem de contorno	
+						nuv_interna = 0;
+						coordI = cloud.get(cloud.size()-1).getCoords();
+							
+//					}
+					 
 				} else {
-					eps_xalfa = 0.0;
+					coordI = cloud.get(i_lado - 1).getCoords();
+				}
+				
+				coordJ = cloud.get(i_lado).getCoords();
+				coordK = cloud.get(i_lado + 1).getCoords();
+
+				if (i_lado==lim_final){
+					// if
+					// ((NUV_NO(i_no)%vetor(n_nos_nuv,1)==NUV_NO(i_no)%vetor(1,1)).AND.(NUV_NO(i_no)%vetor(n_nos_nuv,2)==NUV_NO(i_no)%vetor(1,2))){
+					//Nuvem central
+					coordL = cloud.get(lim_inicial).getCoords();
+					// else{
+					// coordL = coordLocal; // Nuvem de contorno
+					// }
+					// else{
+					// coordL= NUV_NO(i_no)%vetor(i_lado+2,:)
 				}
 
-				if (i_lado == 0) { // No caso do primeiro nÃ³ da nuvem interna R=eps_x1 V eps_(Ãºltimo lado)
-					if ((nuv_interna == 1) && (sinal_anterior == -1)) {
-						eps_1 = eps;
-						eps_1xalfa = eps_xalfa;
+				dist = distLine(coordJ, coordK, coordNO);
+
+				if (dist > 0) {
+
+					distalfa = distLine(coordJ, coordK, coordLOCAL);
+					xi = (dist / Math.abs(distalfa))
+							* ((1.0 - 2.0 * gama) / Math.log(beta_r))
+							* (1.0 / gama);
+					eps = Math.exp(Math.pow(-xi, -gama));
+
+				} else { // Para posições no contorno da nuvem ou no prolongamento de algum lado do mesmo
+					eps = 0.0;
+				}
+				
+				double sinal_anterior = sigAngle(coordI, coordJ,coordK);
+				double sinal_posterior = sigAngle(coordJ, coordK,coordL);
+
+				if ((sinal_anterior >= 0) && (sinal_posterior >= 0)) {
+					if (sinal_anterior != 0) { // No caso de mesmo
+						// alinhamento não se  acrescenta nada
+						produto = produto * eps; // Não se usa a função R
+						m_alfa = m_alfa + 1; // Contabiliza o número de lados em que a função R não foi usada
 					}
-					if (sinal_posterior == -1) {
-						eps_m = eps;
-						eps_mxalfa = eps_xalfa;
-					}
-				} else { // Para demais nÃ³s, calcula-se R entre o lado atual e o anterior
-					if (sinal_anterior == -1) {
-						eps_n = eps;
-						eps_nxalfa = eps_xalfa;
-						func_R = (eps_m + eps_n + (eps_m * 2.0 + eps_n * 2.0) * 0.5)*((eps_m * 2.0 + eps_n * 2.0) * (kappa / 2.0));
-						func_Ralfa = (eps_mxalfa + eps_nxalfa + (eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * 0.50)*((eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * (kappa / 2.0));
-						produto = produto * func_R / func_Ralfa;
+				} else {
+					if (distalfa > 0) {
+						double xi_alfa = (distalfa / Math.abs(distalfa))*((1.0 - 2.0 * gama) / Math.log(beta_r))*(1.0/gama);
+						eps_xalfa = Math.exp(-xi_alfa*(-gama));
+					} else {
+						eps_xalfa = 0.0;
 					}
 
-					if (sinal_posterior == -1) { // Armazena-se para o prÃ³ximo passo do laÃ§o caso nÃ£o seja o Ãºltimo lado
-						if ((nuv_interna == 1) && (i_lado == lim_final)) {
-							eps_m = eps;
-							eps_mxalfa = eps_xalfa;
-							eps_n = eps_1;
-							eps_nxalfa = eps_1xalfa;
-							func_R = (eps_m + eps_n + (eps_m * 2.0 + eps_n * 2.0) * 0.5)
-									* ((eps_m * 2.0 + eps_n * 2.0) * (kappa / 2.0));
-							func_Ralfa = (eps_mxalfa + eps_nxalfa + (eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * 0.5)
-									* ((eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * (kappa / 2.0));
-							produto = produto * func_R / func_Ralfa;
-						} else {
+					if (i_lado == 0) { // No caso do primeiro nó da nuvem interna R=eps_x1 V eps_(último lado)
+						if ((nuv_interna == 1) && (sinal_anterior == -1)) {
+							eps_1 = eps;
+							eps_1xalfa = eps_xalfa;
+						}
+						if (sinal_posterior == -1) {
 							eps_m = eps;
 							eps_mxalfa = eps_xalfa;
 						}
+					} else { // Para demais nós, calcula-se R entre o lado atual e o anterior
+						if (sinal_anterior == -1) {
+							eps_n = eps;
+							eps_nxalfa = eps_xalfa;
+							func_R = (eps_m + eps_n + (eps_m * 2.0 + eps_n * 2.0) * 0.5)*((eps_m * 2.0 + eps_n * 2.0) * (kappa / 2.0));
+							func_Ralfa = (eps_mxalfa + eps_nxalfa + (eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * 0.50)*((eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * (kappa / 2.0));
+							produto = produto * func_R / func_Ralfa;
+						}
 
+						if (sinal_posterior == -1) { // Armazena-se para o próximo passo do laço caso não seja o último lado
+							if ((nuv_interna == 1) && (i_lado == lim_final)) {
+								eps_m = eps;
+								eps_mxalfa = eps_xalfa;
+								eps_n = eps_1;
+								eps_nxalfa = eps_1xalfa;
+								func_R = (eps_m + eps_n + (eps_m * 2.0 + eps_n * 2.0) * 0.5)
+										* ((eps_m * 2.0 + eps_n * 2.0) * (kappa / 2.0));
+								func_Ralfa = (eps_mxalfa + eps_nxalfa + (eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * 0.5)
+										* ((eps_mxalfa * 2.0 + eps_nxalfa * 2.0) * (kappa / 2.0));
+								produto = produto * func_R / func_Ralfa;
+							} else {
+								eps_m = eps;
+								eps_mxalfa = eps_xalfa;
+							}
+
+						}
 					}
 				}
 			}
+
+			double calfa = m_alfa * (Math.log(beta_r) / (1.0 - 2.0 * gama));
+			wCk = produto * Math.exp(calfa);
+
+			return wCk;
 		}
 
-		double calfa = m_alfa * (Math.log(beta_r) / (1.0 - 2.0 * gama));
-		wCk = produto * Math.exp(calfa);
-
-		return wCk;
-	}
 	/**
 	 * Gets the influence domain side along x-axis.
 	 * 

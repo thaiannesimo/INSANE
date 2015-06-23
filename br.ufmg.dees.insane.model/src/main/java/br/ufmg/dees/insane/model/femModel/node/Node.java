@@ -149,9 +149,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public static final String MFREE_NODAL_STRESSES = "MFREE_NODAL_STRESSES";
 	
 	public static final String DIVEQUATIONS = "DIVEQUATIONS";
-
+	
+	
 	/** The nodal cloud. */
-	public static final String MFREE_NODAL_CLOUD = "MFREE_NODAL_CLOUD";
+	public static final String CLOUD = "CLOUD";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>
