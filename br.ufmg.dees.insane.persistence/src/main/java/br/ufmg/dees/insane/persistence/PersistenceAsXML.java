@@ -2105,7 +2105,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	@SuppressWarnings("unchecked")
 	public void fillMfreeNodesListFromFile(String fileName) throws Exception {
 		MfreeNode mfnode;
-
+		boolean cloud=false;
+		
 		try {
 			OMElement root = readXmlFile(fileName);
 			String ns = root.getNamespace().getNamespaceURI();
@@ -2160,9 +2161,11 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 									mfnode.setNodeValues(MfreeNode.ACTIVE, bpv);
 								} // end of Read "<ActiveNode ...>"
 								
+								
 								// Read "<Cloud ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Cloud"));
 								if (!(xmlElement == null)) {
+									cloud=true;
 									text = xmlElement.getText().trim();
 									ArrayList<Object> mfreeNodeCloud = new ArrayList<Object>();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -2181,23 +2184,26 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					} // end of each node
 				} // end of node list
 				
-				
+				if(cloud){
 				ArrayList<MfreeNode> mFNList= ((MfreeModel) model).getMfreeNodesList();
 				
 				for (int i=0;i<mFNList.size();i++){
-					
+										
 					ArrayList<Object> listS = (ArrayList<Object>) mFNList.get(i).getNodeValues().get(Node.CLOUD);
-					ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
 					
-					for (int j=0;j<listS.size();j++){
-						String a = ((String) listS.get(j));
-						listN.add(((MfreeModel) model).getMfreeNode(a));
-					}
-					
-					mFNList.get(i).getNodeValues().put(Node.CLOUD,listN); 
+						ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
+						
+						for (int j=0;j<listS.size();j++){
+							String a = ((String) listS.get(j));
+							listN.add(((MfreeModel) model).getMfreeNode(a));
+						}
+						
+						mFNList.get(i).getNodeValues().put(Node.CLOUD,listN); 
+					}					
 				}
-				
 			}
+					
+			
 		} catch (Exception e) {
 			System.out.println("Error fill mesh free node list");
 		}
