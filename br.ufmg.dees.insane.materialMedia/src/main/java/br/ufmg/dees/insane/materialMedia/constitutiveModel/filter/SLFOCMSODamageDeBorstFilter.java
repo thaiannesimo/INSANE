@@ -445,9 +445,7 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 			double eqvStrain = this.getEquivalentStrain(eigenvalues);
 			double[] vec = new double[1];
 			vec[0] = eqvStrain;
-			IVector res = new IVector(vec);
-
-			IVector nlv = new IVector(res);
+			IVector nlv = new IVector(vec);
 			eqvs.add(i, nlv);
 
 			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);

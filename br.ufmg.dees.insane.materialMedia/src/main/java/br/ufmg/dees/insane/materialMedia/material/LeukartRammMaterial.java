@@ -140,7 +140,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		return (Double) null;
+		return 0.0;
 	}
 
 	/**
@@ -149,7 +149,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	 * @return The initial deviatoric elasticity module.
 	 */
 	public double getEdo() {
-		return (Double) null;
+		return 0.0;
 	}
 
 	/** {@inheritDoc} */

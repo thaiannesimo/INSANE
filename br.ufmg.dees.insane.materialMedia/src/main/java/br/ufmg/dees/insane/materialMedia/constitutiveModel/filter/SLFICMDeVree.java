@@ -82,13 +82,33 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		double je = 0.5 * e.ijDOTij(e).getValue();
-
+		double je = e.ijDOTij(e).getValue();
+		
+		Tensor dJeDe = e.scale(2.0);
+		/* 
+		 * depsDeps is the 4th order identity tensor:
+		 depsDeps = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
+		 where d(ij) is the Kronecker Delta
+		 */
+//		Tensor depsDeps = new Tensor(4);
+//		depsDeps.setValue(1, 1, 1, 1, 1.0);depsDeps.setValue(1, 2, 1, 2, 1.0);depsDeps.setValue(1, 3, 1, 3, 1.0);
+//		depsDeps.setValue(2, 1, 2, 1, 1.0);depsDeps.setValue(2, 2, 2, 2, 1.0);depsDeps.setValue(2, 3, 2, 3, 1.0);
+//		depsDeps.setValue(3, 1, 3, 1, 1.0);depsDeps.setValue(3, 2, 3, 2, 1.0);depsDeps.setValue(3, 3, 3, 3, 1.0);
+		
+		Tensor depsDeps = delta.ikVECjl(delta).add2(delta.ilVECjk(delta)).scale2(0.5);
+		Tensor deDeps1 = delta.ijVECkl(delta).scale(1.0 / 3.0);
+		/*
+		 *  deDeps1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
+		 */
+		Tensor deDeps = depsDeps.sub3(deDeps1);
+		
+		Tensor dJeDeps  = dJeDe.klDOTklij(deDeps);
+		
 		Tensor n = new Tensor(2);
 		if (je != 0.0 && tre != 0.0) {
 			for (int i = 1; i <= 3; i++) {
 				for (int j = 1; j <= 3; j++) {
-					double value = ((k - 1.0) / (2.0 * k * (1.0 - v))) * delta.getValue(i, j) + 0.5 * (1.0 / (2.0 * k)) * (Math.pow(Math.pow(((k - 1.0) / (1.0 - 2.0 * v)) * tre, 2) + ((6.0 * k) / Math.pow(1.0 + v, 2)) * je, -0.5)) * (Math.pow(((k - 1.0) / (1.0 - 2.0 * v)), 2) * 2.0 * tre * delta.getValue(i, j) + ((6.0 * k) / (Math.pow(1.0 + v, 2))) * e.getValue(i, j));
+					double value = ((k - 1.0) / (2.0 * k * (1.0 - v))) * delta.getValue(i, j) + 0.5 * (1.0 / (2.0 * k)) * (Math.pow(Math.pow(((k - 1.0) / (1.0 - 2.0 * v)) * tre, 2) + ((12.0 * k) / Math.pow(1.0 + v, 2)) * je, -0.5)) * (Math.pow(((k - 1.0) / (1.0 - 2.0 * v)), 2) * 2.0 * tre * delta.getValue(i, j) + ((12.0 * k) / (Math.pow(1.0 + v, 2))) *dJeDeps.getValue(i, j));
 					n.setValue(i, j, value);
 				}
 			}
@@ -129,8 +149,8 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		double je = 0.5 * e.ijDOTij(e).getValue();
-		double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre + ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2) + ((6.0 * k) / (Math.pow(1.0 + v, 2))) * je));
+		double je = e.ijDOTij(e).getValue();
+		double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre + ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2) + ((12.0 * k) / (Math.pow(1.0 + v, 2))) * je));
 		return value;
 	}
 

@@ -925,6 +925,24 @@ public class Tensor implements Serializable {
 		}
 		return r;
 	}
+	
+	/**
+	 * @param p tensor
+	 * @return tensor.
+	 */
+	public Tensor ilVECjk(Tensor p) {
+		Tensor r = new Tensor(4);
+		for (int i = 1; i <= 3; i++) {
+			for (int k = 1; k <= 3; k++) {
+				for (int j = 1; j <= 3; j++) {
+					for (int l = 1; l <= 3; l++) {
+						r.setValue(i, j, k, l, this.getValue(i, l) * p.getValue(j, k));
+					}
+				}
+			}
+		}
+		return r;
+	}
 
 	/**
 	 * This method return the result of a kronecker product between two tensors.
@@ -1726,7 +1744,7 @@ public class Tensor implements Serializable {
 				double value = 0.0;
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
-						value += this.getValue(i, j, k, l) * m2.getValue(i, j);
+						value += this.getValue(k, l) * m2.getValue(k, l, i, j);
 					}
 				}
 				m.setValue(i, j, value);
