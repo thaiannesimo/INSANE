@@ -184,6 +184,9 @@ public class FemAssemblerSkyline extends FemAssembler {
 	 * @return adjacency A list containing the nodal adjacency.
 	 */
 	private int[][] findAdjacency(ArrayList<Element> elementsList) {
+		
+		long startTime = System.currentTimeMillis();
+		
 		Iterator<Element> elements = elementsList.iterator();
 		int n = this.getModel().getNumberOfNodes();
 		
@@ -222,6 +225,9 @@ public class FemAssemblerSkyline extends FemAssembler {
 			} // end for j
 		} // end for i
 		
+		long endTime = System.currentTimeMillis();
+		System.out.println("\nFind adjancency list took " + (endTime - startTime) + "ms\n");
+
 		return adjacency;
 	}
 
@@ -231,10 +237,19 @@ public class FemAssemblerSkyline extends FemAssembler {
 		
 		// Addtional steps to renumber the nodes prior to numbering the nodal equations
 		int[][] adjacency = findAdjacency(this.getModel().getElementsList());
+		
+		long startTime = System.currentTimeMillis();
+		
 		SymmRCM rcm = new SymmRCM();
 		int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
 		
-		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations 
+		long endTime = System.currentTimeMillis();
+		System.out.println("\nReverse Cuthill-Mckee took " + (endTime - startTime) + "ms\n");
+
+		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations
+		
+		startTime = System.currentTimeMillis();
+		
 		Node node;
 		ArrayList<Node> listNodes = this.getModel().getNodesList();
 		for (int k = 0; k < listNodes.size(); k++) {
@@ -250,6 +265,10 @@ public class FemAssemblerSkyline extends FemAssembler {
 				this.setSizeOfX(this.getSizeOfX() + 1);
 			}
 		}
+		
+		endTime = System.currentTimeMillis();
+		System.out.println("\nNumbering equations took " + (endTime - startTime) + "ms\n");
+		
 	}
 
 	/**
@@ -286,6 +305,9 @@ public class FemAssemblerSkyline extends FemAssembler {
 	 * @return The int[] vector containing the matrix profile (skyline).
 	 */
 	public int[] initProfile() {
+		
+		long startTime = System.currentTimeMillis();
+		
 		int neq = this.getSizeOfXu();
 		int[] mht = new int[neq];
 
@@ -327,6 +349,9 @@ public class FemAssemblerSkyline extends FemAssembler {
 		System.out.printf("     MEAN HALF BANDWIDTH . . . . . . . . . . . . . (MM ) = ");
 		System.out.printf("%6d\n\n\n", (nwk / neq));
 
+		long endTime = System.currentTimeMillis();
+		System.out.println("\nInit Profile took " + (endTime - startTime) + "ms\n");
+
 		return maxa;
 	}
 	
@@ -349,9 +374,15 @@ public class FemAssemblerSkyline extends FemAssembler {
 
 	/** {@inheritDoc} */
 	public void init() {
+		long startTime = System.currentTimeMillis();
+		
 		this.getModel().init();
 		this.numberEquations();
 		this.setProfile(this.initProfile());
 		this.initLoading();
+		
+		long endTime = System.currentTimeMillis();
+		System.out.println("\nInit FemAssembler took " + (endTime - startTime) + "ms\n");
+
 	}
 }

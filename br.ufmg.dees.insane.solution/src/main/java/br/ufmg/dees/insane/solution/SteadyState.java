@@ -139,20 +139,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				}
 			}
 
-			IMatrix cuu;
+			IMatrix cuu = null;;
+			SparseMatrix sm = null;
+			FlameMatrix fm = null;
+
 			if (this.getSolverType() == 9) {
-				cuu = (SkylineMatrix) assembler.getCuu();	
+				cuu = (SkylineMatrix) assembler.getCuu();
+			} else if (this.getSolverType() == 100) {
+				cuu = (FlameMatrix) assembler.getCuu();
 			} else {
 				cuu = assembler.getCuu();
 			}
 			sel.setAMatrix(cuu);
 			
-			SparseMatrix sm = null;
-			FlameMatrix fm = null;
 			if (this.getSolverType() == 100) {
+//				long startTime = System.currentTimeMillis();
 //				fm = new FlameMatrix(cuu);
+//				long endTime = System.currentTimeMillis();
+//				System.out.println("\nConstructing Flame Matrix from IMatrix took " + (endTime - startTime) + "ms\n");
+//				System.out.println("NEQ = " + fm.getNumRow());
 			} else if (this.getSolverType() == 200) {
+				long startTime = System.currentTimeMillis();
 				sm = new SparseMatrix(cuu);
+				long endTime = System.currentTimeMillis();
+				System.out.println("\nConstructing Sparse Matrix from IMatrix took " + (endTime - startTime) + "ms\n");
+				System.out.println("NEQ = " + sm.getSysOrder() + " e NNZ = " + sm.getNumberOfNonzeros());
 			}
 			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
@@ -167,10 +178,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //				try {
 //					FileWriter write = new FileWriter("matriz.txt", false);
 //					PrintWriter line = new PrintWriter(write);
-//
+//					double x;
 //					for (int i = 0; i < cuu.getNumRow(); i++) {
 //						for (int j = 0; j < cuu.getNumCol(); j++) {
-//							line.printf("%4d  %4d  %20.12f%n", i + 1, j + 1, cuu.getElement(i, j));
+//							x = cuu.getElement(i, j);
+//							if (x != 0) {
+//								line.printf("%5d %5d %1d%n", i + 1, j + 1, 1);
+//							} else {
+//								line.printf("%5d %5d %1d%n", i + 1, j + 1, 0);
+//							}
+////							line.printf("%4d  %4d  %20.12f%n", i + 1, j + 1, cuu.getElement(i, j));
 ////							if (cuu.getElement(i, j) != 0) {
 ////								if (i == j) {
 ////									line.printf(" D");
@@ -187,8 +204,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //				} catch (IOException e) {
 //					System.out.println("*** Error exporting matrix to file SteadyState::getCuu() ***");
 //				}
-//			}
-//			// end debug
+////			}
+////			// end debug
 
 			// Choice of the solver:
 			long startTime = System.currentTimeMillis();
@@ -229,7 +246,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							solverName = "LDL^T Skyline";
 
 						} else if (this.getSolverType() == 100) { // Flame 
-							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							double[] w = new double[sel.getBVector().getSize()];
+							w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w);
+//							w = fm.flameSolve(sel.getBVector().getVector(), w);
+							sel.setXVector(new IVector(w));
 							solverName = "Flame";
 							
 						} else if (this.getSolverType() == 200) { // SuiteSparse

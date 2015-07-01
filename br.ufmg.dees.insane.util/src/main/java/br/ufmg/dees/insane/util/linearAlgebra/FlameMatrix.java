@@ -48,7 +48,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 		setNumRow(nRow);
 		setNumCol(nCol);
 		flameVector = new double[nRow * nCol];
-
 	}
 	
 	public  FlameMatrix(int [] Ai, int[] Ap, double[] Ax) {
@@ -67,6 +66,20 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 		}
 	}
 
+	public  FlameMatrix(IMatrix a) {
+		int n = a.getNumCol();
+		int m = a.getNumRow();
+		setNumCol(n);
+		setNumRow(m);
+		this.flameVector = new double[m*n];
+		
+		for (int i = 0; i < m; i++) {
+			for (int j = 0; j < n; j++) {
+				this.setElement(i, j, a.getElement(i, j));
+			}
+		}
+	}
+	
 	/**
 	 * Modifies the value at the specified row and column of this matrix.
 	 * @param i the row number to be modified (zero indexed)
