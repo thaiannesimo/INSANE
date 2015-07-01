@@ -48,7 +48,7 @@ public class ImportAnsysFilesStandalone {
 
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
-	 * 
+	 * @param args .
 	 * @throws Exception
 	 */
 	public static void main(String[] args) {

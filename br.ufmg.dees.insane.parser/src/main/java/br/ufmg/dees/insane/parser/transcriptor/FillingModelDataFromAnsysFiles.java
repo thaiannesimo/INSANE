@@ -166,7 +166,7 @@ public class FillingModelDataFromAnsysFiles {
 				if (!line.startsWith("   NODE")) {
 					StringTokenizer st = new StringTokenizer(line);
 					int nt = st.countTokens();
-					if (nt == 4) {
+					if (nt >= 4) {
 						String idArq = st.nextToken().trim();
 						String xArq = st.nextToken();
 						String yArq = st.nextToken();
