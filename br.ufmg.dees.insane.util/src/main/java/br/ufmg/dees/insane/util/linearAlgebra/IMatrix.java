@@ -1189,7 +1189,7 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * Sets all the values in this matrix to zero.
 	 */
-	public final void setZero() {
+	public void setZero() {
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < this.numCol; j++) {
 				this.matrix[i][j] = 0;

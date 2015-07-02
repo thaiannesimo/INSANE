@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline2;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
@@ -113,6 +114,8 @@ public class SolverClass implements Runnable {
 			} else if (p.getModel() instanceof FemModel) {
 				if (p.getSolution().getSolverType() == 9) {
 					a = new FemAssemblerSkyline();
+				} else if (p.getSolution().getSolverType() == 8) {
+					a = new FemAssemblerSkyline2();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new FemAssemblerFlameMatrix();
 //				} else if (p.getSolution().getSolverType() == 200) {

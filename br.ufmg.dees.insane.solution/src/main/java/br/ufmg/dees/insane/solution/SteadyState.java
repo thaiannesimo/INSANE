@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.MatrizSkyline;
 import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -141,10 +142,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			IMatrix cuu = null;;
 			SparseMatrix sm = null;
-			FlameMatrix fm = null;
+//			FlameMatrix fm = null;
 
 			if (this.getSolverType() == 9) {
 				cuu = (SkylineMatrix) assembler.getCuu();
+			} else if (this.getSolverType() == 8) {
+				cuu = (MatrizSkyline) assembler.getCuu();
 			} else if (this.getSolverType() == 100) {
 				cuu = (FlameMatrix) assembler.getCuu();
 			} else {
@@ -238,7 +241,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							solverName = "preconditionedConjugateGradientsSolver";
 
 						} else if (this.getSolverType() == 8) { // Cholesky Skyline
-							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+							IVector y = new IVector(sel.getBVector().getSize());
+							MatrizSkyline m = new MatrizSkyline(((MatrizSkyline) cuu).getN(), ((MatrizSkyline) cuu).getCh());
+//							MatrizSkyline m = new MatrizSkyline((MatrizSkyline) cuu);
+//							((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
+							((MatrizSkyline) cuu).choleskyD(m);
+							y.choleskyDBackSolve(m, sel.getBVector());
+							sel.setXVector(y);
 							solverName = "Cholesky Skyline";
 
 						} else if (this.getSolverType() == 9) { // LDL^T Skyline

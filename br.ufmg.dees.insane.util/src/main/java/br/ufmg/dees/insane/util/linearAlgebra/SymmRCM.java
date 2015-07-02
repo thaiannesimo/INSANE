@@ -1,4 +1,31 @@
-/** A collection of mathematical utility functions.
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+/**
+ * A collection of mathematical utility functions
  * <p>
  * Copyright (c) 2008 Eric Eaton
  * <p>
@@ -32,7 +59,7 @@ import java.util.Random;
 
 /**
  * Implements the reverse Cuthill-Mckee reordering algorithm. 
- * @author ramonps
+ * @author Adapted by Ramon P Silva, 2014
  */
 public class SymmRCM {
 
@@ -226,8 +253,8 @@ public class SymmRCM {
 	
 	/** Private class used by sortOrder. */
 	static class SortOrder<T extends Comparable<T>> implements Comparable<SortOrder<T>> {
-		T m_object;
-		int m_index;
+		private T mObject;
+		private int mIndex;
 
 		/**
 		 * Sort order.
@@ -235,21 +262,21 @@ public class SymmRCM {
 		 * @param index to start with.
 		 */
 		public SortOrder(T o, int index) {
-			m_object = o;
-			m_index = index;
+			mObject = o;
+			mIndex = index;
 		}
 		
 		/**
 		 * .
 		 * @return m_object.
 		 */
-		public T getObject() { return m_object; }
+		public T getObject() { return mObject; }
 		
 		/**
 		 * .
 		 * @return m_index.
 		 */
-		public int getIndex() { return m_index; }
+		public int getIndex() { return mIndex; }
 		
 		/**
 		 * Comparares this object to object o.
@@ -260,7 +287,7 @@ public class SymmRCM {
 			//if (!(o instanceof SortOrder))
 			//	throw new IllegalArgumentException("Incomparable types of objects.");
 			//return m_object.compareTo(((SortOrder)o).m_object);
-			return m_object.compareTo(o.m_object);
+			return mObject.compareTo(o.mObject);
 		}
 	}
 
