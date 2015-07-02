@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
+import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its "execute" opens a stored model calling a file chooser
@@ -75,7 +76,7 @@ public class OpenCrossSectionCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		owner.addInternalFrame(new InternalInterfaceCrossSection());
+		owner.addInternalFrame(new InternalInterfaceDegeneration());
 		owner.getItemSave().setVisible(true);
 		owner.getItemSaveAs().setVisible(true);
 		if (dlg != null) {
