@@ -44,12 +44,24 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	 * The general tensorial-type label.
 	 */
 	private String label;
+	
+	private ArrayList<MfreeNode> nodesList;
+	
+
+
+	public ArrayList<MfreeNode> getNodesList() {
+		return nodesList;
+	}
+
+	public void setNodesList(ArrayList<MfreeNode> nodesList) {
+		this.nodesList = nodesList;
+	}
 
 	/**
 	 * Default tensorial-type constructor.
 	 */
 	public Polygonal() {
-
+		
 	}
 	
 	/** {@inheritDoc} */
@@ -61,7 +73,6 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	public String getLabel() {
 		return this.label;
 	}
-
 	
 	/**
 	 * The distance function
@@ -74,10 +85,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		return 2 * area / comprimento;
 	}
 
-
-
 	/**
-	 * The function that returns +1 if angle is +, -1 if angle is -, 0 if angle is 0 
+	 * The function that returns +1 if angle is +, -1 if angle is -, 0 if angle is 0. 
 	 */
 	public int sigAngle(double[] coordI, double[] coordJ, double[] coordP) {
 
@@ -90,18 +99,18 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		for (int i = 0; i < 3; i++) {
 
-			vec1[i]=coordJ[i]-coordI[i];
-			vec2[i]=coordP[i]-coordJ[i];
+			vec1[i] = coordJ[i] - coordI[i];
+			vec2[i] = coordP[i] - coordJ[i];
 
 		}
 
-		aux = vec1[0]*vec2[1] - vec1[1]*vec2[0];
+		aux = vec1[0] * vec2[1] - vec1[1] * vec2[0];
 
-		if (aux>0){ 
+		if (aux > 0) { 
 			sinal = 1;
-		}else if(aux==0){
+		} else if (aux == 0) {
 			sinal = 0;
-		}else{
+		} else {
 			sinal = -1;
 		}
 
@@ -167,7 +176,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 					double dist = distLine(coordJ, coordK, coordNO);
 
-					double distalfa = distLine(coordJ, coordK,coordLOCAL);
+					double distalfa = distLine(coordJ, coordK, coordLOCAL);
 
 					xi = (dist / Math.abs(distalfa))*Math.pow((1.0 - Math.pow(2.0, gama))/ Math.log(beta), (1.0 / gama));
 
@@ -188,7 +197,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 
 		public double wCk(double x, double y, MfreeNode nodeAlfa) {
-
+			 
 			// init variables
 			ArrayList<MfreeNode> cloud= (ArrayList<MfreeNode>) nodeAlfa.getNodeValues().get(Node.CLOUD);
 			
@@ -200,7 +209,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			double wCk = 0.0; // weight function
 			// coordInates
 			double[] coordNO = new double[3]; // node to whom we want to obtain the
-			double[] coordLOCAL = nodeAlfa.getCoords(); // cloud's central noeud coordInates													
+			double[] coordLocal = nodeAlfa.getCoords(); // cloud's central noeud coordInates													
 			// coordInate
 			double[] coordI = new double[3];
 			double[] coordJ = new double[3];
@@ -238,16 +247,15 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 				if (i_lado == 0) {
 					
-//					 if (isCloudIntern){
+					 if (!nodeAlfa.equals(cloud.get(0))) {
 						//Nuvem interna
 						nuv_interna = 1;
-						coordI = cloud.get(cloud.size()-1).getCoords();
-//					}else{
+						coordI = cloud.get(cloud.size() - 1).getCoords();
+					} else {
 						// Nuvem de contorno	
 						nuv_interna = 0;
-						coordI = cloud.get(cloud.size()-1).getCoords();
-							
-//					}
+						coordI = cloud.get(cloud.size() - 1).getCoords();
+					}
 					 
 				} else {
 					coordI = cloud.get(i_lado - 1).getCoords();
@@ -256,23 +264,27 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 				coordJ = cloud.get(i_lado).getCoords();
 				coordK = cloud.get(i_lado + 1).getCoords();
 
-				if (i_lado==lim_final){
-					// if
-					// ((NUV_NO(i_no)%vetor(n_nos_nuv,1)==NUV_NO(i_no)%vetor(1,1)).AND.(NUV_NO(i_no)%vetor(n_nos_nuv,2)==NUV_NO(i_no)%vetor(1,2))){
-					//Nuvem central
-					coordL = cloud.get(lim_inicial).getCoords();
-					// else{
-					// coordL = coordLocal; // Nuvem de contorno
-					// }
-					// else{
-					// coordL= NUV_NO(i_no)%vetor(i_lado+2,:)
+				if (i_lado == lim_final) {
+					 if (!nodeAlfa.equals(cloud.get(0))) {
+							//Nuvem interna
+							nuv_interna = 1;
+							coordL = cloud.get(lim_inicial).getCoords();
+					 } else {
+						// Nuvem de contorno
+							coordL = coordLocal; 
+					 }
+						 
+					
+				} else {
+					 coordL = cloud.get(i_lado + 2).getCoords();
 				}
 
 				dist = distLine(coordJ, coordK, coordNO);
 
 				if (dist > 0) {
 
-					distalfa = distLine(coordJ, coordK, coordLOCAL);
+					distalfa = distLine(coordJ, coordK, coordLocal);
+					
 					xi = (dist / Math.abs(distalfa))
 							* ((1.0 - 2.0 * gama) / Math.log(beta_r))
 							* (1.0 / gama);
@@ -356,36 +368,61 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		return w;
 	}
+	
 	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 	public boolean isInside(IPoint3d x, IPoint3d center) {
-		// TODO Auto-generated method stub
-		return false;
+		ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
+		ArrayList<MfreeNode> cloud= new ArrayList<MfreeNode>();
+		
+		for (int i = 0; i < this.nodesList.size(); i++) {
+			
+			IPoint3d n = this.nodesList.get(i).getPoint();
+			if (n.equals(center)){
+				cloud=(ArrayList<MfreeNode>) this.nodesList.get(i).getNodeValues().get(Node.CLOUD); 
+			}
+		
+		}
+								
+		for (int i = 0; i < cloud.size(); i++) {
+			vertices.add(cloud.get(i).getPoint());
+		}
+		x.isInside(vertices);
+		return true;
 	}
+
 	public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 	public double getRho() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
 	public double getRhoX() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
 	public double getRhoY() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
 	public double getRhoZ() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
 	public double getRho(int dir) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
+	
 }

@@ -140,7 +140,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				}
 			}
 
-			IMatrix cuu = null;;
+			IMatrix cuu = null;
 			SparseMatrix sm = null;
 //			FlameMatrix fm = null;
 

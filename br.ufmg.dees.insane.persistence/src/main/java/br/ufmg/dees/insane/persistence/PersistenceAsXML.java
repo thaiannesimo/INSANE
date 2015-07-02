@@ -483,6 +483,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			fillPenaltyParameterFromFile(fileName);
 			fillKappaCauchyFromFile(fileName);
 		}
+		
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
 		fillConstraintImpositionMethodFromFile(fileName);
@@ -2165,7 +2166,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								// Read "<Cloud ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Cloud"));
 								if (!(xmlElement == null)) {
-									cloud=true;
+									cloud = true;
 									text = xmlElement.getText().trim();
 									ArrayList<Object> mfreeNodeCloud = new ArrayList<Object>();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -2184,10 +2185,10 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					} // end of each node
 				} // end of node list
 				
-				if(cloud){
+				if ( cloud){
 				ArrayList<MfreeNode> mFNList= ((MfreeModel) model).getMfreeNodesList();
 				
-				for (int i=0;i<mFNList.size();i++){
+				for (int i = 0; i < mFNList.size(); i++) {
 										
 					ArrayList<Object> listS = (ArrayList<Object>) mFNList.get(i).getNodeValues().get(Node.CLOUD);
 					
@@ -2199,7 +2200,15 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						}
 						
 						mFNList.get(i).getNodeValues().put(Node.CLOUD,listN); 
-					}					
+				}
+				int size = (((MfreeModel) model).getInfluenceDomainList().size());
+				
+				for (int j=0; j<size;j++){
+					//if((MfreeModel) model).getInfluenceDomainList().get(j).isInstanceOf(Polygonal)){
+					((Polygonal)((MfreeModel) model).getInfluenceDomainList().get(j)).setNodesList(mFNList);
+					//}
+				}
+				
 				}
 			}
 					
