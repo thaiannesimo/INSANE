@@ -27,12 +27,11 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog2;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Carlos Henrique Belem Vilela; Edicted: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * @author Carlos Henrique Belem Vilela; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
 public class DrawTBeamCommand2 implements Command {

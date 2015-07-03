@@ -44,14 +44,12 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.TCrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /** This is the dialog box for the T-Beam Command. 
- * @author Carlos Henrique Bel??m Vilela & Debora Cordeiro; Edicted: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * @author Carlos Henrique Bel??m Vilela & Debora Cordeiro; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
 
@@ -209,7 +207,7 @@ public class DrawTBeamDialog2 extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
+				//((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
 								
 				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				

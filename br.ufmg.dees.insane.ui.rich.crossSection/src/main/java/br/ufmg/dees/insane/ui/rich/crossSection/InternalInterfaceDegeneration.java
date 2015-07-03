@@ -26,14 +26,15 @@
 package br.ufmg.dees.insane.ui.rich.crossSection;
 
 import java.awt.Dimension;
+import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
@@ -45,8 +46,8 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCo
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 
 /**
- * The Internal Interface Degeneration.
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel.
+ * The Internal Interface CrossSection.
+ * @author Penna, Samuel & Cordeiro, Debora; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel;
  * @since 02/07/2015
  */
 public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
@@ -87,30 +88,33 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	 * @return menuDrawB
 	 */
 	private JMenu getMenuDrawB() {
-		
-		menuDrawB.setMnemonic(KeyEvent.VK_D);
-		
+				
 		menuDrawB.add(drawUniversalBeamM);
 		drawUniversalBeamM.setCommand(addCmdIbeam);
 		drawUniversalBeamM.removeListeners();
 		drawUniversalBeamM.addActionListener(this);
+		drawUniversalBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, InputEvent.SHIFT_MASK));
 				
 		menuDrawB.add(drawTBeamM);
 		drawTBeamM.setCommand(addCmdTbeam);
 		drawTBeamM.removeListeners();
 		drawTBeamM.addActionListener(this);
+		drawTBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_T, InputEvent.SHIFT_MASK));
 
 		menuDrawB.add(drawLBeamM);
 		drawLBeamM.setCommand(addCmdLbeam);
 		drawLBeamM.removeListeners();
 		drawLBeamM.addActionListener(this);
+		drawLBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.SHIFT_MASK));
 		
 		menuDrawB.add(drawCBeamM);
 		drawCBeamM.setCommand(addCmdCbeam);
 		drawCBeamM.removeListeners();
 		drawCBeamM.addActionListener(this);
+		drawCBeamM.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.SHIFT_MASK));
 		
 		menuDrawB.addSeparator();
+		
 		return menuDrawB;
 	}
 	
@@ -174,8 +178,36 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		drawTBeamM.setText("Draw T Beam");
 		drawLBeamM.setText("Draw L Beam");
 		drawCBeamM.setText("Draw C Beam");
+		
+		//Tool Bar Draw Beam
+		drawUniversalBeamCommand.setToolTipText("Universal Beam");
+		drawTBeamCommand.setToolTipText("T Beam");
+		drawCBeamCommand.setToolTipText("C Beam");
+		drawLBeamCommand.setToolTipText("L Beam");
 
 	}
+	
+//	/** Sets the StateButtons of this Interface. */
+//	private void setStateButtons() {
+//		
+//		InsaneInterface frame = (InsaneInterface) this.getOwner();
+//		
+//		frame.getStatusBar().enableStateButtons();
+//		frame.getStatusBar().setStateButtons();
+//
+//		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISAO: false --> true
+//		frame.getStatusBar().getGridButton().setSelected(false);
+//
+//		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISAO: false --> true
+//		frame.getStatusBar().getSnapButton().setSelected(false);
+//
+//		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
+//		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+//
+//		frame.getStatusBar().getMeshBtn().setEnabled(false);
+//		frame.getStatusBar().getMeshBtn().setSelected(false);
+//		
+//	}
 	
 	/** 
 	 * This method sets the button's dimensions.

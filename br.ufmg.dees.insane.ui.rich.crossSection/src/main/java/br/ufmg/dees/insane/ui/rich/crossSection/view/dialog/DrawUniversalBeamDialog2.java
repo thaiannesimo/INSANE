@@ -44,13 +44,12 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDegeneration;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /** This is the dialog box for the Universal Beam Command. 
- * @author Carlos Henrique Belem Vilela & Debora Cordeiro; Edicted: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * @author Carlos Henrique Belem Vilela & Debora Cordeiro; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since September 2008
  */
 
@@ -194,7 +193,7 @@ public class DrawUniversalBeamDialog2 extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
+			//((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
 				
 			ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 			

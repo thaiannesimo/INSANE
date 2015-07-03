@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /** This is the dialog box for the C-Beam Command. 
- * @author Carlos Henrique Bel??m Vilela & D??bora Coelho Cordeiro; Edicted: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * @author Carlos Henrique Bel??m Vilela & D??bora Coelho Cordeiro; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
 
