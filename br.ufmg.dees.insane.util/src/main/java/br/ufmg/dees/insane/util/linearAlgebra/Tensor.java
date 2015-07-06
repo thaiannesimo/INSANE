@@ -2334,24 +2334,6 @@ public class Tensor implements Serializable {
 		return t;
 	}
 	
-	/*
-	public Tensor deviatoricMicropolar() {
-		Tensor t = new Tensor(this.getOrder(), this.getDimension());
-		
-		Tensor d = new Tensor(this.getOrder(), this.getDimension());
-		double tr1 = this.trace1();
-		double tr2 = this.trace2();
-		
-		for (int i = 1; i <= 3; i++) {
-			d.setValue(i, i, -tr1 / 3);
-			d.setValue(i + 3, i + 3, -tr2 / 3);
-		}
-		t = this.add2(d);
-		
-		return t;
-	}
-	*/
-	
 	/**
 	 * Returns the second order identity tensor, for the informed
 	 * dimension.
@@ -2617,34 +2599,6 @@ public class Tensor implements Serializable {
 			
 			return t;
 		}
-		
-		/**
-		 * 
-		 * @param tn1
-		 * @param tn2
-		 * @return
-		 */
-		/*
-		public static Tensor toGeneralizedTensor(Tensor tn1, Tensor tn2) {
-			int dim = tn1.getDimension();
-			Tensor tn = new Tensor(4, dim * 2);
-			
-			IMatrix aux1 = tn1.getTensor();
-			IMatrix aux2 = tn2.getTensor();
-			IMatrix aux3 = tn.getTensor();
-			
-			for (int i = 0; i < dim; i++) {
-				for (int j = 0; j < dim; j++) {
-					aux1.copySubMatrix(dim * i, dim * j, dim, dim, 2 * dim * i, 2 * dim * j, aux3);
-					aux2.copySubMatrix(dim * i, dim * j, dim, dim, 2 * dim * i + dim, 2 * dim * j + dim, aux3);
-				}
-			}
-			
-			tn.setTensor(aux3);
-			return tn;
-		}
-		*/
-		// ---------------------------------------------------------------
 	
 	// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// End of the set of methods added to represent the extended definition of tensor

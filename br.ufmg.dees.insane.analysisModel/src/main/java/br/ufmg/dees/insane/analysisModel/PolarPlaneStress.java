@@ -214,6 +214,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	//------------------------------------------------------------------------
 	// New methods that extends the compatibility with the filters
 	//------------------------------------------------------------------------
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
@@ -362,7 +363,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * 
 		 * | exx exy  0  0 0   0   |
 		 * | eyx eyy  0  0 0   0   |   
-		 * |  0   0  ezz 0 0   0   | 
+		 * |  0   0   0 0 0   0   | 
 		 * |  0   0   0  0 0 kxz*Lf|    
 		 * |  0   0   0  0 0 kyz*Lf|     
 		 * |  0   0   0  0 0   0   | 
@@ -376,7 +377,43 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		tn.setElement(0, 1, a.getElement(1)); //exy
 		tn.setElement(1, 0, a.getElement(2)); //eyx
 		tn.setElement(1, 1, a.getElement(3)); //eyy
-		//tn.setElement(2, 2, a.getElement(8)); //ezz
+		
+		tn.setElement(3, 5, a.getElement(4)); //kxz Lf
+		tn.setElement(4, 5, a.getElement(5)); //kyz Lf
+		
+		return tn;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
+	 */
+	@Override
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+
+		/*
+		 * Returns the 6 x 6 matrix
+		 * 
+		 * | exx exy  0  0 0   0   |
+		 * | eyx eyy  0  0 0   0   |   
+		 * |  0   0  ezz 0 0   0   | 
+		 * |  0   0   0  0 0 kxz*Lf|    
+		 * |  0   0   0  0 0 kyz*Lf|     
+		 * |  0   0   0  0 0   0   | 
+		 * 
+		 * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where 
+		 * the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
+		 */
+		
+		IMatrix tn = new IMatrix(6, 6);
+		
+		tn.setElement(0, 0, a.getElement(0)); //exx
+		tn.setElement(0, 1, a.getElement(1)); //exy
+		tn.setElement(1, 0, a.getElement(2)); //eyx
+		tn.setElement(1, 1, a.getElement(3)); //eyy
+		
+		double poisson = b.getElement(0, 1);
+		double aux = poisson * (a.getElement(0) + a.getElement(3)) / (poisson - 1.0);
+		tn.setElement(2, 2, aux); //ezz
 		
 		tn.setElement(3, 5, a.getElement(4)); //kxz Lf
 		tn.setElement(4, 5, a.getElement(5)); //kyz Lf
@@ -486,7 +523,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * 
 		 * | exx exy  0  0 0   0   |
 		 * | eyx eyy  0  0 0   0   |   
-		 * |  0   0  ezz 0 0   0   | 
+		 * |  0   0   0  0 0   0   | 
 		 * |  0   0   0  0 0 kxz*Lf|    
 		 * |  0   0   0  0 0 kyz*Lf|     
 		 * |  0   0   0  0 0   0   | 

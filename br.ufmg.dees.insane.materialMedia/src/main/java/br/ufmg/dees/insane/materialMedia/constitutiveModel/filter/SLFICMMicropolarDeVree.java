@@ -134,9 +134,9 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 * They are calculated referring to a PLANE PROBLEM
 			 */
 			double aux1 = (k - 1.0) / (2.0 * k * (1.0 - 2.0 * v));
-			double aux2 = 1.0 / Math.sqrt(Math.pow((k - 1.0) * traceG / (1.0 - 2.0 * v), 2) + 6.0 * k * j2 / Math.pow(1.0 + v, 2));
+			double aux2 = 1.0 / Math.sqrt(Math.pow((k - 1.0) * traceG / (1.0 - 2.0 * v), 2) + 12.0 * k * j2 / Math.pow(1.0 + v, 2));
 			double aux3 = 2.0 * traceG * Math.pow((k - 1.0) / (1.0 - 2.0 * v), 2);
-			double aux4 = 6.0 * k / Math.pow(1 + v, 2);
+			double aux4 = 12.0 * k / Math.pow(1 + v, 2);
 			Tensor aux5 = Tensor.secondOrdId(3).scale2(aux1);
 			Tensor aux6 = Tensor.secondOrdId(3).scale2(aux3);
 			Tensor aux7 = dJ2dgamma.scale2(aux4);
@@ -147,7 +147,9 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 * micro-curvature tensor.
 			 * Its calculated referring to a PLANE PROBLEM
 			 */
-			Tensor dfdkappa = dJ2dkappa.scale2(aux2 * aux4 / (4.0 * k));
+			//Tensor dfdkappa = dJ2dkappa.scale2(aux2 * aux4 / (4.0 * k));
+			Tensor aux8 = dJ2dkappa.scale2(aux4);
+			Tensor dfdkappa = aux6.add2(aux8).scale2(aux2 / (4.0 * k)).add2(aux5);
 
 			/*
 			 * Copy the tensors of the derivatives of the loading function
@@ -214,7 +216,7 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		
 		//The equivalent strain measure
 		double aux1 = (k - 1.0) / (2.0 * k * (1.0 - 2.0 * v));
-		double aux2 = Math.sqrt(Math.pow((k - 1.0) * traceG / (1.0 - 2.0 * v), 2) + 6.0 * k * j2 / Math.pow(1.0 + v, 2));
+		double aux2 = Math.sqrt(Math.pow((k - 1.0) * traceG / (1.0 - 2.0 * v), 2) + 12.0 * k * j2 / Math.pow(1.0 + v, 2));
 		double eqStrain = aux1 * traceG + aux2 / (2.0 * k);
 
 		return eqStrain;
@@ -223,7 +225,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor strainTensor = new Tensor(2, 6);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		//strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 		cv.put(SLFICMMicropolarDeVree.STRAIN_TENSOR, strainTensor);
 
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
