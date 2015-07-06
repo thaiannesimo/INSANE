@@ -205,7 +205,7 @@ public class Boundary {
 
 			}
 			
-			System.out.println("outerEdgesInOrder " + outerEdgesInOrder.size());
+			//System.out.println("outerEdgesInOrder " + outerEdgesInOrder.size());
 
 
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
@@ -216,7 +216,7 @@ public class Boundary {
 
 			Face faceAux = new Face("", loop);
 			
-			System.out.println("heList " + heList.size());
+			//System.out.println("heList " + heList.size());
 
 			Curve[] curveList = new Curve[faceAux.getLoopList().getFirst().getHalfEdgeList().size()];
 			for (int i = 0; i < faceAux.getLoopList().getFirst().getHalfEdgeList().size(); i++) {

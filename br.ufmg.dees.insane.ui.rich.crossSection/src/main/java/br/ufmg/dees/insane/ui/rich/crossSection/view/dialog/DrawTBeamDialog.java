@@ -42,11 +42,12 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.TCrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
+import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
 
 /** This is the dialog box for the T-Beam Command. 
  * @author Carlos Henrique Belém Vilela & Debora Cordeiro
@@ -77,20 +78,20 @@ public class DrawTBeamDialog extends JDialog {
 	private JPanel panel1;
 	private JPanel panel2;
 	
-	private InternalInterfaceCrossSection intFrame;
-	private CrossSectionViewState state;
+	private InternalInterface intFrame;
+	private GeoJOGLViewState state;
 	
 	/**
 	 * @return the state
 	 */
-	public CrossSectionViewState getState() {
+	public GeoJOGLViewState getState() {
 		return state;
 	}
 
 	/**
 	 * @param state the state to set
 	 */
-	public void setState(CrossSectionViewState state) {
+	public void setState(GeoJOGLViewState state) {
 		this.state = state;
 	}
 
@@ -99,10 +100,10 @@ public class DrawTBeamDialog extends JDialog {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public DrawTBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
+	public DrawTBeamDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (GeoJOGLViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -207,7 +208,7 @@ public class DrawTBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
 								
 				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				
@@ -217,11 +218,11 @@ public class DrawTBeamDialog extends JDialog {
 					}					
 				}				
 				
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);			
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setModel(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(cS.getDataStructure());			
+			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
 			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 						
 			close();

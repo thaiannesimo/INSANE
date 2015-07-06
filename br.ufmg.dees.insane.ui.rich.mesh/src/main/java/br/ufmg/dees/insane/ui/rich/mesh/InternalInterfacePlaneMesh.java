@@ -107,6 +107,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateGridBasedMeshComman
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshVariableDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedRefinementCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDivisionsCommand;
@@ -204,6 +205,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command				cmdSetNodalDistance		= new SetNodalDistanceCommand(this);
 	private Command				cmdVDCavendish			= new GenerateRandomMeshVariableDistanceCommand(this);
 	private Command				cmdGridBased			= new GenerateGridBasedMeshCommand(this);
+	private Command				cmdPointRefinement			= new PointBasedRefinementCommand(this);
 
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
@@ -399,6 +401,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdButton	btnSetNodalDistance			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton	btnCavendishVD 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton	btnGridBased 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
+	private static CmdButton	btnPointRefinement 			= new CmdButton();
 
 	// ToolBar OnOff
 	private static JToolBar		onOffToolBar				= new JToolBar();
@@ -1457,8 +1460,14 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 			this.getView().getDrawingAreaJOGL().display();
 		}
 
-
-
+		meshToolBar.addSeparator();
+		
+		meshToolBar.add(btnPointRefinement);
+		setDimensionButtons(btnPointRefinement);
+		btnPointRefinement.removeListeners();
+		btnPointRefinement.setCommand(cmdPointRefinement);
+		btnPointRefinement.addActionListener(this);
+		
 		meshToolBar.addSeparator();
 
 		meshToolBar.add(btnSetAttributes);

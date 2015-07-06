@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 public class VDCavendishMeshConstructor implements Runnable {
 
 	private ControllerJOGL controller;
-	private HalfEdgeDataStructure originalDataStructure = null;
-	private HalfEdgeDataStructure newDataStructure = null;
+	private HalfEdgeDataStructure originalDataStructure;
+	private HalfEdgeDataStructure newDataStructure;
 	private int smoothLevelParam;
 	private double smoothLevel;
 	private boolean exp;
@@ -61,6 +61,21 @@ public class VDCavendishMeshConstructor implements Runnable {
 	public VDCavendishMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, boolean exp, int smoothLevelParam) {
 		super();
 		this.controller = controller;
+		this.originalDataStructure = originalDataStructure;
+		this.exp = exp;
+		this.smoothLevelParam = smoothLevelParam;
+		double s = (double) 5 * smoothLevelParam;
+		this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+	}
+	
+	/**
+	 * The default constructor.
+	 * @param originalDataStructure The originalDataStructure to be set.
+	 * @param exp The boolean to set the refining method.
+	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
+	 */
+	public VDCavendishMeshConstructor(HalfEdgeDataStructure originalDataStructure, boolean exp, int smoothLevelParam) {
+		super();
 		this.originalDataStructure = originalDataStructure;
 		this.exp = exp;
 		this.smoothLevelParam = smoothLevelParam;
@@ -146,7 +161,7 @@ Thread threadDlg = new Thread(dlg);
 		cavendish.fillNodes();
 		cavendish.fillHEDS();
 
-		controller.setModel(cavendish.getNewDataStructure());
+		//controller.setModel(cavendish.getNewDataStructure());
 
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;

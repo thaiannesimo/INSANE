@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
 
@@ -36,13 +37,13 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.dialog.DrawTBeamDialog;
  */
 public class DrawTBeamCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+	private InternalInterface parent;
 	
 	/**
 	 * the {@link Constructor#}.
 	 * @param parent the internal interface
 	 */
-	public DrawTBeamCommand(InternalInterfaceCrossSection parent) {
+	public DrawTBeamCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 
@@ -72,7 +73,7 @@ public class DrawTBeamCommand implements Command {
 	/**
 	 * @return the parent
 	 */
-	public InternalInterfaceCrossSection getParent() {
+	public InternalInterface getParent() {
 		return parent;
 	}
 

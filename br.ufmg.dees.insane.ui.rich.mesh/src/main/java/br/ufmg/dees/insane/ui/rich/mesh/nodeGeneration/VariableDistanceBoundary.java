@@ -574,7 +574,7 @@ public class VariableDistanceBoundary {
 			}
 			dist = dist / totalDist;
 
-		} else {
+		} else {						
 
 			for (int i = 0; i < references.size(); i++) {
 				double aux1 = 1.0;
@@ -588,6 +588,7 @@ public class VariableDistanceBoundary {
 				double aux3 = (Double) references.get(i).getValue("nodalDistance");
 				dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
 			}
+			
 		}
 		
 		if (dist < minDist) {
