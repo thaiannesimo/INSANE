@@ -209,11 +209,16 @@ import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
 import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
-import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -5391,11 +5396,11 @@ text = internalXMLElement.getText().trim();
 								load.addVolumeLoad(elm, elmLoad);
 							} // end of Read each "<VolumeLoad ...>"
 
-							// Read each "<InitialInternalVariableLoad ...>"
-							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialInternalVariableLoad"))) {
+							// Read each "<LineInitialInternalVariableLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineInitialInternalVariableLoad"))) {
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-								elmLoad = new ElementInitialStrainLoad();
+								elmLoad = new ElementLineInitialStrainLoad();
 								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = elmLoadIter.next();
@@ -5426,14 +5431,90 @@ text = internalXMLElement.getText().trim();
 									}
 								}
 								elmLoad.initShape();
-								load.addIniIntVarLoad(elm, elmLoad);	
-							} // end of Read each "<InitialInternalVariableLoad ...>"	
+								load.addLineIniIntVarLoad(elm, elmLoad);	
+							} // end of Read each "<LineInitialInternalVariableLoad ...>"
+							
+							// Read each "<AreaInitialInternalVariableLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaInitialInternalVariableLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementAreaInitialStrainLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addAreaIniIntVarLoad(elm, elmLoad);	
+							} // end of Read each "<AreaInitialInternalVariableLoad ...>"
+							
+							// Read each "<VolumeInitialInternalVariableLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeInitialInternalVariableLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementVolumeInitialStrainLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addVolumeIniIntVarLoad(elm, elmLoad);	
+							} // end of Read each "<AreaInitialInternalVariableLoad ...>"
 
-							// Read each "<TemperatureVariationLoad ...>"
-							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("TemperatureVariationLoad"))) {
+							// Read each "<LineTemperatureVariationLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineTemperatureVariationLoad"))) {
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-								elmLoad = new ElementInitialStrainLoad();
+								elmLoad = new ElementLineTemperatureVariationLoad();
 								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = elmLoadIter.next();
@@ -5464,8 +5545,84 @@ text = internalXMLElement.getText().trim();
 									}
 								}
 								elmLoad.initShape();
-								load.addTempVarLoad(elm, elmLoad);	
-							} // end of Read each "<TemperatureVariationLoad ...>"
+								load.addLineTempVarLoad(elm, elmLoad);	
+							} // end of Read each "<LineTemperatureVariationLoad ...>"
+							
+							// Read each "<AreaTemperatureVariationLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaTemperatureVariationLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementAreaTemperatureVariationLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addAreaTempVarLoad(elm, elmLoad);	
+							} // end of Read each "<AreaTemperatureVariationLoad ...>"
+							
+							// Read each "<VolumeTemperatureVariationLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeTemperatureVariationLoad"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmLoad = new ElementVolumeTemperatureVariationLoad();
+								Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										elmLoad.add(ptLoad);
+									}
+								}
+								elmLoad.initShape();
+								load.addVolumeTempVarLoad(elm, elmLoad);	
+							} // end of Read each "<VolumeTemperatureVariationLoad ...>"
 
 							// Read each "<ThermalLoad ...>"
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
