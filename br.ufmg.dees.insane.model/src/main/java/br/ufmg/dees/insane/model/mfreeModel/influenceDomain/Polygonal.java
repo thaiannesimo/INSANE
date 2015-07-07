@@ -79,7 +79,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		double area = 0.5 * (coordJ[0] * coordP[1] + coordP[0] * coordI[1]
 				+ coordI[0] * coordJ[1] - coordI[1] * coordJ[0] - coordJ[1]
 						* coordP[0] - coordI[0] * coordP[1]);
-		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2)+Math.pow((coordI[1] - coordJ[1]), 2),0.5);
+		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 		return 2 * area / comprimento;
 
 	}
@@ -101,10 +101,10 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	 */
 	public double dDistLineDX(double[] coordI, double[] coordJ, double[] coordP) {
 
-		double darea = 0.5 * (coordI[1]-coordJ[1]);
-		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2)+Math.pow((coordI[1] - coordJ[1]), 2),0.5);
+		double darea = 0.5 * (coordI[1] - coordJ[1]);
+		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 
-		double dDist = 2.0*darea/comprimento;
+		double dDist = 2.0 * darea / comprimento;
 
 		return dDist; 		
 
@@ -127,10 +127,10 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	 */
 	public double dDistLineDY(double[] coordI, double[] coordJ, double[] coordP) {
 
-		double darea = 0.5*(coordJ[0]-coordI[0]);
-		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2)+Math.pow((coordI[1] - coordJ[1]), 2),0.5);
+		double darea = 0.5 * (coordJ[0] - coordI[0]);
+		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 
-		double dDist = 2.0*darea/comprimento;
+		double dDist = 2.0 * darea / comprimento;
 
 		return dDist; 
 
@@ -147,6 +147,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	public int sigAngle(double[] coordI, double[] coordJ, double[] coordP) {
 
 		// init variables
+		
 		int sinal = 0;
 		double aux = 0.0;
 
@@ -273,7 +274,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 				distalfa = distLine(coordJ, coordK, coordLocal);
 
-				xi = (dist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)),(1.0 / gama));
+				xi = (dist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
 				double aux = Math.pow(xi, -gama);				
 				eps = Math.exp(-aux);
 
@@ -345,15 +346,10 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			}
 		}
 
-		double calfa = mAlfa * (Math.log(betaR) / (1.0 - Math.pow(2.0,gama)));
+		double calfa = mAlfa * (Math.log(betaR) / (1.0 - Math.pow(2.0, gama)));
 		wCk = produto * Math.exp(calfa);
 
 		return wCk;
-	}
-
-	public double DPHI_SHEPARD_CINFR_dx(double x, double y, MfreeNode nodeAlfa) {
-
-		return 0.0;
 	}
 
 	//
@@ -419,6 +415,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		ArrayList<Double> epsVec = new ArrayList<Double>();
 		ArrayList<Double> depsVec = new ArrayList<Double>();
+		ArrayList<Double> prodVec = new ArrayList<Double>();
 
 		int limInicial = 0;
 		int limFinal = cloud.size() - 2;
@@ -430,8 +427,12 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		double nuvInterna = 0.0;
 
 		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
-
-			if (iLado==1) {
+			
+			epsVec.add(0.0);
+			depsVec.add(0.0);
+			prodVec.add(0.0);
+			
+			if (iLado == 0) {
 
 				if (!nodeAlfa.equals(cloud.get(0))) {
 					// Nuvem interna
@@ -466,20 +467,20 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 			dist = this.distLine(coordJ, coordK, coordNO);
 
-			if (dist>0) {
+			if (dist > 0) {
 
 				distalfa = this.distLine(coordJ, coordK, coordLocal);
-				ddist = this.dDistLineDY(coordJ,coordK,coordNO);
+				ddist = this.dDistLineDY(coordJ, coordK, coordNO);
 
-				xi = (dist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)),(1.0 / gama));
-				dxi = (ddist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)),(1.0 / gama));
+				xi = (dist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
+				dxi = (ddist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
 
 				double aux = Math.pow(xi, -gama);				
 
 				eps = Math.exp(-aux);
 
-				double frac = gama*dxi/(Math.pow(xi,(gama+1.0)));		// frac = deps/eps - para evitar divisão por zero
-				deps = frac*eps;
+				double frac = gama * dxi / (Math.pow(xi, (gama + 1.0)));		// frac = deps/eps - para evitar divisão por zero
+				deps = frac * eps;
 
 			} else {				// Para posições no contorno da nuvem ou no prolongamento de algum lado do mesmo
 				eps = 0.0;
@@ -532,7 +533,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 					if (sinalPosterior == -1) {
 						epsM = eps;
 						depsM = deps;
-						epsMXalfa = epsXAlfa;
+						epsMXalfa = epsXAlfa; 
 					}
 
 					epsVec.set(iLado, 1.0);	// Para que não altere o cálculo de prod_vec (lados alinhados)
@@ -544,32 +545,32 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 						depsN = deps;
 						epsNXalfa = epsXAlfa;
 
-						double A = Math.pow(Math.pow(epsM,2.0)+Math.pow(epsN,2.0),0.5);
-						double B = (epsM*depsM+epsN*depsN);
-						double C = depsM + depsN;
-						double D = epsM + epsM;
+						double a = Math.pow(Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0), 0.5);
+						double b = (epsM * depsM + epsN * depsN);
+						double c = depsM + depsN;
+						double d = epsM + epsM;
 
-						funcR = (D+A)*(Math.pow(A,kappa));
+						funcR = (d + a) * (Math.pow(a, kappa));
 
-						if (A!=0.0) {
-							dfuncR = kappa*(Math.pow(A,(kappa-2.0))*B*(D+A)+(Math.pow(A,kappa)*(C+B/A)));
+						if (a != 0.0) {
+							dfuncR = kappa * (Math.pow(a, (kappa - 2.0)) * b * (d + a) + (Math.pow(a, kappa) * (c + b / a)));
 						} else {
 							dfuncR = 0.0;
 						}
 
-						A = Math.pow(Math.pow(epsMXalfa,2.0)+Math.pow(epsNXalfa,2.0),0.5);
-						D = epsMXalfa + epsNXalfa;
+						a = Math.pow(Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0), 0.5);
+						d = epsMXalfa + epsNXalfa;
 
-						funcRalfa = (D+A)*(Math.pow(A,kappa));
+						funcRalfa = (d + a) * (Math.pow(a, kappa));
 
-						epsR = funcR/funcRalfa;
+						epsR = funcR / funcRalfa;
 
-						depsR = dfuncR/funcRalfa;
+						depsR = dfuncR / funcRalfa;
 
 						epsVec.set(iLado, epsR);
 						depsVec.set(iLado, depsR);
 
-						produto = produto*epsR;
+						produto = produto * epsR;
 
 					}
 
@@ -583,31 +584,29 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 							depsN = deps1;
 							epsNXalfa = eps1Xalfa;
 
-							double A = Math.pow(Math.pow(epsM,2.0)+Math.pow(epsN,2.0),0.5);
-							double B = (epsM*depsM+epsN*depsN);
-							double C = depsM + depsN;
-							double D = epsM + epsM;
+							double a = Math.pow(Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0), 0.5);
+							double b = (epsM * depsM + epsN * depsN);
+							double c = depsM + depsN;
+							double d = epsM + epsM;
 
+							funcR = (d + a) * (Math.pow(a, kappa));
 
-							funcR = (D+A)*(Math.pow(A,kappa));
-
-							if (A!=0.0) {
-								dfuncR = kappa*(Math.pow(A,(kappa-2.0))*B*(D+A)+(Math.pow(A,kappa)*(C+B/A)));
+							if (a != 0.0) {
+								dfuncR = kappa * (Math.pow(a, (kappa - 2.0)) * b * (d + a) + (Math.pow(a, kappa) * (c + b / a)));
 							} else { 
 								dfuncR = 0.0;
 							}
 
-							A = Math.pow(Math.pow(epsMXalfa,2.0)+Math.pow(epsNXalfa,2.0),0.5);
-							D = epsMXalfa + epsNXalfa;
-							funcRalfa = (D+A)*(Math.pow(A,kappa));
-							epsR = funcR/funcRalfa;
-							depsR = dfuncR/funcRalfa;
+							a = Math.pow(Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0), 0.5);
+							d = epsMXalfa + epsNXalfa;
+							funcRalfa = (d + a) * (Math.pow(a, kappa));
+							epsR = funcR / funcRalfa;
+							depsR = dfuncR / funcRalfa;
 
 							epsVec.set(iLado, epsR);
 							depsVec.set(iLado, depsR);
 
-							produto = produto*epsR;				
-
+							produto = produto * epsR;				
 
 							funcR = (epsM + epsN + (epsM * 2.0 + epsN * 2.0) * 0.5)
 									* ((epsM * 2.0 + epsN * 2.0) * (kappa / 2.0));
@@ -624,130 +623,425 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 							depsM = deps;				
 							epsMXalfa = epsXAlfa;
 
-							epsVec.set(iLado, 1.0);	// Para que não altere o cálculo de prod_vec (lados alinhados)
-							depsVec.set(iLado, 0.0);		// Para que anule a contribuição de prod_vec(i_lado)	
+							epsVec.set(iLado, 1.0);	
+							depsVec.set(iLado, 0.0);		
 						}
 					}
 				}
 			}
-		
-	
-
-	//double cAlfa = mAlfa * (LOG(betaR)/(1.-Math.pow(2.0,gama)));
-
-	//W(i)=EXP(c_alfa)*produto;
-
-	//	for (int iLado = limInicial; iLado <= limFinal; iLado++) {
-	//
-	//				prod_vec.set(iLado,1.0);
-	//				for (int jLado = limInicial; jLado <= limFinal; iLado++) {
-	//						if (j!=iLado) {
-	//							prod_vec(i_lado) = prod_vec(i_lado)*eps_vec(j);	
-	//						}
-	//				}
-	//	
-	//	prodVec.set(iLado, prodVec.get(i_lado)*depsVec.get(i_lado));
-	//
-	//	}
-	//
-	//	dW(i)=EXP(c_alfa)*SUM(prod_vec);
-
-	}
-
-	//soma = SUM(W);
-	//dsoma = SUM(dW);
-	//double DPHI_SHEPARD_CINFR_dy = (dW*soma - W*dsoma)/Math.pow(soma,2.0);
-	double DPHI_SHEPARD_CINFR_dy = 0.0;
-
-	return DPHI_SHEPARD_CINFR_dy;
-
-	}
-
-
-/** {@inheritDoc} */
-public double getPointWeight(IPoint3d x, MfreeNode center) {
-	double w = this.wCk(x.getX(), x.getY(), center);
-
-	return w;
-}
-
-/** {@inheritDoc} */
-public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
-	double[] array = new double[3]; 
-
-	array[0] = this.DPHI_SHEPARD_CINFR_dx(x.getX(), x.getY(), center);
-	array[1] = this.DPHI_SHEPARD_CINFR_dy(x.getX(), x.getY(), center);
-
-	IVector vec = new IVector(array);
-
-	return vec;
-}
-
-/** {@inheritDoc} */
-public boolean isInside(IPoint3d x, IPoint3d center) {
-
-	ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
-	ArrayList<MfreeNode> cloud = new ArrayList<MfreeNode>();
-
-	for (int i = 0; i < this.nodesList.size(); i++) {
-
-		IPoint3d n = this.nodesList.get(i).getPoint();
-		if (n.equals(center)) {
-			cloud = (ArrayList<MfreeNode>) this.nodesList.get(i)
-					.getNodeValues().get(Node.CLOUD);
 		}
 
+		double cAlfa = mAlfa * (Math.log(betaR) / (1.0 - Math.pow(2.0, gama)));
+
+		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
+
+			prodVec.set(iLado, 1.0);
+
+			for (int jLado = limInicial; jLado <= limFinal; jLado++) {
+				if (jLado != iLado) {
+					prodVec.set(iLado, prodVec.get(iLado) * epsVec.get(jLado));	
+				}
+			}
+
+			prodVec.set(iLado, prodVec.get(iLado) * depsVec.get(iLado));
+		}
+
+		double soma = 0.0; 
+		for (int i = 0; i < prodVec.size(); i++) {
+			soma = soma + prodVec.get(i);
+		}
+
+		double dW = Math.exp(cAlfa) * soma;
+
+		return dW;
 	}
 
-	for (int i = 0; i < cloud.size(); i++) {
-		vertices.add(cloud.get(i).getPoint());
+	//
+	//	Derivada da função de Shepard, com função CINFR, na direção y:
+	//			- elemento triangular
+	//			- elemento retangular
+	//
+	//	conv_anterior = 1 se lado for convexo com o lado anterior, 0 se não for
+	//	conv_posterior = 1 se lado for convexo com o lado posterior, 0 se não for
+	//	nuvInterna = 1 se a nuvem for interna, 0 se não for
+	//
+	//	Felício Bruzzi Barros - 26 de dezembro de 2005
+	//	Alterada em 09 de julho de 2009, com condicional para distaalfa<0
+	//
+	public double DPHI_SHEPARD_CINFR_dx(double x, double y, MfreeNode nodeAlfa) {
+
+		// init variables
+		ArrayList<MfreeNode> cloud = (ArrayList<MfreeNode>) nodeAlfa.getNodeValues().get(Node.CLOUD);
+
+		// constants
+		double gama = 0.6;
+		double betaR = 0.3;
+		double kappa = 2.0;
+
+		double wCk = 0.0; // weight function
+
+		// coordInates
+		double[] coordNO = new double[3]; // node to whom we want to obtain the 
+		double[] coordLocal = nodeAlfa.getCoords(); // cloud's central noeud
+		double[] coordI = new double[3];
+		double[] coordJ = new double[3];
+		double[] coordK = new double[3];
+		double[] coordL = new double[3];
+
+		double xi = 0.0; // parametric coordInate
+		double dxi = 0.0; // parametric coordInate
+
+		coordNO[0] = x;
+		coordNO[1] = y;
+
+		double eps = 0.0;
+		double deps = 0.0;
+		double dist = 0.0;
+		double distalfa = 0.0;
+		double ddist = 0.0;
+		double epsXAlfa = 0.0;
+		double eps1 = 0.0;
+		double deps1 = 0.0;
+		double eps1Xalfa = 0.0;
+		double epsM = 0.0;
+		double depsM = 0.0;
+		double epsMXalfa = 0.0;
+		double epsN = 0.0;
+		double depsN = 0.0;
+		double epsNXalfa = 0.0;
+		double epsR = 0.0;
+		double depsR = 0.0;
+		double epsRXalfa = 0.0;
+		double funcR = 0.0;
+		double funcRalfa = 0.0;
+		double dfuncR = 0.0;
+		double dfuncRalfa = 0.0;
+
+		ArrayList<Double> epsVec = new ArrayList<Double>();
+		ArrayList<Double> depsVec = new ArrayList<Double>();
+		ArrayList<Double> prodVec = new ArrayList<Double>();
+
+		int limInicial = 0;
+		int limFinal = cloud.size() - 2;
+
+		double mAlfa = 0.0;
+		double produto = 1.0;
+
+		// verificar valor defaut inicial
+		double nuvInterna = 0.0;
+
+		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
+			epsVec.add(0.0);
+			depsVec.add(0.0);
+			prodVec.add(0.0);
+			
+			if (iLado == 0) {
+
+				if (!nodeAlfa.equals(cloud.get(0))) {
+					// Nuvem interna
+					nuvInterna = 1;
+					coordI = cloud.get(cloud.size() - 1).getCoords();
+				} else {
+					// Nuvem de contorno
+					nuvInterna = 0;
+					coordI = cloud.get(cloud.size() - 1).getCoords();
+				}
+
+			} else {
+				coordI = cloud.get(iLado - 1).getCoords();
+			}
+
+			coordJ = cloud.get(iLado).getCoords();
+			coordK = cloud.get(iLado + 1).getCoords();
+
+			if (iLado == limFinal) {
+				if (!nodeAlfa.equals(cloud.get(0))) {
+					// Nuvem interna
+					nuvInterna = 1;
+					coordL = cloud.get(limInicial).getCoords();
+				} else {
+					// Nuvem de contorno
+					coordL = coordLocal;
+				}
+
+			} else {
+				coordL = cloud.get(iLado + 2).getCoords();
+			}
+
+			dist = this.distLine(coordJ, coordK, coordNO);
+
+			if (dist > 0) {
+
+				distalfa = this.distLine(coordJ, coordK, coordLocal);
+				ddist = this.dDistLineDX(coordJ, coordK, coordNO);
+
+				xi = (dist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
+				dxi = (ddist / Math.abs(distalfa)) * Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
+
+				double aux = Math.pow(xi, -gama);				
+
+				eps = Math.exp(-aux);
+
+				double frac = gama * dxi / (Math.pow(xi, (gama + 1.0)));		// frac = deps/eps - para evitar divisão por zero
+				deps = frac * eps;
+
+			} else {				// Para posições no contorno da nuvem ou no prolongamento de algum lado do mesmo
+				eps = 0.0;
+				deps = 0.0;
+			}
+
+			double sinalAnterior = sigAngle(coordI, coordJ, coordK);
+			double sinalPosterior = sigAngle(coordJ, coordK, coordL);
+
+			if ((sinalAnterior >= 0) && (sinalPosterior >= 0)) {
+
+				if (sinalAnterior != 0) { // No caso de mesmo
+
+					// alinhamento n�o se acrescenta nada
+					produto = produto * eps; // N�o se usa a fun��o R
+					mAlfa = mAlfa + 1; // Contabiliza o n�mero de lados em que a
+					// fun��o R n�o foi usada
+
+					epsVec.set(iLado, eps);
+					depsVec.set(iLado, deps);
+
+				} else {
+
+					epsVec.set(iLado, 1.0);	// Para que não altere o cálculo de prod_vec (lados alinhados)
+					depsVec.set(iLado, 0.0);		// Para que anule a contribuição de prod_vec(i_lado)	
+
+				} 
+
+			} else {
+
+				if (distalfa > 0) {
+
+					double xiAlfa = (distalfa / Math.abs(distalfa))
+							* ((1.0 - 2.0 * gama) / Math.log(betaR))
+							* (1.0 / gama);
+					epsXAlfa = Math.exp(-xiAlfa * (-gama));
+
+				} else {
+
+					epsXAlfa = 0.0;
+
+				}
+
+				if (iLado == 0) { // No caso do primeiro n� da nuvem interna R=eps_x1 V eps_(�ltimo lado)
+					if ((nuvInterna == 1) && (sinalAnterior == -1)) {
+						eps1 = eps;
+						eps1Xalfa = epsXAlfa;
+					}
+
+					if (sinalPosterior == -1) {
+						epsM = eps;
+						depsM = deps;
+						epsMXalfa = epsXAlfa; 
+					}
+
+					epsVec.set(iLado, 1.0);	// Para que não altere o cálculo de prod_vec (lados alinhados)
+					depsVec.set(iLado, 0.0);		// Para que anule a contribuição de prod_vec(i_lado)	
+
+				} else { // Para demais nós, calcula-se R entre o lado atual e o anterior
+					if (sinalAnterior == -1) {
+						epsN = eps;
+						depsN = deps;
+						epsNXalfa = epsXAlfa;
+
+						double a = Math.pow(Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0), 0.5);
+						double b = (epsM * depsM + epsN * depsN);
+						double c = depsM + depsN;
+						double d = epsM + epsM;
+
+						funcR = (d + a) * (Math.pow(a, kappa));
+
+						if (a != 0.0) {
+							dfuncR = kappa * (Math.pow(a, (kappa - 2.0)) * b * (d + a) + (Math.pow(a, kappa) * (c + b / a)));
+						} else {
+							dfuncR = 0.0;
+						}
+
+						a = Math.pow(Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0), 0.5);
+						d = epsMXalfa + epsNXalfa;
+
+						funcRalfa = (d + a) * (Math.pow(a, kappa));
+
+						epsR = funcR / funcRalfa;
+
+						depsR = dfuncR / funcRalfa;
+
+						epsVec.set(iLado, epsR);
+						depsVec.set(iLado, depsR);
+
+						produto = produto * epsR;
+
+					}
+
+					if (sinalPosterior == -1) { // Armazena-se para o próximo passo do laço	caso não seja o último lado
+						if ((nuvInterna == 1) && (iLado == limFinal)) {
+
+							epsM = eps;
+							depsM = deps;
+							epsMXalfa = epsXAlfa;
+							epsN = eps1;
+							depsN = deps1;
+							epsNXalfa = eps1Xalfa;
+
+							double a = Math.pow(Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0), 0.5);
+							double b = (epsM * depsM + epsN * depsN);
+							double c = depsM + depsN;
+							double d = epsM + epsM;
+
+							funcR = (d + a) * (Math.pow(a, kappa));
+
+							if (a != 0.0) {
+								dfuncR = kappa * (Math.pow(a, (kappa - 2.0)) * b * (d + a) + (Math.pow(a, kappa) * (c + b / a)));
+							} else { 
+								dfuncR = 0.0;
+							}
+
+							a = Math.pow(Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0), 0.5);
+							d = epsMXalfa + epsNXalfa;
+							funcRalfa = (d + a) * (Math.pow(a, kappa));
+							epsR = funcR / funcRalfa;
+							depsR = dfuncR / funcRalfa;
+
+							epsVec.set(iLado, epsR);
+							depsVec.set(iLado, depsR);
+
+							produto = produto * epsR;				
+
+							funcR = (epsM + epsN + (epsM * 2.0 + epsN * 2.0) * 0.5)
+									* ((epsM * 2.0 + epsN * 2.0) * (kappa / 2.0));
+							funcRalfa = (epsMXalfa + epsNXalfa + (epsMXalfa * 2.0 + epsNXalfa * 2.0) * 0.5)
+									* ((epsMXalfa * 2.0 + epsNXalfa * 2.0) * (kappa / 2.0));
+
+							produto = produto * funcR / funcRalfa;
+
+						} else {
+							epsM = eps;
+							epsMXalfa = epsXAlfa;
+
+							epsM = eps;	
+							depsM = deps;				
+							epsMXalfa = epsXAlfa;
+
+							epsVec.set(iLado, 1.0);	
+							depsVec.set(iLado, 0.0);		
+						}
+					}
+				}
+			}
+		}
+
+		double cAlfa = mAlfa * (Math.log(betaR) / (1.0 - Math.pow(2.0, gama)));
+
+		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
+
+			prodVec.set(iLado, 1.0);
+
+			for (int jLado = limInicial; jLado <= limFinal; jLado++) {
+				if (jLado != iLado) {
+					prodVec.set(iLado, prodVec.get(iLado) * epsVec.get(jLado));	
+				}
+			}
+
+			prodVec.set(iLado, prodVec.get(iLado) * depsVec.get(iLado));
+		}
+
+		double soma = 0.0; 
+		for (int i = 0; i < prodVec.size(); i++) {
+			soma = soma + prodVec.get(i);
+		}
+
+		double dW = Math.exp(cAlfa) * soma;
+
+		return dW;
 	}
-	x.isInside(vertices);
-	return true;
-}
 
-/** {@inheritDoc} */
-public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
-	// TODO Auto-generated method stub
-	return null;
-}
+	/** {@inheritDoc} */
+	public double getPointWeight(IPoint3d x, MfreeNode center) {
+		double w = this.wCk(x.getX(), x.getY(), center);
 
-/** {@inheritDoc} */
-public double getRho() {
-	// TODO Auto-generated method stub
-	return 0;
-}
+		return w;
+	}
 
-/** {@inheritDoc} */
-public double getRhoX() {
-	// TODO Auto-generated method stub
-	return 0;
-}
+	/** {@inheritDoc} */
+	public IVector getPointWeightFirstDerivative(IPoint3d x, MfreeNode center) {
+		double[] array = new double[3]; 
 
-/** {@inheritDoc} */
-public double getRhoY() {
-	// TODO Auto-generated method stub
-	return 0;
-}
+		array[0] = this.DPHI_SHEPARD_CINFR_dx(x.getX(), x.getY(), center);
+		array[1] = this.DPHI_SHEPARD_CINFR_dy(x.getX(), x.getY(), center);
 
-/** {@inheritDoc} */
-public double getRhoZ() {
-	// TODO Auto-generated method stub
-	return 0;
-}
+		IVector vec = new IVector(array);
 
-/** {@inheritDoc} */
-public double getRho(int dir) {
-	// TODO Auto-generated method stub
-	return 0;
-}
+		return vec;
+	}
 
-public ArrayList<MfreeNode> getNodesList() {
-	return nodesList;
-}
+	/** {@inheritDoc} */
+	public boolean isInside(IPoint3d x, IPoint3d center) {
 
-public void setNodesList(ArrayList<MfreeNode> nodesList) {
-	this.nodesList = nodesList;
-}
+		ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
+		ArrayList<MfreeNode> cloud = new ArrayList<MfreeNode>();
+
+		for (int i = 0; i < this.nodesList.size(); i++) {
+
+			IPoint3d n = this.nodesList.get(i).getPoint();
+			
+			if (n.equals(center)) {
+				cloud = (ArrayList<MfreeNode>) this.nodesList.get(i).getNodeValues().get(Node.CLOUD);
+			}
+		}
+
+		for (int i = 0; i < cloud.size(); i++) {
+			vertices.add(cloud.get(i).getPoint());
+		}
+		x.isInside(vertices);
+		return true;
+	}
+
+	/** {@inheritDoc} */
+	public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public double getRho() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/** {@inheritDoc} */
+	public double getRhoX() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/** {@inheritDoc} */
+	public double getRhoY() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/** {@inheritDoc} */
+	public double getRhoZ() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/** {@inheritDoc} */
+	public double getRho(int dir) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	public ArrayList<MfreeNode> getNodesList() {
+		return nodesList;
+	}
+
+	public void setNodesList(ArrayList<MfreeNode> nodesList) {
+		this.nodesList = nodesList;
+	}
 
 }
