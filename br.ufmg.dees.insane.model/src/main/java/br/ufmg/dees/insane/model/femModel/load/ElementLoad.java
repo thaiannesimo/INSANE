@@ -28,11 +28,15 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaInitialStrainValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.ElementInitialStrainValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineInitialStrainValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
-import br.ufmg.dees.insane.model.femModel.generalValue.ElementTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeInitialStrainValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -142,20 +146,31 @@ public abstract class ElementLoad implements java.io.Serializable {
 		ElementValue elmValue = null;
 		if (this instanceof ElementLineLoad) {
 			elmValue = new ElementLineValue(this);
-		}
+		}		
+		if (this instanceof ElementLineInitialStrainLoad) {
+			elmValue = new ElementLineInitialStrainValue(this);
+		}		
+		if (this instanceof ElementLineTemperatureVariationLoad) {
+			elmValue = new ElementLineTemperatureVariationValue(this);
+		}	
 		if (this instanceof ElementAreaLoad) {
 			elmValue = new ElementAreaValue(this);
+		}
+		if (this instanceof ElementAreaInitialStrainLoad) {
+			elmValue = new ElementAreaInitialStrainValue(this);
+		}		
+		if (this instanceof ElementAreaTemperatureVariationLoad) {
+			elmValue = new ElementAreaTemperatureVariationValue(this);
 		}
 		if (this instanceof ElementVolumeLoad) {
 			elmValue = new ElementVolumeValue(this);
 		}
-		if(this instanceof ElementInitialStrainLoad){
-			elmValue = new ElementInitialStrainValue(this);
+		if (this instanceof ElementVolumeInitialStrainLoad) {
+			elmValue = new ElementVolumeInitialStrainValue(this);
+		}		
+		if (this instanceof ElementVolumeTemperatureVariationLoad) {
+			elmValue = new ElementVolumeTemperatureVariationValue(this);
 		}
-		
-		if (this instanceof ElementTemperatureVariationLoad) {
-			elmValue = new ElementTemperatureVariationValue(this);
-		}				
 		return elmValue;
 	}
 	

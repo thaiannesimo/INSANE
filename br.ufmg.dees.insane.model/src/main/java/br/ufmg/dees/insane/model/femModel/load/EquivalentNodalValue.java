@@ -28,7 +28,10 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
+import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
@@ -847,6 +850,34 @@ public abstract class EquivalentNodalValue {
 		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 		return n;
 	}
+	
+	
+	/**
+	 * Mounts the internal varibles operator function matrix.
+	 * 
+	 * @param naturalCoords The natural coordinates of the a point
+	 * @return the state variable function matrix
+	 */
+	public IMatrix getInternalVariableOperatorFunctionMatrix(double[] naturalCoords){
+		AnalysisModel analysisModel = this.element.getAnalysisModel();
+		Shape shape = this.element.getShape();		
+		IMatrix cN = this.element.getLocalCartesianNodalCoordsMatrix();		
+		IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN);
+		IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cN);
+		IVector shapeFunction = shape.getShapeFunction(naturalCoords, cN);		
+		IMatrix matrixT;
+		if (analysisModel instanceof ContactPointPlane) {
+			double angle = ((Bar) this.element).getOrietation();
+			matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cN);
+		} else {
+			matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cN);
+		}			
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cN);
+		matrixB = this.element.getDegenerations().get(0).internalVariableOperatorModifier(matrixB); 
+		matrixB.mul(matrixT);		
+		return matrixB;		
+	}
+	
 
 	/**
 	 * Mounts the state variable function matrix.
@@ -924,7 +955,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords The natural coordinates of the a point
 	 * @return the dual variable vector using an interpolation function
 	 */
-	 protected IVector getLoadVector(double[] naturalCoords) {
+	 public IVector getLoadVector(double[] naturalCoords) {
 		IVector loadFunction = (this.elmLoad.getShape()).getShapeFunction(naturalCoords, null);
 		int nloads = loadFunction.getSize();
 
@@ -1022,5 +1053,155 @@ public abstract class EquivalentNodalValue {
 	public void setElmLoad(ElementLoad elmLoad) {
 		this.elmLoad = elmLoad;
 	}
+	
+	
+	
+	/**
+	 * Returns the given point in natural coordinates.
+	 * 
+	 * @param aPoint The XYZ coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public double[] getNaturalCoords(double[] aPoint) {
+		Shape shape = this.elmLoad.getShape();		
+		IMatrix cn = this.getCartesianPointLoadsCoordsMatrix(); // Point Load Coordinates
+		IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); // Local
+		// derivatives
+		int numberOfComponents = dl.getNumRow();
+		IVector stepXYZ = new IVector(aPoint.length); // Cartesian coordinates
+		for(int i=0;i<aPoint.length;i++)
+			stepXYZ.setElement(i, aPoint[i]);				
+		stepXYZ.setSize(numberOfComponents);
+		IVector stepRST = new IVector(numberOfComponents); // Natural
+		// coordinates
+		IVector rstInc = new IVector(numberOfComponents); // Natural
+		// coordinates
+		// increment
 
+		double tol = 1.0e-8; // Tolerance for convergence
+		int numberOfIterations = 100;
+		for (int j = 0; j < numberOfIterations; j++) {
+			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
+			tangent.mul(cn);
+			double detOfTangent = tangent.determinantLU();
+			if (Math.abs(detOfTangent) < 1.0e-8) {
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getElement().getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint[0] + "," + aPoint[1] + ")");
+			}
+			IMatrix inverseOfTangent = tangent.pseudoInverse();
+
+			if (Math.abs(detOfTangent) <= tol) {
+				rstInc.zero();
+			} else {
+				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
+				iterationXYZ.setSize(numberOfComponents);
+				IVector xyzInc = new IVector(numberOfComponents);
+				xyzInc.sub(stepXYZ, iterationXYZ);
+				inverseOfTangent.transpose();
+				rstInc = inverseOfTangent.mul(xyzInc);
+				stepRST.add(rstInc);
+				if (convergence(rstInc, stepRST, tol) && convergence(xyzInc, stepXYZ, tol)) {
+					break;
+				}
+			}
+		}
+		stepRST.setSize(3);
+		double[] naturalCoords = new double[]{stepRST.getElement(0), stepRST.getElement(1), stepRST.getElement(2)};		
+		return naturalCoords;
+	}	
+
+	
+	/**
+	 * Returns the cartesian point load coordinates matrix of this Element Load.
+	 * @return The cartesian point load coordinates matrix.
+	 */
+	public IMatrix getCartesianPointLoadsCoordsMatrix() {
+		IMatrix cN = new IMatrix(elmLoad.getPointLoadsList().size(), element.getAnalysisModel().getDominion());
+		ListIterator<PointLoad> pls = elmLoad.getPointLoadsList().listIterator();
+		int position = 0;
+		while (pls.hasNext()) {
+			PointLoad pointLoad = pls.next();
+			for (int i = 0; i < element.getAnalysisModel().getDominion(); i++) {
+				cN.setElement((position), i, pointLoad.getCoord().getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
+	}
+
+	
+	/**
+	 * 
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
+	 * @return convergence
+	 */
+	private boolean convergence(IVector dV, IVector v, double tol) {
+		return dV.norm() / v.norm() < tol;
+	}
+	
+		
+	public IVector getCartesianPointCoords(double[] point) {
+		
+		int PointLoadListSize = this.elmLoad.getPointLoadsList().size();
+		
+		double x, y, z;
+		PointLoad pf;
+		IVector n = new IVector(PointLoadListSize);
+		IVector xp = new IVector(PointLoadListSize);
+		IVector yp = new IVector(PointLoadListSize);
+		IVector zp = new IVector(PointLoadListSize);
+
+		n.zero();
+		n = (this.elmLoad.getShape()).getShapeFunction(point, null);
+		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		int i = 0;
+		while (pfs.hasNext()) {
+			pf = pfs.next();
+			xp.setElement(i, ((pf.getCoord()).getX()));
+			yp.setElement(i, ((pf.getCoord()).getY()));
+			zp.setElement(i, ((pf.getCoord()).getZ()));
+			i++;
+		}
+		x = n.dot(xp);
+		y = n.dot(yp);
+		z = n.dot(zp);
+		
+		return new IPoint3d(x, y, z).toVector();
+	}
+	
+	
+	public double[] getElementCartesianPointCoords(double[] elementNaturalCoordinate) {
+		ArrayList<ElementNode> incidence = this.getElement().getIncidence();
+		Shape shape = this.getElement().getShape();
+		int incidenceSize = incidence.size();
+
+		double x, y, z;
+		ElementNode en;
+		IVector n = new IVector(incidenceSize);
+		IVector xp = new IVector(incidenceSize);
+		IVector yp = new IVector(incidenceSize);
+		IVector zp = new IVector(incidenceSize);
+
+		n.zero();
+		n = (shape.getShapeFunction(elementNaturalCoordinate, null));
+		ListIterator<ElementNode> elns =incidence.listIterator();
+		int i = 0;
+		while (elns.hasNext()) {
+			en = elns.next();
+			xp.setElement(i, (en.getX()));
+			yp.setElement(i, (en.getY()));
+			zp.setElement(i, (en.getZ()));
+			i++;
+		}
+		x = n.dot(xp);
+		y = n.dot(yp);
+		z = n.dot(zp);
+		
+		double[] result = new double[]{x,y,z};
+		return result;
+	}	
+	
+	
+	
 }

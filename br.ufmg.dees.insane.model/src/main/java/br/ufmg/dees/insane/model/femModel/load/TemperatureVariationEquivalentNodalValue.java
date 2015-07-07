@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  */
 public class TemperatureVariationEquivalentNodalValue extends
 InitialStrainEquivalentNodalValue {
-	
+
 	/**
 	 * Constructor.
 	 * 
@@ -57,52 +57,30 @@ InitialStrainEquivalentNodalValue {
 	public TemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
 		super(element,load);
 	}
-	
-	
-	public IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){	
-		//Get the DoublePointValues associated with this ElementValue:
-		ElementLoad elementLoad = super.getElmLoad();
-		//Iterate the PointLoads adding the contribution of each node scaled by the shape function
-		ListIterator<PointLoad> pointLoadsList = elementLoad.getPointLoadsList().listIterator();
-		int k = 0;
-		//Depending on the analysis model there might be more than one temperature at
-		//a point. (e.g.: front and back face temperatures of a shell element):
-		DoublePointValues temperaturesAtPoint = new DoublePointValues();
-		//Add zeros
-		for(int i=0;i<elementLoad.getPointLoadsList().get(0).getLoads().getSize();i++)
-			temperaturesAtPoint.addPointValue(0.0);
-		//Interpolate the nodal values:
-		while (pointLoadsList.hasNext()) {
-			PointLoad pl = pointLoadsList.next();
-			DoublePointValues loadValues = new  DoublePointValues(pl.getLoads());
-			loadValues.scale(shapeFunction.getElement(k));
-			temperaturesAtPoint.add(loadValues);			
-			k++;
-		}
+
+	protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords){	
+		//Get the temperature variation at the natural coordinate
+		IVector temperatureVariation = this.getLoadVector(loadNaturalCoords);
+		AnalysisModel analysisModel = this.getElement().getAnalysisModel();		
+		Material material = this.getElement().getDegenerations().get(0).getMaterial();		
 		//Get the strain related to the temperature variation:
 		int numInternalVariables = analysisModel.getNumberOfInternalVariables();
 		//Get the affected components:
 		BooleanPointValues bpv = analysisModel.getTemperatureAffectedInternalVariables();
-		//Get material therma expansion
-		double thermalExpansion =  material.getMaterialValues(Material.THERMAL_COEFF);		
-		IVector temperatureVariationStrainVector = new IVector(numInternalVariables);		
+		//Get material thermal expansion
+		double thermalExpansion =  material.getMaterialValues(Material.THERMAL_COEFF);			
+		IVector temperatureVariationInitialStrainVector = new IVector(numInternalVariables);			
 		for(int i=0;i<numInternalVariables;i++){
 			if(bpv.getBooleanPointValue(i))
-				temperatureVariationStrainVector.setElement(i, thermalExpansion*temperaturesAtPoint.getDoublePointValue(0));			
+				temperatureVariationInitialStrainVector.setElement(i, thermalExpansion*temperatureVariation.getElement(0));			
 		}	
-		return temperatureVariationStrainVector; 
+		return temperatureVariationInitialStrainVector; 
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+
+
+
+
+
+
 }

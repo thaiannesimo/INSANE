@@ -25,26 +25,25 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.model.femModel.element.Bar;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
+import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * A class to obtain the equivalente nodal values associated with a dual value
  * prescribed in an element.
  * 
  * @author Guilherme Botelho, Roque Pitangueira
- * @since May 2015, last modified October 2015
+ * @since May 2015
  * @see Element
  * @see ElementLoad
  */
@@ -61,11 +60,12 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 	}
 
 	/**
-	 * Obtains the equivalente nodal values based on the integration of the
-	 * state variable shape function matrix times the prescribed dual value
-	 * vector.
+	 * Obtains the equivalent nodal values based on the integration of the
+	 * internal variable operator matrix times the constitutive matrix times
+	 * the initial strain vector.
 	 * 
-	 * @return A vector with the Equivalente Nodal value
+	 * 
+	 * @return A vector with the Equivalent Nodal value
 	 * @throws Exception 
 	 */
 	public IVector getEquivalentNodalValues(){
@@ -75,41 +75,33 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 		IVector feqActiveGaussPoint = new IVector(numberOfDegreesOfFreedom);
 		feq.zero();
 		feqActiveGaussPoint.zero();
-		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();		
+		Shape shape = this.getElmLoad().getShape();		
+		IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) shape).getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = ((NaturalCoordsShape) shape).getIntegrationPointsWeights();
 		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-		while (gns.hasNext()) {
-			Degeneration degeneration = gns.next();
-			Material material = degeneration.getMaterial();
-			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixT;
-			if (analysisModel instanceof ContactPointPlane) {
-				double angle = ((Bar) e).getOrietation();
-				matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle , cartesianNodalCoordsMatrix);
-			} else {
-				matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			}
-			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-			matrixB.mul(matrixT);
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix(); //****
+		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {			
+			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+			double [] rst = getParentElementNaturalCoords(naturalCoords); //natural coordinates in the parent element system			
+			IVector elementShapeFunction = e.getShape().getShapeFunction(rst, cartesianNodalCoordsMatrix);
+			IMatrix matrixB = super.getInternalVariableOperatorFunctionMatrix(rst); //Está utilizando a Degeneração 0 para obter a matriz B também. //TODO: Avaliar a aplicação de carregamentos na degeneração
 			IMatrix matrixC;
-
-			try { //TODO: Avaliar se há um melhor tratamento possível de ser dado à exceção lançada pelo método mountC()
-				matrixC = degeneration.mountC();
+			try {
+				matrixC = e.getDegenerations().get(0).mountC(); //TODO: Avaliar a aplicação de carregamentos na degeneração
 				IMatrix matrizBtransposeC = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 				matrizBtransposeC.mulTransposeLeft(matrixB, matrixC);				
-				//Calculate the initial strain at the active Gauss Point:
-				IVector initialStrain = this.getInitrialStrainAtNaturalCoordinate(analysisModel, material, shapeFunction);
+				//Calculate the initial strain at the active Gauss Point:							
+				IVector initialStrain = getInitrialStrainAtLoadNaturalCoordinate(naturalCoords);
 				feqActiveGaussPoint.mul(matrizBtransposeC, initialStrain);			
-				double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-				double weight = degeneration.getRepresentation().getWeight();
-				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				double coeff = e.getElmCoefficient();			
-				feqActiveGaussPoint.scale(weight * jac * intFactor * coeff);
+				double intFactor = analysisModel.getIntegrationFactor(elementShapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
+				double jac = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
+				if (e.getAnalysisModel() instanceof Axisymmetric) {
+					jac *= this.getAxisymmetricFactor(naturalCoords);
+				}				
+				if (e instanceof Tetrahedral) {
+					jac = jac / 6.0;
+				}							
+				feqActiveGaussPoint.scale(integrationPointsWeights.getElement(i) * jac * intFactor);
 				feq.add(feqActiveGaussPoint);
 			} catch (Exception e1) {
 				// TODO Auto-generated catch block
@@ -118,29 +110,68 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 		}
 		return (feq);
 	}
+	
 
-
-	public IVector getInitrialStrainAtNaturalCoordinate(AnalysisModel analysisModel, Material material, IVector shapeFunction){
-		int numInternalVariables = analysisModel.getNumberOfInternalVariables();		
-		DoublePointValues initialStrain = new DoublePointValues();
-		//Initialize the DoublePointValues to the desired size with zeros:
-		for(int i=0; i<numInternalVariables;i++)
-			initialStrain.addPointValue(0.0);
-		//Get the DoublePointValues associated with this ElementValue:
-		ElementLoad elementLoad = super.getElmLoad();
-		//Iterate the PointLoads adding the contribution of each node scaled by the shape function
-		ListIterator<PointLoad> pointLoadsList = elementLoad.getPointLoadsList().listIterator();
-		int k = 0;
-		while (pointLoadsList.hasNext()) {
-			PointLoad pl = pointLoadsList.next();
-			DoublePointValues loadValues = new  DoublePointValues(pl.getLoads());
-			loadValues.scale(shapeFunction.getElement(k));
-			initialStrain.add(loadValues);			
-			k++;
+	public IVector getInitialStrainAtElementNaturalCoordinate(double[] elementNaturalCoords){		
+		//Check if the load contain the natural coordinate:
+		//First, transform from element coordinate to global cartesian coordinates
+		double [] cartesianCoordinates = this.getElementCartesianPointCoords(elementNaturalCoords);
+		//Now check if load domain contains the cartesian point calculated above:
+		double[] loadNaturalCoordinates = this.getNaturalCoords(cartesianCoordinates); //Natural coordinates in load domain
+		if(loadNaturalCoordinates[0] >= -1.0 ||
+		   loadNaturalCoordinates[0] <= 1.0  ||
+		   loadNaturalCoordinates[1] >= -1.0 ||
+		   loadNaturalCoordinates[1] <= 1.0  ||
+		   loadNaturalCoordinates[2] >= -1.0 ||
+		   loadNaturalCoordinates[2] <= 1.0) {		
+			//The point is contained by the element load domain
+			return getInitrialStrainAtLoadNaturalCoordinate(loadNaturalCoordinates);	
 		}
-		//Convert to IVector:
-		IVector initialStrainVector = new IVector(initialStrain.toArray());		
-		return initialStrainVector; 
+		else{			
+			IVector nullVector = new IVector(this.getElement().getAnalysisModel().getNumberOfInternalVariables());
+			return nullVector;
+		}		
 	}
+
+	
+	protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords){	
+		IVector loadApplied = this.getLoadVector(loadNaturalCoords);	
+		return loadApplied; 
+	}
+	
+	/**
+	 * Mounts the dual variable vector using an interpolation function.
+	 * 
+	 * @param naturalCoords The natural coordinates of the a point
+	 * @return the dual variable vector using an interpolation function
+	 */
+	 public IVector getLoadVector(double[] naturalCoords) {
+		 ElementLoad elementLoad = super.getElmLoad();
+		 Element elem = super.getElement();
+		 
+		IVector loadFunction = (elementLoad.getShape()).getShapeFunction(naturalCoords, null);
+		int nloads = loadFunction.getSize();
+		ArrayList<PointLoad> pointLoadList = elementLoad.getPointLoadsList();
+		int nValues = pointLoadList.get(0).getSize();
+		IVector t = new IVector(nValues);
+		for (int i = 0; i < nValues; i++) { // for all value being interpolated
+			IVector tnodal = new IVector(nloads); // for each component, stores the
+													// values of all point loads
+			ListIterator<PointLoad> pfs = pointLoadList.listIterator();
+			int k = 0;
+			while (pfs.hasNext()) {
+				PointLoad pf;
+				pf = pfs.next();
+				tnodal.setElement(k, ((pf.getLoads()).getDoublePointValue(i))); 
+				// for all point loads, puts in k position of tNi the values associated with DOF i
+				k++;
+			}
+			double ti = loadFunction.dot(tnodal);
+			t.setElement(i, ti);
+		}
+		return t;
+	}
+	
+	
 
 }
