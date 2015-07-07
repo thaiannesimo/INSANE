@@ -356,7 +356,8 @@ public class Insane {
 				// System.out.println (System.getProperty ("java.library.path"));
 				System.out.println(System.getProperty("java.class.path"));
 				System.out.println(System.getProperty("java.home"));
-				System.loadLibrary("jogl_desktop");
+				
+				System.loadLibrary("jogl_desktop");//para windows 64 bits
 			} finally {
 				field.set(clazz, original);
 				field.setAccessible(accessible);

@@ -26,10 +26,12 @@
 package br.ufmg.dees.insane.assembler;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -58,7 +60,16 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			element.updateNonLocalVariables();
+			
+			Iterator<Degeneration> it = element.getDegenerations().iterator();
+			while (it.hasNext()) {
+				Degeneration dgn = it.next();
+				IVector intVar = element.getPointInternalVariables(dgn);
+				dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE, intVar);
+			}
+			
+			
+		//	element.updateNonLocalVariables();
 		}
 	}
 

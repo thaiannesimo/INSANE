@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a isotropic Simo/Ju constitutive model. '
+ * This class represents a isotropic de Vree constitutive model.
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
@@ -82,7 +82,10 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		double je = e.ijDOTij(e).getValue();
+		// ao considerar je = eij eij e não 0.5 eij eij, e apenas as componentes de deformacao 
+		//energeticamente ativas, o equilíbrio tangente fica mais estavel.
+		//double je = e.ijDOTij(e).getValue();
+		double je = 0.5* e.ijDOTij(e).getValue();
 		
 		Tensor dJeDe = e.scale(2.0);
 		/* 
@@ -149,7 +152,11 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 			}
 		}
 
-		double je = e.ijDOTij(e).getValue();
+		// ao considerar je = eij eij e não 0.5 eij eij, e apenas as componentes de deformacao 
+		//energeticamente ativas, o equilíbrio tangente fica mais estavel.
+		//double je = e.ijDOTij(e).getValue();
+		
+		double je = 0.5*e.ijDOTij(e).getValue();
 		double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre + ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2) + ((12.0 * k) / (Math.pow(1.0 + v, 2))) * je));
 		return value;
 	}
@@ -157,7 +164,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 		cv.put(SLFICMDeVree.STRAIN_TENSOR, strainTensor);
 
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
@@ -226,6 +233,21 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		dv[0] = curSDAMAGE;
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam);
+	}
+	
+	/**
+	 * Heavyside function.
+	 * @param x 
+	 * @return 0 or 1.
+	 */
+	protected double getHeavyside(double x) {
+		double r = 0;
+		if (x >= 0.0) {
+			r = 1.0;
+		} else {
+			r = 0.0;
+		}
+		return r;
 	}
 
 	/** {@inheritDoc} */
