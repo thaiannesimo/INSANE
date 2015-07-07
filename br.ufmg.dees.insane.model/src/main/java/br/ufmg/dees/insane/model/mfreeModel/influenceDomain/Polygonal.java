@@ -980,7 +980,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 	/** {@inheritDoc} */
 	public boolean isInside(IPoint3d x, IPoint3d center) {
-
+		boolean isInside = false; 
+		
 		ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
 		ArrayList<MfreeNode> cloud = new ArrayList<MfreeNode>();
 
@@ -988,7 +989,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 			IPoint3d n = this.nodesList.get(i).getPoint();
 			
-			if (n.equals(center)) {
+			if (n.getX() == center.getX() && n.getY() == center.getY()) {
 				cloud = (ArrayList<MfreeNode>) this.nodesList.get(i).getNodeValues().get(Node.CLOUD);
 			}
 		}
@@ -996,8 +997,22 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		for (int i = 0; i < cloud.size(); i++) {
 			vertices.add(cloud.get(i).getPoint());
 		}
-		x.isInside(vertices);
-		return true;
+		
+		if (x.isInside(vertices)) {
+			
+			isInside = true;
+			
+		} else {
+			
+			for (int i = 0; i < vertices.size(); i++) {
+				if (x.getX() == vertices.get(i).getX() && x.getY() == vertices.get(i).getY()) {
+					isInside = true; 
+				}
+			}
+						
+		}
+		
+		return isInside;
 	}
 
 	/** {@inheritDoc} */
