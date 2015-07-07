@@ -45,13 +45,23 @@ import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.AreaInitialStrainEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.AreaTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.InitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.LineInitialStrainEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.LineTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.TemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.VolumeInitialStrainEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.VolumeTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -137,6 +147,29 @@ public class Parametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
+		
+		// add Line Initial Strain Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.LINE_INITIAL_INTERNAL_VARIABLE)) {
+			ArrayList<ElementLineInitialStrainLoad> initialVariables = (ArrayList<ElementLineInitialStrainLoad>) e.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
+			Iterator<ElementLineInitialStrainLoad> it = initialVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}
+		
+		// add Temperature Variation Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.LINE_TEMPERATURE_VARIATION)) {
+			ArrayList<ElementLineTemperatureVariationLoad> dualVariables = (ArrayList<ElementLineTemperatureVariationLoad>) e.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
+			Iterator<ElementLineTemperatureVariationLoad> it = dualVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}
+	
 		// add Area Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
@@ -147,6 +180,29 @@ public class Parametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
+		
+		// add Area Initial Strain Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.AREA_INITIAL_INTERNAL_VARIABLE)) {
+			ArrayList<ElementAreaInitialStrainLoad> initialVariables = (ArrayList<ElementAreaInitialStrainLoad>) e.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
+			Iterator<ElementAreaInitialStrainLoad> it = initialVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}
+		
+		// add Area Temperature Variation Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.AREA_TEMPERATURE_VARIATION)) {
+			ArrayList<ElementAreaTemperatureVariationLoad> dualVariables = (ArrayList<ElementAreaTemperatureVariationLoad>) e.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
+			Iterator<ElementAreaTemperatureVariationLoad> it = dualVariables.iterator();
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}
+		
 		// add Volume Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
@@ -158,27 +214,28 @@ public class Parametric extends SolidMech {
 			}
 		}
 		
-		// add Initial Strain Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.INITIAL_INTERNAL_VARIABLE)) {
-			ArrayList<ElementLoad> initialVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.INITIAL_INTERNAL_VARIABLE);
-			Iterator<ElementLoad> it = initialVariables.iterator();
+		// add Volume Initial Strain Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.VOLUME_INITIAL_INTERNAL_VARIABLE)) {
+			ArrayList<ElementVolumeInitialStrainLoad> initialVariables = (ArrayList<ElementVolumeInitialStrainLoad>) e.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
+			Iterator<ElementVolumeInitialStrainLoad> it = initialVariables.iterator();
 			while (it.hasNext()) {
 				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(e, el);
+				VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(e, el);
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
-		}		
+		}
 		
-		// add Temperature Variation Equivalent Node Values
-		if (e.elementValuesContainsKey(Element.TEMPERATURE_VARIATION)) {
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.TEMPERATURE_VARIATION);
-			Iterator<ElementLoad> it = dualVariables.iterator();
+		// add Volume Temperature Variation Equivalent Node Values
+		if (e.elementValuesContainsKey(Element.VOLUME_TEMPERATURE_VARIATION)) {
+			ArrayList<ElementVolumeTemperatureVariationLoad> dualVariables = (ArrayList<ElementVolumeTemperatureVariationLoad>) e.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
+			Iterator<ElementVolumeTemperatureVariationLoad> it = dualVariables.iterator();
 			while (it.hasNext()) {
 				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new TemperatureVariationEquivalentNodalValue(e, el);
+				VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(e, el);
 				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
-		}	
+		}
+
 		return e1;
 	}
 
