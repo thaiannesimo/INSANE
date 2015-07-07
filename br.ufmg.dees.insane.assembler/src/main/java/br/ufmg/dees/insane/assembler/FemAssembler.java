@@ -34,12 +34,16 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
-import br.ufmg.dees.insane.model.femModel.load.ElementInitialStrainLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.load.ElementTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -983,39 +987,107 @@ public class FemAssembler implements Assembler, Serializable {
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 			}
 			
-			// Setting element initial internal variable loads
-			HashMap<Element, ArrayList<ElementLoad>> eiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmIniIntVarLoads();
-			Set<Element> elmIniIntVarKeys = eiivlmap.keySet();
-			Iterator<Element> elmIniIntVarIter = elmIniIntVarKeys.iterator();
-			while (elmIniIntVarIter.hasNext()) {
-				Element elm = elmIniIntVarIter.next();
-				ArrayList<ElementLoad> elList =eiivlmap.get(elm);
+			// Setting element line initial internal variable loads
+			HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.getModel().getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
+			Set<Element> elmLineIniIntVarKeys = eliivlmap.keySet();
+			Iterator<Element> elmLineIniIntVarIter = elmLineIniIntVarKeys.iterator();
+			while (elmLineIniIntVarIter.hasNext()) {
+				Element elm = elmLineIniIntVarIter.next();
+				ArrayList<ElementLoad> elList =eliivlmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
-				ArrayList<ElementLoad> elIniIntVarList = new ArrayList<ElementLoad>();
+				ArrayList<ElementLoad> elLineIniIntVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
-					ElementInitialStrainLoad el = new ElementInitialStrainLoad(elIter.next());
+					ElementLineInitialStrainLoad el = new ElementLineInitialStrainLoad(elIter.next());
 					el.scale(lcase.getValue(time));
-					elIniIntVarList.add(el);
+					elLineIniIntVarList.add(el);
 				}
-				elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);
+				elm.getElementValues().put(Element.LINE_INITIAL_INTERNAL_VARIABLE, elLineIniIntVarList);
 			}
-				
-			// Setting element temperature variation loads
-			HashMap<Element, ArrayList<ElementLoad>> etvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
-			Set<Element> elmTempVarKeys = etvmap.keySet();
-			Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
-			while (elmTempVarIter.hasNext()) {
-				Element elm = elmTempVarIter.next();
-				ArrayList<ElementLoad> elList =etvmap.get(elm);
+
+			// Setting element area initial internal variable loads
+			HashMap<Element, ArrayList<ElementLoad>> eaiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaIniIntVarLoads();
+			Set<Element> elmAreaIniIntVarKeys = eaiivlmap.keySet();
+			Iterator<Element> elmAreaIniIntVarIter = elmAreaIniIntVarKeys.iterator();
+			while (elmAreaIniIntVarIter.hasNext()) {
+				Element elm = elmAreaIniIntVarIter.next();
+				ArrayList<ElementLoad> elList =eaiivlmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
-				ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+				ArrayList<ElementLoad> elAreaIniIntVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
-					ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+					ElementAreaInitialStrainLoad el = new ElementAreaInitialStrainLoad(elIter.next());
 					el.scale(lcase.getValue(time));
-					elTempVarList.add(el);
+					elAreaIniIntVarList.add(el);
 				}
-				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, elTempVarList);
-			}			
+				elm.getElementValues().put(Element.AREA_INITIAL_INTERNAL_VARIABLE, elAreaIniIntVarList);
+			}
+			
+			// Setting element line initial internal variable loads
+			HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
+			Set<Element> elmVolumeIniIntVarKeys = eviivlmap.keySet();
+			Iterator<Element> elmVolumeIniIntVarIter = elmVolumeIniIntVarKeys.iterator();
+			while (elmVolumeIniIntVarIter.hasNext()) {
+				Element elm = elmVolumeIniIntVarIter.next();
+				ArrayList<ElementLoad> elList =eviivlmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elVolumeIniIntVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementVolumeInitialStrainLoad el = new ElementVolumeInitialStrainLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elVolumeIniIntVarList.add(el);
+				}
+				elm.getElementValues().put(Element.VOLUME_INITIAL_INTERNAL_VARIABLE, elVolumeIniIntVarList);
+			}
+	
+			// Setting line element temperature variation loads
+			HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmLineTempVarLoads();
+			Set<Element> elmLineTempVarKeys = eltvmap.keySet();
+			Iterator<Element> elmLineTempVarIter = elmLineTempVarKeys.iterator();
+			while (elmLineTempVarIter.hasNext()) {
+				Element elm = elmLineTempVarIter.next();
+				ArrayList<ElementLoad> elList =eltvmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elLineTempVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementLineTemperatureVariationLoad el = new ElementLineTemperatureVariationLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elLineTempVarList.add(el);
+				}
+				elm.getElementValues().put(Element.LINE_TEMPERATURE_VARIATION, elLineTempVarList);
+			}
+			
+			// Setting area element temperature variation loads
+			HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
+			Set<Element> elmAreaTempVarKeys = eatvmap.keySet();
+			Iterator<Element> elmAreaTempVarIter = elmAreaTempVarKeys.iterator();
+			while (elmAreaTempVarIter.hasNext()) {
+				Element elm = elmAreaTempVarIter.next();
+				ArrayList<ElementLoad> elList =eatvmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elAreaTempVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementAreaTemperatureVariationLoad el = new ElementAreaTemperatureVariationLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elAreaTempVarList.add(el);
+				}
+				elm.getElementValues().put(Element.AREA_TEMPERATURE_VARIATION, elAreaTempVarList);
+			}
+			
+			// Setting volume element temperature variation loads
+			HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
+			Set<Element> elmVolumeTempVarKeys = evtvmap.keySet();
+			Iterator<Element> elmVolumeTempVarIter = elmVolumeTempVarKeys.iterator();
+			while (elmVolumeTempVarIter.hasNext()) {
+				Element elm = elmVolumeTempVarIter.next();
+				ArrayList<ElementLoad> elList =evtvmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elVolumeTempVarList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementVolumeTemperatureVariationLoad el = new ElementVolumeTemperatureVariationLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elVolumeTempVarList.add(el);
+				}
+				elm.getElementValues().put(Element.VOLUME_TEMPERATURE_VARIATION, elVolumeTempVarList);
+			}
 						
 			// Setting thermal loads
 			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
@@ -1126,38 +1198,106 @@ public class FemAssembler implements Assembler, Serializable {
 			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);	
 		}
 		
-		// Setting element initial internal variable loads
-		HashMap<Element, ArrayList<ElementLoad>> eiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmIniIntVarLoads();
-		Set<Element> elmIniIntVarKeys = eiivlmap.keySet();
-		Iterator<Element> elmIniIntVarIter = elmIniIntVarKeys.iterator();
-		while (elmIniIntVarIter.hasNext()) {
-			Element elm = elmIniIntVarIter.next();
-			ArrayList<ElementLoad> elList = eiivlmap.get(elm);
+		// Setting line element initial internal variable loads
+		HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.getModel().getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
+		Set<Element> elmLineIniIntVarKeys = eliivlmap.keySet();
+		Iterator<Element> elmLineIniIntVarIter = elmLineIniIntVarKeys.iterator();
+		while (elmLineIniIntVarIter.hasNext()) {
+			Element elm = elmLineIniIntVarIter.next();
+			ArrayList<ElementLoad> elList = eliivlmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
-			ArrayList<ElementLoad> elIniIntVarList = new ArrayList<ElementLoad>();
+			ArrayList<ElementLoad> elLineIniIntVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
-				ElementInitialStrainLoad el = new ElementInitialStrainLoad(elIter.next());				
+				ElementLineInitialStrainLoad el = new ElementLineInitialStrainLoad(elIter.next());				
 				el.scale(lcase.getValue(time));
-				elIniIntVarList.add(el);
+				elLineIniIntVarList.add(el);
 			}
-			elm.getElementValues().put(Element.INITIAL_INTERNAL_VARIABLE, elIniIntVarList);	
+			elm.getElementValues().put(Element.LINE_INITIAL_INTERNAL_VARIABLE, elLineIniIntVarList);	
 		}
 		
-		// Setting element temperature variation loads
-		HashMap<Element, ArrayList<ElementLoad>> etvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
-		Set<Element> elmTempVarKeys = etvmap.keySet();
-		Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
-		while (elmTempVarIter.hasNext()) {
-			Element elm = elmTempVarIter.next();
-			ArrayList<ElementLoad> elList =etvmap.get(elm);
+		// Setting area element initial internal variable loads
+		HashMap<Element, ArrayList<ElementLoad>> eaiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaIniIntVarLoads();
+		Set<Element> elmAreaIniIntVarKeys = eaiivlmap.keySet();
+		Iterator<Element> elmAreaIniIntVarIter = elmAreaIniIntVarKeys.iterator();
+		while (elmAreaIniIntVarIter.hasNext()) {
+			Element elm = elmAreaIniIntVarIter.next();
+			ArrayList<ElementLoad> elList = eaiivlmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
-			ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+			ArrayList<ElementLoad> elAreaIniIntVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
-				ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+				ElementAreaInitialStrainLoad el = new ElementAreaInitialStrainLoad(elIter.next());				
 				el.scale(lcase.getValue(time));
-				elTempVarList.add(el);
+				elAreaIniIntVarList.add(el);
 			}
-			elm.getElementValues().put(Element.TEMPERATURE_VARIATION, elTempVarList);
+			elm.getElementValues().put(Element.AREA_INITIAL_INTERNAL_VARIABLE, elAreaIniIntVarList);	
+		}
+		
+		// Setting volume element initial internal variable loads
+		HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
+		Set<Element> elmVolumeIniIntVarKeys = eviivlmap.keySet();
+		Iterator<Element> elmVolumeIniIntVarIter = elmVolumeIniIntVarKeys.iterator();
+		while (elmVolumeIniIntVarIter.hasNext()) {
+			Element elm = elmVolumeIniIntVarIter.next();
+			ArrayList<ElementLoad> elList = eviivlmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elVolumeIniIntVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementVolumeInitialStrainLoad el = new ElementVolumeInitialStrainLoad(elIter.next());				
+				el.scale(lcase.getValue(time));
+				elVolumeIniIntVarList.add(el);
+			}
+			elm.getElementValues().put(Element.VOLUME_INITIAL_INTERNAL_VARIABLE, elVolumeIniIntVarList);	
+		}
+		
+		// Setting element line temperature variation loads
+		HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmLineTempVarLoads();
+		Set<Element> elmLineTempVarKeys = eltvmap.keySet();
+		Iterator<Element> elmLineTempVarIter = elmLineTempVarKeys.iterator();
+		while (elmLineTempVarIter.hasNext()) {
+			Element elm = elmLineTempVarIter.next();
+			ArrayList<ElementLoad> elList =eltvmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elLineTempVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementLineTemperatureVariationLoad el = new ElementLineTemperatureVariationLoad(elIter.next());
+				el.scale(lcase.getValue(time));
+				elLineTempVarList.add(el);
+			}
+			elm.getElementValues().put(Element.LINE_TEMPERATURE_VARIATION, elLineTempVarList);
+		}
+		
+		// Setting element area temperature variation loads
+		HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
+		Set<Element> elmAreaTempVarKeys = eatvmap.keySet();
+		Iterator<Element> elmAreaTempVarIter = elmAreaTempVarKeys.iterator();
+		while (elmAreaTempVarIter.hasNext()) {
+			Element elm = elmAreaTempVarIter.next();
+			ArrayList<ElementLoad> elList =eatvmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elAreaTempVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementAreaTemperatureVariationLoad el = new ElementAreaTemperatureVariationLoad(elIter.next());
+				el.scale(lcase.getValue(time));
+				elAreaTempVarList.add(el);
+			}
+			elm.getElementValues().put(Element.AREA_TEMPERATURE_VARIATION, elAreaTempVarList);
+		}
+		
+		// Setting element volume temperature variation loads
+		HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
+		Set<Element> elmVolumeTempVarKeys = evtvmap.keySet();
+		Iterator<Element> elmVolumeTempVarIter = elmVolumeTempVarKeys.iterator();
+		while (elmVolumeTempVarIter.hasNext()) {
+			Element elm = elmVolumeTempVarIter.next();
+			ArrayList<ElementLoad> elList =evtvmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elVolumeTempVarList = new ArrayList<ElementLoad>();
+			while (elIter.hasNext()) {
+				ElementVolumeTemperatureVariationLoad el = new ElementVolumeTemperatureVariationLoad(elIter.next());
+				el.scale(lcase.getValue(time));
+				elVolumeTempVarList.add(el);
+			}
+			elm.getElementValues().put(Element.VOLUME_TEMPERATURE_VARIATION, elVolumeTempVarList);
 		}
 		
 		// Setting thermal loads
@@ -1191,7 +1331,12 @@ public class FemAssembler implements Assembler, Serializable {
 			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
-			elm.getElementValues().remove(Element.INITIAL_INTERNAL_VARIABLE);
+			elm.getElementValues().remove(Element.LINE_INITIAL_INTERNAL_VARIABLE);
+			elm.getElementValues().remove(Element.AREA_INITIAL_INTERNAL_VARIABLE);
+			elm.getElementValues().remove(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
+			elm.getElementValues().remove(Element.LINE_TEMPERATURE_VARIATION);
+			elm.getElementValues().remove(Element.AREA_TEMPERATURE_VARIATION);
+			elm.getElementValues().remove(Element.VOLUME_TEMPERATURE_VARIATION);
 			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
 			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
 			while (iteratorElmNode.hasNext()) {
