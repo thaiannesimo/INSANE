@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.element;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -35,9 +36,7 @@ import java.util.TreeSet;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.femModel.load.AreaInitialStrainEquivalentNodalValue;
@@ -49,10 +48,8 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLineTemperatureVariationLo
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeInitialStrainLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeTemperatureVariationLoad;
-import br.ufmg.dees.insane.model.femModel.load.InitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineTemperatureVariationEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.TemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeTemperatureVariationEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
@@ -84,7 +81,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since September 2003, last modified 24/08/2012
  */
-public abstract class Element implements java.io.Serializable, NonLocalApproach, Comparable<Element> {
+public abstract class Element implements Serializable, Comparable<Element> {
 
 	private static final long serialVersionUID = 1L;
 
@@ -798,33 +795,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public IVector getCartesianPointCoords(double[] point) {
 		return null;
-	}
-
-	/**
-	 * (non-Javadoc).
-	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#computeNonLocalVariables(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return vector.
-	 */
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/**
-	 * Update the non local variable.
-	 */
-	public void updateNonLocalVariables() {
-		Iterator<Degeneration> it = this.getDegenerations().iterator();
-		while (it.hasNext()) {
-			Degeneration dgn = it.next();
-			IVector intVar = this.getPointInternalVariables(dgn);
-			dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE, intVar);
-		}
 	}
 
 	/**

@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.GFemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -865,18 +864,6 @@ public class GFemElement extends ParametricElement {
 	 */
 	public IVector getCartesianPointCoords(double[] point) {
 		return this.elm.getCartesianPointCoords(point);
-	}
-
-	/** {@inheritDoc} */
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		return this.elm.computeNonLocalVariables(e, am, mat, cv, previous);
-	}
-
-	/**
-	 * Update the non local variable.
-	 */
-	public void updateNonLocalVariables() {
-		this.elm.updateNonLocalVariables();
 	}
 
 	/**
