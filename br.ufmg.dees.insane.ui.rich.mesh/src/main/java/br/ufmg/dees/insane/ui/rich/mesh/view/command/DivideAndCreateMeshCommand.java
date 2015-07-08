@@ -31,8 +31,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.CavendishMeshConstructor;
-import br.ufmg.dees.insane.ui.rich.mesh.transfiniteMapping.mesh.TransfiniteMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.TransfiniteMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 
 /**

@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.SemiGridMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.GridBasedMeshConstructor;
 
 /**
  * A class to organize the semi-grid mesh generator.
@@ -179,7 +179,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 						controller.deSelectAll();
 
 						
-						SemiGridMeshConstructor meshConstructor = new SemiGridMeshConstructor(controller, original, original.getFacesList().getFirst(), elementSize, hex.isSelected());
+						GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller, original, original.getFacesList().getFirst(), elementSize, hex.isSelected());
 						Thread threadMesh = new Thread(meshConstructor);
 
 						GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

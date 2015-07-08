@@ -1,0 +1,132 @@
+package br.ufmg.dees.insane.ui.rich.mesh.constructors;
+
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.mesh.refinement.PointBasedRefinement;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+public class PBRefinementMeshConstructor implements Runnable {
+
+	private ControllerJOGL controller;
+	private HalfEdgeDataStructure originalDataStructure = null;
+	private HalfEdgeDataStructure originalMesh = null;
+	private HalfEdgeDataStructure newDataStructure = null;
+	private IPoint3d center;
+	private double range;
+	private double rate;
+	private int smoothLevelParam;
+	private double smoothLevel;
+	private boolean exp;
+	private GeneratingMeshDialog dlg = null;
+
+	/**
+	 * The default constructor.
+	 * @param originalDataStructure The originalDataStructure to be set.
+	 * @param controller The controller to be set.
+	 * @param exp The boolean to set the refining method.
+	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
+	 */
+	public PBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, IPoint3d center, double range, double rate, boolean exp, int smoothLevelParam) {
+		super();
+		this.controller = controller;
+		this.originalMesh = originalMesh;
+		if (originalMesh.getValues().containsKey("originalDataStructure")) {
+			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
+		} else {
+			originalDataStructure = originalMesh;
+		}
+		this.center = center;
+		this.range = range;
+		this.rate = rate;
+		this.exp = exp;
+		this.smoothLevelParam = smoothLevelParam;
+		double s = (double) 5 * smoothLevelParam;
+		this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+
+	}
+
+	/**
+	 * @param dlg The associated dialog to be set.
+	 */
+	public void setDlg(GeneratingMeshDialog dlg) {
+		this.dlg = dlg;
+	}
+
+	/**
+	 * @return originalDataStructure
+	 */
+	public HalfEdgeDataStructure getOriginalDataStructure() {
+		return originalDataStructure;
+	}
+
+	/**
+	 * @return newDataStructure
+	 */
+	public HalfEdgeDataStructure getNewDataStructure() {
+		return newDataStructure;
+	}
+
+	/**
+	 * A method to call the mesh generator and the dialog.
+	 */
+	@SuppressWarnings("deprecation")
+	public void generateMeshWithDialog() {
+
+		Thread threadDlg = new Thread(dlg);
+
+		try {		
+
+			dlg.run();
+
+		} catch (Exception e) {
+			// TODO: handle exception
+
+			generateMesh();
+			controller.setModel(newDataStructure);
+			controller.getModel().setValue("originalDataStructure", originalDataStructure);
+			controller.getModel().setValue("originalmesh", originalMesh);
+			controller.getModel().setValue("smooth", smoothLevelParam);
+
+			controller.deSelectAll();
+			controller.getView().getDrawingAreaJOGL().recompose();
+			controller.getView().getDrawingAreaJOGL().display();
+
+
+
+			try {
+				dlg.dispose();
+				threadDlg.stop();
+			} catch (Exception e2) {
+				// TODO: handle exception
+			}
+
+		}
+	}
+
+
+	/**
+	 * A method to generate the mesh.
+	 */
+	public void generateMesh() {
+
+		PointBasedRefinement pbr = new PointBasedRefinement(originalMesh, center, range, rate, exp, smoothLevel);
+		pbr.refineMesh();
+		newDataStructure = pbr.getNewDataStructure();
+
+	}
+
+
+	/**
+	 * The run method.
+	 */
+	public void run() {
+		if (dlg == null) {
+			generateMesh();
+		} else {
+			generateMeshWithDialog();
+
+		}
+	}
+
+}

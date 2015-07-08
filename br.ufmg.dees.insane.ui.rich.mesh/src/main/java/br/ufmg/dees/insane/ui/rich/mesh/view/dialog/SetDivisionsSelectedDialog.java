@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.isoparametricMapping.consistence.Divisions;
+import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 
 /**
  * @author gabriel

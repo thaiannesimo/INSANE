@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.CavendishMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.RandomMeshConstructor;
 
 /**
  * The dialog associated to the random mesh.
@@ -167,7 +167,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
 					controller.deSelectAll();
 					
-					CavendishMeshConstructor meshConstructor = new CavendishMeshConstructor(controller, original, elementSize);
+					RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original, elementSize);
 					Thread threadMesh = new Thread(meshConstructor);
 
 					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);

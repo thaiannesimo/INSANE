@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
-import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -40,7 +39,6 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.JSlider;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -50,8 +48,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.meshRefinement.PBRefinementMeshConstructor;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.VDCavendishMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.PBRefinementMeshConstructor;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -185,20 +182,20 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		panelCenterDecision.add(label1);
 
 		// label 2
-		label1 = new JLabel();
-		label1.setText("Range: ");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 50, 20);
-		panelCenterDecision.add(label1);
+		label2 = new JLabel();
+		label2.setText("Range: ");
+		label2.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(label2);
+		label2.setBounds(20, 30, 50, 20);
+		panelCenterDecision.add(label2);
 
 		// label 3
-		label1 = new JLabel();
-		label1.setText("Rate: ");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 60, 50, 20);
-		panelCenterDecision.add(label1);
+		label3 = new JLabel();
+		label3.setText("Rate: ");
+		label3.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(label3);
+		label3.setBounds(20, 60, 50, 20);
+		panelCenterDecision.add(label3);
 
 		//		// field smooth level
 		//		fieldSmoothLevel = new DecimalField();

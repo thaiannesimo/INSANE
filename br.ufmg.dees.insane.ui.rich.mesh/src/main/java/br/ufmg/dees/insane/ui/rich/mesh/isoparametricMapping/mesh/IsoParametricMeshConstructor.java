@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.ui.rich.mesh.isoparametricMapping.consistence.Divisions;
+import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 
 /**
  * A class to represent the mesh the local coordinate system for triangles.

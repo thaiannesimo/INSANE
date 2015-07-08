@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.nodeGeneration.VDCavendishMeshConstructor;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.ConcentratedAsymmetricMeshConstructor;
 
 /**
  * The dialog to choose the refining method and start the mesh generation.
@@ -246,7 +246,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 				controller.deSelectAll();
 
-				VDCavendishMeshConstructor meshConstructor = new VDCavendishMeshConstructor(controller, original, exp.isSelected(), sliderSmoothLevel.getValue());
+				ConcentratedAsymmetricMeshConstructor meshConstructor = new ConcentratedAsymmetricMeshConstructor(controller, original, exp.isSelected(), sliderSmoothLevel.getValue());
 				Thread threadMesh = new Thread(meshConstructor);
 
 				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
