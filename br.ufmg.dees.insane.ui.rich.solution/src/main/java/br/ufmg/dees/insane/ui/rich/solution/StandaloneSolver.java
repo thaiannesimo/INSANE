@@ -35,9 +35,13 @@ import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline2;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
@@ -139,12 +143,24 @@ public class StandaloneSolver {
 			} else if (p.getModel() instanceof NonLocalFemModel) {
 				a = new NonLocalFemAssembler();
 			} else if (p.getModel() instanceof GFemModel) {
-				a = new GFemAssembler();
+				if (p.getSolution().getSolverType() == 100) {
+					a = new GFemAssemblerFlameMatrix();
+				} else if (p.getSolution().getSolverType() == 9) {
+					a = new GFemAssemblerSkyline();
+//				} else if (p.getSolution().getSolverType() == 200) {
+//					a = new GFemAssemblerSparse();
+				} else {
+					a = new GFemAssembler();
+				}
 			} else if (p.getModel() instanceof HpCloudModel) {
 				a = new HpCloudAssembler();
 			} else if (p.getModel() instanceof MfreeModel) {
 				if (p.getSolution().getSolverType() == 9) {
 					a = new MfreeAssemblerSkyline();
+				} else if (p.getSolution().getSolverType() == 100) {
+					a = new MfreeAssemblerFlameMatrix();
+//					} else if (p.getSolution().getSolverType() == 200) {
+//					a = new MfreeAssemblerSparse();
 				} else {
 					a = new MfreeAssembler();
 				}	
@@ -157,6 +173,8 @@ public class StandaloneSolver {
 			} else if (p.getModel() instanceof FemModel) {
 				if (p.getSolution().getSolverType() == 9) {
 					a = new FemAssemblerSkyline();
+				} else if (p.getSolution().getSolverType() == 8) {
+					a = new FemAssemblerSkyline2();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new FemAssemblerFlameMatrix();
 //				} else if (p.getSolution().getSolverType() == 200) {

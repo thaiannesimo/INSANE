@@ -144,6 +144,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			SparseMatrix sm = null;
 //			FlameMatrix fm = null;
 
+			long startTime = System.currentTimeMillis();
 			if (this.getSolverType() == 9) {
 				cuu = (SkylineMatrix) assembler.getCuu();
 			} else if (this.getSolverType() == 8) {
@@ -153,20 +154,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			} else {
 				cuu = assembler.getCuu();
 			}
+			long endTime = System.currentTimeMillis();
+			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
 			
-			if (this.getSolverType() == 100) {
-//				long startTime = System.currentTimeMillis();
-//				fm = new FlameMatrix(cuu);
-//				long endTime = System.currentTimeMillis();
-//				System.out.println("\nConstructing Flame Matrix from IMatrix took " + (endTime - startTime) + "ms\n");
-//				System.out.println("NEQ = " + fm.getNumRow());
-			} else if (this.getSolverType() == 200) {
-				long startTime = System.currentTimeMillis();
+			if (this.getSolverType() == 200) {
+				startTime = System.currentTimeMillis();
 				sm = new SparseMatrix(cuu);
-				long endTime = System.currentTimeMillis();
-				System.out.println("\nConstructing Sparse Matrix from IMatrix took " + (endTime - startTime) + "ms\n");
-				System.out.println("NEQ = " + sm.getSysOrder() + " e NNZ = " + sm.getNumberOfNonzeros());
+				endTime = System.currentTimeMillis();
+				System.out.println("Constructing Sparse Matrix from IMatrix took " + (endTime - startTime) + "ms");
+				System.out.println("NNZ = " + sm.getNumberOfNonzeros());
+//				System.out.println("NEQ = " + sm.getSysOrder() + " e NNZ = " + sm.getNumberOfNonzeros());
 			}
 			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
@@ -211,7 +209,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 ////			// end debug
 
 			// Choice of the solver:
-			long startTime = System.currentTimeMillis();
+			startTime = System.currentTimeMillis();
 			String solverName = new String();
 						if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
 							sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
@@ -272,8 +270,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							solverName = "Default (Crout)";
 						}
 						
-			long endTime = System.currentTimeMillis();
-			System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
+			endTime = System.currentTimeMillis();
+			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
 			
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
