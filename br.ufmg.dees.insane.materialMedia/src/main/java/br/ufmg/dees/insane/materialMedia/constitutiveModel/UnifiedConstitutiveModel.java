@@ -36,22 +36,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCSolidFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMDruckerPrager;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
@@ -62,22 +47,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMRankine
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVMisesMixHardening;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSIDamageMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarDeVree;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankinePlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
@@ -328,152 +298,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	 */
 	public String[] getConstitutiveVariablesLabels() {
 		return this.filter.getConstitutiveVariablesLabels();
-	}
-
-	/**
-	 * @param constModel the label of the constitutive model.
-	 * @return the filter.
-	 */
-	public UnifiedConstitutiveModelFilter createFilter(String constModel) {
-		// SLFICM: Single Loading Function Isotropic Constitutive Model
-		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
-		// SLFMM: Single Loading Function Microplane Model
-		UnifiedConstitutiveModelFilter filter = null;
-		if (constModel.equals("SLFICM_MazarsLemaitre")) {
-			filter = new SLFICMMazarsLemaitre();
-			return filter;
-		} else if (constModel.equals("SLFICM_Micropolar_MazarsLemaitre")) {
-			filter = new SLFICMMicropolarMazarsLemaitre();
-		} else if (constModel.equals("SLFICM_SimoJu")) {
-			filter = new SLFICMSimoJu();
-			return filter;
-		} else if (constModel.equals("SLFICM_IFIDamage")) {
-			filter = new SLFICMIFIDamage();
-			return filter;
-		} else if (constModel.equals("SLFICM_Ju")) {
-			filter = new SLFICMJu();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_Lemaitre")) {
-			filter = new SLFEPCMLemaitre();
-			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_Mazars")) {
-			filter = new SLFICMSIDamageMazars();
-			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_DeVree")) {
-			filter = new SLFICMDeVree();
-			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree")) {
-			filter = new SLFICMMicropolarDeVree();
-			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {
-			filter = new SLFICMLemaitreChaboche();
-			return filter;
-		} else if (constModel.equals("SLFICM_Mazars")) {
-			filter = new SLFICMMazars();
-			return filter;
-		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress") || constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStressMfree")) {
-			filter = new SLFOCMSODamageDeBorstFilter();
-			return filter;
-		} else if (constModel.equals("SLFOCM_Kirchhoff_Plate_SIDamage_Mazars")) {
-			filter = new SLFICMKPlateSIDamageMazars();
-			return filter;
-		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars")) {
-			filter = new SLFICMRMPlateSIDamageMazars();
-			return filter;
-		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
-			filter = new MLFOCMThemodynamicalForceDamageModelFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress") || constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStressMfree")) {
-			filter = new MLFOCMThemodynamicalForceEPTFilter();
-			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress") || constModel.equals("SLFOCM_PseudoRankine_PlaneStressMfree")) {
-			filter = new SLFOCMPseudoRankinePlaneStress();
-			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")) {
-			filter = new SLFOCMPseudoRankine();
-			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_Axisymmetric")) {
-			filter = new SLFOCMPseudoRankine();
-			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_Solid")) {
-			filter = new SLFOCMPseudoRankine();
-			return filter;
-		} else if (constModel.equals("SLFOCM_SpaceFrame")) {
-			filter = new SLFOCMSpaceFrameFilter();
-			return filter;
-		} else if (constModel.equals("MLFICM_BD_DamageModel")) {
-			filter = new MLFICMBiDissipativeDamageModelFilter();
-			return filter;
-		} else if (constModel.equals("MLFICM_Volumetric_DamageModel")) {
-			filter = new MLFICMVolumetricDamageModelFilter();
-			return filter;
-		} else if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
-			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress") || constModel.equals("MLFOCM_SCM_FD_PlaneStressMfree")) {
-			filter = new MLFOCMFixedSCPlaneStressFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStrain")) {
-			filter = new MLFOCMFixedSCPlaneStrainFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_Axisymmetric")) {
-			filter = new MLFOCMFixedSCAxisymmetricFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_Solid")) {
-			filter = new MLFOCMFixedSCSolidFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress") || constModel.equals("MLFOCM_SCM_RD_PlaneStressMfree")) {
-			filter = new MLFOCMRotationalSCPlaneStressFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStrain")) {
-			filter = new MLFOCMRotationalSCPlaneStrainFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_Axisymmetric")) {
-			filter = new MLFOCMRotationalSCAxisymmetricFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_Solid")) {
-			filter = new MLFOCMRotationalSCSolidFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
-			filter = new MLFOCMKirchhoffPlateFilter();
-			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
-			filter = new MLFOCMReissnerMindlinPlateFilter();
-			return filter;
-		} else if (constModel.equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
-			filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
-			return filter;
-		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
-			filter = new SLFEPCMVonMises();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_Micromorphic_Plasticity_VonMises")) {
-			filter = new SLFEPCMMicropolarVonMises();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_UnidimensionalPlasticity")) {
-			filter = new SLFEPCM_UnidimensionalPlasticity();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_MP_VonMises")) {
-			filter = new SLFEPCMMaterialPointVonMises();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_Mix_Hardening_VonMises")) {
-			filter = new SLFEPCMVMisesMixHardening();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_DruckerPrager")) {
-			filter = new SLFEPCMDruckerPrager();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_Rankine")) {
-			filter = new SLFEPCMDruckerPrager();
-			return filter;
-		} else if (constModel.equals("SLFEPCM_Ottosen")) {
-			filter = new SLFEPCMDruckerPrager();
-			return filter;
-		} else if (constModel.equals("SLFMMLeukartRamm")) {
-			filter = new SLFMMLeukartRamm();
-			return filter;
-		} else {
-			filter = null;
-		}
-		return null;
 	}
 
 	/** {@inheritDoc} */

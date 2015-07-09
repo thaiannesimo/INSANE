@@ -134,7 +134,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	 * @param mat mat
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+	protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		double k = ((DeVreeMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
 		double v = ((DeVreeMaterial) mat).getMaterialValues(Material.POISSON);
 		double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
@@ -161,8 +161,9 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		return value;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 		cv.put(SLFICMDeVree.STRAIN_TENSOR, strainTensor);

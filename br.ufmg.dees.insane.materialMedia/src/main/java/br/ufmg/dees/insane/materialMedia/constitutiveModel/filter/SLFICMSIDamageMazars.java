@@ -438,4 +438,14 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		return enl;
 	}
 
+	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

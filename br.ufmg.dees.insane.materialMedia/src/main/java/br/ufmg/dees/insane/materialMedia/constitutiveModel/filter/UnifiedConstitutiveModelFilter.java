@@ -226,7 +226,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	/**
 	 * @param previous The previous constitutives variables.
 	 * @param cv The constitutives variables.
-	 * @param cpm the continuous point model.
+	 * @param cpm the continuous point model.	
 	 * @param mat The material model.
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {

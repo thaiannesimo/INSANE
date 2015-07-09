@@ -67,10 +67,12 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropol
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_DeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCM_NonLocal_SODamageDeBorst_Filter;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
@@ -430,6 +432,12 @@ public abstract class ConstitutiveModel {
 			SLFICMDeVree filter = new SLFICMDeVree();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
+		if (constModel.equals("SLFICM_NonLocal_SIDamage_DeVree")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_DeVree");
+			SLFICM_NonLocal_DeVree filter = new SLFICM_NonLocal_DeVree();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
 		if (constModel.equals("SLFICM_SIDamage_Micropolar_DeVree")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_DeVree");
@@ -488,6 +496,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SODamage_DeBorst");
 			SLFOCMSODamageDeBorstFilter filter = new SLFOCMSODamageDeBorstFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFOCM_NonLocal_SODamage_DeBorst")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocal_SODamage_DeBorst");
+			SLFOCM_NonLocal_SODamageDeBorst_Filter filter = new SLFOCM_NonLocal_SODamageDeBorst_Filter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFOCM_Plasticity_VonMises")) {

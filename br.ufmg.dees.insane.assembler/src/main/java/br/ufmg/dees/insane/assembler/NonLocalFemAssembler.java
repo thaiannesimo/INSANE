@@ -31,6 +31,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -41,40 +43,42 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since October 2010, (13/10/2010)
  * @see FemAssembler
  */
-public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproach {
+public class NonLocalFemAssembler extends FemAssembler{
 
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
 	public IVector getFp() throws Exception {
-		this.updateNonLocalVariables();
+		this.updateLocalVariables();
 		IVector efv = super.getFp();
 		return efv;
 	}
-	
-	/** 
+
+	/**
+	 * @throws Exception
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#updateNonLocalVariables()
 	 */
-	public void updateNonLocalVariables() {
-		//atualiza as deformacoes, contudo, estas nao sao necessariamente as variaveis nao locais.
+	public void updateLocalVariables() throws Exception {
+		// atualiza as deformacoes, contudo, estas nao sao necessariamente as
+		// variaveis nao locais.
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			
 			Iterator<Degeneration> it = element.getDegenerations().iterator();
 			while (it.hasNext()) {
 				Degeneration dgn = it.next();
 				IVector intVar = element.getPointInternalVariables(dgn);
-				dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE, intVar);
+				// dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE,intVar);
+				UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
+				UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
+				((NonLocalApproach)filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
 			}
-			
-			
-		//	element.updateNonLocalVariables();
 		}
 	}
-
-	
-	/**Compute the non local variables.
+		
+	/**
+	 * Compute the non local variables.
+	 * 
 	 * @param e IVector.
 	 * @param am AnalysisModel
 	 * @param mat Material
@@ -83,6 +87,20 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 	 * @return return a vector.
 	 */
 	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/**
+	 * Compute the non local variables.
+	 * 
+	 * @param e IVector.
+	 * @param am AnalysisModel
+	 * @param mat Material
+	 * @param cv Constitutive variables.
+	 * @param previous Constitutive variables.
+	 * @return return a vector.
+	 */
+	public void updateNonLocalVariables() throws Exception {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

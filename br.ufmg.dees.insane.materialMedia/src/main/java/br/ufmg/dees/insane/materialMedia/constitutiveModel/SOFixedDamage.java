@@ -132,7 +132,6 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		if (!((Boolean) previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue()) {
 
 			cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, eigenvalues);
-			cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, eigenvalues);
 
 			IMatrix ev = ievd.getV();
 			ev.transpose();

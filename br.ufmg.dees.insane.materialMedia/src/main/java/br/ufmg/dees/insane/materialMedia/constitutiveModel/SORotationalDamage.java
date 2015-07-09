@@ -124,7 +124,6 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
 		IMatrix strainEigenvalues = new IMatrix(values);
 		cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-		cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, strainEigenvalues);
 
 		IMatrix ev = new IMatrix(ievd.getV());
 		ev.transpose();

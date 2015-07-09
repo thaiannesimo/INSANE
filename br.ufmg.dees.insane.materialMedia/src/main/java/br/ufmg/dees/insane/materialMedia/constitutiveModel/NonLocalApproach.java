@@ -41,10 +41,6 @@ public interface NonLocalApproach {
 
 	/**
 	 *  Update the non local variables.
-	 */
-	public void updateNonLocalVariables();
-
-	/** Compute the non local variables.
 	 * @param e vector
 	 * @param am am
 	 * @param mat mat
@@ -52,6 +48,18 @@ public interface NonLocalApproach {
 	 * @param previous pr
 	 * @return the non local variable.
 	 */
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+	
+	/**
+	 *  Update the local variables.
+	 * @param e vector
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return the non local variable.
+	 */
+	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+	
 
 }
