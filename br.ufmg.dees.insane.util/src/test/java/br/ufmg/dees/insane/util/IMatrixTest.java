@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.util;
 
 import junit.framework.TestCase;
+import no.uib.cipr.matrix.DenseMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -784,4 +785,148 @@ public class IMatrixTest extends TestCase {
 
 	}
 	
+	/**
+	 * Test method.
+	 */
+	public void testMTJ() {
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		
+		DenseMatrix A = new DenseMatrix(m.getNumRow(), m.getNumCol());
+		for (int j = 0; j < m.getNumCol(); j++) {
+			for (int i = 0; i < m.getNumRow(); i++) {
+				A.set(i, j, m.getElement(i, j));
+			}
+		}
+		
+		
+		m.setSize(2, 2);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		
+		
+	}
+
+	/**
+	 * Test LUDowr.
+	 */
+	public void testLUDowr() {
+		int n = 5;
+		IMatrix m = new IMatrix(n, n);
+		IVector b = new IVector(n);
+				
+		m.setElement(0, 0, 2);
+		m.setElement(1, 0, 3);
+		
+		m.setElement(0, 1, 3);
+		m.setElement(2, 1, -1);
+		m.setElement(4, 1, 4);
+		
+		m.setElement(1, 2, 4);
+		m.setElement(2, 2, -3);
+		m.setElement(3, 2, 1);
+		m.setElement(4, 2, 2);
+		
+		m.setElement(2, 3, 2);
+		
+		m.setElement(1, 4, 6);
+		m.setElement(4, 4, 1);
+		
+		b.setElement(0, 8);
+		b.setElement(1, 45);
+		b.setElement(2, -3);
+		b.setElement(3, 3);
+		b.setElement(4, 19);
+		
+		IVector p = new IVector(n);
+		IVector x = new IVector(n);
+		
+//		IMatrix lu = new IMatrix(n, n);
+//		kr.lud(lu,  p);
+//		x.ludBackSolve(lu, b, p);
+		
+		m.ludOwr(p);
+		x.ludBackSolve(m, b, p);
+		
+//		for (int i = 0; i < n; i++) {
+//			System.out.println(x.getElement(i));
+//		}
+		
+		for (int i = 1; i <= n; i++) {
+			assertEquals("error TestLUDowr ", i, x.getElement(i - 1), 0.000001);
+		}
+	}
+
+	/**
+	 * Test LUDowr2.
+	 */
+	public void testLUDowr2() {
+		int n = 10;
+
+		IVector b = new IVector(n);
+		b.setElement(0,  36); b.setElement(1, 109); b.setElement(2, -76); b.setElement(3, 188);
+		b.setElement(4, 141); b.setElement(5, 113); b.setElement(6,  68); b.setElement(7, 281);
+		b.setElement(8,  51); b.setElement(9, 272);
+
+		IMatrix kr = new IMatrix(n, n);
+		kr.setElement(0, 0, 16);
+		kr.setElement(1, 1,  5); kr.setElement(0, 1,  4);
+								 kr.setElement(1, 0,  4);
+								 
+		kr.setElement(2, 2,  6); kr.setElement(1, 2, -3); kr.setElement(0, 2,  4);
+								 kr.setElement(2, 1, -3); kr.setElement(2, 0,  4);
+								 
+		kr.setElement(3, 3, 17); kr.setElement(2, 3, -8); kr.setElement(1, 3,  6);
+		 						 kr.setElement(3, 2, -8); kr.setElement(3, 1,  6);
+		 						 
+		kr.setElement(4, 4, 17); kr.setElement(3, 4,  8);
+								 kr.setElement(4, 3,  8);
+								 
+		kr.setElement(5, 5, 15); kr.setElement(4, 5,  3); kr.setElement(3, 5, -2); kr.setElement(2, 5,  2);
+								 kr.setElement(5, 4,  3); kr.setElement(5, 3, -2); kr.setElement(5, 2,  2);
+		
+		kr.setElement(6, 6, 21); kr.setElement(5, 6,  1); kr.setElement(4, 6,  2);
+								 kr.setElement(6, 5,  1); kr.setElement(6, 4,  2);
+								 
+		kr.setElement(7, 7, 32); kr.setElement(6, 7, -4); kr.setElement(5, 7, -3); kr.setElement(4, 7, -1);
+								 kr.setElement(7, 6, -4); kr.setElement(7, 5, -3); kr.setElement(7, 4, -1);
+		
+		kr.setElement(3, 7, 13); kr.setElement(2, 7, -9); kr.setElement(1, 7, 10);
+		kr.setElement(7, 3, 13); kr.setElement(7, 2, -9); kr.setElement(7, 1, 10);
+		
+		kr.setElement(8, 8, 10); kr.setElement(7, 8, -1); kr.setElement(6, 8, -7); kr.setElement(5, 8,  3);
+								 kr.setElement(8, 7, -1); kr.setElement(8, 6, -7); kr.setElement(8, 5,  3);
+								 
+		kr.setElement(9, 9, 24); kr.setElement(8, 9,  0); kr.setElement(7, 9,  4);
+								 kr.setElement(9, 8,  0); kr.setElement(9, 7,  4);
+
+		IVector p = new IVector(n);
+		IVector x = new IVector(n);
+		
+//		IMatrix lu = new IMatrix(n, n);
+//		kr.lud(lu,  p);
+//		x.ludBackSolve(lu, b, p);
+		
+		kr.ludOwr(p);
+		x.ludBackSolve(kr, b, p);
+		
+//		for (int i = 0; i < n; i++) {
+//			System.out.println(x.getElement(i));
+//		}
+		
+		for (int i = 1; i <= n; i++) {
+			assertEquals("error TestLUDowr2 ", i, x.getElement(i - 1), 0.000001);
+		}
+	}
+
 }

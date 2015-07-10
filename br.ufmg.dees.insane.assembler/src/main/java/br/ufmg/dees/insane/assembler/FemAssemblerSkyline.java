@@ -382,7 +382,7 @@ public class FemAssemblerSkyline extends FemAssembler {
 		this.initLoading();
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("Init FemAssembler took " + (endTime - startTime) + "ms");
+		System.out.println("Init FemAssemblerSkyline took " + (endTime - startTime) + "ms");
 
 	}
 }

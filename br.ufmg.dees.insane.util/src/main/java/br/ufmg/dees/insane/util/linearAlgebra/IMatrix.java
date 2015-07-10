@@ -521,9 +521,9 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix parameter must be
 	 * the same size as this matrix. The matrix LU will be overwritten as the combination of a lower
-	 * diagonal and upper diagonal matrix decompostion of this matrix; the diagonal elements of L
+	 * diagonal and upper diagonal matrix decomposition of this matrix; the diagonal elements of L
 	 * (unity) are not stored. The IVector parameter records the row permutation effected by the
-	 * partial pivoting, and is used as a parameter to the Iector method LUDBackSolve to solve sets
+	 * partial pivoting, and is used as a parameter to the IVector method LUDBackSolve to solve sets
 	 * of linear equations.
 	 * @param lu The matrix into which the lower and upper decompositions will be placed.
 	 * @param permutation The row permutation effected by the partial pivoting
@@ -588,6 +588,68 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 		det = det * lu.getElement(n, n);
+	}
+
+	/**
+	 * LU Decomposition: this matrix must be a square matrix and the LU IMatrix parameter must be
+	 * the same size as this matrix. The matrix LU will be overwritten as the combination of a lower
+	 * diagonal and upper diagonal matrix decomposition of this matrix; the diagonal elements of L
+	 * (unity) are not stored. The IVector parameter records the row permutation effected by the
+	 * partial pivoting, and is used as a parameter to the IVector method LUDBackSolve to solve sets
+	 * of linear equations.
+	 * @param permutation The row permutation effected by the partial pivoting
+	 */
+	public final void ludOwr(IVector permutation) {
+
+		if (this.numRow != this.numCol) {
+			throw (new MismatchedSizeException("IMatrix.LUD() demands a square matrix."));
+		}
+
+		double det;
+		int n = this.getNumRow() - 1;
+
+		for (int i = 0; i <= n; i++) {
+			permutation.setElement(i, i);
+		}
+		det = 1;
+
+		for (int j = 0; j <= (n - 1); j++) {
+			int p = 0;
+			p = j;
+			double amax = Math.abs(this.getElement(j, j));
+			for (int k = j + 1; k <= n; k++) {
+				if (Math.abs(this.getElement(k, j)) > amax) {
+					amax = Math.abs(this.getElement(k, j));
+					p = k;
+				}
+			}
+			if (p != j) {
+				double t = 0;
+				for (int k = 0; k <= n; k++) {
+					t = this.getElement(j, k);
+					this.setElement(j, k, this.getElement(p, k));
+					this.setElement(p, k, t);
+				}
+				t = permutation.getElement(j);
+				permutation.setElement(j, permutation.getElement(p));
+				permutation.setElement(p, t);
+				det = -det;
+			}
+			det = det * this.getElement(j, j);
+			if (Math.abs(this.getElement(j, j)) != 0) {
+				double r = 1 / this.getElement(j, j);
+				for (int i = j + 1; i <= n; i++) {
+					double m = this.getElement(i, j) * r;
+					this.setElement(i, j, m);
+					for (int k = j + 1; k <= n; k++) {
+						this.setElement(i, k, this.getElement(i, k) - m * this.getElement(j, k));
+					}
+				}
+			} else {
+				det = 0;
+			}
+		}
+		det = det * this.getElement(n, n);
 	}
 
 	/**

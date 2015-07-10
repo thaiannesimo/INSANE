@@ -140,32 +140,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				}
 			}
 
-			IMatrix cuu = null;
-			SparseMatrix sm = null;
-//			FlameMatrix fm = null;
-
 			long startTime = System.currentTimeMillis();
-			if (this.getSolverType() == 9) {
-				cuu = (SkylineMatrix) assembler.getCuu();
-			} else if (this.getSolverType() == 8) {
-				cuu = (MatrizSkyline) assembler.getCuu();
-			} else if (this.getSolverType() == 100) {
-				cuu = (FlameMatrix) assembler.getCuu();
-			} else {
-				cuu = assembler.getCuu();
-			}
+			IMatrix cuu = assembler.getCuu();
 			long endTime = System.currentTimeMillis();
 			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
-			
-			if (this.getSolverType() == 200) {
-				startTime = System.currentTimeMillis();
-				sm = new SparseMatrix(cuu);
-				endTime = System.currentTimeMillis();
-				System.out.println("Constructing Sparse Matrix from IMatrix took " + (endTime - startTime) + "ms");
-				System.out.println("NNZ = " + sm.getNumberOfNonzeros());
-//				System.out.println("NEQ = " + sm.getSysOrder() + " e NNZ = " + sm.getNumberOfNonzeros());
-			}
 			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
 //			// get the system environment variables    
@@ -254,14 +233,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 						} else if (this.getSolverType() == 100) { // Flame 
 							double[] w = new double[sel.getBVector().getSize()];
-							w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w);
-//							w = fm.flameSolve(sel.getBVector().getVector(), w);
+							w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w, sel.getBVector().getSize(), 1);
 							sel.setXVector(new IVector(w));
 							solverName = "Flame";
 							
 						} else if (this.getSolverType() == 200) { // SuiteSparse
 							double[] w = new double[sel.getBVector().getSize()];
-							w = sm.sparseSolver(sel.getBVector().getVector(), w);
+							w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 							sel.setXVector(new IVector(w));
 							solverName = "SuiteSparse/umfpack";
 							

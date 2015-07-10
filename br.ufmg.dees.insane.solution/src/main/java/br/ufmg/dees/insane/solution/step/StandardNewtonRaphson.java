@@ -31,9 +31,12 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
+import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 
 /**
  * A class defining a Standard Newton-Raphson.
@@ -130,9 +133,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
+			
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
-//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
 				this.cuu = assembler.getTotalCuu();
 			} else if (equilibriumType == (byte) 3) {
@@ -140,7 +143,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
-
+			
 			this.getXPXQ();
 //			this.getXPandXQ();
 
@@ -189,6 +192,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** Evaluates XP and XQ. */
+//	@SuppressWarnings("unused")
 	private void getXPXQ() {
 
 		Thread[] threads = new Thread[2];
@@ -222,32 +226,45 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	@SuppressWarnings("unused")
 	private void getXPandXQ() {
 		
-		// LDL^T with skyline storage
-//		SkylineMatrix lu = new SkylineMatrix((SkylineMatrix) this.cuu);
-//		IVector x = new IVector(p);
-//		dxp = lu.ldltSolver(x, 3);
-//		x = new IVector(q);
-//		dxq = lu.ldltSolver(x, 2);
-				
-		// LU with pivoting
-		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-		IVector permutation = new IVector(this.cuu.getNumRow());
-		this.cuu.lud(lu, permutation);
-//		dxp = new IVector(lu.getNumRow());
-//		dxp.ludBackSolve(lu, this.getP(), permutation);
-		dxp.ludBackSolve(lu, p, permutation);
-
-//		dxq = new IVector(lu.getNumRow());
-//		dxq.ludBackSolve(lu, this.getQ(), permutation);
-		dxq.ludBackSolve(lu, q, permutation);
-
-		// Cholesky
-//		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-//		this.cuu.choleskyD(lu);
-//		dxp = new IVector(lu.getNumRow());
-//		dxp.choleskyDBackSolve(lu, p);
-//		dxq = new IVector(lu.getNumRow());
-//		dxq.choleskyDBackSolve(lu, q);
+		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
+			IVector x = new IVector(p);
+			dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
+			x = new IVector(q);
+			dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
+		} else if (cuu instanceof FlameMatrix) { // libFlame
+			int n = p.getSize();
+			double[] x = new double[n * 2];
+			double[] b = new double[n * 2];
+			// libFlame works with matrices stored as a contiguous vector of doubles.
+			// Thus, copy p then q to the right hand side "matrix" b. 
+			// More, libFlame solves for multiple right hand sides.
+			for (int i = 0; i < n; i++) {
+				b[i] = p.getElement(i);
+				b[n + i] = q.getElement(i);
+			}
+			x = ((FlameMatrix) cuu).flameSolve(b, x, n, 2);
+			// The solution should now be placed in its right place.
+			dxp = new IVector(n);
+			dxq = new IVector(n);
+			for (int i = 0; i < n; i++) {
+				dxp.setElement(i, x[i]);
+				dxq.setElement(i, x[n + i]);
+			}
+		} else if (cuu instanceof SparseMatrix) { // Sparse solver
+			double[] w = new double[p.getSize()];
+			w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
+			dxp = new IVector(w);
+			w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
+			dxq = new IVector(w);
+		} else {  // LU with pivoting : the LU decomposition overwrites cuu   
+			IVector permutation = new IVector(this.cuu.getNumRow());
+			this.cuu.ludOwr(permutation);
+			dxp = new IVector(this.cuu.getNumRow());
+			dxq = new IVector(this.cuu.getNumRow());
+			dxp.ludBackSolve(this.cuu, p, permutation);
+			dxq.ludBackSolve(this.cuu, q, permutation);
+		}
+		cuu = null;
 	}
 	
 	/** {@inheritDoc} */

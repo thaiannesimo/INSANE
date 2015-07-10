@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.util.linearAlgebra;
 
+import java.io.Serializable;
+
 /**
  * A double precision, squared, sparse matrix. Numbering begins with zero.
  * Uses the compressed column storage format.
@@ -33,19 +35,23 @@ package br.ufmg.dees.insane.util.linearAlgebra;
  * @since May 2015, last modified June 2015.
  */
 
-public class SparseMatrix  {
-	private double [] Ax;
-	private int [] Ap;
-	private int [] Ai;
+public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
+	
+	private static final long serialVersionUID = 1L;
+	
+	private double[] ax;
+	private int [] ap;
+	private int [] ai;
 	private int n;
-	private int NNZ;
-	native double[] SuiteSparseSolver(int[] Ap, int[] Ai, double[] Ax, double[] b, double[] x);
+	private int nnz;
+	native double[] SuiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
 	static {
 		System.loadLibrary("stest");
 	}
 	
 	/** 
-	 * Sets n, the number of columns and rows, for a square matrix.
+	 * Sets the number of columns and rows, for a square matrix.
+	 * @param n the number of columns and rows.
 	 */
 	public void setSysOrder(int n) {
 		this.n = n;
@@ -62,53 +68,57 @@ public class SparseMatrix  {
 	 * @return NNZ the number of nonzeros entries.
 	 */
 	public int getNumberOfNonzeros() {
-		return NNZ;
+		return nnz;
 	}
 	
 	/** 
-	 * @param NZ is set as numberOfNonZeros 
+	 * @param nz is set as numberOfNonZeros 
 	 */
-	public void setNumOfNonZeros(int NZ){
-		this.NNZ=NZ;
+	public void setNumOfNonZeros(int nz) {
+		this.nnz = nz;
 
 	}
-	public void setAi(int [] ai) {
-		this.Ai=ai;
+	
+	/**
+	 * Sets Ai.
+	 * @param ai .
+	 */
+	public void setAi(int[] ai) {
+		this.ai = ai;
 	}
 	/**
 	 * @return the ai
 	 */
-	public int [] getAi() {
-		return Ai;
+	public int[] getAi() {
+		return ai;
 	}
 
 	/**
 	 * @return the ax
 	 */
 	public double[] getAx() {
-		return Ax;
+		return ax;
 	}
 
 	/**
 	 * @return the ap
 	 */
-	public int [] getAp() {
-
-		return Ap;
+	public int[] getAp() {
+		return ap;
 	}
 
 	/**
 	 * @param ap the ap to set
 	 */
-	public void setAp(int [] ap) {
-		this.Ap=ap;
+	public void setAp(int[] ap) {
+		this.ap = ap;
 	}
 
 	/**
 	 * @param ax the Ax to set
 	 */
-	public void setAx(double [] ax) {
-		this.Ax = ax;
+	public void setAx(double[] ax) {
+		this.ax = ax;
 	}
 
 	/**
@@ -118,39 +128,40 @@ public class SparseMatrix  {
 	 * @return the solution vector.
 	 */
 	public double [] sparseSolver(double[] b, double[] x) {
-		return SuiteSparseSolver(this.Ap, this.Ai, this.Ax, b, x); 
+		return SuiteSparseSolver(this.ap, this.ai, this.ax, b, x); 
 	}
 
 	/**
 	 * Constructs a SparseMatrix from an IMatrix object.
-	 * @param A an IMatrix.
+	 * @param a an IMatrix.
 	 */
-	public SparseMatrix(IMatrix A) {
-
-		this.n = A.getNumCol();
-		this.Ap = new int[n + 1];
+	public SparseMatrix(IMatrix a) {
+		this.n = a.getNumCol();
+		this.setNumCol(a.getNumCol());
+		this.setNumRow(a.getNumRow());
+		this.ap = new int[n + 1];
 		int count = 0;
 		// 
-		for (int j=0; j<n; j++){
-			for(int i=0;i<n;i++){
-				if(A.getElement(i, j)!=0){
+		for (int j = 0; j < n; j++) {
+			for (int i = 0; i < n; i++) {
+				if (a.getElement(i, j) != 0) {
 					count++;
 				}
 			}
-			this.Ap[j+1]=count;
+			this.ap[j + 1] = count;
 		}
-		this.NNZ=count;
-		this.Ai=new int[NNZ];
-		this.Ax=new double [NNZ];
+		this.nnz = count;
+		this.ai = new int[nnz];
+		this.ax = new double [nnz];
 		double x;
 		//
-		count=0;
-		for (int j=0; j<n; j++){
-			for(int i=0;i<n;i++){
-				x = A.getElement(i, j);
-				if(x!=0){
-					this.Ai[count]=i;
-					this.Ax[count]=x;
+		count = 0;
+		for (int j = 0; j < n; j++) {
+			for (int i = 0; i < n; i++) {
+				x = a.getElement(i, j);
+				if (x != 0) {
+					this.ai[count] = i;
+					this.ax[count] = x;
 					count++;
 				}
 			}
@@ -159,12 +170,13 @@ public class SparseMatrix  {
 	}
 	
 	/**
-	 / Constructs a SparseMatrix 
-	 * @throws IOException 
+	 * Constructs a SparseMatrix.
 	 */
-	public SparseMatrix() {//rudo nulo tipo default IMAtrix 
-		n=1;
-		NNZ=1;
+	public SparseMatrix() { 
+		n = 1;
+		nnz = 1;
+		setNumCol(n);
+		setNumRow(n);
 	}
 	
 //	/**

@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SymmRCM;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
@@ -105,7 +106,7 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}
-		return (kr);
+		return (new SparseMatrix(kr));
 	}
 
 	/** {@inheritDoc} */
@@ -140,7 +141,7 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}
-		return (kr);
+		return (new SparseMatrix(kr));
 	}
 
 	/** {@inheritDoc} */
@@ -175,7 +176,7 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}
-		return (kr);
+		return (new SparseMatrix(kr));
 	}
 
 	/**
@@ -382,7 +383,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		this.initLoading();
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nInit FemAssembler took " + (endTime - startTime) + "ms\n");
+		System.out.println("\nInit FemAssemblerSparse took " + (endTime - startTime) + "ms\n");
 
 	}
 }
