@@ -36,13 +36,16 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline2;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -61,25 +64,12 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * This Class starts the solver in case of non-synchronized process.
  * @author Samuel Penna, Roque Pitangueira
- * @since 14/12/2006
+ * @since 14/12/2006, Standalone version Ramon P Silva, since April 2015.
  */
 public class StandaloneSolver {
 	
-//	private static PersistenceAsXML p;
-//	private final Interface parent;
 	private static boolean isSynchSolver;
 	private static SynchronizedSolverManager syncSolverManager;
-
-//	/**
-//	 * Constructor method.
-//	 * @param parent The parent interface
-//	 * @param p PersistenceAsXML
-//	 */
-//	public StandaloneSolver(Interface parent, PersistenceAsXML p) {
-//		this.parent = parent;
-//		this.p = p;
-//		syncSolverManager = new SynchronizedSolverManager();
-//	}
 
 	/**
 	 * Constructor method.
@@ -147,8 +137,8 @@ public class StandaloneSolver {
 					a = new GFemAssemblerFlameMatrix();
 				} else if (p.getSolution().getSolverType() == 9) {
 					a = new GFemAssemblerSkyline();
-//				} else if (p.getSolution().getSolverType() == 200) {
-//					a = new GFemAssemblerSparse();
+				} else if (p.getSolution().getSolverType() == 200) {
+					a = new GFemAssemblerSparse();
 				} else {
 					a = new GFemAssembler();
 				}
@@ -159,8 +149,8 @@ public class StandaloneSolver {
 					a = new MfreeAssemblerSkyline();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new MfreeAssemblerFlameMatrix();
-//					} else if (p.getSolution().getSolverType() == 200) {
-//					a = new MfreeAssemblerSparse();
+					} else if (p.getSolution().getSolverType() == 200) {
+					a = new MfreeAssemblerSparse();
 				} else {
 					a = new MfreeAssembler();
 				}	
@@ -177,8 +167,8 @@ public class StandaloneSolver {
 					a = new FemAssemblerSkyline2();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new FemAssemblerFlameMatrix();
-//				} else if (p.getSolution().getSolverType() == 200) {
-//					a = new FemAssemblerSparse();
+				} else if (p.getSolution().getSolverType() == 200) {
+					a = new FemAssemblerSparse();
 				} else {
 					a = new FemAssembler();
 				}

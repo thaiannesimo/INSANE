@@ -227,7 +227,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		} // end for i
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nFind adjancency list took " + (endTime - startTime) + "ms\n");
+		System.out.println("Find adjancency list took " + (endTime - startTime) + "ms");
 
 		return adjacency;
 	}
@@ -245,7 +245,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nReverse Cuthill-Mckee took " + (endTime - startTime) + "ms\n");
+		System.out.println("Reverse Cuthill-Mckee took " + (endTime - startTime) + "ms");
 
 		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations
 		
@@ -268,7 +268,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		}
 		
 		endTime = System.currentTimeMillis();
-		System.out.println("\nNumbering equations took " + (endTime - startTime) + "ms\n");
+		System.out.println("Numbering equations took " + (endTime - startTime) + "ms");
 		
 	}
 
@@ -351,7 +351,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		System.out.printf("%6d\n\n\n", (nwk / neq));
 
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nInit Profile took " + (endTime - startTime) + "ms\n");
+		System.out.println("Init Profile took " + (endTime - startTime) + "ms");
 
 		return maxa;
 	}
@@ -383,7 +383,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		this.initLoading();
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nInit FemAssemblerSparse took " + (endTime - startTime) + "ms\n");
+		System.out.println("Init FemAssemblerSparse took " + (endTime - startTime) + "ms");
 
 	}
 }

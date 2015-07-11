@@ -44,10 +44,12 @@ import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -104,8 +106,8 @@ public class SolverClass implements Runnable {
 					a = new GFemAssemblerFlameMatrix();
 				} else if (p.getSolution().getSolverType() == 9) {
 					a = new GFemAssemblerSkyline();
-//				} else if (p.getSolution().getSolverType() == 200) {
-//					a = new GFemAssemblerSparse();
+				} else if (p.getSolution().getSolverType() == 200) {
+					a = new GFemAssemblerSparse();
 				} else {
 					a = new GFemAssembler();
 				}
@@ -116,8 +118,8 @@ public class SolverClass implements Runnable {
 					a = new MfreeAssemblerSkyline();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new MfreeAssemblerFlameMatrix();
-//					} else if (p.getSolution().getSolverType() == 200) {
-//					a = new MfreeAssemblerSparse();
+					} else if (p.getSolution().getSolverType() == 200) {
+					a = new MfreeAssemblerSparse();
 				} else {
 					a = new MfreeAssembler();
 				}	
