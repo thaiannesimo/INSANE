@@ -287,7 +287,7 @@ public class HpCloudModel extends MfreeModel {
 			Element general = jm.next();
 			Element cell;
 			String labelGeneralCell = general.getLabel(); 
-			if (labelGeneralCell.equals("HpCloudNodalIntegrationCell")) { //== "HpCloudNodalIntegrationCell") {
+			if (labelGeneralCell.equals("HpCloudNodalIntegrationCell")) { 
 			 cell = general;
 			} else {
 			 cell = general.getParametricElm();
