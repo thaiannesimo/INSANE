@@ -82,6 +82,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 	//	/** The FemModel of this Assembler. */
 	//	private FemModel femModel;
 
+	private IMatrix cuuEnergyStrain = null;
 
 	/**
 	 * 
@@ -653,7 +654,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			identity.setIdentity();
 
 			for (int i = 0; i < originalDOFs; i++) {
-				unitary.setElement(i, 1.00000000000);
+				unitary.setElement(i, 1.00000000000E00);
 			}
 
 
@@ -746,7 +747,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			phi.transpose();
 			xuDofPhi.mul(xuDOF, phi);
 			displMatrix.mul(xuDofPhi, identity);			
-			//displMatrix.setPrincipalDiagonal();			
+			displMatrix.setPrincipalDiagonal();			
 			d.mul(displMatrix, unitary);									
 			//d.mul(xuDOF, phi);
 
@@ -974,7 +975,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 				}
 			}
 		}
-
+		 this.setCuuEnergyStrain(kr);
 		if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 			///////////////////////////////////////
 			// inicioteste
@@ -1198,5 +1199,19 @@ public class HpCloudAssembler extends MfreeAssembler {
 		}
 
 		return pr;
+	}
+	/**
+	 * Get the Cuu without the influence of Lagrange multiplier ou penalty factor.
+	 * @return Cuu for energy strain calculus
+	 */
+	public IMatrix getCuuEnergyStrain() {
+		return cuuEnergyStrain;
+	}
+	/**
+	 * Sets the Cuu without the influence of Lagrange multiplier ou penalty factor.
+	 * @param cuuEnergyStrain cuu without the influence of Lagrange multiplier ou penalty factor
+	 */
+	public void setCuuEnergyStrain(IMatrix cuuEnergyStrain) {
+		this.cuuEnergyStrain = cuuEnergyStrain;
 	}
 }
