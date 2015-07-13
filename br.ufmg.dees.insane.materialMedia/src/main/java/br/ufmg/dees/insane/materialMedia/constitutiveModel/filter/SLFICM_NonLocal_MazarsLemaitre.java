@@ -26,188 +26,90 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.statistics.SpatialAverage;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * This class represents a non local isotropic Mazars/Lemaitre constitutive model. 
  * @author Samuel Silva Penna
  * @since 23/04/2015
  */
-public class SLFICM_NonLocal_MazarsLemaitre extends IsotropicConstitutiveModelFilter implements Serializable {
+public class SLFICM_NonLocal_MazarsLemaitre extends SLFICMMazarsLemaitre implements Serializable, NonLocalApproach {
 
 	private static final long serialVersionUID = 1L;
 
-	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
-
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICM_NonLocal_MazarsLemaitre() {
 
 	}
 
-	/** {@inheritDoc} */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
-		m.scale(-1.0);
-		return m;
-	}
-
-	/** {@inheritDoc} */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainTensor = new Tensor((Tensor) cv.get(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR));
-		double eqvs = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
-		Tensor n;
-		if (eqvs > 0) {
-			n = new Tensor(strainTensor.scale(1.0 / eqvs));
-		} else {
-			n = new Tensor(2);
-		}
-		return n;
-	}
-
-	/** {@inheritDoc} */
-	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor h = new Tensor(0);
-		double dwdk = ((Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE));
-		h.setElement(0, 0, dwdk);
-		return h;
+	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		super.updateConstitutivesVariables(e, am, mat, cv, previous);
 	}
 
 	/**
-	 * @param strainTensor strain
-	 * @return eqv strain
+	 * {@inheritDoc}
+	 * @throws Exception
 	 */
-	private double getEquivalentStrain(Tensor strainTensor) {
-		Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
-		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
-		return value;
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		this.updateNonLocalVariables(e, am, mat, cv, previous);
+//
+//		double eqvStrain = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
+//		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA);
+//		double curEQVS = eqvStrain;
+//		if (preMaxStrain <= curEQVS) {
+//			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, curEQVS);
+//		} else {
+//			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, preMaxStrain);
+//		}
+//		this.unLoadLaw(e, am, mat, cv, previous);
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+	@SuppressWarnings("unchecked")
+	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+		ArrayList<Object> values = new ArrayList<Object>();
+		ArrayList<Object> weights = new ArrayList<Object>();
+		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = degenerations.get(i);
+			points.add(i, dg.getRepresentation().getCartesianCoords());
 
-		double eqvs = this.getEquivalentStrain(strainTensor);
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR, strainTensor);
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
-
-		// Computing the historical variable.
-		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA);
-		if (preMaxStrain <= eqvs) {
-			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, eqvs);
-		} else {
-			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, preMaxStrain);
+			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
+			double curSDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
+			double curTDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE);
+			
+			double[] vec = new double[3];
+			vec[0] = eqvStrain;
+			vec[1] = curSDAMAGE;
+			vec[2] = curTDAMAGE;
+			
+			IVector localValues = new IVector(vec);
+			values.add(i, localValues);
+			
+			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+			weights.add(i, w * j);
 		}
-		this.unLoadLaw(e, am, mat, cv, previous);
+		SpatialAverage nlocal = new SpatialAverage();
+		nlocal.setPoints(points);
+		nlocal.setValues(values);
+		nlocal.setWeight(weights);
+		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
+		IVector nonLocalValues = nlocal.getSpatialAverageVector();
+		cv.put(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+		//cv.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE,  nonLocalValues.getElement(1));
+		//cv.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE,  nonLocalValues.getElement(2));
 	}
-
-	/**
-	 * The method computes the unload law.
-	 * @param e strain eigenvalues.
-	 * @param am analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @param previous constitutive variables.
-	 */
-	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE);
-		double prevSDAMAGE = (Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
-
-		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
-		double kcur = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA);
-		double kprev = (Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA);
-
-		double f = curEQVStrain - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION));
-
-		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-			// Elastic behavior
-			curSDAMAGE = 0.0;
-			curTDAMAGE = 0.0;
-		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-			// Loading with damage
-			curSDAMAGE = ((MazarsLemaitreMaterial) mat).getDamage(curEQVStrain);
-			curTDAMAGE = ((MazarsLemaitreMaterial) mat).getInelasticModulus(curEQVStrain);
-		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-			// Unloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-			// Reloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else {
-			// System.out.println("Tilt");
-		}
-
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION, f);
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE, curSDAMAGE);
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE, curTDAMAGE);
-		
-		double[] dv = new double[1];
-		dv[0] = curSDAMAGE;
-		IVector dam = new IVector(dv);
-		cv.put(Degeneration.DAMAGE_VALUES, dam);
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() {
-		return 6;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfVariables() {
-		return 6;
-	}
-
-	/** {@inheritDoc} */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE, new Double(0.0));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR, strp);
-
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, k0);
-
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE, new Double(0.0));
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE, new Double(0.0));
-		Tensor strcv = new Tensor(2);
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR, strcv);
-
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, k0);
-
-		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
-	}
-
-	/** {@inheritDoc} */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN, cv.get(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE, cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE, cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR, cv.get(SLFICM_NonLocal_MazarsLemaitre.STRAIN_TENSOR));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION, cv.get(SLFICM_NonLocal_MazarsLemaitre.LOADING_FUNCTION));
-		previous.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, cv.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA));
-	}
-
 }

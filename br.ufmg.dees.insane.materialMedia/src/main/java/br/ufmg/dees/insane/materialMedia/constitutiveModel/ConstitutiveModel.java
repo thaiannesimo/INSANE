@@ -68,6 +68,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateS
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_DeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_MazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
@@ -456,6 +458,12 @@ public abstract class ConstitutiveModel {
 			SLFICMMazarsLemaitre filter = new SLFICMMazarsLemaitre();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
+		if (constModel.equals("SLFICM_NonLocal_MazarsLemaitre")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_MazarsLemaitre");
+			SLFICM_NonLocal_MazarsLemaitre filter = new SLFICM_NonLocal_MazarsLemaitre();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
 		if (constModel.equals("SLFICM_Micropolar_MazarsLemaitre")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_MazarsLemaitre");
@@ -490,6 +498,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars");
 			SLFICMSIDamageMazars filter = new SLFICMSIDamageMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_NonLocal_SIDamage_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_Mazars");
+			SLFICM_NonLocal_SIDamageMazars filter = new SLFICM_NonLocal_SIDamageMazars();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFOCM_SODamage_DeBorst")) {

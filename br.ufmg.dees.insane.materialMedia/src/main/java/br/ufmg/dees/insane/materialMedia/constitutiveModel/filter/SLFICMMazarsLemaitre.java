@@ -67,7 +67,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		Tensor strainTensor = new Tensor((Tensor) cv.get(SLFICMMazarsLemaitre.STRAIN_TENSOR));
 		double eqvs = (Double) cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN);
 		Tensor n;
-		if (eqvs > 0) {
+		if (eqvs != 0) {
 			n = new Tensor(strainTensor.scale(1.0 / eqvs));
 		} else {
 			n = new Tensor(2);
@@ -93,8 +93,9 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		return value;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 

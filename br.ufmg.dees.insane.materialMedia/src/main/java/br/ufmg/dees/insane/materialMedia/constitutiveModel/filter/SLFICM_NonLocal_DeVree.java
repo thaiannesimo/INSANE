@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
@@ -64,49 +63,54 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-		double eqvStrain = (Double) cv.get(SLFICMDeVree.EQUIVALENT_STRAIN);
-
-		// Computing the historical variable.
-		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_DeVree.KAPPA);
-		double curEQVS = eqvStrain;
-		if (preMaxStrain <= curEQVS) {
-			cv.put(SLFICM_NonLocal_DeVree.KAPPA, curEQVS);
-		} else {
-			cv.put(SLFICM_NonLocal_DeVree.KAPPA, preMaxStrain);
-		}
-
-		this.unLoadLaw(e, am, mat, cv, previous);
+//		double eqvStrain = (Double) cv.get(SLFICMDeVree.EQUIVALENT_STRAIN);
+//		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_DeVree.KAPPA);
+//		double curEQVS = eqvStrain;
+//		if (preMaxStrain <= curEQVS) {
+//			cv.put(SLFICM_NonLocal_DeVree.KAPPA, curEQVS);
+//		} else {
+//			cv.put(SLFICM_NonLocal_DeVree.KAPPA, preMaxStrain);
+//		}
+//
+//		this.unLoadLaw(e, am, mat, cv, previous);
 	}
 
 	@SuppressWarnings("unchecked")
 	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> eqvs = new ArrayList<Object>();
+		ArrayList<Object> values = new ArrayList<Object>();
 		ArrayList<Object> weights = new ArrayList<Object>();
 		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
 		for (int i = 0; i < degenerations.size(); i++) {
 			Degeneration dg = degenerations.get(i);
 			points.add(i, dg.getRepresentation().getCartesianCoords());
 
-			Tensor strainTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables(SLFICMDeVree.STRAIN_TENSOR);
-
-			double[] vec = new double[1];
-			vec[0] = this.getEquivalentStrain(strainTensor,am,mat);
-			IVector nlv = new IVector(vec);
-			eqvs.add(i, nlv);
-
+			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICMDeVree.EQUIVALENT_STRAIN);
+			double curSDAMAGE  = (Double)cv.get(SLFICMDeVree.SDAMAGE);
+			double curTDAMAGE  = (Double)cv.get(SLFICMDeVree.TDAMAGE);
+			
+			double[] vec = new double[3];
+			vec[0] = eqvStrain;
+			vec[1] = curSDAMAGE;
+			vec[2] = curTDAMAGE;
+			
+			IVector localValues = new IVector(vec);
+			values.add(i, localValues);
+			
 			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
 			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
 			weights.add(i, w * j);
 		}
 		SpatialAverage nlocal = new SpatialAverage();
 		nlocal.setPoints(points);
-		nlocal.setValues(eqvs);
+		nlocal.setValues(values);
 		nlocal.setWeight(weights);
 		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
 		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-		IVector enl = nlocal.getSpatialAverageVector();
-		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, enl.getElement(0));
+		IVector nonLocalValues = nlocal.getSpatialAverageVector();
+		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+		cv.put(SLFICMDeVree.SDAMAGE,  nonLocalValues.getElement(1));
+		cv.put(SLFICMDeVree.TDAMAGE,  nonLocalValues.getElement(2));
 	}
 	
 	

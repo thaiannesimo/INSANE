@@ -26,21 +26,16 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
-import br.ufmg.dees.insane.util.statistics.SpatialAverage;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent
@@ -53,11 +48,13 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
-public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter implements NonLocalApproach, Serializable {
+public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
+	
+	public static final String STRAINS = "STRAINS";
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
@@ -136,42 +133,9 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		return aux;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		if (cv.containsKey(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE)) {
-			this.nonLocalModel(el, am, mat, cv, previous);
-		} else {
-			this.localModel(el, am, mat, cv, previous);
-		}
-	}
-
-	/** {@inheritDoc} */
-	public void nonLocalModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		computeNonLocalVariables(e, am, mat, cv, previous);
-		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
-
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
-
-		Tensor strainEigenvalues = new Tensor(2);
-		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
-		IMatrix values = r3.getD();
-		strainEigenvalues.setTensor(values);
-		cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
-
-		// Computing the historical variable.
-		double preMaxStrain = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
-		if (preMaxStrain <= eqvs) {
-			cv.put(SLFICMSIDamageMazars.KAPPA, eqvs);
-		} else {
-			cv.put(SLFICMSIDamageMazars.KAPPA, preMaxStrain);
-		}
-		this.unLoadLaw(e, am, mat, cv, previous);
-	}
-
-	/** {@inheritDoc} */
-	public void localModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
@@ -209,7 +173,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		double curTDAMAGE = (Double) cv.get(SLFICMSIDamageMazars.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSIDamageMazars.SDAMAGE);
 
-		double k0 = mat.getMaterialValues(Damageable.KAPPA_0);
+		double k0 =  mat.getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMSIDamageMazars.KAPPA);
 		double kprev = (Double) previous.get(SLFICMSIDamageMazars.KAPPA);
 
@@ -268,7 +232,7 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, evP);
 
 		previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, new Double(0.0));
-		double k0 =  mat.getMaterialValues(Damageable.KAPPA_0);
+		double k0 =  mat.getDamageLaw().getKappa0();
 		previous.put(SLFICMSIDamageMazars.KAPPA, k0);
 
 		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
@@ -296,156 +260,6 @@ public class SLFICMSIDamageMazars extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, cv.get(SLFICMSIDamageMazars.STRAIN_EIGENVALUES));
 		previous.put(SLFICMSIDamageMazars.LOADING_FUNCTION, cv.get(SLFICMSIDamageMazars.LOADING_FUNCTION));
 		previous.put(SLFICMSIDamageMazars.KAPPA, cv.get(SLFICMSIDamageMazars.KAPPA));
-	}
-
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#updateNonLocalVariables()
-	 */
-	public void updateNonLocalVariables() {
-
-	}
-
-	/**
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return vector
-	 */
-	@SuppressWarnings("unchecked")
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
-
-			IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE);
-			IMatrix aux = am.getActiveInternalVariablesTensor(v);
-			aux.trim(2, 2);
-			IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(aux);
-			Tensor temp = new Tensor(2);
-			temp.setTensor(r3.getD());
-
-			double eqvs = this.getEquivalentStrain(temp);
-			double[] vect = new double[1];
-			vect[0] = eqvs;
-			IVector nlv = new IVector(vect);
-
-			values.add(i, nlv);
-
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
-		nlocal.setDistributionFunction(alpha);
-		IVector enl = nlocal.getSpatialAverageVector();
-
-		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, enl.getElement(0));
-
-		// Tensor strainTensor = new Tensor(2);
-		// strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		// cv.put(SLFICMSIDamageDeBorstFilter.STRAIN_TENSOR, strainTensor);
-		//
-		// IMatrix aux = new IMatrix(strainTensor.getTensor());
-		// aux.trim(2, 2);
-		// IEigenvalueDecomposition r4 = new IEigenvalueDecomposition(aux);
-		// Tensor strainEigenvalues = new Tensor(2);
-		// strainEigenvalues.setTensor(r4.getD());
-		//
-		// cv.put(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-
-		return enl;
-	}
-
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#computeNonLocalVariables(br.ufmg.dees.insane.util.linearAlgebra.IVector,
-	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
-	 *      br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap,
-	 *      java.util.HashMap)
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return vector
-	 */
-	@SuppressWarnings("unchecked")
-	public IVector computeNonLocalVariables2(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
-			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
-			values.add(i, nlv);
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
-		nlocal.setDistributionFunction(alpha);
-		IVector enl = nlocal.getSpatialAverageVector();
-
-		IMatrix aux = am.getActiveInternalVariablesTensor(e);
-		aux.trim(2, 2);
-
-		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-		IMatrix eigenvalues = ievd.getD();
-
-		Tensor strainEigenvalues = new Tensor(2);
-		strainEigenvalues.setTensor(eigenvalues);
-		cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
-		IMatrix ev = new IMatrix(ievd.getV());
-		ev.transpose();
-
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
-
-		IMatrix aux2 = am.getActiveInternalVariablesTensor(enl);
-		aux2.trim(2, 2);
-		IEigenvalueDecomposition aux3 = new IEigenvalueDecomposition(aux2);
-		IMatrix aux4 = aux3.getD();
-		Tensor aux5 = new Tensor(2);
-		aux5.setTensor(aux4);
-		double eqvStrain = 0.0;
-		eqvStrain = this.getEquivalentStrain(aux5);
-		double[] vec = new double[1];
-		vec[0] = eqvStrain;
-		IVector res = new IVector(vec);
-
-		cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, res.getElement(0));
-
-		return enl;
-	}
-
-	public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		// TODO Auto-generated method stub
-		
 	}
 
 }
