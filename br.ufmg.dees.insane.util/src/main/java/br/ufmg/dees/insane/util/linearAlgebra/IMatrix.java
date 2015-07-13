@@ -1946,4 +1946,20 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		return mSel; 
     }
+	/**
+	 * Sets this IMatrix to the principal Diagonal.
+	 */
+	public final void setPrincipalDiagonal() {
+		for (int i = 0; i < this.numRow; i++) {
+			for (int j = 0; j < this.numCol; j++) {
+				if (i == j) {
+					this.matrix[i][j] = getElement(i, j);
+
+				} else {
+					this.matrix[i][j] = 0.0;
+				}
+			}
+
+		}
+	}
 }
