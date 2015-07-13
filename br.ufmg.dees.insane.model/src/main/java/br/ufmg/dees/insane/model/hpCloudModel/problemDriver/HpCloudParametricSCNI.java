@@ -911,6 +911,18 @@ public class HpCloudParametricSCNI extends HpCloudParametric {
 //			b.setElement(1, 2 * nNode + 1, by2.getElement(nNode));
 //			b.setElement(2, 2 * nNode, by2.getElement(nNode));
 //		}
+		//Teste de consistência (restrições de integração)
+		IVector mTeste = new IVector(b.getNumRow());
+		Double valor = 0.0;
+	    for (int j = 0; j < b.getNumRow(); j++) {
+	    	for (int j2 = 0; j2 < b.getNumCol(); j2++) {
+				valor = valor + b.getElement(j, j2);
+			}
+			mTeste.setElement(j, valor);
+			valor = 0.0;
+		}
+		//Teste
+	    System.out.println("Integration Constraints: " + mTeste);
 		return (b.scale2(1.0 / area));
 	}
 
