@@ -93,7 +93,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 	 * @param mat mat
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+	protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
 		Tensor delta = elasticTensor.ijklDOTkl(strainTensor);
@@ -102,8 +102,9 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		return value;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMLemaitreChaboche.STRAIN_TENSOR, strainTensor);

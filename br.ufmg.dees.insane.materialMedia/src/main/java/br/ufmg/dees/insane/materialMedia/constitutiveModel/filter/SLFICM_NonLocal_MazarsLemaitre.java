@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
@@ -54,7 +55,13 @@ public class SLFICM_NonLocal_MazarsLemaitre extends SLFICMMazarsLemaitre impleme
 	}
 
 	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		super.updateConstitutivesVariables(e, am, mat, cv, previous);
+	//	super.updateConstitutivesVariables(e, am, mat, cv, previous);
+		
+		Tensor strainTensor = new Tensor(2);
+		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+
+		double eqvs = this.getEquivalentStrain(strainTensor);
+		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 	}
 
 	/**
@@ -63,16 +70,15 @@ public class SLFICM_NonLocal_MazarsLemaitre extends SLFICMMazarsLemaitre impleme
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.updateNonLocalVariables(e, am, mat, cv, previous);
-//
-//		double eqvStrain = (Double) cv.get(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
-//		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_MazarsLemaitre.KAPPA);
-//		double curEQVS = eqvStrain;
-//		if (preMaxStrain <= curEQVS) {
-//			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, curEQVS);
-//		} else {
-//			cv.put(SLFICM_NonLocal_MazarsLemaitre.KAPPA, preMaxStrain);
-//		}
-//		this.unLoadLaw(e, am, mat, cv, previous);
+		double eqvStrain = (Double) cv.get(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN);
+		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_SIDamageMazars.KAPPA);
+		double curEQVS = eqvStrain;
+		if (preMaxStrain <= curEQVS) {
+			cv.put(SLFICM_NonLocal_SIDamageMazars.KAPPA, curEQVS);
+		} else {
+			cv.put(SLFICM_NonLocal_SIDamageMazars.KAPPA, preMaxStrain);
+		}
+		this.unLoadLaw(e, am, mat, cv, previous);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -86,13 +92,13 @@ public class SLFICM_NonLocal_MazarsLemaitre extends SLFICMMazarsLemaitre impleme
 			points.add(i, dg.getRepresentation().getCartesianCoords());
 
 			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICM_NonLocal_MazarsLemaitre.EQUIVALENT_STRAIN);
-			double curSDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
-			double curTDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE);
+			//double curSDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.SDAMAGE);
+			//double curTDAMAGE  = (Double)cv.get(SLFICM_NonLocal_MazarsLemaitre.TDAMAGE);
 			
-			double[] vec = new double[3];
+			double[] vec = new double[1];
 			vec[0] = eqvStrain;
-			vec[1] = curSDAMAGE;
-			vec[2] = curTDAMAGE;
+			//vec[1] = curSDAMAGE;
+			//vec[2] = curTDAMAGE;
 			
 			IVector localValues = new IVector(vec);
 			values.add(i, localValues);

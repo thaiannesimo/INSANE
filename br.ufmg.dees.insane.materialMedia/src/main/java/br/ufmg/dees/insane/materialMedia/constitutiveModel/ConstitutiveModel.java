@@ -68,8 +68,11 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateS
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_DeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_Ju;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_LemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_MazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
@@ -452,6 +455,12 @@ public abstract class ConstitutiveModel {
 			SLFICMLemaitreChaboche filter = new SLFICMLemaitreChaboche();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
+		if (constModel.equals("SLFICM_NonLocal_SIDamage_LemaitreChaboche")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_LemaitreChaboche");
+			SLFICM_NonLocal_LemaitreChaboche filter = new SLFICM_NonLocal_LemaitreChaboche();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
 		if (constModel.equals("SLFICM_MazarsLemaitre")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsLemaitre");
@@ -476,6 +485,12 @@ public abstract class ConstitutiveModel {
 			SLFICMSimoJu filter = new SLFICMSimoJu();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
+		if (constModel.equals("SLFICM_NonLocal_SimoJu")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SimoJu");
+			SLFICM_NonLocal_SimoJu filter = new SLFICM_NonLocal_SimoJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
 		if (constModel.equals("SLFEPCM_Lemaitre")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Lemaitre");
@@ -492,6 +507,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Ju");
 			SLFICMJu filter = new SLFICMJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_NonLocal_Ju")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Ju");
+			SLFICM_NonLocal_Ju filter = new SLFICM_NonLocal_Ju();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFICM_SIDamage_Mazars")) {

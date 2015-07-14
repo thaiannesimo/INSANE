@@ -44,7 +44,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 	private static final long serialVersionUID = 1L;
 
-	public static final String SCALAR_VALUE = "SCALAR_VALUE";
+	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
@@ -67,7 +67,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMSimoJu.STRAIN_TENSOR)));
 		Tensor stressTensor = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
-		double eqvs = (Double) cv.get(SLFICMSimoJu.SCALAR_VALUE);
+		double eqvs = (Double) cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
 			n = new Tensor(stressTensor);
@@ -92,7 +92,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	 * @param mat mat
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+	protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor1 = new Tensor(strainTensor);
 		Tensor strainTensor2 = new Tensor(strainTensor);
@@ -102,14 +102,15 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		return value;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMSimoJu.STRAIN_TENSOR, strainTensor);
 
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-		cv.put(SLFICMSimoJu.SCALAR_VALUE, eqvs);
+		cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, eqvs);
 
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMSimoJu.KAPPA);
@@ -132,7 +133,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFICMSimoJu.SCALAR_VALUE);
+		double curEQVStrain = (Double) cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN);
 		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSimoJu.SDAMAGE);
@@ -204,7 +205,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(SLFICMSimoJu.SCALAR_VALUE, new Double(0.0));
+		previous.put(SLFICMSimoJu.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMSimoJu.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMSimoJu.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2);
@@ -214,7 +215,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFICMSimoJu.KAPPA, k0);
 
-		cv.put(SLFICMSimoJu.SCALAR_VALUE, new Double(0.0));
+		cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFICMSimoJu.SDAMAGE, new Double(0.0));
 		cv.put(SLFICMSimoJu.TDAMAGE, new Double(0.0));
 		Tensor strcv = new Tensor(2);
@@ -231,7 +232,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFICMSimoJu.SCALAR_VALUE, cv.get(SLFICMSimoJu.SCALAR_VALUE));
+		previous.put(SLFICMSimoJu.EQUIVALENT_STRAIN, cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN));
 		previous.put(SLFICMSimoJu.SDAMAGE, cv.get(SLFICMSimoJu.SDAMAGE));
 		previous.put(SLFICMSimoJu.TDAMAGE, cv.get(SLFICMSimoJu.TDAMAGE));
 		previous.put(SLFICMSimoJu.STRAIN_TENSOR, cv.get(SLFICMSimoJu.STRAIN_TENSOR));

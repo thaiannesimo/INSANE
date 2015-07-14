@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a isotropic Simo/Ju constitutive model. '
+ * This class represents a isotropic damage Ju constitutive model. 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
@@ -44,7 +44,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 	private static final long serialVersionUID = 1L;
 
-	public static final String SCALAR_VALUE = "SCALAR_VALUE";
+	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
@@ -85,7 +85,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	 * @param mat mat
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+	protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor1 = new Tensor(strainTensor);
 		Tensor strainTensor2 = new Tensor(strainTensor);
@@ -95,14 +95,15 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		return value;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMJu.STRAIN_TENSOR, strainTensor);
-		cv.put(SLFICMJu.SCALAR_VALUE, eqvs);
+		cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
 
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
@@ -125,7 +126,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFICMJu.SCALAR_VALUE);
+		double curEQVStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
 		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMJu.SDAMAGE);
@@ -181,7 +182,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(SLFICMJu.SCALAR_VALUE, new Double(0.0));
+		previous.put(SLFICMJu.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMJu.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMJu.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2);
@@ -191,7 +192,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 		double k0 = ((JuMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFICMJu.KAPPA, k0);
 
-		cv.put(SLFICMJu.SCALAR_VALUE, new Double(0.0));
+		cv.put(SLFICMJu.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFICMJu.SDAMAGE, new Double(0.0));
 		cv.put(SLFICMJu.TDAMAGE, new Double(0.0));
 		Tensor strcv = new Tensor(2);
@@ -207,7 +208,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFICMJu.SCALAR_VALUE, cv.get(SLFICMJu.SCALAR_VALUE));
+		previous.put(SLFICMJu.EQUIVALENT_STRAIN, cv.get(SLFICMJu.EQUIVALENT_STRAIN));
 		previous.put(SLFICMJu.SDAMAGE, cv.get(SLFICMJu.SDAMAGE));
 		previous.put(SLFICMJu.TDAMAGE, cv.get(SLFICMJu.TDAMAGE));
 		previous.put(SLFICMJu.STRAIN_TENSOR, cv.get(SLFICMJu.STRAIN_TENSOR));

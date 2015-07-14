@@ -87,7 +87,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 * @param strainTensor strain
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor) {
+	protected double getEquivalentStrain(Tensor strainTensor) {
 		Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
