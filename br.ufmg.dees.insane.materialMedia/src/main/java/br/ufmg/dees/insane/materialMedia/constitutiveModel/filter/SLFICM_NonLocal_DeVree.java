@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
@@ -54,7 +55,13 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
 	}
 
 	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		super.updateConstitutivesVariables(e, am, mat, cv, previous);
+//		super.updateConstitutivesVariables(e, am, mat, cv, previous);
+		Tensor strainTensor = new Tensor(2);
+		strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
+		cv.put(SLFICMDeVree.STRAIN_TENSOR, strainTensor);
+
+		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
+		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, eqvs);
 	}
 	
 	
@@ -63,16 +70,16 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-//		double eqvStrain = (Double) cv.get(SLFICMDeVree.EQUIVALENT_STRAIN);
-//		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_DeVree.KAPPA);
-//		double curEQVS = eqvStrain;
-//		if (preMaxStrain <= curEQVS) {
-//			cv.put(SLFICM_NonLocal_DeVree.KAPPA, curEQVS);
-//		} else {
-//			cv.put(SLFICM_NonLocal_DeVree.KAPPA, preMaxStrain);
-//		}
-//
-//		this.unLoadLaw(e, am, mat, cv, previous);
+		double eqvStrain = (Double) cv.get(SLFICMDeVree.EQUIVALENT_STRAIN);
+		double preMaxStrain = (Double) previous.get(SLFICM_NonLocal_DeVree.KAPPA);
+		double curEQVS = eqvStrain;
+		if (preMaxStrain <= curEQVS) {
+			cv.put(SLFICM_NonLocal_DeVree.KAPPA, curEQVS);
+		} else {
+			cv.put(SLFICM_NonLocal_DeVree.KAPPA, preMaxStrain);
+		}
+
+		this.unLoadLaw(e, am, mat, cv, previous);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -86,13 +93,13 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
 			points.add(i, dg.getRepresentation().getCartesianCoords());
 
 			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICMDeVree.EQUIVALENT_STRAIN);
-			double curSDAMAGE  = (Double)cv.get(SLFICMDeVree.SDAMAGE);
-			double curTDAMAGE  = (Double)cv.get(SLFICMDeVree.TDAMAGE);
+			//double curSDAMAGE  = (Double)cv.get(SLFICMDeVree.SDAMAGE);
+			//double curTDAMAGE  = (Double)cv.get(SLFICMDeVree.TDAMAGE);
 			
-			double[] vec = new double[3];
+			double[] vec = new double[1];
 			vec[0] = eqvStrain;
-			vec[1] = curSDAMAGE;
-			vec[2] = curTDAMAGE;
+			//vec[1] = curSDAMAGE;
+			//vec[2] = curTDAMAGE;
 			
 			IVector localValues = new IVector(vec);
 			values.add(i, localValues);
@@ -109,8 +116,8 @@ public class SLFICM_NonLocal_DeVree extends SLFICMDeVree implements Serializable
 		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
 		IVector nonLocalValues = nlocal.getSpatialAverageVector();
 		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-		cv.put(SLFICMDeVree.SDAMAGE,  nonLocalValues.getElement(1));
-		cv.put(SLFICMDeVree.TDAMAGE,  nonLocalValues.getElement(2));
+		//cv.put(SLFICMDeVree.SDAMAGE,  nonLocalValues.getElement(1));
+//		cv.put(SLFICMDeVree.TDAMAGE,  nonLocalValues.getElement(2));
 	}
 	
 	

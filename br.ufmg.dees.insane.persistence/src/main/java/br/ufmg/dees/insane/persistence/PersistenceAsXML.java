@@ -1664,7 +1664,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							alpha.setConstant(Integer.parseInt(text));
+							alpha.setConstant(Double.parseDouble(text));
 						}
 						nonlocalModel.setDistributionFunction(alpha);
 					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearDistribution")) {

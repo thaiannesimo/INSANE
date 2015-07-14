@@ -33,8 +33,11 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
@@ -42,7 +45,7 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
  * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent
  * strain.
  * 
- * See article: A unified framework for concrete damage and fractuire models including size effects
+ * See article: A unified framework for concrete damage and fracture models including size effects
  * by Rene de Borst and Miguek A. Gutierrez, in International Journal of Fracture, vol 95, pp
  * 261-277, 1999.
  * 
@@ -59,7 +62,19 @@ public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars impleme
 	}
 
 	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		super.updateConstitutivesVariables(e, am, mat, cv, previous);
+		//super.updateConstitutivesVariables(e, am, mat, cv, previous);
+			Tensor strainTensor = new Tensor(2);
+			strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+			//cv.put(SLFICMSIDamageMazars.STRAIN_TENSOR, strainTensor);
+
+			Tensor strainEigenvalues = new Tensor(2);
+			IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+			IMatrix values = r3.getD();
+			strainEigenvalues.setTensor(values);
+			//cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+
+			double eqvs = this.getEquivalentStrain(strainEigenvalues);
+			cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, eqvs);
 	}
 
 	/**
@@ -91,13 +106,13 @@ public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars impleme
 			points.add(i, dg.getRepresentation().getCartesianCoords());
 
 			double eqvStrain = (Double)dg.getRepresentation().getConstitutiveVariables(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN);
-			double curSDAMAGE  = (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.SDAMAGE);
-			double curTDAMAGE  = (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.TDAMAGE);
+			//double curSDAMAGE  = (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.SDAMAGE);
+			//double curTDAMAGE  = (Double)cv.get(SLFICM_NonLocal_SIDamageMazars.TDAMAGE);
 			
-			double[] vec = new double[3];
+			double[] vec = new double[1];
 			vec[0] = eqvStrain;
-			vec[1] = curSDAMAGE;
-			vec[2] = curTDAMAGE;
+//			vec[0] = curSDAMAGE;
+//			vec[1] = curTDAMAGE;
 			
 			IVector localValues = new IVector(vec);
 			values.add(i, localValues);
@@ -114,8 +129,8 @@ public class SLFICM_NonLocal_SIDamageMazars extends SLFICMSIDamageMazars impleme
 		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
 		IVector nonLocalValues = nlocal.getSpatialAverageVector();
 		cv.put(SLFICM_NonLocal_SIDamageMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-		//cv.put(SLFICM_NonLocal_SIDamageMazars.SDAMAGE,  nonLocalValues.getElement(1));
-		//cv.put(SLFICM_NonLocal_SIDamageMazars.TDAMAGE,  nonLocalValues.getElement(2));
+//		cv.put(SLFICM_NonLocal_SIDamageMazars.SDAMAGE,  nonLocalValues.getElement(0));
+//		cv.put(SLFICM_NonLocal_SIDamageMazars.TDAMAGE,  nonLocalValues.getElement(1));
 	}
 	
 
