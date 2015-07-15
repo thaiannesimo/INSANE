@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -34,12 +33,9 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
-import br.ufmg.dees.insane.util.statistics.SpatialAverage;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * This class represents a isotropic Mazars/Lemaitre constitutive model. '
@@ -117,7 +113,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param strainTensor strain.
 	 * @return eqv strain.
 	 */
-	private double getEquivalentStrain(Tensor strainTensor) {
+	protected double getEquivalentStrain(Tensor strainTensor) {
 		double es = 0.0;
 		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
 			double aux = strainTensor.getTensor().getElement(i, i);
@@ -136,7 +132,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param strainEigenvalues strain.
 	 * @return tensor.
 	 */
-	private Tensor getPositiveStrainsEigenvalues(Tensor strainEigenvalues) {
+	protected Tensor getPositiveStrainsEigenvalues(Tensor strainEigenvalues) {
 		Tensor aux = new Tensor(strainEigenvalues);
 		for (int i = 0; i < aux.getTensor().getNumRow(); i++) {
 			for (int j = 0; j < aux.getTensor().getNumCol(); j++) {
@@ -154,7 +150,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param sign 1 or -1.
 	 * @return tensor
 	 */
-	private Tensor getDecomposedStress(Tensor stress, int sign) {
+	protected Tensor getDecomposedStress(Tensor stress, int sign) {
 		Tensor decomposed = new Tensor(2);
 		IMatrix aux = stress.getTensor();
 		for (int i = 0; i < aux.getNumRow(); i++) {
@@ -185,7 +181,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param cv cv
 	 * @return weight
 	 */
-	private double getAlphaTension(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+	protected double getAlphaTension(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
 		double alphaT = 0.0;
 		IVector h = this.getActivationVector(tStrains, cStrains);
 		double eqvs = (Double) cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
@@ -204,7 +200,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param cv cv
 	 * @return alpha
 	 */	
-	private double getAlphaTensioTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+	protected double getAlphaTensioTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
 		double alphaT = 0.0;
 		IVector h = this.getActivationVector(tStrains, cStrains);
 		double eqvs = (Double) cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
@@ -267,7 +263,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param cStrains copmpression strains
 	 * @return vector.
 	 */
-	private IVector getActivationVector(Tensor tStrains, Tensor cStrains) {
+	protected IVector getActivationVector(Tensor tStrains, Tensor cStrains) {
 		IVector h = new IVector(3);
 		for (int i = 0; i < 3; i++) {
 			double e = tStrains.getElement(i, i) + cStrains.getElement(i, i);
@@ -280,15 +276,9 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		return h;
 	}
 
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector e;
-		if (cv.containsKey(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE)) {
-			e = computeNonLocalVariables(el, am, mat, cv, previous);
-		} else {
-			e = el;
-		}
-			
+	/** {@inheritDoc} 
+	 * @throws Exception */
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
 		strainTensor.setTensor(acv);
@@ -494,39 +484,39 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMMazars.KAPPA, cv.get(SLFICMMazars.KAPPA));
 	}
 
-	/**
-	 * @param e vector.
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return vector
-	 */
-	@SuppressWarnings("unchecked")
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
-			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
-			values.add(i, nlv);
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
-		nlocal.setDistributionFunction(alpha);
-		IVector enl = nlocal.getSpatialAverageVector();
-
-		return enl;
-	}
+//	/**
+//	 * @param e vector.
+//	 * @param am am
+//	 * @param mat mat
+//	 * @param cv cv
+//	 * @param previous pr
+//	 * @return vector
+//	 */
+//	@SuppressWarnings("unchecked")
+//	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+//		ArrayList<Object> values = new ArrayList<Object>();
+//		ArrayList<Object> weights = new ArrayList<Object>();
+//		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
+//		for (int i = 0; i < degenerations.size(); i++) {
+//			Degeneration dg = degenerations.get(i);
+//			points.add(i, dg.getRepresentation().getCartesianCoords());
+//			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
+//			values.add(i, nlv);
+//			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+//			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+//			weights.add(i, w * j);
+//		}
+//		SpatialAverage nlocal = new SpatialAverage();
+//		nlocal.setPoints(points);
+//		nlocal.setValues(values);
+//		nlocal.setWeight(weights);
+//		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
+//		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
+//		nlocal.setDistributionFunction(alpha);
+//		IVector enl = nlocal.getSpatialAverageVector();
+//
+//		return enl;
+//	}
 
 }

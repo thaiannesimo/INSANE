@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_DeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_Ju;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_LemaitreChaboche;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_Mazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_MazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SimoJu;
@@ -429,6 +430,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
 			SLFICMMazars filter = new SLFICMMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_NonLocal_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Mazars");
+			SLFICM_NonLocal_Mazars filter = new SLFICM_NonLocal_Mazars();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFICM_SIDamage_DeVree")) {

@@ -56,7 +56,6 @@ public class SLFICM_NonLocal_Ju extends SLFICMJu implements NonLocalApproach, Se
 	public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
 	}
