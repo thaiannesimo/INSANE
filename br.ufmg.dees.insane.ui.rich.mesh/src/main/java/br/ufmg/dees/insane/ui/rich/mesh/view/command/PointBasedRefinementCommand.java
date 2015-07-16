@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.RefineMeshDialog;
 
@@ -57,16 +58,16 @@ public class PointBasedRefinementCommand implements Command {
 	 * (non-Javadoc)	 * 
 	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
 	 */
-	public void execute() {
-		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
-		dlg.setVisible(true);
-//		IPoint3d p = controller.getSelectedVerticesList().get(0).getCoords();
-//		PBRefinementMeshConstructor pbrmc = new PBRefinementMeshConstructor(controller, controller.getModel(), p, 5.0, 0.1, false, 13);
-//		pbrmc.generateMesh();
-//		controller.setModel(pbrmc.getNewDataStructure());
-		da.recompose();		
-		da.display();
-		//dlg.setVisible(true);
+	public void execute() {	
+		
+		HEDSPersistence p = new HEDSPersistence(controller.getModel(), "/home/users/insane/gabriel/TESTE");
+		p.fillFile();
+		
+//		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
+//		dlg.setVisible(true);
+//
+//		da.recompose();		
+//		da.display();
 
 	}
 

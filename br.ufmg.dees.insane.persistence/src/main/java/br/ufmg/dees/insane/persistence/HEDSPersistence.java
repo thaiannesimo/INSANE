@@ -69,15 +69,18 @@ public class HEDSPersistence implements Serializable {
 	/** creating a namespace. */
 	private static OMNamespace omNs;
 
+	/** Creating root element "Model". */
+	private static OMElement elmModel;
+
 	/** Creating root element "Insane". */
 	private static OMElement root;
 
 	/** The OMElement (root xml element=insane) which will be serialized. */
 	private static OMElement docOutput;
 
-	
+
 	public HEDSPersistence() {
-		
+
 	}
 
 	public HEDSPersistence(HalfEdgeDataStructure dataStructure, String fileName) {
@@ -86,7 +89,7 @@ public class HEDSPersistence implements Serializable {
 		this.fileName = fileName;
 	}
 
-	
+
 	/**
 	 * @return The dataStructure of this application.
 	 */
@@ -114,30 +117,39 @@ public class HEDSPersistence implements Serializable {
 	public void setFileName(String fileName) {
 		this.fileName = fileName;
 	}	
-	
-	
+
+
 	/**
 	 * Initialize this persistence.
 	 */
 	private void init() {
+
 		// creating the axiom factory
 		fac = OMAbstractFactory.getOMFactory();
+
 		// creating a namespace
 		omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "");
-		// omNs.
+
 		// Creating root element "Insane"
 		root = fac.createOMElement("Insane", "http://www.dees.ufmg.br", null);
 		root.declareNamespace(omNs);
 		root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
 		root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
+
+		//Creating root element "Model"
+		elmModel = fac.createOMElement("Model", "http://www.dees.ufmg.br", null);
+		elmModel.addAttribute("class", "Discretized Cross Section", null);
+		root.addChild(elmModel);
+		docOutput = root;
+
 	}
-	
+
 
 	/**
 	 * This method fills a xml file with cross section data.
 	 * @param heds The data structure.
 	 */
-	private void fillDegenerationFileFromHEDS(HalfEdgeDataStructure heds) {
+	private void fillFileFromHEDS(HalfEdgeDataStructure heds) {
 
 		// Creating format
 		DecimalFormat fmt = new DecimalFormat();
@@ -145,25 +157,31 @@ public class HEDSPersistence implements Serializable {
 		fsym.setDecimalSeparator('.');
 		fmt.setDecimalFormatSymbols(fsym);
 
+		OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+
 		for (int i = 0; i < heds.getFacesList().size(); i++) {
 
 			IPoint3d baricenter = (IPoint3d) heds.getFacesList().get(i).getValue("baricenter");
 			double area = (Double) heds.getFacesList().get(i).getValue("area");
-
-			OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+			
+			int label = i + 1;
 
 			// Creating elements "DegenerationPoint"
 			OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", "http://www.dees.ufmg.br", null);
 			elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(baricenter.getX()))) + " " + (String.valueOf(fmt.format(baricenter.getY()))), null);
-			elmDegenerationPoint.addAttribute("label", "" + i, null);
+			elmDegenerationPoint.addAttribute("label", "" + label, null);
 			elmDegeneration.addChild(elmDegenerationPoint);
 
 			// Creating elements "Area"
 			OMElement elmPointArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
 			elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(area)) + " " + 1));
-			elmDegenerationPoint.addChild(elmPointArea);	
+			elmDegenerationPoint.addChild(elmPointArea);
 
 		}
+
+		elmModel.addChild(elmDegeneration);
+
+		docOutput = root;
 
 	}
 
@@ -212,19 +230,19 @@ public class HEDSPersistence implements Serializable {
 
 
 	/**
-	 * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
+	 * This method creates the file.
 	 */
 	public void fillFile() {
 
 		init();
-		
+
 		File newdirPath = new File(fileName);
 
-		fillDegenerationFileFromHEDS(dataStructure);
+		fillFileFromHEDS(dataStructure);
 
-		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + "-DEG" + ".xml");			
+		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + "-DEG" + ".xml");
 
 	}	
-	
+
 }
 
