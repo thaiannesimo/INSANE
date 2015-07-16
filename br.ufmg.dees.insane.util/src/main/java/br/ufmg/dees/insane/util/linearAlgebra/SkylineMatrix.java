@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearAlgebra;
 
 import java.io.Serializable;
+import java.util.Map;
 
 /**
  * Stores the upper part of a symmetric matrix stored as a skyline profile using a vector with 'nwk' elements.  
@@ -40,7 +41,7 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
 	// The IVector storing the skyline matrix.
 	private IVector skyline;
 	
-	// The IVector containing the column heights of the skyline matrix.
+	// The int[] vector containing the column heights of the skyline matrix.(maxa)
 	private int[] height;
 
 	// The total number of entries of the skyline matrix used to 
@@ -56,9 +57,16 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
 	public SkylineMatrix(SkylineMatrix s) {
 		this.numberOfColumns = s.getNumCol();
 		this.numberOfRows = s.getNumRow();
+		this.setNumCol(this.numberOfColumns);
+		this.setNumRow(this.numberOfRows);
 		setNwk(s.getNwk());
-		setSkyline(s.getSkyline());
-		setHeight(s.getHeight());
+		
+		int[] ch = new int[s.getHeight().length];
+		for (int i = 0; i < ch.length; i++) {
+			ch[i] = s.getHeight()[i];
+		}
+		setHeight(ch);
+		setSkyline(new IVector(s.getSkyline()));
 	}
 	
 	/**
@@ -364,5 +372,29 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
 			} /* if */
 		}
 		return new IVector(v);
+	}
+
+	@Override
+	public void dump(String msg) {
+		Map<String, String> envMap = System.getenv();
+		boolean dump = false;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the skyline matrix A%s ***\n", msg);
+			int i;
+			double aij;
+
+			for (int j = 0; j < this.numberOfColumns; j++) {
+				System.out.printf("*** column %d\n", j);
+				i = j;
+				for (int k = this.height[j]; k < this.height[j + 1]; k++) {
+					aij = this.skyline.getElement(k);
+					System.out.printf("%2d %2d %31.24E\n", i, j, aij);
+					i--;
+				}
+			}
+		}
 	}
 }

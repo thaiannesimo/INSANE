@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearAlgebra;
 
 import java.io.Serializable;
+import java.util.Map;
 
 /**
  * A double precision general matrix.  Numbering begins with zero.
@@ -51,11 +52,11 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 		flameVector = new double[nRow * nCol];
 	}
 	
-	public  FlameMatrix(int [] Ai, int[] Ap, double[] Ax) {
+	public  FlameMatrix(int[] Ai, int[] Ap, double[] Ax) {
 		int n = Ap.length - 1;
 		setNumCol(n);
 		setNumRow(n);
-		flameVector = new double[n*n];
+		flameVector = new double[n * n];
 		int i;
 		double x;
 		for (int j = 0; j < n; j++) {
@@ -142,10 +143,10 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 	 * @param b The b IVector in the equation A*x = b
 	 * @param x The x IVector in the equation Ax=b;
 	 * @param m The order of the linear system.
-	 * @param n The number of right hand sides.
+	 * @param nb The number of right hand sides.
 	 */
-	public double [] flameSolve(double[]b, double[] x, int m, int n) {
-		return flameLU(this.flameVector, b, x, m, n);
+	public double [] flameSolve(double[]b, double[] x, int m, int nb) {
+		return flameLU(this.flameVector, b, x, m, nb);
 	}
 
 	/**
@@ -159,10 +160,32 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 		flameLU(this.flameVector, b.toVector().getVector(), x.toVector().getVector());
 		return x;
 	}
+
+	@Override
+	public void dump(String msg) {
+		Map<String, String> envMap = System.getenv();
+		boolean dump = false;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the flame matrix %s ***\n", msg);
+
+			for (int j = 0; j < getNumCol(); j++) {
+				System.out.printf("*** column %d\n", j);
+				for (int i = 0; i < getNumRow(); i++) {
+					System.out.printf("%2d %2d %31.24E\n", i, j, getElement(i, j));
+				}
+			}
+		}
+	}
+	
 	/**
 	 * LU Solve utilizing FLAME Library One or more Linear problems; this method takes the Imatrix and the permutation vector produced and solves the
 	 * equation (LU)*x = b by placing the solution vector x into this vector. This vector should be the same length or longer than b.
 	 * @param b The b IMatrix in the equation A*x = b
 	 * @param x The x IMatrix in the equation Ax=b;
 	 */
+	
+
 }

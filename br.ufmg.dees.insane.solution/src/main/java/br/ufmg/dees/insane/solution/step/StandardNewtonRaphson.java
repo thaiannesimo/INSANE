@@ -144,6 +144,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
+//			String msg = String.format("%03d_%03d", this.getIs().getStep().getLabel(), this.getCurrentIteration());
+//			cuu.dump(msg);	
 			this.getXPXQ();
 //			this.getXPandXQ();
 
@@ -192,7 +194,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** Evaluates XP and XQ. */
-//	@SuppressWarnings("unused")
 	private void getXPXQ() {
 
 		Thread[] threads = new Thread[2];
@@ -264,7 +265,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			dxp.ludBackSolve(this.cuu, p, permutation);
 			dxq.ludBackSolve(this.cuu, q, permutation);
 		}
-		cuu = null;
 	}
 	
 	/** {@inheritDoc} */

@@ -1874,6 +1874,28 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
+
+	/**
+	 * Dumps this matrix.
+	 * @param msg A message to pass along.
+	 */
+	public void dump(String msg) {
+		Map<String, String> envMap = System.getenv();
+		boolean dump = false;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the flame matrix %s ***\n", msg);
+
+			for (int j = 0; j < getNumCol(); j++) {
+				System.out.printf("*** column %d\n", j);
+				for (int i = 0; i < getNumRow(); i++) {
+					System.out.printf("%2d %2d %31.24E\n", i, j, getElement(i, j));
+				}
+			}
+		}
+	}
 	
 	/**
 	 * Constructs an IMatrix from the data structure of a Sparse Matrix.

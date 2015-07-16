@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SymmRCM;
@@ -140,7 +141,7 @@ public class FemAssemblerSparse extends FemAssembler {
 					}
 				}
 			}
-		}
+		}		
 		return (new SparseMatrix(kr));
 	}
 
@@ -255,17 +256,22 @@ public class FemAssemblerSparse extends FemAssembler {
 		ArrayList<Node> listNodes = this.getModel().getNodesList();
 		for (int k = 0; k < listNodes.size(); k++) {
 			node = listNodes.get(ordering[k]);
+//			System.out.printf("%2d", Integer.parseInt(node.getLabel()));
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
 					this.setSizeOfXu(this.getSizeOfXu() + 1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+//					System.out.printf(" %2d", this.getSizeOfXu());
 				} else {
 					this.setSizeOfXp(this.getSizeOfXp() + 1);
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+//					System.out.printf(" %2d", -this.getSizeOfXp());
 				}
 				this.setSizeOfX(this.getSizeOfX() + 1);
 			}
+//			System.out.println();
 		}
+		
 		
 		endTime = System.currentTimeMillis();
 		System.out.println("Numbering equations took " + (endTime - startTime) + "ms");
@@ -337,6 +343,8 @@ public class FemAssemblerSparse extends FemAssembler {
 		int nwk = maxa[neq] - maxa[0];
 		double ratio = 100.0 * nwk / (neq * neq);
 		System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
+		System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
+		System.out.printf("%6d\n\n", this.getModel().getNumberOfNodes());
 		System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
 		System.out.printf("%6d\n\n", neq);
 		System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");

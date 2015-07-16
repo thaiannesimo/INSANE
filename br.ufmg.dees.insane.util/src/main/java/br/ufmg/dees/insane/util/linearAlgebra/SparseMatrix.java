@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearAlgebra;
 
 import java.io.Serializable;
+import java.util.Map;
 
 /**
  * A double precision, squared, sparse matrix. Numbering begins with zero.
@@ -136,6 +137,7 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	 * @param a an IMatrix.
 	 */
 	public SparseMatrix(IMatrix a) {
+//		final double ZERO = 1.0e-16;
 		this.n = a.getNumCol();
 		this.setNumCol(a.getNumCol());
 		this.setNumRow(a.getNumRow());
@@ -144,9 +146,11 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 		// 
 		for (int j = 0; j < n; j++) {
 			for (int i = 0; i < n; i++) {
-				if (a.getElement(i, j) != 0) {
+//				if (Math.abs(a.getElement(i, j)) > ZERO) {
+				if (a.getElement(i, j) != 0.0) {
 					count++;
 				}
+
 			}
 			this.ap[j + 1] = count;
 		}
@@ -159,6 +163,7 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 		for (int j = 0; j < n; j++) {
 			for (int i = 0; i < n; i++) {
 				x = a.getElement(i, j);
+//				if (Math.abs(x) > ZERO) {
 				if (x != 0) {
 					this.ai[count] = i;
 					this.ax[count] = x;
@@ -166,7 +171,6 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 				}
 			}
 		}
-
 	}
 	
 	/**
@@ -179,78 +183,29 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 		setNumRow(n);
 	}
 	
-//	/**
-//	 / Constructs a copy SparseMatrix with its three information data vector from a SparseMatrix 
-//	 * @param SparseMatrix SM
-//	 */
-//	public SparseMatrix(SparseMatrix SM){
-//		int nnz=this.getNumberOfNonzeros();
-//		int n=this.getSysOrder();
-//		int [] Apcopy= new int[n];
-//		int []Aicopy=new int[nnz];
-//		double []Axcopy=new double[nnz];
-//		this.setAp(Apcopy);
-//		this.setAi(Aicopy);
-//		this.setAx(Axcopy);
-//	}
+	@Override
+	public void dump(String msg) {
+		Map<String, String> envMap = System.getenv();
+		boolean dump = false;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the sparse matrix %s ***\n", msg);
+			int i;
+			double aij;
 
-//	/**
-//	 * This constructs a SparseMatrix object from three vectors containing the matrix information.
-//	 * @param Ap
-//	 * @param Ai
-//	 * @param Ax
-//	 * @throws IOException
-//	 */
-//	public SparseMatrix (int [] Ap, int [] Ai, double [] Ax) throws IOException{
-//		int n=getSysOrder();
-//		int [] Ai2= new int[n];
-//		double [] AX2= new double[n*n];
-//		for (int j=0; j< n; j++){
-//			for(int k=Ap[j];k<Ap[j+1];k++){
-//				int i=Ai[k];
-//				double x= Ax[i];
-//				AX2[n*(j+1)]=x;		
-//			}
-//		}
-//		SparseMatrix SM = new SparseMatrix();
-//		SM.setAi(Ai2);
-//		SM.setAp(Ap);
-//		SM.setAx(AX2);
-//
-//	}
-	
-//	/**
-//	 * This method reset Ap, Ai and Ax with all elements, zeros and nonzeros.
-//	 * Now NNZ is the size of matrix squared 
-//	 * 
-//	 */
-//	public void setFullSM(){
-//		double [] AX2= new double[n*n];
-//		int [] Ap2= new int[n+1];
-//		int [] Ai2= new int[n*n];
-//		for (int j=0; j< n; j++){
-//			for(int k=Ap[j];k<Ap[j+1];k++){
-//				int i=Ai[k];
-//				double x= Ax[k];
-//				AX2[(n*j)+i]=x;
-//			}
-//		}
-//		for (int i=0; i<=n; i++){
-//			Ap2[i]=i*n;
-//		}
-//		for (int j=0; j<n; j++){
-//			for (int i=0; i<n;i++){
-//				Ai2[(n*j)+i]=i;
-//			}
-//		}
-//
-//		NNZ=n*n;
-//		this.setAi(Ai2);
-//		this.setAp(Ap2);
-//		this.setAx(AX2);
-//
-//	}
-
-} 
+			for (int j = 0; j < n; j++) {
+				System.out.printf("*** column %d\n", j);
+				for (int k = ap[j]; k < ap[j + 1]; k++) {
+					i = ai[k];
+					aij = ax[k];
+					System.out.printf("%2d %2d %31.24E\n", i, j, aij);
+					i--;
+				}
+			}
+		}
+	}
+}
 
 

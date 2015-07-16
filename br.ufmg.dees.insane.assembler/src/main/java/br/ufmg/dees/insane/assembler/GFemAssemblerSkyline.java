@@ -421,6 +421,8 @@ public class GFemAssemblerSkyline extends GFemAssembler {
 		int nwk = maxa[neq] - maxa[0];
 		double ratio = 100.0 * nwk / (neq * neq);
 		System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
+		System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
+		System.out.printf("%6d\n\n", this.getModel().getNumberOfNodes());
 		System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
 		System.out.printf("%6d\n\n", neq);
 		System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
