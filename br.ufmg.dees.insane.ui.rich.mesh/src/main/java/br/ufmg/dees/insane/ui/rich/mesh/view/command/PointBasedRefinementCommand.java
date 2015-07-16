@@ -58,16 +58,13 @@ public class PointBasedRefinementCommand implements Command {
 	 * (non-Javadoc)	 * 
 	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
 	 */
-	public void execute() {	
+	public void execute() {		
 		
-		HEDSPersistence p = new HEDSPersistence(controller.getModel(), "/home/users/insane/gabriel/TESTE");
-		p.fillFile();
-		
-//		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
-//		dlg.setVisible(true);
-//
-//		da.recompose();		
-//		da.display();
+		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
+		dlg.setVisible(true);
+
+		da.recompose();		
+		da.display();
 
 	}
 
