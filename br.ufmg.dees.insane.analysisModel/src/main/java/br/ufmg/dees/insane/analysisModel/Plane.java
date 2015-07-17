@@ -455,4 +455,48 @@ public abstract class Plane extends AnalysisModel {
 		return principalStress;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean checksStrainLocalization(IMatrix ct, IVector e) {	
+		double tolerance = 1.0e-6;
+				
+		double c1111 = ct.getElement(0, 0);
+		double c1212;
+		if (!(this instanceof Axisymmetric)) {
+			c1212 = ct.getElement(2, 2);
+		} else {
+			c1212 = ct.getElement(3, 3);			
+		}
+		double c1122 = ct.getElement(0, 1);
+		double c1221 = c1212;
+		double c2112 = c1212;
+		double c2211 = ct.getElement(1, 0);
+		double c2121 = c1212;
+		double c2222 = ct.getElement(1, 1);
+					
+		double a1 = c1111;
+		double b1 = c1212;
+		double c1 = c2121;
+		double d1 = c2222;
+		double e1 = c1122 + c1221;
+		double f1 = c2112 + c2211;
+		
+		// a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 + b * x + c = 0.0
+		
+		double a = (a1 - b1) * (c1 - d1) + e1 * f1;
+		double b = a1 * d1 + b1 * c1 - 2 * b1 * d1 - e1 * f1;
+		double c = b1 * d1;
+		
+		double delta = Math.pow(b, 2) - 4 * a * c;
+		double x1 = (-b - Math.sqrt(delta)) / (2 * a);
+		double x2 = (-b + Math.sqrt(delta)) / (2 * a);
+		double y1 = Math.sqrt(x1); // y1 = + or - Math.sqrt(x1)
+		double y2 = Math.sqrt(x2); // y2 = + or - Math.sqrt(x2)
+		
+		if (y1 <= (1.0 + tolerance) || y2 <= (1.0 + tolerance)) { // 0.0 <= |cos(psi)| <= 1.0
+			return true;
+		}
+		return false;
+	}
+	
 }

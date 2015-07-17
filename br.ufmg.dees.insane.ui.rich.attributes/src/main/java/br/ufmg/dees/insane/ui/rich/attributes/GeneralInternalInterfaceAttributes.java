@@ -346,7 +346,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu itemListData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu itemCheckData = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdMenu itemExportFEM = new CmdMenu();
-	private static CmdMenu itemSetConstitutiveModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	private static CmdMenu itemSetConstitutiveModel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
 	private static CmdMenu itemModelEnrList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
 	private static CmdMenu itemDiscontinuityList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
 	
@@ -466,7 +466,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static JToolBar modelToolBar = new JToolBar();
 	private static CmdButton btnCheckData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton btnExportXMLFem = new CmdButton("E");
-	private static CmdButton btnSetConstitutiveModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
+	private static CmdButton btnSetConstitutiveModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Db.png")));
 	private static CmdButton btnEnrichmentList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
 	private static CmdButton btnDiscontinuityList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
 	

@@ -206,16 +206,13 @@ public class EnrichedShape extends Shape implements Serializable {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				}
-				else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
+				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-				}
-				else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichment) {
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichment) {
 					((StableCrackEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-				}
-				else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
+				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
 				} else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
@@ -1798,14 +1795,12 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	@Override
 	public Shape getLineShape() {
-		this.originalShape.getLineShape();
-		return null;
+		return this.originalShape.getLineShape();
 	}
 
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
+		return this.originalShape.getLines(incidence);
 	}
 
 	@Override

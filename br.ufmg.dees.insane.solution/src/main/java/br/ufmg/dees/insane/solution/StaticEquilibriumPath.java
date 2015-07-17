@@ -46,7 +46,9 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -131,6 +133,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 			if (step.getAssembler() instanceof XFemAssembler) {
 				this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 				this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+			} else if (step.getAssembler() instanceof GFemAssembler) {
+				if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
+					this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+					this.step.setConstantLoad(this.getAssembler().setConstantLoad());					
+				}
 			}
 			
 			System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());

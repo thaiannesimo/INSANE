@@ -84,12 +84,12 @@ public class CrackPathComposer implements Composable {
 		if (model.getValues().containsKey("DiscontinuitiesList")) {
 			ArrayList<String> keys = new ArrayList<String>();
 			keys.addAll(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).keySet());
-			Vertex firstPoint;
-			Vertex lastPoint;			
+			LinkedList<Vertex> pathPoints;
 			for (int i = 0; i < keys.size(); i++) {
-				firstPoint = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).get(0);
-				lastPoint = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).get(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i)).size() - 1);			
-				cracks.add(new Edge(firstPoint, lastPoint));
+				pathPoints = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).get(keys.get(i));
+				for (int j = 0; j < pathPoints.size() - 1; j++) {
+					cracks.add(new Edge(pathPoints.get(j), pathPoints.get(j + 1)));			
+				}		
 			}			
 		}
 		this.crackPathVisualizable = view.getViewStateJOGL().getCrackPathVisualizable();

@@ -61,6 +61,9 @@ public class GFemModel extends FemModel {
 	
 	/** This FemModel's discontinuity by GFEM list. */
 	private final ArrayList<DiscontinuityByGFEM> discontinuities = new ArrayList<DiscontinuityByGFEM>();
+	
+	/** Variable that sets if nucleation phenomena, introduction and propagation of cracks must be evaluated during the analysis. */
+	private boolean withCrackPropagation = false;
 
 	/**
 	 * @return Enrichment's list.
@@ -100,6 +103,15 @@ public class GFemModel extends FemModel {
 			Element elem = j.next();
 			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			elem.init();
+		}
+	}
+
+	/** {@inheritDoc} */	
+	public void update() throws Exception {
+		super.update();		
+		if (withCrackPropagation) {
+			this.evaluateCracksPropagation();
+			this.evaluateCracksNucleation();
 		}
 	}
 	
@@ -275,15 +287,8 @@ public class GFemModel extends FemModel {
 	public void setPenaltyParameter(double penaltyParameter) {
 		this.penaltyParameter = penaltyParameter;
 	}
-
-	/**
-	 * @return the discontinuities
-	 */
-	public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
-		return discontinuities;
-	}
 	
-
+	
 //	public AnalysisModel getAnalysisModel(String a) {
 //		AnalysisModel am;
 //		ListIterator<AnalysisModel> ams = super.getAnalysisModelsList().listIterator();
@@ -295,6 +300,51 @@ public class GFemModel extends FemModel {
 //		}
 //		return (null);
 //	}
+	
+	/**
+	 * @return the discontinuities
+	 */
+	public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
+		return discontinuities;
+	}
+
+	/**
+	 * @param withCrackPropagation the withCrackPropagation to set
+	 */
+	public void setWithCrackPropagation(boolean withCrackPropagation) {
+		this.withCrackPropagation = withCrackPropagation;
+	}
+
+	/**
+	 * @return the withCrackPropagation
+	 */
+	public boolean isWithCrackPropagation() {
+		return withCrackPropagation;
+	}
+	
+	/**
+	 * Method responsible for evaluating the cracks propagation.
+	 */
+	private void evaluateCracksPropagation() {
+		for (int i = 0; i < discontinuities.size(); i++) {
+			discontinuities.get(i).update();
+		}
+	}
+	
+	/**
+	 * Method responsible for evaluating the cracks nucleation phenomenon.
+	 */	
+	private void evaluateCracksNucleation() {
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element elm = elements.next();
+			if (!elm.isSplit()) {
+				if (elm.checksStrainLocalization()) {
+					this.discontinuities.add(new DiscontinuityByGFEM("D" + (discontinuities.size() + 1), this, elm));
+				}	
+			}
+		}				
+	}
 	
 }
 

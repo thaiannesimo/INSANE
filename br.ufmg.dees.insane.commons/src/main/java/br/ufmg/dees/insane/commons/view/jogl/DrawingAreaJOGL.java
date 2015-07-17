@@ -904,7 +904,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		
-		long startTime = System.currentTimeMillis();
+//		long startTime = System.currentTimeMillis();
 		
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
@@ -1026,9 +1026,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glFlush();
 		
 		
-		long endTime = System.currentTimeMillis();
-		long totalTime = endTime - startTime;
-		System.out.println("Tempo de da display: " + totalTime / 1000.0);
+//		long endTime = System.currentTimeMillis();
+//		long totalTime = endTime - startTime;
+//		System.out.println("Tempo de da display: " + totalTime / 1000.0);
 	}
 
 	/** {@inheritDoc} */
@@ -1667,7 +1667,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**(non-Javadoc).
 	 * @see com.jogamp.opengl.GLEventListener#dispose(com.jogamp.opengl.GLAutoDrawable)
-	 * @param arg0
+	 * @param arg0 arg0
 	 */
 	public void dispose(GLAutoDrawable arg0) {
 		// TODO Auto-generated method stub

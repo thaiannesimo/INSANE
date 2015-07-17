@@ -78,8 +78,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 /**
  * A class representing an element.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
- * @since September 2003, last modified 24/08/2012
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Leandro Lopes
+ * @since September 2003, last modified 25/06/2015
  */
 public abstract class Element implements Serializable, Comparable<Element> {
 
@@ -197,7 +197,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * The key for the shift in discontinuous elements in BEM analysis.
 	 */
 	public static final String LAMBDA = "LAMBDA";
-
+	
+	/** Checker if this element is divided by a crack. */
+	private boolean isSplit = false;
+	
 	/**
 	 * Returns the label of this Element.
 	 * 
@@ -1999,7 +2002,39 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	public void setInfo(String info) {
 		this.info = info;
 	}
+
+	/**
+	 * Checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in any Gauss point.
+	 * @return True if the strain localization phenomenon occurs in any Gauss point.
+	 */	
+	public boolean checksStrainLocalization() {
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();	
+		while (mps.hasNext()) {
+			Degeneration degeneration = mps.next();
+			try {
+				if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt(), getPointInternalVariables(degeneration))) {
+					return true;
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+				return false;
+			}
+		}
+		return false;
+	}
 	
-	
+	/**
+	 * @return the isSplit
+	 */
+	public boolean isSplit() {
+		return isSplit;
+	}
+
+	/**
+	 * @param isSplit the isSplit to set
+	 */
+	public void setSplit(boolean isSplit) {
+		this.isSplit = isSplit;
+	}
 
 }

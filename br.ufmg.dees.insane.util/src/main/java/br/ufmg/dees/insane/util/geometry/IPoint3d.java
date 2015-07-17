@@ -446,9 +446,9 @@ public class IPoint3d implements Serializable, Cloneable {
 	 * See: http://geomalgorithms.com/a03-_inclusion.html
 	 * @param p0 The first point of the line.
 	 * @param p1 The second point of the line.
-	 * @return  >0 for left of the line through P0 and P1.
-	 * 			=0 for on the line.
-	 * 			<0 for right of the line. 
+	 * @return 1 for left of the line through P0 and P1,
+	 * 		  -1 for right of the line, or
+	 *         0 for on the line.		   
 	 */
 	private int isLeft(IPoint3d p0, IPoint3d p1) {
 		double calc = ((p1.getY() - p0.getY()) * (this.getX() - p0.getX())
@@ -460,6 +460,29 @@ public class IPoint3d implements Serializable, Cloneable {
 		} else {
 			return 0;
 		}
+	}
+	
+	/**
+	 * Verifies if two IPoint3d have the same coordinates (with a 1e-12 tolerance).
+	 * 
+	 * @param p The IPoint3d to be compared with the one that calls the method.
+	 * @return true if the coordinates of the two IPoint3d are the same. False otherwise.
+	 * 
+	 * Adapted from the class Vertex.
+	 */
+	public boolean isTheSame(IPoint3d p) {
+		boolean isTheSame;
+		double dx = this.getX() - p.getX();
+		double dy = this.getY() - p.getY();
+		double dz = this.getZ() - p.getZ();
+
+		if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001 && Math.abs(dz) < 0.000000000001) {
+			isTheSame = true;
+		} else {
+			isTheSame = false;
+		}
+
+		return isTheSame;
 	}
 
 }

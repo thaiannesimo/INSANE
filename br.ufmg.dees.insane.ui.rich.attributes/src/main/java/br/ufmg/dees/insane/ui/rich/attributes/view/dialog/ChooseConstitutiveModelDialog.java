@@ -41,6 +41,7 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JList;
 import javax.swing.JPanel;
@@ -49,11 +50,12 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem, Leandro Lopes
  * @since 28 July 2009
  */
 public class ChooseConstitutiveModelDialog extends JDialog implements ActionListener { 
@@ -65,10 +67,11 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     private Container 					container;
 	private InternalInterfaceAttributes intFrame;
 	private InsaneInterface				frame;
-	private String						compConstModelChoosed;
+	private String						constModelChoosed;
+	private JCheckBox 					active;
 	private ResourceBundle				bundle;
 	private final int 					w;
-	private JList<String>				compConstModelList;
+	private JList<String>				constModelList;
 	private Combinable					combinable;
 
 	/**
@@ -82,59 +85,85 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
     	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 260));
+    	this.setDimensionComponent(this, new Dimension(w, 310));
     	this.setLocationRelativeTo(frame); 
     	this.setResizable(false);
         this.setModal(true);
         this.validate();
 	}
 	
-    /** Initializes the components of the dialog. */
+    /** 
+     * Initializes the components of the dialog.
+     */
     public void init() {    	
     	this.setTitle(bundle.getString("cmdElemAttributes_msg10"));
     	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);		
     	container = getContentPane();
-        container.add(BorderLayout.CENTER, getCompConstModelTypePanel());
+        container.add(BorderLayout.NORTH, getConstModelTypePanel());
+        container.add(BorderLayout.CENTER, getCheckCrackPropagation());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
     
     /** 
-     * Returns the compCMTypePanel.
-     * @return compCMTypePanel
+     * Returns the constModelTypePanel.
+     * @return constModelTypePanel
      */
-    private JPanel getCompConstModelTypePanel() {
-    	Dimension dimCompConstModelPanel  = new Dimension(w, 190);
-    	Dimension dimScrollPanel    = new Dimension(w - 20, 170);
+    private JPanel getConstModelTypePanel() {
+    	Dimension dimConstModelPanel  = new Dimension(w, 190);
+    	Dimension dimScrollPanel    = new Dimension(w - 20, 165);
     	
-    	JPanel compCMTypePanel = new JPanel();
-    	compCMTypePanel.setLayout(new BoxLayout(compCMTypePanel, BoxLayout.Y_AXIS));
-    	compCMTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
-  		this.setDimensionComponent(compCMTypePanel, dimCompConstModelPanel);
+    	JPanel constModelTypePanel = new JPanel();
+    	constModelTypePanel.setLayout(new BoxLayout(constModelTypePanel, BoxLayout.Y_AXIS));
+    	constModelTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
+  		this.setDimensionComponent(constModelTypePanel, dimConstModelPanel);
   		
-  		compConstModelList = new JList<String>();
-  		compConstModelList.setListData(combinable.getConstitutiveModelTypes());
-  		compConstModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		constModelList = new JList<String>();
+  		constModelList.setListData(combinable.getConstitutiveModelTypes());
+  		constModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
   		if (this.combinable.getConstitutiveModelLabel() != null) {
-  			compConstModelList.setSelectedValue(this.combinable.getConstitutiveModelLabel(), true);  			
+  			constModelList.setSelectedValue(this.combinable.getConstitutiveModelLabel(), true);  			
   		} else {
-  	  		compConstModelList.setSelectedIndex(0);	  			
+  	  		constModelList.setSelectedIndex(0);	  			
   		}
-  		compConstModelList.setVisibleRowCount(6);
-  		compConstModelList.setFixedCellHeight(20);
-  		compConstModelList.setAutoscrolls(true);
-  		compConstModelList.setForeground(Color.green);
-  		compConstModelList.setBackground(Color.black);
+  		constModelList.setVisibleRowCount(6);
+  		constModelList.setFixedCellHeight(20);
+  		constModelList.setAutoscrolls(true);
+  		constModelList.setForeground(Color.green);
+  		constModelList.setBackground(Color.black);
 
-  		JScrollPane scrollPanel = new JScrollPane(compConstModelList);
+  		JScrollPane scrollPanel = new JScrollPane(constModelList);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
   		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		scrollPanel.getVerticalScrollBar().setMaximum(constModelList.getModel().getSize() * constModelList.getFixedCellHeight());
+  		scrollPanel.getVerticalScrollBar().setValue(constModelList.getSelectedIndex() * constModelList.getFixedCellHeight());
   		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-
-  		compCMTypePanel.add(scrollPanel);
+  			
+  		constModelTypePanel.add(scrollPanel);
   		
-  		return compCMTypePanel;
+  		return constModelTypePanel;
     }  	
+    
+    /** 
+     * Returns the checkCrackPropagationPanel.
+     * @return checkCrackPropagationPanel
+     */
+    private JPanel getCheckCrackPropagation() {
+    	Dimension dimCheckCrackPropagationPanel  = new Dimension(w, 40);
+    	
+    	JPanel checkCrackPropagationPanel = new JPanel();
+    	checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.Y_AXIS));
+    	checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation ( IN DEVELOPMENT ! )"));
+  		this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
+  		
+  		active = new JCheckBox();
+  		active.setText("On / Off");
+  		active.setSelected(((PlaneStaticAnalysis) combinable).isWithCrackPropagation());
+  		
+  		checkCrackPropagationPanel.add(active);
+  		
+  		return checkCrackPropagationPanel;
+    }
     
     /**
      * @return panelButtons
@@ -151,7 +180,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				combinable.setConstitutiveModelLabel((String) compConstModelList.getSelectedValue());
+				combinable.setConstitutiveModelLabel((String) constModelList.getSelectedValue());
+				((PlaneStaticAnalysis) combinable).setWithCrackPropagation(active.isSelected());
 				dispose();
 			}
 		});
@@ -188,11 +218,11 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     }
 
 	/**
-	 * Returns a string to identifies the complement of constitutive model type.
-	 * @return the globalAnModelType
+	 * Returns a string to identifies the constitutive model type.
+	 * @return the constModelChoosed
 	 */
-	public String getCompTypeOfConstModelId() {
-		return compConstModelChoosed;
+	public String getConstModelTypeId() {
+		return constModelChoosed;
 	}  
 
 }

@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an analysis model.
  * 
- * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
- * @since September 2003, last modified September 2013
+ * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna, Leandro Lopes
+ * @since September 2003, last modified June 2015
  */
 
 public abstract class AnalysisModel implements Serializable {
@@ -1143,5 +1143,16 @@ public abstract class AnalysisModel implements Serializable {
 	public BooleanPointValues getTemperatureAffectedInternalVariables(){
 		return null;
 	}
-
+	
+	/**
+	 * The method checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in a provided point.
+	 * 
+	 * @param ct The tangent constitutive matrix in a provided point.
+	 * @param e The IVector containing the Internal Variables in a provided point.
+	 * @return True if the strain localization phenomenon occurs in a provided point.
+	 */	
+	public boolean checksStrainLocalization(IMatrix ct, IVector e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 }

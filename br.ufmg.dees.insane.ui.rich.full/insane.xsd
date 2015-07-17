@@ -205,6 +205,7 @@
 				<xs:element ref="DegenerationList"/>
 				<xs:element minOccurs="0" ref="EnrichmentList"/>
 				<xs:element minOccurs="0" ref="DiscontinuityList"/>
+				<xs:element minOccurs="0" ref="IsWithCrackPropagation"/>
 				<xs:element minOccurs="0" ref="PenaltyParameter"/>
 				<xs:element minOccurs="0" ref="IntegrationScheme"/>
 				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
@@ -1199,10 +1200,11 @@
 
 	<xs:element name="Discontinuity">
 		<xs:complexType>
-			<xs:all>
-				<xs:element minOccurs="1" ref="FirstPoint"/>
-				<xs:element minOccurs="1" ref="SecondPoint"/>
-			</xs:all>
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint"/>
+				<xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint"/>
+				<xs:element maxOccurs="unbounded" minOccurs="0" ref="PathPoint"/>
+			</xs:sequence>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 			<xs:attribute name="label" type="xs:string" use="required"/>
 		</xs:complexType>
@@ -1210,6 +1212,12 @@
 
 	<xs:element name="FirstPoint" type="xs:string"/>
 	<xs:element name="SecondPoint" type="xs:string"/>
+	<xs:element name="PathPoint" type="xs:string"/>
+
+	<!-- ************************************************************************************************************************** -->
+	<!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
+	<!-- ************************************************************************************************************************** -->
+	<xs:element name="IsWithCrackPropagation" type="xs:string"/>
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for NODE_LIST -->

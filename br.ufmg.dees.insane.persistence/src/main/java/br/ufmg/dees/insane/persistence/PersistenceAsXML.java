@@ -544,6 +544,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 		if (model instanceof GFemModel) {
 			fillDiscontinuityByGFEMListFromFile(fileName);
+			fillIsWithCrackPropagationFromFile(fileName);
 		}
 	}
 
@@ -6926,6 +6927,34 @@ text = internalXMLElement.getText().trim();
 	}
 
 	/**
+	 * This method fill if the analysis by GFEM is with crack propagation.
+	 * 
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillIsWithCrackPropagationFromFile(String fileName) throws Exception {
+		try {
+			OMElement root = readXmlFile(fileName);
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<IsWithCrackPropagation ...>"
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "IsWithCrackPropagation"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((GFemModel) model).setWithCrackPropagation(Boolean.parseBoolean(text));
+			} // end of if (!(xmlElement==null))
+		} catch (Exception e) {
+			System.out.println("Error fill Is With Crack Propagation!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
+
+	/**
 	 * This method fill the Crack Growth Direction Law to XFEM Model.
 	 * 
 	 * @param fileName the with data.
@@ -7133,9 +7162,12 @@ text = internalXMLElement.getText().trim();
 
 		if (model instanceof GFemModel) {
 			if (((GFemModel) model).getDiscontinuities().size() != 0) {
-				fillFileFromDiscontinuitiesByGFEM();	
+				fillFileFromDiscontinuitiesByGFEMInputData();	
 			}
-		}	
+			if (((GFemModel) model).isWithCrackPropagation()) {
+				fillFileFromIsWithCrackPropagation();
+			}			
+		}
 
 		fillFileFromLoadings();
 	}
@@ -7164,7 +7196,7 @@ text = internalXMLElement.getText().trim();
 
 		if (model instanceof GFemModel) {
 			if (((GFemModel) model).getDiscontinuities().size() != 0) {
-				fillFileFromDiscontinuitiesByGFEM();	
+				fillFileFromDiscontinuitiesByGFEMOutputData();	
 			}
 		}
 
@@ -9513,9 +9545,9 @@ text = internalXMLElement.getText().trim();
 	}
 
 	/**
-	 * This Method fill a xml file with discontinuities by GFEM data.
+	 * This Method fill a xml file with discontinuities by GFEM input data.
 	 */
-	public void fillFileFromDiscontinuitiesByGFEM() {
+	public void fillFileFromDiscontinuitiesByGFEMInputData() {
 
 		try {
 			// Creating format
@@ -9557,14 +9589,14 @@ text = internalXMLElement.getText().trim();
 				}
 
 				// Creating element "secondPoint"
-				if (discontinuity.getSecondPoint() != null) {
+				if (discontinuity.getLastPoint() != null) {
 					OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("###0.000000");
-					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getX()))));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
 					elmSecondPoint.addChild(fac.createOMText(" "));
-					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getY()))));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
 					elmSecondPoint.addChild(fac.createOMText(" "));
-					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getSecondPoint().getZ()))));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
 					elmDiscontinuity.addChild(elmSecondPoint);	
 				}	
 
@@ -9573,7 +9605,104 @@ text = internalXMLElement.getText().trim();
 			docOutput = root;
 
 		} catch (Exception e) {
-			System.out.println("Error fill file from Discontinuity");
+			System.out.println("Error fill file from Discontinuity by GFEM input data");
+		}
+	}
+
+	/**
+	 * This Method fill a xml file with discontinuities by GFEM output data.
+	 */
+	public void fillFileFromDiscontinuitiesByGFEMOutputData() {
+
+		try {
+			// Creating format
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			DiscontinuityByGFEM discontinuity;
+
+			// ***DISCONTINUITIES TREE***
+
+			// Creating element "DiscontinuityList"
+			OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+			elmModel.addChild(elmDiscontinuityList);
+
+			// Creating DOM elements "Discontinuity"
+			ListIterator<DiscontinuityByGFEM> discontinuities = ((GFemModel) model).getDiscontinuities().listIterator();
+			ArrayList<IPoint3d> allPoints;
+			while (discontinuities.hasNext()) {
+				discontinuity = discontinuities.next();
+				// Creating element "Discontinuity"
+				OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+				elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+				elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+				elmDiscontinuityList.addChild(elmDiscontinuity);
+				
+				// Creating element "firstPoint"
+				if (discontinuity.getFirstPoint() != null) {
+					OMElement elmFirstPoint = fac.createOMElement("FirstPoint", "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("###0.000000");
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getX()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getY()))));
+					elmFirstPoint.addChild(fac.createOMText(" "));
+					elmFirstPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getFirstPoint().getZ()))));
+					elmDiscontinuity.addChild(elmFirstPoint);					
+				}
+
+				// Creating element "secondPoint"
+				if (discontinuity.getLastPoint() != null) {
+					OMElement elmSecondPoint = fac.createOMElement("SecondPoint", "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("###0.000000");
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getX()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getY()))));
+					elmSecondPoint.addChild(fac.createOMText(" "));
+					elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
+					elmDiscontinuity.addChild(elmSecondPoint);	
+				}	
+
+				// Creating elements "pathPoint"
+				allPoints = discontinuity.getAllPoints();
+				if (allPoints != null) {
+					OMElement elmPathPoint;
+					for (int i = 0; i < allPoints.size(); i++) {
+						elmPathPoint = fac.createOMElement("PathPoint", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("###0.000000");
+						elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getX()))));
+						elmPathPoint.addChild(fac.createOMText(" "));
+						elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getY()))));
+						elmPathPoint.addChild(fac.createOMText(" "));
+						elmPathPoint.addChild(fac.createOMText(String.valueOf(fmt.format(allPoints.get(i).getZ()))));
+						elmDiscontinuity.addChild(elmPathPoint);	
+					}				
+				}				
+							
+			} // End of creating elements "Discontinuity"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from Discontinuity by GFEM output data");
+		}
+	}
+
+	/**
+	 * This Method fill a xml file from Is with crack propagation.
+	 */
+	public void fillFileFromIsWithCrackPropagation() {
+		try {
+			// Creating element "IsWithCrackPropagation"
+			OMElement elmIsWithCrackPropagation = fac.createOMElement("IsWithCrackPropagation", "http://www.dees.ufmg.br", null);
+			elmIsWithCrackPropagation.addChild(fac.createOMText(String.valueOf(((GFemModel) model).isWithCrackPropagation())));
+			elmModel.addChild(elmIsWithCrackPropagation);
+			docOutput = root;
+		} catch (Exception e) {
+			System.out.println("Error fill file from Is with crack propagation");
 		}
 	}
 

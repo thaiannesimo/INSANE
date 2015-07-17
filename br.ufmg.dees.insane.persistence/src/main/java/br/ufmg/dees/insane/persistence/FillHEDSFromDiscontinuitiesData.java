@@ -59,7 +59,7 @@ public class FillHEDSFromDiscontinuitiesData {
 	 */
 	@SuppressWarnings("unchecked")
 	public static void fillDiscontinuitiesListFromFile(HalfEdgeDataStructure heModel, OMElement discontinuityListElement, String ns) throws Exception {
-		// todas as descontinuidades existentes no modelo.
+		// all existing discontinuities in the model.
 		HashMap<String, LinkedList<Vertex>> discontinuitiesList = new HashMap<String, LinkedList<Vertex>>();
 		String label = "";
 
@@ -78,35 +78,25 @@ public class FillHEDSFromDiscontinuitiesData {
 						// Read label
 						label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
 						
-						// Read <FirstPoint>
-						OMElement elmFirstPoint = discontinuityNode.getFirstChildWithName(new QName(ns, "FirstPoint"));					
-						if (!(elmFirstPoint == null)) {
-							text = elmFirstPoint.getText().trim();
-							IPoint3d coord = new IPoint3d();
-							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-							coord.setX(Double.parseDouble(stk.nextToken()));
-							coord.setY(Double.parseDouble(stk.nextToken()));
-							if (stk.hasMoreTokens()) {
-								coord.setZ(Double.parseDouble(stk.nextToken()));
-							}
-							Vertex vertex = new Vertex("FirstPoint", coord);
-							discontinuityPoints.add(vertex);							
-						} // end of Read "<FirstPoint>"
+						// Read each <PathPoint>
+						Iterator<OMElement> pathPointsIterator = discontinuityNode.getChildElements();
 						
-						// Read <SecondPoint>
-						OMElement elmSecondPoint = discontinuityNode.getFirstChildWithName(new QName(ns, "SecondPoint"));					
-						if (!(elmSecondPoint == null)) {
-							text = elmSecondPoint.getText().trim();
-							IPoint3d coord = new IPoint3d();
-							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-							coord.setX(Double.parseDouble(stk.nextToken()));
-							coord.setY(Double.parseDouble(stk.nextToken()));
-							if (stk.hasMoreTokens()) {
-								coord.setZ(Double.parseDouble(stk.nextToken()));
-							}
-							Vertex vertex = new Vertex("SecondPoint", coord);
-							discontinuityPoints.add(vertex);						
-						} // end of Read "<SecondPoint>"
+						while (pathPointsIterator.hasNext()) {
+							OMElement pathPoint = pathPointsIterator.next();
+							
+							if (!(pathPoint == null) && (pathPoint.getLocalName().trim().equals("PathPoint"))) {
+								text = pathPoint.getText().trim();
+								IPoint3d coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								Vertex vertex = new Vertex("PathPoint" + "-" + (discontinuityPoints.size() + 1), coord);
+								discontinuityPoints.add(vertex);								
+							}		
+						} // end of Read each "<PathPoint>"
 					} // end of read each Discontinuity	
 					
 					discontinuitiesList.put(label, discontinuityPoints);
