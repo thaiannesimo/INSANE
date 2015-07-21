@@ -106,19 +106,11 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		double darea = 0.5 * (coordI[1] - coordJ[1]);
 		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 
-		double dDist = 2.0 * Math.abs(darea) / comprimento;
+		double dDist = 2.0 * darea / comprimento;
 	
 		return dDist; 		
 
 	}
-
-	//	!
-	//	!	Função que retorna a derivada da distância entre o ponto de coordenada COORD_P e uma reta que passa pelos pontos
-	//	!	de coordenadas  COORD_I e COORD_J, com relação à coordenada y. 
-	//	!	Distância positiva corresponde à seqüência ponto_i, ponto_j e ponto_p (horário)
-	//	!
-	//	!	Felício Bruzzi Barros - 26/06/2005
-	//	!
 
 	/**
 	 * The distance function.
@@ -132,7 +124,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		double darea = 0.5 * (coordJ[0] - coordI[0]);
 		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 
-		double dDist = 2.0 * Math.abs(darea) / comprimento;
+		double dDist = 2.0 * darea / comprimento;
 
 		return dDist; 
 
@@ -197,7 +189,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		// constants
 		double gama = 0.6;
 		double betaR = 0.3;
-		double kappa = 2.0;
+		double kappa = 1.0;
 
 		double wCk = 0.0; // weight function
 
@@ -235,19 +227,19 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		double produto = 1.0;
 
 		
-		int nuvInterna = 0;
+		int nuvInterna = 1;
 		System.out.println(" ***************************************************************** Node: " + nodeAlfa.getLabel());
-		//System.out.println(" xxxxxxxx X: " + x);
+	//	System.out.println(" xxxxxxxx X: " + x);
 	//	System.out.println(" yyyyyyyy Y: " + y);
 
-		if (this.isInside(new IPoint3d(coordNO), nodeAlfa.getPoint())){
+		if (this.isInside(new IPoint3d(coordNO), nodeAlfa.getPoint())) {
 		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
 							
 		//		System.out.println(" -------------------------- iLado: " + iLado);
 		
 			if (iLado == 0) {
 
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 					
 					// Nuvem interna
 			//		System.out.println(" *** Nuvem interna!!!");
@@ -280,7 +272,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	//		System.out.println(" *** NodeK: " + cloud.get(iLado + 1).getLabel());
 				
 			if (iLado == limFinal) {
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 			//		System.out.println(" *** Nuvem interna!!!");
 					// Nuvem interna
 					nuvInterna = 1;
@@ -341,8 +333,9 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			} else {
 				if (distalfa > 0) {
 					double xiAlfa = (distalfa / Math.abs(distalfa))	* Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
-					epsXalfa = Math.exp(-xiAlfa * (-gama));
-				
+
+					double aux = Math.pow(xiAlfa, -gama);				
+					epsXalfa = Math.exp(-aux);
 				} else {
 				
 					epsXalfa = 0.0;
@@ -364,8 +357,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 					if (sinalAnterior == -1) {
 						epsN = eps;
 						epsNXalfa = epsXalfa;
-						funcR = (epsM + epsN + Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)),0.5)) * Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), (kappa / 2.0));
-						funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)),0.5)) * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
+						funcR = (epsM + epsN + Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), 0.5)) * Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), (kappa / 2.0));
+						funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), 0.5)) * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
 						
 						produto = produto * funcR / funcRalfa;
 						
@@ -384,7 +377,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 							epsN = eps1;
 							epsNXalfa = eps1Xalfa;
 							funcR = (epsM + epsN + Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), 0.5)) * Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), (kappa / 2.0));
-							funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)),0.5)) * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
+							funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), 0.5)) * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
 							produto = produto * funcR / funcRalfa;
 							
 //							System.out.println(" *** epsMXalfa: " + epsMXalfa);
@@ -406,7 +399,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		wCk = produto * Math.exp(calfa);
 	//	System.out.println(" *** calfa: " + calfa);	
 	//	System.out.println(" *** produto: " + produto);	
-		System.out.println(" ****************** wCk: " + wCk + " *************************************************************************");
+		System.out.println(" ****************** wCk: " + wCk);
 		} 
 		
 		return wCk;
@@ -424,7 +417,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 	//	Felício Bruzzi Barros - 26 de dezembro de 2005
 	//	Alterada em 09 de julho de 2009, com condicional para distaalfa<0
 	//
-	public double DPHI_SHEPARD_CINFR_dy(double x, double y, MfreeNode nodeAlfa) {
+	public double DPHI_SHEPARD_CINFR_dy( double x, double y, MfreeNode nodeAlfa) {
 
 		// init variables
 		ArrayList<MfreeNode> cloud = (ArrayList<MfreeNode>) nodeAlfa.getNodeValues().get(Node.CLOUD);
@@ -432,7 +425,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		// constants
 		double gama = 0.6;
 		double betaR = 0.3;
-		double kappa = 2.0;
+		double kappa = 1.0;
 
 	//	double wCk = 0.0; // weight function
 
@@ -492,7 +485,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			
 			if (iLado == 0) {
 
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 					// Nuvem interna
 					nuvInterna = 1;
 					coordI = cloud.get(cloud.size() - 1).getCoords();
@@ -510,7 +503,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			coordK = cloud.get(iLado + 1).getCoords();
 
 			if (iLado == limFinal) {
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 					// Nuvem interna
 					nuvInterna = 1;
 					coordL = cloud.get(limInicial).getCoords();
@@ -569,8 +562,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 				if (distalfa > 0) {
 
 					double xiAlfa = (distalfa / Math.abs(distalfa)) 
-							* Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)),(1.0 / gama));
-					epsXAlfa = Math.exp( -Math.pow(xiAlfa, (-gama)));
+							* Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
+					epsXAlfa = Math.exp(-Math.pow(xiAlfa, (-gama)));
 
 				} else {
 
@@ -697,7 +690,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		}
 
 		double dW = Math.exp(cAlfa) * soma;
-		System.out.println(" ****************** dWy: " + dW + " *************************************************************************");
+		System.out.println(" ****************** dWy: " + dW);
 		return dW;
 	}
 
@@ -721,7 +714,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		// constants
 		double gama = 0.6;
 		double betaR = 0.3;
-		double kappa = 2.0;
+		double kappa = 1.0;
 
 	//	double wCk = 0.0; // weight function
 
@@ -781,7 +774,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			
 			if (iLado == 0) {
 
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 					// Nuvem interna
 					nuvInterna = 1;
 					coordI = cloud.get(cloud.size() - 1).getCoords();
@@ -799,7 +792,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			coordK = cloud.get(iLado + 1).getCoords();
 
 			if (iLado == limFinal) {
-				if (cloud.size()>7) {
+				if (cloud.size() > 7) {
 					// Nuvem interna
 					nuvInterna = 1;
 					coordL = cloud.get(limInicial).getCoords();
@@ -858,8 +851,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 				if (distalfa > 0) {
 
 					double xiAlfa = (distalfa / Math.abs(distalfa)) 
-							* Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)),(1.0 / gama));
-					epsXAlfa = Math.exp( -Math.pow(xiAlfa, (-gama)));
+							* Math.pow((1.0 - Math.pow(2.0, gama) / Math.log(betaR)), (1.0 / gama));
+					epsXAlfa = Math.exp(-Math.pow(xiAlfa, (-gama)));
 
 				} else {
 
@@ -986,7 +979,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		}
 
 		double dW = Math.exp(cAlfa) * soma;
-		System.out.println(" ****************** dWx: " + dW + " *************************************************************************");
+		System.out.println(" ****************** dWx: " + dW);
 		return dW;
 	}
 

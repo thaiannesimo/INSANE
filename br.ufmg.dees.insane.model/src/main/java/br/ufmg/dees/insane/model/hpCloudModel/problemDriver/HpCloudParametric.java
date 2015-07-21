@@ -85,6 +85,9 @@ public class HpCloudParametric extends SolidMech {
 	@SuppressWarnings("unchecked")
 	@Override
 	public IMatrix getC(Element e) throws Exception {
+		
+		System.out.println(" !!!!!!!!!!! element: " + e.getLabel() + " !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+		
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -123,6 +126,11 @@ public class HpCloudParametric extends SolidMech {
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			
+			System.out.println(" ****************** naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
+	//		System.out.println(" ****************** shapeFunction: " + shapeFunction);
+	//		System.out.println(" ****************** derivedShapeFunction: " + derivedShapeFunction);
+			
 			// IMatrix secondDerivedShapeFunction =
 			// shape.getSecondDerivedShapeFunction(naturalCoords,
 			// cartesianNodalCoordsMatrix);
@@ -153,6 +161,7 @@ public class HpCloudParametric extends SolidMech {
 			//IVector phi = new IVector(aux.getNumCol()); // shape function in
 			// global coordinates
 			IMatrix phi = new IMatrix(cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); //11/01/2015
+		
 			//aux.getRow(0, phi);
 			aux.copySubMatrix(0, 0, cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, phi); //11/01/2015
 			//IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol()); // first
@@ -171,13 +180,22 @@ public class HpCloudParametric extends SolidMech {
 			//IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, phi, null, cartesianNodalCoordsMatrix); //alterado 11/01/2015
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			
+			System.out.println("phi: " + phi);
+			System.out.println("matrixB: " + matrixB);
+			
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1, matrixB);
+			
 			double weight = degeneration.getRepresentation().getWeight();
+		//	System.out.println("weight: " + weight);
+			
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		//	System.out.println("jac: " + jac);
+			
 			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			stiffnessMatrix.setScale(weight * jac * coeff);
@@ -348,6 +366,7 @@ public class HpCloudParametric extends SolidMech {
 			finalStiffnessMatrix.add(cellStiffnessMatrix);
 			cellStiffnessMatrix.setZero();
 		} // end while degeneration
+				
 		return (finalStiffnessMatrix);
 	}
 
@@ -579,9 +598,11 @@ public class HpCloudParametric extends SolidMech {
 			// secondDerivedShapeFunction, shapeFunction,
 			// cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
+			
 			IVector f = new IVector(matrixB.getNumCol());
 			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+			
 			// // matrixB.transpose();
 			// // f.mul(matrixB, ((QuadrilateralCell)
 			// e).getDegenerationDualInternalVariables(degeneration));
