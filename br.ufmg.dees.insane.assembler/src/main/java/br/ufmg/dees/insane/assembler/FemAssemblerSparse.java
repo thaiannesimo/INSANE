@@ -31,13 +31,9 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.SymmRCM;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
@@ -55,29 +51,50 @@ public class FemAssemblerSparse extends FemAssembler {
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * The profile of the system equation Cuu of this model. 
+	 * Row pointers of the sparse data structure. 
 	 */
-	private int[] profile;
+	private int[] ai;
 
 	/**
-	 * Init the profile of this system of equations in order to store Cuu. 
-	 * @param p The profile being set.
+	 * Columns pointers of the sparse data structure. 
 	 */
-	public void setProfile(int[] p) {
-		this.profile = p;
-	}
-	
+	private int[] ap;
+
 	/**
-	 * Get the profile of this system of equations in order to store Cuu.
-	 * @return The profile (skyline).
+	 * The row pointers of the sparse data structure.
+	 * @return ai An int[nnz] vector.
 	 */
-	public int[] getProfile() {
-		return this.profile;
+	public int[] getAi() {
+		return ai;
+	}
+
+	/**
+	 * The row pointers of the sparse data structure.
+	 * @param ai An int[nnz] vector to set.
+	 */
+	public void setAi(int[] ai) {
+		this.ai = ai;
+	}
+
+	/**
+	 * The column pointers of the sparse data structure.
+	 * @return ap An int[n+1] vector.
+	 */
+	public int[] getAp() {
+		return ap;
+	}
+
+	/**
+	 * Sets the column pointers of the sparse data structure.
+	 * @param ap An int[n+1] vector to set.
+	 */
+	public void setAp(int[] ap) {
+		this.ap = ap;
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getCuu() throws Exception {
-		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -86,7 +103,7 @@ public class FemAssemblerSparse extends FemAssembler {
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				int a = redEquations[i];
-				for (int j = i; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -107,12 +124,12 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}
-		return (new SparseMatrix(kr));
+		return (kr);
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
-		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -121,7 +138,7 @@ public class FemAssemblerSparse extends FemAssembler {
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				int a = redEquations[i];
-				for (int j = i; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -142,12 +159,12 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}		
-		return (new SparseMatrix(kr));
+		return (kr);
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getTotalCuu() throws Exception {
-		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new SparseMatrix(this.getAp(), this.getAi());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -156,7 +173,7 @@ public class FemAssemblerSparse extends FemAssembler {
 			// Adding elements' stiffness matrix to model's stiffness matrix
 			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 				int a = redEquations[i];
-				for (int j = i; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
 					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
@@ -177,22 +194,26 @@ public class FemAssemblerSparse extends FemAssembler {
 				}
 			}
 		}
-		return (new SparseMatrix(kr));
+		return (kr);
 	}
 
 	/**
-	 * Returns the nodal incidence to be used by a reordering algorithm.
-	 * @param elementsList The list of elements.
-	 * @return adjacency A list containing the nodal adjacency.
+	 * Sets the Sparse Data Structure (SDS).
 	 */
-	private int[][] findAdjacency(ArrayList<Element> elementsList) {
+	private void setSparseDS() {
 		
 		long startTime = System.currentTimeMillis();
 		
-		Iterator<Element> elements = elementsList.iterator();
-		int n = this.getModel().getNumberOfNodes();
-		
-		// For each row in the array, stores the columns of the reduced stiffness matrix as a TreeSet.
+		// Auxiliary variables
+		Iterator<Element> elements = this.getModel().getElementsList().iterator();
+		int n = this.getSizeOfXu();		// number of equations
+		Element e;						// auxiliary
+		int[] elmEqs;					// Element's equation numbers
+		int nd,							// Number of equations 
+		a, b;							// auxiliary variables holding equations numbers
+		int nnz = 0;					// Number of non zeros
+				
+		// An entry in this array list refers to a column, which stores the number all equations related to it.
 		ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
 
 		// Init each row with a new Tree Set. A tree is a dynamic data structure which avoids inserting repeated elements.
@@ -200,170 +221,58 @@ public class FemAssemblerSparse extends FemAssembler {
 			graph.add(i, new TreeSet<Integer>());
 		}
 
-		// Loop over elements' incidence
+		// Loop over elements' DOF's
 		while (elements.hasNext()) {
-			Element e = elements.next();
-			ArrayList<ElementNode> incidence = e.getIncidence();
-			for (int i = 0; i < incidence.size(); i++) {
-				int a = Integer.parseInt(incidence.get(i).getLabel());
-				for (int j = 0; j < incidence.size(); j++) {
-					int b = Integer.parseInt(incidence.get(j).getLabel());
+			e = elements.next();
+			elmEqs = this.getElementEquations(e);
+			nd = elmEqs.length;
+			// Loop over element's equations 
+			for (int i = 0; i < nd; i++) {
+				a = elmEqs[i];
+				for (int j = 0; j < nd; j++) {
+					b = elmEqs[j];
 					if (a > 0 && b > 0) {
-						if (a != b) {
-							graph.get(a - 1).add(b - 1);
-						} // end if
+						if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+							nnz++; // counts only if it's a new coupling
+						}
 					} // end if
 				} // end for j
 			} // end for i
-		}
+		} // end while
 		
-		// Loop over each row to create the data structure suitable to the renumbering algorithm 
-		int[][] adjacency = new int[n][];
+		ai = new int[nnz];	// Row pointers of the sparse data structure
+		ap = new int[n + 1];	// Column pointers of the sparse data structure
+		
+		int count = 0;		// counter
+		// Loop over equations to build vectors Ap and Ai of the SDS
 		for (int i = 0; i < n; i++) {
-			Object[] col = graph.get(i).toArray();
-			adjacency[i] = new int[col.length];
-			for (int j = 0; j < col.length; j++) {
-				adjacency[i][j] = (Integer) col[j];
-			} // end for j
-		} // end for i
-		
-		long endTime = System.currentTimeMillis();
-		System.out.println("Find adjancency list took " + (endTime - startTime) + "ms");
-
-		return adjacency;
-	}
-
-	/** {@inheritDoc} */
-	public void numberEquations() {
-		initEquations();
-		
-		// Addtional steps to renumber the nodes prior to numbering the nodal equations
-		int[][] adjacency = findAdjacency(this.getModel().getElementsList());
-		
-		long startTime = System.currentTimeMillis();
-		
-		SymmRCM rcm = new SymmRCM();
-		int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
-		
-		long endTime = System.currentTimeMillis();
-		System.out.println("Reverse Cuthill-Mckee took " + (endTime - startTime) + "ms");
-
-		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations
-		
-		startTime = System.currentTimeMillis();
-		
-		Node node;
-		ArrayList<Node> listNodes = this.getModel().getNodesList();
-		for (int k = 0; k < listNodes.size(); k++) {
-			node = listNodes.get(ordering[k]);
-//			System.out.printf("%2d", Integer.parseInt(node.getLabel()));
-			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-				if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-					this.setSizeOfXu(this.getSizeOfXu() + 1);
-					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-//					System.out.printf(" %2d", this.getSizeOfXu());
-				} else {
-					this.setSizeOfXp(this.getSizeOfXp() + 1);
-					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-//					System.out.printf(" %2d", -this.getSizeOfXp());
-				}
-				this.setSizeOfX(this.getSizeOfX() + 1);
+			// Copy the list of unknowns coupled to equation i
+			while (!graph.get(i).isEmpty()) {
+				ai[count] = graph.get(i).pollFirst();
+				count++;
 			}
-//			System.out.println();
-		}
-		
-		
-		endTime = System.currentTimeMillis();
-		System.out.println("Numbering equations took " + (endTime - startTime) + "ms");
-		
-	}
-
-	/**
-	 * Sets the column heights of the system equation associated to the element being processed.
-	 * @param lm The element's nodal equation numbering.
-	 * @param mht The updated column height.
-	 */
-	protected void colht(int[] lm, int[] mht) {
-		int ls = Integer.MAX_VALUE;
-		int nd = lm.length;
-		
-		for (int i = 0; i < nd; i++) {
-			if (lm[i] > 0) {
-				if ((lm[i] - ls) < 0) {
-					ls = lm[i];
-				}
-			}
-		}
-		
-		int me = 0;
-		for (int i = 0; i < nd; i++) {
-			int ii = lm[i];
-			if (ii > 0) {
-				me = ii - ls;
-				if (me > mht[ii - 1]) {
-					mht[ii - 1] = me;
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Init the profile of this system of equations in order to store Cuu.
-	 * @return The int[] vector containing the matrix profile (skyline).
-	 */
-	public int[] initProfile() {
-		
-		long startTime = System.currentTimeMillis();
-		
-		int neq = this.getSizeOfXu();
-		int[] mht = new int[neq];
-
-		ArrayList<Element> elementsList = this.getModel().getElementsList();
-		ListIterator<Element> elements = elementsList.listIterator();
-		Element e;
-		while (elements.hasNext()) {
-			e = elements.next();
-			colht(this.getElementEquations(e), mht);
+			ap[i + 1] = count;
 		}
 
-		int[] maxa = new int[neq + 1];
-		maxa[0] = 0;
-		maxa[1] = 1;
-		int mk = 0;
-		if (neq > 1) {
-			for (int i = 2; i <= neq; i++) {
-				if (mht[i - 1] > mk) {
-					mk = mht[i - 1];
-				}
-				maxa[i] = maxa[i - 1] + mht[i - 1] + 1;
-			} /* for */
-		} /* if */
-		mk++;
-		
-		int nwk = maxa[neq] - maxa[0];
-		double ratio = 100.0 * nwk / (neq * neq);
+		double ratio = (n + 1.0) * 4.0 + nnz * 12.0; 
+		ratio = ratio / (n * n * 8.0) * 100.0;
 		System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
 		System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
 		System.out.printf("%6d\n\n", this.getModel().getNumberOfNodes());
 		System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
-		System.out.printf("%6d\n\n", neq);
+		System.out.printf("%6d\n\n", n);
 		System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-		System.out.printf("%6d\n\n", (neq * neq));
-		System.out.printf("     NUMBER OF MATRIX ELEMENTS . . . . . . . . . . (NWK) = ");
-		System.out.printf("%6d\n\n", nwk);
+		System.out.printf("%6d\n\n", (n * n));
+		System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
+		System.out.printf("%6d\n\n", nnz);
 		System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
 		System.out.printf("%6.1f\n\n", ratio);
-		System.out.printf("     MAXIMUM HALF BANDWIDTH. . . . . . . . . . . . (NW ) = ");
-		System.out.printf("%6d\n\n", mk);
-		System.out.printf("     MEAN HALF BANDWIDTH . . . . . . . . . . . . . (MM ) = ");
-		System.out.printf("%6d\n\n\n", (nwk / neq));
 
 		long endTime = System.currentTimeMillis();
-		System.out.println("Init Profile took " + (endTime - startTime) + "ms");
+		System.out.println("Set sparse data structure took " + (endTime - startTime) + "ms");
 
-		return maxa;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void initEquations() {
 		this.setSizeOfX(0);
@@ -387,7 +296,7 @@ public class FemAssemblerSparse extends FemAssembler {
 		
 		this.getModel().init();
 		this.numberEquations();
-		this.setProfile(this.initProfile());
+		this.setSparseDS();
 		this.initLoading();
 		
 		long endTime = System.currentTimeMillis();

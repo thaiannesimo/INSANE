@@ -83,7 +83,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
-
+	private double loadFactorMultiplier;
+	
 	/**
 	 * Constructor method.
 	 */
@@ -91,6 +92,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
+		this.loadFactorMultiplier = 1.0;
 	}    
 
 	/**
@@ -106,6 +108,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();				
 		this.convResult = false;
+		this.loadFactorMultiplier = 1.0;
 	}    
 
 	/** {@inheritDoc} */
@@ -612,19 +615,15 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-//			if (equilibriumType == (byte) 1) {
-//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
-//			} else if (equilibriumType == (byte) 2) {
-//				this.cuu = (SkylineMatrix) assembler.getCuu();
-//			} else {
-//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
-//			}
-
 			this.setXPXQ();
 
 			double lf;
 			if (currentIteration == 1) {
-				lf = is.getPredictor();
+				if (is.getStep().getLabel() == 1) {
+					lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+				} else {
+					lf = is.getPredictor();
+				}
 			} else {
 				lf = is.getCorrector();
 			}
@@ -764,6 +763,15 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	public void setSolverAdapter(SolverAdapter sA) {
 		// TODO Auto-generated method stub
 
+	}
+	/** {@inheritDoc} */
+	public double getLoadFactorMultiplier() {
+		return loadFactorMultiplier;
+	}
+
+	/** {@inheritDoc} */
+	public void setLoadFactorMultiplier(double loadFactorMultiplier) {
+		this.loadFactorMultiplier = loadFactorMultiplier;
 	}
 
 }

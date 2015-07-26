@@ -78,6 +78,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
+	private double loadFactorMultiplier;
 	
 	/**
 	 * Constructor method.
@@ -86,6 +87,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
+		this.loadFactorMultiplier = 1.0;
 	}    
 
 	/**
@@ -101,6 +103,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();				
 		this.convResult = false;
+		this.loadFactorMultiplier = 1.0;
 	}    
 
 	/** {@inheritDoc} */
@@ -545,7 +548,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 			double lf;
 			if (currentIteration == 1) {
-				lf = is.getPredictor();
+				if (is.getStep().getLabel() == 1) {
+					lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+				} else {
+					lf = is.getPredictor();
+				}
 			} else {
 				lf = is.getCorrector();
 			}
@@ -684,6 +691,15 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	/** {@inheritDoc} */
 	public void setSolverAdapter(SolverAdapter sA) {
 		// TODO Auto-generated method stub
+	}
+	/** {@inheritDoc} */
+	public double getLoadFactorMultiplier() {
+		return loadFactorMultiplier;
+	}
+
+	/** {@inheritDoc} */
+	public void setLoadFactorMultiplier(double loadFactorMultiplier) {
+		this.loadFactorMultiplier = loadFactorMultiplier;
 	}
 
 }

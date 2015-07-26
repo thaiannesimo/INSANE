@@ -81,13 +81,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
 	private SolverAdapter solverAdapter;
-
+	private double loadFactorMultiplier;
+	
 	/**
 	 * Constructor method.
 	 */
 	public StandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
+		this.loadFactorMultiplier = 1.0;
 	}
 
 	/**
@@ -103,6 +105,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.convType = convType;
 		this.loadFactorTotal = 0.0;
 		this.convResult = false;
+		loadFactorMultiplier = 1.0;
 	}
 
 	/** {@inheritDoc} */
@@ -151,7 +154,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 			double lf;
 			if (currentIteration == 1) {
-				lf = is.getPredictor();
+				if (is.getStep().getLabel() == 1) {
+					lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+				} else {
+					lf = is.getPredictor();
+				}
 			} else {
 				lf = is.getCorrector();
 			}
@@ -690,6 +697,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	 */
 	public void setSolverAdapter(SolverAdapter solverAdapter) {
 		this.solverAdapter = solverAdapter;
+	}
+	
+	/** {@inheritDoc} */
+	public double getLoadFactorMultiplier() {
+		return loadFactorMultiplier;
+	}
+
+	/** {@inheritDoc} */
+	public void setLoadFactorMultiplier(double loadFactorMultiplier) {
+		this.loadFactorMultiplier = loadFactorMultiplier;
 	}
 
 }

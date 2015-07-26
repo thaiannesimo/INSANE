@@ -299,4 +299,17 @@ public interface Step {
 	 */
 	public void setSolverAdapter(SolverAdapter sA);
 
+	/**
+	 * Gets the load factor multiplier for the first load step.
+	 * @return the loadFactorMultiplier the load factor multiplier for the first load step.
+	 */
+	public double getLoadFactorMultiplier();
+
+	/**
+	 * Sets the load factor multiplier for the first load step. This helps skipping the linear elastic range when
+	 * the load factor is tiny. Thus, the analysis would start near the transition to the nonlinear range.
+	 * The user must assure the next load step starts undamged.
+	 * @param loadFactorMultiplier the load factor multiplier to set.
+	 */
+	public void setLoadFactorMultiplier(double loadFactorMultiplier);
 }

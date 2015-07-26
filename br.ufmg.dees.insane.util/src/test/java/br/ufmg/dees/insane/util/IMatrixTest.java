@@ -928,5 +928,4 @@ public class IMatrixTest extends TestCase {
 			assertEquals("error TestLUDowr2 ", i, x.getElement(i - 1), 0.000001);
 		}
 	}
-
 }

@@ -69,10 +69,8 @@ public class MfreeAssembler extends FemAssembler {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-	//	@Override
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		//		ListIterator<Element> elements = getModel().getElementsList().listIterator();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 
 		while (elements.hasNext()) {
@@ -123,7 +121,6 @@ public class MfreeAssembler extends FemAssembler {
 		}
 
 		//Adding nodal stiffness to model's stiffness matrix
-		//		ListIterator<MfreeNode> nodes = getModel().getMfreeNodesList().listIterator();
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
@@ -192,7 +189,7 @@ public class MfreeAssembler extends FemAssembler {
 		this.setSizeOfXu(0);
 		this.setSizeOfXp(0);
 		MfreeNode node;
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();		
 		while (nodes.hasNext()) {
 			IntPointValues ipv = new IntPointValues();
@@ -292,7 +289,7 @@ public class MfreeAssembler extends FemAssembler {
 	@Override
 	public void initLoading() {
 		Iterator<MfreeNode> iterator = ((MfreeModel) this.getModel()).getMfreeNodesList().iterator();
-		//		Iterator<Node> iterator = this.getModel().getNodesList().iterator();
+
 		while (iterator.hasNext()) {
 			Node node = iterator.next();
 			DoublePointValues dualVar = new DoublePointValues();
@@ -343,7 +340,7 @@ public class MfreeAssembler extends FemAssembler {
 	public void assignInitialState() {
 
 		Iterator<MfreeNode> iteratorNode = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
-		//		Iterator<Node> iteratorNode = this.getModel().getNodesList().iterator();
+
 		while (iteratorNode.hasNext()) {
 			Node node = iteratorNode.next();
 			node.assignInitialState();
@@ -1035,7 +1032,7 @@ public class MfreeAssembler extends FemAssembler {
 	public IMatrix getIncrementalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-		//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
@@ -1053,7 +1050,6 @@ public class MfreeAssembler extends FemAssembler {
 		}
 
 		//Adding nodal stiffness to model's stiffness matrix
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
@@ -1172,7 +1168,7 @@ public class MfreeAssembler extends FemAssembler {
 	public IMatrix getTotalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
-		//		ListIterator<Element> elements = femModel.getElementsList().listIterator();
+
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
@@ -1190,7 +1186,6 @@ public class MfreeAssembler extends FemAssembler {
 		}
 
 		//Adding nodal stiffness to model's stiffness matrix
-		//		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();

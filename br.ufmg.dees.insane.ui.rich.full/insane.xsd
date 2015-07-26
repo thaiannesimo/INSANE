@@ -60,6 +60,7 @@
 				<xs:element minOccurs="0" ref="GlobalEnrichedNodes"/>
 				<xs:element minOccurs="0" ref="LocalEnricherList"/>	
 				<xs:element minOccurs="0" ref="LocalPath"/>
+				<xs:element minOccurs="0" ref="LoadFactorMultiplier"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -102,6 +103,7 @@
 				<xs:element ref="Tolerance"/>
 				<xs:element ref="ConvergenceType"/>
 				<xs:element minOccurs="0" ref="EquilibriumType"/>
+				<xs:element minOccurs="0" ref="LoadFactorMultiplier"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -111,7 +113,8 @@
 	<xs:element name="Tolerance" type="xs:double"/>
 	<xs:element name="ConvergenceType" type="xs:integer"/>
 	<xs:element name="EquilibriumType" type="xs:string"/>
-	
+	<xs:element name="LoadFactorMultiplier" type="xs:double"/>
+
 	<xs:element name="ToleranceControl">
 		<xs:complexType>
 			<xs:all>

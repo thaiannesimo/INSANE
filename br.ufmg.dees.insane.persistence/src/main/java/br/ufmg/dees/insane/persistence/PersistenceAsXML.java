@@ -234,7 +234,6 @@ import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
@@ -1161,6 +1160,16 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					text = xmlElement.getText().trim();
 					((OrthogonalResidueStandardNewtonRaphson) step).setDXmax(Double.parseDouble(text));
 				}
+				
+				// Read "<LoadFactorMultiplier ...>"
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "LoadFactorMultiplier"));
+				if (!(xmlElement == null)) {
+					text = xmlElement.getText().trim();
+					step.setLoadFactorMultiplier(Double.parseDouble(text));
+				} else {
+					step.setLoadFactorMultiplier(1.0);
+				}
+
 				((StaticEquilibriumPath) solution).setStep(step);
 			} // end of reading step
 

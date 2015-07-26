@@ -145,6 +145,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			long endTime = System.currentTimeMillis();
 			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
+//			cuu.dumps("NNZ = " + ((SparseMatrix) cuu).getNumberOfNonzeros());
 			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
 //			// get the system environment variables    

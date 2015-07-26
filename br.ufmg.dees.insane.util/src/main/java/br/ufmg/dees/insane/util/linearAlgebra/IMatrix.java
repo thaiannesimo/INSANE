@@ -1898,6 +1898,14 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 	
 	/**
+	 * Dumps this matrix.
+	 * @param msg A message to pass along.
+	 */
+	public void dumps(String msg) {
+		
+	}
+	
+	/**
 	 * Constructs an IMatrix from the data structure of a Sparse Matrix.
 	 * @param ap an int[] vector of pointers to columns.
 	 * @param ai an int[] vector of pointers to rows in each column.

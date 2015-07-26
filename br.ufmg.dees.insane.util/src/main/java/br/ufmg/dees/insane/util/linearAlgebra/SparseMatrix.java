@@ -41,8 +41,8 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	private static final long serialVersionUID = 1L;
 	
 	private double[] ax;
-	private int [] ap;
-	private int [] ai;
+	private int[] ap;
+	private int[] ai;
 	private int n;
 	private int nnz;
 	native double[] SuiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
@@ -177,12 +177,27 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	 * Constructs a SparseMatrix.
 	 */
 	public SparseMatrix() { 
-		n = 1;
-		nnz = 1;
-		setNumCol(n);
-		setNumRow(n);
+		this.n = 1;
+		this.nnz = 1;
+		this.setNumCol(n);
+		this.setNumRow(n);
 	}
-	
+
+	/**
+	 * Constructs a SparseMatrix from a data structure previously set.
+	 * @param ap The column pointer.
+	 * @param ai The row pointer.
+	 */
+	public SparseMatrix(int[] ap, int[] ai) { 
+		this.n = ap.length - 1;
+		this.nnz = ai.length;
+		this.setNumCol(n);
+		this.setNumRow(n);
+		this.setAp(ap);
+		this.setAi(ai);
+		this.setAx(new double[this.nnz]);
+	}
+
 	@Override
 	public void dump(String msg) {
 		Map<String, String> envMap = System.getenv();
@@ -196,6 +211,7 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 			double aij;
 
 			for (int j = 0; j < n; j++) {
+//				System.out.printf("col(%d) = %d\n", j, (ap[j + 1] - ap[j]));
 				System.out.printf("*** column %d\n", j);
 				for (int k = ap[j]; k < ap[j + 1]; k++) {
 					i = ai[k];
@@ -204,6 +220,71 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 					i--;
 				}
 			}
+		}
+	}
+	
+	public void dumps(String msg) {
+		Map<String, String> envMap = System.getenv();
+		boolean dump = false;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the sparse matrix %s ***\n", msg);
+
+			for (int j = 0; j < n; j++) {
+				System.out.printf("col(%d) = %d: ", j, (ap[j + 1] - ap[j]));
+				for (int k = ap[j]; k < ap[j + 1]; k++) {
+					System.out.printf(" %d", ai[k]);
+				}
+				System.out.println();
+			}
+		}
+	}
+	
+	/**
+	 * Performs a binary search in order to locate an index in the sparse data structure.
+	 * @param i the row index.
+	 * @param low the left index of the search range.
+	 * @param high the right index of the search range.
+	 * @return the index location in the row pointer ai int[] vector. 
+	 * If the row i is outside the range, returns -1.
+	 */
+	private int binarySearch(int i, int low, int high) {
+		int middle = low + (high - low) / 2;
+		int imiddle = ai[middle];
+		int ilow = ai[low];
+		int ihigh = ai[high];
+		
+		if (i == imiddle && i == ilow && i == ihigh) {
+			return middle;
+		} else if (i <= imiddle && i >= ilow) {
+			return binarySearch(i, low, middle);
+		} else if (i >= imiddle && i <= ihigh){
+			return binarySearch(i, middle + 1, high);
+		} else {
+			return -1;
+		}
+	}
+
+	@Override
+	public void setElement(int i, int j, double value) {
+		int k = binarySearch(i, ap[j], ap[j + 1] - 1);
+		if (k < 0) {
+			System.out.printf("*** Error in SparseMatrix:SetElement(%d, %d) ***\n", i, j);
+		} else {
+			ax[k] = value;
+		}
+	}
+
+	@Override
+	public double getElement(int i, int j) {
+		int k = binarySearch(i, ap[j], ap[j + 1] - 1);
+		if (k < 0) {
+			System.out.printf("*** Error in SparseMatrix:GetElement(%d, %d) ***\n", i, j);
+			return 0;
+		} else {
+			return ax[k];
 		}
 	}
 }
