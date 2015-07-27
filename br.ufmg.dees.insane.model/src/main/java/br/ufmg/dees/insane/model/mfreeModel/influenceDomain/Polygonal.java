@@ -228,11 +228,11 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		
 		int nuvInterna = 1;
-	//	System.out.println(" ***************************************************************** Node: " + nodeAlfa.getLabel());
-	//	System.out.println(" xxxxxxxx X: " + x);
-	//	System.out.println(" yyyyyyyy Y: " + y);
+		System.out.println(" ***************************************************************** Node: " + nodeAlfa.getLabel());
+		//System.out.println(" xxxxxxxx X: " + x);
+		//System.out.println(" yyyyyyyy Y: " + y);
 
-		if (this.isInside(new IPoint3d(coordNO), nodeAlfa.getPoint())) {
+	//	if (this.isInside(new IPoint3d(coordNO), nodeAlfa.getPoint())) {
 		for (int iLado = limInicial; iLado <= limFinal; iLado++) {
 							
 		//		System.out.println(" -------------------------- iLado: " + iLado);
@@ -399,8 +399,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		wCk = produto * Math.exp(calfa);
 	//	System.out.println(" *** calfa: " + calfa);	
 	//	System.out.println(" *** produto: " + produto);	
-	//	System.out.println(" ****************** wCk: " + wCk);
-		} 
+		System.out.println(" ****************** wCk: " + wCk);
+//		} 
 		
 		return wCk;
 	}
@@ -982,14 +982,18 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		}
 
 		double dW = Math.exp(cAlfa) * soma;
-	//	System.out.println(" ****************** dWx: " + dW);
+		//System.out.println(" ****************** dWx: " + dW);
 		return dW;
 	}
 
 	/** {@inheritDoc} */
 	public double getPointWeight(IPoint3d x, MfreeNode center) {
 		double w = this.wCk(x.getX(), x.getY(), center);
-
+		
+	//	if(x.getX()>=50.0 && x.getY()>=5.0){
+	//		System.out.println(" ***************************************************************** Node: " + center.getLabel());
+	//		System.out.println(" ****************** W: " + w);	
+	//	}
 		return w;
 	}
 
@@ -1000,9 +1004,14 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		array[0] = this.DPHI_SHEPARD_CINFR_dx(x.getX(), x.getY(), center);
 		array[1] = this.DPHI_SHEPARD_CINFR_dy(x.getX(), x.getY(), center);
 		
-		//aparentemente, n é o sinal da derivada o problema... 
+		//aparentemente, n ï¿½ o sinal da derivada o problema... 
 	//	array[0] = 1.0;
 	//	array[1] = 1.0;
+	//	if(x.getX()>=50.0 && x.getY()>=5.0){
+			//System.out.println(" ***************************************************************** Node: " + center.getLabel());
+		//	System.out.println(" ****************** dWx: " + array[0]);	
+		//	System.out.println(" ****************** dWy: " + array[1]);	
+	//	}
 		
 		IVector vec = new IVector(array);
 
@@ -1038,6 +1047,13 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 				for (int i = 0; i < vertices.size(); i++) {
 				if (x.getX() == vertices.get(i).getX() && x.getY() == vertices.get(i).getY()) {
 					isInside = true; 
+				}
+				
+				if(cloud.size()<=7){
+					//nuvem externa
+					if (x.getX() == center.getX() && x.getY() == center.getY()) {
+						isInside = true; 
+					}
 				}
 		}
 						
