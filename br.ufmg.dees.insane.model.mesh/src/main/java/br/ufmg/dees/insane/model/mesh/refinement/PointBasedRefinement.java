@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.ConcentratedAsymmetricMesh;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 public class PointBasedRefinement {
@@ -149,6 +150,8 @@ public class PointBasedRefinement {
 					outerEdgesInOrder.add(outerEdgesAux.get(i));
 					outerEdgesAux.remove(i);
 					i += -1;
+					
+					System.out.println("ainda aqui");
 
 				}		
 
@@ -181,37 +184,21 @@ public class PointBasedRefinement {
 			size += domain.getEdgesList().get(i).getLength();
 		}
 
-		size = (size / ((double) domain.getEdgesList().size()));
+		size = (size / ((double) domain.getEdgesList().size()));		
 
 		Vertex v1 = new Vertex("", new IPoint3d(center.getX(), center.getY()));
-		Vertex v2 = new Vertex("", new IPoint3d(center.getX() + range, center.getY()));
-		Vertex v3 = new Vertex("", new IPoint3d(center.getX(), center.getY() - range));
-		Vertex v4 = new Vertex("", new IPoint3d(center.getX() - range, center.getY()));
-		Vertex v5 = new Vertex("", new IPoint3d(center.getX(), center.getY() + range));
-		Vertex v6 = new Vertex("", new IPoint3d(center.getX() + range / 1.414213562, center.getY() + range / 1.414213562));
-		Vertex v7 = new Vertex("", new IPoint3d(center.getX() + range / 1.414213562, center.getY() - range / 1.414213562));
-		Vertex v8 = new Vertex("", new IPoint3d(center.getX() - range / 1.414213562, center.getY() - range / 1.414213562));
-		Vertex v9 = new Vertex("", new IPoint3d(center.getX() - range / 1.414213562, center.getY() + range / 1.414213562));
-
-		v1.setValue("nodalDistance", rate * size);
-		v2.setValue("nodalDistance", size);
-		v3.setValue("nodalDistance", size);
-		v4.setValue("nodalDistance", size);
-		v5.setValue("nodalDistance", size);
-		v6.setValue("nodalDistance", size);
-		v7.setValue("nodalDistance", size);
-		v8.setValue("nodalDistance", size);
-		v9.setValue("nodalDistance", size);
-
+		v1.setValue("nodalDistance", rate * size);		
 		domain.getVerticesList().add(v1);
-		domain.getVerticesList().add(v2);
-		domain.getVerticesList().add(v3);
-		domain.getVerticesList().add(v4);
-		domain.getVerticesList().add(v5);
-		domain.getVerticesList().add(v6);
-		domain.getVerticesList().add(v7);
-		domain.getVerticesList().add(v8);
-		domain.getVerticesList().add(v9);
+		
+		Circle curve = new Circle(center, new IPoint3d(center.getX() + range, center.getY()));		
+		int n = (int) Math.round(2*Math.PI*range/size);
+		curve.setNParts(n);
+		
+		for (int i = 0; i < curve.getDiscrete().length; i++) {
+			Vertex v = new Vertex("", curve.getDiscrete()[i]);
+			v.setValue("nodalDistance", size);
+			domain.getVerticesList().add(v);
+		}
 
 	}
 
@@ -233,29 +220,6 @@ public class PointBasedRefinement {
 
 		localOuterEdges = new ArrayList<Edge>();
 
-		//		for (int i = 0; i < newMesh.getFacesList().size(); i++) {				
-		//			for (int j = 0; j < newMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
-		//
-		//				Edge edgeAux = newMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge();
-		//
-		//				boolean alreadyExists = false;
-		//
-		//				for (int e = 0; e < localOuterEdges.size(); e++) {
-		//					if (edgeAux.isSimilarTo(localOuterEdges.get(e))) {
-		//						edgeAux = localOuterEdges.get(e);
-		//						alreadyExists = true;
-		//						break;
-		//					}
-		//				}
-		//
-		//				if (alreadyExists) {
-		//					localOuterEdges.remove(edgeAux);
-		//				} else {
-		//					localOuterEdges.add(edgeAux);
-		//				}
-		//			}				
-		//		}
-
 		localBoundary = new ArrayList<IPoint3d>();
 
 		for (int i = 0; i < domain.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().size(); i++) {			
@@ -264,7 +228,6 @@ public class PointBasedRefinement {
 
 		newDataStructure = new HalfEdgeDataStructure();
 
-		//int cont = 0;
 		for (int i = 0; i < newMesh.getFacesList().size(); i++) {			
 
 			Face face = newMesh.getFacesList().get(i);

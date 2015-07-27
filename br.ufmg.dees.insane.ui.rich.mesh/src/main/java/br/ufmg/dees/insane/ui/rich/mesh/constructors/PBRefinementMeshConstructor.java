@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
@@ -6,6 +32,11 @@ import br.ufmg.dees.insane.model.mesh.refinement.PointBasedRefinement;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+/**
+ * The constructor od point based mesh refinement.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @since July, 2015.
+ */
 public class PBRefinementMeshConstructor implements Runnable {
 
 	private ControllerJOGL controller;
@@ -22,8 +53,11 @@ public class PBRefinementMeshConstructor implements Runnable {
 
 	/**
 	 * The default constructor.
-	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param controller The controller to be set.
+	 * @param originalMesh The originalMesh to be set.
+	 * @param center The refinement point.
+	 * @param range The range of the refinement.
+	 * @param rate The rate of the refinement.
 	 * @param exp The boolean to set the refining method.
 	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
 	 */
@@ -106,7 +140,7 @@ public class PBRefinementMeshConstructor implements Runnable {
 
 
 	/**
-	 * A method to generate the mesh.
+	 * A method to refine the mesh.
 	 */
 	public void generateMesh() {
 

@@ -63,7 +63,7 @@ public class PointBasedRefinementCommand implements Command {
 		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
 		dlg.setVisible(true);
 
-		da.recompose();		
+		da.recompose();
 		da.display();
 
 	}

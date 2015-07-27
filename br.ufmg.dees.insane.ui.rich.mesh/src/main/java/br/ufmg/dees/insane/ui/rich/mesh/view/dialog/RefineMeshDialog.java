@@ -54,14 +54,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * The dialog to choose the refining method and start the mesh generation.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
- * @since March, 2015.
+ * @since July, 2015.
  */
 public class RefineMeshDialog extends JDialog implements ActionListener {
 
-
 	/**
-	 * @param parent 
+	 * The constructor of this class.
+	 * @param parent The parent.
 	 * @param modal 
+	 * @param p The point.
 	 */
 	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p) {
 		super(parent.getOwner(), modal);
@@ -75,7 +76,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 	private static final long serialVersionUID = 1L;
 
 
-	IPoint3d p;
+	private IPoint3d p;
 
 	// labels
 	private JLabel label1;
@@ -195,30 +196,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		label3.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(label3);
 		label3.setBounds(20, 60, 50, 20);
-		panelCenterDecision.add(label3);
-
-		//		// field smooth level
-		//		fieldSmoothLevel = new DecimalField();
-		//		fieldSmoothLevel.setText("1.0");
-		//		fieldSmoothLevel.setFont(new Font("Arial", Font.PLAIN, 11));
-		//		getContentPane().add(fieldSmoothLevel);
-		//		fieldSmoothLevel.setBounds(210, 50, 50, 25);
-		//		panelCenterDecision.add(fieldSmoothLevel);
-		//		
-		//		fieldSmoothLevel.addFocusListener(new FocusListener() {
-		//
-		//			public void focusGained(FocusEvent e) {
-		//				fieldSmoothLevel.setSelectionStart(0);
-		//				fieldSmoothLevel.setSelectionEnd(fieldSmoothLevel.getText().length());
-		//			}
-		//
-		//
-		//
-		//			public void focusLost(FocusEvent e) {
-		//				// TODO Auto-generated method stub
-		//			}
-		//
-		//		});
+		panelCenterDecision.add(label3);		
 
 		sliderSmoothLevel = new JSlider(0, 20);		
 
@@ -249,17 +227,6 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 
 				HalfEdgeDataStructure original = new HalfEdgeDataStructure();
-
-				//				if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-				//					original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
-				//				} else {
-				//					original = controller.getModel();
-				//				}
-				//
-				//				controller.setModel(original);
-				//				controller.getModel().setValue("originalDataStructure", original);
-				//				controller.getModel().setValue("smooth", sliderSmoothLevel.getValue());
-
 				original = controller.getModel();
 
 				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
@@ -274,7 +241,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
 				meshConstructor.setDlg(dlg);
 
-				threadMesh.start();					
+				threadMesh.start();
 
 				clearAll();
 				close();
