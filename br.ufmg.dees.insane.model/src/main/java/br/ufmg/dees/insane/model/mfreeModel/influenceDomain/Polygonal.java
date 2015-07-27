@@ -228,7 +228,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		
 		int nuvInterna = 1;
-		System.out.println(" ***************************************************************** Node: " + nodeAlfa.getLabel());
+	//	System.out.println(" ***************************************************************** Node: " + nodeAlfa.getLabel());
 	//	System.out.println(" xxxxxxxx X: " + x);
 	//	System.out.println(" yyyyyyyy Y: " + y);
 
@@ -399,7 +399,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		wCk = produto * Math.exp(calfa);
 	//	System.out.println(" *** calfa: " + calfa);	
 	//	System.out.println(" *** produto: " + produto);	
-		System.out.println(" ****************** wCk: " + wCk);
+	//	System.out.println(" ****************** wCk: " + wCk);
 		} 
 		
 		return wCk;
@@ -690,7 +690,10 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		}
 
 		double dW = Math.exp(cAlfa) * soma;
-		System.out.println(" ****************** dWy: " + dW);
+		
+		//DPHI_SHEPARD_CINFR_dy = (dW*soma - W*dsoma)/(soma)**2._rp
+				
+	//	System.out.println(" ****************** dWy: " + dW);
 		return dW;
 	}
 
@@ -979,7 +982,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		}
 
 		double dW = Math.exp(cAlfa) * soma;
-		System.out.println(" ****************** dWx: " + dW);
+	//	System.out.println(" ****************** dWx: " + dW);
 		return dW;
 	}
 
@@ -996,7 +999,11 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		array[0] = this.DPHI_SHEPARD_CINFR_dx(x.getX(), x.getY(), center);
 		array[1] = this.DPHI_SHEPARD_CINFR_dy(x.getX(), x.getY(), center);
-
+		
+		//aparentemente, n é o sinal da derivada o problema... 
+	//	array[0] = 1.0;
+	//	array[1] = 1.0;
+		
 		IVector vec = new IVector(array);
 
 		return vec;
