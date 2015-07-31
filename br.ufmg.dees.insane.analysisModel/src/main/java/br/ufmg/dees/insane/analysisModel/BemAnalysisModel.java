@@ -258,5 +258,19 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public IVector reduceToVector(Tensor e) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/** Get the mSymGrad matrix which represents the symmetric part of a gradient vector v.
+	 * @param v An IVector: the gradient of an scalar function.
+	 * @return The mSymGrad matrix. */
+	public IMatrix getSymmetricPartOfAGradientVectorAsMatrix(IVector v) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Get the mGrad matrix which represents a gradient vector v.
+	 * @param v An IVector: the gradient of an scalar function.
+	 * @return The mGrad matrix. */
+	public IMatrix getGradientVectorAsMatrix(IVector v) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 }

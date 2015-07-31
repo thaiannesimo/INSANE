@@ -45,6 +45,7 @@ public class Shapes {
 	public static final String CONSTANT = "CONSTANT";
 	public static final String LINEAR = "LINEAR";
 	public static final String QUADRATIC = "QUADRATIC";
+	public static final String CELL_WITH_EMBEDDED_DISCONT = "CELL_WITH_EMBEDDED_DISCONT";
 
 	public static final String TRIANGULAR = "TRIANGULAR";
 	public static final String QUADRILATERAL = "QUADRILATERAL";
@@ -97,7 +98,7 @@ public class Shapes {
 			//            }
 			//
 			//            if (Solver.METHOD.equals(MethodSelector.BEM)) {
-			if (elemType.equals(Shapes.CONSTANT)) {
+			if (elemType.equals(Shapes.CONSTANT) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
 				if (elemGeometry.equals(Shapes.TRIANGULAR)) {
 					shape = model.getShape(BT1.class.getSimpleName());
 					if (shape == null) { shape = new BT1(); model.add(shape); }
@@ -159,6 +160,7 @@ public class Shapes {
 		if (Solver.getShapeType2D().equals(Mesh.CONSTANT)) { return CONSTANT; }
 		if (Solver.getShapeType2D().equals(Mesh.LINEAR)) { return LINEAR; }
 		if (Solver.getShapeType2D().equals(Mesh.QUADRATIC)) { return QUADRATIC; }
+		if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) { return CELL_WITH_EMBEDDED_DISCONT; }
 		if (Solver.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) { return elemType; }
 
 		System.out.print("\nError defining shape function order while generating mesh.\n"

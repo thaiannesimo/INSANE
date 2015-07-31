@@ -95,6 +95,8 @@ public abstract class BEMModelInstance {
 		}
 
 		AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());
+		
+		activateParticularCells(model);
 
 		// ---------------------------------------------------------------
 
@@ -187,6 +189,13 @@ public abstract class BEMModelInstance {
 	 * @return A boolean. */
 	public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
 		return false;
+	}
+	
+	/**
+	 * A method to activate some chosen internal elements (cells).
+	 * @param model A BemModel.
+	 */
+	public void activateParticularCells(BemModel model) {
 	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -397,8 +406,5 @@ public abstract class BEMModelInstance {
 		}
 		throw new UnsupportedOperationException();
 	}
-
-
-
 
 }

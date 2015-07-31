@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -134,9 +135,9 @@ public class BemModel extends Model implements java.io.Serializable {
 				bn.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
 
 				// TEMPORARY. Yet to see a better way to initialize it.
-				if (getDegenerationsList().size() == 0) {
-					this.add(bn.getDgn());
-				}
+//				if (getDegenerationsList().size() == 0) {
+//					this.add(bn.getDgn());
+//				}
 
 			}
 			
@@ -261,12 +262,8 @@ public class BemModel extends Model implements java.io.Serializable {
 				}
 
 			}
-
-			be.init();
-
-//			if (be instanceof BemConstantElement) {
-//				((BemConstantElement) be).removeInternalNodesWithNoMoreElement(this);
-//			}
+			
+			be.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
 
 		}
 
@@ -599,7 +596,24 @@ public class BemModel extends Model implements java.io.Serializable {
 		return ae;
 				
 	}
-
+	
+	/**
+	 * Returns the element with the given label.
+	 * @param elemLabel A String.
+	 * @return e A BemElement.
+	 */
+	public BemElement getElementByLabel(String elemLabel) {
+		
+		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+			BemElement e = (BemElement) el.next();
+			if (e.getLabel().equals(elemLabel)) {
+				return e;
+			}
+		}
+		
+		return null;
+		
+	}
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -790,18 +804,22 @@ public class BemModel extends Model implements java.io.Serializable {
 
 				BemElement element = (BemElement) constElems.next();
 				
-				double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
+				if (element.isActive()) {
 				
-				double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+					double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
 				
-				avrgR = avrgR + dR;
+					double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+				
+					avrgR = avrgR + dR;
 
-				exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
-				exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
+					exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
+					exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
+					
+				}
 				
 			}
 			
-			if (getListOfConstantInternalElementsSharingANode(node).size() != 0) {
+			if (avrgR != 0.0) {
 				exIvar.scale(1.0 / avrgR);
 				exDIvar.scale(1.0 / avrgR);
 			}
@@ -830,19 +848,25 @@ public class BemModel extends Model implements java.io.Serializable {
 			while (constElems.hasNext()) {
 
 				BemElement element = (BemElement) constElems.next();
+				
+				if (element.isActive()) {
 							
-				double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+					double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
 				
-				avrgR = avrgR + dR;
+					avrgR = avrgR + dR;
 				
-				for (int i = 0; i < exDispl.getSize(); i++) {					
-					double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-					exDispl.addElement(i, du * dR);					
+					for (int i = 0; i < exDispl.getSize(); i++) {					
+						double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+						exDispl.addElement(i, du * dR);					
+					}
+					
 				}
 				
 			}
 			
-			if (getListOfConstantInternalElementsSharingANode(node).size() != 0) { exDispl.scale(1.0 / avrgR); }
+			if (avrgR != 0.0) {
+				exDispl.scale(1.0 / avrgR);
+			}
 			
 			setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
 			

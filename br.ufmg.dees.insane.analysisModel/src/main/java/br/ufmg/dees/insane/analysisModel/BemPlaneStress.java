@@ -214,7 +214,8 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		IVector vec = new IVector(3);
 		vec.setElement(0, a.getElement(0, 0));
 		vec.setElement(1, a.getElement(1, 1));
-		vec.setElement(2, a.getElement(0, 1) * 2.0);
+//		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		vec.setElement(2, a.getElement(0, 1));
 		return vec;
 	}
 
@@ -405,15 +406,11 @@ public class BemPlaneStress extends BemPlaneElasticity {
 
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-
-		//TODO
-		// YET TO CHECK!
-
 		IMatrix tensor = new IMatrix(3, 3);
 		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(2) / 2.0);
+		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(1, 0, a.getElement(2) / 2.0);
+		tensor.setElement(1, 0, a.getElement(2));
 		tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
 		return tensor;
 	}
@@ -488,6 +485,40 @@ public class BemPlaneStress extends BemPlaneElasticity {
 		s.setElement(2, 2, tensor.getElement(0, 4) + tensor.getElement(4, 0));
 
 		return s;
+	}
+	
+	@Override
+	public IMatrix getSymmetricPartOfAGradientVectorAsMatrix(IVector v) {
+		
+		double v1 = v.getElement(0);
+		double v2 = v.getElement(1);
+		
+		IMatrix mSymGrad = new IMatrix(3, 2);
+		
+		mSymGrad.setElement(0, 0, v1);
+		mSymGrad.setElement(1, 1, v2);
+		mSymGrad.setElement(2, 0, 0.5 * v2);
+		mSymGrad.setElement(2, 1, 0.5 * v1);
+		
+		return mSymGrad;
+		
+	}
+	
+	@Override
+	public IMatrix getGradientVectorAsMatrix(IVector v) {
+		
+		double v1 = v.getElement(0);
+		double v2 = v.getElement(1);
+		
+		IMatrix mSymGrad = new IMatrix(3, 2);
+		
+		mSymGrad.setElement(0, 0, v1);
+		mSymGrad.setElement(1, 1, v2);
+		mSymGrad.setElement(2, 0, v2);
+		mSymGrad.setElement(2, 1, v1);
+		
+		return mSymGrad;
+		
 	}
 
 }

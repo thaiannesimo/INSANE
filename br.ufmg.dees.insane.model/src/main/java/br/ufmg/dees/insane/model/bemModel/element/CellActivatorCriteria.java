@@ -31,8 +31,10 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -43,7 +45,7 @@ public class CellActivatorCriteria {
 	
 	/** Returns a List of inactive internal elements to be activated.
 	 * @param model A BemModel.
-	 * @return newbes A list of intenal elements to be activated. */
+	 * @return newbes A list of internal elements to be activated. */
 	public static ArrayList<BemElement> check(BemModel model) {
 		
 		ArrayList<BemElement> newbes = new ArrayList<BemElement>();
@@ -55,7 +57,9 @@ public class CellActivatorCriteria {
 			if (checkNode(node)) {
 				ArrayList<BemElement> aiie = getAdjacentInactiveInternalElements(model, node);
 				for (BemElement be : aiie) {
-					if (!newbes.contains(be)) { newbes.add(be); }
+					if (!newbes.contains(be)) {
+						newbes.add(be);
+					}
 				}
 			}
 			
@@ -70,7 +74,7 @@ public class CellActivatorCriteria {
 	 * @return a boolean. */
 	public static boolean checkNode(BemNode node) {
 		
-		if (node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+		if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel) && !(node.getDgn() instanceof BEMDegenerationForCSDA)) {
 			
 			if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm()).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
 				if (((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
@@ -82,6 +86,10 @@ public class CellActivatorCriteria {
 				}
 			}
 			
+		}
+		
+		if (node.getDgn() instanceof BEMDegenerationForCSDA) {
+			return ((BEMDegenerationForCSDA) node.getDgn()).getDiscontActiveStatus();
 		}
 		
 		return false;
@@ -141,9 +149,9 @@ public class CellActivatorCriteria {
 		
 		ArrayList<BemElement> inactiveCells = model.getInactiveInternalElementsList();
 		
-		if (node.isActive()) {
-			
-			ArrayList<BemElement> ne = model.getNodeElements(node);
+		ArrayList<BemElement> ne = model.getNodeElements(node);
+		
+		if (node.isActive() && !(node.getDgn() instanceof BEMDegenerationForCSDA)) {
 			
 			for (BemElement be : ne) {
 				
@@ -176,6 +184,35 @@ public class CellActivatorCriteria {
 					}
 					
 				}
+				
+			}
+			
+		}
+		
+		if (node.isActive() && node.getDgn() instanceof BEMDegenerationForCSDA) {
+			
+			for (BemElement be : ne) {
+				
+				ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
+				BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
+				BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
+				
+				
+				for (BemElement iie : inactiveCells) {
+
+					if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)) {
+						
+						ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
+						iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
+						iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
+						((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
+						((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());
+//						((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(0.5);
+						aiiElems.add(iie);
+						
+					}
+					
+				}				
 				
 			}
 			

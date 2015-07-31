@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -109,7 +110,9 @@ public abstract class AreaMeshing {
 		int b = (2 * row.getNodesList().size() + aux - 1) / 3;
 
 		int numberOfElements = 0;
-		if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) { numberOfElements = previousRow.getNodesList().size() - 1; }
+		if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+			numberOfElements = previousRow.getNodesList().size() - 1;
+		}
 		if (elementType.equals(Shapes.QUADRATIC)) { numberOfElements = (b - 1) / 2; }
 
 		for (Integer j = 0; j < numberOfElements + aux; j++) {
@@ -121,6 +124,12 @@ public abstract class AreaMeshing {
 
 			if (model instanceof BemModel) { e = new BemElement(); e1 = new BemElement(); e2 = new BemElement(); e3 = new BemElement(); }
 			if (elementType.equals(Shapes.CONSTANT)) { e = new BemConstantElement(); e1 = new BemConstantElement(); e2 = new BemConstantElement(); e3 = new BemConstantElement(); }
+			if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+				e = new BemElementWithEmbeddedDiscont();
+				e1 = new BemElementWithEmbeddedDiscont();
+				e2 = new BemElementWithEmbeddedDiscont();
+				e3 = new BemElementWithEmbeddedDiscont();
+			}
 
 			if (model instanceof FemModel && elementGeometry.equals(Shapes.QUADRILATERAL)) { e = new Quadrilateral(); }
 			if (model instanceof FemModel && elementGeometry.equals(Shapes.TRIANGULAR)) { e = new Triangular(); e1 = new Triangular(); e2 = new Triangular(); e3 = new Triangular(); }
@@ -131,7 +140,7 @@ public abstract class AreaMeshing {
 
 			if (j != numberOfElements) {
 
-				if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) {
+				if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
 					if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
 						IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();
@@ -185,7 +194,7 @@ public abstract class AreaMeshing {
 
 				// (* Creating Last Internal Cell For Given Row if its closed. *)
 
-				if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) {
+				if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
 					if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
 						IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();

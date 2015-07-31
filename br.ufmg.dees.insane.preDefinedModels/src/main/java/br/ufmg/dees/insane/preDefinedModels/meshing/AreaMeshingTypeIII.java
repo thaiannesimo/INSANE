@@ -79,10 +79,18 @@ public class AreaMeshingTypeIII extends AreaMeshing {
             finalLayer = new AreaMeshingLayer(sBoundaries.get(2).getElementsList());
             leftLayer = new AreaMeshingLayer(sBoundaries.get(3).getElementsList());
 
-            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(0) == -1) { initialLayer.reverse(); }
-            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(1) == -1) { rightLayer.reverse(); }
-            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(2) == -1) { finalLayer.reverse(); }
-            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(3) == -1) { leftLayer.reverse(); }
+            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(0) == -1) {
+            	initialLayer.reverse();
+            }
+            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(1) == -1) {
+            	rightLayer.reverse();
+            }
+            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(2) == -1) {
+            	finalLayer.reverse();
+            }
+            if (surfaceGeometry.getSurfaceBoundariesDirectionSign().get(3) == -1) {
+            	leftLayer.reverse();
+            }
 
             ArrayList<AreaMeshingLayer> layersForElements = new ArrayList<AreaMeshingLayer>();
             layersForElements.add(initialLayer);
@@ -105,7 +113,9 @@ public class AreaMeshingTypeIII extends AreaMeshing {
 
             AreaMeshingLayer previousRow = getLayersForElements().get(r - 1);
             AreaMeshingLayer row = new AreaMeshingLayer();
-            if (!initialRow.hasOpenSides()) { row.setOpenSides(false); }
+            if (!initialRow.hasOpenSides()) {
+            	row.setOpenSides(false);
+            }
             getLayersForElements().add(row);
 
             createNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), rightLayer, finalLayer, leftLayer, nodesinternal, nodesactive, previousRow, row);
@@ -146,13 +156,21 @@ public class AreaMeshingTypeIII extends AreaMeshing {
 
             if (nodeIndex == 0)	{ // (* First node of a row. *)
 
-                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) { index = numberOfRows - rowIndex; }
-                if (elementType.equals(Shapes.QUADRATIC)) { index = (numberOfRows - rowIndex) * 2; }
+                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+                	index = numberOfRows - rowIndex;
+                }
+                if (elementType.equals(Shapes.QUADRATIC)) {
+                	index = (numberOfRows - rowIndex) * 2;
+                }
                 row.add(leftLayer.getNodesList().get(index));
 
             } else if (nodeIndex == numberOfNodes - 1)	{ // (* Last node of a row. *)
-                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)) { index = rowIndex; }
-                if (elementType.equals(Shapes.QUADRATIC)) { index = rowIndex * 2; }
+                if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+                	index = rowIndex;
+                }
+                if (elementType.equals(Shapes.QUADRATIC)) {
+                	index = rowIndex * 2;
+                }
                 row.add(rightLayer.getNodesList().get(index));
 
             } else { // (* Middle nodes node of a row. *)
@@ -166,7 +184,9 @@ public class AreaMeshingTypeIII extends AreaMeshing {
                         n = new BemNode(new IPoint3d(coords[0], coords[1], coords[2])); n.setLabel("" + nodesCount);
                         ((BemNode) n).setInternal(internal);
                         ((BemNode) n).setActive(active);
-                        if (!internal) { n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed()); }
+                        if (!internal) {
+                        	n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
+                        }
                     }
 
                     if (model instanceof FemModel) {
@@ -185,7 +205,9 @@ public class AreaMeshingTypeIII extends AreaMeshing {
         }
 
         int aux = 0;
-        if (!row.hasOpenSides()) { aux = -1; }
+        if (!row.hasOpenSides()) {
+        	aux = -1;
+        }
 
         if (elementType.equals(Shapes.QUADRATIC)) {
             for (Integer nodeIndex = 0; nodeIndex < numberOfNodes + aux; nodeIndex++) {
@@ -207,7 +229,9 @@ public class AreaMeshingTypeIII extends AreaMeshing {
                             n = new BemNode(new IPoint3d(coords[0], coords[1], coords[2])); n.setLabel("" + nodesCount);
                             ((BemNode) n).setInternal(internal);
                             ((BemNode) n).setActive(active);
-                            if (!internal) { n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed()); }
+                            if (!internal) {
+                            	n.setNodeValues(Node.RESTRAINTS, surfaceGeometry.displacementPrescribed());
+                            }
                         }
 
                         if (model instanceof FemModel) {

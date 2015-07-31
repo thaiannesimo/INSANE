@@ -35,10 +35,12 @@ import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapter;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.materialMedia.degeneration.BEMDegenerationForCSDA;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -587,6 +589,36 @@ public class BemImplicit extends BemAssembler {
 					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
 					IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
 					IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
+					
+					// ------------------
+					
+					ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+					
+					if (nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont
+							&& !((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
+						
+						((BEMDegenerationForCSDA) bn.getDgn()).checkAndActivateDiscontinuity();
+						
+						if (((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
+							System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " ***");
+							((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BEMDegenerationForCSDA) bn.getDgn()).getDiscontinuityNormalVector());
+							((BEMDegenerationForCSDA) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
+//							nodalS.set(bn.getDgn().mountDualInternalVariableVector(nodalE));
+							
+							//---------------------------------------------------------
+							
+							// (* Temporary normal vector change for symmetric formulation. *)
+							
+//							IVector vNormal = new IVector(((BEMDegenerationForCSDA) bn.getDgn()).getGeometricGradientVector());
+//							double norm = vNormal.norm();
+//							vNormal.scale(1.0 / norm);
+//							((BEMDegenerationForCSDA) bn.getDgn()).setDiscontinuityNormalVector(vNormal);
+							
+							//---------------------------------------------------------
+							
+						}
+						
+					}
 
 					// ------------------
 
@@ -596,7 +628,9 @@ public class BemImplicit extends BemAssembler {
 
 			}
 
-		} catch (Exception e) { e.printStackTrace(); }
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		return vSo;
 

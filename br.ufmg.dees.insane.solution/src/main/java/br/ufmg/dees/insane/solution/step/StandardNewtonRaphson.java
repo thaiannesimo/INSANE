@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.solution.iterativeStrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
@@ -83,6 +84,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	private SolverAdapter solverAdapter;
 	private double loadFactorMultiplier;
 	
+	private int stepCount = 0;
+	
 	/**
 	 * Constructor method.
 	 */
@@ -110,6 +113,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public void execute() throws Exception {
+          
+                int tempCount = 1;
 
 		x = assembler.getXu();
 		initialX = x;
@@ -179,6 +184,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				if (x.getSize() != dx.getSize()) { dx.setSize(x.getSize()); }
 				if (x.getSize() != dxp.getSize()) { dxp.setSize(x.getSize()); }
 				if (x.getSize() != dxq.getSize()) { dxq.setSize(x.getSize()); }
+								if (is instanceof ArcLengthControl) {
+					if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
+						((ArcLengthControl) is).getIncX().setSize(x.getSize());
+					}
+					if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
+						((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
+					}
+				}
 				this.f = assembler.getFp();
 			}
 			
@@ -190,9 +203,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			this.notifyObservers();
 
 			if (!convResult) {
-//				System.out.print("\nError = " + currentError + "\n");
+				if (tempCount == 50) {
+					tempCount = 0;
+					System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+				}
 				currentIteration++;
+				tempCount++;
 			} else {
+				System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = " + this.loadFactorTotal + "\n");
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;

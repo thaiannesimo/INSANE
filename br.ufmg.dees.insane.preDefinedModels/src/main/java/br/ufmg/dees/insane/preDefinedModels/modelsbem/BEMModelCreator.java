@@ -75,8 +75,18 @@ public class BEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.BEM_MODELIX)) { mI = new BEM_ModelIX(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_TENSION_TEST_SPECIMEN_4)) { mI = new BEM_TensionTestSpecimen4(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) { mI = new BEM_DamagedBeam(); }
-
-
+		if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP)) { mI = new BEM_TwoNotchedStrip(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP_2)) { mI = new BEM_TwoNotchedStrip2(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CRACK_OPENING_TYPE_I)) { mI = new BEM_CrackOpeningTypeI(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_NOTCHED_STRIP)) { mI = new BEM_RectangNotchedStrip(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) { mI = new BEM_CSDA_ex00(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX01)) { mI = new BEM_CSDA_ex01(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX02)) { mI = new BEM_CSDA_ex02(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX03)) { mI = new BEM_CSDA_ex03(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX04)) { mI = new BEM_CSDA_ex04(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX05)) { mI = new BEM_CSDA_ex05(); }
+		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX06)) { mI = new BEM_CSDA_ex06(); }
+		
 		// ----------------------------------------------------------------
 
 		if (Solver.getProblem().equals(ModelSelector.BEM_I_TUNNEL1)) { mI = new BEM_ITunnel1(); }

@@ -142,25 +142,19 @@ public class BemNode extends Node {
 		// node first initialization setting the same material,
 		// constitutive and analysis model on all model nodes.
 		// yet to check alternative ways!!
-
+		
 		if (this.getDgn() == null) {
 
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setOriginalLabel("PrescribedDegeneration");
-			dgn.setMaterial(mat);
 			Representation rep = new Representation(cm, am);
-			rep.init();
+			dgn.setMaterial(mat);
 			rep.setCartesianCoords(getPoint());
-			rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
 			dgn.setRepresentation(rep);
+			dgn.init();
 
 			setDgn(dgn);
 
-		}
-
-		// Temporary, yet to see a better way to initialize it.
-		if (am.getNumberOfInternalVariables() != 5) {
-			try { getDgn().mountDualInternalVariableVector(new IVector(am.getNumberOfInternalVariables())); } catch (Exception e) { e.printStackTrace(); }
 		}
 
 		// ----------------------------------------

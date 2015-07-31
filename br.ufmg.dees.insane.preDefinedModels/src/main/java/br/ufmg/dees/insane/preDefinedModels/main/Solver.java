@@ -53,7 +53,7 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
+	private static ModelSelector problem = ModelSelector.BEM_CSDA_EX00;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
@@ -63,17 +63,17 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+	private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
 	private static String solverType = AnalysisSelector.CROUT;
 
-	private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
+	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-	private static int maxNumberOfIterations = 100;
+	private static int maxNumberOfIterations = 50000;
 	private static double convergenceTolerance = 1E-4;
-	private static int convergenceType = 2;
+	private static int convergenceType = 1;
 
 	private static boolean toleranceControl = false;
 	private static int numberOfIterationsToChangeTolerance = 30;
@@ -89,7 +89,7 @@ public class Solver {
 	private static FirstBIEFormulation firstBieDomainFormulation = FirstBIEFormulation.C;
 
 	private static SecondBIESelector secondBie = SecondBIESelector.IVBIE;
-	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.BR;
+	private static SecondBIEFormulation secondBieBoundaryFormulation = SecondBIEFormulation.NONE;
 	private static SecondBIEFormulation secondBieDomainFormulation = SecondBIEFormulation.C;
 
 	private static String nonLinearInitialField = Degeneration.IVAR;
@@ -98,12 +98,12 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 	//-------------------------------------------------------------------------------
 
-	private static Integer discretizationFactorInitial = 2;
-	private static Integer discretizationFactorFinal = 4;
+	private static Integer discretizationFactorInitial = 0;
+	private static Integer discretizationFactorFinal = 0;
 	private static Integer discretizationFactorStep = 1;
 
-	private static Integer numberOfStepsInitial = 70;
-	private static Integer numberOfStepsFinal = 110;
+	private static Integer numberOfStepsInitial = 100;
+	private static Integer numberOfStepsFinal = 100;
 	private static Integer numberOfStepsStep = 40;
 
 	private static Integer sizeFactorInitial = 1;
@@ -120,7 +120,7 @@ public class Solver {
 	// same approximation.
 
 	private static String shapeType1D = ShapeTypeSelector.LINEAR;
-	private static String shapeType2D = ShapeTypeSelector.CONSTANT;
+	private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
 	private static String shapeType3D = ShapeTypeSelector.NONE;
 
 	private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -932,6 +932,7 @@ public class Solver {
 		FEM_RECTANGULAR_STRIP_2,
 		FEM_RECTANGULAR_STRIP_4,
 		FEM_DAMAGED_BEAM,
+		FEM_3_POINT_BENDING_NOTCHED_BEAM,
 
 		// ---------------
 		// ----- BEM -----
@@ -969,7 +970,19 @@ public class Solver {
 		BEM_MODELVI,
 		BEM_MODELIX,
 		BEM_TENSION_TEST_SPECIMEN_4,
-
+		BEM_TWO_NOTCHED_STRIP,
+		BEM_TWO_NOTCHED_STRIP_2,
+		BEM_CRACK_OPENING_TYPE_I,
+		BEM_RECTANGULAR_NOTCHED_STRIP,
+		BEM_3_POINT_BENDING_NOTCHED_BEAM,
+		BEM_CSDA_EX00,
+		BEM_CSDA_EX01,
+		BEM_CSDA_EX02,
+		BEM_CSDA_EX03,
+		BEM_CSDA_EX04,
+		BEM_CSDA_EX05,
+		BEM_CSDA_EX06,
+		
 		// - 2D Elasticity Infinite Domain
 
 		BEM_I_TUNNEL1,

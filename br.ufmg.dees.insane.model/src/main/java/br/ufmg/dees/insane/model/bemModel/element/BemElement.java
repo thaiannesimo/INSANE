@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrator;
@@ -239,6 +240,11 @@ public class BemElement extends ParametricElement {
 	}
 
 	// --------------------------------------------------------------------
+	
+	/** {@inheritDoc} */
+	public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
+		this.init();		
+	}
 
 	@Override
 	public void init() {

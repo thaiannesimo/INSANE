@@ -30,7 +30,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -139,11 +142,33 @@ public class BemConstantElement extends BemElement {
 			// (* NEXT LINES IMPOSED FOR PROGRESSIVE CELL ACTIVATION ONLY:
 		
 			for (int i = 0; i < this.getIncidence().size(); i++) {
-				if (!((BemNode) this.getIncidence().get(i).getNode()).isActive()) {
+				if (!((BemNode) this.getIncidence().get(i).getNode()).isActive() || !this.isActive()) {
 					n.setActive(false);
 				}
 			}
 		
+			// *)
+			
+			// (* NEXT LINES IMPOSED FOR PRE-EXISTING DEGENERATION:
+			
+			int count = 0;
+			int inc = 0;
+			
+			for (int i = 0; i < this.getIncidence().size(); i++) {
+				if (((BemNode) this.getIncidence().get(i).getNode()).getDgn() != null) {
+					count++;
+					inc = i;
+				}
+			}
+			if (count != 0) {
+				n.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
+				for (int i = 0; i < this.getIncidence().size(); i++) {
+					if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
+						((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
+					}
+				}
+			}
+			
 			// *)
 		
 			defineGeometricShape();
@@ -161,7 +186,12 @@ public class BemConstantElement extends BemElement {
 
 		super.init();
 
-	}	
+	}
+	
+	/** {@inheritDoc} */
+	public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
+		this.init();		
+	}
 
 	/** A method to define the geometric Shape Function. */
 	private void defineGeometricShape() {
@@ -201,7 +231,9 @@ public class BemConstantElement extends BemElement {
 	public boolean coincidesWithAnElementBoundaryPoint(BemNode n) {
 
 		for (int i = 0; i < geometricIncidences.size(); i++) {
-			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) { return true; }
+			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) {
+				return true;
+			}
 		}
 		return false;
 		
@@ -211,7 +243,9 @@ public class BemConstantElement extends BemElement {
 	public int coincidesWithWhichBoundaryPoint(BemNode n) {
 
 		for (int i = 0; i < geometricIncidences.size(); i++) {
-			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) { return i; }
+			if (n.coincides((BemNode) geometricIncidences.get(i).getNode())) {
+				return i;
+			}
 		}
 		throw new UnsupportedOperationException();
 
@@ -222,8 +256,12 @@ public class BemConstantElement extends BemElement {
 	 * @return A boolean. */
 	public boolean checkIfSingular(BemNode n) {
 
-		if (this.coincidesWithAnElementIncidence(n)) { return true; }
-		if (this.coincidesWithAnElementBoundaryPoint(n)) { return true; }
+		if (this.coincidesWithAnElementIncidence(n)) {
+			return true;
+		}
+		if (this.coincidesWithAnElementBoundaryPoint(n)) {
+			return true;
+		}
 				
 		return false;
 
@@ -242,7 +280,9 @@ public class BemConstantElement extends BemElement {
 			meanLength = meanLength + geometricIncidences.get(i).getNode().getPoint().distance(geometricIncidences.get(i - 1).getNode().getPoint());
 		}
 		
-		if (geometricIncidences.size() > 0) { meanLength = meanLength / geometricIncidences.size(); } 
+		if (geometricIncidences.size() > 0) {
+			meanLength = meanLength / geometricIncidences.size();
+		} 
 		
 		return meanLength;		
 
@@ -555,7 +595,9 @@ public class BemConstantElement extends BemElement {
 			double[] coords = new double[getAnalysisModel().getDominion()];
 			coords[0] = geometricIncidences.get(i).getX();
 			coords[1] = geometricIncidences.get(i).getY();
-			if (coords.length > 2) { coords[2] = geometricIncidences.get(i).getZ(); }
+			if (coords.length > 2) {
+				coords[2] = geometricIncidences.get(i).getZ();
+			}
 			
 			bPoints[i] = new IPoint3d(coords);
 		}

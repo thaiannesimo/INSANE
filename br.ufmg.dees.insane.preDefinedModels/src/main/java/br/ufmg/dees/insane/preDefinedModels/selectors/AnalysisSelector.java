@@ -150,6 +150,8 @@ public abstract class AnalysisSelector {
 			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
 			System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
 			throw new UnsupportedOperationException();
 		}

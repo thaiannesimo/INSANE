@@ -45,6 +45,7 @@ public class ConstitutiveModelSelector {
 	public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
 	public static final String CM_UNIFIED_SLF_JU = "CM_UNIFIED_SLF_JU";
 	public static final String CM_UNIFIED_SLF_SIMO_JU = "CM_UNIFIED_SLF_SIMO_JU";
+	public static final String CM_UNIFIED_SLF_OLIVER = "CM_UNIFIED_SLF_OLIVER";
 	public static final String CM_UNIFIED_SLF_LEMAITRE_CHABOCHE = "CM_UNIFIED_SLF_LEMAITRE_CHABOCHE";
 	public static final String CM_UNIFIED_SLF_DEBORST = "CM_UNIFIED_SLF_DEBORST";
 
@@ -94,6 +95,11 @@ public class ConstitutiveModelSelector {
 				model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
 				return;
 			}
+			
+			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER)) {
+				model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
+				return;
+			}
 
 			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
 				model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
@@ -126,6 +132,8 @@ public class ConstitutiveModelSelector {
 			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);  return; }
 			System.out.print("\n\nCould not defined constitutive model by using the problem materials. \n\n");
 			throw new UnsupportedOperationException();
 		}

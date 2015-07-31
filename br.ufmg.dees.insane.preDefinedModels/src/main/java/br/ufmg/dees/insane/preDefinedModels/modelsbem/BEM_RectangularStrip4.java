@@ -30,9 +30,12 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.preDefinedModels.geometry.Geometry;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.preDefinedModels.geometry.GeometryEdge;
@@ -77,7 +80,13 @@ public class BEM_RectangularStrip4 extends BEMModelInstance {
 	private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 	private static double[] matMazParams1 = new double[] { 0.00008, 0.99, 1500.0 };
 
-	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.0001 * a };
+	private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.001 * a };
+	
+	private static String[] particElem = new String[] {"E5"};
+	
+	private static int[][] initDiscontElemEdges = new int[][] { {0, 1} };
+	
+	private static double[] initDiscontPositions = new double[] {0.5};
 
 	private static RectangularStripLoads load = RectangularStripLoads.UNIFORM_TRACTION_I;
 
@@ -296,6 +305,33 @@ public class BEM_RectangularStrip4 extends BEMModelInstance {
 		//		}
 
 	}
+	
+	@Override
+	public void activateParticularCells(BemModel model) {
+		
+		for (int i = 0; i < particElem.length; i++) {
+			
+			BemElement be = model.getElementByLabel(particElem[i]);
+			
+			if (be.isInternal() && !be.isActive()) {
+				
+				be.setActive(true);
+				
+				if (be instanceof BemElementWithEmbeddedDiscont) {	
+					
+					ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();				
+					initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][0]));
+					initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][1]));
+					((BemElementWithEmbeddedDiscont) be).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+					((BemElementWithEmbeddedDiscont) be).setInitDiscontPos(initDiscontPositions[i]);
+					
+				}
+				
+			}
+			
+		}
+		
+	}
 
 	// ---------------------------------------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------------
@@ -339,8 +375,21 @@ public class BEM_RectangularStrip4 extends BEMModelInstance {
 			MaterialSelector.setMazars(model, 0, dE, dNu, new double[] {0.0001, 0.95, 10000.0, 1.0, 3000.0});
 			return true;
 		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+			MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, new double[] {0.0145, 0.999, 15.0});
+			return true;
+		}
 		if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
 			MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, new double[] {0.00002, 0.05, 0.05, 20.0, 2.0, 0.0, 0.02});
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+			double dE = 37000.0;
+			double dNu = 0.2;
+			double ft = 3.0;
+			double gf = 0.069;
+			double[] param = new double[] {(ft / Math.sqrt(dE)), 0.0, gf};			
+			MaterialSelector.setExponentialForCSDASimoJu(model, 0, dE, dNu, param);
 			return true;
 		}
 
