@@ -47,6 +47,12 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 	
+	public static final String TRACE_STRAIN_TENSOR = "TRACE_STRAIN_TENSOR";
+	
+	public static final String POSITIVE_TRACE_STRAIN_TENSOR = "POSITIVE_TRACE_STRAIN_TENSOR";
+	
+	public static final String NEGATIVE_TRACE_STRAIN_TENSOR = "NEGATIVE_TRACE_STRAIN_TENSOR";
+	
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
 	public static final String W_P = "WP";
@@ -87,8 +93,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double kp = (1.0 - wt) * k0;
 		double kn = (1.0 - wc) * k0;
 
-		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
-		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double tre = (Double)cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
 		double hp = this.getHeavyside(tre);
 		double hn = this.getHeavyside(-tre);
 
@@ -125,9 +130,9 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
-		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
-		double trp = this.getPositiveTrace(strain);
-		double trn = this.getNegativeTrace(strain);
+		double tre = (Double)cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
+		double trp = (Double)cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+		double trn = (Double)cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
 
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
@@ -157,8 +162,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
-		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double tre = (Double)cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
 		double hp = this.getHeavyside(tre);
 		double hn = this.getHeavyside(-tre);
 		
@@ -202,16 +206,16 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
-		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
 
 		double m = (1.0 - wt) * (1.0 - wc) * m0;
 		double kp = (1.0 - wt) * k0;
 		double kn = (1.0 - wc) * k0;
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
-		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
-		double trp = this.getPositiveTrace(strain);
-		double trn = this.getNegativeTrace(strain);
+		double tre = (Double)cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR);
+		double trp = (Double)cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+		double trn = (Double)cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
 
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
@@ -242,6 +246,26 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		Tensor strain = new Tensor(2);
 		strain.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		cv.put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, tre);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, new Double(trp));
+		cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, new Double(trn));
+		
+		double kpPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
+		double knPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+		
+		if (Math.abs(trp - kpPrev) > 0.00000001) {
+			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, trp);
+		} else{
+			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpPrev);
+		}
+		if (Math.abs(Math.abs(trn) - Math.abs(knPrev)) >  0.00000001) {
+			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, trn);
+		} else{
+			cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knPrev);
+		}
 		
 		this.unLoadLaw(e, am, mat, cv, previous);  
 		
@@ -259,14 +283,18 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 	 * @throws Exception exc.
 	 */
 	protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
-		double trp = this.getPositiveTrace(strain);
-		double trn = this.getNegativeTrace(strain);
+		double trp = (Double)cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR);
+		double trn = (Double)cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR);
 
-		double wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
-		double wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
-		double dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
-		double dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
+//		double wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
+//		double wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
+//		double dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
+//		double dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
+		
+		double wp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_P);
+		double wn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_N);
+		double dwpdkp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
+		double dwndkn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
 
 		double kpCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
 		double knCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
@@ -275,22 +303,22 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		
 		double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
 		double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
-
-		if (Math.abs(trp - kpCur) > 0.00000001) {
-			kpCur = trp;
-		}
-		if (Math.abs(trn) > Math.abs(knCur)) {
-			knCur = trn;
-		}
-		if (kpCur < k0P) {
-			kpCur = k0P;
-		}
-		if (Math.abs(knCur) < k0N) {
-			knCur = -k0N;
-		}
-
-		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpCur);
-		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knCur);
+//
+//		if (Math.abs(trp - kpCur) > 0.00000001) {
+//			kpCur = trp;
+//		}
+//		if (Math.abs(trn) > Math.abs(knCur)) {
+//			knCur = trn;
+//		}
+//		if (kpCur < k0P) {
+//			kpCur = k0P;
+//		}
+//		if (Math.abs(knCur) < k0N) {
+//			knCur = -k0N;
+//		}
+//
+//		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpCur);
+//		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knCur);
 
 		double ft = trp - kpCur;
 		if (Math.abs(ft) < 0.00000001) {
@@ -395,12 +423,12 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 	
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 9;
+		return 8;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 8;
+		return 9;
 	}
 
 	/** {@inheritDoc} */
@@ -412,6 +440,10 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
 
 		cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, t);
+		cv.put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, 0.0);
+		cv.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, 0.0);
+		cv.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, 0.0);
+		
 		cv.put(MLFICMVolumetricDamageModelFilter.W_P, 0.0);
 		cv.put(MLFICMVolumetricDamageModelFilter.W_N, 0.0);
 		cv.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
@@ -439,6 +471,9 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		previous.put(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, cv.get(MLFICMVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR));
+		previous.put(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, cv.get(MLFICMVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR));
+		previous.put(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, cv.get(MLFICMVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR));
 		previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P));
 		previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N));
 		previous.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, cv.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P));

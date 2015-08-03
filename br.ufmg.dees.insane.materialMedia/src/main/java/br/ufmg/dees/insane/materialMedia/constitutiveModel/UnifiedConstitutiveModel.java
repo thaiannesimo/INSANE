@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCM_Unidim
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -187,7 +188,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			((SLFEPCMLemaitre) this.getFilter()).returnMapping(e, am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
+		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter || this.getFilter() instanceof MLFICM_NonLocal_VolumetricDamageModelFilter) {
 			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
 			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else if (this.getFilter() instanceof SLFEPCMVMisesMixHardening) {

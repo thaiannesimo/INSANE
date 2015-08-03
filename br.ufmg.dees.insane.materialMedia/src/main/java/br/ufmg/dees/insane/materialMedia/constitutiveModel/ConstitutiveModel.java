@@ -68,18 +68,19 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMOliver;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_DeVree;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_Ju;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_LemaitreChaboche;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_Mazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_MazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SIDamageMazars;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICM_NonLocal_SimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCM_NonLocal_SODamageDeBorst_Filter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_DeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_Ju;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_LemaitreChaboche;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_Mazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_MazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_SIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFICM_NonLocal_SimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
@@ -611,6 +612,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel");
 			MLFICMVolumetricDamageModelFilter filter = new MLFICMVolumetricDamageModelFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("MLFICM_NonLocal_Volumetric_DamageModel")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_NonLocal_Volumetric_DamageModel");
+			MLFICM_NonLocal_VolumetricDamageModelFilter filter = new MLFICM_NonLocal_VolumetricDamageModelFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
