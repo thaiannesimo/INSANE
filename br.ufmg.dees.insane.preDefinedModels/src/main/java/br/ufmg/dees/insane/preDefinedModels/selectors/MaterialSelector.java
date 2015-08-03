@@ -57,6 +57,7 @@ public class MaterialSelector {
 	public static final String M_LEMAITRE_CHABOCHE = "LEMAITRE_CHABOCHE";
 	public static final String M_SIMO_JU_WITH_STRONG_DISCONT = "M_SIMO_JU_WITH_STRONG_DISCONT";
 	public static final String M_OLIVER_WITH_STRONG_DISCONT = "M_OLIVER_WITH_STRONG_DISCONT";
+	public static final String M_OLIVER = "OLIVER";
 
 
 	/**@param model A BemModel.
@@ -102,9 +103,9 @@ public class MaterialSelector {
 				return;
 			}
 
-			if (Solver.getMaterial().equals(M_SIMO_JU) || Solver.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT) || Solver.getMaterial().equals(M_OLIVER_WITH_STRONG_DISCONT)) {
+			if (Solver.getMaterial().equals(M_SIMO_JU) || Solver.getMaterial().equals(M_OLIVER) || Solver.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT) || Solver.getMaterial().equals(M_OLIVER_WITH_STRONG_DISCONT)) {
 				model.add(new SimoJuMaterial());
-				model.add(new SimoJuMaterial());
+//				model.add(new SimoJuMaterial());
 				return;
 			}
 

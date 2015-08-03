@@ -29,6 +29,9 @@ package br.ufmg.dees.insane.preDefinedModels.selectors;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.returnMapping.ClosestPointProjection;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;
@@ -65,7 +68,9 @@ public class ConstitutiveModelSelector {
 		if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
 			if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
-				model.add(ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", ""));
+				ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
+				((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
+				model.add(cm);
 				return;
 			}
 
@@ -131,6 +136,7 @@ public class ConstitutiveModelSelector {
 			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);  return; }
+			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) { Solver.setMaterialType(MaterialSelector.M_OLIVER, CM_UNIFIED_SLF_OLIVER);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);  return; }
 			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) { Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);  return; }

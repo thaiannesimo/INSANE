@@ -673,12 +673,59 @@ public class CompactOutput {
 							out.write("NODE: " + n.getLabel() + "\n\n");
 							out.write("Discontinuity Parameters:" + "\n\n");
 							String spaces18 = "                  ";
-							String spaces21 = "                     ";
 							String spaces22 = "                      ";
 							if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
 								out.write(" " + "Step" + "    " + "LF" + spaces22 + "N1" + spaces22 + "N2" + spaces22 
 										+ "[[U1]]" + spaces18 + "[[U2]]" + spaces18 + "d_Phi1" + spaces18 
 										+ "d_Phi2" + spaces18 + "Damage variable" + "         " + "Kappa " + spaces18 + "Kappa Lim" + "\n");
+							}
+							out.close();
+
+						}
+
+						FileWriter fstream = new FileWriter(file, true);
+						BufferedWriter out = new BufferedWriter(fstream);
+
+						String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + discontNormal + displJump + gradPhi + fmt.format(damageVar) + " \t" + fmt.format(kappa) + " \t" + fmt.format(elim);
+
+						out.write(s + "\n");
+
+						out.close();
+
+					} catch (IOException e) {
+						throw new UnsupportedOperationException("Exception.");
+					}
+					
+				}
+				
+				if (((UnifiedConstitutiveModel) bn.getDgn().getRepresentation().getCm()).getFilter() instanceof IsotropicConstitutiveModelFilter) {
+			
+					double damageVar = 0.0;
+					double kappa = 0.0;
+					double elim = 0.0;
+
+					damageVar = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
+					kappa = (Double) bn.getDgn().getRepresentation().getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
+					elim = (bn.getDgn().getMaterial().getDamageLaw()).getKappa0();
+
+					
+					try {
+
+						(new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+						File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + "_DamagetParam.txt");
+
+						if (file.exists() && currentStep == 0) { file.delete(); }
+
+						if (currentStep == 0) {
+
+							FileWriter fstream = new FileWriter(file);
+							BufferedWriter out = new BufferedWriter(fstream);
+							out.write("NODE: " + n.getLabel() + "\n\n");
+							out.write("Damage Parameters:" + "\n\n");
+							String spaces18 = "                  ";
+							String spaces22 = "                      ";
+							if (numberOfDoF == 2 && numberOfIntVar == 3 && numberOfDualIntVar == 3) {
+								out.write(" " + "Step" + "    " + "LF" + spaces22 + "Damage variable" + "         " + "Kappa " + spaces18 + "Kappa Lim" + "\n");
 							}
 							out.close();
 

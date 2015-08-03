@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMOliver;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.Damageable;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
@@ -198,6 +199,9 @@ public class SimoJuMaterial extends Material implements Damageable, Serializable
 	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
 		if (constModel instanceof UCMSingleLoadingFunction) {
 			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMSimoJu) {
+				return true;				
+			}
+			if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMOliver) {
 				return true;				
 			}
 		}

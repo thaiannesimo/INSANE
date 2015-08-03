@@ -31,6 +31,7 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -114,7 +115,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	/** {@inheritDoc} */
 	public void execute() throws Exception {
           
-                int tempCount = 1;
+        int tempCount = 1;
 
 		x = assembler.getXu();
 		initialX = x;
@@ -131,6 +132,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 		solverAdapter.setAssembler(assembler);
 		solverAdapter.initIterationSolverVariables();
+		
+		stepCount++;
 
 		currentIteration = 1;
 
@@ -159,7 +162,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 			double lf;
 			if (currentIteration == 1) {
-				if (is.getStep().getLabel() == 1) {
+				if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
 					lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
 				} else {
 					lf = is.getPredictor();

@@ -79,6 +79,7 @@ public class BEMModelCreator {
 		if (Solver.getProblem().equals(ModelSelector.BEM_TWO_NOTCHED_STRIP_2)) { mI = new BEM_TwoNotchedStrip2(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_CRACK_OPENING_TYPE_I)) { mI = new BEM_CrackOpeningTypeI(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_NOTCHED_STRIP)) { mI = new BEM_RectangNotchedStrip(); }
+//		if (Solver.getProblem().equals(ModelSelector.BEM_STRAIN_LOC_BENDING_BEAM)) { mI = new BEM_StrainLoc_BendingBeam(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX00)) { mI = new BEM_CSDA_ex00(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX01)) { mI = new BEM_CSDA_ex01(); }
 		if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_EX02)) { mI = new BEM_CSDA_ex02(); }

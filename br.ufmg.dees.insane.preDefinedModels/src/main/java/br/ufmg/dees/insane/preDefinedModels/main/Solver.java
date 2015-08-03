@@ -53,7 +53,7 @@ public class Solver {
 	//-------------------------------------------------------------------------------
 
 	private static boolean solve = true;
-	private static ModelSelector problem = ModelSelector.BEM_CSDA_EX00;
+	private static ModelSelector problem = ModelSelector.BEM_RECTANGULAR_STRIP_4;
 	private static MethodSelector method = MethodSelector.AUTO;
 
 	//-------------------------------------------------------------------------------
@@ -63,13 +63,13 @@ public class Solver {
 
 	//-------------------------------------------------------------------------------
 
-	private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
+	private static String material = MaterialSelector.M_OLIVER;
 	private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
 	private static String analysis = AnalysisSelector.AUTO;
 
 	private static String solverType = AnalysisSelector.CROUT;
 
-	private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
+	private static String iterativeStrategy = IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL;
 
 	private static int maxNumberOfIterations = 50000;
 	private static double convergenceTolerance = 1E-4;
@@ -102,8 +102,8 @@ public class Solver {
 	private static Integer discretizationFactorFinal = 0;
 	private static Integer discretizationFactorStep = 1;
 
-	private static Integer numberOfStepsInitial = 100;
-	private static Integer numberOfStepsFinal = 100;
+	private static Integer numberOfStepsInitial = 200;
+	private static Integer numberOfStepsFinal = 200;
 	private static Integer numberOfStepsStep = 40;
 
 	private static Integer sizeFactorInitial = 1;
@@ -120,7 +120,7 @@ public class Solver {
 	// same approximation.
 
 	private static String shapeType1D = ShapeTypeSelector.LINEAR;
-	private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
+	private static String shapeType2D = ShapeTypeSelector.CONSTANT;
 	private static String shapeType3D = ShapeTypeSelector.NONE;
 
 	private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -130,7 +130,7 @@ public class Solver {
 
 	private static boolean domainDiscretization = true;
 	
-	private static boolean progressiveCellActivation = true;
+	private static boolean progressiveCellActivation = false;
 
 	private static boolean allowStrayNodes = false;
 
@@ -975,6 +975,7 @@ public class Solver {
 		BEM_CRACK_OPENING_TYPE_I,
 		BEM_RECTANGULAR_NOTCHED_STRIP,
 		BEM_3_POINT_BENDING_NOTCHED_BEAM,
+		BEM_STRAIN_LOC_BENDING_BEAM,
 		BEM_CSDA_EX00,
 		BEM_CSDA_EX01,
 		BEM_CSDA_EX02,
