@@ -30,9 +30,9 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -56,7 +56,7 @@ public class NonLocalFemAssembler extends FemAssembler{
 
 	/**
 	 * @throws Exception
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#updateNonLocalVariables()
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.NonLocalApproach#updateNonLocalVariables()
 	 */
 	public void updateLocalVariables() throws Exception {
 		// atualiza as deformacoes, contudo, estas nao sao necessariamente as
@@ -68,10 +68,10 @@ public class NonLocalFemAssembler extends FemAssembler{
 			while (it.hasNext()) {
 				Degeneration dgn = it.next();
 				IVector intVar = element.getPointInternalVariables(dgn);
-//				 dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE,intVar);
+				 //dgn.getRepresentation().setConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE,intVar);
 				UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
 				UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
-//				((NonLocalApproach)filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
+				//((NonLocalApproach)filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
 			}
 		}
 	}
