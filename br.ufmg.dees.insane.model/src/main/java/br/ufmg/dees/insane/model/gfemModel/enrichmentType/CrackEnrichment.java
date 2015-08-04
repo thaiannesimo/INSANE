@@ -79,7 +79,7 @@ public class CrackEnrichment extends EnrichmentType {
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
 		double xi = currentNode.getX();
 		double yi = currentNode.getY();
@@ -156,7 +156,7 @@ public class CrackEnrichment extends EnrichmentType {
 	}
 
 	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
 		double x0 = initialPoint.get(0);
 		double y0 = initialPoint.get(1);
@@ -252,7 +252,7 @@ public class CrackEnrichment extends EnrichmentType {
 	}
 
 	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
 		double x0 = initialPoint.get(0);
 		double y0 = initialPoint.get(1);
@@ -1032,30 +1032,6 @@ public class CrackEnrichment extends EnrichmentType {
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, ElementNode currentNode,
-			Element element) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, ElementNode currentNode,
-			Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-			IVector naturalCoordsInGlobalCoords, ElementNode currentNode,
-			Element localElement) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
 			IVector naturalCoordsInGlobalCoords, double[] g,
 			ElementNode currentNode, Element localElement) {
@@ -1073,6 +1049,30 @@ public class CrackEnrichment extends EnrichmentType {
 	public void setOriginalShape(Shape originalShape) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, double[] g,
+			ElementNode currentNode, Element localElement) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }
