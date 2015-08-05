@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a ElastoPlastic VonMises constitutive model.
+ * This class represents a ElastoPlastic Ottosen constitutive model.
  * @author Danilo Bento Oliveira
  * @since 29/05/2015
  */
@@ -76,41 +76,6 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 	}
 
 	/**
-	 * Returns the K parameter of this Material.
-	 * 
-	 * @return The K parameter.
-	 */
-	public double getK(Material mat, HashMap<Object, Object> cv) {
-		double K = 0.1;
-		K = mat.getMaterialValues(Ottosen.F_CTM) / mat.getMaterialValues(Ottosen.F_CM);
-		return K;
-	}
-	
-	public double geta(Material mat, HashMap<Object, Object> cv) {
-		double a = 0.0;
-		a = 1.0 / (9.0 * Math.pow(this.getK(mat, cv), 1.4));
-		return a;
-	}
-	
-	public double getb(Material mat, HashMap<Object, Object> cv) {
-		double b = 0.0;
-		b = 1.0 / (3.7 * Math.pow(this.getK(mat, cv), 1.1));
-		return b;
-	}
-	
-	public double getc1(Material mat, HashMap<Object, Object> cv) {
-		double c1 = 0.0;
-		c1 = 1.0 / (0.7 * Math.pow(this.getK(mat, cv), 0.9));
-		return c1;
-	}
-	
-	public double getc2(Material mat, HashMap<Object, Object> cv) {
-		double c2 = 0.0;
-		c2 = 1.0  - (6.8  * Math.pow(this.getK(mat, cv) - 0.07, 2));
-		return c2;
-	}
-	
-	/**
 	 * Associated plasticity the inelastic gradient n=m.
 	 * @param am am
 	 * @param mat mat
@@ -130,38 +95,6 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 			Tensor aux = dfdI1.add2(this.getdfdJ2(am, mat, cv));
 			Tensor aux2 = aux.add2(this.getdfdJ3(am, mat, cv));
 			return aux2;
-		/*	double I1 = this.getI1(cv);
-			double j2 = this.getJ2(cv);
-			double j3 = this.getJ3(cv);
-			double lambda = this.getLambda(am, mat, cv);
-			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
-			double cos = this.getcos3Theta(am, mat, cv);
-			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-			double sy = mat.getMaterialValues(Ottosen.YIELDING);
-			double a = this.geta(mat, cv);
-			double b = this.getb(mat, cv);
-			double h = 2.0 * Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))); 
-			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.sin(Math.acos(cos)) * Math.pow(j2, 2.5));
-			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.sin(Math.acos(cos)) * Math.pow(j2, 1.5));
-			double dfdj2 = (a + (sy + q) * (lambda / Math.sqrt(j2) + DLambdaDO * dOdj2 * Math.sqrt(j2))) / h;
-			double dfdI1 = ((sy + q) * b) / h;
-			double dfdj3 = - ((sy + q) * DLambdaDO * dOdj3 * Math.sqrt(j2)) / h;
-		
-			Tensor d = new Tensor(2);
-			d.getTensor().setIdentity();
-			Tensor e = d.scale( - 2.0 * j2 / 3.0);
-			d.scale(-(1.0 / 3.0) * trSig);
-			Tensor s = sig.add2(d);
-			Tensor t = s.ikDOTkj(s);
-			s.scale2(dfdj2);
-			t.add(e);
-			t.scale(dfdj3);
-			Tensor f = new Tensor(2);
-			f.getTensor().setIdentity();
-			f.scale(dfdI1);
-			t.add2(f);
-			s.add2(t);
-			return s;*/
 		}
 		return sig;
 	}
@@ -218,13 +151,40 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 			double lambda = this.getLambda(am, mat, cv);
 			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
 			double sy = mat.getMaterialValues(Ottosen.YIELDING);
-			double a = this.geta(mat, cv);
-			double b = this.getb(mat, cv);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
 			double h = 2.0 * Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))); 
 			double dfdI1 = ((sy + q) * b) / h;
 			Tensor d = new Tensor(2);
 			d.getTensor().setIdentity();
 			Tensor aux = d.scale2(dfdI1);
+			return aux;
+				}
+		return sig;
+	}
+	
+	
+	/**
+	 * @param cv cv.
+	 * @return d2fd2i1.
+	 */
+	private Tensor getdf2dI12(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = 8.0 * Math.pow((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5); 
+			double df2d2I12 = -(Math.pow((sy + q) * b, 2.0)) / h;
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			Tensor aux = d.scale2(df2d2I12);
 			return aux;
 				}
 		return sig;
@@ -263,8 +223,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
 			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
 			double sy = mat.getMaterialValues(Ottosen.YIELDING);
-			double a = this.geta(mat, cv);
-			double b = this.getb(mat, cv);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
 			double h = 2.0 * Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))); 
 			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
 			double dfdj2 = (a + (sy + q) * (lambda / Math.sqrt(j2) + DLambdaDO * dOdj2 * Math.sqrt(j2))) / h;
@@ -280,6 +240,42 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 	
 	/**
 	 * @param cv cv.
+	 * @return d2fd2j2.
+	 */
+	private Tensor getd2fdJ22(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
+			double D2LDJ22 = this.getD2LambdaDJ22(am, mat, cv);
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = 16.0 * Math.pow(j2* (a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5); 
+			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
+			double d2fdj22 = 4.0 * Math.pow(j2, 1.5) * Math.pow(a, 2.0) + 3.0 * Math.sqrt(j2) *  Math.pow(a * lambda, 2.0) + 4.0 * Math.pow(j2, 2.5) * Math.pow(sy + q, 2.0) 
+			+ 6.0 * j2 * a * (sy + q) * lambda -  4.0 * Math.pow(j2, 1.5) * Math.pow((sy + q), 2.0) * lambda * DLambdaDO * dOdj2 
+			- 8.0 * Math.pow(j2, 3.0) * a * (sy + q) * D2LDJ22  + 2.0 * I1 * b * Math.pow((sy + q), 2.0) * lambda 
+			- 8.0 * Math.pow(j2, 2.5) * Math.pow((sy + q), 2.0) * lambda * D2LDJ22 - 8.0 * I1* j2 * b * Math.pow((sy + q), 2.0) * D2LDJ22 
+			- 8.0 * I1* j2 * b * Math.pow((sy + q), 2.0) * DLambdaDO * dOdj2;
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor aux = s.scale2(-d2fdj22 / h);
+			return aux;
+				}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv. 
 	 * @return j3.
 	 */
 	private double getJ3(HashMap<Object, Object> cv) {
@@ -313,8 +309,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
 			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
 			double sy = mat.getMaterialValues(Ottosen.YIELDING);
-			double a = this.geta(mat, cv);
-			double b = this.getb(mat, cv);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
 			double h = 2.0 * Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))); 
 			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
 			double dfdj3 = - ((sy + q) * DLambdaDO * dOdj3 * Math.sqrt(j2)) / h;
@@ -333,6 +329,142 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 	
 	/**
 	 * @param cv cv.
+	 * @return d2fd2j3.
+	 */
+	private Tensor getd2fdJ32(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
+			double D2LDJ32 = this.getD2LambdaDJ32(am, mat, cv);
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = (sy + q) * Math.sqrt(j2) / (4.0 * Math.pow(j2* (a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5)); 
+			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
+			double d2fdj32 = 2.0 * j2 * a * D2LDJ32 - Math.sqrt(j2) * (sy + q) * Math.pow(DLambdaDO * dOdj3, 2.0) + 2.0 * I1 * b * (sy +q) * D2LDJ32 + 2.0 * Math.sqrt(j2) * (sy +q) * lambda *  D2LDJ32;  
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor f = new Tensor(2);
+			f.getTensor().setIdentity();
+			Tensor t = s.ikDOTkj(s).add2(f.scale( - 2.0 * j2 / 3.0));
+			Tensor aux = t.scale2(d2fdj32 * h);
+			Tensor aux2 = aux.ikDOTkj(t);
+			return aux2;
+				}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return d2fdj2j3.
+	 */
+	private Tensor getd2fdJ2J3(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
+			double D2LDJ2J3 = this.getD2LambdaDJ2J3(am, mat, cv);
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = (sy + q) * Math.sqrt(j2) / (8.0 * Math.pow(j2* (a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5)); 
+			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
+			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
+			double d2fdj2j3 = (sy + q) * lambda *  DLambdaDO * dOdj3 + 4.0 * Math.pow(j2, 1.5) * D2LDJ2J3 - 2.0 * j2 * (sy + q) *  DLambdaDO * dOdj2 * DLambdaDO * dOdj3 + 4.0 * (sy + q) * lambda * D2LDJ2J3 + 2.0 * I1 * b * (sy + q) * DLambdaDO * dOdj3 * 4.0 * I1 * Math.sqrt(j2) * b * (sy + q) * D2LDJ2J3;
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor f = new Tensor(2);
+			f.getTensor().setIdentity();
+			Tensor t = s.ikDOTkj(s).add2(f.scale( - 2.0 * j2 / 3.0));
+			Tensor aux = t.scale2(d2fdj2j3 * h);
+			return aux;
+				}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return d2fdj2di1.
+	 */
+	private Tensor getdf2dj2dI1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);	
+			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = 4.0 * Math.pow((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5); 
+			double df2dj2dI1 = -(sy + q) * b * ( 2.0 * a * Math.sqrt(j2) + (sy + q) * (lambda + 2.0 * j2 * DLambdaDO * dOdj2)) / h;
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor aux = s.scale2(df2dj2dI1);
+			return aux;
+				}
+		return sig;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return d2fdj3di1.
+	 */
+	private Tensor getdf2dj3dI1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);	
+			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double h = 8.0 * Math.sqrt(j2) * Math.pow((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5); 
+			double df2dj3dI1 = -Math.pow((sy + q), 2.0) * b * Math.sqrt(j2) *DLambdaDO * dOdj3 / h;
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor f = new Tensor(2);
+			f.getTensor().setIdentity();
+			Tensor t = s.ikDOTkj(s).add2(f.scale( - 2.0 * j2 / 3.0));
+			Tensor aux = t.scale2(df2dj3dI1);
+			return aux;
+				}
+		return sig;
+	}
+	
+		
+	/**
+	 * @param cv cv.
 	 * @return cos(3Theta).
 	 */
 	private double getcos3Theta(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -340,6 +472,9 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		double j2 = this.getJ2(cv);
 		double j3 = this.getJ3(cv);
 		double cos = (3.0 * Math.sqrt(3.0) * j3 ) / ( 2.0 * Math.pow (j2 , 1.5));
+		if(cos > 1.0){
+			cos = 1.0;
+		}
 		return cos;
 		
 	}
@@ -352,8 +487,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
 		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		if (trSig != 0) {
-		double c1 = this.getc1(mat, cv);
-		double c2 = this.getc2(mat, cv);
+		double c1 = ((Ottosen) mat).getc1();
+		double c2 = ((Ottosen) mat).getc2();
 		double cos = this.getcos3Theta(am, mat, cv);
 		
 		if (cos < 0) {
@@ -375,8 +510,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
 		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		if (trSig != 0) {
-		double c1 = this.getc1(mat, cv);
-		double c2 = this.getc2(mat, cv);
+		double c1 = ((Ottosen) mat).getc1();
+		double c2 = ((Ottosen) mat).getc2();
 		double cos = this.getcos3Theta(am, mat, cv);
 		if (cos < 0) {
 			dlamdadO = -(c1*c2 * Math.sin(Math.PI / 3.0 - (Math.acos(-c2*cos)) / 3.0)) / (Math.sin(Math.acos(-c2*cos)));
@@ -388,6 +523,71 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		return dlamdadO;
 	}
 	
+	/**
+	 * @param cv cv.
+	 * @return D2LambdaD2j2.
+	 */
+	private double getD2LambdaDJ22(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		double D2LambdaDJ22 = 0.0;
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double cos = this.getcos3Theta(am, mat, cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double c1 = ((Ottosen) mat).getc1();
+			double c2 = ((Ottosen) mat).getc2();
+			double a1 = (27.0 * Math.pow(c2 * j3, 2.0) * c1 * (2.0 * Math.sin(Math.pow(Math.acos(c2*cos) / 6.0 , 2.0)) - 1.0)) / (16.0 * Math.pow(j2, 5.0) - 108.0 * Math.pow(j2 * j3 * c2, 2.0));
+			double a2 = (Math.sqrt(177147.0) * Math.pow(j3 * c2, 3.0) * c1 * Math.sin(Math.acos(c2*cos) / 3.0)) / (4.0 * Math.pow(j2, 6.5) * Math.pow(4.0 - (27.0 * Math.pow(j3*c2, 2.0)) / Math.pow(j2, 3.0), 1.5));
+			double a3 = (Math.sqrt(675.0) * c1 * c2 * j3 * Math.sin(Math.acos(c2*cos) / 3.0)) / (4.0 * Math.pow(j2, 3.5) * Math.sqrt(4.0 - (27.0 * Math.pow(j3*c2, 2.0)) / Math.pow(j2, 3.0)));
+			D2LambdaDJ22 = a1 + a2 + a3;  
+			return D2LambdaDJ22;
+			}
+		return D2LambdaDJ22;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return D2LambdaD2j3.
+	 */
+	private double getD2LambdaDJ32(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		double D2LambdaD2J3 = 0.0;
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double cos = this.getcos3Theta(am, mat, cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double c1 = ((Ottosen) mat).getc1();
+			double c2 = ((Ottosen) mat).getc2();
+			D2LambdaD2J3 = (3.0 * c1 * Math.pow(c2, 2.0) * Math.cos(Math.acos(c2*cos) / 3.0)) / (4.0 * Math.pow(j2, 3.0) - 27.0 * Math.pow(j3 * c2, 2.0)) + (Math.sqrt(2187.0) * j3 * c1 * Math.pow(c2, 3.0) * Math.sin(Math.acos(c2 * cos) / 3.0 )) / (Math.pow(j2, 4.5)*Math.pow(4.0 - (27.0 * Math.pow(j3*c2, 2.0)) / Math.pow(j2, 3.0), 1.5));  
+			return D2LambdaD2J3;	 
+			}
+		return D2LambdaD2J3;
+	}
+	
+	/**
+	 * @param cv cv.
+	 * @return D2LambdaDj2j3.
+	 */
+	private double getD2LambdaDJ2J3(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		double D2LambdaDj2j3 = 0.0;
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+			double cos = this.getcos3Theta(am, mat, cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ3(cv);
+			double c1 = ((Ottosen) mat).getc1();
+			double c2 = ((Ottosen) mat).getc2();
+			double a1 = (9.0 * Math.pow(c2, 2.0) * j3 * c1 * Math.cos(Math.acos(c2*cos) / 3.0)) / (8.0 * Math.pow(j2, 4.0) - 54.0 * j2 * Math.pow(j3 * c2, 2.0));
+			double a2 = - (Math.sqrt(27.0) * c2 * c1 * Math.sin(Math.acos(c2*cos) / 3.0)) / (2.0 * Math.pow(j2, 2.5) * Math.sqrt(4.0 - (27.0 * Math.pow(j3*c2, 2.0)) / Math.pow(j2, 3.0)));
+			double a3 = - (Math.sqrt(19683.0) * c1 * Math.pow(c2, 3.0)  * Math.pow(j3, 2.0) * Math.sin(Math.acos(c2*cos) / 3.0)) / (2.0 * Math.pow(j2, 5.5) * Math.pow(4.0 - (27.0 * Math.pow(j3*c2, 2.0)) / Math.pow(j2, 3.0), 1.5));
+			D2LambdaDj2j3 = a1 + a2 + a3;  
+			return D2LambdaDj2j3;
+			}
+		return D2LambdaDj2j3;
+	}
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel=.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
@@ -401,8 +601,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		double I1 = this.getI1(cv);
 		double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
 		double sy = mat.getMaterialValues(Ottosen.YIELDING);
-		double a = this.geta(mat, cv);
-		double b = this.getb(mat, cv);
+		double a = ((Ottosen) mat).geta();
+		double b = ((Ottosen) mat).getb();
 		double lambda = this.getLambda(am, mat, cv);
 		double phi = Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))) - (sy + q);
 		return phi;
@@ -529,17 +729,160 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		double lambda = this.getLambda(am, mat, cv);
 		double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
 		double sy = mat.getMaterialValues(Ottosen.YIELDING);
-		double a = this.geta(mat, cv);
-		double b = this.getb(mat, cv);
+		double a = ((Ottosen) mat).geta();
+		double b = ((Ottosen) mat).getb();
 		double h = 2.0 * Math.sqrt((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1))); 
 		double f = 1.0 - ((lambda * Math.sqrt(j2) + b * I1 ) / h);
 		fYGIV.setElement(0, f);
-		return fYGIV;}
+		return fYGIV; 
+		}
 		IVector aux = new IVector(1);
-		aux.setElement(0,1.0);
+		aux.setElement(0, 1.0);
 		return aux;
 	}
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return vector
+	 */
+	
+	
+	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IMatrix d2fds2 = new IMatrix(3, 3);
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {	
+			
+			Tensor D2fDI12 = this.getdf2dI12(am, mat, cv);
+			Tensor D2fDJ22 = this.getd2fdJ22(am, mat, cv);
+			Tensor D2fDJ32 = this.getd2fdJ32(am, mat, cv);
+			Tensor D2fDI1DJ2 = this.getdf2dj2dI1(am, mat, cv);
+			Tensor D2fDI1DJ3 = this.getdf2dj3dI1(am, mat, cv);
+			Tensor D2fDJ2J3 = this.getd2fdJ2J3(am, mat, cv);
+			
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			
+			Tensor aux1 = D2fDI12.add2(D2fDI1DJ2.add2(D2fDI1DJ3));
+			Tensor aux2 = D2fDJ2J3.add2(D2fDJ22.add2(D2fDI1DJ2));
+			Tensor aux3 = aux2.ikDOTkj(s);
+			Tensor aux4 = D2fDJ2J3.ikDOTkj(s);
+			Tensor aux5 = D2fDI1DJ3.add2(D2fDJ32.add2(aux4));
+			
+			Tensor D2fDs2 = new Tensor(2);
+			D2fDs2 = aux1.add2(aux3.add2(aux5));
+			d2fds2.setElement(0, 0, D2fDs2.getElement(0, 0));
+			d2fds2.setElement(0, 1, D2fDs2.getElement(1, 0));
+			d2fds2.setElement(0, 2, D2fDs2.getElement(2, 0));
+			d2fds2.setElement(1, 0, D2fDs2.getElement(1, 0));
+			d2fds2.setElement(1, 1, D2fDs2.getElement(1, 1));
+			d2fds2.setElement(1, 2, D2fDs2.getElement(1, 2));
+			d2fds2.setElement(2, 0, D2fDs2.getElement(2, 0));
+			d2fds2.setElement(2, 1, D2fDs2.getElement(2, 1));
+			d2fds2.setElement(2, 2, D2fDs2.getElement(2, 2));
+			return d2fds2;
+		}
+		return d2fds2;
+	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return matrix
+	 */
+	protected IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IMatrix d2fdq2 = new IMatrix(3, 3);
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {
+		
+		double I1 = this.getI1(cv);
+		double j2 = this.getJ2(cv);
+		double lambda = this.getLambda(am, mat, cv);
+		double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+		double sy = mat.getMaterialValues(Ottosen.YIELDING);
+		double a = ((Ottosen) mat).geta();
+		double b = ((Ottosen) mat).getb();
+		double h = 4.0 * Math.pow((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5); 
+		double f = - Math.pow((lambda * Math.sqrt(j2) + b * I1 ), 2.0) / h;
+		d2fdq2.setElement(0, 0, f);
+		d2fdq2.setElement(1, 1, f);
+		d2fdq2.setElement(2, 2, f);
+		return d2fdq2; 
+		}
+		return d2fdq2;
+	}
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return matrix
+	 */
+	protected IMatrix getD2FDQDS(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		
+		IMatrix d2fdqds = new IMatrix(3, 3);
+		Tensor sig = (Tensor) cv.get(SLFEPCMOttosen.STRESS_TENSOR);
+		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
+		if (trSig != 0) {	
+			double I1 = this.getI1(cv);
+			double j2 = this.getJ2(cv);
+			double j3 = this.getJ2(cv);
+			double lambda = this.getLambda(am, mat, cv);
+			double DLambdaDO = this.getDLambdaDTheta(am, mat, cv);
+			double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
+			double sy = mat.getMaterialValues(Ottosen.YIELDING);
+			double a = ((Ottosen) mat).geta();
+			double b = ((Ottosen) mat).getb();
+			double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
+			double dOdj3 = - Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
+			double h = 4.0 * Math.pow((a * j2 + (sy + q) * (lambda * Math.sqrt(j2) + b * I1)), 1.5);
+			
+			double dqdI1 = b * (2.0 * j2 * a + Math.sqrt(j2) * (sy + q) * lambda + I1 * b * (sy + q)) / h;
+			double dqdJ2 = (Math.sqrt(j2)*(sy + q)*Math.pow(lambda, 2.0) + 4.0 * Math.pow(j2, 2.0) * DLambdaDO * dOdj2 + I1 * b * (sy + q) * lambda - 2.0 * I1 * Math.sqrt(j2) * a * b +
+			2.0 * Math.pow(j2, 1.5) * (sy + q) * DLambdaDO * dOdj2 * lambda + 2.0 * I1 * j2 * b * (sy + q) * DLambdaDO * dOdj2) / 2.0 * h; 
+			double dqdJ3 = (Math.sqrt(j2)* DLambdaDO * dOdj3)*(2.0 * j2 * a + Math.sqrt(j2) * (sy + q) * lambda + I1 * b * (sy + q)) / h; 
+					
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0 / 3.0) * trSig);
+			Tensor s = sig.add2(d);
+			Tensor f = new Tensor(2);
+			f.getTensor().setIdentity();
+			Tensor t = s.ikDOTkj(s).add2(f.scale( - 2.0 * j2 / 3.0));
+			Tensor g = new Tensor(2);
+			g.getTensor().setIdentity();
+
+			Tensor aux1 = g.scale2(dqdI1);
+			Tensor aux2 = s.scale2(dqdJ2);
+			Tensor aux3 = t.scale2(dqdJ3);
+			aux1.add2(aux2.add2(aux3));
+			
+			d2fdqds.setElement(0, 0, aux1.getElement(0, 0));
+			d2fdqds.setElement(0, 1, aux1.getElement(0, 1));
+			d2fdqds.setElement(0, 2, aux1.getElement(0, 2));
+			d2fdqds.setElement(1, 0, aux1.getElement(1, 0));
+			d2fdqds.setElement(1, 1, aux1.getElement(1, 1));
+			d2fdqds.setElement(1, 2, aux1.getElement(1, 2));
+			d2fdqds.setElement(2, 0, aux1.getElement(2, 0));
+			d2fdqds.setElement(2, 1, aux1.getElement(2, 1));
+			d2fdqds.setElement(2, 2, aux1.getElement(2, 2));
+			return d2fdqds;
+		}
+		return d2fdqds;
+	}
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
@@ -556,6 +899,75 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 			d.setElement(0, 0, h);
 		}
 		return d;
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param d matrix
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return matrix
+	 */
+	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// compliance is the matrix that applied to the stress vector, returns the strain vector
+		// for plane stress:
+		//
+		// |     Exx    |   | (1/E)   -(Nu/E)   0  | |Sxx|
+		// |     Eyy    | = |-(Nu/E)   (1/E)    0  |*|Syy|
+		// |Gamxy = 2Exy|   |   0        0    (1/G)| |Sxy|
+		//
+		IMatrix compliance = am.getCompliance(mat.getPs());
+		// size = 4, for 2D problems and, size = 7, for 3D problems
+		int size = compliance.getNumCol() + d.getNumCol();
+
+		double dGamma = (Double) cv.get(SLFEPCMOttosen.PLASTIC_MULTIPLIER);
+		// d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
+		// where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
+		//               -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
+
+		IMatrix heissian = new IMatrix(size, size);
+		// First qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
+		for (int i = 0; i < compliance.getNumRow(); i++) {
+			for (int j = 0; j < compliance.getNumCol(); j++) {
+				double delta = dGamma * d2fds2.getElement(i, j);
+				double value = compliance.getElement(i, j) + delta;
+				heissian.setElement(i, j, value);
+			}
+		}
+		// Second qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
+		IMatrix d2fdsdq = this.getD2FDQDS(am, mat, cv, previous);
+		for (int i = 0; i < compliance.getNumRow(); i++) {
+			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
+				double delta = dGamma * d2fdsdq.getElement(i, j - compliance.getNumCol());
+				heissian.setElement(i, j, delta);
+			}
+		}
+		// Third qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
+		IMatrix d2fdqds = this.getD2FDQDS(am, mat, cv, previous);
+		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
+			for (int j = 0; j < compliance.getNumCol(); j++) {
+				double delta = dGamma * d2fdqds.getElement(i - compliance.getNumRow(), j);
+				heissian.setElement(i, j, delta);
+			}
+		}
+		// Fourth qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
+		IMatrix aux = d.inverse();
+		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
+		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
+			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
+				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
+				heissian.setElement(i, j, value);
+			}
+		}
+
+		return heissian;
 	}
 
 	/**(non-Javadoc).
@@ -728,12 +1140,6 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
 		//previous.put(SLFEPCMOttosen.STRESS_EIGENVALUES, cv.get(SLFEPCMOttosen.STRESS_EIGENVALUES));
 		//previous.put(SLFEPCMOttosen.TRANSFORMATION_MATRIX, cv.get(SLFEPCMOttosen.TRANSFORMATION_MATRIX));
 		
-	}
-
-	@Override
-	public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat,
-		HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		return null;
 	}
 
 }

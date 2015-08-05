@@ -2689,6 +2689,12 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Ottosen.F_CTM, Double.parseDouble(text));
 						}
+						// Read "<Calibration ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Calibration"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Ottosen.CALIBRATION, Double.parseDouble(text));
+						}
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
@@ -7837,6 +7843,13 @@ text = internalXMLElement.getText().trim();
 					elmMaterial.addChild(elmfctm);
 				}
 
+				if (material.getMaterialValues().containsKey(Ottosen.CALIBRATION)) {
+					// Creating element "HardeningModulus"
+					OMElement elmcalibra = fac.createOMElement("Calibration", "http://www.dees.ufmg.br", null);
+					elmcalibra.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Ottosen.CALIBRATION))));
+					elmMaterial.addChild(elmcalibra);
+				}
+				
 				if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
 					// Creating element "Fck"
 					OMElement elmFck = fac.createOMElement("Fck", "http://www.dees.ufmg.br", null);

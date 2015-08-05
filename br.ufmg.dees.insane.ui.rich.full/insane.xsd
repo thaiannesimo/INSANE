@@ -350,6 +350,7 @@
 				<xs:element minOccurs="0" ref="KinematicModulus"/>
 				<xs:element minOccurs="0" ref="Frictional"/>
 				<xs:element minOccurs="0" ref="Dilatancy"/>
+				<xs:element minOccurs="0" ref="Calibration"/>
 				<xs:element minOccurs="0" ref="MC_Aproach"/>
 				<xs:element minOccurs="0" ref="Fctm"/>
 				<xs:element minOccurs="0" ref="Fck"/>
@@ -501,6 +502,7 @@
 	<xs:element name="KinematicModulus" type="xs:double"/>
 	<xs:element name="Frictional" type="xs:double"/>
 	<xs:element name="Dilatancy" type="xs:double"/>
+	<xs:element name="Calibration" type="xs:double"/>
 	<xs:element name="MC_Aproach" type="xs:double"/>
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>

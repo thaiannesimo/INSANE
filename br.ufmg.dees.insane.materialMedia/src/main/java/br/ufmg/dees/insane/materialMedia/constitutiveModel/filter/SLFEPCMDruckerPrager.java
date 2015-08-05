@@ -138,7 +138,8 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		Tensor h = new Tensor(0);
 		double alpha = ((IVector) cv.get(SLFEPCMDruckerPrager.ALPHA)).getElement(0);
 		double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-		h.setElement(0, 0, hsModulus);
+		double dfdq = this.getYieldGradInternalVar(am, mat, cv, null).getElement(0);
+		h.setElement(0, 0, dfdq*hsModulus);
 
 		h.add(dH);
 		if (hsModulus < 0.0) {
@@ -249,7 +250,7 @@ public class SLFEPCMDruckerPrager extends ElastoPlasticConstitutiveModelFilter i
 		double a = norms - g0 * dGamma;
 		boolean apex = false;
 		if (a < 0) {
-			apex = true;
+			apex = false;
 		} 
 		cv.put(SLFEPCMDruckerPrager.APEX, apex);
 	}

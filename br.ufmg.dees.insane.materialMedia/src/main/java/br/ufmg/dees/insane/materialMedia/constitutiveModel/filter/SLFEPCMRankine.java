@@ -115,7 +115,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 		Tensor h = new Tensor(0);
 		double alpha = ((IVector) cv.get(SLFEPCMRankine.ALPHA)).getElement(0);
 		double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-		h.setElement(0, 0, hsModulus);
+		h.setElement(0, 0, 3.0 * hsModulus);
 
 		h.add(dH);
 		if (hsModulus < 0.0) {
@@ -130,23 +130,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 		return h;
 	}
 
-	/**
-	 * @param cv cv.
-	 * @return j2.
-	 */
-	private double getJ2(HashMap<Object, Object> cv) {
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR));
-		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-		Tensor aux = new Tensor(2);
-		aux.setElement(0, 0, -(1.0 / 3.0) * tr);
-		aux.setElement(1, 1, -(1.0 / 3.0) * tr);
-		aux.setElement(2, 2, -(1.0 / 3.0) * tr);
-		Tensor s = sig.add2(aux);
-		Tensor fi = s.ijDOTij(s);
-		fi.scale(1.0 / 2.0);
-		return fi.getElement(0, 0);
-	}
-
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
@@ -158,7 +142,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 	public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor stressEigenvalues = new Tensor(2);
 		
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMDruckerPrager.STRESS_TENSOR));
+		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMRankine.STRESS_TENSOR));
 		//am.getDualInternalVariablesOperator(sig.getTensor());
 		IMatrix aux = new IMatrix (3, 3);
 		aux.setElement(0, 0, sig.getElement(0, 0));
@@ -176,11 +160,12 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 
 		stressEigenvalues = new Tensor(2);
 		stressEigenvalues.setTensor(values);
+		double s1 = (2.0 * stressEigenvalues.getElement(0,0) - stressEigenvalues.getElement(1,1) - stressEigenvalues.getElement(2,2)) / 3.0;
 		
 		double q = ((IVector) cv.get(SLFEPCMRankine.INTERNAL_VARIABLES)).getElement(0);
 		double p = stressEigenvalues.getElement(0, 0) + stressEigenvalues.getElement(1, 1) + stressEigenvalues.getElement(2, 2);
-		double sy = mat.getMaterialValues(VonMises.YIELDING) / 1.80;
-		double phi = stressEigenvalues.getElement(0,0)  + p + 3.0 * (q - sy);
+		double sy = mat.getMaterialValues(VonMises.YIELDING);
+		double phi = 3.0 * s1  + p + 3.0 * (q - sy);
 		return phi;
 	}
 
