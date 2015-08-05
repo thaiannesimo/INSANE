@@ -230,6 +230,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
