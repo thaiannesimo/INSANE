@@ -1,24 +1,37 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.util.linearAlgebra;
 
-   /** Singular Value Decomposition.
-   <P>
-   For an m-by-n matrix A with m >= n, the singular value decomposition is
-   an m-by-n orthogonal matrix U, an n-by-n diagonal matrix S, and
-   an n-by-n orthogonal matrix V so that A = U*S*V'.
-   <P>
-   The singular values, sigma[k] = S[k][k], are ordered so that
-   sigma[0] >= sigma[1] >= ... >= sigma[n-1].
-   <P>
-   The singular value decompostion always exists, so the constructor will
-   never fail.  The matrix condition number and the effective numerical
-   rank can be computed from this decomposition.
-   */
-
+/**
+ * A class representing a Singular Value Decomposition for obtaining Matrix condition number and nomrs.
+ *
+ * @author Felicio Barros, Mohammad Malekan
+ * @since March 2015
+ */
 public class SingularValueDecomposition implements java.io.Serializable {
-
-/* ------------------------
-   Class variables
- * ------------------------ */
 
    /** Arrays for internal storage of U and V.
    @serial internal storage of U.
@@ -37,27 +50,17 @@ public class SingularValueDecomposition implements java.io.Serializable {
    */
    private int m, n;
 
-/* ------------------------
-   Constructor
- * ------------------------ */
-
    /** Construct the singular value decomposition
    @param A    Rectangular matrix
    @return     Structure to access U, S and V.
    */
    public SingularValueDecomposition (IMatrix Arg) {
 
-      // Derived from LINPACK code.
       // Initialize.
       double[][] A = Arg.toDoubleArray();
       m = Arg.getNumRow();
       n = Arg.getNumCol();
 
-      /* Apparently the failing cases are only a proper subset of (m<n), 
-	 so let's not throw error.  Correct fix to come later?
-      if (m<n) {
-	  throw new IllegalArgumentException("Jama SVD only works for m >= n"); }
-      */
       int nu = Math.min(m,n);
       s = new double [Math.min(m+1,n)];
       U = new double [m][nu];
@@ -69,7 +72,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
       // Reduce A to bidiagonal form, storing the diagonal elements
       // in s and the super-diagonal elements in e.
-
       int nct = Math.min(m-1,n);
       int nrt = Math.max(0,Math.min(n-2,m));
       for (int k = 0; k < Math.max(nct,nrt); k++) {
@@ -97,7 +99,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
             if ((k < nct) & (s[k] != 0.0))  {
 
             // Apply the transformation.
-
                double t = 0;
                for (int i = k; i < m; i++) {
                   t += A[i][k]*A[i][j];
@@ -110,20 +111,17 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
             // Place the k-th row of A into e for the
             // subsequent calculation of the row transformation.
-
             e[j] = A[k][j];
          }
          if (wantu & (k < nct)) {
 
             // Place the transformation in U for subsequent back
             // multiplication.
-
             for (int i = k; i < m; i++) {
                U[i][k] = A[i][k];
             }
          }
          if (k < nrt) {
-
             // Compute the k-th row transformation and place the
             // k-th super-diagonal in e[k].
             // Compute 2-norm without under/overflow.
@@ -144,7 +142,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
             if ((k+1 < m) & (e[k] != 0.0)) {
 
             // Apply the transformation.
-
                for (int i = k+1; i < m; i++) {
                   work[i] = 0.0;
                }
@@ -164,7 +161,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
             // Place the transformation in V for subsequent
             // back multiplication.
-
                for (int i = k+1; i < n; i++) {
                   V[i][k] = e[i];
                }
@@ -173,7 +169,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
       }
 
       // Set up the final bidiagonal matrix or order p.
-
       int p = Math.min(n,m+1);
       if (nct < n) {
          s[nct] = A[nct][nct];
@@ -187,7 +182,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
       e[p-1] = 0.0;
 
       // If required, generate U.
-
       if (wantu) {
          for (int j = nct; j < nu; j++) {
             for (int i = 0; i < m; i++) {
@@ -224,7 +218,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
       }
 
       // If required, generate V.
-
       if (wantv) {
          for (int k = n-1; k >= 0; k--) {
             if ((k < nrt) & (e[k] != 0.0)) {
@@ -247,26 +240,24 @@ public class SingularValueDecomposition implements java.io.Serializable {
       }
 
       // Main iteration loop for the singular values.
-
       int pp = p-1;
       int iter = 0;
       double eps = Math.pow(2.0,-52.0);
       double tiny = Math.pow(2.0,-966.0);
       while (p > 0) {
-         int k,kase;
+         int k,Case;
 
          // Here is where a test for too many iterations would go.
 
          // This section of the program inspects for
          // negligible elements in the s and e arrays.  On
-         // completion the variables kase and k are set as follows.
+         // completion the variables Case and k are set as follows.
 
-         // kase = 1     if s(p) and e[k-1] are negligible and k<p
-         // kase = 2     if s(k) is negligible and k<p
-         // kase = 3     if e[k-1] is negligible, k<p, and
+         // Case = 1     if s(p) and e[k-1] are negligible and k<p
+         // Case = 2     if s(k) is negligible and k<p
+         // Case = 3     if e[k-1] is negligible, k<p, and
          //              s(k), ..., s(p) are not negligible (qr step).
-         // kase = 4     if e(p-1) is negligible (convergence).
-
+         // Case = 4     if e(p-1) is negligible (convergence).
          for (k = p-2; k >= -1; k--) {
             if (k == -1) {
                break;
@@ -278,7 +269,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
             }
          }
          if (k == p-2) {
-            kase = 4;
+            Case = 4;
          } else {
             int ks;
             for (ks = p-1; ks >= k; ks--) {
@@ -293,22 +284,20 @@ public class SingularValueDecomposition implements java.io.Serializable {
                }
             }
             if (ks == k) {
-               kase = 3;
+               Case = 3;
             } else if (ks == p-1) {
-               kase = 1;
+               Case = 1;
             } else {
-               kase = 2;
+               Case = 2;
                k = ks;
             }
          }
          k++;
 
-         // Perform the task indicated by kase.
-
-         switch (kase) {
+         // Perform the task indicated by Case.
+         switch (Case) {
 
             // Deflate negligible s(p).
-
             case 1: {
                double f = e[p-2];
                e[p-2] = 0.0;
@@ -333,7 +322,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
             break;
 
             // Split at negligible s(k).
-
             case 2: {
                double f = e[k-1];
                e[k-1] = 0.0;
@@ -356,11 +344,9 @@ public class SingularValueDecomposition implements java.io.Serializable {
             break;
 
             // Perform one qr step.
-
             case 3: {
 
                // Calculate the shift.
-   
                double scale = Math.max(Math.max(Math.max(Math.max(
                        Math.abs(s[p-1]),Math.abs(s[p-2])),Math.abs(e[p-2])), 
                        Math.abs(s[k])),Math.abs(e[k]));
@@ -383,7 +369,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
                double g = sk*ek;
    
                // Chase zeros.
-   
                for (int j = k; j < p-1; j++) {
                   double t = hypot(f,g);
                   double cs = f/t;
@@ -424,11 +409,9 @@ public class SingularValueDecomposition implements java.io.Serializable {
             break;
 
             // Convergence.
-
             case 4: {
 
                // Make the singular values positive.
-   
                if (s[k] <= 0.0) {
                   s[k] = (s[k] < 0.0 ? -s[k] : 0.0);
                   if (wantv) {
@@ -439,7 +422,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
                }
    
                // Order the singular values.
-   
                while (k < pp) {
                   if (s[k] >= s[k+1]) {
                      break;
@@ -466,10 +448,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
          }
       }
    }
-
-/* ------------------------
-   Public Methods
- * ------------------------ */
 
    /** Return the left singular vectors
    @return     U
