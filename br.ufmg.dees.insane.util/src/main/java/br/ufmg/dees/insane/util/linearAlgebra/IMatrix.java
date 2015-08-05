@@ -1941,7 +1941,10 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 	
-	//***Malekan
+	/**
+	 * Delete a specific Row from current Matrix.
+	 * @param mSel the new matrix.
+	 */
 	public IMatrix delRow(int Row) {
 		IMatrix mSel = new IMatrix(this.numRow - 1, this.numCol);
 		int p = 0;
@@ -1959,7 +1962,10 @@ public class IMatrix implements Serializable, Cloneable {
 		return mSel; 
     }
 	
-	//***Malekan
+	/**
+	 * Delete a specific Column from current Matrix.
+	 * @param mSel the new matrix.
+	 */
 	public IMatrix delCol(int Col) {
 		IMatrix mSel = new IMatrix(this.numRow, this.numCol - 1);
 		int p = 0;
@@ -1976,6 +1982,70 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		return mSel; 
     }
+    
+	public IMatrix (double[][] A, int m, int n) {
+		 this.matrix = A;
+		 this.numRow = m;
+		 this.numCol = n;
+	}
+	
+    /** Matrix condition (2 norm)
+	 @return     ratio of largest to smallest singular value.
+	*/
+    public double cond () {
+	   return new SingularValueDecomposition(this).cond();
+	}
+    
+    /** One norm
+    @return    maximum column sum.
+    */
+    public double norm1 () {
+       double f = 0;
+       for (int j = 0; j < numCol; j++) {
+          double s = 0;
+          for (int i = 0; i < numRow; i++) {
+             s += Math.abs(matrix[i][j]);
+          }
+          f = Math.max(f,s);
+       }
+       return f;
+    }
+
+    /** Two norm
+    @return    maximum singular value.
+    */
+    public double norm2 () {
+       return (new SingularValueDecomposition(this).norm2());
+    }
+
+    /** Infinity norm
+    @return    maximum row sum.
+    */
+    public double normInf () {
+       double f = 0;
+       for (int i = 0; i < numRow; i++) {
+          double s = 0;
+          for (int j = 0; j < numCol; j++) {
+             s += Math.abs(matrix[i][j]);
+          }
+          f = Math.max(f,s);
+       }
+       return f;
+    }
+
+    /** Frobenius norm
+    @return    sqrt of sum of squares of all elements.
+    */
+    public double normF () {
+       double f = 0;
+       for (int i = 0; i < numRow; i++) {
+          for (int j = 0; j < numCol; j++) {
+             f = SingularValueDecomposition.hypot(f, matrix[i][j]);
+          }
+       }
+       return f;
+    }
+    
 	/**
 	 * Sets this IMatrix to the principal Diagonal.
 	 */
