@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -156,8 +155,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 					} else {
 						stableMultiplyFunc.add(multipliers.get(j) - shapeIX.get(j));
 					}
-					generalMul.add(stableMultiplyFunc);
+					
 				}
+				generalMul.add(stableMultiplyFunc);
 			}
 		
 		return generalMul;
@@ -196,17 +196,17 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 
 		//**************************************************************************************
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol(); 
 
 		ArrayList<ElementNode> incidence = localElement.getIncidence();
 		
 		// calculating jacobian
-		int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
+		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
 		int jacobianNumCol = cN.getNumCol();
 		IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
-		jacobian.mul(derivedOrigShapeFunction, cN);
+		jacobian.mul(puLocalDerivedShapeFunction, cN);
 
 		IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
@@ -242,8 +242,8 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 		}
 
 		// calculating PUGlobalDerived
-		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
-		puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
+		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
+		puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
 		
 		// creating new ArrayLists (final DerivedShapeFunction)
 		// Gradient of the piecewise linear/bi-linear FE interpolant
@@ -262,15 +262,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 			ArrayList<Double> multipliersNew = new ArrayList<Double>(); //for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 			
 			for(int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++){//runs through the enrichment column
-				double multNew = 0.0;
-				if(aNew == x_i && enrichmentParametersX.get(contParameter) == 0){ //condition added in case of Q8 with a odd number of gp
-					multNew = 0;
-				}
-				else{
-					multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
+				double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
 							Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter)) * 
 							Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
-				}
 				multipliersNew.add(multNew);
 			}
 
@@ -296,8 +290,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 				} else {
 					stableMultiplyFunc.add(XDerivedMult.get(j) - newXDerivedShapeFunction0.get(j));
 				}
-				generalXDerivedMult.add(stableMultiplyFunc);
+				
 			}
+			generalXDerivedMult.add(stableMultiplyFunc);
 		}
 		
 		return generalXDerivedMult;
@@ -336,17 +331,17 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 		
 		//**************************************************************************************
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol(); 
 
 		ArrayList<ElementNode> incidence = localElement.getIncidence();
 		
 		// calculating jacobian
-		int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
+		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
 		int jacobianNumCol = cN.getNumCol();
 		IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
-		jacobian.mul(derivedOrigShapeFunction, cN);
+		jacobian.mul(puLocalDerivedShapeFunction, cN);
 
 		IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
@@ -382,8 +377,8 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 		}
 
 		// calculating PUGlobalDerived
-		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
-		puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
+		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
+		puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
 		
 		// creating new ArrayLists (final DerivedShapeFunction)
 		// Gradient of the piecewise linear/bi-linear FE interpolant
@@ -402,15 +397,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 			ArrayList<Double> multipliersNew = new ArrayList<Double>(); //for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 			
 			for(int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++){//runs through the enrichment column
-				double multNew = 0.0;
-				if(bNew == y_i && enrichmentParametersY.get(contParameter) == 0){ //condition added in case of Q8 with a odd number of gp
-					multNew = 0;
-				}
-				else{
-					multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
+				double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
 							Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter)) * 
 							Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
-				}
 				multipliersNew.add(multNew);
 			}
 			
@@ -452,8 +441,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 				} else {
 					stableMultiplyFunc.add(YDerivedMult.get(j) - newYDerivedShapeFunction0.get(j));
 				}
-				generalYDerivedMult.add(stableMultiplyFunc);
+				
 			}
+			generalYDerivedMult.add(stableMultiplyFunc);
 		}
 						
 		return generalYDerivedMult;
@@ -494,16 +484,16 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 
 		//**************************************************************************************
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol();
 		ArrayList<ElementNode> incidence = localElement.getIncidence();
 		
 		// calculating jacobian
-		int jacobianNumRows = derivedOrigShapeFunction.getNumRow();
+		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
 		int jacobianNumCol = cN.getNumCol();
 		IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
-		jacobian.mul(derivedOrigShapeFunction, cN);
+		jacobian.mul(puLocalDerivedShapeFunction, cN);
 
 		IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
@@ -539,8 +529,8 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 		}
 
 		// calculating PUGlobalDerived
-		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, derivedOrigShapeFunction.getNumCol());
-		puGlobalDerivedShapeFunction.mul(j1, derivedOrigShapeFunction);
+		IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
+		puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
 		
 		// creating new ArrayLists (final DerivedShapeFunction)
 		// Gradient of the piecewise linear/bi-linear FE interpolant
@@ -559,15 +549,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 			ArrayList<Double> multipliersNew = new ArrayList<Double>(); //for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 			
 			for(int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++){//runs through the enrichment column
-				double multNew = 0.0;
-				if(cNew == z_i && enrichmentParametersZ.get(contParameter) == 0){ //condition added in case of Q8 with a odd number of gp
-					multNew = 0;
-				}
-				else{
-					multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
+				double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter)) * 
 							Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter)) * 
 							Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
-				}
 				multipliersNew.add(multNew);
 			}
 						
@@ -599,7 +583,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 		ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 		
 		int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
-		for(int i = 0; i < originalDofs; i++){
+		for (int i = 0; i < originalDofs; i++) {
 			
 			ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
@@ -609,8 +593,9 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 				} else {
 					stableMultiplyFunc.add(ZDerivedMult.get(j) - newZDerivedShapeFunction0.get(j));
 				}
-				generalZDerivedMult.add(stableMultiplyFunc);
+				
 			}
+			generalZDerivedMult.add(stableMultiplyFunc);
 		}
 						
 		return generalZDerivedMult;
