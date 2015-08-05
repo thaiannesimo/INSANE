@@ -75,7 +75,6 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-import Jama.*;
 
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
