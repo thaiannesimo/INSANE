@@ -38,6 +38,8 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Locale;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
@@ -56,8 +58,6 @@ import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-
-import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The geometric controller for the Data Structure.

@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 /** 
  * A class representing HermiteL2Test.
  * @author Marcos Fonseca

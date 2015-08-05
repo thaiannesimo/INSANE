@@ -33,7 +33,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -61,7 +60,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
-import br.ufmg.dees.insane.util.values.ValueCombination;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**

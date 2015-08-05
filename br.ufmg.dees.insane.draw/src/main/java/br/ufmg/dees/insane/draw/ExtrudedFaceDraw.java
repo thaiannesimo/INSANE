@@ -36,14 +36,14 @@ import java.awt.image.BufferedImage;
 import java.nio.Buffer;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.util.texture.TextureData;
+
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.util.texture.TextureData;
 
 /**
  * The class represents a face draw.

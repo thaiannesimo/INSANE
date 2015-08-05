@@ -30,6 +30,10 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
@@ -50,10 +54,6 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes an edge.

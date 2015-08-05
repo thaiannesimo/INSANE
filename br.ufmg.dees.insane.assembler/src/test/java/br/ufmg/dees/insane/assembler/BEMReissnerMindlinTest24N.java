@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.assembler;
 
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -60,6 +59,7 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
+import junit.framework.TestCase;
 
 /** A test for some BemAssembler classes.
  * @author Adimar Fernandes Maia.

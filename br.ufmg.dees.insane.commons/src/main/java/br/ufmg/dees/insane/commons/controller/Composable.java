@@ -27,11 +27,11 @@ package br.ufmg.dees.insane.commons.controller;
 
 import java.awt.Point;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.

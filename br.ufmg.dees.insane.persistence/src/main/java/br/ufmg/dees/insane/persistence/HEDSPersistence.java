@@ -32,8 +32,6 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
 
@@ -45,6 +43,7 @@ import org.apache.axiom.om.OMNamespace;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.

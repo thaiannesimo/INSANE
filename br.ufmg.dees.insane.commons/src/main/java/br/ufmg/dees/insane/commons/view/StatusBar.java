@@ -277,7 +277,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	 * @param z The third "Z" coordinate.
 	 */
 	public void setCoord(String x, String y, String z) {
-		this.coordField.setText(" [  " + x + " " + y + " " + z + "  ]");
+		this.coordField.setText("Coordinates:"+" [  " + x + " " + y + " " + z + "  ]");
 	}
 
 	/** 

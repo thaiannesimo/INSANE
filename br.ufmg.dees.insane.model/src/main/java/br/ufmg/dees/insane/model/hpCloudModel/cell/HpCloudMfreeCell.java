@@ -32,7 +32,6 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -40,9 +39,7 @@ import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.mfreeModel.cell.MfreeCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;

@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import java.io.FileWriter;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -62,7 +61,6 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;

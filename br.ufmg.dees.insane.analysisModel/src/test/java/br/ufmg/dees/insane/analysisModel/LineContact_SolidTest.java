@@ -25,9 +25,9 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /**
  * Test class for OneDimensionalContact_3DOF.

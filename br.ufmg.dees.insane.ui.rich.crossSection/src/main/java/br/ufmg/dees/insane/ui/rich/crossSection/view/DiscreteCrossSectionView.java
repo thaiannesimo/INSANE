@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
+
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
-
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
 
 /**
  * The view.
@@ -73,5 +73,13 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 		return parent;
 	}
 	
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
+	}
 
 }

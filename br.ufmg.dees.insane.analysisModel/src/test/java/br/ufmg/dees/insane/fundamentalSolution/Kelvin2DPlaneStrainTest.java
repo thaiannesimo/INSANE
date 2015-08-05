@@ -29,10 +29,10 @@ package br.ufmg.dees.insane.fundamentalSolution;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test of class Kelvin2D EPD.
  * @author Luiza Barroso, Carolina Resende, Rodrigo Peixoto.

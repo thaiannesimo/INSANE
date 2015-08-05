@@ -44,7 +44,6 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.TCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;

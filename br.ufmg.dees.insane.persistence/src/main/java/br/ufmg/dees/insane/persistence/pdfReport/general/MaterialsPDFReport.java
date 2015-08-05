@@ -31,13 +31,13 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
-import br.ufmg.dees.insane.persistence.documentation.MaterialDocumentation;
-import br.ufmg.dees.insane.persistence.pdfReport.PDFReportTools;
-
 import com.itextpdf.text.Chunk;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
+
+import br.ufmg.dees.insane.persistence.documentation.MaterialDocumentation;
+import br.ufmg.dees.insane.persistence.pdfReport.PDFReportTools;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for any type of material.

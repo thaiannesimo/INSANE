@@ -25,8 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import junit.framework.TestCase;
 
 /**
  * 

@@ -30,6 +30,12 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUtessellator;
+import com.jogamp.opengl.glu.GLUtessellatorCallback;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
@@ -48,12 +54,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.glu.GLU;
-import com.jogamp.opengl.glu.GLUtessellator;
-import com.jogamp.opengl.glu.GLUtessellatorCallback;
 
 /**
  * The class compose the faces state.

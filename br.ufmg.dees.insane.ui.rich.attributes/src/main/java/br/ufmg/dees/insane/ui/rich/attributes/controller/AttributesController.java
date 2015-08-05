@@ -33,6 +33,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
@@ -44,8 +46,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.DeleteVertexFace;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The mesh/attributes controller for the model.

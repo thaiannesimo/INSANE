@@ -32,16 +32,6 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.report.framedStaticLinear.PlaneFrameStaticLinearReport;
-
 import com.itextpdf.text.BadElementException;
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
@@ -55,6 +45,16 @@ import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfContentByte;
 import com.itextpdf.text.pdf.PdfWriter;
+
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.report.framedStaticLinear.PlaneFrameStaticLinearReport;
 
 /**
  * An abstract class that represents the top level of the Report Hierarchy.

@@ -31,6 +31,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GL;
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUtessellator;
+import com.jogamp.opengl.glu.GLUtessellatorCallback;
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
@@ -53,14 +61,6 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-
-import com.jogamp.opengl.GL;
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.glu.GLU;
-import com.jogamp.opengl.glu.GLUtessellator;
-import com.jogamp.opengl.glu.GLUtessellatorCallback;
-import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * This class composes a face.
@@ -172,7 +172,7 @@ public class FacesComposer implements Composable {
 			glu = new GLU();
 			TessellCallBack tessCallback = new TessellCallBack(gl, glu);
 			startList = gl.glGenLists(facesDrawList.size());
-			GLUtessellator tobj = glu.gluNewTess();
+			GLUtessellator tobj = GLU.gluNewTess();
 			Face f;
 
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
@@ -197,27 +197,27 @@ public class FacesComposer implements Composable {
 					coordsList.add(faceVList.get(j).getCoords().getCoords());
 				}
 
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-				glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+				GLU.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+				GLU.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+				GLU.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+				GLU.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
 				// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
 				// combineCallback);
 
-				glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
+				GLU.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 
 				gl.glNewList(startList + i, GL2.GL_COMPILE);
 				gl.glShadeModel(GL2.GL_FLAT);
 
 				// start the face
-				glu.gluTessBeginPolygon(tobj, null);
+				GLU.gluTessBeginPolygon(tobj, null);
 
 				// draw the outer contour
-				glu.gluTessBeginContour(tobj);
+				GLU.gluTessBeginContour(tobj);
 				for (int a = 0; a < coordsList.size(); a++) {
-					glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+					GLU.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
 				}
-				glu.gluTessEndContour(tobj);
+				GLU.gluTessEndContour(tobj);
 
 				// the holes
 				int counter = 0;
@@ -242,19 +242,19 @@ public class FacesComposer implements Composable {
 						}
 
 						// draw the hole
-						glu.gluTessBeginContour(tobj);
+						GLU.gluTessBeginContour(tobj);
 						for (int w = 0; w < holeCoordsList.size(); w++) {
-							glu.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
+							GLU.gluTessVertex(tobj, holeCoordsList.get(w), 0, holeCoordsList.get(w));
 						}
-						glu.gluTessEndContour(tobj);
+						GLU.gluTessEndContour(tobj);
 						counter++;
 					}
 				}
 
 				// finish the face
-				glu.gluTessEndPolygon(tobj);
+				GLU.gluTessEndPolygon(tobj);
 				gl.glEndList();
-				glu.gluDeleteTess(tobj);
+				GLU.gluDeleteTess(tobj);
 
 				gl.glEnable(GL2.GL_LIGHT0); // Enable Default Light
 				gl.glEnable(GL2.GL_LIGHTING); // Enable Lighting

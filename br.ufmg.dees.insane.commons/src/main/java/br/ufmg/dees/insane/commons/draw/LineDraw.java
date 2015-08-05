@@ -32,10 +32,10 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GL2;
+
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GL2;
 
 /**
  * @author Samuel Penna, Roque Pitangueira, Carlos Belem, Debora Cordeiro

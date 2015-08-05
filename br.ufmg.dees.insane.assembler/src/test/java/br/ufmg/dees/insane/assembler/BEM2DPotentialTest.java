@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.assembler;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -58,6 +57,7 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
+import junit.framework.TestCase;
 
 /** A test of the class BemAssembler.
  * @since August 2011 */

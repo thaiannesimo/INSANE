@@ -28,26 +28,20 @@ package br.ufmg.dees.insane.model.hpCloudModel.problemDriver;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.element.BarCell;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.NodalIntegrationCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpCloudModel.hpQuadrilateralCell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**

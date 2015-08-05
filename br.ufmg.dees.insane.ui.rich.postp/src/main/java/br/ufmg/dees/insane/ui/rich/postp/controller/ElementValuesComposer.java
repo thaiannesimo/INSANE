@@ -29,6 +29,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -38,8 +40,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
-
-import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the element values.

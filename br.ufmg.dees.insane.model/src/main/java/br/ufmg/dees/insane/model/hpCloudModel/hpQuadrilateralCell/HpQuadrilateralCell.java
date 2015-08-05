@@ -43,8 +43,6 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.hpCloudModel.cell.HpCloudMfreeCell;
 import br.ufmg.dees.insane.model.hpCloudModel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;

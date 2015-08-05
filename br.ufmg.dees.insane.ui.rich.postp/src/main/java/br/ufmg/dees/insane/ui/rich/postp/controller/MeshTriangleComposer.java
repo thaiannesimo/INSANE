@@ -29,6 +29,8 @@ import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
+import com.jogamp.opengl.GLAutoDrawable;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -37,8 +39,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshTriangleVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GLAutoDrawable;
 
 /**
  * The class compose the contours of elements results.

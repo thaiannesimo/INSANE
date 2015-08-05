@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;

@@ -35,10 +35,6 @@ import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.text.NumberFormat;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import com.jogamp.common.nio.Buffers;
 import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GL2;
@@ -46,6 +42,10 @@ import com.jogamp.opengl.GLAutoDrawable;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.glu.GLU;
 import com.jogamp.opengl.glu.GLUquadric;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
@@ -350,16 +350,16 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void recompose() {
-		long startTime = System.currentTimeMillis();
-	
+		//long startTime = System.currentTimeMillis();
+
 		try {
 			view.getControllerJOGL().compose();
 		} catch (NullPointerException e) {
 			System.out.println("Null Controller");
 		}
-		long endTime = System.currentTimeMillis();
-		long totalTime = endTime - startTime;
-		System.out.println("Tempo de da recompose: " + totalTime / 1000.0);
+		//long endTime = System.currentTimeMillis();
+		//long totalTime = endTime - startTime;
+		//System.out.println("Tempo de da recompose: " + totalTime / 1000.0);
 	}
 
 	/**
@@ -378,18 +378,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 
-		// IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
-		// IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
-		// double x = p.getX() / inc.getX();
-		// double y = p.getY() / inc.getY();
-		//
-		// x = Math.round(x);
-		// y = Math.round(y);
-		//
-		// p.setX(x * inc.getX());
-		// p.setY(y * inc.getY());
-
-		// return p
+		this.view.setCoord("" + nf.format(getWorldPoint().getX()),
+				"" + nf.format(getWorldPoint().getY()),
+						"" + nf.format(getWorldPoint().getZ()));
 
 		this.display();
 	}
@@ -903,9 +894,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		
-//		long startTime = System.currentTimeMillis();
-		
+
+		// long startTime = System.currentTimeMillis();
+
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
@@ -913,7 +904,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		GL2 gl = dr.getGL().getGL2();
 		gl.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT | GL.GL_STENCIL_BUFFER_BIT);
 
-		// setting lighting 
+		// setting lighting
 		ligthting(gl);
 
 		// setting limits
@@ -941,7 +932,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(0, 0, 0)));
 			auxBary = this.view.getViewStateJOGL().getBasePoint();
 		}
-	
+
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
 
@@ -955,7 +946,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 
 		gl.glRenderMode(GL2.GL_RENDER);
-		
+
 		// preview 2D box
 		if (this.getBox() != null) {
 			gl.glBegin(GL.GL_LINE_LOOP);
@@ -966,19 +957,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glEnd();
 			this.setBox(null);
 		}
-		
+
 		// preview lines
 		if (this.getShape() != null) {
 			gl.glBegin(GL.GL_LINES);
 			for (int i = 0; i < this.getShape().length; i++) {
 				gl.glColor3d(155, 155, 155);
-				gl.glVertex3d(this.getShape()[i].getX(),
-						this.getShape()[i].getY(), this.getShape()[i].getZ());
+				gl.glVertex3d(this.getShape()[i].getX(), this.getShape()[i].getY(), this.getShape()[i].getZ());
 			}
 			gl.glEnd();
 			this.setShape(null);
 		}
-		
+
 		// drawing reference point
 		gl.glPointSize(5);
 		gl.glBegin(GL.GL_POINTS);
@@ -986,18 +976,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d po = this.getWorldPoint();
 		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
 		gl.glEnd();
-		
-		//draw grid
-		drawGrid(gl);
-		
+
 		this.view.getControllerJOGL().display(dr);
-		
+
 		capturing(gl, glu);
 		if (pick) {
 			picking(gl, glu, dr);
 			pick = false;
 		}
-		
+
+		// draw grid
+		drawGrid(gl);
+
 		gl.glPopMatrix();
 		gl.glFlush();
 
@@ -1024,11 +1014,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
-		
-		
-//		long endTime = System.currentTimeMillis();
-//		long totalTime = endTime - startTime;
-//		System.out.println("Tempo de da display: " + totalTime / 1000.0);
+
+		// long endTime = System.currentTimeMillis();
+		// long totalTime = endTime - startTime;
+		// System.out.println("Tempo de da display: " + totalTime / 1000.0);
 	}
 
 	/** {@inheritDoc} */
@@ -1054,7 +1043,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// gl.glDepthFunc(GL.GL_ALWAYS);
 
 		// gl.glShadeModel(GL.GL_SMOOTH);
-        gl.glShadeModel(GL2.GL_FLAT);
+		gl.glShadeModel(GL2.GL_FLAT);
 		gl.glHint(GL2.GL_PERSPECTIVE_CORRECTION_HINT, GL2.GL_NICEST);
 		gl.glClearDepth(this.getZDim());
 
@@ -1195,7 +1184,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	public void picking(GL2 gl, GLU glu, GLAutoDrawable dr) {
 		int[] selectBuf = new int[4];
 		IntBuffer selectBuffer = Buffers.newDirectIntBuffer(4);
-//		int hits = 0;
+		// int hits = 0;
 
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
@@ -1266,7 +1255,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 		gl.glFlush();
 
-//		hits = gl.glRenderMode(GL2.GL_RENDER);
+		// hits = gl.glRenderMode(GL2.GL_RENDER);
 		gl.glRenderMode(GL2.GL_RENDER);
 		selectBuffer.get(selectBuf);
 
@@ -1299,12 +1288,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		System.out.println("hits = " + hits);
 		// ptr = (GLuint *) buffer;
 		/*
-		 * if (hits <0){ System.out.println("Coordenada pick x= "+pickCoord[0]
-		 * +"  world x= "+wcoord[0]);
-		 * System.out.println("Coordenada pick y= "+pickCoord[1]
-		 * +"  world y= "+wcoord[1]);
-		 * System.out.println("Coordenada pick z= "+pickCoord[2]
-		 * +"  world z= "+wcoord[2]); }
+		 * if (hits <0){ System.out.println("Coordenada pick x= "+pickCoord[0] +
+		 * "  world x= "+wcoord[0]); System.out.println("Coordenada pick y= "
+		 * +pickCoord[1] +"  world y= "+wcoord[1]); System.out.println(
+		 * "Coordenada pick z= "+pickCoord[2] +"  world z= "+wcoord[2]); }
 		 */
 
 		for (int i = 0; i < hits; i++) { /* for each hit */
@@ -1428,7 +1415,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			gl.glMateriali(GL2.GL_FRONT, GL2.GL_SHININESS, especMaterial);
 
 			gl.glEnable(GL2.GL_COLOR_MATERIAL);
-//			gl.glColorMaterial(GL2.GL_FRONT_AND_BACK, GL2.GL_AMBIENT_AND_DIFFUSE);
+			// gl.glColorMaterial(GL2.GL_FRONT_AND_BACK,
+			// GL2.GL_AMBIENT_AND_DIFFUSE);
 		}
 	}
 
@@ -1665,14 +1653,14 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.pick = pick;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
 	 * @see com.jogamp.opengl.GLEventListener#dispose(com.jogamp.opengl.GLAutoDrawable)
 	 * @param arg0 arg0
 	 */
 	public void dispose(GLAutoDrawable arg0) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 } // End of the Class
-

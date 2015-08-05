@@ -70,7 +70,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 	private static final long serialVersionUID = 1L;
 	public static final int OK_OPTION = 0;
 	public static final int CANCEL_OPTION = 1;
-	private JButton btnOk, btnCancel, btnBackground, btnGridColor, btnCaptureLimits;
+	private JButton btnApply, btnOk, btnCancel, btnBackground, btnGridColor, btnCaptureLimits;
 	private int optionButton = CANCEL_OPTION;
 	private Container container;
 	private final InternalInterface intFrame;
@@ -104,7 +104,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 		initialize();
 
-		this.setDimensionComponent(this, new Dimension(270, 367));
+		this.setDimensionComponent(this, new Dimension(300, 367));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setVisible(true);
@@ -116,6 +116,8 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
+		this.setAlwaysOnTop(true);
+		
 		Dimension dimTxtFields = new Dimension(45, 25);
 
 		txtfX0 = new JTextField(numberFormat.format(limits[0]));
@@ -188,6 +190,10 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		this.setDimensionComponent(btnCaptureLimits, new Dimension(100, 25));
 		btnCaptureLimits.addActionListener(this);
 
+		btnApply = new JButton("Apply");
+		this.setDimensionComponent(btnApply, dimButtons);
+		btnApply.addActionListener(this);
+		
 		btnOk = new JButton(bundle.getString("btnOk2"));
 		this.setDimensionComponent(btnOk, dimButtons);
 		btnOk.addActionListener(this);
@@ -303,12 +309,13 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		// panelButtons
 		JPanel panelButtons = new JPanel();
 		FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
-		layout3.setHgap(35);
+		//layout3.setHgap(35);
 		panelButtons.setLayout(layout3);
 		this.setDimensionComponent(panelButtons, new Dimension(270, 40));
+		panelButtons.add(btnApply);
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
-		panelButtons.add(new JLabel(" "));
+		//panelButtons.add(new JLabel(" "));
 
 		// ----------------------------------------------------------------------
 		// The Container
@@ -345,6 +352,11 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 			this.applyColors();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
+		} if (e.getSource() == btnApply) {
+			this.applySettings();
+			this.applyColors();
+			//this.optionButton = OK_OPTION;
+			//this.setVisible(false);
 		} else if (e.getSource() == btnBackground) {
 			txtfBackground.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfBackground.getBackground()));
 			this.applyColors();
@@ -369,6 +381,10 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 			limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
 
 			InternalInterface intF = this.intFrame;
+			
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().setGridIncX(Double.parseDouble(this.txtfGw.getText()));
+			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().setGridIncY(Double.parseDouble(this.txtfGh.getText()));
+			
 
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);

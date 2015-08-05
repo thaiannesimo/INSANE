@@ -25,12 +25,12 @@
  */
 package br.ufmg.dees.insane.util.statistics;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.BellDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
+import junit.framework.TestCase;
 
 /**
  * A class to test the alpha distribution function.

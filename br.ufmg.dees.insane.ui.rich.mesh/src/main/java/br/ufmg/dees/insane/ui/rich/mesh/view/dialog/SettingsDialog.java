@@ -50,6 +50,8 @@ import javax.swing.JTabbedPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
@@ -64,8 +66,6 @@ import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-
-import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * A dialog to manage the settings (attributes).

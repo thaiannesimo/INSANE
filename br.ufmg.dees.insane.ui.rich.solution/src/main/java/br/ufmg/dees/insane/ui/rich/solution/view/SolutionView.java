@@ -46,9 +46,13 @@ public class SolutionView extends IViewJOGL {
 		super.setControllerJOGL(null);
 	}
 
-	/** {@inheritDoc} */
-	public void setCoord(String x, String y) {
-		this.parent.setCoord(x, y);
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
 	}
 
 	/**

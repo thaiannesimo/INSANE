@@ -35,14 +35,14 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
-import br.ufmg.dees.insane.persistence.XMLTools;
-import br.ufmg.dees.insane.persistence.pdfReport.PDFReportTools;
-
 import com.itextpdf.text.Chunk;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
+
+import br.ufmg.dees.insane.persistence.XMLTools;
+import br.ufmg.dees.insane.persistence.pdfReport.PDFReportTools;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for a space frame model.

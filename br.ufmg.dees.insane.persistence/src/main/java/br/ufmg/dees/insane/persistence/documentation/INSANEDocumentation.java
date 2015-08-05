@@ -30,9 +30,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-import br.ufmg.dees.insane.materialMedia.material.Material;
-
 import com.bea.xml.stream.util.ArrayIterator;
+
+import br.ufmg.dees.insane.materialMedia.material.Material;
 
 
 /**

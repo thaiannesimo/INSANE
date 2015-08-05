@@ -43,8 +43,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -230,11 +228,11 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
@@ -364,6 +362,7 @@ import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.

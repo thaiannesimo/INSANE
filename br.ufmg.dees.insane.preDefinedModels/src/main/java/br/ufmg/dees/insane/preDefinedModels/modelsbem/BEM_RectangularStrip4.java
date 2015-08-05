@@ -30,7 +30,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStress;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;

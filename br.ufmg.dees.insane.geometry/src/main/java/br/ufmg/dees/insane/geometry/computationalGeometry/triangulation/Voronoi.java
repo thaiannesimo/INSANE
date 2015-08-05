@@ -94,7 +94,6 @@ public class Voronoi extends Delaunay {
 	 * The method compute the Voronoi diagram for this Vertex array and 
 	 * domain outer edges. 
 	 */
-	@SuppressWarnings("unchecked")
 	public void compute() {
 		fillEdges();
 		fillOuterEdges();

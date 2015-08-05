@@ -12,8 +12,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
-import br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh.Bilinear;
-import br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh.Trilinear;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;

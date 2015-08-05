@@ -29,12 +29,12 @@ import java.io.Serializable;
 
 import javax.swing.JInternalFrame;
 
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
+
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotControllerJOGL;
-
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
 
 /**
  * XYPlotView.
@@ -91,4 +91,13 @@ public class XYZPlotViewJOGL extends IViewJOGL implements Serializable {
 	public void setMessage(String m) {
 	}
 
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
+	}
+	
 }

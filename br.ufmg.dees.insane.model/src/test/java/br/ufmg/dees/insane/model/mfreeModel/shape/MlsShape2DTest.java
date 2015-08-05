@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
@@ -40,6 +39,7 @@ import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.Gauss;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+import junit.framework.TestCase;
 
 /** 
  * Unit test for class MlsShape2D.

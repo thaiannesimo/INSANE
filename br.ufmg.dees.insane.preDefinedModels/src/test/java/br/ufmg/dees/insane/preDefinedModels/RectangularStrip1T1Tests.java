@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.preDefinedModels;
 
-import junit.framework.TestCase;
-
 import org.junit.Ignore;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -56,6 +54,7 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test for the preDefinedModels RectangularStrip1 problem with PURE BENDING boundary conditions.
  * This class tests and compares the results obtained by prescription of: boundary traction, boundary displacements, stress field and strain field.

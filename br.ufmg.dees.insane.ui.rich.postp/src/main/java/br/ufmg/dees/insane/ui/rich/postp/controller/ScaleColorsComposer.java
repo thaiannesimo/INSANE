@@ -32,6 +32,10 @@ import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.Locale;
 
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -40,10 +44,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.util.gl2.GLUT;
 
 /**
  * The class compose the faces.

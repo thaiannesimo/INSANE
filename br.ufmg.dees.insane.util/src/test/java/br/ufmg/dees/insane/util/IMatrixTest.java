@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.util;
 
-import junit.framework.TestCase;
-import no.uib.cipr.matrix.DenseMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
+import no.uib.cipr.matrix.DenseMatrix;
 
 /**
  * A class representing IMatrixTest.

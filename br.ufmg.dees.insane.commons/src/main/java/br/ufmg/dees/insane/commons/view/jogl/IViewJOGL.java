@@ -88,4 +88,12 @@ public abstract class IViewJOGL {
 		this.controllerJOGL = controllerJOGL;
 	}
 
+	/**
+	 * Sets coords.
+	 * @param x x coord
+	 * @param y y coord
+	 * @param z z coord
+	 */
+	public abstract void setCoord(String x, String y, String z);
+	
 }

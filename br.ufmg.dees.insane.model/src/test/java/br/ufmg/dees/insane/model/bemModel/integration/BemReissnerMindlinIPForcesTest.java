@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -48,6 +47,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BU1;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test of the integrations for ReissnerMindlin solutions.
  * @author Adimar Fernandes Maia.

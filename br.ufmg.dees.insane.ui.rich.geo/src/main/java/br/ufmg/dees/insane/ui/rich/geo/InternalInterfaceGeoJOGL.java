@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.geo;
 
 import javax.swing.event.InternalFrameListener;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
@@ -66,14 +65,6 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 		
 		return in;
 	}
-	
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 */
-	public void setCoord(String x, String y) {
-		InsaneInterface owner = ((InsaneInterface) this.getOwner());
-		owner.setCoord("", "", "");
-	}
+
 	
 } // end of this class

@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.continuousPointModel;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import junit.framework.TestCase;
 
 /** 
  * A test of class MicroplanePointLeukartTest.

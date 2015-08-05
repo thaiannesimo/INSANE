@@ -33,8 +33,6 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -50,6 +48,7 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * @author Samuel Silva Penna

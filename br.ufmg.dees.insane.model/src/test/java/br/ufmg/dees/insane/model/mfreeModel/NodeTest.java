@@ -28,13 +28,13 @@ package br.ufmg.dees.insane.model.mfreeModel;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Rectangle;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+import junit.framework.TestCase;
 
 /** 
  * Unit test for class MfreeNode.

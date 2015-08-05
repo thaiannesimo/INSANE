@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
+
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
-
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -64,9 +64,10 @@ public class GeoJOGLView extends IViewJOGL {
 	/**
 	 * @param x coord x
 	 * @param y coord y
+	 * @param z coord z
 	 */
-	public void setCoord(String x, String y) {
-		this.parent.setCoord(x, y);
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
 	}
 
 	/**

@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.influenceDomain;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import junit.framework.TestCase;
 
 /** 
  * Unit test for class InfluenceDomain.

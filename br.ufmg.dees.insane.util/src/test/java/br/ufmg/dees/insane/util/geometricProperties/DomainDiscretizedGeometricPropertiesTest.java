@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.util.geometricProperties;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
+import junit.framework.TestCase;
 
 /**
  * A class representing DomainDiscretizedGeometricPropertiesTest.

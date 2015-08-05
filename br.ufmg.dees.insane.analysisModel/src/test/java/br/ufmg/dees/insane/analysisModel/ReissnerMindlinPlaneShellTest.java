@@ -27,10 +27,10 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test of class KirchhoffPlaneShell.
  * @author Flavio Ajeje

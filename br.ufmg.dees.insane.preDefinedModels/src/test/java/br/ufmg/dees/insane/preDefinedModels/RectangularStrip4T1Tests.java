@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.preDefinedModels;
 
-import junit.framework.TestCase;
-
 import org.junit.Ignore;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -56,6 +54,7 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.ShapeTypeSelector;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test for the preDefinedModels.
  * This class tests the usage of of multiple formulations and elements types to the solution of a steady state analysis.

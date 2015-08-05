@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
+
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
 
 /**
  * @author Roque TODO To change the template for this generated type comment go
@@ -62,9 +62,13 @@ public class CrossSectionView extends IViewJOGL {
 		super.setControllerJOGL(new CrossSectionController(this));
 	}
 	
-	/** {@inheritDoc} */
-	public void setCoord(String x, String y) {
-		this.parent.setCoord(x, y);
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
 	}
 	
 	/** {@inheritDoc} */

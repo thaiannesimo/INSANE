@@ -33,17 +33,6 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
-import br.ufmg.dees.insane.persistence.pdfReport.framed.BeamPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.framed.GridPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.framed.PlaneFramePDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.framed.PlaneTrussPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.framed.SpaceFramePDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.framed.SpaceTrussPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.general.ElementsPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.general.MaterialsPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.general.NodesPDFReport;
-import br.ufmg.dees.insane.persistence.pdfReport.general.SectionsPDFReport;
-
 import com.itextpdf.text.BadElementException;
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
@@ -62,6 +51,17 @@ import com.itextpdf.text.pdf.PdfContentByte;
 import com.itextpdf.text.pdf.PdfReader;
 import com.itextpdf.text.pdf.PdfStamper;
 import com.itextpdf.text.pdf.PdfWriter;
+
+import br.ufmg.dees.insane.persistence.pdfReport.framed.BeamPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.framed.GridPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.framed.PlaneFramePDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.framed.PlaneTrussPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.framed.SpaceFramePDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.framed.SpaceTrussPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.general.ElementsPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.general.MaterialsPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.general.NodesPDFReport;
+import br.ufmg.dees.insane.persistence.pdfReport.general.SectionsPDFReport;
 
 /**
  * A class to create a pdf report file from a INSANE xml file.

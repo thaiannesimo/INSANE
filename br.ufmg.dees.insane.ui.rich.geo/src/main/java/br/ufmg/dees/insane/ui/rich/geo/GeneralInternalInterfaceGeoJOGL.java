@@ -140,6 +140,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
@@ -2141,7 +2142,8 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	 */
 	public void setCoord(String x, String y) {
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
-		owner.setCoord("", "", "");
+		IPoint3d po = this.view.getDrawingAreaJOGL().getWorldPoint();
+		owner.setCoord(""+po.getX(), ""+po.getX(), ""+po.getX());
 	}
 
 	/**

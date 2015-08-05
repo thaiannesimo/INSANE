@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
@@ -35,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** 
  * A class representing OnePointConstModelTest.

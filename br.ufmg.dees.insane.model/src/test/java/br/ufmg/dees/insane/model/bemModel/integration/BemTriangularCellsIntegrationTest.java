@@ -29,8 +29,6 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
-import junit.framework.TestCase;
-
 import org.junit.Ignore;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -51,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test of the equivalence of integrations.
  * @author Rodrigo Peixoto

@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.preDefinedModels;
 
 import java.text.DecimalFormat;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 
 /** A auxiliary test class for PreDefinedModels test classes.

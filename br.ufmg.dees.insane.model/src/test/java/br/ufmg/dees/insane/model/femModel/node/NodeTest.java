@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.model.femModel.node;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import junit.framework.TestCase;
 
 /** 
  * A class representing NodeTest.

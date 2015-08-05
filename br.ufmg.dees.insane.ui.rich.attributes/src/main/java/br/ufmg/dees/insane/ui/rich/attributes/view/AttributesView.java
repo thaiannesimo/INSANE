@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.attributes.view;
 
+import com.jogamp.opengl.GLCapabilities;
+import com.jogamp.opengl.GLProfile;
+
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
-
-import com.jogamp.opengl.GLCapabilities;
-import com.jogamp.opengl.GLProfile;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
@@ -69,10 +69,14 @@ public class AttributesView extends IViewJOGL {
 		
 	}
 	
-	/** {@inheritDoc} */
-	public void setCoord(String x, String y) {
-    		parent.setCoord(x, y); 
-    }
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		this.parent.setCoord(x, y, z);
+	}
 
 	/**
 	 * Return the parent.

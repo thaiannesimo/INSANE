@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ArrayList;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
@@ -41,6 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import junit.framework.TestCase;
 
 /** A test of class LineEquivalentNodalValue.
  * @author Samuel Penna, Roque Pitangueira

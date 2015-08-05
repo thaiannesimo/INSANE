@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 
 import java.util.HashMap;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -48,6 +47,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import junit.framework.TestCase;
 
 /** A test of the regular integrations done for 2D problems.
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)

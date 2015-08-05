@@ -89,5 +89,15 @@ public abstract class InsaneInternalInterface extends InternalInterface {
 	 * @param model half edge data structure.
 	 */
 	public abstract void setModel(HalfEdgeDataStructure model);
+	
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 * @param z coord z
+	 */
+	public void setCoord(String x, String y, String z) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
+		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= " + z);
+	}
 		
 }

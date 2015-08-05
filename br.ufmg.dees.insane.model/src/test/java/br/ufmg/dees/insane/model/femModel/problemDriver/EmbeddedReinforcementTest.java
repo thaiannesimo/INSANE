@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysisModel.EmbeddedBond;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
@@ -42,6 +41,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import junit.framework.TestCase;
 
 /** A test of class EmbeddedReinforcement.
  * @author Saulo Silvestre

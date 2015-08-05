@@ -25,8 +25,8 @@
  */
 package br.ufmg.dees.insane.util;
 
-import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import junit.framework.TestCase;
 
 /**
  * This class represents a new TensorTest.
