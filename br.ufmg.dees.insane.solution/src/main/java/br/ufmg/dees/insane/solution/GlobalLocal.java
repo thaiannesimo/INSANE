@@ -77,8 +77,8 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
  * 
- * @author Fel�cio Bruzzi, Phillipe Alves, Roque Pitangueira
- * @since June 2011
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
+ * @since June 2011, last modified: June 2015
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
 
