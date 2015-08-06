@@ -145,6 +145,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			long endTime = System.currentTimeMillis();
 			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
+//			cuu.dump("*** testing Babuska ***");
 //			cuu.dumps("NNZ = " + ((SparseMatrix) cuu).getNumberOfNonzeros());
 			
 //			// begin debug  -rps  (I will need this for a while. (10/03/2015)
@@ -220,11 +221,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 						} else if (this.getSolverType() == 8) { // Cholesky Skyline
 							IVector y = new IVector(sel.getBVector().getSize());
-							MatrizSkyline m = new MatrizSkyline(((MatrizSkyline) cuu).getN(), ((MatrizSkyline) cuu).getCh());
-//							MatrizSkyline m = new MatrizSkyline((MatrizSkyline) cuu);
-//							((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
-							((MatrizSkyline) cuu).choleskyD(m);
-							y.choleskyDBackSolve(m, sel.getBVector());
+							((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
+							y.choleskyDBackSolve(cuu, sel.getBVector());
 							sel.setXVector(y);
 							solverName = "Cholesky Skyline";
 
@@ -243,7 +241,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 							sel.setXVector(new IVector(w));
 							solverName = "SuiteSparse/umfpack";
-							
+
+						} else if (this.getSolverType() == 201) { // SuiteSparse
+							double[] w = new double[sel.getBVector().getSize()];
+							w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+							sel.setXVector(new IVector(w));
+							solverName = "SuiteSparse/umfpack (Babuska)";
+
 						} else {
 							sel.croutSolver(cuu, sel.getBVector());
 							solverName = "Default (Crout)";

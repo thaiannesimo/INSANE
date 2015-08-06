@@ -56,32 +56,32 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 	/**
 	 * The profile of the system equation Cuu of this model. 
 	 */
-	private int[] profile;
+	private int[] perfil;
 
 	/**
 	 * Init the profile of this system of equations in order to store Cuu. 
 	 * @param p The profile being set.
 	 */
-	public void setProfile(int[] p) {
-		this.profile = p;
-		for (int i = 0; i < this.getSizeOfXu(); i ++) {
-//			System.out.printf("maxa[%2d] = %2d", i, profile[i]);
-			profile[i] = profile[i + 1] - profile[i];
-//			System.out.printf(" / ch[%2d] = %2d\n", i, profile[i]);
-		}
+	public void setPerfil(int[] p) {
+		this.perfil = p;
+//		for (int i = 0; i < this.getSizeOfXu(); i ++) {
+////			System.out.printf("maxa[%2d] = %2d", i, profile[i]);
+//			perfil[i] = perfil[i + 1] - perfil[i];
+////			System.out.printf(" / ch[%2d] = %2d\n", i, profile[i]);
+//		}
 	}
 	
 	/**
 	 * Get the profile of this system of equations in order to store Cuu.
 	 * @return The profile (skyline).
 	 */
-	public int[] getProfile() {
-		return this.profile;
+	public int[] getPerfil() {
+		return this.perfil;
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getCuu() throws Exception {
-		IMatrix kr = new MatrizSkyline(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new MatrizSkyline(this.getSizeOfXu(), this.getPerfil());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -116,7 +116,7 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
-		IMatrix kr = new MatrizSkyline(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new MatrizSkyline(this.getSizeOfXu(), this.getPerfil());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -151,7 +151,7 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 
 	/** {@inheritDoc} */
 	public IMatrix getTotalCuu() throws Exception {
-		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getProfile());
+		IMatrix kr = new SkylineMatrix(this.getSizeOfXu(), this.getPerfil());
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -232,7 +232,7 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 		} // end for i
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nFind adjancency list took " + (endTime - startTime) + "ms\n");
+		System.out.println("Find adjancency list took " + (endTime - startTime) + "ms");
 
 		return adjacency;
 	}
@@ -250,7 +250,7 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 		int[] ordering = rcm.reverseCuthillMcKee(adjacency, true);
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nReverse Cuthill-Mckee took " + (endTime - startTime) + "ms\n");
+		System.out.println("Reverse Cuthill-Mckee took " + (endTime - startTime) + "ms");
 
 		// Instead of using a list, an array is implied since a sequential access is the key to numbering the equations
 		
@@ -273,7 +273,7 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 		}
 		
 		endTime = System.currentTimeMillis();
-		System.out.println("\nNumbering equations took " + (endTime - startTime) + "ms\n");
+		System.out.println("Numbering equations took " + (endTime - startTime) + "ms");
 		
 	}
 
@@ -310,13 +310,13 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 	 * Init the profile of this system of equations in order to store Cuu.
 	 * @return The int[] vector containing the matrix profile (skyline).
 	 */
-	public int[] initProfile() {
+	public int[] initPerfil() {
 		
 		long startTime = System.currentTimeMillis();
 		
 		int neq = this.getSizeOfXu();
 		int[] mht = new int[neq];
-
+		
 		ArrayList<Element> elementsList = this.getModel().getElementsList();
 		ListIterator<Element> elements = elementsList.listIterator();
 		Element e;
@@ -325,28 +325,38 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 			colht(this.getElementEquations(e), mht);
 		}
 
-		int[] maxa = new int[neq + 1];
-		maxa[0] = 0;
-		maxa[1] = 1;
-		int mk = 0;
-//		System.out.println("maxa[ 0] =  0");
-//		System.out.println("maxa[ 1] =  1  /  mht[ 0] = " + mht[0]);
-		if (neq > 1) {
-			for (int i = 2; i <= neq; i++) {
-				if (mht[i - 1] > mk) {
-					mk = mht[i - 1];
-				}
-				maxa[i] = maxa[i - 1] + mht[i - 1] + 1;
-//				System.out.printf("maxa[%2d] = %2d  / mht[%2d] = %2d\n", i, maxa[i], (i - 1), mht[i - 1]);
-			} /* for */
-		} /* if */
-		mk++;
+//		int[] maxa = new int[neq + 1];
+//		maxa[0] = 0;
+//		maxa[1] = 1;
+//		int mk = 0;
+////		System.out.println("maxa[ 0] =  0");
+////		System.out.println("maxa[ 1] =  1  /  mht[ 0] = " + mht[0]);
+//		if (neq > 1) {
+//			for (int i = 2; i <= neq; i++) {
+//				if (mht[i - 1] > mk) {
+//					mk = mht[i - 1];
+//				}
+//				maxa[i] = maxa[i - 1] + mht[i - 1] + 1;
+////				System.out.printf("maxa[%2d] = %2d  / mht[%2d] = %2d\n", i, maxa[i], (i - 1), mht[i - 1]);
+//			} /* for */
+//		} /* if */
+//		mk++;
+//		
+////		for (int i = 0; i < neq; i++) {
+////			System.out.printf("ch[%2d] = %2d\n", i, (maxa[i + 1] - maxa[i]));
+////		}
 		
-//		for (int i = 0; i < neq; i++) {
-//			System.out.printf("ch[%2d] = %2d\n", i, (maxa[i + 1] - maxa[i]));
-//		}
-		
-		int nwk = maxa[neq] - maxa[0];
+		int nwk = 0;
+		int mk = -1;
+		for (int i = 0; i < neq; i++) {
+//			System.out.printf("%3d %3d / ", i, mht[i]);
+			mht[i]++;
+//			System.out.printf("%3d %3d\n", i, mht[i]);
+			nwk += mht[i];
+			if (mht[i] > mk) {
+				mk = mht[i];
+			}
+		}
 		double ratio = 100.0 * nwk / (neq * neq);
 		System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
 		System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
@@ -363,9 +373,9 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 		System.out.printf("%6d\n\n\n", (nwk / neq));
 
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nInit Profile took " + (endTime - startTime) + "ms\n");
+		System.out.println("Init Profile took " + (endTime - startTime) + "ms");
 
-		return maxa;
+		return mht;
 	}
 	
 	/** {@inheritDoc} */
@@ -391,11 +401,11 @@ public class FemAssemblerSkyline2 extends FemAssembler {
 		
 		this.getModel().init();
 		this.numberEquations();
-		this.setProfile(this.initProfile());
+		this.setPerfil(this.initPerfil());
 		this.initLoading();
 		
 		long endTime = System.currentTimeMillis();
-		System.out.println("\nInit FemAssembler took " + (endTime - startTime) + "ms\n");
+		System.out.println("Init FemAssemblerSkyline2 took " + (endTime - startTime) + "ms");
 
 	}
 }

@@ -106,7 +106,7 @@ public class SolverClass implements Runnable {
 					a = new GFemAssemblerFlameMatrix();
 				} else if (p.getSolution().getSolverType() == 9) {
 					a = new GFemAssemblerSkyline();
-				} else if (p.getSolution().getSolverType() == 200) {
+				} else if (p.getSolution().getSolverType() == 200 || p.getSolution().getSolverType() == 201) {
 					a = new GFemAssemblerSparse();
 				} else {
 					a = new GFemAssembler();

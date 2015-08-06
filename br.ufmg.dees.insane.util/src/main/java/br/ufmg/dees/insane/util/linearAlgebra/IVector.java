@@ -371,6 +371,48 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
+	 * Cholesky Decomposition Back Solve for skyline storage;
+	 * This method takes the L matrix produced by the IMatrix method CholeskyD
+	 * and solves the equation (L*L.transpose())*x = b by placing the solution vector x into this vector.
+	 * This vector should be the same length or longer than b.
+	 * @param l The matrix into which the lower and upper decompostions have been placed
+	 * @param b The b vector in the equation (LU)*x = b
+	 */
+	public final void choleskyDBackSolve(MatrizSkyline l, IVector b) {
+
+		if (l.getNumRow() != l.getNumCol()) {
+			throw (new MismatchedSizeException("L isn't a square matrix"));
+		}
+		if (this.size != l.getNumRow() || this.size != b.getSize()) {
+			throw (new MismatchedSizeException());
+		}
+
+		int n = l.getNumRow() - 1;
+		this.zero();
+
+		// Solving the system L*y=b
+		IVector y = new IVector(l.getNumRow());
+		y.setElement(0, b.getElement(0) / l.getElement(0, 0));
+		for (int i = 1; i <= n; i++) {
+			double sum = 0;
+			for (int j = 0; j <= (i - 1); j++) {
+				sum = sum + l.getElement(i, j) * y.getElement(j);
+			}
+			y.setElement(i, (b.getElement(i) - sum) / l.getElement(i, i));
+		}
+
+		// Solving the system L.transpose()*x=y
+		this.setElement(n, y.getElement(n) / l.getElement(n, n));
+		for (int i = n - 1; i >= 0; i--) {
+			double sum = 0;
+			for (int j = i + 1; j <= n; j++) {
+				sum = sum + l.getElement(j, i) * this.getElement(j);
+			}
+			this.setElement(i, (y.getElement(i) - sum) / l.getElement(i, i));
+		}
+	}
+
+	/**
 	 * Generic L Decomposition Back Solve;
 	 * This method takes matL and matU matrices produced by the IMatrix method genericL
 	 * and solves the equation L*(U*x) = b by placing the solution vector x into this vector.

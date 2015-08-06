@@ -101,10 +101,10 @@ public class FemAssemblerSparse extends FemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				int a = redEquations[i];
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int b = redEquations[j];
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					int a = redEquations[i];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}
@@ -136,10 +136,10 @@ public class FemAssemblerSparse extends FemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getIncrementalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				int a = redEquations[i];
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int b = redEquations[j];
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					int a = redEquations[i];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}
@@ -171,10 +171,10 @@ public class FemAssemblerSparse extends FemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getTotalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				int a = redEquations[i];
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int b = redEquations[j];
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					int a = redEquations[i];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}

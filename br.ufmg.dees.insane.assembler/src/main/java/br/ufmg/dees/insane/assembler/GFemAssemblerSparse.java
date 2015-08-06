@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
  * @since July 2005, last modified September 2007, Sparse storage Ramon P Silva 2015
  */
-public class GFemAssemblerSparse extends FemAssembler {
+public class GFemAssemblerSparse extends GFemAssembler {
 
 	private static final long serialVersionUID = 1L;
 

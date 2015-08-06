@@ -157,8 +157,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			
 //			String msg = String.format("%03d_%03d", this.getIs().getStep().getLabel(), this.getCurrentIteration());
 //			cuu.dump(msg);	
-			this.getXPXQ();
-//			this.getXPandXQ();
+//			this.getXPXQ();
+			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {
@@ -254,7 +254,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	/** Evaluates XP and XQ. */
 	@SuppressWarnings("unused")
 	private void getXPandXQ() {
-		
+
 		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
 			IVector x = new IVector(p);
 			dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);

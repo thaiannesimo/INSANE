@@ -181,7 +181,7 @@ public class IMatrix implements Serializable, Cloneable {
 
 
 	/**
-	 * This method defines the square root for DIAGONAL matrixes. ATENTION: if the diagonal of the
+	 * This method defines the square root for DIAGONAL matrices. ATENTION: if the diagonal of the
 	 * matrix contains any negative value, this method terminates the execution of the program.
 	 */
 	public void sqrt() {
@@ -1886,13 +1886,21 @@ public class IMatrix implements Serializable, Cloneable {
 			dump = true;
 		}
 		if (dump) {
-			System.out.printf("*** Dump of the flame matrix %s ***\n", msg);
-
+			System.out.printf("*** Dump of the matrix %s ***\n", msg);
+			double aij;
+			int count;
 			for (int j = 0; j < getNumCol(); j++) {
-				System.out.printf("*** column %d\n", j);
+				count = 0; 
+//				System.out.printf("*** column %d\n", j);
+				System.out.printf("*** column %d: ", j);
 				for (int i = 0; i < getNumRow(); i++) {
-					System.out.printf("%2d %2d %31.24E\n", i, j, getElement(i, j));
+					aij = getElement(i, j);
+					if (aij != 0) {
+//						System.out.printf("%2d %2d %31.24E\n", i, j, aij);
+						count++;
+					}
 				}
+				System.out.println(count);
 			}
 		}
 	}
@@ -1902,7 +1910,27 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param msg A message to pass along.
 	 */
 	public void dumps(String msg) {
-		
+		Map<String, String> envMap = System.getenv();
+		boolean dump = true;
+		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
+			dump = true;
+		}
+		if (dump) {
+			System.out.printf("*** Dump of the matrix %s ***\n", msg);
+			double aij;
+			int count;
+			for (int j = 0; j < getNumCol(); j++) {
+				count = 0; 
+				System.out.printf("*** column %d: ", j);
+				for (int i = 0; i < getNumRow(); i++) {
+					aij = getElement(i, j);
+					if (aij != 0) {
+						count++;
+					}
+				}
+				System.out.println(count);
+			}
+		}
 	}
 	
 	/**

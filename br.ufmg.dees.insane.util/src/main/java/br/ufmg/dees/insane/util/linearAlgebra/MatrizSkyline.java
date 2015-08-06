@@ -184,30 +184,24 @@ public class MatrizSkyline extends IMatrix implements Serializable, Cloneable {
 		double det = 1;
 
 		for (int i = 0; i < l.getN(); i++) {
-			double sum = 0;
-			for (int k = 1; k < l.ch[i]; k++) {
-				sum += l.getElement(i, i - k) * l.getElement(i, i - k);
+			double aux;
+			double aux2 = 0;
+			for (int j = (i-ch[i]+1) ; j<i; j++){
+				aux = 0;
+				for (int k=Math.max(i-ch[i]+1, j-ch[j]+1); k<j; k++){
+					aux += l.getElement(i, k) * l.getElement(j, k);
+				}
+				l.setElement(i, j, (this.getElement(i, j) - aux)/ l.getElement(j, j));
+				aux2 += Math.pow(l.getElement(i, j), 2);
 			}
-			double t = this.getElement(i, i) - sum;
+			
+			double t = this.getElement(i, i) - aux2;
 			det = det * t;
-			double r;
 			if (t <= 0) {
 				throw new SingularMatrixException("MatrizSkyline.choleskyD(): raiz negativa");
 			} else {
 				l.setElement(i, i, Math.sqrt(t));
-				r = 1 / l.getElement(i, i);
 			}
-					
-			for (int j = i + 1; j < l.getN(); j++) {
-				if (i > j - ch[j]) {
-					sum = 0;
-					for (int k = 1; k < Math.min(l.ch[i], l.ch[j]); k++) {
-						sum += l.getElement(i, i - k) * l.getElement(j, i - k);
-					}
-					l.setElement(i, j, (this.getElement(i, j) - sum) * r);
-				}
-			}
-			
 		}
 
 		// Avoiding residual numbers problem
@@ -226,7 +220,6 @@ public class MatrizSkyline extends IMatrix implements Serializable, Cloneable {
 		if (division < 1e-5) {
 			throw new SingularMatrixException("MatrizSkyline.choleskyD(): singularidade");
 		}
-
 	}
 	
 	/** {@inheritDoc} */
