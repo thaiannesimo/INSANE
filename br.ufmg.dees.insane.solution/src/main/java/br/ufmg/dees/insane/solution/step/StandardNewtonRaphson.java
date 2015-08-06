@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
@@ -157,8 +158,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			
 //			String msg = String.format("%03d_%03d", this.getIs().getStep().getLabel(), this.getCurrentIteration());
 //			cuu.dump(msg);	
-//			this.getXPXQ();
-			this.getXPandXQ();
+			this.getXPXQ();
+//			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {
@@ -281,9 +282,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 		} else if (cuu instanceof SparseMatrix) { // Sparse solver
 			double[] w = new double[p.getSize()];
-			w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
+			if (assembler instanceof GFemAssembler) {
+				w = ((SparseMatrix) cuu).babuskaSparseSolver(p.getVector(), w);
+			} else {
+				w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
+			}
 			dxp = new IVector(w);
-			w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
+			if (assembler instanceof GFemAssembler) {
+				w = ((SparseMatrix) cuu).babuskaSparseSolver(q.getVector(), w);
+			} else {
+				w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
+			}
 			dxq = new IVector(w);
 		} else {  // LU with pivoting : the LU decomposition overwrites cuu   
 			IVector permutation = new IVector(this.cuu.getNumRow());
