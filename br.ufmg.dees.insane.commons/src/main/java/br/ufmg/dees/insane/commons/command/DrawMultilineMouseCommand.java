@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -60,6 +61,8 @@ public class DrawMultilineMouseCommand implements Command {
 	private Vertex oldP;
 	private int clicks = 0;
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
+	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+
 
 	/**
 	 * Default constructor.
@@ -82,6 +85,7 @@ public class DrawMultilineMouseCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		((ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setSelectable(true);
 		clicks++;
 		countClicks();
 		da.recompose();
