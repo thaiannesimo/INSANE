@@ -54,7 +54,6 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 
 	private GFemModel model;
 	
-	
 	private Shape originalShape;
 
 	public String label;
@@ -70,9 +69,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, 
 			double[] integPoint, ElementNode currentNode, Element localElement) {
-		
-		Element elementSon = localElement;
-		
+				
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 		double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -129,7 +126,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 		//
 		
 		//****************************************************************************************
-		IMatrix cN = elementSon.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
 		IVector nCgC = naturalCoordsInGlobalCoords;
 		//transform global coordinate in local coordinate from father element --> to get the partition of unity
 		double[] natCoordInGlobalElement = globalElement.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
@@ -218,9 +215,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 	@Override
 	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, 
 			double[] integPoint, ElementNode currentNode, Element localElement) {
-		
-		Element elementSon = localElement;
-		
+				
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 		double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -276,7 +271,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 		
 		
 		//**************************************************************************************
-		IMatrix cN = elementSon.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
 		IVector nCgC = naturalCoordsInGlobalCoords;
 		
 		//find global coordinate in local coordinate from father element --> to get the pu
@@ -399,9 +394,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 	@Override
 	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, 
 			double[] integPoint, ElementNode currentNode, Element localElement) {
-		
-		Element elementSon = localElement;
-		
+				
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 		double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -459,7 +452,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 		
 		
 		//**************************************************************************************		
-		IMatrix cN = elementSon.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
 		IVector nCgC = naturalCoordsInGlobalCoords;
 		
 		//find global coordinate in local coordinate from father element --> to get the pu
@@ -580,9 +573,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 	@Override
 	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
 			ElementNode currentNode, Element localElement) {
-		
-		Element elementSon = localElement;
-		
+				
 		double a = naturalCoordsInGlobalCoords.getElement(0);
 		double b = naturalCoordsInGlobalCoords.getElement(1);
 		double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -638,7 +629,7 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
 		zDerivedMult2.add(devFunctionDisplacement.getElement(1));
 
 		//**************************************************************************************
-		IMatrix cN = elementSon.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();
 		IVector nCgC = naturalCoordsInGlobalCoords;
 		
 		//find global coordinate in local coordinate from father element --> to get the pu
