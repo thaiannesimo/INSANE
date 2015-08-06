@@ -173,20 +173,20 @@ public class SparseDataStructureTest extends TestCase {
 		}
 	}
 
-	public void testBinary() {
-		
-		int n = ap.length - 1;
-		SparseMatrix sm = new SparseMatrix(ap, ai, ax);
-		
-		sm.getElement(0, 0);
-		sm.getElement(1, 2);
-		sm.getElement(1, 2);
-		
-		for (int j = 0; j < n; j++) {
-			for (int k = ap[j]; k < ap[j+1]; k++) {
-				assertEquals("error sparse data structure ", ax[k], sm.getElement(ai[k], j));
-			}
-		}
-	}
+//	public void testBinary() {
+//		
+//		int n = ap.length - 1;
+//		SparseMatrix sm = new SparseMatrix(ap, ai, ax);
+//		
+//		sm.getElement(0, 0);
+//		sm.getElement(1, 2);
+//		sm.getElement(1, 2);
+//		
+//		for (int j = 0; j < n; j++) {
+//			for (int k = ap[j]; k < ap[j+1]; k++) {
+//				assertEquals("error sparse data structure ", ax[k], sm.getElement(ai[k], j));
+//			}
+//		}
+//	}
 	
 }
