@@ -106,7 +106,7 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final JMenu menuImport = new JMenu("Import");
 	private static CmdMenu itemAnsysToInsaneFiles = new CmdMenu("Ansys Files To Attributes", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
-	private static CmdMenu itemAbaqusToInsaneFiles = new CmdMenu("Abaqus Files To Attributes", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+//	private static CmdMenu itemAbaqusToInsaneFiles = new CmdMenu("Abaqus Files To Attributes", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
 	private final CmdMenu itemClose = new CmdMenu("Close");
@@ -972,7 +972,7 @@ public class InsaneInterface extends Interface {
 		itemSave.setText(bundle.getString("itmSave"));
 		itemSaveAs.setText(bundle.getString("itmSaveAs"));
 		itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
-		itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
+//		itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
 		itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
 		itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));
@@ -1057,10 +1057,10 @@ public class InsaneInterface extends Interface {
 		itemAnsysToInsaneFiles.addActionListener(this);
 		itemAnsysToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 		
-		menuImport.add(itemAbaqusToInsaneFiles);
-		itemAbaqusToInsaneFiles.removeListeners();
-		itemAbaqusToInsaneFiles.addActionListener(this);
-		itemAbaqusToInsaneFiles.setMnemonic(KeyEvent.VK_A);
+//		menuImport.add(itemAbaqusToInsaneFiles);
+//		itemAbaqusToInsaneFiles.removeListeners();
+//		itemAbaqusToInsaneFiles.addActionListener(this);
+//		itemAbaqusToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 
 		menuImport.add(itemMeshlessnodes);
 		itemMeshlessnodes.removeListeners();
@@ -1574,12 +1574,12 @@ public class InsaneInterface extends Interface {
 		return itemAnsysToInsaneFiles;
 	}
 	
-	/**
-	 * @return CmdMenu.
-	 */
-	public CmdMenu getItemAbaqusToInsaneFiles() {
-		return itemAbaqusToInsaneFiles;
-	}
+//	/**
+//	 * @return CmdMenu.
+//	 */
+//	public CmdMenu getItemAbaqusToInsaneFiles() {
+//		return itemAbaqusToInsaneFiles;
+//	}
 	
 	/**
 	 * @return cmdMenu
@@ -1603,10 +1603,10 @@ public class InsaneInterface extends Interface {
 		InsaneInterface.itemAnsysToInsaneFiles = itemAnsysToInsaneFiles;
 	}
 	
-	/**
-	 * @param itemAbaqusToInsaneFiles CmdMenu
-	 */
-	public void setItemAbaqusToInsaneFiles(CmdMenu itemAbaqusToInsaneFiles) {
-		InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
-	}
+//	/**
+//	 * @param itemAbaqusToInsaneFiles CmdMenu
+//	 */
+//	public void setItemAbaqusToInsaneFiles(CmdMenu itemAbaqusToInsaneFiles) {
+//		InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
+//	}
 }
