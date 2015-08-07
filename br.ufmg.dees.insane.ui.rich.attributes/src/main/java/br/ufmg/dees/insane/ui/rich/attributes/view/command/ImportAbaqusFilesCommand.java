@@ -116,7 +116,7 @@ public class ImportAbaqusFilesCommand implements Command {
 			}
 		}
 
-		String name = "Abaqus-to-XML-file-for-Insane";
+		String name = "Abaqus-to-FemXML";
 		String fileName = path + File.separator + name + ".xml";
 		String elementTypeFile = files[0].getPath();
 		String materialListFile = files[1].getPath();
