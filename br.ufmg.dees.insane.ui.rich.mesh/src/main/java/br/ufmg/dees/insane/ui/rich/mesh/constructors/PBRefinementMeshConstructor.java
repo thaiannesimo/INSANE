@@ -46,7 +46,6 @@ public class PBRefinementMeshConstructor implements Runnable {
 	private IPoint3d center;
 	private double range;
 	private double rate;
-	private int smoothLevelParam;
 	private double smoothLevel;
 	private boolean exp;
 	private GeneratingMeshDialog dlg = null;
@@ -59,9 +58,8 @@ public class PBRefinementMeshConstructor implements Runnable {
 	 * @param range The range of the refinement.
 	 * @param rate The rate of the refinement.
 	 * @param exp The boolean to set the refining method.
-	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
 	 */
-	public PBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, IPoint3d center, double range, double rate, boolean exp, int smoothLevelParam) {
+	public PBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, IPoint3d center, double range, double rate, boolean exp, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalMesh = originalMesh;
@@ -73,10 +71,8 @@ public class PBRefinementMeshConstructor implements Runnable {
 		this.center = center;
 		this.range = range;
 		this.rate = rate;
-		this.exp = exp;
-		this.smoothLevelParam = smoothLevelParam;
-		double s = (double) 5 * smoothLevelParam;
-		this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+		this.exp = exp;		
+		this.smoothLevel = smoothLevel;
 
 	}
 
@@ -120,7 +116,7 @@ public class PBRefinementMeshConstructor implements Runnable {
 			controller.setModel(newDataStructure);
 			controller.getModel().setValue("originalDataStructure", originalDataStructure);
 			controller.getModel().setValue("originalmesh", originalMesh);
-			controller.getModel().setValue("smooth", smoothLevelParam);
+			controller.getModel().setValue("smooth", smoothLevel);
 
 			controller.deSelectAll();
 			controller.getView().getDrawingAreaJOGL().recompose();

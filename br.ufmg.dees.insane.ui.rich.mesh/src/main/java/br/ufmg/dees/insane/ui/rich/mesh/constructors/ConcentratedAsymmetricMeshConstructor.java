@@ -41,7 +41,6 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 	private ControllerJOGL controller;
 	private HalfEdgeDataStructure originalDataStructure;
 	private HalfEdgeDataStructure newDataStructure;
-	private int smoothLevelParam;
 	private double smoothLevel;
 	private boolean exp;
 	private GeneratingMeshDialog dlg = null;
@@ -51,31 +50,28 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param controller The controller to be set.
 	 * @param exp The boolean to set the refining method.
-	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
+	 * @param smoothLevel The smooth level.
 	 */
-	public ConcentratedAsymmetricMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, boolean exp, int smoothLevelParam) {
+	public ConcentratedAsymmetricMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
 		this.exp = exp;
-		this.smoothLevelParam = smoothLevelParam;
-		double s = (double) 5 * smoothLevelParam;
-		this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+		this.smoothLevel = smoothLevel;
 	}
 	
 	/**
 	 * The default constructor.
 	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param exp The boolean to set the refining method.
-	 * @param smoothLevelParam The transformed smooth level to fit a JSlider from 0 to 20.
+	 * @param smoothLevel The smooth level.
 	 */
-	public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure, boolean exp, int smoothLevelParam) {
+	public ConcentratedAsymmetricMeshConstructor(HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
 		super();
 		this.originalDataStructure = originalDataStructure;
 		this.exp = exp;
-		this.smoothLevelParam = smoothLevelParam;
-		double s = (double) 5 * smoothLevelParam;
-		this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+		this.exp = exp;
+		this.smoothLevel = smoothLevel;
 	}
 
 	/**
@@ -117,7 +113,7 @@ Thread threadDlg = new Thread(dlg);
 			generateMesh();
 			controller.setModel(newDataStructure);
 			controller.getModel().setValue("originalDataStructure", originalDataStructure);
-			controller.getModel().setValue("smooth", smoothLevelParam);
+			controller.getModel().setValue("smooth", smoothLevel);
 
 			controller.deSelectAll();
 			controller.getView().getDrawingAreaJOGL().recompose();

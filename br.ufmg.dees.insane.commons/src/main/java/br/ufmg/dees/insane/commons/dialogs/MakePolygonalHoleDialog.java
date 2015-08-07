@@ -239,13 +239,13 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 						}	
 					}
 					
-					if (dataStructure.verifyVertex(coords)) {
+					//if (dataStructure.verifyVertex(coords)) {
 						ConstructVertex opMV = new ConstructVertex(dataStructure);
 						opMV.addVertex(coords);
 						controller.setModel(dataStructure);
-					} else {
+					//} else {
 						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
-					}
+					//}
 				}
 				
 				fieldForX.setText("0.0");

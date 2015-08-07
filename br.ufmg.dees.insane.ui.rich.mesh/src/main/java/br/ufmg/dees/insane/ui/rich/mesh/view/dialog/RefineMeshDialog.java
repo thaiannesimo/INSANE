@@ -42,6 +42,8 @@ import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
@@ -90,6 +92,9 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 	//sliders
 	private JSlider sliderSmoothLevel;
 
+	// fields
+	private DecimalField fieldSL;
+
 	// buttons
 	private JButton okButton;
 	private JButton closeButton;
@@ -110,7 +115,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		this.setIconImage(ico);
 
 
-		Dimension dim = new Dimension(400, 200);
+		Dimension dim = new Dimension(470, 200);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -127,7 +132,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		panelCenterDecision = new JPanel();
 		panelCenterDecision.setLayout(null);
 		panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining parameters", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelCenterDecision.setBounds(5, 5, 390, 120);
+		panelCenterDecision.setBounds(5, 5, 460, 120);
 		getContentPane().add(panelCenterDecision);
 
 		//field range
@@ -198,22 +203,55 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		label3.setBounds(20, 60, 50, 20);
 		panelCenterDecision.add(label3);		
 
-		sliderSmoothLevel = new JSlider(0, 20);		
-
-		if (controller.getModel().getValues().containsKey("smooth")) {
-			sliderSmoothLevel.setValue((Integer) controller.getModel().getValue("smooth"));
-		}
-
+		sliderSmoothLevel = new JSlider(0, 100);		
 		sliderSmoothLevel.setBounds(180, 70, 200, 40);
 		getContentPane().add(sliderSmoothLevel);
 		//sliderSmoothLevel.addChangeListener(this);
-		sliderSmoothLevel.setMinorTickSpacing(1);
-		sliderSmoothLevel.setMajorTickSpacing(5);
+		sliderSmoothLevel.setMinorTickSpacing(10);
+		sliderSmoothLevel.setMajorTickSpacing(20);
 		sliderSmoothLevel.setPaintTicks(true);
-		sliderSmoothLevel.setPaintLabels(true);
+		//sliderSmoothLevel.setPaintLabels(true);
 		panelCenterDecision.add(sliderSmoothLevel);
+		
+		ChangeListener changeListener = new ChangeListener() {
+			public void stateChanged(ChangeEvent changeEvent) {
+				if (!sliderSmoothLevel.getValueIsAdjusting()) {
+					System.out.println(sliderSmoothLevel.getValue());
+					double sParam = (double) new Integer(sliderSmoothLevel.getValue());
+					double s = 0.5 + sParam * 0.01;
+					//double s = 0.0005 * Math.pow(sParam, 2.0) - 0.015 * sParam + 0.5;
+					s = Math.round(s * 10000.0) / 10000.0;
+					fieldSL.setText(s + "");
+				}
+			}
+		};
+		sliderSmoothLevel.addChangeListener(changeListener);
 
 
+		//field smooth level
+		fieldSL = new DecimalField();
+		if (controller.getModel().getValues().containsKey("smooth")) {
+			fieldSL.setText("" + ((Double) controller.getModel().getValue("smooth")));
+		} else {
+			fieldSL.setText("1.0");
+		}
+		fieldSL.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(fieldSL);
+		fieldSL.setBounds(390, 70, 50, 20);
+		panelCenterDecision.add(fieldSL);
+
+		fieldSL.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldSL.setSelectionStart(0);
+				fieldSL.setSelectionEnd(fieldSL.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+			}
+
+		});
 
 		// ok button
 		okButton = new JButton();
@@ -234,8 +272,10 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 
 				double range = Double.parseDouble(fieldRange.getText());
 				double rate = Double.parseDouble(fieldRate.getText());
+				
+				double sL = Double.parseDouble(fieldSL.getText());
 
-				PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p, range, rate, false, sliderSmoothLevel.getValue());
+				PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p, range, rate, false, sL);
 				Thread threadMesh = new Thread(meshConstructor);
 
 				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
