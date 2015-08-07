@@ -216,10 +216,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		//
 
 		} else if (problemDimension == 3) {
-			IMatrix nodalDisplacement = new IMatrix(2, nodalDisplacementOnDouble.length / 2);
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
 			for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-				nodalDisplacement.setElement(0, i, nodalDisplacementOnDouble[i]);
-				nodalDisplacement.setElement(1, i, nodalDisplacementOnDouble[i + 6]);
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
 			}
 			
 			// Function displacement on prescribed naturalCoordinate
