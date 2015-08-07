@@ -128,9 +128,6 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @return the point.
 	 */
 	protected IPoint3d snap(IPoint3d po) {
-//		System.out.println("PO");
-//		System.out.println("x="+po.getX()+" y="+po.getY()+" z="+po.getZ());
-		
 		IPoint3d p = new IPoint3d(po);
 		IPoint3d inc = new IPoint3d(gridIncX, gridIncY, gridIncZ);
 
@@ -145,9 +142,6 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		p.setX(x * inc.getX());
 		p.setY(y * inc.getY());
 		p.setZ(z * inc.getZ());
-		
-//		System.out.println("P");
-//		System.out.println("x="+p.getX()+" y="+p.getY()+" z="+p.getZ());
 		
 		return p;
 	}
@@ -199,7 +193,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				cont++;
 			}
 
-			gl.glColor4d(0.0, 0.0, 1.0, 0.3);
+			//gl.glColor4d(0.0, 0.0, 1.0, 0.3);
 			gl.glBegin(GL.GL_LINES);
 			gl.glVertex3d(xGridMin , yGridMin, 0.0);
 			gl.glVertex3d(xGridMax , yGridMin, 0.0);
@@ -215,90 +209,90 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 			gl.glEnd();
 			
 			
-			//desenha grid do plano XZ com z=0
-			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
-			//gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-			cont = 0;
-			for (double i = 0.0; i <= xGridMax; i += gridIncX) {
-				gl.glBegin(GL.GL_LINES);
-				gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMin);
-				gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMax);
-				
-				gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMin);
-				gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMax);
-				gl.glEnd();
-				cont++;
-			}
-			
-			cont = 0;
-			for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
-				gl.glBegin(GL.GL_LINES);
-				gl.glVertex3d(xGridMin , 0.0, 0.0 + (gridIncZ * cont));
-				gl.glVertex3d(xGridMax , 0.0, 0.0 + (gridIncZ * cont));
-				
-				gl.glVertex3d(xGridMin , 0.0, 0.0 - (gridIncZ * cont));
-				gl.glVertex3d(xGridMax , 0.0, 0.0 - (gridIncZ * cont));
-				gl.glEnd();
-				cont++;
-			}
-
-			gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-			gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(xGridMin , 0.0, zGridMin);
-			gl.glVertex3d(xGridMax , 0.0, zGridMin);
-			
-			gl.glVertex3d(xGridMax , 0.0, zGridMin);
-			gl.glVertex3d(xGridMax , 0.0, zGridMax);
-			
-			gl.glVertex3d(xGridMax , 0.0, zGridMax);
-			gl.glVertex3d(xGridMin , 0.0, zGridMax);
-			
-			gl.glVertex3d(xGridMin , 0.0, zGridMax);
-			gl.glVertex3d(xGridMin , 0.0, zGridMin);
-			gl.glEnd();
-
-			
-			//desenha grid do plano YZ com z=0
-			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
-			//gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-			cont = 0;
-			for (double i = 0.0; i <= yGridMax; i += gridIncY) {
-				gl.glBegin(GL.GL_LINES);
-				gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMin);
-				gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMax);
-				
-				gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMin);
-				gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMax);
-				gl.glEnd();
-				cont++;
-			}
-			
-			cont = 0;
-			for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
-				gl.glBegin(GL.GL_LINES);
-				gl.glVertex3d(0.0, yGridMin , 0.0 + (gridIncZ * cont));
-				gl.glVertex3d(0.0, yGridMax , 0.0 + (gridIncZ * cont));
-				
-				gl.glVertex3d(0.0, yGridMin , 0.0 - (gridIncZ * cont));
-				gl.glVertex3d(0.0, yGridMax , 0.0 - (gridIncZ * cont));
-				gl.glEnd();
-				cont++;
-			}
-
-			gl.glColor4d(1.0, 0.0, 0.0, 0.3);
-			gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(0.0, yGridMin , zGridMin);
-			gl.glVertex3d(0.0, yGridMax , zGridMin);
-			
-			gl.glVertex3d(0.0, yGridMax , zGridMin);
-			gl.glVertex3d(0.0, yGridMax , zGridMax);
-			
-			gl.glVertex3d(0.0, yGridMax , zGridMax);
-			gl.glVertex3d(0.0, yGridMin , zGridMax);
-			
-			gl.glVertex3d(0.0, yGridMin , zGridMax);
-			gl.glVertex3d(0.0, yGridMin , zGridMin);
-			gl.glEnd();			
+//			//desenha grid do plano XZ com z=0
+//			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
+//			//gl.glColor4d(0.0, 1.0, 0.0, 0.3);
+//			cont = 0;
+//			for (double i = 0.0; i <= xGridMax; i += gridIncX) {
+//				gl.glBegin(GL.GL_LINES);
+//				gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMin);
+//				gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMax);
+//				
+//				gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMin);
+//				gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMax);
+//				gl.glEnd();
+//				cont++;
+//			}
+//			
+//			cont = 0;
+//			for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
+//				gl.glBegin(GL.GL_LINES);
+//				gl.glVertex3d(xGridMin , 0.0, 0.0 + (gridIncZ * cont));
+//				gl.glVertex3d(xGridMax , 0.0, 0.0 + (gridIncZ * cont));
+//				
+//				gl.glVertex3d(xGridMin , 0.0, 0.0 - (gridIncZ * cont));
+//				gl.glVertex3d(xGridMax , 0.0, 0.0 - (gridIncZ * cont));
+//				gl.glEnd();
+//				cont++;
+//			}
+//
+//			gl.glColor4d(0.0, 1.0, 0.0, 0.3);
+//			gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(xGridMin , 0.0, zGridMin);
+//			gl.glVertex3d(xGridMax , 0.0, zGridMin);
+//			
+//			gl.glVertex3d(xGridMax , 0.0, zGridMin);
+//			gl.glVertex3d(xGridMax , 0.0, zGridMax);
+//			
+//			gl.glVertex3d(xGridMax , 0.0, zGridMax);
+//			gl.glVertex3d(xGridMin , 0.0, zGridMax);
+//			
+//			gl.glVertex3d(xGridMin , 0.0, zGridMax);
+//			gl.glVertex3d(xGridMin , 0.0, zGridMin);
+//			gl.glEnd();
+//
+//			
+//			//desenha grid do plano YZ com z=0
+//			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
+//			//gl.glColor4d(0.0, 1.0, 0.0, 0.3);
+//			cont = 0;
+//			for (double i = 0.0; i <= yGridMax; i += gridIncY) {
+//				gl.glBegin(GL.GL_LINES);
+//				gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMin);
+//				gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMax);
+//				
+//				gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMin);
+//				gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMax);
+//				gl.glEnd();
+//				cont++;
+//			}
+//			
+//			cont = 0;
+//			for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
+//				gl.glBegin(GL.GL_LINES);
+//				gl.glVertex3d(0.0, yGridMin , 0.0 + (gridIncZ * cont));
+//				gl.glVertex3d(0.0, yGridMax , 0.0 + (gridIncZ * cont));
+//				
+//				gl.glVertex3d(0.0, yGridMin , 0.0 - (gridIncZ * cont));
+//				gl.glVertex3d(0.0, yGridMax , 0.0 - (gridIncZ * cont));
+//				gl.glEnd();
+//				cont++;
+//			}
+//
+//			gl.glColor4d(1.0, 0.0, 0.0, 0.3);
+//			gl.glBegin(GL.GL_LINES);
+//			gl.glVertex3d(0.0, yGridMin , zGridMin);
+//			gl.glVertex3d(0.0, yGridMax , zGridMin);
+//			
+//			gl.glVertex3d(0.0, yGridMax , zGridMin);
+//			gl.glVertex3d(0.0, yGridMax , zGridMax);
+//			
+//			gl.glVertex3d(0.0, yGridMax , zGridMax);
+//			gl.glVertex3d(0.0, yGridMin , zGridMax);
+//			
+//			gl.glVertex3d(0.0, yGridMin , zGridMax);
+//			gl.glVertex3d(0.0, yGridMin , zGridMin);
+//			gl.glEnd();			
 			
 			
 			

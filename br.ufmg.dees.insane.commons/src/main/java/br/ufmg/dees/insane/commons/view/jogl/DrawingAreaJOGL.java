@@ -108,10 +108,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	// world point
 	private IPoint3d pW = new IPoint3d();
 	private IPoint3d inputWPoint = new IPoint3d();
-	private double[] wcoord = new double[4]; // wx, wy, wz; // returned xyz
-												// coords
-	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz
-												// coords
+	private double[] wcoord = new double[4]; 
+	private double[] zoomCoord = new double[4]; 
 
 	private double[] pickCoord = new double[4];
 	private boolean pick = false;
@@ -378,9 +376,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 
-		this.view.setCoord("" + nf.format(getWorldPoint().getX()),
-				"" + nf.format(getWorldPoint().getY()),
-						"" + nf.format(getWorldPoint().getZ()));
+		this.view.setCoord("" + nf.format(getWorldPoint().getX()), "" + nf.format(getWorldPoint().getY()), "" + nf.format(getWorldPoint().getZ()));
 
 		this.display();
 	}
@@ -990,7 +986,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glPopMatrix();
 		gl.glFlush();
-
+		
 		// Capturing and computing new limits for zoom command.
 		gl.glPushMatrix();
 		gl.glLoadIdentity();
@@ -1137,7 +1133,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
-
+				
 		int realY = 0; // GL y coord pos
 		wcoord = new double[4]; // wx, wy, wz; // returned xyz coords
 		vcoord = new double[4];
@@ -1159,12 +1155,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glReadBuffer(GL2.GL_FRONT);
 		FloatBuffer buffer = FloatBuffer.allocate(1);
 		gl.glReadPixels(winX, winY, 1, 1, GL2.GL_DEPTH_COMPONENT, GL2.GL_FLOAT, buffer);
+	
 		float[] pixels = new float[3];
 		pixels = buffer.array();
-
 		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, wcoord, 0);
 		glu.gluProject(wcoord[0], wcoord[1], wcoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 
+		//Codigo usado para transformar coordenadas da vista para coordenadas do mundo
+		// Por equanto, ficara desativado para teste de captura de coordenadas do mundo corretamente
+		
 		double[] auxWc = new double[4];
 		glu.gluUnProject((double) inputVPoint.x, (double) viewport[3] - (int) inputVPoint.y, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, auxWc, 0);
 
@@ -1173,6 +1172,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		double[] auxVc = new double[4];
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
+		
 
 	}
 
@@ -1240,7 +1240,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMatrixMode(GL2.GL_PROJECTION);
 
 		gl.glPushMatrix();
-		gl.glLoadIdentity();
+		//gl.glLoadIdentity();
 
 		/* create 15x15 pixel picking region near cursor location */
 		glu.gluPickMatrix((double) winX, (double) (winY), 5.0, 5.0, viewport, 0);
@@ -1277,6 +1277,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glMatrixMode(GL2.GL_MODELVIEW);
 	}
+	
+	
 
 	/**
 	 * @param hits hits

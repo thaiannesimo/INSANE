@@ -56,9 +56,6 @@ public class SelectCommandJOGL implements Command {
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		IPoint3d p = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getPickCoord();
 		((IViewJOGL) parent.getView()).getControllerJOGL().select(p);
-		
-		
-		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 	}
