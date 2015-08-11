@@ -973,16 +973,20 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glVertex3d(po.getX(), po.getY(), po.getZ());
 		gl.glEnd();
 
+		// draw grid
+		drawGrid(gl);
+		
 		this.view.getControllerJOGL().display(dr);
 
+		
+		
 		capturing(gl, glu);
 		if (pick) {
 			picking(gl, glu, dr);
 			pick = false;
 		}
 
-		// draw grid
-		drawGrid(gl);
+		
 
 		gl.glPopMatrix();
 		gl.glFlush();
