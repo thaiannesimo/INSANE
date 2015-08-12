@@ -102,14 +102,24 @@ public class SolverClass implements Runnable {
 			} else if (p.getModel() instanceof NonLocalFemModel) {
 				a = new NonLocalFemAssembler();
 			} else if (p.getModel() instanceof GFemModel) {
-				if (p.getSolution().getSolverType() == 100) {
-					a = new GFemAssemblerFlameMatrix();
-				} else if (p.getSolution().getSolverType() == 9) {
-					a = new GFemAssemblerSkyline();
-				} else if (p.getSolution().getSolverType() == 200 || p.getSolution().getSolverType() == 201) {
-					a = new GFemAssemblerSparse();
+				if (p.getSolution() instanceof GlobalLocal) {
+					if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201 || 
+							p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201 ||
+							p.getSolution().getGlobalLocalSolverType() == 200 || p.getSolution().getGlobalLocalSolverType() == 201) {
+						a = new GFemAssemblerSparse();
+					} else {
+						a = new GFemAssembler();
+					}
 				} else {
-					a = new GFemAssembler();
+					if (p.getSolution().getSolverType() == 100) {
+						a = new GFemAssemblerFlameMatrix();
+					} else if (p.getSolution().getSolverType() == 9) {
+						a = new GFemAssemblerSkyline();
+					} else if (p.getSolution().getSolverType() == 200 || p.getSolution().getSolverType() == 201) {
+						a = new GFemAssemblerSparse();
+					} else {
+						a = new GFemAssembler();
+					}
 				}
 			} else if (p.getModel() instanceof HpCloudModel) {
 				a = new HpCloudAssembler();
