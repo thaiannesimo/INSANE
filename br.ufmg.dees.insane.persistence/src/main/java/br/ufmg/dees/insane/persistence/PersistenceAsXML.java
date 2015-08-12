@@ -227,14 +227,16 @@ import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
@@ -6830,8 +6832,8 @@ text = internalXMLElement.getText().trim();
 								enrich.setEnrichmentParameterZ(enrichZ);
 							}
 						}
-						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichment")) {
-							enrich = new StableCrackEnrichment();
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeI")) {
+							enrich = new StableCrackEnrichmentModeI();
 							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
 							if (!(xmlElement == null)) {
@@ -6842,7 +6844,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
 								}
-								((StableCrackEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+								((StableCrackEnrichmentModeI) enrich).setInitialPoint(initialPointCoordinates);
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
 							if (!(xmlElement == null)) {
@@ -6853,7 +6855,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
-								((StableCrackEnrichment) enrich).setLambda(q.get(0));
+								((StableCrackEnrichmentModeI) enrich).setLambda(q.get(0));
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
 							if (!(xmlElement == null)) {
@@ -6864,7 +6866,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
-								((StableCrackEnrichment) enrich).setQ(q.get(0));
+								((StableCrackEnrichmentModeI) enrich).setQ(q.get(0));
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
 							if (!(xmlElement == null)) {
@@ -6875,12 +6877,12 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									theta.add(Double.parseDouble(stk.nextToken()));
 								}
-								((StableCrackEnrichment) enrich).setTheta0(theta.get(0));
+								((StableCrackEnrichmentModeI) enrich).setTheta0(theta.get(0));
 							}
 						}
 						//---------------------------------------------------------
-						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment")) {
-							enrich = new CrackEnrichment();
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
+							enrich = new CrackEnrichmentModeI();
 							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
 							if (!(xmlElement == null)) {
@@ -6891,7 +6893,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
 								}
-								((CrackEnrichment) enrich).setInitialPoint(initialPointCoordinates);
+								((CrackEnrichmentModeI) enrich).setInitialPoint(initialPointCoordinates);
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
 							if (!(xmlElement == null)) {
@@ -6902,7 +6904,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
-								((CrackEnrichment) enrich).setLambda(q.get(0));
+								((CrackEnrichmentModeI) enrich).setLambda(q.get(0));
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
 							if (!(xmlElement == null)) {
@@ -6913,7 +6915,7 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									q.add(Double.parseDouble(stk.nextToken()));
 								}
-								((CrackEnrichment) enrich).setQ(q.get(0));
+								((CrackEnrichmentModeI) enrich).setQ(q.get(0));
 							}
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
 							if (!(xmlElement == null)) {
@@ -6924,7 +6926,103 @@ text = internalXMLElement.getText().trim();
 								for (int i = 0; i < cont; i++) {
 									theta.add(Double.parseDouble(stk.nextToken()));
 								}
-								((CrackEnrichment) enrich).setTheta0(theta.get(0));
+								((CrackEnrichmentModeI) enrich).setTheta0(theta.get(0));
+							}
+						}
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeII")) {
+							enrich = new CrackEnrichmentModeII();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+								}
+								((CrackEnrichmentModeII) enrich).setInitialPoint(initialPointCoordinates);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((CrackEnrichmentModeII) enrich).setLambda(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((CrackEnrichmentModeII) enrich).setQ(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> theta = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									theta.add(Double.parseDouble(stk.nextToken()));
+								}
+								((CrackEnrichmentModeII) enrich).setTheta0(theta.get(0));
+							}
+						}
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("StableCrackEnrichmentModeII")) {
+							enrich = new StableCrackEnrichmentModeII();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichmentModeII) enrich).setInitialPoint(initialPointCoordinates);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichmentModeII) enrich).setLambda(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> q = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									q.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichmentModeII) enrich).setQ(q.get(0));
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Theta"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Double> theta = new ArrayList<Double>();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									theta.add(Double.parseDouble(stk.nextToken()));
+								}
+								((StableCrackEnrichmentModeII) enrich).setTheta0(theta.get(0));
 							}
 						}
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("TrigonometricEnrichment")) {
@@ -9552,39 +9650,39 @@ text = internalXMLElement.getText().trim();
 				elmEnrichment.addAttribute("label", "" + enr.getLabel(), null);
 				elmEnrichmentList.addChild(elmEnrichment);
 
-				if (enr instanceof CrackEnrichment) {
+				if (enr instanceof CrackEnrichmentModeI) {
 
 					// Creating element "initialPoint"
-					if (((CrackEnrichment) enr).getInitialPoint() != null) {
+					if (((CrackEnrichmentModeI) enr).getInitialPoint() != null) {
 						OMElement elmInitialPoint = fac.createOMElement("InitialPoint", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("###0.000000");
-						for (int i = 0; i < ((CrackEnrichment) enr).getInitialPoint().size(); i++) {
-							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichment) enr).getInitialPoint().get(i)))));
-							if (i != ((CrackEnrichment) enr).getInitialPoint().size() - 1) {
+						for (int i = 0; i < ((CrackEnrichmentModeI) enr).getInitialPoint().size(); i++) {
+							elmInitialPoint.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeI) enr).getInitialPoint().get(i)))));
+							if (i != ((CrackEnrichmentModeI) enr).getInitialPoint().size() - 1) {
 								elmInitialPoint.addChild(fac.createOMText(" "));
 							}
 						}
 						elmEnrichment.addChild(elmInitialPoint);
 					}	
 					// Creating elements "Lambda"
-					if (((CrackEnrichment) enr).getLambda() != 0) {
+					if (((CrackEnrichmentModeI) enr).getLambda() != 0) {
 						OMElement elmLambda = fac.createOMElement("Lambda", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("###0.000000");
-						elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichment) enr).getLambda()))));
+						elmLambda.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeI) enr).getLambda()))));
 						elmEnrichment.addChild(elmLambda);
 					}
 					// Creating elements "Q"
-					if (((CrackEnrichment) enr).getQ() != 0) {
+					if (((CrackEnrichmentModeI) enr).getQ() != 0) {
 						OMElement elmQ = fac.createOMElement("Q", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("###0.000000000");
-						elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichment) enr).getQ()))));
+						elmQ.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeI) enr).getQ()))));
 						elmEnrichment.addChild(elmQ);
 					}
 					// Creating elements "Theta"
-					if (((CrackEnrichment) enr).getTheta0() != 0) {
+					if (((CrackEnrichmentModeI) enr).getTheta0() != 0) {
 						OMElement elmTheta = fac.createOMElement("Theta", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("###0.00000000000");
-						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichment) enr).getTheta0()))));
+						elmTheta.addChild(fac.createOMText(String.valueOf(fmt.format(((CrackEnrichmentModeI) enr).getTheta0()))));
 						elmEnrichment.addChild(elmTheta);
 					}
 
