@@ -42,6 +42,9 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 public abstract class Solution extends Observable {
 
 	private int solverType;
+	private int GlobalSolverType;
+	private int LocalSolverType;
+	private int GlobalLocalSolverType;
 	
 	/** 
 	 * Solves the discretized equation Ax" + Bx' + Cx = R - F.
@@ -157,5 +160,47 @@ public abstract class Solution extends Observable {
 	 */
 	public void setSolverType(int solverType) {
 		this.solverType = solverType;
+	}
+	
+	/**
+	 * @return GlobalSolvertupe
+	 */
+	public int getGlobalSolverType() {
+		return GlobalSolverType;
+	}
+
+	/**
+	 * @param GlobalSolverType GlobalSolverType
+	 */
+	public void setGlobalSolverType(int GlobalSolverType) {
+		this.GlobalSolverType = GlobalSolverType;
+	}
+	
+	/**
+	 * @return LocalSolvertupe
+	 */
+	public int getLocalSolverType() {
+		return LocalSolverType;
+	}
+
+	/**
+	 * @param LocalSolverType LocalSolverType
+	 */
+	public void setLocalSolverType(int LocalSolverType) {
+		this.LocalSolverType = LocalSolverType;
+	}
+	
+	/**
+	 * @return GlobalLocalSolvertupe
+	 */
+	public int getGlobalLocalSolverType() {
+		return GlobalLocalSolverType;
+	}
+
+	/**
+	 * @param solverType solverType
+	 */
+	public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
+		this.GlobalLocalSolverType = GlobalLocalSolverType;
 	}
 }

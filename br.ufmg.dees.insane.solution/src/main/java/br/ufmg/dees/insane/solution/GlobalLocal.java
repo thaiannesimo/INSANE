@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
@@ -68,6 +69,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -97,7 +99,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 	private ValueCombination restraintCombination;
 	private ArrayList<ValueCombination> restraintCombinationList = new ArrayList<ValueCombination>();
-	private int solverType;
+	private int GlobalSolverType;
+	private int LocalSolverType;
+	private int GlobalLocalSolverType;
 	// private ArrayList<Integer> localElements;
 	private ArrayList<String> globalEnrichedNodes;
 	// if information "0" local comes from global element
@@ -145,10 +149,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
-
 		// solving global problem
 		if (globalAssembler.getSizeOfXu() != 0) {
-			System.out.println("Solving Global, 1st step\n");
+			
+			System.out.println("\nSolving Global, 1st step");
 
 			// begin - init global elements in GFemElement
 			for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
@@ -170,21 +174,30 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			IMatrix cuu = globalAssembler.getCuu();
 			sel.setAMatrix(cuu);
-			solverType = 4;
+//			solverType = 4;
 
 			// Choice of the solver:
-			if (solverType == 1) { // Cholesky method
+			if (this.getGlobalLocalSolverType() == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
 
-			} else if (solverType == 2) { // Crout method
+			} else if (this.getGlobalLocalSolverType() == 2) { // Crout method
 				sel.croutSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+			} else if (this.getGlobalLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 4) { // Babuska Method with PCCG
+			} else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
+			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
+
+			} else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
 			} else {
 				sel.croutSolver();
 			}
@@ -202,7 +215,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 			globalAssembler.setNu(sel.getBVector());
 			globalAssembler.setXp();
-			globalAssembler.update();
+//			globalAssembler.update();
 
 			// if (solverType == 4) {
 			// IVector desl = globalAssembler.getX();
@@ -214,7 +227,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			IVector desl = globalAssembler.getX();
 			IVector forc = globalAssembler.getE();
 			double strainEnergy = (desl.dot(forc)) / 2;
-			System.out.println(" Strain Energy, 1st step = " + strainEnergy);
+			System.out.println("Strain Energy, 1st step = " + strainEnergy);
 
 		} else {
 			Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -239,7 +252,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 		for (int j = 0; j < localAssemblerList.size(); j++) {
 
-			System.out.println("Solving Local " + j + 1);
+			System.out.println("\nSolving Local " + j + 1);
 
 			this.setLocalAssembler(localAssemblerList.get(j));
 
@@ -278,21 +291,30 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				sel.addToBVector(localAssembler.getEp());
 				IMatrix cuu = localAssembler.getCuu();
 				sel.setAMatrix(cuu);
-				solverType = 4;
+//				solverType = 4;
 
 				// Choice of the solver:
-				if (solverType == 1) { // Cholesky method
+				if (this.getLocalSolverType() == 1) { // Cholesky method
 					sel.choleskySolver(cuu, sel.getBVector());
 
-				} else if (solverType == 2) { // Crout method
+				} else if (this.getLocalSolverType() == 2) { // Crout method
 					sel.croutSolver(cuu, sel.getBVector());
 
-				} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+				} else if (this.getLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 					sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-				} else if (solverType == 4) { // Babuska Method with PCCG
+				} else if (this.getLocalSolverType() == 4) { // Babuska Method with PCCG
 					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
+				} else if (this.getLocalSolverType() == 200) { // SuiteSparse
+					double[] w = new double[sel.getBVector().getSize()];
+					w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+					sel.setXVector(new IVector(w));
+
+				} else if (this.getLocalSolverType() == 201) { // SuiteSparse
+					double[] w = new double[sel.getBVector().getSize()];
+					w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+					sel.setXVector(new IVector(w));
 				} else {
 					sel.croutSolver();
 				}
@@ -309,12 +331,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 				localAssembler.setNu(sel.getBVector());
 				localAssembler.setXp();
-				localAssembler.update();
+//				localAssembler.update();
 				
-//				IVector desl = localAssembler.getX();
-//				IVector forc = localAssembler.getE();
-//				double strainEnergy = (desl.dot(forc)) / 2;
-//				System.out.println(" Strain Energy, 2nd step = " + strainEnergy);
+				IVector desl = localAssembler.getXu();
+				//Internal forces
+				IVector forc = localAssembler.getFp();
+				double strainEnergy = (desl.dot(forc)) / 2;
+				System.out.println("Strain Energy, 2nd step = " + strainEnergy);
 				
 				//--------------------------------------------------------------------------------------
 //				double[] b = {0.5, 0, 0};
@@ -410,31 +433,35 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = globalAssembler.getCuu();
 			sel.setAMatrix(cuu);
-			solverType = 4;
+//			solverType = 201;
 			
 			// Choice of the solver:
-			if (solverType == 1) { // Cholesky method
+			if (this.getGlobalLocalSolverType() == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
 
-			} else if (solverType == 2) { // Crout method
+			} else if (this.getGlobalLocalSolverType() == 2) { // Crout method
 				sel.croutSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
+			} else if (this.getGlobalLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 4) { // Babuska Method with PCCG
+			} else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
+			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
+
+			} else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
 			} else {
 				sel.croutSolver();
 			}
 
-			double normCuu = cuu.normInf();
-			IMatrix invCuu = cuu.inverse();
-			double normInvCuu = invCuu.normInf();
-			double condNumber  = normCuu * normInvCuu;
-			System.out.println("\nCondition Number is = " + condNumber);
-			System.out.println("Norm is = " + cuu.norm1());
+//			System.out.println("Condition Number is = " + cuu.cond());
 			
 			
 			globalAssembler.setXu(sel.getXVector());
@@ -620,17 +647,45 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	}
 
 	/**
-	 * @return int.
+	 * @return GlobalSolvertupe
 	 */
-	public int getSolverType() {
-		return solverType;
+	public int getGlobalSolverType() {
+		return GlobalSolverType;
 	}
 
 	/**
-	 * @param solverType int
+	 * @param GlobalSolverType GlobalSolverType
 	 */
-	public void setSolverType(int solverType) {
-		this.solverType = solverType;
+	public void setGlobalSolverType(int GlobalSolverType) {
+		this.GlobalSolverType = GlobalSolverType;
+	}
+	
+	/**
+	 * @return LocalSolvertupe
+	 */
+	public int getLocalSolverType() {
+		return LocalSolverType;
+	}
+
+	/**
+	 * @param LocalSolverType LocalSolverType
+	 */
+	public void setLocalSolverType(int LocalSolverType) {
+		this.LocalSolverType = LocalSolverType;
+	}
+	
+	/**
+	 * @return GlobalLocalSolvertupe
+	 */
+	public int getGlobalLocalSolverType() {
+		return GlobalLocalSolverType;
+	}
+
+	/**
+	 * @param solverType solverType
+	 */
+	public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
+		this.GlobalLocalSolverType = GlobalLocalSolverType;
 	}
 
 	/**
@@ -950,12 +1005,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	 */
 	public void createGLDofs() {
 		// creating a GlobalLocalEnrichment object and setting on GlobalModel
-		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
-		enrichGL.setLabel("GlobalLocalEnrichment");
+//		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
+//		enrichGL.setLabel("GlobalLocalEnrichment");
 		
-//		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
-//		enrichGL.setLabel("StableGlobalLocalEnrichment");
-//		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
+		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
+		enrichGL.setLabel("StableGlobalLocalEnrichment");
+		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
 
 		((GFemModel) this.globalAssembler.getModel()).add(enrichGL);
 		
