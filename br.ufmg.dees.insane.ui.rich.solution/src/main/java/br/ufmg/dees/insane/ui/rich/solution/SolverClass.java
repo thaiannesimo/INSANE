@@ -190,7 +190,11 @@ public class SolverClass implements Runnable {
 					} else if (pl.getModel() instanceof NonLocalFemModel) {
 						currentLocalAssembler = new NonLocalFemAssembler();
 					} else if (pl.getModel() instanceof GFemModel) {
+						if (p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201) {
+							currentLocalAssembler = new GFemAssemblerSparse();
+						} else {
 						currentLocalAssembler = new GFemAssembler();
+					} 
 					} else {
 						currentLocalAssembler = new FemAssembler();
 					}
