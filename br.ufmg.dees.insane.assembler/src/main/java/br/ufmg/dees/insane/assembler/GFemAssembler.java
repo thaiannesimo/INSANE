@@ -368,6 +368,28 @@ public class GFemAssembler extends FemAssembler {
 		}
 		return (pr);
 	}
+	
+	/** {@inheritDoc} */
+	public IVector getNu() {
+		if (this.getSizeOfXp() == 0) {
+			IVector pr0 = new IVector(0);
+			pr0.zero();
+			return pr0;
+		}
+		IVector pr = new IVector(this.getSizeOfXp());
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+						pr.setElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1, pr.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return (pr);
+	}
 
 	/** {@inheritDoc} */
 	public IVector getEp() {
