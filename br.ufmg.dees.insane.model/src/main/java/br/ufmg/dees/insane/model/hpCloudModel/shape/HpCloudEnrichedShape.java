@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -61,7 +61,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 	@Override
 	public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodesOfInfluenceDomain, Element elem) {
 		IMatrix q = null;
-		System.out.println("o getShapeFunction foi alterado para receber um parametric element. Vá em HpCLoudEnrichedShape");
+		System.out.println("o getShapeFunction foi alterado para receber um parametric element. Vï¿½ em HpCLoudEnrichedShape");
 		return q;
 	}
 	@Override
@@ -86,8 +86,8 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		int problemDimension = (originalShapeFunction.getNumRow() - 1);
 
 		IVector coordsOfxq = new IVector(xq.getCoords());
-		IVector phi = new IVector(originalShapeFunction.getNumCol()); //funções de forma não enriquecidas
-		IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); //derivada das funções de foma não enriquecidas
+		IVector phi = new IVector(originalShapeFunction.getNumCol()); //funï¿½ï¿½es de forma nï¿½o enriquecidas
+		IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); //derivada das funï¿½ï¿½es de foma nï¿½o enriquecidas
 		originalShapeFunction.getRow(0, phi);
 		originalShapeFunction.copySubMatrix(1, 0, originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol(), 0, 0, dphi);
 		//		ArrayList<MfreeNode> incid = (ArrayList<MfreeNode>) nodesOfInfluenceDomain; 
@@ -169,7 +169,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					nodalPartialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric, analysisModel);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode), elem, parametric);
@@ -286,33 +286,33 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					nodalTotalZDevMultipliers.add(2, zDevMultipliers.get(2));
 				}
 			}
-			//Multiplicando a Partição da Unidade por multiplicadores
+			//Multiplicando a Partiï¿½ï¿½o da Unidade por multiplicadores
 
 			if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
-				//enriquecimento das funções de forma
+				//enriquecimento das funï¿½ï¿½es de forma
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);					
-					//enriquecimento das derivadas das funções de forma
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma
 					double nextXDevShapeFunction = (phi.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(j)) + dphi.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(j);
 					newXDerivedShapeFunction0.add(nextXDevShapeFunction);
 				}
 			} else if (problemDimension == 2 && nodalTotalMultipliers.size() > 0) {
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
-					//enriquecimento das funções de forma
+					//enriquecimento das funï¿½ï¿½es de forma
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(1).get(j);
 					newShapeFunctionY.add(newValue);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 0
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 0
 					double a = phi.getElement(contNode);
 					double b = nodalTotalXDevMultipliers.get(0).get(j);
 					double c = dphi.getElement(0, contNode);
 					double d = nodalTotalMultipliers.get(0).get(j);
 					double nextXDevShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 0
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 0
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(0).get(j);
 					c = dphi.getElement(1, contNode);
@@ -322,14 +322,14 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newXDerivedShapeFunction0.add(nextXDevShapeFunction);
 					newYDerivedShapeFunction0.add(nextYDevShapeFunction);					
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextXDevShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 1
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(1).get(j);
 					c = dphi.getElement(1, contNode);
@@ -343,7 +343,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 			}	else if (problemDimension == 3 && nodalTotalMultipliers.size() > 0) {
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
 
-					//enriquecimento das funções de forma
+					//enriquecimento das funï¿½ï¿½es de forma
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(1).get(j);
@@ -351,21 +351,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(2).get(j);
 					newShapeFunctionZ.add(newValue);
 
-					//enriquecimento das derivadas das funções de forma em X no arryList 0
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arryList 0
 					double a = phi.getElement(contNode);
 					double b = nodalTotalXDevMultipliers.get(0).get(j);
 					double c = dphi.getElement(0, contNode);
 					double d = nodalTotalMultipliers.get(0).get(j);
 					double nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 0
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 0
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(0).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					double nextYDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das funções de forma em Z no arrayList 0
+					//enriquecimento das funï¿½ï¿½es de forma em Z no arrayList 0
 					a = phi.getElement(contNode);
 					b = nodalTotalZDevMultipliers.get(0).get(j);
 					c = dphi.getElement(2, contNode);
@@ -376,21 +376,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newYDerivedShapeFunction0.add(nextYDerivedShapeFunction);
 					newZDerivedShapeFunction0.add(nextZDerivedShapeFunction);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(0).get(j);
 					nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Y no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Y no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextYDerivedShapeFunction = (a * b) + (c * d);		
 
-					//enriquecimento das derivadas das funções de forma em Z no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Z no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(2, contNode);
@@ -401,21 +401,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newYDerivedShapeFunction1.add(nextYDerivedShapeFunction);
 					newZDerivedShapeFunction1.add(nextZDerivedShapeFunction);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(0).get(j);
 					nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Y no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Y no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextYDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Z no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Z no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(2, contNode);
@@ -468,17 +468,17 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		//
 		//		if (problemDimension == 1) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
-		//				//Derivadas das funções de forma
+		//				//Derivadas das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//			}
 		//		} else if (problemDimension == 2) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
 		//				n.setElement(1, j, newShapeFunctionY.get(j));
-		//				//Derivada das funções de forma
+		//				//Derivada das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//				d.setElement(1, j, newXDerivedShapeFunction1.get(j));
 		//				d.setElement(2, j, newYDerivedShapeFunction0.get(j));
@@ -486,11 +486,11 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		//			}
 		//		} else if (problemDimension == 3) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
 		//				n.setElement(1, j, newShapeFunctionY.get(j));
 		//				n.setElement(2, j, newShapeFunctionZ.get(j));
-		//				//Derivada das funções de forma
+		//				//Derivada das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//				d.setElement(1, j, newXDerivedShapeFunction1.get(j));
 		//				d.setElement(2, j, newXDerivedShapeFunction2.get(j));
@@ -549,14 +549,14 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 	@Override
 	public IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element couplingElement) {
 		// TODO Auto-generated method stub
-		System.out.println("método alterado, vá para a classe HpCloudEnrichedShape");
+		System.out.println("mï¿½todo alterado, vï¿½ para a classe HpCloudEnrichedShape");
 		return null;
 	}
 
 	@Override
 	public IMatrix getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes, Element elem,  ParametricElement parametric, AnalysisModel analysisModel) {
 		IMatrix aux = this.getShapeFunction(xq, nodes, elem, parametric, analysisModel);
-		//atualmente este método funciona para problemas bidimensionais
+		//atualmente este mï¿½todo funciona para problemas bidimensionais
 		int dOF = analysisModel.getNumberOfDOF(1);
 		IMatrix phi = new IMatrix(dOF, aux.getNumCol());
 		aux.copySubMatrix(0, 0, dOF, aux.getNumCol(), 0, 0, phi);
@@ -636,8 +636,8 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		int problemDimension = (originalShapeFunction.getNumRow() - 1);
 
 		IVector coordsOfxq = new IVector(xq.getCoords());
-		IVector phi = new IVector(originalShapeFunction.getNumCol()); //funções de forma não enriquecidas
-		IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); //derivada das funções de foma não enriquecidas
+		IVector phi = new IVector(originalShapeFunction.getNumCol()); //funï¿½ï¿½es de forma nï¿½o enriquecidas
+		IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); //derivada das funï¿½ï¿½es de foma nï¿½o enriquecidas
 		originalShapeFunction.getRow(0, phi);
 		originalShapeFunction.copySubMatrix(1, 0, originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol(), 0, 0, dphi);
 		//		ArrayList<MfreeNode> incid = (ArrayList<MfreeNode>) nodesOfInfluenceDomain; 
@@ -720,7 +720,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
 					nodalPartialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(coordsOfxq, nodesOfInfluenceDomain.get(contNode));
@@ -837,33 +837,33 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					nodalTotalZDevMultipliers.add(2, zDevMultipliers.get(2));
 				}
 			}
-			//Multiplicando a Partição da Unidade por multiplicadores
+			//Multiplicando a Partiï¿½ï¿½o da Unidade por multiplicadores
 
 			if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
-				//enriquecimento das funções de forma
+				//enriquecimento das funï¿½ï¿½es de forma
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);					
-					//enriquecimento das derivadas das funções de forma
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma
 					double nextXDevShapeFunction = (phi.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(j)) + dphi.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(j);
 					newXDerivedShapeFunction0.add(nextXDevShapeFunction);
 				}
 			} else if (problemDimension == 2 && nodalTotalMultipliers.size() > 0) {
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
-					//enriquecimento das funções de forma
+					//enriquecimento das funï¿½ï¿½es de forma
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(1).get(j);
 					newShapeFunctionY.add(newValue);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 0
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 0
 					double a = phi.getElement(contNode);
 					double b = nodalTotalXDevMultipliers.get(0).get(j);
 					double c = dphi.getElement(0, contNode);
 					double d = nodalTotalMultipliers.get(0).get(j);
 					double nextXDevShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 0
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 0
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(0).get(j);
 					c = dphi.getElement(1, contNode);
@@ -873,14 +873,14 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newXDerivedShapeFunction0.add(nextXDevShapeFunction);
 					newYDerivedShapeFunction0.add(nextYDevShapeFunction);					
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextXDevShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 1
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(1).get(j);
 					c = dphi.getElement(1, contNode);
@@ -894,7 +894,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 			}	else if (problemDimension == 3 && nodalTotalMultipliers.size() > 0) {
 				for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
 
-					//enriquecimento das funções de forma
+					//enriquecimento das funï¿½ï¿½es de forma
 					double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
 					newShapeFunctionX.add(newValue);
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(1).get(j);
@@ -902,21 +902,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(2).get(j);
 					newShapeFunctionZ.add(newValue);
 
-					//enriquecimento das derivadas das funções de forma em X no arryList 0
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arryList 0
 					double a = phi.getElement(contNode);
 					double b = nodalTotalXDevMultipliers.get(0).get(j);
 					double c = dphi.getElement(0, contNode);
 					double d = nodalTotalMultipliers.get(0).get(j);
 					double nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					// enriquecimento das funções de forma em Y no arraylist 0
+					// enriquecimento das funï¿½ï¿½es de forma em Y no arraylist 0
 					a = phi.getElement(contNode);
 					b = nodalTotalYDevMultipliers.get(0).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					double nextYDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das funções de forma em Z no arrayList 0
+					//enriquecimento das funï¿½ï¿½es de forma em Z no arrayList 0
 					a = phi.getElement(contNode);
 					b = nodalTotalZDevMultipliers.get(0).get(j);
 					c = dphi.getElement(2, contNode);
@@ -927,21 +927,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newYDerivedShapeFunction0.add(nextYDerivedShapeFunction);
 					newZDerivedShapeFunction0.add(nextZDerivedShapeFunction);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(0).get(j);
 					nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Y no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Y no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextYDerivedShapeFunction = (a * b) + (c * d);		
 
-					//enriquecimento das derivadas das funções de forma em Z no arraylist 1
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Z no arraylist 1
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(1).get(j);
 					c = dphi.getElement(2, contNode);
@@ -952,21 +952,21 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 					newYDerivedShapeFunction1.add(nextYDerivedShapeFunction);
 					newZDerivedShapeFunction1.add(nextZDerivedShapeFunction);
 
-					//enriquecimento das derivadas das funções de forma em X no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em X no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(0, contNode);
 					d = nodalTotalMultipliers.get(0).get(j);
 					nextXDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Y no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Y no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(1, contNode);
 					d = nodalTotalMultipliers.get(1).get(j);
 					nextYDerivedShapeFunction = (a * b) + (c * d);
 
-					//enriquecimento das derivadas das funções de forma em Z no arraylist 2
+					//enriquecimento das derivadas das funï¿½ï¿½es de forma em Z no arraylist 2
 					a = phi.getElement(contNode);
 					b = nodalTotalXDevMultipliers.get(2).get(j);
 					c = dphi.getElement(2, contNode);
@@ -988,17 +988,17 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		//
 		//		if (problemDimension == 1) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
-		//				//Derivadas das funções de forma
+		//				//Derivadas das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//			}
 		//		} else if (problemDimension == 2) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
 		//				n.setElement(1, j, newShapeFunctionY.get(j));
-		//				//Derivada das funções de forma
+		//				//Derivada das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//				d.setElement(1, j, newXDerivedShapeFunction1.get(j));
 		//				d.setElement(2, j, newYDerivedShapeFunction0.get(j));
@@ -1006,11 +1006,11 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 		//			}
 		//		} else if (problemDimension == 3) {
 		//			for (int j = 0; j < newShapeFunctionX.size(); j++) {
-		//				//Funções de forma
+		//				//Funï¿½ï¿½es de forma
 		//				n.setElement(0, j, newShapeFunctionX.get(j));
 		//				n.setElement(1, j, newShapeFunctionY.get(j));
 		//				n.setElement(2, j, newShapeFunctionZ.get(j));
-		//				//Derivada das funções de forma
+		//				//Derivada das funï¿½ï¿½es de forma
 		//				d.setElement(0, j, newXDerivedShapeFunction0.get(j));
 		//				d.setElement(1, j, newXDerivedShapeFunction1.get(j));
 		//				d.setElement(2, j, newXDerivedShapeFunction2.get(j));
