@@ -1039,6 +1039,28 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				text = xmlElement.getText().trim();
 				solution.setSolverType(Integer.parseInt(text));
 			}
+			
+			//Information for Global-Local analysis
+			// Read "<GlobalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				solution.setGlobalSolverType(Integer.parseInt(text));
+			}
+			
+			// Read "<LocalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				solution.setLocalSolverType(Integer.parseInt(text));
+			}
+			
+			// Read "<GlobalLocalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				solution.setGlobalLocalSolverType(Integer.parseInt(text));
+			}
 
 			// Read "<GlobalEnrichedNodes ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalEnrichedNodes"));
@@ -1078,6 +1100,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				}
 				((GlobalLocal) solution).setLocalPath(gen);
 			}
+			//
 
 			// Read "<PrintSteps ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "PrintSteps"));
@@ -7446,6 +7469,29 @@ text = internalXMLElement.getText().trim();
 				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
 				elmSolution.addChild(elmSolverType);
 			}
+
+			//Information for Global-Local Analysis
+			if (solution.getSolverType() != 0) {
+				// Creating element "GlobalSolverType"
+				OMElement elmSolverType = fac.createOMElement("GlobalSolverType", "http://www.dees.ufmg.br", null);
+				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
+				elmSolution.addChild(elmSolverType);
+			}
+			
+			if (solution.getSolverType() != 0) {
+				// Creating element "LocalSolverType"
+				OMElement elmSolverType = fac.createOMElement("LocalSolverType", "http://www.dees.ufmg.br", null);
+				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
+				elmSolution.addChild(elmSolverType);
+			}
+			
+			if (solution.getSolverType() != 0) {
+				// Creating element "GlobalLocalSolverType"
+				OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", "http://www.dees.ufmg.br", null);
+				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
+				elmSolution.addChild(elmSolverType);
+			}
+			//
 
 			if (solution instanceof InfluenceLine) {
 				// Creating element "Increment"
