@@ -69,7 +69,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
@@ -848,7 +848,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				ArrayList<String> enrichmentDOFLabels = new ArrayList<String>();
 				enrichmentDOFLabels.addAll(dOFLabels);
 				
-				if (enrichment instanceof CrackEnrichment) {
+				if (enrichment instanceof CrackEnrichmentModeI) {
 					//ux_crackTip e uy_crackTip
 					for (int j = 0; j < 2; j++) {
 						enrichmentDOFLabels.add("e" + (j + 1));
