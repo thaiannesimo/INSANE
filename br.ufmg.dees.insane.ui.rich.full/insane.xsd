@@ -61,6 +61,9 @@
 				<xs:element minOccurs="0" ref="LocalEnricherList"/>	
 				<xs:element minOccurs="0" ref="LocalPath"/>
 				<xs:element minOccurs="0" ref="LoadFactorMultiplier"/>
+				<xs:element minOccurs="0" ref="GlobalSolverType"/>
+				<xs:element minOccurs="0" ref="LocalSolverType"/>
+				<xs:element minOccurs="0" ref="GlobalLocalSolverType"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -194,6 +197,9 @@
 	<xs:element name="GlobalEnrichedNodes" type="xs:string"/>
 	<xs:element name="LocalEnricherList" type="xs:string"/>
 	<xs:element name="LocalPath" type="xs:string"/>
+	<xs:element name="GlobalSolverType" type="xs:string"/>
+	<xs:element name="LocalSolverType" type="xs:string"/>
+	<xs:element name="GlobalLocalSolverType" type="xs:string"/>
 
 	<!-- ************************************************************************************************************************** -->	
 	<!-- XML Schema for Model -->
