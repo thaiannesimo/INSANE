@@ -434,10 +434,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 			xDerivedMult.add(xDerivedMult2);
 			
 		} else if (problemDimension == 3) {
-			IMatrix nodalDisplacement = new IMatrix(2, nodalDisplacementOnDouble.length / 2);
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
 			for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-				nodalDisplacement.setElement(0, i, nodalDisplacementOnDouble[i]);
-				nodalDisplacement.setElement(1, i, nodalDisplacementOnDouble[i + 6]);
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
 			}
 	
 			IVector xdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
@@ -602,10 +603,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 			yDerivedMult.add(yDerivedMult2);
 		
 		} else if (problemDimension == 3) {
-			IMatrix nodalDisplacement = new IMatrix(2, nodalDisplacementOnDouble.length / 2);
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
 			for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-				nodalDisplacement.setElement(0, i, nodalDisplacementOnDouble[i]);
-				nodalDisplacement.setElement(1, i, nodalDisplacementOnDouble[i + 6]);
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
 			}
 	
 			IVector ydev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
@@ -743,10 +745,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 			zDerivedMult.add(zDerivedMult2);
 		
 		} else if (problemDimension == 3) {
-			IMatrix nodalDisplacement = new IMatrix(2, nodalDisplacementOnDouble.length / 2);
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
 			for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-				nodalDisplacement.setElement(0, i, nodalDisplacementOnDouble[i]);
-				nodalDisplacement.setElement(1, i, nodalDisplacementOnDouble[i + 6]);
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
 			}
 	
 			IVector zdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
