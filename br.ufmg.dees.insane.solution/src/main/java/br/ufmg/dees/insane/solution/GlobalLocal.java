@@ -177,24 +177,24 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //			solverType = 4;
 
 			// Choice of the solver:
-			if (this.getGlobalLocalSolverType() == 1) { // Cholesky method
+			if (this.getGlobalSolverType() == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
 
-			} else if (this.getGlobalLocalSolverType() == 2) { // Crout method
+			} else if (this.getGlobalSolverType() == 2) { // Crout method
 				sel.croutSolver(cuu, sel.getBVector());
 
-			} else if (this.getGlobalLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+			} else if (this.getGlobalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
+			} else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+			}  else if (this.getGlobalSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
 				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
 
-			} else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+			} else if (this.getGlobalSolverType() == 201) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
 				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
 				sel.setXVector(new IVector(w));
@@ -1005,12 +1005,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	 */
 	public void createGLDofs() {
 		// creating a GlobalLocalEnrichment object and setting on GlobalModel
-//		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
-//		enrichGL.setLabel("GlobalLocalEnrichment");
+		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
+		enrichGL.setLabel("GlobalLocalEnrichment");
 		
-		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
-		enrichGL.setLabel("StableGlobalLocalEnrichment");
-		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
+//		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
+//		enrichGL.setLabel("StableGlobalLocalEnrichment");
+//		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
 
 		((GFemModel) this.globalAssembler.getModel()).add(enrichGL);
 		
