@@ -59,61 +59,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 	public void setLabel(String label) {
 		this.label = label;
 	}
-
-	@Override
-	public int getNumberOfParameters() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	
 	@SuppressWarnings("unchecked")
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, 
@@ -161,16 +107,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 																																	// original local elements
 		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
 																			// storing a global element
-		//
-		Element globalElement = (Element) localElement.getElementValues("GLOBAL_ELEMENT");//defining the global element
-//***
-		
 		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
 																							// global element
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
 																															// global element
 		GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-		father.setElementValues(GFemElement.STEP_GL, 2);
+		father.setElementValues(father.STEP_GL, 2);
 
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
@@ -179,13 +121,13 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
 
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-		father.setElementValues(GFemElement.STEP_GL, 3);
+		father.setElementValues(father.STEP_GL, 3);
 		// end dissimulation
 
 		// IMatrix shapeFunction = ((EnrichedShape)
 		// localElement.getShape()).getShapeFunction(g, localElement);
 
-		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();				
+		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();				
 		int problemDimension = cN.getNumCol();
 		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
 		
@@ -198,8 +140,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
 				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
 			}
-		
-		
 
 		// Function displacement on prescribed naturalCoordinate
 		IVector functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
@@ -241,62 +181,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		}
 		return multipliers;
 	}
-
-	// MODIFICADO PARA GLOBAL LOCAL
-	// @Override
-	// public ArrayList<Double> getEnrichmentMultipliers(IVector
-	// naturalCoordsInGlobalCoords, ElementNode currentNode, Element
-	// localElement) {
-	//
-	// ArrayList<Double> multipliers = new ArrayList<Double>();
-	//
-	// double a = naturalCoordsInGlobalCoords.getElement(0);
-	// double b = naturalCoordsInGlobalCoords.getElement(1);
-	// double c = naturalCoordsInGlobalCoords.getElement(2);
-	//
-	// double[] g = new double[3];
-	// g[0] = a;
-	// g[1] = b;
-	// g[2] = c;
-	//
-	// //dissimulation for take shape with localElementPU
-	// ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element)
-	// localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));//storing
-	// the original local elements
-	// ArrayList<Element> tempLocalElements2 = new
-	// ArrayList<Element>();//creating a ArrayList for storing a global element
-	// tempLocalElements2.add((Element)
-	// localElement.getElementValues("GLOBAL_ELEMENT"));//adding the global
-	// element
-	// ((Element)
-	// localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS",
-	// tempLocalElements2);//setting the global element
-	//
-	// IVector shapeFunction = ((EnrichedShape)
-	// localElement.getShape()).getShapeFunction(g, localElement);
-	//
-	// ((Element)
-	// localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS",
-	// tempLocalElements);
-	// //end simulation
-	//
-	// double[] nodalDisplacementOnDouble = localElement.getStateVariables();
-	// IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length
-	// / 2, 2);
-	// for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-	// nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-	// nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
-	// }
-	//
-	// IVector multip = new IVector(nodalDisplacement.getNumCol());
-	// multip.mult(shapeFunction, nodalDisplacement);
-	//
-	// for (int i = 0; i < multip.getSize(); i++) {
-	// multipliers.add(multip.getElement(i));
-	// }
-	//
-	// return multipliers;
-	// }
 
 	@SuppressWarnings("unchecked")
 	@Override
@@ -387,15 +271,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 																																	// original local elements
 		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
 																			// storing a global element
-		//
-		Element globalElement = (Element) localElement.getElementValues("GLOBAL_ELEMENT");//defining the global element
-//***
 		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
 																							// global element
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
 																															// global element
 		GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-		father.setElementValues(GFemElement.STEP_GL, 2);
+		father.setElementValues(father.STEP_GL, 2);
 
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
@@ -404,10 +285,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(natCoord, localElement);
 
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-		father.setElementValues(GFemElement.STEP_GL, 3);
+		father.setElementValues(father.STEP_GL, 3);
 		// end dissimulation
 
-		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();				
+		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();				
 		int problemDimension = cN.getNumCol();
 		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
 		
@@ -553,16 +434,13 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 				((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the
 																																	// original local elements
 		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
-																			// storing a global element
-		//
-		Element globalElement = (Element) localElement.getElementValues("GLOBAL_ELEMENT");//defining the global element
-//***
+
 		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
 																							// global element
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
 																															// global element
 		GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-		father.setElementValues(GFemElement.STEP_GL, 2);
+		father.setElementValues(father.STEP_GL, 2);
 
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
@@ -571,10 +449,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(natCoord, localElement);
 
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-		father.setElementValues(GFemElement.STEP_GL, 3);
+		father.setElementValues(father.STEP_GL, 3);
 		// end dissimulation
 
-		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();				
+		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();				
 		int problemDimension = cN.getNumCol();
 		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
 		
@@ -696,15 +574,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 																																	// original local elements
 		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
 																			// storing a global element
-		//
-		Element globalElement = (Element) localElement.getElementValues("GLOBAL_ELEMENT");//defining the global element
-//***
 		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
 																							// global element
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
 																															// global element
 		GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-		father.setElementValues(GFemElement.STEP_GL, 2);
+		father.setElementValues(father.STEP_GL, 2);
 
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
@@ -713,10 +588,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		IMatrix derivedShapeFunction = ((EnrichedShape) localElement.getShape()).getDerivedShapeFunction(natCoord, localElement);
 
 		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-		father.setElementValues(GFemElement.STEP_GL, 3);
+		father.setElementValues(father.STEP_GL, 3);
 		// end dissimulation
 
-		IMatrix cN = globalElement.getLocalCartesianNodalCoordsMatrix();				
+		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();				
 		int problemDimension = cN.getNumCol();
 		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
 		
@@ -897,4 +772,59 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	@Override
+	public int getNumberOfParameters() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setEnrichmentParameterX(ArrayList<Integer> parX) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameterY(ArrayList<Integer> parY) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
