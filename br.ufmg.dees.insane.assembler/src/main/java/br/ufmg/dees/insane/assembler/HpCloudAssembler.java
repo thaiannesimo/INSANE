@@ -987,6 +987,23 @@ public class HpCloudAssembler extends MfreeAssembler {
 			IMatrix glm = this.getGlm();
 			kr.add(glm, 0, sizeK);
 			kr.add(glm.transpose3(), sizeK, 0);
+			
+			//modif - débora 13/08/2015 - para ver a matriz k completa após acréscimo das linhas e colunas da matriz G
+			debug = false;
+			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+				debug = true;
+			}
+			if (debug) {
+				System.out.println("Assembler *** FINAL stiffness matrix ***");
+				for (int i = 0; i < this.getSizeOfXu(); i++) {
+					System.out.format("%2d:", (i + 1));
+					for (int j = 0; j < this.getSizeOfXu(); j++) {
+						System.out.format("%10.0f  ", kr.getElement(i, j));
+					}
+					System.out.println();
+				}
+			}
+			
 		} else if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
 			kr.add(this.getCpm());	
 		}

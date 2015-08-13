@@ -993,7 +993,7 @@ public class FemAssembler implements Assembler, Serializable {
 			Iterator<Element> elmLineIniIntVarIter = elmLineIniIntVarKeys.iterator();
 			while (elmLineIniIntVarIter.hasNext()) {
 				Element elm = elmLineIniIntVarIter.next();
-				ArrayList<ElementLoad> elList =eliivlmap.get(elm);
+				ArrayList<ElementLoad> elList = eliivlmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elLineIniIntVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {

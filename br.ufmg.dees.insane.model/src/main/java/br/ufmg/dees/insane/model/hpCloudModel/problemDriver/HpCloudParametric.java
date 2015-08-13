@@ -81,12 +81,13 @@ public class HpCloudParametric extends SolidMech {
 	public String getLabel() {
 		return "HpCloudParametric";
 	}
+	
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 		
-		System.out.println(" !!!!!!!!!!! element: " + e.getLabel() + " !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+		//System.out.println(" !!!!!!!!!!! element: " + e.getLabel() + " !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
 		
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -96,6 +97,7 @@ public class HpCloudParametric extends SolidMech {
 		Shape shape = e.getShape(); // Funções de forma do FEM
 		// MfreeShape mfShape = e.getMfreeShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
 		Element couplingElement = null;
 		// Element couplingElement = ((QuadrilateralCell)
@@ -127,7 +129,7 @@ public class HpCloudParametric extends SolidMech {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			
-			System.out.println(" ****************** naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
+	//		System.out.println(" ****************** naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
 	//		System.out.println(" ****************** shapeFunction: " + shapeFunction);
 	//		System.out.println(" ****************** derivedShapeFunction: " + derivedShapeFunction);
 			
@@ -181,11 +183,15 @@ public class HpCloudParametric extends SolidMech {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, phi, null, cartesianNodalCoordsMatrix); //alterado 11/01/2015
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			
-			System.out.println("phi: " + phi);
-			System.out.println("matrixB: " + matrixB);
+		//	System.out.println("phi: " + phi);
+		//	System.out.println("matrixB: " + matrixB);
 			
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+			
 			IMatrix matrixC = degeneration.mountC();
+		//	System.out.println("deg analysis model: " + degeneration.getRepresentation().getAnalysisModel());
+		//	System.out.println("matrixC: " + matrixC);
+			
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1, matrixB);
@@ -1226,6 +1232,7 @@ public class HpCloudParametric extends SolidMech {
 		int mFreeDOF = e.getNumberOfDegreesOfFreedom();
 		int lambdaDOF = globalAnalysisModel.getNumberOfDOF(shapeFEM.getNumberOfNodes());
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
+		
 		IMatrix cellG = new IMatrix(mFreeDOF, lambdaDOF);
 		IMatrix finalG = new IMatrix(mFreeDOF, lambdaDOF);
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();

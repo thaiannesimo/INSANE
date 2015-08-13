@@ -303,7 +303,16 @@ public class HpBarCell extends Bar {
 			MfreeNode node = nodeIterator.next();
 			dn.add(node);
 		}
-		return dn;
+		
+		//alteração débora 13/08/2015
+		boolean deb = true; 
+		if (deb) {
+			return domainNodes;
+		} else {
+			return dn;
+		}
+	
+		
 	}
 
 	/** {@inheritDoc} */
@@ -382,7 +391,15 @@ public class HpBarCell extends Bar {
 			MfreeNode node = nodeIterator.next();
 			dn.add(node);
 		}
-		return dn;
+
+		//alteração débora 13/08/2015
+		boolean deb = true; 
+		if (deb) {
+			return cellSupportNodes;
+		} else {
+			return dn;
+		}
+		
 	}
 
 

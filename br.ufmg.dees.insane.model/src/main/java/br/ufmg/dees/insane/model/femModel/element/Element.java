@@ -1943,6 +1943,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 */
 	public ArrayList<MfreeNode> getSupportDomain() {
 		// public TreeSet<MfreeNode> getSupportDomain() {
+
 		return this.sd;
 	}
 

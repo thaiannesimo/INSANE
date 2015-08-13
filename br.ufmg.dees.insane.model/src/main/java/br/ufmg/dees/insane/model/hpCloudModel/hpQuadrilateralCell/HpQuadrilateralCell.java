@@ -389,7 +389,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
 			}
 		}
 
-		System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
+//		System.out.println("Point: " + x.getX() + " " + x.getY() + " Domain: " + str);
 
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
@@ -464,7 +464,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
 				}
 			}
 		}
-		System.out.println("Point 3D: " + x.getX() + " " + x.getY() + " Domain: " + str);
+	//	System.out.println("Point 3D: " + x.getX() + " " + x.getY() + " Domain: " + str);
 		// Eventually, I should convert the TreeSet to an ArrayList since some
 		// methods
 		// expect such an object
@@ -744,7 +744,10 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
 				nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
 				representation.setNaturalcoords(nc);
 				representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
+				
+				//Aqui é setado o analysis model da representation - Débora 11/08/2015 
 				representation.setAnalysisModel(this.getAnalysisModel());
+				
 				representation.setCm(this.getConstitutiveModel());
 				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
 				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
@@ -755,7 +758,18 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
 				// System.out.print("*");
 				// TODO Pesquisa segmento (ponto gauss + nï¿½ï¿½) interceptando lista
 				// de segmentos determinante prï¿½ï¿½ximo de zero. verificar
+				
+				
 				ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
+				
+				//ArrayList<MfreeNode> degsd = new ArrayList<MfreeNode>();
+				
+				//for (int l = 0; l < this.getIncidence().size(); l++) {
+				//	degsd.add((MfreeNode) this.getIncidence().get(l).getNode());
+				//}
+				
+			//	System.out.println("Point 3D: " + xq.getX() + " " + xq.getY());
+				
 				// System.out.print("%");
 				// ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq,
 				// this.getSupportDomain());

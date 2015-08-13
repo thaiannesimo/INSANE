@@ -1136,6 +1136,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			}
 
 		}
+		
+		
 
 		/*	System.out.println(" ***************************** x X " + x.getX());
 		System.out.println(" ***************************** x Y " + x.getY());
