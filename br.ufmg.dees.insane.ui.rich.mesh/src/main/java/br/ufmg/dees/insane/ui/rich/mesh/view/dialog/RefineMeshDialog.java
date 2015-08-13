@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.constructors.LBRefinementMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.PBRefinementMeshConstructor;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -66,19 +67,30 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 	 * @param modal 
 	 * @param p The point.
 	 */
-	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p) {
+	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p1) {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		initComponents();
-		this.p = p;
+		this.p1 = p1;
+	}
+	
+	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, IPoint3d p1, IPoint3d p2) {
+		super(parent.getOwner(), modal);
+		clearAll();
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		initComponents();
+		this.p1 = p1;
+		this.p2 = p2;
 	}
 
 	private static final long serialVersionUID = 1L;
 
 
-	private IPoint3d p;
+	private IPoint3d p1 = null;	
+	private IPoint3d p2 = null;
 
 	// labels
 	private JLabel label1;
@@ -267,24 +279,40 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 				HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 				original = controller.getModel();
 
-				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
+				//intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 				controller.deSelectAll();
 
 				double range = Double.parseDouble(fieldRange.getText());
 				double rate = Double.parseDouble(fieldRate.getText());
 				
 				double sL = Double.parseDouble(fieldSL.getText());
+				
+				if (p2 == null) {
+					
+					//PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p1, range, rate, false, sL);
+					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, null, range, rate, sL);
+					Thread threadMesh = new Thread(meshConstructor);
 
-				PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p, range, rate, false, sL);
-				Thread threadMesh = new Thread(meshConstructor);
+					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+					meshConstructor.setDlg(dlg);
 
-				GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
-				meshConstructor.setDlg(dlg);
+					threadMesh.start();
+					
+				} else {
+					
+					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, p2, range, rate, sL);
+					Thread threadMesh = new Thread(meshConstructor);
 
-				threadMesh.start();
+					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+					meshConstructor.setDlg(dlg);
 
+					threadMesh.start();
+					
+				}
+				
 				clearAll();
 				close();
+				
 			}
 		});
 

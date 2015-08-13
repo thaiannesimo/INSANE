@@ -175,7 +175,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 							original = controller.getModel();
 						}
 
-						intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
+						//intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 						controller.deSelectAll();
 
 						

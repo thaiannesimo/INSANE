@@ -39,7 +39,6 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -111,8 +110,8 @@ public class OpenNewFrameGeoModelCommand implements Command {
 				save(intFrame, path, modelName);
 
 				// Opening a dialog to set the limits.
-				DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(intFrame);
-				dlg.setVisible(true);
+//				GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
+//				dlg.setVisible(true);
 				
 			} else {
 				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));

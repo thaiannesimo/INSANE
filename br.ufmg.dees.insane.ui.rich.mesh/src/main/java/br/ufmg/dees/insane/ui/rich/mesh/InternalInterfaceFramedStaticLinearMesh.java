@@ -52,7 +52,8 @@ import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DivideEdgesCommand;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
@@ -189,8 +190,8 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this, false);
-	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSetttingsCommand(this);
-	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
+	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSettingsCommand(this);
+	private Command 			cmdGridSettings			= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
@@ -662,7 +663,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-		frame.getStatusBar().getKeyBoardButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 		
 	}
@@ -916,7 +917,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		itemGrid.removeListeners();
 		itemGrid.setCommand(cmdGridSettings);
 		itemGrid.addActionListener(this);
-		itemGrid.setEnabled(false);
+		itemGrid.setEnabled(true);
 
 		return menuSettings;
 	}

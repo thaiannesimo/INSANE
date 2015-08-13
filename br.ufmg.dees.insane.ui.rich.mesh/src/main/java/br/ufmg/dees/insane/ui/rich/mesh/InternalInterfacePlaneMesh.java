@@ -51,7 +51,8 @@ import br.ufmg.dees.insane.commons.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
@@ -213,8 +214,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this, true);
-	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSetttingsCommand(this);
-	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
+	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSettingsCommand(this);
+	private Command 			cmdGridSettings 		= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
@@ -550,7 +551,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);		
 		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setMarkOn(false);
-		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 	}
 
 	// ****************************************************************************
@@ -970,7 +971,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemGrid.removeListeners();
 		itemGrid.setCommand(cmdGridSettings);
 		itemGrid.addActionListener(this);
-		itemGrid.setEnabled(false);
+		itemGrid.setEnabled(true);
 
 		return menuSettings;
 	}

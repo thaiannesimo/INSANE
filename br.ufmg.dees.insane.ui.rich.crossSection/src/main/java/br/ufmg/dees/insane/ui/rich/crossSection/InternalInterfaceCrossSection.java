@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.commons.command.DrawMultilineCommand;
 import br.ufmg.dees.insane.commons.command.DrawQuadCommand;
 import br.ufmg.dees.insane.commons.command.DrawRegionCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.LockZCommand;
@@ -383,7 +383,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	private Command lockZCmd = new LockZCommand(this);
 	private Command cmdSettings = new SettingsCommand(this, true);
-	private Command cmdDrawingAreaSettings = new DrawingAreaSetttingsCommand(this);
+	private Command cmdDrawingAreaSettings = new DrawingAreaSettingsCommand(this);
 	private Command cmdGridSettings; // = new GridSettingsCommand(this);
 	private Command cmdAxisSettings; // = new AxisSettingsCommand(this);
 	

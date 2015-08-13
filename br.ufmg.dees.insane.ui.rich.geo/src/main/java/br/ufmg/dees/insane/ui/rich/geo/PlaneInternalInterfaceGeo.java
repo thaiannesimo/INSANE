@@ -75,7 +75,8 @@ import br.ufmg.dees.insane.commons.command.DrawQuadCommand;
 import br.ufmg.dees.insane.commons.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.commons.command.DrawRegionCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
@@ -233,8 +234,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	
 	// Settings Commands
 	private Command cmdSettings = new SettingsCommand(this, true);
-	private Command cmdDrawingAreaSettings = new DrawingAreaSetttingsCommand(this);
-	private Command cmdGridSettings; // = new GridSettingsCommand(this);
+	private Command cmdDrawingAreaSettings = new DrawingAreaSettingsCommand(this);
+	private Command cmdGridSettings = new GridSettingsCommand(this);
 	private Command cmdAxisSettings; // = new AxisSettingsCommand(this);
 	private Command cmdColorsSettings = new ColorSettingsCommand(this, true);
 
@@ -1121,7 +1122,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		itemGrid.removeListeners();
 		itemGrid.setCommand(cmdGridSettings);
 		itemGrid.addActionListener(this);
-		itemGrid.setEnabled(false);
+		itemGrid.setEnabled(true);
 
 		return menuSettings;
 	}

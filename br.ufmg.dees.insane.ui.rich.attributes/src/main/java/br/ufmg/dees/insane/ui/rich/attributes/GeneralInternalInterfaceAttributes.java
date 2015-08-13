@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
@@ -164,7 +164,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command cmdModelsAndViews; // = new MeshModelListCommand(this);
 
 	// View Commands
-	private Command cmdPan = new SetMoveMouseCommandJOGL(this);  //REVISÃO: desconversado!
+	private Command cmdPan = new SetMoveMouseCommandJOGL(this);  //REVISï¿½O: desconversado!
 	private Command cmdZoom = new ZoomCommand(this);
 	private Command cmdZoomIn = new ZoomInJOGLCommand(this);
 	private Command cmdZoomOut = new ZoomOutJOGLCommand(this);
@@ -230,7 +230,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
 	// Settings Commands
 	private Command cmdSettings = new SettingsCommand(this);
-	private Command cmdDrawingAreaSettings = new DrawingAreaSetttingsCommand(this);
+	private Command cmdDrawingAreaSettings = new DrawingAreaSettingsCommand(this);
 	private Command cmdGridSettings; // = new GridSettingsCommand(this);
 	private Command cmdAxisSettings; // = new AxisSettingsCommand(this);
 	private Command cmdColorsSettings = new ColorSettingsCommand(this, true);
@@ -782,7 +782,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-		frame.getStatusBar().getKeyBoardButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
@@ -1235,7 +1235,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		itemPan.removeListeners();
 		itemPan.setCommand(cmdPan);
 		itemPan.addActionListener(this);
-//		itemPan.setEnabled(false);			// REVISÃO: "Conversado"
+//		itemPan.setEnabled(false);			// REVISï¿½O: "Conversado"
 
 		menuView.add(itemScale);
 		itemScale.removeListeners();
@@ -1936,7 +1936,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnPan.removeListeners();
 		btnPan.setCommand(cmdPan);
 		btnPan.addActionListener(this);
-//		btnPan.setEnabled(false);		// REVISÃO: "Conversado"
+//		btnPan.setEnabled(false);		// REVISï¿½O: "Conversado"
 
 		mouseToolBar.add(btnScale);
 		setDimensionButtons(btnScale);
@@ -2014,7 +2014,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-//		viewToolBar.add(dcfAngIncr);	REVISÃO: Conversado!
+//		viewToolBar.add(dcfAngIncr);	REVISï¿½O: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(this);
 		dcfAngIncr.setEditable(false);
@@ -2095,7 +2095,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btnSelectFace.removeListeners();
 		btnSelectFace.setCommand(cmdSelectOnlyFaces);
 		btnSelectFace.addActionListener(this);
-//		btnSelectFace.setEnabled(false);		// REVISÃO: "Conversado"
+//		btnSelectFace.setEnabled(false);		// REVISï¿½O: "Conversado"
 
 		selectToolBar.add(btnSelectClear);
 		setDimensionButtons(btnSelectClear);

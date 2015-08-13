@@ -83,7 +83,8 @@ import br.ufmg.dees.insane.commons.command.DrawRectangularHoweTrussCommand;
 import br.ufmg.dees.insane.commons.command.DrawRectangularPrattTrussCommand;
 import br.ufmg.dees.insane.commons.command.DrawSpaceFrameCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
+import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
@@ -217,7 +218,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this, false);
-	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
+	private Command				cmdDrawingAreaSettings	= new DrawingAreaSettingsCommand(this);
+	private Command				cmdGridSettings			= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings		    = new AxisSettingsCommand(this);
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
@@ -1111,6 +1113,12 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		itemLimits.removeListeners();
 		itemLimits.setCommand(cmdDrawingAreaSettings);
 		itemLimits.addActionListener(this);
+
+		menuSettings.add(itemGrid);
+		itemGrid.removeListeners();
+		itemGrid.setCommand(cmdGridSettings);
+		itemGrid.addActionListener(this);
+		itemGrid.setEnabled(true);
 
 		return menuSettings;
 	}
@@ -2061,10 +2069,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
-		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getGridButton().setSelected(false);
 
-		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISÃO: false --> true
+		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISï¿½O: false --> true
 		frame.getStatusBar().getSnapButton().setSelected(false);
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);

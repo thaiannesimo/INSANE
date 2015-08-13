@@ -164,7 +164,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 						original = controller.getModel();
 					}
 
-					intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
+					//intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(true);
 					controller.deSelectAll();
 					
 					RandomMeshConstructor meshConstructor = new RandomMeshConstructor(controller, original, elementSize);

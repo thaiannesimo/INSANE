@@ -19,6 +19,7 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public class VariableDistanceBoundary {
 
@@ -33,6 +34,12 @@ public class VariableDistanceBoundary {
 	private double innerTol = 0.9;
 	private double smoothLevel = 1.0;
 	private boolean exp;
+	private IPoint3d pIni;
+	private IPoint3d pEnd;
+	private double r;
+	private double size;
+	private double refRate;
+	private boolean lineBased;
 
 	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel ) {
 		super();
@@ -48,6 +55,20 @@ public class VariableDistanceBoundary {
 				// TODO: handle exception
 			}
 		}
+		this.lineBased = false;
+	}
+
+	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, IPoint3d pIni, IPoint3d pEnd, double r, double size, double refRate, double smoothLevel ) {
+		super();
+		this.originalDataStructure = dataStructure;
+		this.exp = false;
+		this.lineBased = true;
+		this.pIni = pIni;
+		this.pEnd = pEnd;
+		this.r = r;
+		this.size = size;
+		this.refRate = refRate;
+		this.smoothLevel = smoothLevel;	
 	}
 
 
@@ -60,7 +81,7 @@ public class VariableDistanceBoundary {
 	public void setOriginalDataStructure(HalfEdgeDataStructure dataStructure) {
 		this.originalDataStructure = dataStructure;
 	}
-	
+
 
 	public HalfEdgeDataStructure getNewDataStructure() {
 		return newDataStructure;
@@ -114,24 +135,35 @@ public class VariableDistanceBoundary {
 
 
 
-	public void divideBoundary(){		
+	public void divideBoundary(){
 
-		minDist = (Double) references.get(0).getValue("nodalDistance");
-		maxDist = (Double) references.get(0).getValue("nodalDistance");
-		for (int i = 0; i < references.size(); i++) {
-			if (minDist > (Double) references.get(i).getValue("nodalDistance")) {
-				minDist = (Double) references.get(i).getValue("nodalDistance");
+		double l;
+
+		if (!lineBased) {
+
+			minDist = (Double) references.get(0).getValue("nodalDistance");
+			maxDist = (Double) references.get(0).getValue("nodalDistance");
+			for (int i = 0; i < references.size(); i++) {
+				if (minDist > (Double) references.get(i).getValue("nodalDistance")) {
+					minDist = (Double) references.get(i).getValue("nodalDistance");
+				}
+				if (maxDist < (Double) references.get(i).getValue("nodalDistance")) {
+					maxDist = (Double) references.get(i).getValue("nodalDistance");
+				}
 			}
-			if (maxDist < (Double) references.get(i).getValue("nodalDistance")) {
-				maxDist = (Double) references.get(i).getValue("nodalDistance");
+			if (exp) {
+				refineNodalDistances(100);
 			}
-		}
 
-		if (exp) {
-			refineNodalDistances(100);
-		}
+			l = minDist / 20;
 
-		double l = minDist / 20;		
+		} else {
+
+			minDist = size * refRate;
+			maxDist = size;
+			l = minDist;
+
+		}
 
 		if (originalDataStructure.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) {
 
@@ -287,7 +319,7 @@ public class VariableDistanceBoundary {
 						outerEdgesInOrder.add(outerEdges.get(i));
 						outerEdges.remove(i);
 						i += -1;
-						
+
 					}		
 
 				}
@@ -470,7 +502,7 @@ public class VariableDistanceBoundary {
 						add = true;
 					} else {
 
-						double lastDist = curveList[i].getDiscrete()[i].distance(curveList[i].getDiscrete()[np]);
+						double lastDist = curveList[i].getDiscrete()[k].distance(curveList[i].getDiscrete()[np]);
 						double auxDist;
 						if (lastDist <= 1.54 * nd) {
 							auxDist = nd * tol;
@@ -564,39 +596,56 @@ public class VariableDistanceBoundary {
 
 		double dist = 0.0;
 
-		if (exp) {
+		if (!lineBased) {
+			if (exp) {
 
-			double totalDist = 0.0;
-			for (int i = 0; i < references.size(); i++) {
-				double aux = (Double) references.get(i).getValue("nodalDistance");
-				dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
-				totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
-			}
-			dist = dist / totalDist;
-
-		} else {						
-
-			for (int i = 0; i < references.size(); i++) {
-				double aux1 = 1.0;
-				double aux2 = 1.0;
-				for (int j = 0; j < references.size(); j++) {
-					if (i != j) {
-						aux1 = aux1 * (candidate.distance(references.get(j).getCoords()));
-						aux2 = aux2 * (references.get(i).getCoords().distance(references.get(j).getCoords()));
-					}
+				double totalDist = 0.0;
+				for (int i = 0; i < references.size(); i++) {
+					double aux = (Double) references.get(i).getValue("nodalDistance");
+					dist += (aux * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
+					totalDist += (1 * Math.sqrt(Math.exp((-1) * candidate.distance(references.get(i).getCoords()))));
 				}
-				double aux3 = (Double) references.get(i).getValue("nodalDistance");
-				dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
+				dist = dist / totalDist;
+
+			} else {						
+
+				for (int i = 0; i < references.size(); i++) {
+					double aux1 = 1.0;
+					double aux2 = 1.0;
+					for (int j = 0; j < references.size(); j++) {
+						if (i != j) {
+							aux1 = aux1 * (candidate.distance(references.get(j).getCoords()));
+							aux2 = aux2 * (references.get(i).getCoords().distance(references.get(j).getCoords()));
+						}
+					}
+					double aux3 = (Double) references.get(i).getValue("nodalDistance");
+					dist += aux3 * Math.pow((aux1 / aux2), smoothLevel);
+				}
+
 			}
-			
-		}
-		
-		if (dist < minDist) {
-			dist = minDist;
-		}
-		if (dist > maxDist) {
-			dist = maxDist;
-		}
+
+			if (dist < minDist) {
+				dist = minDist;
+			}
+			if (dist > maxDist) {
+				dist = maxDist;
+			}
+
+		} else {
+
+			double d = getDistanceToReferenceLine(candidate);
+			if (d >= r) {
+				dist = r;
+			} else {
+				dist = (size * Math.pow(d, smoothLevel) + size * refRate * Math.pow(r - d, smoothLevel)) / Math.pow(r, smoothLevel);
+			}
+
+			//System.out.println("d = " + d);
+
+
+		}	
+
+		//System.out.println("f = " + dist);
 
 		return dist;
 	}
@@ -605,7 +654,6 @@ public class VariableDistanceBoundary {
 		for (int i = 0; i < references.size(); i++) {
 			double aux = (Double) references.get(i).getValue("nodalDistance");
 			references.get(i).setValue("originalNodalDistance", aux);
-			//			System.out.println(i + "     " + aux);
 		}
 		for (int i = 0; i < n; i++) {
 			for (int j = 0; j < references.size(); j++) {
@@ -613,11 +661,6 @@ public class VariableDistanceBoundary {
 				double nD = (Double) references.get(j).getValue("nodalDistance");
 				double rND =  getNodalDistance(references.get(j).getCoords());
 				double nodalDistance = nD * oND / rND;
-				//				System.out.println(j + "      " + i + "     " + oND);
-				//				System.out.println(nD);
-				//				System.out.println(rND);
-				//				System.out.println(nodalDistance);
-				//				System.out.println("");
 				references.get(j).setValue("nodalDistance", nodalDistance);
 			}
 		}
@@ -907,6 +950,51 @@ public class VariableDistanceBoundary {
 		}
 
 		return ok;
+	}
+
+
+	public double getDistanceToReferenceLine(IPoint3d candidate){
+
+		if (pEnd == null) {
+
+			return pIni.distance(candidate);
+
+		} else {
+
+			double d;
+
+			IVector vEnd = new IVector(pEnd);
+			IVector vCand = new IVector(candidate);
+			IVector vIniNeg = new IVector(pIni);
+			vIniNeg.negate();
+			IVector vEndNeg = new IVector(pEnd);
+			vEndNeg.negate();
+
+			IVector aux1 = vEnd.add2(vIniNeg);
+			IVector aux2 = vCand.add2(vIniNeg);
+
+			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			aux1.negate();
+			aux2 = vCand.add2(vEndNeg);
+
+			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			//			System.out.println("\n\ncos1 = " + cos1);
+			//			System.out.println("cos2 = " + cos2);
+
+			if (cos1 < 0) {
+				d = candidate.distance(pIni);
+			} else if (cos2 < 0) {
+				d = candidate.distance(pEnd);
+			} else {
+				IVector aux3 = aux2.cross(aux1);
+				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
+			}
+
+			return d;
+		}
+
 	}
 
 

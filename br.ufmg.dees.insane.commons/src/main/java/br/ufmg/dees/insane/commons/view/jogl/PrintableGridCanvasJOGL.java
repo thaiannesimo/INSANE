@@ -645,6 +645,103 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	}
 
 	/**
+	 * Return the double.
+	 * @return the xGridMax the double.
+	 */
+	public double getXGridMax() {
+		return xGridMax;
+	}
+
+	/**
+	 * Set the double to gridIncX.
+	 * @param xGridMax the xGridMax to set
+	 */
+	public void setXGridMax(double xGridMax) {
+		this.xGridMax = xGridMax;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the yGridMax the double.
+	 */
+	public double getYGridMax() {
+		return yGridMax;
+	}
+
+	/**
+	 * Set the double to yGridMax.
+	 * @param yGridMax the yGridMax to set
+	 */
+	public void setYGridMax(double yGridMax) {
+		this.yGridMax = yGridMax;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the zGridMax the double.
+	 */
+	public double getZGridMax() {
+		return zGridMax;
+	}
+
+	/**
+	 * Set the double to zGridMax.
+	 * @param zGridMax the zGridMax to set
+	 */
+	public void setZGridMax(double zGridMax) {
+		this.zGridMax = zGridMax;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the xGridMin the double.
+	 */
+	public double getXGridMin() {
+		return xGridMin;
+	}
+
+	/**
+	 * Set the double to gridIncX.
+	 * @param xGridMin the xGridMin to set
+	 */
+	public void setXGridMin(double xGridMin) {
+		this.xGridMin = xGridMin;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the yGridMin the double.
+	 */
+	public double getYGridMin() {
+		return yGridMin;
+	}
+
+	/**
+	 * Set the double to yGridMin.
+	 * @param yGridMin the yGridMin to set
+	 */
+	public void setYGridMin(double yGridMin) {
+		this.yGridMin = yGridMin;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the zGridMin the double.
+	 */
+	public double getZGridMin() {
+		return zGridMin;
+	}
+
+	/**
+	 * Set the double to zGridMin.
+	 * @param zGridMin the zGridMin to set
+	 */
+	public void setZGridMin(double zGridMin) {
+		this.zGridMin = zGridMin;
+	}
+
+	
+	/**
 	 * Return the boolean.
 	 * @return the isSnapOn the boolean.
 	 */

@@ -76,8 +76,8 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 	private final InternalInterface intFrame;
 	private final InsaneInterface frame;
 	private final ResourceBundle bundle;
-	private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGw, txtfGh, txtfGridColor, txtfBackground;
-	private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblGw, lblGh, lblCapture, lblColor1, lblColor2;
+	private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGridColor, txtfBackground;
+	private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblCapture, lblColor1, lblColor2;
 	private double gridw;
 	private double gridh;
 	private final ViewStateJOGL state;
@@ -104,7 +104,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 		initialize();
 
-		this.setDimensionComponent(this, new Dimension(300, 367));
+		this.setDimensionComponent(this, new Dimension(300, 320));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setVisible(true);
@@ -133,12 +133,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		txtfD = new JTextField(numberFormat.format(limits[5]));
 		this.setDimensionComponent(txtfD, dimTxtFields);
 
-		txtfGw = new JTextField("" + state.getGridXInc());
-		this.setDimensionComponent(txtfGw, dimTxtFields);
-
-		txtfGh = new JTextField("" + state.getGridYInc());
-		this.setDimensionComponent(txtfGh, dimTxtFields);
-
 		txtfGridColor = new JTextField();
 		txtfGridColor.setEditable(false);
 		txtfGridColor.setBackground(state.getGridColor());
@@ -166,12 +160,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 		lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
 		this.setDimensionComponent(lblD, new Dimension(85, 25));
-
-		lblGw = new JLabel(bundle.getString("dlgLimDialog_msg5"));
-		this.setDimensionComponent(lblGw, new Dimension(50, 25));
-
-		lblGh = new JLabel(bundle.getString("dlgLimDialog_msg6"));
-		this.setDimensionComponent(lblGh, new Dimension(50, 25));
 
 		lblCapture = new JLabel(bundle.getString("dlgLimDialog_msg10"));
 		this.setDimensionComponent(lblCapture, new Dimension(120, 25));
@@ -255,20 +243,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		panelLimits.add(panelln2);
 		panelLimits.add(panelln3);
 		panelLimits.add(panelln4);
-		// ----------------------------------------------------------------------
-		// panel GridSpacing
-		FlowLayout layout1 = new FlowLayout(FlowLayout.CENTER);
-		layout1.setHgap(15);
-
-		JPanel panelGridSpacing = new JPanel();
-		panelGridSpacing.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgGrid_msg2")));
-		panelGridSpacing.setLayout(layout1);
-		this.setDimensionComponent(panelGridSpacing, new Dimension(270, 60));
-		panelGridSpacing.add(lblGw);
-		panelGridSpacing.add(txtfGw);
-		panelGridSpacing.add(lblGh);
-		panelGridSpacing.add(txtfGh);
-
+		
 		// ----------------------------------------------------------------------
 		// panel Color
 		FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
@@ -302,7 +277,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelNorth, new Dimension(270, 270));
 		panelNorth.add(panelLimits);
-		panelNorth.add(panelGridSpacing);
 		panelNorth.add(panelColor);
 
 		// ----------------------------------------------------------------------
@@ -352,7 +326,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 			this.applyColors();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
-		} if (e.getSource() == btnApply) {
+		} else if (e.getSource() == btnApply) {
 			this.applySettings();
 			this.applyColors();
 			//this.optionButton = OK_OPTION;
@@ -380,11 +354,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 			limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
 			limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
 
-			InternalInterface intF = this.intFrame;
-			
-			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().setGridIncX(Double.parseDouble(this.txtfGw.getText()));
-			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().setGridIncY(Double.parseDouble(this.txtfGh.getText()));
-			
+			InternalInterface intF = this.intFrame;	
 
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);

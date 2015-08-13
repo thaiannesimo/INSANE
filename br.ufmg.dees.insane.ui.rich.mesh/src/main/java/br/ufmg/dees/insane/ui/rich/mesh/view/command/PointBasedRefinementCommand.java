@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.RefineMeshDialog;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author gabriel
@@ -57,10 +58,18 @@ public class PointBasedRefinementCommand implements Command {
 	 * (non-Javadoc)	 * 
 	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
 	 */
-	public void execute() {		
+	public void execute() {
+		
+		
+		if (controller.getSelectedVerticesList().size() == 1) {
 		
 		RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords());
 		dlg.setVisible(true);
+		
+		} else if (controller.getSelectedVerticesList().size() == 2) {
+			RefineMeshDialog dlg = new RefineMeshDialog(intFrame, false, controller.getSelectedVerticesList().get(0).getCoords(), controller.getSelectedVerticesList().get(1).getCoords());
+			dlg.setVisible(true);
+		}
 
 		da.recompose();
 		da.display();

@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.LimitsDialogCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
@@ -187,7 +187,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command informationCmd = new InformationCommand(this);
 
 	private final Command genSettingsCmd = new GeneralSettingsCommand(this);
-	private final Command limitsSettingsCmd = new DrawingAreaSetttingsCommand(this);
+	private final Command limitsSettingsCmd = new DrawingAreaSettingsCommand(this);
 	private final Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
 	private final Command faceSettingsCmd = new FaceSettingsCommand(this);
 	private final Command edgeSettingsCmd = new EdgesSettingsCommand(this);

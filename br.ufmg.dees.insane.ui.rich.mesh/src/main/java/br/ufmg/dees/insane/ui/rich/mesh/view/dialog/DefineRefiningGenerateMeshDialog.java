@@ -301,7 +301,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 				controller.getModel().setValue("originalDataStructure", original);
 				controller.getModel().setValue("smooth", sliderSmoothLevel.getValue());
 
-				intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
+				//intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
 				controller.deSelectAll();
 
 				//this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
