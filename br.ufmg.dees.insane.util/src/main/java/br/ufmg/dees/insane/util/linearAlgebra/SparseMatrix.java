@@ -406,24 +406,25 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	@Override
 	public void dump(String msg) {
 		Map<String, String> envMap = System.getenv();
-		boolean dump = true;
+		boolean dump = false;
 		if (envMap.get("INSANE_DUMP") != null && envMap.get("INSANE_DUMP").toLowerCase().equals("true")) {
 			dump = true;
 		}
 		if (dump) {
 			System.out.printf("*** Dump of the sparse matrix %s ***\n", msg);
-//			int i;
-//			double aij;
+			int i;
+			double aij;
 
 			for (int j = 0; j < n; j++) {
-				System.out.printf("col(%d) = %d\n", j, (ap[j + 1] - ap[j]));
+//				System.out.printf("col(%d) = %d  (%d,%d)\n", j, (ap[j + 1] - ap[j]), ai[ap[j]], ai[ap[j + 1] - 1]);
+				System.out.printf("col(%d): %d\n", j, (ap[j + 1] - ap[j]));
 //				System.out.printf("*** column %d\n", j);
-//				for (int k = ap[j]; k < ap[j + 1]; k++) {
-//					i = ai[k];
-//					aij = ax[k];
-//					System.out.printf("%2d %2d %31.24E\n", i, j, aij);
-//					i--;
-//				}
+				for (int k = ap[j]; k < ap[j + 1]; k++) {
+					i = ai[k];
+					aij = ax[k];
+					System.out.printf("%2d %2d %31.24E\n", i, j, aij);
+					i--;
+				}
 			}
 		}
 	}

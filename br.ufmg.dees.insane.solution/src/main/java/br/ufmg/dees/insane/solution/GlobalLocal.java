@@ -57,11 +57,11 @@ import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
@@ -412,7 +412,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		this.createGLDofs();
 
 		globalAssembler.numberEquations();
-
+		// rps
+		if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it. 
+			((GFemAssemblerSparse) globalAssembler).setSparseDS();
+		}
+		// rps
+		
 		// end - setting elements from fatherInfo labels and informing the node
 		// about the GlobalLocal enrichment
 

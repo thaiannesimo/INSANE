@@ -103,10 +103,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					int a = redEquations[i];
-					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}
@@ -136,10 +136,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 				IMatrix cpm = ((GFemElement) element).getCpm();
 				cpm.scale(penaltyFactor);
 				// Adding elements' stiffness matrix to model's stiffness matrix
-				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+					int b = redEquations[j];
+					for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 						int a = redEquations[i];
-						int b = redEquations[j];
 						if (a > 0 && b > 0) {
 							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
 						}
@@ -156,10 +156,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 				IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
 				cpmCauchy.scale(kappa);
 				// Adding elements' stiffness matrix to model's stiffness matrix
-				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+					int b = redEquations[j];
+					for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 						int a = redEquations[i];
-						int b = redEquations[j];
 						if (a > 0 && b > 0) {
 							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
 						}
@@ -179,10 +179,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getIncrementalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					int a = redEquations[i];
-					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}
@@ -212,10 +212,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 				IMatrix cpm = ((GFemElement) element).getCpm();
 				cpm.scale(penaltyFactor);
 				// Adding elements' stiffness matrix to model's stiffness matrix
-				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+					int b = redEquations[j];
+					for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 						int a = redEquations[i];
-						int b = redEquations[j];
 						if (a > 0 && b > 0) {
 							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
 						}
@@ -235,10 +235,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 			int[] redEquations = this.getElementEquations(element);
 			IMatrix c = element.getTotalC();
 			// Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+			for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				int b = redEquations[j];
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 					int a = redEquations[i];
-					int b = redEquations[j];
 					if (a > 0 && b > 0) {
 						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
 					}
@@ -268,10 +268,10 @@ public class GFemAssemblerSparse extends GFemAssembler {
 				IMatrix cpm = ((GFemElement) element).getCpm();
 				cpm.scale(penaltyFactor);
 				// Adding elements' stiffness matrix to model's stiffness matrix
-				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+					int b = redEquations[j];
+					for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
 						int a = redEquations[i];
-						int b = redEquations[j];
 						if (a > 0 && b > 0) {
 							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
 						}
@@ -285,7 +285,7 @@ public class GFemAssemblerSparse extends GFemAssembler {
 	/**
 	 * Sets the Sparse Data Structure (SDS).
 	 */
-	private void setSparseDS() {
+	public void setSparseDS() {
 		
 		long startTime = System.currentTimeMillis();
 		
