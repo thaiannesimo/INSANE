@@ -305,7 +305,7 @@ public class HpBarCell extends Bar {
 		}
 		
 		//alteração débora 13/08/2015
-		boolean deb = true; 
+		boolean deb = false; 
 		if (deb) {
 			return domainNodes;
 		} else {
@@ -393,7 +393,7 @@ public class HpBarCell extends Bar {
 		}
 
 		//alteração débora 13/08/2015
-		boolean deb = true; 
+		boolean deb = false; 
 		if (deb) {
 			return cellSupportNodes;
 		} else {
