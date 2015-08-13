@@ -29,6 +29,8 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.Map;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector class.
  * Index numbering begins with zero
@@ -85,6 +87,19 @@ public class IVector implements Serializable, Cloneable {
 	public IVector(int length) {
 		size = length;
 		this.vector = new double[length];
+	}
+	
+	/**
+	 * Constructs a new IVector of the specified length with all vector elements initialized to 0.
+	 * @param p The point from which the vector shall be created;
+	 */
+	public IVector(IPoint3d p) {
+		size = 3;
+		double[] v = new double[3];
+		v[0] = p.getX();
+		v[1] = p.getY();
+		v[2] = p.getZ();
+		this.vector = v;
 	}
 
 	/** This method returns the Vector.
