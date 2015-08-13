@@ -907,7 +907,7 @@ public class IVector implements Serializable, Cloneable {
 	public final void sub(IVector vector) {
 
 		if (this.size != vector.getSize()) {
-			throw (new MismatchedSizeException());
+			throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
 		}
 
 		for (int i = 0; i < this.size; i++) {

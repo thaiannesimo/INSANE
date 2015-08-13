@@ -63,22 +63,29 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 	static {
 		System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
 		if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
-			System.loadLibrary("libwinpthread-1");
-			if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 specific libraries 
-				System.loadLibrary("libgcc_s_seh-1");
+			if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
 				System.out.println("*** Loading Windows x64 sparse solver classes ***");
-			} else { // x32 specific libraries
+				System.loadLibrary("libwinpthread-1");
+				System.loadLibrary("libgcc_s_seh-1");
+				System.loadLibrary("libgcc_s_sjlj-1");
+				System.loadLibrary("libquadmath-0");
+				System.loadLibrary("libgfortran-3");
+				System.loadLibrary("libopenblas");	
+//				System.loadLibrary("libstest_win64");
+				System.loadLibrary("stest");
+			} else { // x32 libraries
 				System.out.println("*** Loading Windows x32 sparse solver classes ***");
+				System.loadLibrary("libwinpthread-1");
+				System.loadLibrary("libgcc_s_sjlj-1");
+				System.loadLibrary("libquadmath-0");
+				System.loadLibrary("libgfortran-3");
+				System.loadLibrary("libopenblas");	
+				System.loadLibrary("libstest_win32");
 			}
-			// Note: common library names, but different arch
-			System.loadLibrary("libgcc_s_sjlj-1");
-			System.loadLibrary("libquadmath-0");
-			System.loadLibrary("libgfortran-3");
-			System.loadLibrary("libopenblas");
 		} else { // Linux e MacOs x64
 			System.out.println("*** Loading default x64 sparse solver class ***");
+			System.loadLibrary("stest");
 		}
-		System.loadLibrary("stest");
 	}
 	
 	/** 
