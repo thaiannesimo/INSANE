@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
@@ -466,7 +467,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				sel.croutSolver();
 			}
 
-//			System.out.println("Condition Number is = " + cuu.cond());
+			System.out.println("Condition Number is = " + cuu.cond());
 			
 			
 			globalAssembler.setXu(sel.getXVector());
