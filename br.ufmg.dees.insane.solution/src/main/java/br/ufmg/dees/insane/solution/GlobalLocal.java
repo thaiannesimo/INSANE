@@ -469,7 +469,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 			System.out.println("Condition Number is = " + cuu.cond());
 			
-			
 			globalAssembler.setXu(sel.getXVector());
 
 //			System.out.println("Displacement, 3rd step: \n" + sel.getXVector());

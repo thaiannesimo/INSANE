@@ -145,114 +145,75 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			long endTime = System.currentTimeMillis();
 			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
+			
+//			cuu.dumpf("eye.txt");
 //			cuu.dump("*** testing Babuska ***");
 //			cuu.dumps("NNZ = " + ((SparseMatrix) cuu).getNumberOfNonzeros());
 			
-//			// begin debug  -rps  (I will need this for a while. (10/03/2015)
-//			// get the system environment variables    
-//			Map<String, String> envMap = System.getenv();
-//			boolean debug = false;
-//			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
-//				debug = true;
-//			}
-//
-//			if (debug) {
-//				try {
-//					FileWriter write = new FileWriter("matriz.txt", false);
-//					PrintWriter line = new PrintWriter(write);
-//					double x;
-//					for (int i = 0; i < cuu.getNumRow(); i++) {
-//						for (int j = 0; j < cuu.getNumCol(); j++) {
-//							x = cuu.getElement(i, j);
-//							if (x != 0) {
-//								line.printf("%5d %5d %1d%n", i + 1, j + 1, 1);
-//							} else {
-//								line.printf("%5d %5d %1d%n", i + 1, j + 1, 0);
-//							}
-////							line.printf("%4d  %4d  %20.12f%n", i + 1, j + 1, cuu.getElement(i, j));
-////							if (cuu.getElement(i, j) != 0) {
-////								if (i == j) {
-////									line.printf(" D");
-////								} else {
-////									line.printf(" X");
-////								}
-////							} else {
-////								line.printf("  ");
-////							}
-//						}
-////						line.printf(" %d%n", (i + 1));
-//					}
-//					line.close();
-//				} catch (IOException e) {
-//					System.out.println("*** Error exporting matrix to file SteadyState::getCuu() ***");
-//				}
-////			}
-////			// end debug
-
 			// Choice of the solver:
 			startTime = System.currentTimeMillis();
 			String solverName = new String();
-						if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
-							sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-							solverName = "babuskaSolverWithPCCGDiag";
-						} else if (this.getSolverType() == 2) { // Babuska Method with Crout
-							sel.babuskaSolverWithCrout(cuu, sel.getBVector());
-							solverName = "babuskaSolverWithCrout";
+			if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
+				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+				solverName = "babuskaSolverWithPCCGDiag";
+			} else if (this.getSolverType() == 2) { // Babuska Method with Crout
+				sel.babuskaSolverWithCrout(cuu, sel.getBVector());
+				solverName = "babuskaSolverWithCrout";
 
-						} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
-							sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
-							solverName = "babuskaSolverWithCholesky";
+			} else if (this.getSolverType() == 3) { // Babuska Method with Cholesky
+				sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+				solverName = "babuskaSolverWithCholesky";
 
-						} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
-							sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
-							solverName = "babuskaSolverWithPCCGCholInc";
+			} else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+				sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+				solverName = "babuskaSolverWithPCCGCholInc";
 
-						} else if (this.getSolverType() == 5) { // Cholesky Method
-							sel.choleskySolver(cuu, sel.getBVector());
-							solverName = "Cholesky";
+			} else if (this.getSolverType() == 5) { // Cholesky Method
+				sel.choleskySolver(cuu, sel.getBVector());
+				solverName = "Cholesky";
 
-						} else if (this.getSolverType() == 6) { // Crout Method
-							sel.croutSolver(cuu, sel.getBVector());
-							solverName = "Crout";
+			} else if (this.getSolverType() == 6) { // Crout Method
+				sel.croutSolver(cuu, sel.getBVector());
+				solverName = "Crout";
 
-						} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
-							sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-							solverName = "preconditionedConjugateGradientsSolver";
+			} else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
+				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+				solverName = "preconditionedConjugateGradientsSolver";
 
-						} else if (this.getSolverType() == 8) { // Cholesky Skyline
-							IVector y = new IVector(sel.getBVector().getSize());
-							((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
-							y.choleskyDBackSolve(cuu, sel.getBVector());
-							sel.setXVector(y);
-							solverName = "Cholesky Skyline";
+			} else if (this.getSolverType() == 8) { // Cholesky Skyline
+				IVector y = new IVector(sel.getBVector().getSize());
+				((MatrizSkyline) cuu).choleskyD((MatrizSkyline) cuu);
+				y.choleskyDBackSolve(cuu, sel.getBVector());
+				sel.setXVector(y);
+				solverName = "Cholesky Skyline";
 
-						} else if (this.getSolverType() == 9) { // LDL^T Skyline
-							sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
-							solverName = "LDL^T Skyline";
+			} else if (this.getSolverType() == 9) { // LDL^T Skyline
+				sel.setXVector(((SkylineMatrix) cuu).ldltSolver(sel.getBVector(), 3));
+				solverName = "LDL^T Skyline";
 
-						} else if (this.getSolverType() == 100) { // Flame 
-							double[] w = new double[sel.getBVector().getSize()];
-							w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w, sel.getBVector().getSize(), 1);
-							sel.setXVector(new IVector(w));
-							solverName = "Flame";
-							
-						} else if (this.getSolverType() == 200) { // SuiteSparse
-							double[] w = new double[sel.getBVector().getSize()];
-							w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-							sel.setXVector(new IVector(w));
-							solverName = "SuiteSparse/umfpack";
+			} else if (this.getSolverType() == 100) { // Flame 
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((FlameMatrix) cuu).flameSolve(sel.getBVector().getVector(), w, sel.getBVector().getSize(), 1);
+				sel.setXVector(new IVector(w));
+				solverName = "Flame";
 
-						} else if (this.getSolverType() == 201) { // SuiteSparse
-							double[] w = new double[sel.getBVector().getSize()];
-							w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-							sel.setXVector(new IVector(w));
-							solverName = "SuiteSparse/umfpack (Babuska)";
+			} else if (this.getSolverType() == 200) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
+				solverName = "SuiteSparse/umfpack";
 
-						} else {
-							sel.croutSolver(cuu, sel.getBVector());
-							solverName = "Default (Crout)";
-						}
-						
+			} else if (this.getSolverType() == 201) { // SuiteSparse
+				double[] w = new double[sel.getBVector().getSize()];
+				w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+				sel.setXVector(new IVector(w));
+				solverName = "SuiteSparse/umfpack (Babuska)";
+
+			} else {
+				sel.croutSolver(cuu, sel.getBVector());
+				solverName = "Default (Crout)";
+			}
+
 			endTime = System.currentTimeMillis();
 			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
 			

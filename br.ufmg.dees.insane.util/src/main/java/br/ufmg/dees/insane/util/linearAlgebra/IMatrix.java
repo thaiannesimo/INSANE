@@ -27,6 +27,9 @@
 
 package br.ufmg.dees.insane.util.linearAlgebra;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -1905,6 +1908,34 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 	
+	/**
+	 * Dumps the structure of this matrix to a file, i.e., writes 1 if non zero, 0 otherwise.
+	 * @param fileName A file name to write to.
+	 */
+	public void  dumpf (String fileName) throws IOException{
+		try {
+			FileWriter output = new FileWriter(fileName, false);
+			PrintWriter line = new PrintWriter(output);
+			int ncol = this.getNumCol();
+			int nrow = this.getNumRow();
+			for (int i = 0; i < nrow; i++) {
+				for (int j = 0; j < ncol; j++) {
+					line.printf("%d %d", i, j);
+					if (this.getElement(i, j) == 0) {
+						line.write(" 0");
+					}
+					else {
+						line.write(" 1");
+					}
+					line.write("\n");
+				}
+			}
+			line.close();
+		} catch (IOException e) {
+			System.out.println("*** Error exporting matrix to file " + fileName + " ***");
+		}
+	}
+
 	/**
 	 * Dumps this matrix.
 	 * @param msg A message to pass along.
