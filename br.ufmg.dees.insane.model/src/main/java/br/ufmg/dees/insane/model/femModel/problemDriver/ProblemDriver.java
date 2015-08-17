@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudParametricSCNI;
+import br.ufmg.dees.insane.model.hpCloudModel.problemDriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -401,6 +402,9 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("HpCloudParametric")) {
 			return new HpCloudParametric();
+		}
+		if (s.equals("HpCloudPhysicallyNonLinear")) {
+			return new HpCloudPhysicallyNonLinear();
 		}
 		if (s.equals("MfreePhysicallyNonLinear")) {
 			return new MfreePhysicallyNonLinear();

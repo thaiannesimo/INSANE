@@ -94,7 +94,7 @@ public class HpCloudParametric extends SolidMech {
 		IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
-		Shape shape = e.getShape(); // Funções de forma do FEM
+		Shape shape = e.getShape(); // Funï¿½ï¿½es de forma do FEM
 		// MfreeShape mfShape = e.getMfreeShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
@@ -1588,7 +1588,7 @@ public class HpCloudParametric extends SolidMech {
 
 			Iterator<MfreeNode> dgNodes = degsd.iterator();
 			//int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-			//Alteração 
+			//Alteraï¿½ï¿½o 
 			ArrayList<Integer> degLocalEqn = new ArrayList<Integer>();
 			//int[] degLocalEqn = new int[dgDOF];
 			k = 0;
