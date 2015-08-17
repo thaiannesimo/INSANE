@@ -64,11 +64,11 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
  * |-------|-------| |-------| = |---| - |--| <br>
  * |  G^T  |   0   | |Lambda |   |Qlm|   |0 | <br>
  * 
- * | Rp |   | Np + Ep | Np = vetor de forças prescricas aplicadas diretamente nos nós; Ep = vetor de forças prescritas nodais equivalentes a carga de corpo
+ * | Rp |   | Np + Ep | Np = vetor de forï¿½as prescricas aplicadas diretamente nos nï¿½s; Ep = vetor de forï¿½as prescritas nodais equivalentes a carga de corpo
  * |--- | = | ------  |
- * |Qlm |   | Nu + Eu | Nu e Eu = vetor de forças incógntas análogas às anteriores <br>
+ * |Qlm |   | Nu + Eu | Nu e Eu = vetor de forï¿½as incï¿½gntas anï¿½logas ï¿½s anteriores <br>
  *
- * @author Hudson C. Reis Pereira, Felício B. Barros
+ * @author Hudson C. Reis Pereira, Felï¿½cio B. Barros
  * @since 2014
  */
 public class HpCloudAssembler extends MfreeAssembler {
@@ -637,7 +637,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 				node.setShapeFunctions(aux);
 			}
 
-			//Não é possível enrquecer as direções do nó, apenas o nó como um todo
+			//Nï¿½o ï¿½ possï¿½vel enrquecer as direï¿½ï¿½es do nï¿½, apenas o nï¿½ como um todo
 			int originalDOFs = node.getDofLables().getSize();
 			int multiplicador = node.getNumberOfDegreesOfFreedom() / originalDOFs;
 
@@ -654,7 +654,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
 			//aux.getRow(0, phi);
 			aux.copySubMatrix(0, 0, originalDOFs, aux.getNumCol(), 0, 0, phi); //11/01/2015
-			//Matriz de parâmetros de deslocamentos
+			//Matriz de parï¿½metros de deslocamentos
 			//IMatrix xuDOF = new IMatrix(originalDOFs, multiplicador * node.getSupportDomain().size()); // 14/01/2015
 			IMatrix xuDOF = new IMatrix(originalDOFs, aux.getNumCol()); //14/01/2015
 			//IVector xuDOF = new IVector(2 * phi.getSize());
@@ -940,7 +940,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
 		// get the system environment variables    
 		Map<String, String> envMap = System.getenv();
-		boolean debug = false;
+		boolean debug = true;
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 			debug = true;
 		}
@@ -1225,4 +1225,26 @@ public class HpCloudAssembler extends MfreeAssembler {
 	public void setCuuEnergyStrain(IMatrix cuuEnergyStrain) {
 		this.cuuEnergyStrain = cuuEnergyStrain;
 	}
+	
+	/** {@inheritDoc} */
+	public IVector getFp() throws Exception {
+		IVector efv = new IVector(this.getSizeOfXu());
+		efv.zero();
+		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			// Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+			IVector efvLocal = element.getF();
+			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+				int a = redEquations[i];
+				if (a > 0) {
+					efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i));
+				}
+			}
+		}
+		return (efv);
+	}
+
+	
 }

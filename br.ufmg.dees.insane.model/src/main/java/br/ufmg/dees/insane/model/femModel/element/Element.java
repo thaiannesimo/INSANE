@@ -1537,7 +1537,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 			// important to construct
 			// the shapeFuction)
 			this.shape = newShape; // now the shape is enriched too
-		}	else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")) {
+		}	else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")|| this.problemDriver.getLabel().equals("HpCloudPhysicallyNonLinear")) {
 			// changing	simple shape to enriched shape
 			MfreeShape oldShape = this.getMfreeShape(); // store the old shape
 			MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the
@@ -1811,10 +1811,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						}
 
 					}
+			
 					if (!intersects) {
 						sn.add(node);
 					}
-					// sn.add(node);
+				//	 sn.add(node);
 				}
 			}
 		}
