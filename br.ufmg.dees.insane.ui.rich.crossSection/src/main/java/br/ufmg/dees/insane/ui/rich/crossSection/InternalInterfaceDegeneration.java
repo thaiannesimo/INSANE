@@ -39,11 +39,16 @@ import javax.swing.KeyStroke;
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
+import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
 
 /**
  * The Internal Interface CrossSection.
@@ -53,7 +58,7 @@ import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	//Menu Draw Beam
 	private static JMenu menuDrawB = new JMenu();
 	
@@ -64,23 +69,38 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	
 	//Draw Tool Bar Beam
 	private static JToolBar drawBToolBar = new JToolBar();
-	
+		
 	private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
 	private static CmdButton drawTBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
 	private static CmdButton drawLBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionL.gif")));
 	private static CmdButton drawCBeamCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionC.gif")));
-
+	
+	//XML Tool Bar
+	private static JToolBar xmlToolBar = new JToolBar();
+	
+	private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+	
 	//Command Draw Beam
 	private Command addCmdIbeam = new DrawUniversalBeamCommand2(this);
 	private Command addCmdTbeam = new DrawTBeamCommand2(this);
 	private Command addCmdLbeam = new DrawLBeamCommand2(this);
 	private Command addCmdCbeam = new DrawCBeamCommand2(this);
+
+	
+	//Command Save As Xml
+	private Command addCmdSaveXml = new SaveAsXmlCommand(this);
+	private Command addCmdLoadXml = new LoadXmlCommand(this);	
 	
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus = super.getMenuList();
 		menus.add(getMenuDrawB());
+		
+		((DrawingAreaJOGL) ((GeoJOGLView) this.getView()).getDrawingAreaJOGL()).removeAllCommands();
+		this.setStateButtons();
+		
 		return menus;
 	}
 	/**
@@ -122,6 +142,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> tbs = super.getNorthToolBarList();
 		tbs.add(getToolBarDrawB());
+		tbs.add(getToolBarXml());
 		return tbs;
 	}
 	
@@ -163,6 +184,30 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	return drawBToolBar;
 	}
 	
+	/**
+	 * Makes the ToolBar Xml with its components.
+	 * @return XmlToolBar
+	 */	
+	//Get Xml Tool Bar
+	private JToolBar getToolBarXml() {
+		xmlToolBar.removeAll();
+		xmlToolBar.setFloatable(true);
+		
+		xmlToolBar.add(saveAsXmlCommand);
+		setDimensionButtons(saveAsXmlCommand);
+		saveAsXmlCommand.setCommand(addCmdSaveXml);
+		saveAsXmlCommand.removeListeners();
+		saveAsXmlCommand.addActionListener(this);	
+		
+		xmlToolBar.add(loadXmlCommand);
+		setDimensionButtons(loadXmlCommand);
+		loadXmlCommand.setCommand(addCmdLoadXml);
+		loadXmlCommand.removeListeners();
+		loadXmlCommand.addActionListener(this);	
+		
+		return xmlToolBar;
+	}
+	
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		super.setAllLabels(currentLoc);
@@ -184,30 +229,39 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		drawTBeamCommand.setToolTipText("T Beam");
 		drawCBeamCommand.setToolTipText("C Beam");
 		drawLBeamCommand.setToolTipText("L Beam");
+		
+		//Tool Bar Xml
+		saveAsXmlCommand.setToolTipText("Save as Xml");
+		loadXmlCommand.setToolTipText("Load Xml File");
 
 	}
 	
-//	/** Sets the StateButtons of this Interface. */
-//	private void setStateButtons() {
-//		
-//		InsaneInterface frame = (InsaneInterface) this.getOwner();
-//		
-//		frame.getStatusBar().enableStateButtons();
-//		frame.getStatusBar().setStateButtons();
-//
-//		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISAO: false --> true
-//		frame.getStatusBar().getGridButton().setSelected(false);
-//
-//		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISAO: false --> true
-//		frame.getStatusBar().getSnapButton().setSelected(false);
-//
-//		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-//		frame.getStatusBar().getKeyBoardButton().setSelected(false);
-//
-//		frame.getStatusBar().getMeshBtn().setEnabled(false);
-//		frame.getStatusBar().getMeshBtn().setSelected(false);
-//		
-//	}
+	/** Sets the StateButtons of this Interface. */
+	
+
+		
+
+	private void setStateButtons() {
+		
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+//		if (module == InsaneConstants.MODULE_NONE) {
+		
+		frame.getStatusBar().enableStateButtons();
+		frame.getStatusBar().setStateButtons();
+
+		frame.getStatusBar().getGridButton().setEnabled(true);	// REVISAO: false --> true
+		frame.getStatusBar().getGridButton().setSelected(false);
+
+		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVISAO: false --> true
+		frame.getStatusBar().getSnapButton().setSelected(false);
+
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
+		frame.getStatusBar().getKeyBoardButton().setSelected(false);
+
+		frame.getStatusBar().getMeshBtn().setEnabled(false);
+		frame.getStatusBar().getMeshBtn().setSelected(false);
+		}
+	
 	
 	/** 
 	 * This method sets the button's dimensions.
