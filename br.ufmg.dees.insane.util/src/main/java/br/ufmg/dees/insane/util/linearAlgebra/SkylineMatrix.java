@@ -143,7 +143,9 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
 		if (k >= 0) {
 			skyline.setElement(k, value);	
 		} else {
-			System.out.println("*** Error in skylineMatrix::setElement(" + row + "," + column + "). Invalid entry! ***");
+			System.out.printf("*** Error in SkylineMatrix:SetElement(). Entry (%d, %d) is outside the skyline pattern ***\n", row, column);
+			System.out.println("*** Exiting ***");
+			System.exit(-1);
 		}
 	}
 

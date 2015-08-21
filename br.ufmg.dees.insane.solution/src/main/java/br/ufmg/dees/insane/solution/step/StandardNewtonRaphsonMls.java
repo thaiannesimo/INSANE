@@ -33,9 +33,12 @@ import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
+import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.SkylineMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 
 /** 
  * A class defining a Standard Newton-Rapson.
@@ -123,6 +126,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 * Evaluates vectors dxp and dxq using Crout. 
 	 * @throws Exception e
 	 */
+	@SuppressWarnings("unused")
 	private void setXPXQ() throws Exception {
 		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
 			System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
@@ -141,7 +145,56 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 //		x = new IVector(q);
 //		dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
 	}
-	
+
+	/**
+	 * Evaluates vectors dxp and dxq using native library solvers. 
+	 * @throws Exception e
+	 */
+	private void getXPandXQ() throws Exception {
+		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+			System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+		}
+		
+		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
+			IVector x = new IVector(p);
+			dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
+			x = new IVector(q);
+			dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
+		} else if (cuu instanceof FlameMatrix) { // libFlame
+			int n = p.getSize();
+			double[] x = new double[n * 2];
+			double[] b = new double[n * 2];
+			// libFlame works with matrices stored as a contiguous vector of doubles.
+			// Thus, copy p then q to the right hand side "matrix" b. 
+			// More, libFlame solves for multiple right hand sides.
+			for (int i = 0; i < n; i++) {
+				b[i] = p.getElement(i);
+				b[n + i] = q.getElement(i);
+			}
+			x = ((FlameMatrix) cuu).flameSolve(b, x, n, 2);
+			// The solution should now be placed in its right place.
+			dxp = new IVector(n);
+			dxq = new IVector(n);
+			for (int i = 0; i < n; i++) {
+				dxp.setElement(i, x[i]);
+				dxq.setElement(i, x[n + i]);
+			}
+		} else if (cuu instanceof SparseMatrix) { // Sparse solver
+			double[] w = new double[p.getSize()];
+			w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
+			dxp = new IVector(w);
+			w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
+			dxq = new IVector(w);
+		} else {  // LU with pivoting : the LU decomposition overwrites cuu   
+			IVector permutation = new IVector(this.cuu.getNumRow());
+			this.cuu.ludOwr(permutation);
+			dxp = new IVector(this.cuu.getNumRow());
+			dxq = new IVector(this.cuu.getNumRow());
+			dxp.ludBackSolve(this.cuu, p, permutation);
+			dxq.ludBackSolve(this.cuu, q, permutation);
+		}
+	}
+
 	/** {@inheritDoc} */
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
@@ -536,16 +589,9 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 				this.cuu = assembler.getIncrementalCuu();
 			}
 
-//			if (equilibriumType == (byte) 1) {
-//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
-//			} else if (equilibriumType == (byte) 2) {
-//				this.cuu = (SkylineMatrix) assembler.getCuu();
-//			} else {
-//				this.cuu = (SkylineMatrix) assembler.getIncrementalCuu();
-//			}
-
-			this.setXPXQ();
-
+//			this.setXPXQ();
+			this.getXPandXQ();
+			
 			double lf;
 			if (currentIteration == 1) {
 				if (is.getStep().getLabel() == 1) {

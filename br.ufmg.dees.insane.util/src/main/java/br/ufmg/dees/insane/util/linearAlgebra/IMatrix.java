@@ -105,12 +105,13 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param m1 the other matrix
 	 */
 	public final void add(IMatrix m1) {
-		if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
+		if (m1.getNumRow() != this.getNumRow() || m1.getNumCol() != this.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
-		for (int i = 0; i < this.numRow; i++) {
-			for (int j = 0; j < this.numCol; j++) {
-				this.matrix[i][j] += m1.getElement(i, j);
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+//				this.matrix[i][j] += m1.getElement(i, j);
+				this.setElement(i, j, this.getElement(i, j) + m1.getElement(i, j));
 			}
 		}
 	}
@@ -1920,7 +1921,7 @@ public class IMatrix implements Serializable, Cloneable {
 			int nrow = this.getNumRow();
 			for (int i = 0; i < nrow; i++) {
 				for (int j = 0; j < ncol; j++) {
-					line.printf("%d %d", i, j);
+					line.printf("%d %d", (i + 1), (j + 1));
 					if (this.getElement(i, j) == 0) {
 						line.write(" 0");
 					}

@@ -594,14 +594,12 @@ public class MfreeModel extends FemModel {
 		}
 
 		// Add Protected Segment - for visibility in meshless
+//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 0.0), new IPoint3d(250.0, 250.0)));  // USE THIS ONE!
 		// Begin Test
-		//				this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
-		//				this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
-		//this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
-		//this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0))); // this
-		// one should do the trick
-
-
+//		this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new IPoint3d(250.0,   0.0)));
+//		this.listOfSegments.add(new Segment(new IPoint3d(  0.0, 250.0), new IPoint3d(250.0, 250.0)));
+//		this.listOfSegments.add(new Segment(new IPoint3d(  0.499, 0.5), new IPoint3d(0.499, -5.0))); // this one should do the trick
+//		this.listOfSegments.add(new Segment(new IPoint3d(0.499, 0.25), new IPoint3d(0.499, -5.0)));  // this one should do the trick
 		// End
 
 		// List of mesh free nodes.
@@ -1073,7 +1071,7 @@ public class MfreeModel extends FemModel {
 
 					elementLoads.add(elmLoad);
 				} else if (!(vertices.isEmpty()) && vertices.size() != 1) {
-					System.out.println("*** ERRO: Número de vértices de Voronoi por elemento de borda natural não previsto: " + vertices.size());
+					System.out.println("*** ERRO: Nï¿½mero de vï¿½rtices de Voronoi por elemento de borda natural nï¿½o previsto: " + vertices.size());
 				}
 			}
 		}
@@ -1100,7 +1098,7 @@ public class MfreeModel extends FemModel {
 				load.addLineLoad(elm, elmLoad);
 			}
 		} else if (pontual && linear){
-			System.out.println("*** ERRO: O sistema ainda não suporta cargas pontuais misturadas com cargas linearmente distribuídas.");
+			System.out.println("*** ERRO: O sistema ainda nï¿½o suporta cargas pontuais misturadas com cargas linearmente distribuï¿½das.");
 		}
 	}
 }

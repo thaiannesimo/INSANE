@@ -515,7 +515,7 @@ public class SparseMatrix  extends IMatrix implements Serializable, Cloneable {
 		if (k >= 0) {
 			ax[k] = value;
 		} else {
-			System.out.printf("*** Error in SparseMatrix:SetElement(%d, %d) ***\n", i, j);
+			System.out.printf("*** Error in SparseMatrix:SetElement(). Entry (%d, %d) is outside the sparse pattern ***\n", i, j);
 			System.out.println("*** Exiting ***");
 			System.exit(-1);
 		}

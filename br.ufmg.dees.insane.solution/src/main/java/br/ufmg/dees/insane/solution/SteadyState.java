@@ -146,7 +146,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
 			sel.setAMatrix(cuu);
 			
-//			cuu.dumpf("eye.txt");
+//			cuu.dumpf("spy.txt");
+//			System.exit(0);
 //			cuu.dump("*** testing Babuska ***");
 //			cuu.dumps("NNZ = " + ((SparseMatrix) cuu).getNumberOfNonzeros());
 			
