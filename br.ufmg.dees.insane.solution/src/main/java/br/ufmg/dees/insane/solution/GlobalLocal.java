@@ -216,7 +216,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 			globalAssembler.setNu(sel.getBVector());
 			globalAssembler.setXp();
-//			globalAssembler.update();
+			globalAssembler.update();
 
 			// if (solverType == 4) {
 			// IVector desl = globalAssembler.getX();
@@ -332,7 +332,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 				localAssembler.setNu(sel.getBVector());
 				localAssembler.setXp();
-//				localAssembler.update();
+				localAssembler.update();
 				
 				IVector desl = localAssembler.getXu();
 				//Internal forces
@@ -468,6 +468,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			}
 
 			System.out.println("Condition Number is = " + cuu.cond());
+			
 			
 			globalAssembler.setXu(sel.getXVector());
 
@@ -1010,12 +1011,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	 */
 	public void createGLDofs() {
 		// creating a GlobalLocalEnrichment object and setting on GlobalModel
-		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
-		enrichGL.setLabel("GlobalLocalEnrichment");
+//		EnrichmentType enrichGL = new GlobalLocalEnrichment(); 
+//		enrichGL.setLabel("GlobalLocalEnrichment");
 		
-//		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
-//		enrichGL.setLabel("StableGlobalLocalEnrichment");
-//		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
+		EnrichmentType enrichGL = new StableGlobalLocalEnrichment(); 
+		enrichGL.setLabel("StableGlobalLocalEnrichment");
+		((StableGlobalLocalEnrichment)enrichGL).setModel((GFemModel) this.localAssembler.getModel());
 
 		((GFemModel) this.globalAssembler.getModel()).add(enrichGL);
 		
