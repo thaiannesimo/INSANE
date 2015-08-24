@@ -169,7 +169,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 	 */
 	private void getXPandXQ() throws Exception {
 		if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-			System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+			System.out.println("*** Error in getXPandXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
 		}
 		
 		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage

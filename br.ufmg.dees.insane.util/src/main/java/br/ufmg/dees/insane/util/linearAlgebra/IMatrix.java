@@ -165,7 +165,8 @@ public class IMatrix implements Serializable, Cloneable {
 		for (int i = row; i < row + m.getNumRow(); i++) {
 			b = 0;
 			for (int j = col; j < col + m.getNumCol(); j++) {
-				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
+//				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
+				this.setElement(i, j, this.getElement(i, j) + m.getElement(a, b));
 				b++;
 			}
 			a++;
