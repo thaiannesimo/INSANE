@@ -318,6 +318,7 @@ public abstract class ProblemDriver implements Serializable {
 		ipds.add(new MfreePhysicallyNonLinear());
 		ipds.add(new ReissnerMindlinThinPlate());
 		ipds.add(new HeatTransferPD());
+		ipds.add(new HpCloudPhysicallyNonLinear());
 		return ipds;
 	}
 
@@ -403,21 +404,27 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("HpCloudParametric")) {
 			return new HpCloudParametric();
 		}
+		
 		if (s.equals("HpCloudPhysicallyNonLinear")) {
 			return new HpCloudPhysicallyNonLinear();
 		}
+		
 		if (s.equals("MfreePhysicallyNonLinear")) {
 			return new MfreePhysicallyNonLinear();
 		}
+		
 		if (s.equals("CohesiveCrackProblemDriver")) {
 			return new CohesiveCrackProblemDriver();
 		}
+		
 		if (s.equals("HeatTransferPD")) {
 			return new HeatTransferPD();
 		}
+		
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
 		}
+		
 		if (s.equals(BemProblemDriver.class.getSimpleName())) {
 			BemProblemDriver pd = new BemProblemDriver();
 			pd.setLabel(s);
