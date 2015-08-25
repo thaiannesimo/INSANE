@@ -66,7 +66,7 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
-		System.out.println(" !!!!!!!!!!! element: " + e.getLabel() + " !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+	//	System.out.println(" !!!!!!!!!!! element: " + e.getLabel() + " !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
 		
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -116,8 +116,8 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, phi, null, cartesianNodalCoordsMatrix); //alterado 11/01/2015
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			
-			System.out.println("phi: " + phi);
-			System.out.println("matrixB: " + matrixB);
+		//	System.out.println("phi: " + phi);
+		//	System.out.println("matrixB: " + matrixB);
 			
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
 			IMatrix matrixC = degeneration.mountCt();
