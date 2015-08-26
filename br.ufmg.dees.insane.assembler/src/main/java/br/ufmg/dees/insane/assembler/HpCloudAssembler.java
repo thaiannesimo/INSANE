@@ -136,7 +136,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 		while (nodes.hasNext()) {
 			IntPointValues ipv = new IntPointValues();
 			node = nodes.next();
-			//		int enrichNumberDOF = node.getNumberOfEnrichedDOF();
+			//	int enrichNumberDOF = node.getNumberOfEnrichedDOF();
 			int numberDOF = node.getNumberOfDegreesOfFreedom();
 			for (int i = 0; i < numberDOF; i++) {
 				ipv.addPointValue(0);
@@ -940,7 +940,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
 		// get the system environment variables    
 		Map<String, String> envMap = System.getenv();
-		boolean debug = true;
+		boolean debug = false;
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 			debug = true;
 		}
@@ -988,7 +988,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			kr.add(glm, 0, sizeK);
 			kr.add(glm.transpose3(), sizeK, 0);
 			
-			//modif - débora 13/08/2015 - para ver a matriz k completa após acréscimo das linhas e colunas da matriz G
+			//modif - dï¿½bora 13/08/2015 - para ver a matriz k completa apï¿½s acrï¿½scimo das linhas e colunas da matriz G
 			debug = false;
 			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 				debug = true;
@@ -1230,7 +1230,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 	public IVector getFp() throws Exception {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
-		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+		ListIterator<Element> elements = ((((HpCloudModel) this.getModel()).getMfreeElementsList())).listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			int[] redEquations = this.getElementEquations(element);
@@ -1246,5 +1246,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 		return (efv);
 	}
 
+
+	
 	
 }
