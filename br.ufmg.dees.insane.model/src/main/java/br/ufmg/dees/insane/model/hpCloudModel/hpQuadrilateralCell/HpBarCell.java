@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 /**
  * A class representing a H-p Cloud Bar cell.
  * 
- * @author Hudson C. Reis Pereira, Felício Bruzzi Barros, Roque Pitangueira
+ * @author Hudson C. Reis Pereira, Felï¿½cio Bruzzi Barros, Roque Pitangueira
  * @since Jun 2014
  **/
 public class HpBarCell extends Bar {
@@ -304,13 +304,13 @@ public class HpBarCell extends Bar {
 			dn.add(node);
 		}
 		
-		//alteração débora 13/08/2015
-		boolean deb = false; 
-		if (deb) {
-			return domainNodes;
-		} else {
+		//alteraï¿½ï¿½o dï¿½bora 31/08/2015
+		//boolean deb = false; 
+		//if (deb) {
+		//	return domainNodes;
+		//} else {
 			return dn;
-		}
+		//}
 	
 		
 	}
@@ -392,7 +392,7 @@ public class HpBarCell extends Bar {
 			dn.add(node);
 		}
 
-		//alteração débora 13/08/2015
+		//alteraï¿½ï¿½o dï¿½bora 13/08/2015
 		boolean deb = false; 
 		if (deb) {
 			return cellSupportNodes;
@@ -449,7 +449,7 @@ public class HpBarCell extends Bar {
 		int ndf = 0;
 		while (nds.hasNext()) {
 			MfreeNode mfNode = (MfreeNode) nds.next();
-			ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domínio de suporte do nó
+			ndf += mfNode.getNumberOfDegreesOfFreedom(); // retorna o numero de graus de liberdade dentro do domï¿½nio de suporte do nï¿½
 		}					
 		//return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
 		return ndf;

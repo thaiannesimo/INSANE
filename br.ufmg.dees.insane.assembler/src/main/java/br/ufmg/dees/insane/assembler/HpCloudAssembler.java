@@ -289,7 +289,9 @@ public class HpCloudAssembler extends MfreeAssembler {
 	public IVector getEp() {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
-		ListIterator<Element> elements = ((HpCloudModel) getModel()).getElementsList().listIterator();
+		//alteração debora 31/08/2015
+		//ListIterator<Element> elements = ((HpCloudModel) getModel()).getMfreeElementsList().listIterator();
+		ListIterator<Element> elements = getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
 			//			if (!(element instanceof QuadrilateralCell)) {
@@ -989,7 +991,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			kr.add(glm.transpose3(), sizeK, 0);
 			
 			//modif - d�bora 13/08/2015 - para ver a matriz k completa ap�s acr�scimo das linhas e colunas da matriz G
-			debug = false;
+			debug = true;
 			if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 				debug = true;
 			}
