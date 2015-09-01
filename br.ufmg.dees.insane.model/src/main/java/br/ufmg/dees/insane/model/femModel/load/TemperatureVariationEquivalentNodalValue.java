@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.load;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -42,6 +43,8 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
  */
 public class TemperatureVariationEquivalentNodalValue extends
 InitialStrainEquivalentNodalValue {
+	
+	private ElementLoad load; //A reference to the element load
 
 	/**
 	 * Constructor.
@@ -51,6 +54,7 @@ InitialStrainEquivalentNodalValue {
 	 */
 	public TemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
 		super(element,load);
+		this.load = load;
 	}
 
 	protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords){	
@@ -71,11 +75,4 @@ InitialStrainEquivalentNodalValue {
 		}	
 		return temperatureVariationInitialStrainVector; 
 	}
-
-
-
-
-
-
-
 }

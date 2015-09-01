@@ -95,9 +95,9 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 				feqActiveGaussPoint.mul(matrizBtransposeC, initialStrain);			
 				double intFactor = analysisModel.getIntegrationFactor(elementShapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
 				double jac = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
-				if (e.getAnalysisModel() instanceof Axisymmetric) {
-					jac *= this.getAxisymmetricFactor(naturalCoords);
-				}				
+//				if (e.getAnalysisModel() instanceof Axisymmetric) {
+//					jac *= this.getAxisymmetricFactor(naturalCoords);
+//				}				
 				if (e instanceof Tetrahedral) {
 					jac = jac / 6.0;
 				}							
@@ -112,25 +112,40 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue{
 	}
 	
 
+	public double[] getLoadPointCartesianCoordinates(double[] loadNaturalCoords){
+		double[] cartesianCoordinates = this.getElementCartesianPointCoords(loadNaturalCoords);
+		return cartesianCoordinates;	
+	}
+	
+	
+/**
+ * 
+ * @param elementNaturalCoords
+ * @return
+ */
 	public IVector getInitialStrainAtElementNaturalCoordinate(double[] elementNaturalCoords){		
+		//The source code was commented because this implementation can´t deal with
+		//initial strain loads applied in a region of the element.
+		
 		//Check if the load contain the natural coordinate:
 		//First, transform from element coordinate to global cartesian coordinates
-		double [] cartesianCoordinates = this.getElementCartesianPointCoords(elementNaturalCoords);
+		//double [] cartesianCoordinates = this.getElementCartesianPointCoords(elementNaturalCoords);
 		//Now check if load domain contains the cartesian point calculated above:
-		double[] loadNaturalCoordinates = this.getNaturalCoords(cartesianCoordinates); //Natural coordinates in load domain
-		if(loadNaturalCoordinates[0] >= -1.0 ||
-		   loadNaturalCoordinates[0] <= 1.0  ||
-		   loadNaturalCoordinates[1] >= -1.0 ||
-		   loadNaturalCoordinates[1] <= 1.0  ||
-		   loadNaturalCoordinates[2] >= -1.0 ||
-		   loadNaturalCoordinates[2] <= 1.0) {		
+//		double[] loadNaturalCoordinates = this.getNaturalCoords(cartesianCoordinates); //Natural coordinates in load domain
+//		if(loadNaturalCoordinates[0] >= -1.0 ||
+//		   loadNaturalCoordinates[0] <= 1.0  ||
+//		   loadNaturalCoordinates[1] >= -1.0 ||
+//		   loadNaturalCoordinates[1] <= 1.0  ||
+//		   loadNaturalCoordinates[2] >= -1.0 ||
+//		   loadNaturalCoordinates[2] <= 1.0) {		
 			//The point is contained by the element load domain
-			return getInitrialStrainAtLoadNaturalCoordinate(loadNaturalCoordinates);	
-		}
-		else{			
-			IVector nullVector = new IVector(this.getElement().getAnalysisModel().getNumberOfInternalVariables());
-			return nullVector;
-		}		
+			//return getInitrialStrainAtLoadNaturalCoordinate(loadNaturalCoordinates);
+			return getInitrialStrainAtLoadNaturalCoordinate(elementNaturalCoords);
+		//}
+		//else{			
+			//IVector nullVector = new IVector(this.getElement().getAnalysisModel().getNumberOfInternalVariables());
+			//return nullVector;
+		//}		
 	}
 
 	

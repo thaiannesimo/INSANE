@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
@@ -466,5 +467,18 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
 		return 6 * n;
 	}
 	
+	public BooleanPointValues getTemperatureAffectedInternalVariables(){
+		BooleanPointValues TemperatureAffectedInternalVariables = new BooleanPointValues();
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		return TemperatureAffectedInternalVariables;
+
+	}
 }
+
+
 

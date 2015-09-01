@@ -1143,6 +1143,7 @@ public abstract class AnalysisModel implements Serializable {
 	public BooleanPointValues getTemperatureAffectedInternalVariables(){
 		return null;
 	}
+
 	
 	/**
 	 * The method checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in a provided point.

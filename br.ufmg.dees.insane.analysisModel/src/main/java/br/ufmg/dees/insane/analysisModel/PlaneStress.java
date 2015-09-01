@@ -584,7 +584,4 @@ public class PlaneStress extends Plane implements Serializable {
 		return TemperatureAffectedInternalVariables;
 
 	}
-	
-
-	
 }

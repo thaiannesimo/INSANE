@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -1109,4 +1110,15 @@ public class Solid extends AnalysisModel implements Serializable {
 		return principalStress;
 	}
 	
+	public BooleanPointValues getTemperatureAffectedInternalVariables(){
+		BooleanPointValues TemperatureAffectedInternalVariables = new BooleanPointValues();
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		return TemperatureAffectedInternalVariables;
+
+	}
 }

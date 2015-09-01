@@ -30,6 +30,7 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 
 /**
  * A class representing PlaneStress.
@@ -733,5 +734,15 @@ public class PlaneStrain extends Plane implements Serializable {
 			b.setElement(2, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
 		}
 		return b;
+	}
+	
+	public BooleanPointValues getTemperatureAffectedInternalVariables(){
+		BooleanPointValues TemperatureAffectedInternalVariables = new BooleanPointValues();
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		TemperatureAffectedInternalVariables.addPointValue(false);
+		TemperatureAffectedInternalVariables.addPointValue(true);
+		return TemperatureAffectedInternalVariables;
+
 	}
 }
