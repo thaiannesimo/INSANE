@@ -179,41 +179,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 		
 		setGeomIncOfDiscontFinalEdge();
 		
-		//---------------------------------------------------------
-		
-		// (* Temporary tracking correction. *)
-		
-//		double smallDist = this.getElementMeanLengthOfSides() * 1e-6;
-//		
-//		for (int i = 0; i < geomIncOfDiscontInitialEdge.size(); i++) {
-//			for (int j = 0; j < geomIncOfDiscontFinalEdge.size(); j++) {
-//				
-//				if (geomIncOfDiscontInitialEdge.get(i).getPoint().distance(geomIncOfDiscontFinalEdge.get(j).getPoint()) < smallDist) {
-//					
-//					if ((geomIncOfDiscontInitialEdge.get(i).getPoint().distance(this.getGeometricIncidences().get(0).getPoint()) < smallDist
-//							|| geomIncOfDiscontInitialEdge.get(i).getPoint().distance(this.getGeometricIncidences().get(3).getPoint()) < smallDist)
-//							&& Math.abs(geomIncOfDiscontFinalEdge.get(1).getPoint().getY()) < Math.abs(geomIncOfDiscontFinalEdge.get(0).getPoint().getY())) {							
-//						geomIncOfDiscontFinalEdge.clear();
-//						geomIncAffectedByDispJump.clear();
-//						double nx = vNormal.getElement(0) / Math.abs(vNormal.getElement(0));
-//						vNormal.setElement(0, nx);
-//						vNormal.setElement(1, 0.0);
-//						((BEMDegenerationForCSDA) ((BemNode) this.getIncidence().get(0).getNode()).getDgn()).setDiscontinuityNormalVector(vNormal);
-//						try {
-//							setGeomIncAffectedByDispJump(pInit, vNormal);
-//						} catch (Exception e) {
-//							e.printStackTrace();
-//						}						
-//						setGeomIncOfDiscontFinalEdge();
-//					}
-//					
-//				}
-//				
-//			}
-//		}
-		
-		//---------------------------------------------------------
-		
 		IPoint3d pFinal = getEdgeInterceptionPoint(pInit, vNormal);
 		
 		setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pFinal));
@@ -471,51 +436,11 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 	 */
 	private IPoint3d getEdgeInterceptionPoint(IPoint3d dip, IVector vNormal) {
 		
-//		IPoint3d dp = new IPoint3d(dip.getX() + vNormal.getElement(1), dip.getY() - vNormal.getElement(0));
-//		IPoint3d ep1 = geomIncOfDiscontFinalEdge.get(0).getNode().getPoint();
-//		IPoint3d ep2 = geomIncOfDiscontFinalEdge.get(1).getNode().getPoint();
-//		
-//		if (dip.getX() - dp.getX() != 0.0 && ep1.getX() - ep2.getX() != 0.0) {
-//		
-//			double dA = (dip.getY() - dp.getY()) / (dip.getX() - dp.getX());
-//			double dB = dip.getY() - (dA * dip.getX());
-//		
-//			double eA = (ep1.getY() - ep2.getY()) / (ep1.getX() - ep2.getX());
-//			double eB = ep1.getY() - (eA * ep1.getX());
-//			
-//			double x = (eB - dB) / (dA - eA);
-//			double y = (dA * x) + dB;
-//			
-//			return new IPoint3d(x, y);
-//			
-//		} else if (dip.getX() - dp.getX() == 0.0) {
-//			
-//			double eA = (ep1.getY() - ep2.getY()) / (ep1.getX() - ep2.getX());
-//			double eB = ep1.getY() - (eA * ep1.getX());
-//			
-//			return new IPoint3d(dip.getX(), (eA * dip.getX()) + eB);
-//			
-//		} else if (ep1.getX() - ep2.getX() == 0.0) {
-//			
-//			double dA = (dip.getY() - dp.getY()) / (dip.getX() - dp.getX());
-//			double dB = dip.getY() - (dA * dip.getX());
-//			
-//			return new IPoint3d(ep1.getX(), (dA * ep1.getX()) + dB);
-//			
-//		} else {
-//			
-//			System.out.print("\n Error during evaluating interception of discontinuity line and the final element edge: both paralell to Y-axis. \n\n");
-//			throw new UnsupportedOperationException();
-//			
-//		}
-		
 		IPoint3d dp = new IPoint3d(dip.getX() + vNormal.getElement(1), dip.getY() - vNormal.getElement(0));
 		IPoint3d ep1 = geomIncOfDiscontFinalEdge.get(0).getNode().getPoint();
 		IPoint3d ep2 = geomIncOfDiscontFinalEdge.get(1).getNode().getPoint();
 		
-		double zero = 1e-8 * ep1.distance(ep2);
-		
-		if (Math.abs(dip.getX() - dp.getX()) > zero && Math.abs(ep1.getX() - ep2.getX()) > zero) {
+		if (dip.getX() - dp.getX() != 0.0 && ep1.getX() - ep2.getX() != 0.0) {
 		
 			double dA = (dip.getY() - dp.getY()) / (dip.getX() - dp.getX());
 			double dB = dip.getY() - (dA * dip.getX());
@@ -528,14 +453,14 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 			
 			return new IPoint3d(x, y);
 			
-		} else if (Math.abs(dip.getX() - dp.getX()) <= zero) {
+		} else if (dip.getX() - dp.getX() == 0.0) {
 			
 			double eA = (ep1.getY() - ep2.getY()) / (ep1.getX() - ep2.getX());
 			double eB = ep1.getY() - (eA * ep1.getX());
 			
 			return new IPoint3d(dip.getX(), (eA * dip.getX()) + eB);
 			
-		} else if (Math.abs(ep1.getX() - ep2.getX()) <= zero) {
+		} else if (ep1.getX() - ep2.getX() == 0.0) {
 			
 			double dA = (dip.getY() - dp.getY()) / (dip.getX() - dp.getX());
 			double dB = dip.getY() - (dA * dip.getX());
@@ -549,6 +474,40 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 			
 		}
 		
+	}
+	
+	/**
+	 * A method to return the discontinuity direction based on initial and final points of the discontinuity segment.
+	 * @return An IVector.
+	 */
+	public IVector getDiscontinuityDirection() {
+		IPoint3d pInit = getEdgePoint(geomIncOfDiscontInitialEdge, initDiscontPos);
+		IPoint3d pFinal = getEdgePoint(geomIncOfDiscontFinalEdge, finalDiscontPos);	
+		IVector dir = new IVector(3);
+		for (int i = 0; i < dir.getSize(); i++) {
+			dir.setElement(i, pFinal.getCoords()[i] - pInit.getCoords()[i]);
+		}
+		return dir; 
+	}
+	
+	/**
+	 * A method to return a point, in global coordinates, of the element's edge 
+	 * intercepted by the final  point of the discontinuity segment.
+	 * @param pos A double The relative position.
+	 * @return An IPoint3d.
+	 */
+	public IPoint3d getFinalDiscontPoint(double pos) {
+		IPoint3d p = getEdgePoint(geomIncOfDiscontFinalEdge, pos);
+		return p;
+	}
+	
+	/**
+	 * A method to return the final discontinuity edge size.
+	 * @return A double.
+	 */
+	public double getFinalDiscontinuityEdgeLength() {
+		double l = geomIncOfDiscontFinalEdge.get(0).getPoint().distance(geomIncOfDiscontFinalEdge.get(1).getPoint());
+		return l;
 	}
 	
 	/**

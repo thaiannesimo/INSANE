@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.preDefinedModels.selectors;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
@@ -38,7 +40,9 @@ import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.DamageLawExponentialForCSDA;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialMedia.material.inelasticLaw.InelasticLaw;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.preDefinedModels.main.Solver;
 import br.ufmg.dees.insane.solution.Solution;
@@ -145,6 +149,24 @@ public class MaterialSelector {
 		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
 		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
 		((ElastoPlasticMaterial) model.getMaterialsList().get(i)).setInelasticLaw(new HardeningLawLinear(params[1]));
+
+	}
+	
+	/**@param model A model.
+	 * @param i An int.
+	 * @param dE A double.
+	 * @param dNu A double.
+	 * @param params A double[]. */
+	public static void setExponentialVonMises(Model model, int i, double dE, double dNu, double[] params) {
+
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
+		model.getMaterialsList().get(i).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
+		HashMap<String, Double> parameters = new HashMap<String, Double>();
+		parameters.put(InelasticLaw.ALPHA, params[1]);
+		parameters.put(InelasticLaw.BETHA, params[2]);
+		parameters.put(InelasticLaw.KAPPA, params[3]);
+		((ElastoPlasticMaterial) model.getMaterialsList().get(i)).setInelasticLaw(new HardeningLawExponential(parameters));
 
 	}
 

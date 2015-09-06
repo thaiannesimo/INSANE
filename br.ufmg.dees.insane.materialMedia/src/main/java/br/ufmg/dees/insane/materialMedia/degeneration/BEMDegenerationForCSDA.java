@@ -427,17 +427,18 @@ public class BEMDegenerationForCSDA extends PrescribedDegeneration {
 			}
 		}
 		
-		IVector vNormal = new IVector(eigenvectors.getColumn(pos));
-		vNormal.setSize(am.getDominion());
-		vNormal.scale(1.0 / vNormal.norm());
+//		IVector vNormal = new IVector(eigenvectors.getColumn(pos));
+//		vNormal.setSize(am.getDominion());
+//		vNormal.scale(1.0 / vNormal.norm());
 		
-//		IVector vNormal = new IVector(2);
-//		vNormal.setElement(0, 1.0);
-//		vNormal.setElement(1, 0.0);
+		IVector vNormal = new IVector(2);
+		vNormal.setElement(0, 1.0);
+		vNormal.setElement(1, 0.0);
 
-//		double norm = Math.sqrt((100.0 * 100.0) + (74.0 * 74.0));
-//		vNormal.setElement(0, -74.0 / norm);
-//		vNormal.setElement(1, +100.0 / norm);
+//		vNormal.setAllElements(0.0);
+//		vNormal.setElement(0, -2.0);
+//		vNormal.setElement(1, 1.0);
+//		vNormal.scale(1.0 / vNormal.norm());
 		
 		this.setDiscontinuityNormalVector(vNormal);
 		

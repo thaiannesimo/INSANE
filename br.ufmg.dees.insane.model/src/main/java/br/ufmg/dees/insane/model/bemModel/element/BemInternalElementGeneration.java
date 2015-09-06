@@ -37,19 +37,31 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public class BemInternalElementGeneration {
 	
-	public static BemElement createInternalElement(BemModel model, BemElement be, double length, IVector[] dir) {
+	public static ArrayList<BemElement> createInternalElement(BemModel model, BemElement be, double length, IVector[] dir) {
 		
 		double tol = 0.01 * length;
 		
 		int nodesCount = model.getNumberOfActiveNodes() + 1;		
 		int elementsCount = model.getNumberOfActiveElements() + 1;
 		
-        BemElement ibe = new BemElement();		
+        BemElement ibe = null;        
+        
+        if (be instanceof BemElement) { 
+        	ibe = new BemElement();        	
+        }
+        if (be instanceof BemElementWithEmbeddedDiscont) {
+        	ibe = new BemElementWithEmbeddedDiscont();
+        	
+        }        
+        
         ibe.setLabel("E" + elementsCount);
 		ibe.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
 		ibe.setAnalysisModel(model.getGlobalAnalysisModel());
 		ibe.setProblemDriver(model.getProblemDriver());
 		model.add(ibe);
+		
+		dir[0].normalize();
+		dir[1].normalize();
 		
 		IPoint3d p0 = new IPoint3d(be.getIncidence().get(0).getNode().getPoint().getX(),  be.getIncidence().get(0).getNode().getPoint().getY());
 		IPoint3d p1 = new IPoint3d(be.getIncidence().get(1).getNode().getPoint().getX(),  be.getIncidence().get(1).getNode().getPoint().getY());
@@ -60,7 +72,7 @@ public class BemInternalElementGeneration {
 		if (n2 == null) { n2 = new BemNode(p2); n2.setLabel("" + nodesCount); n2.setInternal(true); model.add(n2); nodesCount++; }
 		
 		BemNode n3 = model.getBemNode(p3, tol);
-		if (n3 == null) { n3 = new BemNode(p2); n3.setLabel("" + nodesCount); n3.setInternal(true); model.add(n3); nodesCount++; }    
+		if (n3 == null) { n3 = new BemNode(p3); n3.setLabel("" + nodesCount); n3.setInternal(true); model.add(n3); nodesCount++; }    
 
 		ibe.addNode(be.getIncidence().get(0).getNode());
 		ibe.addNode(be.getIncidence().get(1).getNode());
@@ -95,9 +107,13 @@ public class BemInternalElementGeneration {
 			
 			ibe.setShape(model.getShape("BQ8"));
 			
-		}	
+		}
 		
-		return ibe;
+		ibe.init();
+		
+		ArrayList<BemElement> newElem = new ArrayList<BemElement>();
+		newElem.add(ibe);
+		return newElem;
 		
 	}
 	

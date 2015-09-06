@@ -64,18 +64,18 @@ public class BEM_CSDA_ex04 extends BEMModelInstance {
 
 	private static double r = 7.5;
 	private static double w = 0.5;
-	private static double b = 3.5;
-	private static double a = Math.PI / 6.0;
+	private static double b = 0.5;
+	private static double a = Math.PI / 30.0;
 	private static double t = 30.0;
 	
 	private static double rMesh = 0.97 * r;
 	private static double arcLoad = 0.06;
 		
-	private static int neR = 18;
+	private static int neR = 15;
 	private static int neW = 1;
-	private static int neB = 7;
-	private static int neAngBound = 8;
-	private static int neHorBound = 4;
+	private static int neB = 1;
+	private static int neAngBound = 30;
+	private static int neHorBound = 12;
 	private static int neLoad = 2;
 
 	private static double force = 15000.0;
@@ -141,8 +141,8 @@ public class BEM_CSDA_ex04 extends BEMModelInstance {
 		ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 		
 		GeometrySurface sA = new GeometrySurface("sA", edgeC03C04, edgeC04C12, edgeC12C13, edgeC03C13, +1, +1, +1, -1); surfacesGeometryI.add(sA);
-//		GeometrySurface sB = new GeometrySurface("sB", edgeC02C03, edgeC03C13, edgeC13C14, edgeC02C14, +1, +1, +1, -1); surfacesGeometryI.add(sB);
-//		GeometrySurface sC = new GeometrySurface("sC", edgeC04C05, edgeC05C11, edgeC11C12, edgeC04C12, +1, +1, +1, -1); surfacesGeometryI.add(sC);
+		GeometrySurface sB = new GeometrySurface("sB", edgeC02C03, edgeC03C13, edgeC13C14, edgeC02C14, +1, +1, +1, -1); surfacesGeometryI.add(sB);
+		GeometrySurface sC = new GeometrySurface("sC", edgeC04C05, edgeC05C11, edgeC11C12, edgeC04C12, +1, +1, +1, -1); surfacesGeometryI.add(sC);
 
 		// Instantiating geometry to mesh:
 
@@ -266,8 +266,8 @@ public class BEM_CSDA_ex04 extends BEMModelInstance {
 			MaterialSelector.setLinearVonMises(model, 0, dE, dNu, param);
 			return true;
 		}
-		if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-			double k = 0.01;
+		if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+			double k = 20.0;
 			double[] param = new double[] {(ft / Math.sqrt(dE)), 1.0, k * ft / (gf * Math.sqrt(dE))};			
 			MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
 			return true;

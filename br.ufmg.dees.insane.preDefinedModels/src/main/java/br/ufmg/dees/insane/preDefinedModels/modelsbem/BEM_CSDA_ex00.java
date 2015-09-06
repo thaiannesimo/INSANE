@@ -51,29 +51,30 @@ import br.ufmg.dees.insane.preDefinedModels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.preDefinedModels.selectors.MaterialSelector;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**  */
 public class BEM_CSDA_ex00 extends BEMModelInstance {
 
-	private static double dE = 100.0;
+	private static double dE = 20000.0;
 	private static double dNu = 0.0;
 	
-	private static double ft = 1.0;
-	private static double gf = 0.02;
+	private static double ft = 2.0;
+	private static double gf = 0.05;
 
-	private static Double l = 1.0;
-	private static Double h = 1.0;
-	private static double w = 0.1;
-	private static double b = 0.225;
+	private static Double l = 1000.0;
+	private static Double h = 1000.0;
+	private static double w = 50.0;
+	private static double b = 237.5;
 	private static double t = 1.0;
 	
 	private static int neL = 1;
 	private static int neH = 2;
 	private static int neB = 1;
 	private static int neW = 1;
-	private static int neHim = 10;
+	private static int neHim = 18;
 
-	private static double q = 1.0;
+	private static double q = 1000.0;
 
 	private static Double[] dispCtrlParameters = new Double[] { 6., 1., +1.0 };
 
@@ -417,8 +418,26 @@ public class BEM_CSDA_ex00 extends BEMModelInstance {
 			return true;
 		}
 		if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-			double[] param = new double[] { 3.0, +0.10 * dE };
+			double[] param = new double[] { ft, -0.015 * dE };
 			MaterialSelector.setLinearVonMises(model, 0, dE, dNu, param);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+			double k = 3E5;
+			double[] param = new double[] {(ft / dE), 1.0, k * ft / (gf * dE)};			
+			MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, param);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_JU)) {
+			double k = 3E3;
+			double[] param = new double[] {(ft * ft / (2.0 * dE)), 1.0, k * ft * ft / (2.0 * gf * dE)};			
+			MaterialSelector.setExponentialJu(model, 0, dE, dNu, param);
+			return true;
+		}
+		if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
+			double k = 2E5;
+			double[] param = new double[] {(ft / dE), 1.0, k * ft / (gf * dE)};			
+			MaterialSelector.setExponentialLemaitreChaboche(model, 0, dE, dNu, param);
 			return true;
 		}
 		if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
@@ -435,7 +454,7 @@ public class BEM_CSDA_ex00 extends BEMModelInstance {
 			return true;
 		}
 		if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
-			double[] param = new double[] {gf, 40.0, 0.0, 10.0 * ft, ft, 0.0, 0.002};
+			double[] param = new double[] {gf, 10.0, 0.05, 10.0 * ft, ft, 0.0, 0.002};
 			MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, param);
 			return true;
 		}
@@ -449,6 +468,23 @@ public class BEM_CSDA_ex00 extends BEMModelInstance {
 
 		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
 			IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+			return true;
+		}
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
+			double strainTotalFactor = 5.5E-3;
+			String nodeControl = "NE15";
+			IVector mC = new IVector(new double[]{1.0, 0.0, 0.0});
+			IterativeStrategySelector.setUpStrainControlIterativeStrategy(strainTotalFactor, nodeControl, mC, solution);
+			return true;
+		}
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_CYLINDRICAL)) {
+			double loadFactor = 24.9;
+			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
+			return true;
+		}
+		if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+			double loadFactor = 24.9;
+			IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
 			return true;
 		}
 		return false;

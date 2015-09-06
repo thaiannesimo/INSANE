@@ -42,6 +42,8 @@ import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemModel.element.CellActivatorCriteria;
+import br.ufmg.dees.insane.model.bemModel.element.CellGenerationCriteria;
+import br.ufmg.dees.insane.model.bemModel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -1559,7 +1561,8 @@ public class BemImplicit extends BemAssembler {
 		
 		boolean updated = false;
 		
-		ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
+//		ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);		
+		ArrayList<BemElement> newbes = CellWithEmbeddedDiscontinuityGenerationCriteria.check(model);
 		
 		if (newbes.size() != 0) {		
 			((BemModel) getModel()).activateGivenInternalElements(newbes);
