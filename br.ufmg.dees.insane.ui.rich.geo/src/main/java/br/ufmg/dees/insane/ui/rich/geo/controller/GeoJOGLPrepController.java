@@ -74,7 +74,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	private GeoJOGLView view;
 	private GLAutoDrawable drawable;
 	private NumberFormat numberFormat;
-	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	//private HalfEdgeDataStructure dataStructure;
     private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
     private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
     private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
@@ -100,7 +100,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	public synchronized void init() {
 		this.clearComposers();
-		
+		 HalfEdgeDataStructure dataStructure = this.getModel();
 		facesComposer = new FacesComposer((GeoJOGLView) view, dataStructure);
 		facesComposer.getVisualizable().setIsOn(true);
 		this.getComposers().add(facesComposer);
@@ -172,7 +172,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	
 	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
 	public void renumElements() {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+		HalfEdgeDataStructure mdlDataStructure = this.getModel();
 		int cont;
 
 		// Renumerate Vertex
@@ -217,7 +217,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * @param obj An object.
 	 */
 	public void renumerate(Object obj) {
-		HalfEdgeDataStructure mdlDataStructure = dataStructure;
+		HalfEdgeDataStructure mdlDataStructure = this.getModel();;
 		int cont;
 
 		// Renumerate Vertex
@@ -288,7 +288,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 */
 	public boolean contains(IPoint3d p3d) {
 		IPoint3d pt;
-		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+		ListIterator<Vertex> itr = this.getModel().getVerticesList().listIterator();
 		while (itr.hasNext()) {
 			pt = (itr.next()).getCoords();
 			if ((pt.getX() == p3d.getX()) & (pt.getY() == p3d.getY()) & (pt.getZ() == p3d.getZ())) {
@@ -303,7 +303,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	public synchronized Rectangle2D.Double findMinMax() {
 		IMatrix pt = new IMatrix(1, 4);
 		
-		LinkedList<Vertex> vertices = dataStructure.getVerticesList();
+		LinkedList<Vertex> vertices = this.getModel().getVerticesList();
 		
 		double xMin = ((vertices.get(0)).getCoords()).getX();
 		double yMin = ((vertices.get(0)).getCoords()).getY();
@@ -453,27 +453,21 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		this.view = (GeoJOGLView) view;
 	}
 
-	/**
-	 * @return the Data Structure
-	 */
-	public HalfEdgeDataStructure getModel() {
-		return dataStructure;
-	}
 
 	/**
 	 * @param dataStructure the Data Structure to set
 	 */
-	public void setModel(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-		
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.setDataStructure(dataStructure);
-			}
-		}
-	}
+//	public void setModel(HalfEdgeDataStructure dataStructure) {
+//		this.dataStructure = dataStructure;
+//		
+//		Iterator<Composable> it = this.getComposers().iterator();
+//		while (it.hasNext()) {
+//			Composable composable = it.next();
+//			if (composable.getVisualizable().isOn()) {
+//				composable.setDataStructure(dataStructure);
+//			}
+//		}
+//	}
 	
 	/**
 	 * @return the Vertex Composer

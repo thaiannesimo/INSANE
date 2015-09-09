@@ -62,7 +62,7 @@ public abstract class ControllerJOGL {
 
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
-	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	private HalfEdgeDataStructure dataStructure;
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 
 	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
