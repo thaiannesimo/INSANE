@@ -46,7 +46,8 @@ public class LoadXmlCommand implements Command {
 
 	private JFileChooser chooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
-	private HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+	private HalfEdgeDataStructure heds;
+	private File newdirPath;
 
 	/**
 	 * the {@link Constructor#}.
@@ -71,10 +72,7 @@ public class LoadXmlCommand implements Command {
 
 			heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
 
-			( ((IViewJOGL) parent.getView()).getControllerJOGL()).setModel(heds);
-			(((IViewJOGL) parent.getView()).getControllerJOGL()).getModel().setEdgesList(heds.getEdgesList());
-			(((IViewJOGL) parent.getView()).getControllerJOGL()).getModel().setFacesList(heds.getFacesList());
-			(((IViewJOGL) parent.getView()).getControllerJOGL()).getModel().getVerticesList();	
+			(((IViewJOGL) parent.getView()).getControllerJOGL()).setModel(heds);
 			(((IViewJOGL) parent.getView()).getControllerJOGL()).fit();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();

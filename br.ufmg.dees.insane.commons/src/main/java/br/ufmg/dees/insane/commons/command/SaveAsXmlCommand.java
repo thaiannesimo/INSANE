@@ -77,6 +77,8 @@ public class SaveAsXmlCommand implements Command {
 				parentPath = chooser.getSelectedFile().getParent();
 				fileName = chooser.getSelectedFile().getName();
 				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
+	
+				
 
 				boolean extentionDEG = fileName.endsWith("-DEG.xml");	
 				boolean extension = fileName.endsWith(".xml");
@@ -138,6 +140,23 @@ public class SaveAsXmlCommand implements Command {
 				aux = true;
 			}
 		}
+	}
+	
+
+	public InsaneInternalInterface getParent() {
+		return parent;
+	}
+
+	public JFileChooser getChooser() {
+		return chooser;
+	}
+
+	public String getFileName() {
+		return fileName;
+	}
+
+	public String getParentPath() {
+		return parentPath;
 	}
 
 	/**

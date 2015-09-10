@@ -385,9 +385,9 @@ public class HEDSPersistence implements Serializable {
 	public static HalfEdgeDataStructure fillInsaneFromFile(File newdirPath) {
 
 		heds = new HalfEdgeDataStructure();		
-		ConstructVertex cV = new ConstructVertex(heds);
-		ConstructEdge cE = new ConstructEdge(heds);
-		ConstructFace cF = new ConstructFace(heds);
+		ConstructVertex opMV = new ConstructVertex(heds);
+		ConstructEdge opME = new ConstructEdge(heds);
+		ConstructFace opMF = new ConstructFace(heds);
 		
 
 		try {
@@ -436,7 +436,10 @@ public class HEDSPersistence implements Serializable {
 				}	
 
 				if (line.startsWith("      <Edge Incidence=\"")) {
+					LinkedList<Edge> edgesList = new LinkedList<Edge>();
+							
 					while (line.startsWith("      <Edge Incidence=\"")) {
+						int cont = 0;
 						String lineAux = line.substring(24);
 						StringTokenizer st = new StringTokenizer(lineAux, " ");
 
@@ -454,9 +457,14 @@ public class HEDSPersistence implements Serializable {
 
 						Vertex start = heds.getVerticesList().get(vStart - 1);
 						Vertex end = heds.getVerticesList().get(vEnd - 1);
-						cE.addEdge(start, end);
+						
+						Edge e = new Edge(idEdge, start, end);
+								
+						edgesList.add(cont,e);
+//						opME.addEdge(start, end);
 
 						line = reader.readLine();
+						cont++;
 					}
 				}	
 
@@ -486,7 +494,7 @@ public class HEDSPersistence implements Serializable {
 						String incidences = rt.nextToken();
 						String discard = rt.nextToken();							
 						String idFace = rt.nextToken();				
-						cF.addFace(halfEdgesList);
+						opMF.addFace(halfEdgesList);
 
 						line = reader.readLine();
 					}
@@ -494,6 +502,8 @@ public class HEDSPersistence implements Serializable {
 				}
 			} catch (Exception e) {
 				aux = true;
+				System.out.println("Controle para correção do erro ainda existente.");
+				//Erro na leitura do xml a ser consertado. 09/10/2015;				
 			}
 		}
 		return heds;
