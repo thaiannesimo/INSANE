@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
 
 /**
  * The Internal Interface CrossSection.
@@ -91,6 +92,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	//Command Save As Xml
 	private Command addCmdSaveXml = new SaveAsXmlCommand(this);
 	private Command addCmdLoadXml = new LoadXmlCommand(this);	
+	
 	
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
@@ -142,7 +144,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> tbs = super.getNorthToolBarList();
 		tbs.add(getToolBarDrawB());
-		tbs.add(getToolBarXml());
+//		tbs.add(getToolBarXml());
 		return tbs;
 	}
 	
@@ -189,24 +191,24 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 	 * @return XmlToolBar
 	 */	
 	//Get Xml Tool Bar
-	private JToolBar getToolBarXml() {
-		xmlToolBar.removeAll();
-		xmlToolBar.setFloatable(true);
-		
-		xmlToolBar.add(saveAsXmlCommand);
-		setDimensionButtons(saveAsXmlCommand);
-		saveAsXmlCommand.setCommand(addCmdSaveXml);
-		saveAsXmlCommand.removeListeners();
-		saveAsXmlCommand.addActionListener(this);	
-		
-		xmlToolBar.add(loadXmlCommand);
-		setDimensionButtons(loadXmlCommand);
-		loadXmlCommand.setCommand(addCmdLoadXml);
-		loadXmlCommand.removeListeners();
-		loadXmlCommand.addActionListener(this);	
-		
-		return xmlToolBar;
-	}
+//	private JToolBar getToolBarXml() {
+//		xmlToolBar.removeAll();
+//		xmlToolBar.setFloatable(true);
+//		
+//		xmlToolBar.add(saveAsXmlCommand);
+//		setDimensionButtons(saveAsXmlCommand);
+//		saveAsXmlCommand.setCommand(addCmdSaveXml);
+//		saveAsXmlCommand.removeListeners();
+//		saveAsXmlCommand.addActionListener(this);	
+//		
+//		xmlToolBar.add(loadXmlCommand);
+//		setDimensionButtons(loadXmlCommand);
+//		loadXmlCommand.setCommand(addCmdLoadXml);
+//		loadXmlCommand.removeListeners();
+//		loadXmlCommand.addActionListener(this);	
+//		
+//		return xmlToolBar;
+//	}
 	
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
