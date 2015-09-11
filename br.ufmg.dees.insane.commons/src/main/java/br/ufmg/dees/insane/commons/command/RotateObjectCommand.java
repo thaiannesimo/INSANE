@@ -67,7 +67,7 @@ public class RotateObjectCommand implements Command {
 			new RotateObjectSelectedCommand(intFrame).execute();
 		}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		//da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		da.setCursor();
 		da.setShape(null);
 		da.setMovedCommand(new DoesNothingCommand());

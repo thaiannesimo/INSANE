@@ -51,7 +51,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.SetPathCommand;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
@@ -100,7 +100,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	private int finStep = 0;
 	private LoadXMLFileDialog thisDialog;
 	private Combinable combinable;
-	private SetPathCommand setPath;
+	private SetPathLoadingFilesCommand setPath;
 
 	/**
 	 * The constructor of this class.
@@ -110,7 +110,7 @@ public final class LoadXMLFileDialog extends JDialog {
 		this.owner = parent;
 		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
-		setPath = new SetPathCommand(owner);
+		setPath = new SetPathLoadingFilesCommand(owner);
 		this.init();
 	}
 
@@ -124,7 +124,7 @@ public final class LoadXMLFileDialog extends JDialog {
 		this.owner = parent;
 		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
-		setPath = new SetPathCommand(owner);
+		setPath = new SetPathLoadingFilesCommand(owner);
 		this.path = path;
 		this.name = modelName;
 		this.init();

@@ -34,7 +34,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetPathCommand;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
@@ -56,7 +56,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
 	// private PostpModel postpModelMesh;
 	private boolean validFile;
-	private SetPathCommand setPath;
+	private SetPathLoadingFilesCommand setPath;
 
 	/**
 	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
@@ -66,7 +66,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	public ImportPostpXMLCommandJOGL(InsaneInterface parent) {
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
-		setPath = new SetPathCommand(owner);
+		setPath = new SetPathLoadingFilesCommand(owner);
 	}
 
 	/**
@@ -78,7 +78,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	public ImportPostpXMLCommandJOGL(InsaneInterface parent, String path, String modelName) {
 		this.owner = parent;
 		this.fileChooser.setFileFilter(filter);
-		setPath = new SetPathCommand(owner);
+		setPath = new SetPathLoadingFilesCommand(owner);
 	}
 
 	/**

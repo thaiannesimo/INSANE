@@ -33,6 +33,8 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileInputStream;
+import java.util.Properties;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -48,6 +50,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
@@ -83,6 +87,7 @@ public class SolverInterface extends JFrame {
 	private Thread t2 = new Thread();
 	private final SolverInterface solverInterface;
 	private final ResourceBundle bundle;
+	private SetPathLoadingSolverFilesCommand setPath;
 
 	/**
 	 * Creates new SolverInterface.
@@ -92,6 +97,7 @@ public class SolverInterface extends JFrame {
 		this.parent = parent;
 		this.solverInterface = this;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
+		setPath = new SetPathLoadingSolverFilesCommand(parent);
 		initComponents();
 	}
 
@@ -143,6 +149,7 @@ public class SolverInterface extends JFrame {
 				int width = (int) Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 7 / 10;
 				int height = (int) Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 7 / 10;
 				fileChooser.setPreferredSize(new Dimension(width, height));
+				fileChooser.setCurrentDirectory(new File(getPath()));
 
 				if (path != null) {
 					fileChooser.setSelectedFile(new File(path));
@@ -254,6 +261,8 @@ public class SolverInterface extends JFrame {
 					savePath = parentPath;
 					saveName = name;
 				}
+				setPath.setLastFolderPath(path);
+				setPath.execute();
 				solve();
 			}
 		});
@@ -330,6 +339,33 @@ public class SolverInterface extends JFrame {
 			message.setText(bundle.getString("siMustSetFile"));
 			JOptionPane.showMessageDialog(this, message, bundle.getString("gmError"), JOptionPane.WARNING_MESSAGE);
 		}
+	}
+	
+	/**
+	 * Reads the Insane.properties file and returns the specified Locale. If there is an error
+	 * reading the file, returns the system default Locale.
+	 * @return The Locale specified in the properties file.
+	 */
+	public String getPath() {
+		String aux = "";
+		try {
+			String userPath = System.getProperty("user.home");
+			File insanePath = new File(userPath, ".insane");
+			if (!insanePath.exists()) {
+				insanePath.mkdir();
+			}
+			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.path2"));
+			Properties p = new Properties();
+			p.load(in);
+			aux = p.getProperty("SolverPath");
+			if (aux.equals("default") || aux == null) {
+				aux = "user.home";
+			} 
+			
+		} catch (Exception e) {
+			aux = "user.home";
+		}
+		return aux;
 	}
 
 	/**

@@ -37,7 +37,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetPathCommand;
+import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
@@ -59,7 +59,7 @@ public class AddSequencesCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
-	private SetPathCommand setPath;
+	private SetPathLoadingFilesCommand setPath;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
@@ -68,7 +68,7 @@ public class AddSequencesCommand implements Command {
 	public AddSequencesCommand(InternalInterfaceXYZPlotJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
-		setPath = new SetPathCommand(this.parent.getOwner());
+		setPath = new SetPathLoadingFilesCommand(this.parent.getOwner());
 	}
 
 	/**

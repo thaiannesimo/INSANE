@@ -64,17 +64,18 @@ public class DrawRegionCommand implements Command {
 		boolean e = controller.getSelectedEdgesList().size() == 0;
 		boolean f = controller.getSelectedFacesList().size() == 0;
 		
-		da.removeAllCommands();
+		//da.removeAllCommands();
 
 		if (v && e && f) {
 			new DrawRegionNoneSelectedCommand(intFrame).execute();
 		} else {
 			controller.getSelectedVerticesList().clear();
 			controller.getSelectedFacesList().clear();
-			da.setClickedCommand(new DrawRegionSelectedCommand(intFrame));
+			//da.setClickedCommand(new DrawRegionSelectedCommand(intFrame));
+			new DrawRegionSelectedCommand(intFrame).execute();
 		}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		//da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		da.setCursor();
 		da.setShape(null);
 		da.setMovedCommand(new DoesNothingCommand());
