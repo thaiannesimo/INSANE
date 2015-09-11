@@ -167,7 +167,9 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 			
 			//desenha grid do plano XY com z=0
-			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
+			float[] colors = new float[3];
+			this.view.getViewStateJOGL().getGridColor().getRGBColorComponents(colors);
+			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
 			//gl.glColor4d(0.0, 0.0, 0.3, 0.7);
 			int cont = 0;
 			for (double i = 0.0; i <= xGridMax; i += gridIncX) {
