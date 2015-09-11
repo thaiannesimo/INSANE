@@ -34,8 +34,11 @@ import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.StringTokenizer;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
@@ -51,11 +54,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle XML files.
@@ -383,17 +383,16 @@ public class HEDSPersistence implements Serializable {
 	 */
 
 	public static HalfEdgeDataStructure fillInsaneFromFile(File newdirPath) {
-
-		heds = new HalfEdgeDataStructure();		
-		ConstructVertex opMV = new ConstructVertex(heds);
-		ConstructEdge opME = new ConstructEdge(heds);
+		
+		heds = new HalfEdgeDataStructure();		//Sujeito a mudanças.
+//		ConstructVertex opMV = new ConstructVertex(heds);
+//		ConstructEdge opME = new ConstructEdge(heds);
 		ConstructFace opMF = new ConstructFace(heds);
 		
-
 		try {
 			fi = new FileReader(newdirPath);
 		} catch (Exception e) {
-			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+			String msg = "ERROR IN THE DATA READING!!!\n" + e.getMessage();
 		}
 
 		BufferedReader reader = new BufferedReader(fi);
@@ -428,8 +427,7 @@ public class HEDSPersistence implements Serializable {
 						IPoint3d p = new IPoint3d(cX, cY, cZ);
 						line = reader.readLine();
 						Vertex v = new Vertex(id, p);
-						verticesList.add(Integer.parseInt(id) - 1, v);
- //						cV.addVertex(p);
+						verticesList.add(v);
 						
 					}
 					heds.setVerticesList(verticesList);
@@ -439,7 +437,7 @@ public class HEDSPersistence implements Serializable {
 					LinkedList<Edge> edgesList = new LinkedList<Edge>();
 							
 					while (line.startsWith("      <Edge Incidence=\"")) {
-						int cont = 0;
+
 						String lineAux = line.substring(24);
 						StringTokenizer st = new StringTokenizer(lineAux, " ");
 
@@ -455,17 +453,16 @@ public class HEDSPersistence implements Serializable {
 						int vStart = Integer.parseInt(vS);
 						int vEnd = Integer.parseInt(vE);
 
-						Vertex start = heds.getVerticesList().get(vStart - 1);
-						Vertex end = heds.getVerticesList().get(vEnd - 1);
+						Vertex start = heds.getVertex(vS);
+						Vertex end = heds.getVertex(vE);
 						
 						Edge e = new Edge(idEdge, start, end);
 								
-						edgesList.add(cont,e);
-//						opME.addEdge(start, end);
+						edgesList.add(e);
 
 						line = reader.readLine();
-						cont++;
 					}
+					heds.setEdgesList(edgesList);
 				}	
 
 				if (line.startsWith("      <Face Incidence=\"")) {
@@ -477,33 +474,31 @@ public class HEDSPersistence implements Serializable {
 
 						StringTokenizer st = new StringTokenizer(lineAux2, " ");
 
-						LinkedList<HalfEdge> halfEdgesList = new LinkedList<HalfEdge>(); 
+						ArrayList<Edge> edgesList = new ArrayList<Edge>(); 
 						int i = st.countTokens();
 						int j = 0;
 
 						while (j < i) {
 							String auxEdgeString = st.nextToken();
-							int edge = Integer.parseInt(auxEdgeString);
-							HalfEdge halfEdge = heds.getEdgesList().get(j).getLeftHalfEdge();
-							halfEdgesList.addLast(halfEdge);
+							Edge edge = heds.getEdge(auxEdgeString);
+							edgesList.add(edge);
 							j++;
 						}
-
+						LinkedList<HalfEdge> HedgesList = heds.getHalfEdgesToFace(edgesList);
 						StringTokenizer rt = new StringTokenizer(lineAux, "\"");
 
 						String incidences = rt.nextToken();
 						String discard = rt.nextToken();							
 						String idFace = rt.nextToken();				
-						opMF.addFace(halfEdgesList);
+						opMF.addFace(HedgesList);
 
 						line = reader.readLine();
 					}
+					
 					aux = true;
 				}
 			} catch (Exception e) {
-				aux = true;
-				System.out.println("Controle para correção do erro ainda existente.");
-				//Erro na leitura do xml a ser consertado. 09/10/2015;				
+				aux = true;			
 			}
 		}
 		return heds;
