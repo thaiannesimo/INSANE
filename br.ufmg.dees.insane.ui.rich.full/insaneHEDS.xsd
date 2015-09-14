@@ -91,6 +91,7 @@
 				<xs:element ref="Incidence"/>
 			</xs:all>
 			<xs:attribute name="label" type="xs:string" use="required"/>
+			<xs:attribute name="hole" type="xs:string" use="optional"/>
 		</xs:complexType>
 	</xs:element>
 

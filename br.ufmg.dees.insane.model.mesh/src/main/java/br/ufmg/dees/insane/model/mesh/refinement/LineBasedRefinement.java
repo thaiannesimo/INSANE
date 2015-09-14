@@ -34,6 +34,8 @@ public class LineBasedRefinement {
 	private ArrayList<Edge> localOuterEdges;
 	private ArrayList<Edge> innerEdges;
 	private ArrayList<IPoint3d> localBoundary;
+	private ArrayList<IPoint3d> TESTE;
+
 
 
 	public LineBasedRefinement (HalfEdgeDataStructure originalMesh, IPoint3d ini, IPoint3d end, double range, double rate, double smoothLevel) {
@@ -41,6 +43,15 @@ public class LineBasedRefinement {
 		this.originalMesh = originalMesh;
 		this.pIni = ini;
 		this.pEnd = end;
+		this.range = range;
+		this.rate = rate;
+		this.smoothLevel = smoothLevel;	
+	}
+
+	public LineBasedRefinement (HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
+		super();
+		this.originalMesh = originalMesh;
+		this.TESTE = TESTE;
 		this.range = range;
 		this.rate = rate;
 		this.smoothLevel = smoothLevel;	
@@ -89,7 +100,7 @@ public class LineBasedRefinement {
 
 			for (int j = 0; j < originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().size(); j++) {
 
-				if (getDistanceToReferenceLine(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords()) <= range) {					
+				if (getDistanceToReferenceLineTESTE(originalMesh.getFacesList().get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords()) <= range) {					
 					add = true;
 					break;
 				}
@@ -158,8 +169,6 @@ public class LineBasedRefinement {
 					outerEdgesAux.remove(i);
 					i += -1;
 
-					System.out.println("ainda aqui");
-
 				}		
 
 			}
@@ -194,15 +203,25 @@ public class LineBasedRefinement {
 
 	public void refineMesh() {
 
-		defineDomain();	
+		System.out.println("range: " + range);
+		double tStart = new Date().getTime();
 
-		double tStart = new Date().getTime();	
-
-		VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, pIni, pEnd, range, size, rate, smoothLevel);
-		boundary.divideBoundary();
-
+		defineDomain();
+		
+		System.out.println("size: " + size);
+		
 		double tEnd = new Date().getTime();
 		double executionTime = (tEnd - tStart) / 1000.0;
+		System.out.println("defineDomain: " + executionTime);
+
+		tStart = new Date().getTime();	
+
+		//VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, pIni, pEnd, range, size, rate, smoothLevel);
+		VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, TESTE, range, size, rate, smoothLevel);
+		boundary.divideBoundary();		
+
+		tEnd = new Date().getTime();
+		executionTime = (tEnd - tStart) / 1000.0;
 		System.out.println("boundary: " + executionTime);
 
 		tStart = new Date().getTime();
@@ -210,8 +229,6 @@ public class LineBasedRefinement {
 		VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
 		cavendish.fillNodes();
 		cavendish.fillHEDS();
-
-		//controller.setModel(cavendish.getNewDataStructure());
 
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
@@ -256,8 +273,14 @@ public class LineBasedRefinement {
 		tEnd = new Date().getTime();
 		executionTime = (tEnd - tStart) / 1000.0;
 		System.out.println("remove: " + executionTime);
+		
+		tStart = new Date().getTime();
 
 		fitBack();
+		
+		tEnd = new Date().getTime();
+		executionTime = (tEnd - tStart) / 1000.0;
+		System.out.println("fitBack: " + executionTime);
 
 	}
 
@@ -605,15 +628,15 @@ public class LineBasedRefinement {
 
 	}
 
-	public double getNodalDistance(IPoint3d candidate){
-		double d = getDistanceToReferenceLine(candidate);
-		if (d >= range) {
-			return range;
-		} else {
-			double dist = (size * Math.pow(d, smoothLevel));
-			return dist;
-		}
-	}
+	//	public double getNodalDistance(IPoint3d candidate){
+	//		double d = getDistanceToReferenceLine(candidate);
+	//		if (d >= range) {
+	//			return range;
+	//		} else {
+	//			double dist = (size * Math.pow(d, smoothLevel));
+	//			return dist;
+	//		}
+	//	}
 
 	public double getDistanceToReferenceLine(IPoint3d candidate){
 
@@ -658,6 +681,76 @@ public class LineBasedRefinement {
 		}
 
 	}
+
+	public double getDistanceToReferenceLineTESTE(IPoint3d candidate){
+
+		double d;
+
+		if (TESTE.size() == 1) {
+
+			d = getDistanceToLine(candidate, TESTE.get(0), null);
+
+		} else {
+
+			d = getDistanceToLine(candidate, TESTE.get(0), TESTE.get(1));
+
+			for (int i = 0; i < TESTE.size() - 1; i++) {
+				double aux = getDistanceToLine(candidate, TESTE.get(i), TESTE.get(i+1));
+				if (aux < d) {
+					d = aux;
+				}
+			}
+
+		}
+
+		return d;
+	}
+
+
+	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2){
+
+		if (p2 == null) {
+
+			return p1.distance(candidate);
+
+		} else {
+
+			double d;
+
+			IVector vEnd = new IVector(p2);
+			IVector vCand = new IVector(candidate);
+			IVector vIniNeg = new IVector(p1);
+			vIniNeg.negate();
+			IVector vEndNeg = new IVector(p2);
+			vEndNeg.negate();
+
+			IVector aux1 = vEnd.add2(vIniNeg);
+			IVector aux2 = vCand.add2(vIniNeg);
+
+			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			aux1.negate();
+			aux2 = vCand.add2(vEndNeg);
+
+			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			//			System.out.println("\n\ncos1 = " + cos1);
+			//			System.out.println("cos2 = " + cos2);
+
+			if (cos1 < 0) {
+				d = candidate.distance(p1);
+			} else if (cos2 < 0) {
+				d = candidate.distance(p2);
+			} else {
+				IVector aux3 = aux2.cross(aux1);
+				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
+			}
+
+			return d;
+		}
+
+	}
+
 
 
 }

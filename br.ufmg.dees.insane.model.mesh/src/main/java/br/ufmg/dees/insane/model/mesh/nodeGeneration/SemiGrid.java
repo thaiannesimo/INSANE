@@ -21,7 +21,7 @@ public class SemiGrid {
 
 	public SemiGrid(double d, Boundary boundary, boolean hex) {
 		super();
-		this.d = d * percentageTol;
+		this.d = d;
 		this.boundary = boundary;
 		this.boundaryNodes = boundary.getBoundaryNodes();
 		//		for (int i = 0; i < boundary.getNewNodes().size(); i++) {
@@ -108,7 +108,12 @@ public class SemiGrid {
 		}
 
 		double dx = xMin;
+		//dx += - d * Math.sqrt(3.0) / 2.0;
+
 		double dy = yMin;
+		
+		System.out.println(dx);
+		System.out.println(dy);
 
 		int last = 0;		
 		int last2 = 0;		
@@ -149,7 +154,7 @@ public class SemiGrid {
 
 				} while (dy < yMax);
 
-				dx += d;
+				dx += d * 0.866;  // * Math.sqrt(3.0) / 2.0;
 
 			} while (dx < xMax);
 

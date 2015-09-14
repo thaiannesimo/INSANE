@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.refinement.LineBasedRefinement;
@@ -45,6 +47,7 @@ public class LBRefinementMeshConstructor implements Runnable {
 	private HalfEdgeDataStructure newDataStructure = null;
 	private IPoint3d p1;
 	private IPoint3d p2;
+	private ArrayList<IPoint3d> TESTE;
 	private double range;
 	private double rate;
 	private double smoothLevel;
@@ -71,6 +74,23 @@ public class LBRefinementMeshConstructor implements Runnable {
 		}
 		this.p1 = p1;
 		this.p2 = p2;
+		this.range = range;
+		this.rate = rate;
+		this.exp = exp;		
+		this.smoothLevel = smoothLevel;
+
+	}
+	
+	public LBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
+		super();
+		this.controller = controller;
+		this.originalMesh = originalMesh;
+		if (originalMesh.getValues().containsKey("originalDataStructure")) {
+			originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
+		} else {
+			originalDataStructure = originalMesh;
+		}
+		this.TESTE = TESTE;
 		this.range = range;
 		this.rate = rate;
 		this.exp = exp;		
@@ -142,7 +162,8 @@ public class LBRefinementMeshConstructor implements Runnable {
 	 */
 	public void generateMesh() {
 
-		LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, p1, p2, range, rate, smoothLevel);
+		//LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, p1, p2, range, rate, smoothLevel);
+		LineBasedRefinement lbr = new LineBasedRefinement(originalMesh, TESTE, range, rate, smoothLevel);
 		lbr.refineMesh();
 		newDataStructure = lbr.getNewDataStructure();
 		

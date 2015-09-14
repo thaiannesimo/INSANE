@@ -402,7 +402,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private static CmdButton	btnSetNodalDistance			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 	private static CmdButton	btnCavendishVD 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton	btnGridBased 			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
-	private static CmdButton	btnPointRefinement 			= new CmdButton();
+	private static CmdButton	btnPointRefinement 		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Temp16.gif")));
 
 	// ToolBar OnOff
 	private static JToolBar		onOffToolBar				= new JToolBar();

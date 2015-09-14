@@ -149,9 +149,7 @@ public class PointBasedRefinement {
 
 					outerEdgesInOrder.add(outerEdgesAux.get(i));
 					outerEdgesAux.remove(i);
-					i += -1;
-					
-					System.out.println("ainda aqui");
+					i += -1;					
 
 				}		
 

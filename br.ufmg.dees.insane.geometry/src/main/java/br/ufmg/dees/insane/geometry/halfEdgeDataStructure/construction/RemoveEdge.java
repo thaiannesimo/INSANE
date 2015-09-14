@@ -111,7 +111,12 @@ public class RemoveEdge {
 				RemoveVertex opKV = new RemoveVertex(dataStructure);
 				Curve curve = edge.getShapeCurve();
 				if (curve instanceof Circle) {
-					opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
+					opKV.
+					removeVertex(
+							dataStructure.
+							getEdge(edgeId).
+							getCenter().
+							getId());
 				} else if (curve instanceof Arc) {
 					opKV.removeVertex(dataStructure.getEdge(edgeId).getCenter().getId());
 				} else if (curve instanceof QuadraticCurve) {

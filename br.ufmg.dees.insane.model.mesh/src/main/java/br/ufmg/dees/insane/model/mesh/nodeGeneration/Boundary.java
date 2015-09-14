@@ -440,11 +440,11 @@ public class Boundary {
 
 					LinkedList<IPoint3d> aux = new LinkedList<IPoint3d>();
 
-					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-						aux.add(loop.getHalfEdgeList().get(j).getVertex().getCoords());
-					}
-
-					holes.add(new Hole(aux));
+//					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+//						aux.add(loop.getHalfEdgeList().get(j).getVertex().getCoords());
+//					}
+//
+//					holes.add(new Hole(aux));
 
 					Face faceAux = new Face("", loop);			
 
@@ -569,11 +569,14 @@ public class Boundary {
 							}
 							if (add) {
 								newDataStructure.getVerticesList().add(new Vertex("", curveList[i].getDiscrete()[k]));
+								aux.add(curveList[i].getDiscrete()[k]);
 							}
 
 						}
 
 					}
+					
+					holes.add(new Hole(aux));
 
 				}
 

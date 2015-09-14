@@ -33,6 +33,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -85,12 +86,23 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		this.p1 = p1;
 		this.p2 = p2;
 	}
+	
+	public RefineMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, ArrayList<IPoint3d> TESTE) {
+		super(parent.getOwner(), modal);
+		clearAll();
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		initComponents();
+		this.TESTE = TESTE;
+	}
 
 	private static final long serialVersionUID = 1L;
 
 
 	private IPoint3d p1 = null;	
 	private IPoint3d p2 = null;
+	private ArrayList<IPoint3d> TESTE;
+
 
 	// labels
 	private JLabel label1;
@@ -287,10 +299,21 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 				
 				double sL = Double.parseDouble(fieldSL.getText());
 				
-				if (p2 == null) {
+//				if (p2 == null) {
+//					
+//					//PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p1, range, rate, false, sL);
+//					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, null, range, rate, sL);
+//					Thread threadMesh = new Thread(meshConstructor);
+//
+//					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
+//					meshConstructor.setDlg(dlg);
+//
+//					threadMesh.start();
+//					
+//				} else {
 					
-					//PBRefinementMeshConstructor meshConstructor = new PBRefinementMeshConstructor(controller, original, p1, range, rate, false, sL);
-					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, null, range, rate, sL);
+					//LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, p2, range, rate, sL);
+					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, TESTE, range, rate, sL);
 					Thread threadMesh = new Thread(meshConstructor);
 
 					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
@@ -298,17 +321,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 
 					threadMesh.start();
 					
-				} else {
-					
-					LBRefinementMeshConstructor meshConstructor = new LBRefinementMeshConstructor(controller, original, p1, p2, range, rate, sL);
-					Thread threadMesh = new Thread(meshConstructor);
-
-					GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
-					meshConstructor.setDlg(dlg);
-
-					threadMesh.start();
-					
-				}
+				//}
 				
 				clearAll();
 				close();

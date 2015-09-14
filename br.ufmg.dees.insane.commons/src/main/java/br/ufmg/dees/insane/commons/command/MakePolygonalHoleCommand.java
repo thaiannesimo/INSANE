@@ -63,7 +63,9 @@ public class MakePolygonalHoleCommand implements Command {
 			new MakePolygonalHoleKeyboardCommand(intFrame).execute();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
+			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
+			new MakeHoleCommand(intFrame).execute();
+
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

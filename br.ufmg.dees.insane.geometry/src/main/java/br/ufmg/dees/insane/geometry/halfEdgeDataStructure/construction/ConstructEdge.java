@@ -39,7 +39,7 @@ public class ConstructEdge {
 
 	private HalfEdgeDataStructure dataStructure;
 	private Edge edge;
-		
+
 	/**
 	 * This class constructor.
 	 * @param dataStructure the half-edge data structure
@@ -78,11 +78,14 @@ public class ConstructEdge {
 		try {
 			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
 		} catch (Exception e) {
-		}		this.edge.setId((lastEdgeId + 1) + "");
+			this.edge.setId((lastEdgeId + 1) + "");
+		}
 		edge.setShapeCurve(curve);
+		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 		this.dataStructure.getEdgesList().add(edge);
 	}
-	
+
 	/**
 	 * Adds an edge into the planar subdivision.
 	 * @param v1 the first vertex
@@ -96,12 +99,15 @@ public class ConstructEdge {
 		try {
 			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
 		} catch (Exception e) {
-		}		this.edge.setId((lastEdgeId + 1) + "");
-		this.edge.setCenter(center);
+			this.edge.setId((lastEdgeId + 1) + "");
+		}
+		edge.setCenter(center);
 		edge.setShapeCurve(curve);
+		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 		this.dataStructure.getEdgesList().add(edge);
 	}
-	
+
 	/**
 	 * Adds an edge into the planar subdivision.
 	 * @param v1 the first vertex
@@ -116,13 +122,16 @@ public class ConstructEdge {
 		try {
 			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
 		} catch (Exception e) {
-		}		this.edge.setId((lastEdgeId + 1) + "");
+			this.edge.setId((lastEdgeId + 1) + "");
+		}
 		this.edge.setControl1(control1);
 		this.edge.setControl2(control2);
 		edge.setShapeCurve(curve);
+		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
 		this.dataStructure.getEdgesList().add(edge);
 	}
-	
+
 	/**
 	 * @return the edge
 	 */

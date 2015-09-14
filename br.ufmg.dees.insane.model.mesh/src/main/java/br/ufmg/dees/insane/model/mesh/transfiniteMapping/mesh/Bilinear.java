@@ -212,6 +212,6 @@ public class Bilinear {
 
 				this.getDataStructure().addFace(faceAux);
 			}
-		}		
+		}
 	}
 }

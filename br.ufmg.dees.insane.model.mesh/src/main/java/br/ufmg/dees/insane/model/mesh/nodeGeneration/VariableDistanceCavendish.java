@@ -10,7 +10,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class VariableDistanceCavendish {
 
 	private double d;
-	private int attemptsTol = 3;
+	private int attemptsTol = 5;
 	private double tol;
 	private HalfEdgeDataStructure newDataStructure;
 	private VariableDistanceBoundary boundary;
@@ -205,17 +205,19 @@ public class VariableDistanceCavendish {
 						}
 					}
 					
+					
+					
 					attempts++;
 					
 				}
 				
-				dy += ndDx * tol  / 2.0;
-				//dy += d * percentageTol / 2.0;
+				//dy += ndDx * tol  / 2.0;
+				dy += d * tol / 2.0;
 				
 			} while (dy < yMax);
 			
-			dx += dYMin * tol  / 2.0;
-			//dx += d * percentageTol  / 2.0;
+			//dx += dYMin * tol  / 2.0;
+			dx += d * tol  / 2.0;
 			
 		} while (dx < xMax);
 		

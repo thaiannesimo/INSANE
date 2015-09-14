@@ -40,6 +40,8 @@ public class VariableDistanceBoundary {
 	private double size;
 	private double refRate;
 	private boolean lineBased;
+	private ArrayList<IPoint3d> TESTE;
+
 
 	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, boolean exp, double smoothLevel ) {
 		super();
@@ -65,6 +67,18 @@ public class VariableDistanceBoundary {
 		this.lineBased = true;
 		this.pIni = pIni;
 		this.pEnd = pEnd;
+		this.r = r;
+		this.size = size;
+		this.refRate = refRate;
+		this.smoothLevel = smoothLevel;	
+	}
+	
+	public VariableDistanceBoundary(HalfEdgeDataStructure dataStructure, ArrayList<IPoint3d> TESTE, double r, double size, double refRate, double smoothLevel ) {
+		super();
+		this.originalDataStructure = dataStructure;
+		this.exp = false;
+		this.lineBased = true;
+		this.TESTE = TESTE;
 		this.r = r;
 		this.size = size;
 		this.refRate = refRate;
@@ -161,7 +175,7 @@ public class VariableDistanceBoundary {
 
 			minDist = size * refRate;
 			maxDist = size;
-			l = minDist;
+			l = minDist / 20;
 
 		}
 
@@ -633,8 +647,8 @@ public class VariableDistanceBoundary {
 
 		} else {
 
-			double d = getDistanceToReferenceLine(candidate);
-			if (d >= r) {
+			double d = getDistanceToReferenceLineTESTE(candidate);
+			if (d > r) {
 				dist = r;
 			} else {
 				dist = (size * Math.pow(d, smoothLevel) + size * refRate * Math.pow(r - d, smoothLevel)) / Math.pow(r, smoothLevel);
@@ -996,6 +1010,76 @@ public class VariableDistanceBoundary {
 		}
 
 	}
+	
+	public double getDistanceToReferenceLineTESTE(IPoint3d candidate){
+
+		double d;
+
+		if (TESTE.size() == 1) {
+
+			d = getDistanceToLine(candidate, TESTE.get(0), null);
+
+		} else {
+
+			d = getDistanceToLine(candidate, TESTE.get(0), TESTE.get(1));
+
+			for (int i = 0; i < TESTE.size() - 1; i++) {
+				double aux = getDistanceToLine(candidate, TESTE.get(i), TESTE.get(i+1));
+				if (aux < d) {
+					d = aux;
+				}
+			}
+
+		}
+
+		return d;
+	}
+	
+	
+	public double getDistanceToLine(IPoint3d candidate, IPoint3d p1, IPoint3d p2){
+
+		if (p2 == null) {
+
+			return p1.distance(candidate);
+
+		} else {
+
+			double d;
+
+			IVector vEnd = new IVector(p2);
+			IVector vCand = new IVector(candidate);
+			IVector vIniNeg = new IVector(p1);
+			vIniNeg.negate();
+			IVector vEndNeg = new IVector(p2);
+			vEndNeg.negate();
+
+			IVector aux1 = vEnd.add2(vIniNeg);
+			IVector aux2 = vCand.add2(vIniNeg);
+
+			double cos1 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			aux1.negate();
+			aux2 = vCand.add2(vEndNeg);
+
+			double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
+
+			//			System.out.println("\n\ncos1 = " + cos1);
+			//			System.out.println("cos2 = " + cos2);
+
+			if (cos1 < 0) {
+				d = candidate.distance(p1);
+			} else if (cos2 < 0) {
+				d = candidate.distance(p2);
+			} else {
+				IVector aux3 = aux2.cross(aux1);
+				d = Math.sqrt(aux3.normSquared() / aux1.normSquared());
+			}
+
+			return d;
+		}
+
+	}
+
 
 
 }
