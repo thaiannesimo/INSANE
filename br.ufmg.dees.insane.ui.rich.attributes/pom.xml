@@ -66,6 +66,7 @@
       <type>jar</type>
     </dependency>
     
+   <!-- JOGL dependencies -->
    <dependency>
      <groupId>org.jogamp.gluegen</groupId>
      <artifactId>gluegen-rt-main</artifactId>
@@ -86,6 +87,7 @@
      <artifactId>joal-main</artifactId>
      <version>2.3.1</version>
    </dependency>
+   <!-- JOGL dependencies -->
     
   </dependencies>
   
