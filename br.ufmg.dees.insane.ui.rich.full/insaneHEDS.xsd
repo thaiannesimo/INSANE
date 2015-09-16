@@ -95,7 +95,6 @@
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="Incidence" type="xs:string"/>	
 	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for SOLID_LIST -->
@@ -117,6 +116,5 @@
 		</xs:complexType>
 	</xs:element>
 
-	<xs:element name="Incidence" type="xs:string"/>
 
 </xs:schema>
