@@ -203,8 +203,21 @@ public class VerticesComposer implements Composable {
 				if (controller.getSelectedVerticesList().contains(v)) {
 					pD.setSelected(true);
 					pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+				} else if (vertexVisualizable.isCtrlPtsOn()) {
+					if (v.isCtrlVertex() && meshModel.getEdges(v).isEmpty()) {
+						pD.setSize(1);
+						pD.setColor(vertexVisualizable.getCtrlPtsColor());
+					} else {
+						pD.setColor(vertexVisualizable.getColor());
+					}
+				} else if (!vertexVisualizable.isCtrlPtsOn()) {
+					if (v.isCtrlVertex() && meshModel.getEdges(v).isEmpty()) {
+						visiblePointsDrawList.remove(pD);
+					} else {
+						pD.setColor(vertexVisualizable.getColor());
+					}
 				}
-				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
+				// pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				pD.draw(gl);
 
 				if (this.getVisualizable().isLabelOn()) {

@@ -153,7 +153,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     	
     	JPanel checkCrackPropagationPanel = new JPanel();
     	checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.Y_AXIS));
-    	checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation ( IN DEVELOPMENT ! )"));
+    	checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation"));
   		this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
   		
   		active = new JCheckBox();
@@ -180,8 +180,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				combinable.setConstitutiveModelLabel((String) constModelList.getSelectedValue());
 				((PlaneStaticAnalysis) combinable).setWithCrackPropagation(active.isSelected());
+				combinable.setConstitutiveModelLabel((String) constModelList.getSelectedValue());				
 				dispose();
 			}
 		});

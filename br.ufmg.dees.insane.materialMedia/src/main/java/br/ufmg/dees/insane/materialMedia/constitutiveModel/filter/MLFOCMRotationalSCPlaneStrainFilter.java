@@ -606,7 +606,7 @@ public class MLFOCMRotationalSCPlaneStrainFilter extends MLFConstitutiveModelFil
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.EIGENVALUES_IVAR, new Tensor(2));
 		cv.put(Degeneration.EIGENVALUES_DIVAR, new Tensor(2));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
 	}
 
 	/** {@inheritDoc} */

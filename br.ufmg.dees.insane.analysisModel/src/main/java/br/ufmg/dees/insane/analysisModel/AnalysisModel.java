@@ -1140,7 +1140,12 @@ public abstract class AnalysisModel implements Serializable {
 		return null;
 	}
 	
-	public BooleanPointValues getTemperatureAffectedInternalVariables(){
+	/**
+	 * Get temperature affected internal variables.
+	 * 
+	 * @return boolean point values
+	 */
+	public BooleanPointValues getTemperatureAffectedInternalVariables() {
 		return null;
 	}
 
@@ -1149,10 +1154,9 @@ public abstract class AnalysisModel implements Serializable {
 	 * The method checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in a provided point.
 	 * 
 	 * @param ct The tangent constitutive matrix in a provided point.
-	 * @param e The IVector containing the Internal Variables in a provided point.
 	 * @return True if the strain localization phenomenon occurs in a provided point.
 	 */	
-	public boolean checksStrainLocalization(IMatrix ct, IVector e) {
+	public boolean checksStrainLocalization(IMatrix ct) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

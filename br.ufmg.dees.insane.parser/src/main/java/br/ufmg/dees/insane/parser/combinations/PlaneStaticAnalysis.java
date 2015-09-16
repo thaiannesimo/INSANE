@@ -130,7 +130,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	
 	/* The keys of the applicable constitutive models */
 	
-	private static final String LINAR_ANALYSIS = "Linear Analysis - LinearElasticConstModel";
+	private static final String LINEAR_ANALYSIS = "Linear Analysis - LinearElasticConstModel";
 	private static final String FIXED_SMEARED_CRACKING = "Smeared Cracking - Fixed smeared crack";
 	private static final String ROTATING_SMEARED_CRACKING = "Smeared Cracking - Rotating smeared crack";
 	private static final String SLFICM_MAZARS = "Isotropic Damage - SLFICM_Mazars";
@@ -218,7 +218,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	/** {@inheritDoc} */
 	public String[] getConstitutiveModelTypes() {
 		String[] types = new String[21];
-		types[0] = PlaneStaticAnalysis.LINAR_ANALYSIS;		
+		types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;		
 		types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
 		types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
 		types[3] = PlaneStaticAnalysis.SLFICM_MAZARS;
@@ -246,7 +246,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
 	/** {@inheritDoc} */
 	public ArrayList<String> getValidIterativeStrategyTypes() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			ArrayList<String> m = new ArrayList<String>();
 			m.add("Not Supported");
 			return m;			
@@ -257,7 +257,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	
 	/** {@inheritDoc} */
 	public String[] getIterativeStrategyKeys(String key) {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			String[] isKeys = new String[1];
 			isKeys[0] = "Not Supported";
 			return isKeys;			
@@ -270,7 +270,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 * @return the valid iterative strategy list.
 	 */
 	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			return null;
 		} else {
 			ArrayList<IterativeStrategy> iteStratList = new ArrayList<IterativeStrategy>();
@@ -290,7 +290,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 * @return the valid steps list.
 	 */
 	public String[] getValidStepsFromINSANE() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			String[] keys = new String[1];
 			keys[0] = "Not Supported";
 			return keys;			
@@ -321,7 +321,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 * @return the solution values.
 	 */
 	public String[] getSolutionValues() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			SteadyState sol = new SteadyState();
 			return sol.getKeys();			
 		} else {
@@ -334,7 +334,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 * @return the analysis type list.
 	 */
 	public Solution getSolution() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			SteadyState sep = new SteadyState();
 			if (isGFEM) {
 				sep.setSolverType(1);				
@@ -377,7 +377,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	 * @return the analysis type list.
 	 */
 	public String getSolutionName() {
-		if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+		if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 			return "SteadyState";
 		} else {
 			return "StaticEquilibriumPath";	
@@ -547,7 +547,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		// the constitutive models
 		String text = null;		
 		
-		if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINAR_ANALYSIS)) {
+		if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
 			text = LinearElasticConstModel.class.getSimpleName();
 		} else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
 			text = "MLFOCM_SCM_FD";
@@ -764,7 +764,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			model.setLabel(dataStructure.getId());
 			
 			//setting problemDriver
-			if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+			if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 				super.setProblemDriver(new GFemParametric());
 			} else {
 				super.setProblemDriver(new GFEMPhysicallyNonLinear());
@@ -981,15 +981,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 				element.setIncidence(list);
 				
-				int [] integrationOrder = new int [3];
+				int [] defaultIO = element.getShape().getDerivedIntegrationOrder();
+				int [] integrationOrder = new int [3];				
 				if (element instanceof Triangular) {
-					integrationOrder [0] = 6;
-					integrationOrder [1] = 0;
-					integrationOrder [2] = 0;				
-				} else {
-					integrationOrder [0] = 4;
-					integrationOrder [1] = 4;
-					integrationOrder [2] = 0;				
+					for (int j = 0; j < defaultIO.length; j++) {
+						integrationOrder[j] = 2 * defaultIO[j] + 1;
+					}			
+				} else {					
+					for (int j = 0; j < defaultIO.length; j++) {
+						integrationOrder[j] = 2 * defaultIO[j];
+					}				
 				}
 				element.setIntegrationOrder(integrationOrder);
 				
@@ -1282,7 +1283,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 				LoadCase newLoadCase = new LoadCase();
 				
 				newLoadCase.setLabel(loadCase.getLoading().getId());
-				if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
+				if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
 					newLoadCase.setIsIncremental(false);
 				} else {
 					newLoadCase.setIsIncremental(loadCase.isIncremental());				
@@ -1383,7 +1384,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 		
 		if (this.getConstitutiveModelLabel() == null) {
 			g++;
-		} else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel)) {
+		} else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel) || withCrackPropagation) {
 			for (int i = 0; i < this.getLoadCombinations().size(); i++) {
 				int aux = 0;
 				for (int j = 0; j < this.getLoadCombinations().get(i).getLoadCasesList().size(); j++) {
@@ -1489,7 +1490,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 	
 	/** {@inheritDoc} */
 	public void setConstitutiveModelLabel(String constitutiveModelLabel) {	
-		if (!constitutiveModelLabel.equals(super.getConstitutiveModelLabel())) {
+		if (constitutiveModelLabel.equals(PlaneStaticAnalysis.LINEAR_ANALYSIS) || !constitutiveModelLabel.equals(super.getConstitutiveModelLabel())) {
 			super.setConstitutiveModelLabel(constitutiveModelLabel);
 			
 			this.getMaterialsMap().clear();
@@ -1506,14 +1507,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 			
 			String text = null;	
 			
-			if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINAR_ANALYSIS)) {
+			if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
 				text = LinearElasticConstModel.class.getSimpleName();
 				
 				this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 				
 				//setting the defaut Material
-				this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-				
+				if (!withCrackPropagation) {
+					this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));	
+				} else {
+					this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
+				}
+						
 				//setting the default Material at default Degeneration
 				this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 				

@@ -99,6 +99,16 @@ public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter i
 		double fi1 = 1.0 - w1;
 		double fi2 = 1.0 - w2;
 		double fi3 = 1.0 - w3;
+		
+		if (fi1 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi1 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}
+		if (fi2 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi2 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}
+		if (fi3 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi3 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}
 
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
@@ -158,7 +168,17 @@ public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter i
 		double fi1 = 1.0 - w1;
 		double fi2 = 1.0 - w2;
 		double fi3 = 1.0 - w3;
-
+		
+		if (fi1 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi1 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}
+		if (fi2 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi2 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}
+		if (fi3 < MLFOCMFixedSCPlaneStrainFilter.ZERO) {
+			fi3 = MLFOCMFixedSCPlaneStrainFilter.ZERO;
+		}		
+		
 		double nfi1 = -fi1;
 		double nfi2 = -fi2;
 		double nfi3 = -fi3;
@@ -668,7 +688,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter i
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.EIGENVALUES_IVAR, new Tensor(2));
 		cv.put(Degeneration.EIGENVALUES_DIVAR, new Tensor(2));
-		cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
 	}
 
 	/** {@inheritDoc} */

@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -55,13 +56,17 @@ import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.SolidMech;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
@@ -714,6 +719,81 @@ public class GFemParametric extends SolidMech {
 			matrixT.transpose();
 			internalForce.add(matrixT.mul(f));
 		}
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(((GFemElement) e).getCracksIntegrationPoints().keySet());
+		for (int i = 0; i < keys.size(); i++) {			
+			IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+			IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+			
+			IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+			double scale = 1.0 / crackOrientation.norm();
+			crackOrientation.scale(scale);
+
+			// The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
+			int dominion = e.getAnalysisModel().getDominion();
+			IMatrix l = new IMatrix(dominion, dominion);
+			if (dominion == 2) {
+				double cos = crackOrientation.getElement(1);
+				double sin = -crackOrientation.getElement(0);
+				l.setElement(0, 0, cos);
+				l.setElement(0, 1, sin);
+				l.setElement(1, 0, -sin);
+				l.setElement(1, 1, cos);
+			} else {
+				throw new UnsupportedOperationException("Operation not supported");
+			}
+			
+			IMatrix lt = l.transpose3();
+			
+			// ///////////////////////////////////////////////////////////////////////////////
+			System.out.print(" " + e.getLabel());
+			// ///////////////////////////////////////////////////////////////////////////////		
+			gns = ((GFemElement) e).getCracksIntegrationPoints().get(keys.get(i)).listIterator();
+			while (gns.hasNext()) {
+				Degeneration degeneration = gns.next();
+				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+				IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i));
+				Representation representation = degeneration.getRepresentation();
+				// ////////////////////////////////////////////////////////////////////////////////////////
+				System.out.print(" " + degeneration.getLabel() + "=");
+				// ////////////////////////////////////////////////////////////////////////////////////////
+				IVector tLocal = representation.getCm().mountDualInternalVariableVector(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables(), representation.getPreviousVariables());
+				IVector tGlobal = lt.mul(tLocal);
+				
+				IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+				IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
+				
+				IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
+				
+				PointValues dofLabels;
+				int column = 0;
+				for (int j = 0; j < e.getIncidence().size(); j++) {
+					dofLabels = e.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
+					int m = 0;
+					for (int k = 0; k < dofLabels.getSize(); k++) {	
+						if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {							
+							nCrack.setColumn(column, n.getColumn(dominion * j + m));
+							m++;
+						}
+						column++;
+					}	
+				}				
+				
+				IVector f = new IVector(numberOfDegreesOfFreedom);
+				nCrack.transpose();
+				f.mul(nCrack, tGlobal);
+				double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
+				double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+				f.scale(weight * integrationFactor);
+				internalForce.add(f);
+			}
+			// ////////////////////////////////////////////////////////////////////////////////////////
+			System.out.print("\n");
+			// ////////////////////////////////////////////////////////////////////////////////////////			
+		}
+		
 		return internalForce;
 	}
 

@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -47,11 +48,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	/** The label of this Enrichment. */
 	private String label;
 	
-	/** The first point of the discontinuity. */
-	private IPoint3d firstPoint;
-
-	/** The second point of the discontinuity. */
-	private IPoint3d secondPoint;
+	/** The discontinuity represented by this discontinuous enrichment. */
+	private DiscontinuityByGFEM discontinuity;
 
 	@Override
 	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
@@ -78,17 +76,41 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	}
 
 	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {	
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
 		ArrayList<Double> multipliers = new ArrayList<Double>();
 		
+		IPoint3d firstPoint = null;
+		IPoint3d secondPoint = null;
+		IPoint3d analysisPoint = null;
+		if (this.discontinuity.getElemDiscontinuity().contains(element)) {
+			firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+			secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+			analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());	
+		} else {
+			for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+				if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+					firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+					secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+					break;
+				}
+			}
+			analysisPoint = currentNode.getPoint();
+		}
+		
 		IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
-		IPoint3d ac = new IPoint3d(naturalCoordsInGlobalCoords.getElement(0) - firstPoint.getX(), naturalCoordsInGlobalCoords.getElement(1) - firstPoint.getY(), naturalCoordsInGlobalCoords.getElement(2) - firstPoint.getZ());
+		IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
 		
 		double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 		
-		if (abxac < 0) { // On the right.
+		if (abxac < 0) { // On the right of the vector ab.
 			multipliers.add(1.0);
-		} else {		 // On the left.
+		} else {		 // On the left or on the vector ab.
 			multipliers.add(0.0);
 		}
 		
@@ -103,12 +125,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 		}
 
 		return generalMul;
-	}
-
-	@Override
-	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	@Override
@@ -220,34 +236,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 		return null;
 	}
 
-	/**
-	 * @return the firstPoint
-	 */
-	public IPoint3d getFirstPoint() {
-		return firstPoint;
-	}
-
-	/**
-	 * @param firstPoint the firstPoint to set
-	 */
-	public void setFirstPoint(IPoint3d firstPoint) {
-		this.firstPoint = firstPoint;
-	}
-
-	/**
-	 * @return the secondPoint
-	 */
-	public IPoint3d getSecondPoint() {
-		return secondPoint;
-	}
-
-	/**
-	 * @param secondPoint the secondPoint to set
-	 */
-	public void setSecondPoint(IPoint3d secondPoint) {
-		this.secondPoint = secondPoint;
-	}
-
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
 			IVector coordsOfxq, MfreeNode mfreeNode) {
@@ -350,6 +338,13 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 	public void setOriginalShape(Shape originalShape) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	/**
+	 * @param discontinuity the discontinuity to set
+	 */
+	public void setDiscontinuity(DiscontinuityByGFEM discontinuity) {
+		this.discontinuity = discontinuity;
 	}
 
 }

@@ -1,4 +1,4 @@
- /*
+/*
  * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
@@ -346,7 +346,7 @@ public abstract class Material implements Serializable, Documentable {
 				3.0, 9.1, 370.0, 0.3));
 		imats.add(new VolumetricMaterial(20000.0, 0.2, 0.05));														// double e0, double ni, double shearFactor
 		imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2, 0.05));											// double e0, double ni, double shearFactor
-		imats.add(new ConcreteCohesiveCrack(100.0, 0.0, 0.02, 1.0, 0.0001));										// double elast, double ni, double gf, double ft, double dint
+		imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));									// double elast, double ni, double gf, double ft, double dint
 		return imats;
 	}
 

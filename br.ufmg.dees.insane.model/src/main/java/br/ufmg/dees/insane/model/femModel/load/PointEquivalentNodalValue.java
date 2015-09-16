@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.load;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -55,7 +56,12 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
 	@Override
 	public IVector getEquivalentNodalValues() {
 		double [] rst = this.getElement().getNaturalCoords(load.getCoord()).getCoords(); //natural coordinates in the parent element system
-		IMatrix n = this.getStateVariableFunctionMatrix(rst);
+		IMatrix n;
+		if (!(this.getElement() instanceof GFemElement)) {
+			n = this.getStateVariableFunctionMatrix(rst);
+		} else {
+			n = this.getStateVariableFunctionMatrix(rst, this.getElement().getIncidence());
+		}		
 		IVector p = getLoad();
 		n.transpose();
 		return n.mul(p);

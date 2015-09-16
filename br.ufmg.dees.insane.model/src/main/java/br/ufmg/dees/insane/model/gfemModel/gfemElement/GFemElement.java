@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -60,6 +61,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 public class GFemElement extends ParametricElement {
 
 	private ParametricElement elm;
+	
+	private HashMap<String, ArrayList<Degeneration>> cracksIntegrationPoints = new HashMap<String, ArrayList<Degeneration>>();
 
 	private static final long serialVersionUID = 1L;
 
@@ -1136,6 +1139,16 @@ public class GFemElement extends ParametricElement {
 	@Override
 	public void update() {
 		this.elm.update();
+		
+		ArrayList<String> keys = new ArrayList<String>();
+		keys.addAll(cracksIntegrationPoints.keySet());
+		for (int i = 0; i < keys.size(); i++) {
+			ListIterator<Degeneration> mps = cracksIntegrationPoints.get(keys.get(i)).listIterator();
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				degeneration.update();
+			}	
+		}		
 	}
 
 	/**
@@ -1285,4 +1298,74 @@ public class GFemElement extends ParametricElement {
 		// TODO Auto-generated method stub
 		
 	}
+
+	/**
+	 * @return the cracksIntegrationPoints
+	 */
+	public HashMap<String, ArrayList<Degeneration>> getCracksIntegrationPoints() {
+		return cracksIntegrationPoints;
+	}
+	
+	/**
+	 * Returns the normal and tangential displacements associated with separation of the surfaces of the crack in analysis at provided point. 
+	 * Note: The normal and tangential displacements are computed in a local system coordinates relative to normal and tangential direction,
+	 * respectively, of the crack surface.
+	 * 
+	 * @param p The provided point, in local coordinates of this element, located at crack line domain.
+	 * @param crackLabel The label of the crack in analysis.
+	 *
+	 * @return The normal and tangential displacements associated with separation of the surfaces of the analyzed crack at provided point.
+	 * 
+	 */	
+	public IVector getCrackOpening(double[] p, String crackLabel) {
+		IMatrix cN = this.getCartesianNodalCoordsMatrix();
+		IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
+		IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
+		IMatrix n = this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+		
+		IVector crackDOFs = new IVector(n.getNumCol());
+		
+		int dominion = this.getAnalysisModel().getDominion();
+		
+		PointValues dofLabels;
+		PointValues degreesOfFreedom;
+		for (int i = 0; i < this.getIncidence().size(); i++) {
+			dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+			degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+			int k = 0;
+			for (int j = 0; j < dofLabels.getSize(); j++) {	
+				if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
+					crackDOFs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
+					k++;
+				}
+			}	
+		}
+		
+		IVector globalDisplacements = n.mul(crackDOFs);
+		
+		IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
+		IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
+		
+		IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+		double scale = 1.0 / crackOrientation.norm();
+		crackOrientation.scale(scale);
+
+		// The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
+		IMatrix l = new IMatrix(dominion, dominion);
+		if (dominion == 2) {
+			double cos = crackOrientation.getElement(1);
+			double sin = -crackOrientation.getElement(0);
+			l.setElement(0, 0, cos);
+			l.setElement(0, 1, sin);
+			l.setElement(1, 0, -sin);
+			l.setElement(1, 1, cos);
+		} else {
+			throw new UnsupportedOperationException("Operation not supported");
+		}
+		
+		IVector localDisplacements = l.mul(globalDisplacements);
+		
+		return localDisplacements;
+	}
+		
 }

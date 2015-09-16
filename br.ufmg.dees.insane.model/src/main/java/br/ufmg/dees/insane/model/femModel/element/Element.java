@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.femModel.load.AreaInitialStrainEquivalentNodalValue;
@@ -67,6 +68,7 @@ import br.ufmg.dees.insane.model.hpCloudModel.shape.HpCloudEnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
+import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -915,10 +917,11 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return sigma The IVector containing the dual internal variables in a provided point
 	 * @throws Exception An Exception can be thrown
 	 */
+	@SuppressWarnings("unchecked")
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {		
 		IVector pointInternalVariables = this.getPointInternalVariables(a);
 		//Verify if there are initial strains to be subtracted:
-				if(this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)){
+				if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
 					//prescribed initial strain fields	
 					ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
 					Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -929,7 +932,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						pointInternalVariables.sub(initialStrainInternalVar);
 					}
 				}
-				if(this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)){
+				if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
 					//prescribed initial strain fields	
 					ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
 					Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -940,7 +943,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						pointInternalVariables.sub(initialStrainInternalVar);
 					}
 				}				
-				if(this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)){
+				if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
 					//prescribed initial strain fields	
 					ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
 					Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -951,7 +954,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						pointInternalVariables.sub(initialStrainInternalVar);
 					}
 				}				
-				if(this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)){
+				if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
 					//strain fields due to temperature variation
 					ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
 					Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -962,7 +965,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						pointInternalVariables.sub(initialStrainTempVar);
 					}
 				}
-				if(this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)){
+				if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
 					//strain fields due to temperature variation
 					ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
 					Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -973,7 +976,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 						pointInternalVariables.sub(initialStrainTempVar);
 					}
 				}
-				if(this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)){
+				if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
 					//strain fields due to temperature variation
 					ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
 					Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1199,11 +1202,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
 	 * @throws Exception An Exception can be thrown
 	 */
+	@SuppressWarnings("unchecked")
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {		
 		IVector mpInternalVariables = this.getMPInternalVariables(dg, mplabel);
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();		
 		//Verify if there are initial strains to be subtracted:
-		if(this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1214,7 +1218,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}
-		if(this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1225,7 +1229,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}				
-		if(this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1236,7 +1240,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}				
-		if(this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
 			Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1247,7 +1251,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainTempVar);
 			}
 		}
-		if(this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
 			Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1258,7 +1262,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainTempVar);
 			}
 		}
-		if(this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
 			Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1281,11 +1285,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 	 * @return vector.
 	 * @throws Exception exception.
 	 */
+	@SuppressWarnings("unchecked")
 	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {	
 		IVector mpInternalVariables = this.getMPInternalVariables(dg, mpLabel, mp);
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();		
 		//Verify if there are initial strains to be subtracted:
-		if(this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementLineInitialStrainLoad> initialInternalVariables = (ArrayList<ElementLineInitialStrainLoad>) this.getElementValues().get(Element.LINE_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementLineInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1296,7 +1301,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}
-		if(this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(AREA_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementAreaInitialStrainLoad> initialInternalVariables = (ArrayList<ElementAreaInitialStrainLoad>) this.getElementValues().get(Element.AREA_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementAreaInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1307,7 +1312,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}				
-		if(this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)){
+		if (this.elementValuesContainsKey(VOLUME_INITIAL_INTERNAL_VARIABLE)) {
 			//prescribed initial strain fields	
 			ArrayList<ElementVolumeInitialStrainLoad> initialInternalVariables = (ArrayList<ElementVolumeInitialStrainLoad>) this.getElementValues().get(Element.VOLUME_INITIAL_INTERNAL_VARIABLE);
 			Iterator<ElementVolumeInitialStrainLoad> it = initialInternalVariables.iterator();
@@ -1318,7 +1323,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainInternalVar);
 			}
 		}				
-		if(this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(LINE_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementLineTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementLineTemperatureVariationLoad>) this.getElementValues().get(Element.LINE_TEMPERATURE_VARIATION);
 			Iterator<ElementLineTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1329,7 +1334,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainTempVar);
 			}
 		}
-		if(this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(AREA_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementAreaTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementAreaTemperatureVariationLoad>) this.getElementValues().get(Element.AREA_TEMPERATURE_VARIATION);
 			Iterator<ElementAreaTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -1340,7 +1345,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
 				mpInternalVariables.sub(initialStrainTempVar);
 			}
 		}
-		if(this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)){
+		if (this.elementValuesContainsKey(VOLUME_TEMPERATURE_VARIATION)) {
 			//strain fields due to temperature variation
 			ArrayList<ElementVolumeTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementVolumeTemperatureVariationLoad>) this.getElementValues().get(Element.VOLUME_TEMPERATURE_VARIATION);
 			Iterator<ElementVolumeTemperatureVariationLoad> iterator = temperatureVariation.iterator();
@@ -2007,22 +2012,45 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
 	/**
 	 * Checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in any Gauss point.
+	 * Note: If the medium is linear isotropic (ConcreteCohesiveCrack), checks by tensile strength.
 	 * @return True if the strain localization phenomenon occurs in any Gauss point.
 	 */	
 	public boolean checksStrainLocalization() {
-		ListIterator<Degeneration> mps = getDegenerations().listIterator();	
-		while (mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			try {
-				if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt(), getPointInternalVariables(degeneration))) {
-					return true;
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();		
+		if (this.getDegenerations().get(0).getMaterial() instanceof ConcreteCohesiveCrack) {
+			double ft = this.getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				IVector stress = null;
+				try {
+					stress = degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(degeneration));
+				} catch (Exception e) {
+					e.printStackTrace();
 				}
-			} catch (Exception e) {
-				e.printStackTrace();
-				return false;
+				IMatrix stressTensor = this.getAnalysisModel().getActiveDualInternalVariablesTensor(stress);
+				IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(stressTensor);
+				IMatrix eigenvalues = ievd.getD();
+				for (int i = 0; i < eigenvalues.getNumRow(); i++) {
+					if (eigenvalues.getElement(i, i) >= ft) {
+						return true;
+					}					
+				}
 			}
+			return false;
+		} else {
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				try {
+					if (getAnalysisModel().checksStrainLocalization(degeneration.mountCt())) {
+						return true;
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+					return false;
+				}
+			}
+			return false;			
 		}
-		return false;
 	}
 	
 	/**

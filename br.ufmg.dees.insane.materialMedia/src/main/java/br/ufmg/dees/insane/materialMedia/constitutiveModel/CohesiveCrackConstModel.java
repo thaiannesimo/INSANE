@@ -186,8 +186,14 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 
 		double function = providedKapa - previousKapa;
 
-		if (providedKapa >= 0 && function > 0) {
+//		if (providedKapa >= 0 && function > 0) {
+//			this.setKapa(providedKapa, cv);
+//		}
+		
+		if (function > 0) {
 			this.setKapa(providedKapa, cv);
+		} else {
+			this.setKapa(previousKapa, cv);
 		}
 
 		t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
@@ -436,7 +442,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
 		cv.put(CohesiveCrackConstModel.KAPPA, new Double(0));
 		cv.put(CohesiveCrackConstModel.PROVIDED_KAPA, new Double(0));
-		cv.put(CohesiveCrackConstModel.PREVIOUS_KAPA, new Double(-1.0e15));
+		cv.put(CohesiveCrackConstModel.PREVIOUS_KAPA, new Double(0)); // -1.0e15
 		cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS));
 		cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
 		cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));

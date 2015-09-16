@@ -694,7 +694,7 @@ public class MLFOCMRotationalSCAxisymmetricFilter extends MLFConstitutiveModelFi
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
-
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
 	}
 
 	/** {@inheritDoc} */

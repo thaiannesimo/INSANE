@@ -43,6 +43,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -228,15 +230,15 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.discontinuity.DiscontinuityByGFEM;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.TrigonometricEnrichment;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeII;
-import br.ufmg.dees.insane.model.gfemModel.enrichmentType.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
@@ -364,7 +366,6 @@ import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
@@ -2228,7 +2229,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	@SuppressWarnings("unchecked")
 	public void fillMfreeNodesListFromFile(String fileName) throws Exception {
 		MfreeNode mfnode;
-		boolean cloud=false;
+		boolean cloud = false;
 
 		try {
 			OMElement root = readXmlFile(fileName);
@@ -2314,8 +2315,8 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 					} // end of each node
 				} // end of node list
 
-				if ( cloud){
-					ArrayList<MfreeNode> mFNList= ((MfreeModel) model).getMfreeNodesList();
+				if (cloud) {
+					ArrayList<MfreeNode> mFNList = ((MfreeModel) model).getMfreeNodesList();
 
 					for (int i = 0; i < mFNList.size(); i++) {
 
@@ -2323,18 +2324,18 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 
 						ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
 
-						for (int j=0;j<listS.size();j++){
+						for (int j = 0; j < listS.size(); j++) {
 							String a = ((String) listS.get(j));
 							listN.add(((MfreeModel) model).getMfreeNode(a));
 						}
 
-						mFNList.get(i).getNodeValues().put(Node.CLOUD,listN); 
+						mFNList.get(i).getNodeValues().put(Node.CLOUD, listN); 
 					}
 					int size = (((MfreeModel) model).getInfluenceDomainList().size());
 
-					for (int j=0; j<size;j++){
+					for (int j = 0; j < size; j++) {
 						//if((MfreeModel) model).getInfluenceDomainList().get(j).isInstanceOf(Polygonal)){
-						((Polygonal)((MfreeModel) model).getInfluenceDomainList().get(j)).setNodesList(mFNList);
+						((Polygonal) ((MfreeModel) model).getInfluenceDomainList().get(j)).setNodesList(mFNList);
 						//}
 					}
 
@@ -8836,7 +8837,21 @@ text = internalXMLElement.getText().trim();
 					elmLCS.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.L_C_S))));
 					elmMaterial.addChild(elmLCS);
 				}
+				
+				if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.FRACTURE_ENERGY)) {
+					// Creating element "FractureEnergy"
+					OMElement elmFractureEnergy = fac.createOMElement("FractureEnergy", "http://www.dees.ufmg.br", null);
+					elmFractureEnergy.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY))));
+					elmMaterial.addChild(elmFractureEnergy);
+				}
 
+				if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
+					// Creating element "InitialCrackShearStiffness"
+					OMElement elmInitialCrackShearStiffness = fac.createOMElement("InitialCrackShearStiffness", "http://www.dees.ufmg.br", null);
+					elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
+					elmMaterial.addChild(elmInitialCrackShearStiffness);
+				}
+				
 				//	if (material instanceof MomentCurvatureMaterial) {
 				//	OMElement elmTagBondLawX = fac.createOMElement("BondLawX", "http://www.dees.ufmg.br", null);
 				//	elmTagBondLawX.addAttribute("class", "" + ((BondMaterial) material).getLawX().getClass().getSimpleName(), null);

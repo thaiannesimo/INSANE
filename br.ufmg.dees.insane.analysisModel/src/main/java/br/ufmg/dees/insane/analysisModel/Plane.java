@@ -457,7 +457,7 @@ public abstract class Plane extends AnalysisModel {
 	
 	/** {@inheritDoc} */
 	@Override
-	public boolean checksStrainLocalization(IMatrix ct, IVector e) {	
+	public boolean checksStrainLocalization(IMatrix ct) {	
 		double tolerance = 1.0e-6;
 				
 		double c1111 = ct.getElement(0, 0);
