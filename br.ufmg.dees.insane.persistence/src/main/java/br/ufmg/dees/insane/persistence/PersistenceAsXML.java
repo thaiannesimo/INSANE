@@ -12934,12 +12934,12 @@ text = internalXMLElement.getText().trim();
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
-			if (newdir1.mkdir()) {
-			}
-			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
+			File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
 			if (newdir.mkdir()) {
 			}
+//			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
+//			if (newdir.mkdir()) {
+//			}
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 
