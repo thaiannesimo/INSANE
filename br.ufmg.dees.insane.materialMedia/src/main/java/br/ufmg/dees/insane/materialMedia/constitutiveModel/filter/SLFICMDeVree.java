@@ -45,7 +45,6 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	private static final long serialVersionUID = 1L;
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
-
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
 	/** Constructs this Constitutive Model. */

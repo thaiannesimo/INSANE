@@ -71,8 +71,13 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 	/** The loading function 2. */
 	public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
 
-	private boolean isFirst1 = true;
-	private boolean isFirst2 = true;
+	/** The loading function 1. */
+	public static final String isFirst1 = "isFirst1";
+	/** The loading function 1. */
+	public static final String isFirst2 = "isFirst2";
+	
+//	private boolean isFirst1 = true;
+//	private boolean isFirst2 = true;
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMRotationalSCPlaneStressFilter() {
@@ -207,7 +212,9 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
 		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
-		if (isFirst1) {
+		
+		boolean first1 = (Boolean)cv.get(MLFOCMRotationalSCPlaneStressFilter.isFirst1);
+		if (first1) {
 			if (currentStrainEigenvalues.getElement(0, 0) >= 0.0) {
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, et);
 				previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, et);
@@ -215,9 +222,10 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, ec);
 				previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, ec);
 			}
-			isFirst1 = false;
+			first1 = false;
 		}
-		if (isFirst2) {
+		boolean first2 = (Boolean)cv.get(MLFOCMRotationalSCPlaneStressFilter.isFirst2);
+		if (first2) {
 			if (currentStrainEigenvalues.getElement(1, 1) >= 0.0) {
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, et);
 				previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, et);
@@ -225,8 +233,10 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 				cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, ec);
 				previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, ec);
 			}
-			isFirst2 = false;
+			first2 = false;
 		}
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1,first1);
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2,first2);
 
 		// Computing the history variable in direction 1.
 		double preMaxStrain = (Double) previous.get(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1);
@@ -416,12 +426,12 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 11;
+		return 10;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 11;
+		return 13;
 	}
 
 	/** {@inheritDoc} */
@@ -433,7 +443,9 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.DW_2, 0.0);
 
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		IMatrix identity = new IMatrix(3,3);
+		identity.setIdentity();
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, 0.0);
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, 0.0);
@@ -446,13 +458,18 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.DW_2, 0.0);
 
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		previous.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		previous.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, identity);
 
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, 0.0);
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, 0.0);
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_1, 0.0);
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_2, 0.0);
 
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1, true);
+		cv.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2, true);
+		previous.put(MLFOCMRotationalSCPlaneStressFilter.isFirst1, true);
+		previous.put(MLFOCMRotationalSCPlaneStressFilter.isFirst2, true);
+		
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));

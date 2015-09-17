@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
-public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter implements Serializable {
+public class SLFOCMSODamageDeBorstFilter extends SLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -55,6 +55,8 @@ public class SLFOCMSODamageDeBorstFilter extends MLFConstitutiveModelFilter impl
 	/** The strain eigenvalues matrix. */
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
+	
+	
 	public static final String IS_DAMAGE = "IS_DAMAGE";
 
 	public static final String IS_LOADING = "IS_LOADING";
