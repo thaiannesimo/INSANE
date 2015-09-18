@@ -296,13 +296,26 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 //			gl.glVertex3d(0.0, yGridMin , zGridMin);
 //			gl.glEnd();			
 			
-			
-			
-			
-			
-
-			
 			gl.glDisable(GL.GL_BLEND);
+			
+			colors = new float[3];
+			Color c = new Color(50,0,0);
+			c.getRGBColorComponents(colors);
+			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
+			gl.glBegin(GL.GL_LINES);
+			gl.glVertex3d(0.0, yGridMin, 0.0);
+			gl.glVertex3d(0.0, yGridMax, 0.0);
+			gl.glEnd();
+			
+			colors = new float[3];
+			c = new Color(0,0,50);
+			c.getRGBColorComponents(colors);
+			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
+			gl.glBegin(GL.GL_LINES);
+			gl.glVertex3d(xGridMin, 0.0, 0.0);
+			gl.glVertex3d(xGridMax, 0.0, 0.0);
+			gl.glEnd();
+			
 		}
 
 	}
