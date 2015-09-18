@@ -39,8 +39,8 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessnodesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
@@ -263,7 +263,7 @@ public class Insane {
 		}
 		System.setProperty("sun.java2d.noddraw", "true");
 		System.setProperty("sun.java2d.ddforcevram", "false");
-
+		System.setProperty("jogamp.gluegen.UseTempJarCache", "false");		
 		new Insane(currentLocale);
 	}
 
