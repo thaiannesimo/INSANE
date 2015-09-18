@@ -325,6 +325,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));		// double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
 		imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));						// double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
 		imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));							// double e0, double ni, double aT, double aC, double bT, double bC, double ko
+		imats.add(new MazarsMicropolarDamage());	
 		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0, 0.05));													// double e0, double ni, double kr, double shearFactor
 		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2, 0.05));												// double e0, double ni, double shearFactor
 		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2, 0.05));													// double e0, double ni, double shearFactor
@@ -494,6 +495,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (MazarsDamage.class.getSimpleName().equals(mat)) {
 			material = new MazarsDamage();
 		}
+		if (MazarsMicropolarDamage.class.getSimpleName().equals(mat)) {
+			material = new MazarsMicropolarDamage();
+		}
 		if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
 			material = new SimoJuMaterial();
 		}
@@ -661,6 +665,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof MazarsDamage) {
 			return MazarsDamage.class.getSimpleName();
 		}
+		if (mat instanceof MazarsMicropolarDamage) {
+			return MazarsMicropolarDamage.class.getSimpleName();
+		}
 		if (mat instanceof SimoJuMaterial) {
 			return SimoJuMaterial.class.getSimpleName();
 		}
@@ -826,6 +833,9 @@ public abstract class Material implements Serializable, Documentable {
 			return false;
 		}
 		if (mat instanceof MazarsDamage) {
+			return false;
+		}
+		if (mat instanceof MazarsMicropolarDamage) {
 			return false;
 		}
 		if (mat instanceof SimoJuMaterial) {

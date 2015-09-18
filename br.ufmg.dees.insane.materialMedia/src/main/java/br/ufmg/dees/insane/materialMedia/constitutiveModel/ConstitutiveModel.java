@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMaterial
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarDeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMOliver;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
@@ -433,6 +434,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
 			SLFICMMazars filter = new SLFICMMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_Micropolar_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_Mazars");
+			SLFICMMicropolarMazars filter = new SLFICMMicropolarMazars();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFICM_NonLocal_Mazars")) {

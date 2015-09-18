@@ -458,6 +458,101 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 
 			return vec;
 		}
+
+		/* (non-Javadoc)
+		 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStressTransformationMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
+		 */
+		@Override
+		public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
+			
+			IMatrix te = this.getStrainTransformationMatrix(eigenVectors);
+			return te;
+		}
+
+		/* (non-Javadoc)
+		 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStrainTransformationMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
+		 */
+		@Override
+		public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+
+			/*
+			 * Returns the strain transformation matrix [Te], an orthogonal matrix
+			 * allowing the transformation of the generalized strain vector G from a global 
+			 * system (x,y) to a local system (1,2), coincident with the 
+			 * principal system of the strain tensor g (without micro-curvatures)
+			 * 	
+			 * 	{GL} = [Te] {GG} = {g11	g12	g21	g22	g33 k13	k23}^T = [Te] {gxx	gxy	gyx	gyy gzz	kxz	xyz}^T
+			 * 
+			 * The input is a matrix containing the eigenvectors of the strain 
+			 * tensor g, ordered in lines
+			 * 	
+			 * 	|	ux	uy	uz	| 1st eigenvector
+			 * 	|	vx	vy	vz	| 2nd eigenvector
+			 * 	|	0	0	1	| 3rd eigenvector
+			 * 
+			 * The transformation matrix is represented in terms of eigenvectors components as
+			 * 	
+			 * 	|	ux*ux	ux*uy	uy*ux	uy*uy	0	0	0	|
+			 * 	|	ux*vx	ux*vy	uy*vx	uy*vy	0	0	0	|
+			 * 	|	ux*vx	uy*vx	ux*vy	uy*vy	0	0	0	|
+			 * 	|	vx*vx	vx*vy	vy*vx	vy*vy	0	0	0	|
+			 * 	|	  0		  0		  0		  0		1	0	0	|
+			 * 	|	  0		  0		  0		  0		0	ux	uy	|
+			 * 	|	  0		  0		  0		  0		0	vx	vy	|
+			 * 
+			 * or in terms of the rotation angle between the global and local systems as
+			 * 
+			 * 	| c*c	c*s		c*s		s*s		0	0	0	|
+			 * 	|-c*s	c*c		-s*s	s*c		0	0	0	|
+			 * 	|-c*s	-s*s	c*c		c*s		0	0	0	|
+			 * 	| s*s	-c*s	-c*s	c*c		0	0	0	|
+			 * 	|  0	  0		  0		 0		1	0	0	|
+			 * 	|  0	  0		  0		 0		0	c	s	|
+			 * 	|  0	  0		  0		 0		0	-s	c	|
+			 * 
+			 * where s and c represent, respectively, the sin and the cos of the 
+			 * rotation angle.
+			 */
+			
+			IMatrix te = new IMatrix(7, 7);
+			
+			//First Row
+			te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+			te.setElement(0, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+			te.setElement(0, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 0));
+			te.setElement(0, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+			
+			//Second Row
+			te.setElement(1, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(1, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(1, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(1, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+			
+			//Third Row
+			te.setElement(2, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(2, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(2, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+			
+			//Fourth Row
+			te.setElement(3, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(3, 1, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(3, 2, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(3, 3, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+			
+			//Fifth Row
+			te.setElement(4, 4, 1);
+			
+			//Sixth Row
+			te.setElement(5, 5, eigenVectors.getElement(0, 0));
+			te.setElement(5, 6, eigenVectors.getElement(0, 1));
+			
+			//Seventh Row
+			te.setElement(6, 5, eigenVectors.getElement(1, 0));
+			te.setElement(6, 6, eigenVectors.getElement(1, 1));
+			
+			return te;
+		}
 		
 		//------------------------------------------------------------------------
 	
