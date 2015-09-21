@@ -61,7 +61,7 @@ import java.io.Serializable;
  * <P>
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
- * @version 27/11/2012, last modification january 2015
+ * @version 27/11/2012, last modification september 2015
  */
 public class Tensor implements Serializable {
 
@@ -1880,6 +1880,8 @@ public class Tensor implements Serializable {
 			case 4:
 				t = this.ijklCONTijkl(this, tn); //Aijkl Bijkl
 				break;
+			default:
+				break;
 			} //End of switch
 		} else if (ord1 > ord2) { 
 			switch (ord1) {
@@ -1902,6 +1904,8 @@ public class Tensor implements Serializable {
 					t = this.ijklCONTjkl(this, tn); //Aijkl Bjkl
 				}
 				break;
+			default:
+				break;
 			} //End of switch
 		} else if (ord1 < ord2) { 
 			switch (ord1) {
@@ -1923,6 +1927,8 @@ public class Tensor implements Serializable {
 				break;
 			case 3: //Aijk Bijkl
 				t = ijkCONTijkl(this, tn);
+				break;
+			default:
 				break;
 			} //End of switch
 		} //End of control over tensors order
@@ -2566,6 +2572,110 @@ public class Tensor implements Serializable {
 			}
 			
 			return tr;
+		}
+		
+		/**
+		 * Returns a sub-tensor of this generalized second-order or 
+		 * fourth-order tensor of the micro-polar continuum theory. 
+		 * 
+		 * The generalized strain or stress tensor (second-order) is 
+		 * represented by a 6x6 matrix; its sub-tensors, represented by 
+		 * 3x3 matrices are the strain (or stress) and 
+		 * the micro-curvature (or couple-stress) tensors.
+		 * 
+		 * The generalized constitutive operator, a fourth-order tensor 
+		 * with dimension 6, is represented by a 36x36 matrix. Its sub-tensors, 
+		 * fourth-order tensors with dimension 3, represented by 9x9 matrices 
+		 * are the constitutive operators A and C
+		 * @param n indicates the first or the second sub-tensor
+		 * @return the sub-tensor
+		 */
+		public Tensor getMicropolarSubTensor(int n) {
+			
+			/* 
+			 * Second-order tensor
+			 * 		|	t1	0	|
+			 * 	t = |			|
+			 * 		|	0	t2	|
+			 */
+			
+			Tensor t = null;
+			IMatrix mat;
+			if (this.order == 2) { //Second-order tensor
+				switch (n) {
+				case 1: //The first sub-tensor
+					t = new Tensor(2, 3);
+					mat = new IMatrix(3, 3);
+					this.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, mat);
+					t.setTensor(mat);
+					break;
+				case 2: //The second sub-tensor
+					t = new Tensor(2, 3);
+					mat = new IMatrix(3, 3);
+					this.getTensor().copySubMatrix(3, 3, 3, 3, 0, 0, mat);
+					t.setTensor(mat);
+					break;
+				default:
+					break;
+				}
+			} else if (this.order == 4) { //Fourth-order tensor
+				switch (n) {
+				case 1: //The first sub-tensor
+					t = new Tensor(4, 3);
+					mat = new IMatrix(9, 9);
+					for (int i = 0; i < 3; i++) {
+						for (int j = 0; j < 3; j++) {
+							this.getTensor().copySubMatrix(i * 6, j * 6, 3, 3, i * 3, j * 3, mat);
+						}
+					}
+					break;
+				case 2: //The second sub-tensor
+					t = new Tensor(4, 3);
+					mat = new IMatrix(9, 9);
+					for (int i = 0; i < 3; i++) {
+						for (int j = 0; j < 3; j++) {
+							this.getTensor().copySubMatrix(i * 6 + 21, j * 6 + 21, 3, 3, i * 3, j * 3, mat);
+						}
+					}
+				default:
+					break;
+				}
+			}
+			
+			return t;
+			
+		}
+		
+		/**
+		 * Set the sub-tensors of this generalized second-order 
+		 * tensor of the micro-polar theory. The generalized tensor is 
+		 * represented by a 6x6 matrix while its two sub-tensors by 
+		 * two 3x3 matrices. The first sub-tensor contains the stress or 
+		 * strain tensor, while the second one the couple-stress or 
+		 * micro-curvature tensor.
+		 * @param t the sub-tensor
+		 * @param n the sub-tensor position
+		 */
+		public void setMicropolarSubTensor(Tensor t, int n) {
+			
+			/*
+			 * 		|	t1	0	|
+			 * 	t = |			|
+			 * 		|	0	t2	|
+			 */
+			
+			IMatrix nMat = this.getTensor();
+			
+			switch (n) {
+			case 1:
+				t.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, nMat);
+				break;
+			case 2: 
+				t.getTensor().copySubMatrix(0, 0, 3, 3, 3, 3, nMat);
+				break;
+			default:
+				break;
+			}
 		}
 		
 		/**

@@ -327,6 +327,20 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * Analogous of the method <tt>getStrainTransformationMatrix(IMatrix eigenVectors)</tt> 
+	 * adapted to enhanced tensorial formulations. While the aforementioned method is 
+	 * used to get the transformation matrix of a whole generalized tensor, this 
+	 * method returns the trasformation matrix of one of its sub-tensors, from the 
+	 * global system to a local system, identified by a set of eigenvectors.
+	 * @param eigenVectors the eigenvectors matrix
+	 * @param n the sub-matrix index
+	 * @return the transformation matrix between global and local system
+	 */
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the rotation matrix for a frame in the space.

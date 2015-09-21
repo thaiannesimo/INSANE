@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -50,7 +49,7 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMicropolarDeVree() {
@@ -60,8 +59,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarDeVree.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.cont(strainTensor)); //ijklDOTkl
+		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR)));
+		Tensor m = new Tensor(elasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl
 		m.scale(-1.0);
 		return m;
 	}
@@ -80,17 +79,17 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		 */
 		
 		//The general strain tensor, second-order with dimension 6
-		Tensor strainTensor = (Tensor) cv.get(SLFICMMicropolarDeVree.STRAIN_TENSOR);
+		Tensor generalizedStrainTensor = (Tensor) cv.get(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR);
 		
 		double k = ((DeVreeMicropolarMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
 		double v = ((DeVreeMicropolarMaterial) mat).getMaterialValues(Material.POISSON);
 		
 		//The strain tensor and its deviatoric part
-		Tensor gamma = strainTensor.getSubTensor1();
+		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
 		Tensor gammaD = gamma.deviatoric();
 		
 		//The micro-curvature tensor and its deviatoric part
-		Tensor kappa = strainTensor.getSubTensor2();
+		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
 		Tensor kappaD = kappa.deviatoric();
 		
 		//The trace of the strain and micro-curvature tensors
@@ -156,10 +155,12 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 			 * with respect to the strain and micro-curvature and compose
 			 * the generalized derivative of the loading function.
 			 */
-			IMatrix nMat = new IMatrix(6, 6);
-			dfdgamma.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, nMat);
-			dfdkappa.getTensor().copySubMatrix(0, 0, 3, 3, 3, 3, nMat);
-			n.setTensor(nMat);
+			//IMatrix nMat = new IMatrix(6, 6);
+			n.setMicropolarSubTensor(dfdgamma, 1);
+			n.setMicropolarSubTensor(dfdkappa, 2);
+			//dfdgamma.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, nMat);
+			//dfdkappa.getTensor().copySubMatrix(0, 0, 3, 3, 3, 3, nMat);
+			//n.setTensor(nMat);
 
 		}
 	
@@ -175,22 +176,22 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 	}
 
 	/**
-	 * @param strainTensor strain
+	 * @param generalizedStrainTensor strain
 	 * @param am am
 	 * @param mat mat
 	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+	private double getEquivalentStrain(Tensor generalizedStrainTensor, AnalysisModel am, Material mat) {
 		
 		double k = ((DeVreeMicropolarMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
 		double v = ((DeVreeMicropolarMaterial) mat).getMaterialValues(Material.POISSON);
 		
 		//The strain tensor and its deviatoric part
-		Tensor gamma = strainTensor.getSubTensor1();
+		Tensor gamma = generalizedStrainTensor.getMicropolarSubTensor(1);
 		Tensor gammaD = gamma.deviatoric();
 
 		//The micro-curvature tensor and its deviatoric part
-		Tensor kappa = strainTensor.getSubTensor2();
+		Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
 		Tensor kappaD = kappa.deviatoric();
 
 		//The trace of the strain and micro-curvature tensors
@@ -224,12 +225,12 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor strainTensor = new Tensor(2, 6);
+		Tensor generalizedStrainTensor = new Tensor(2, 6);
 		//strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-		strainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
-		cv.put(SLFICMMicropolarDeVree.STRAIN_TENSOR, strainTensor);
+		generalizedStrainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
+		cv.put(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 
-		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
+		double eqvs = this.getEquivalentStrain(generalizedStrainTensor, am, mat);
 		cv.put(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN, eqvs);
 
 		// Computing the historical variable.
@@ -312,8 +313,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMMicropolarDeVree.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMicropolarDeVree.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMMicropolarDeVree.STRAIN_TENSOR, strp);
+		Tensor strp = new Tensor(2, 6);
+		previous.put(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMMicropolarDeVree.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((DeVreeMicropolarMaterial) mat).getDamageLaw().getKappa0();
@@ -322,8 +323,8 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFICMMicropolarDeVree.SDAMAGE, new Double(0.0));
 		cv.put(SLFICMMicropolarDeVree.TDAMAGE, new Double(0.0));
-		Tensor strcv = new Tensor(2);
-		cv.put(SLFICMMicropolarDeVree.STRAIN_TENSOR, strcv);
+		Tensor strcv = new Tensor(2, 6);
+		cv.put(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, strcv);
 
 		cv.put(SLFICMMicropolarDeVree.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMicropolarDeVree.KAPPA, k0);
@@ -338,7 +339,7 @@ public class SLFICMMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN, cv.get(SLFICMMicropolarDeVree.EQUIVALENT_STRAIN));
 		previous.put(SLFICMMicropolarDeVree.SDAMAGE, cv.get(SLFICMMicropolarDeVree.SDAMAGE));
 		previous.put(SLFICMMicropolarDeVree.TDAMAGE, cv.get(SLFICMMicropolarDeVree.TDAMAGE));
-		previous.put(SLFICMMicropolarDeVree.STRAIN_TENSOR, cv.get(SLFICMMicropolarDeVree.STRAIN_TENSOR));
+		previous.put(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, cv.get(SLFICMMicropolarDeVree.GENERALIZED_STRAIN_TENSOR));
 		previous.put(SLFICMMicropolarDeVree.LOADING_FUNCTION, cv.get(SLFICMMicropolarDeVree.LOADING_FUNCTION));
 		previous.put(SLFICMMicropolarDeVree.KAPPA, cv.get(SLFICMMicropolarDeVree.KAPPA));
 	}

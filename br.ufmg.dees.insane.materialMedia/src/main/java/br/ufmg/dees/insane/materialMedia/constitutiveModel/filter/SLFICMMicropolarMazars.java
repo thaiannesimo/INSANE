@@ -27,19 +27,18 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
 import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
+import br.ufmg.dees.insane.materialMedia.material.MazarsMicropolarDamage;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * A class representing an isotropic Mazars' constitutive model 
- * for the micro-polar continuum theory.
+ * A class representing the extention of the scalar Mazars' constitutive model 
+ * to the micro-polar continuum theory.
  * 
  * @author Lapo Gori
  * @since September 2015
@@ -48,17 +47,37 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * The eigenvalues of the strain tensor <b>gamma</b>, a second-order 
+	 * tensor with dimension 2.
+	 */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 	
+	/**
+	 * The eigenvectors of the strain tensor <b>gamma</b>, a second-order 
+	 * tensor with dimension 2.
+	 */
 	public static final String STRAIN_EIGENVECTORS = "STRAIN_EIGENVECTORS";
 
+	/**
+	 * The eigenvalues of the stress tensor <b>sigma</b>, a second-order 
+	 * tensor with dimension 2.
+	 */
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
 
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	/**
+	 * The generalized strain tensor <b>Gamma</b>, a second-order 
+	 * order tensor with dimension 6.
+	 */
+	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
 
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
+	/**
+	 * The generalized stress tensor <b>Sigma</b>, a second-order 
+	 * order tensor with dimension 6.
+	 */
+	public static final String GENERALIZED_STRESS_TENSOR = "GENERALIZED_STRESS_TENSOR";
 
 	public static final String ALPHA_T = "ALPHA_S_T";
 
@@ -75,30 +94,43 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
+		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR)));
+		Tensor m = new Tensor(generalizedElasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl replaced by cont
 		m.scale(-1.0);
 		return m;
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainEigenvalues = (Tensor) cv.get(SLFICMMicropolarMazars.STRAIN_EIGENVALUES);
-		Tensor  pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
+		
+		/*
+		 * The representation in the local principal system of 
+		 * the strain tensor gamma.
+		 */
+		Tensor gammaEigenvalues = (Tensor) cv.get(SLFICMMicropolarMazars.STRAIN_EIGENVALUES);
+		
+		/*
+		 * The representation in the local principal system of 
+		 * the strain tensor gamma, containing only the 
+		 * positive parts of the eigenvalues.
+		 */
+		Tensor  pEv = this.getPositiveStrainsEigenvalues(gammaEigenvalues);
 		IMatrix eigenVectors = (IMatrix) cv.get(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS);
-		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
-		Tensor n;
+		double eqvs = (Double) cv.get(SLFICMMicropolarMazars.EQUIVALENT_STRAIN);
+		Tensor n = new Tensor(2, 6);
 		if (eqvs != 0) {
 			double c = 1.0 / eqvs;
-			Tensor rot = new Tensor(2);
-			IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
+			Tensor rot = new Tensor(2, 3);
+			/* The transformation matrix of the strain vector gamma, from the 
+			 * global system to the local one
+			 */
+			IMatrix l = am.getStrainTransformationMatrix(eigenVectors, 1);
 			l.transpose();
-			IVector eg = l.mul(am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
+			IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
 			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(2, 2) + pEv.getValue(3, 3)));
-		} else {
-			n = new Tensor(2);
+			Tensor nA = rot.scale(c);
+			n.setMicropolarSubTensor(nA, 1);
 		}
 		return n;
 	}
@@ -112,15 +144,15 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	}
 
 	/**
-	 * @param strainTensor strain.
+	 * @param strainEigenvalues strain tensor gamma in the local principal system
 	 * @return eqv strain.
 	 */
-	protected double getEquivalentStrain(Tensor strainTensor) {
+	protected double getEquivalentStrain(Tensor strainEigenvalues) {
 		double es = 0.0;
-		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
-			double aux = strainTensor.getTensor().getElement(i, i);
+		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
+			double aux = strainEigenvalues.getTensor().getElement(i, i);
 			if (aux > 0) {
-				aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
+				aux = Math.pow(strainEigenvalues.getTensor().getElement(i, i), 2);
 			} else {
 				aux = 0.0;
 			}
@@ -131,7 +163,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	}
 
 	/**
-	 * @param strainEigenvalues strain.
+	 * @param strainEigenvalues strain tensor gamma in the local principal system
 	 * @return tensor.
 	 */
 	protected Tensor getPositiveStrainsEigenvalues(Tensor strainEigenvalues) {
@@ -148,12 +180,12 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	}
 
 	/**
-	 * @param stress stress.
+	 * @param stress the stress tensor in the local principal system
 	 * @param sign 1 or -1.
 	 * @return tensor
 	 */
 	protected Tensor getDecomposedStress(Tensor stress, int sign) {
-		Tensor decomposed = new Tensor(2);
+		Tensor decomposed = new Tensor(2, 3);
 		IMatrix aux = stress.getTensor();
 		for (int i = 0; i < aux.getNumRow(); i++) {
 			for (int j = 0; j < aux.getNumCol(); j++) {
@@ -202,18 +234,18 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	 * @param cv cv
 	 * @return alpha
 	 */	
-	protected double getAlphaTensioTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
-		double alphaT = 0.0;
+	protected double getAlphaTensionTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+		double alphaTT = 0.0;
 		IVector h = this.getActivationVector(tStrains, cStrains);
 		double eqvs = (Double) cv.get(SLFICMMicropolarMazars.EQUIVALENT_STRAIN);
 		if (eqvs != 0) {
 			for (int i = 0; i < 3; i++) {
-				alphaT += h.getElement(i) * (tStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i)));
+				alphaTT += h.getElement(i) * (tStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i)));
 			}
-			alphaT = (-2.0 / (eqvs * eqvs)) * alphaT;
+			alphaTT = (-2.0 / (eqvs * eqvs * eqvs)) * alphaTT;
 		}
 
-		return alphaT;
+		return alphaTT;
 	}
 
 	/**
@@ -241,23 +273,17 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	 * @return alpha
 	 */	
 	protected double getAlphaCompressionTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
-		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_EIGENVALUES));
-		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
-			if (strainEigenvalues.getTensor().getElement(i, i) < 0) {
-				strainEigenvalues.getTensor().setElement(i, i, 0);
-			}
-		}
-
-		double alphaTT = 0.0;
+	
+		double alphaCT = 0.0;
 		IVector h = this.getActivationVector(tStrains, cStrains);
 		double eqvs = (Double) cv.get(SLFICMMicropolarMazars.EQUIVALENT_STRAIN);
 		if (eqvs != 0) {
 			for (int i = 0; i < 3; i++) {
-				alphaTT += h.getElement(i) * (cStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i))) * (1.0 / (eqvs * eqvs));
+				alphaCT += h.getElement(i) * (cStrains.getElement(i, i) * (tStrains.getElement(i, i) + cStrains.getElement(i, i)));
 			}
 		}
-		alphaTT = -2.0 * alphaTT;
-		return alphaTT;
+		alphaCT = (-2.0 / (eqvs * eqvs * eqvs)) * alphaCT;
+		return alphaCT;
 	}
 	
 	/**
@@ -281,13 +307,16 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	/** {@inheritDoc} 
 	 * @throws Exception */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		Tensor strainTensor = new Tensor(2);
+		
+		//The generalized strain tensor
+		Tensor generalizedStrainTensor = new Tensor(2, 6);
 		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
-		strainTensor.setTensor(acv);
-		cv.put(SLFICMMicropolarMazars.STRAIN_TENSOR, strainTensor);
+		generalizedStrainTensor.setTensor(acv);
+		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 
-		Tensor strainEigenvalues = new Tensor(2);
-		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+		//Eigenvalues decomposition of the strain tensor gamma
+		Tensor strainEigenvalues = new Tensor(2, 3);
+		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(generalizedStrainTensor.getMicropolarSubTensor(1).getTensor());
 		IMatrix values = r3.getD();
 		strainEigenvalues.setTensor(values);
 		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, strainEigenvalues);
@@ -297,26 +326,30 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		eigenvectors.transpose();
 		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS, eigenvectors);
 		
+		//Equivalent strain
 		double eqvs = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(SLFICMMicropolarMazars.EQUIVALENT_STRAIN, eqvs);
 
+		//The generalized stress tensor
 		Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-		Tensor stress = elasticTensor.ijklDOTkl(strainTensor);
-		cv.put(SLFICMMicropolarMazars.STRESS_TENSOR, stress);
+		Tensor generalizedStressTensor = elasticTensor.cont(generalizedStrainTensor);
+		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR, generalizedStressTensor);
 
-		Tensor principalStress = new Tensor(2);
-		principalStress = elasticTensor.ijklDOTkl(strainEigenvalues);
+		//The stress tensor and its decomposition
+		Tensor principalStress = new Tensor(2, 3);
+		principalStress = elasticTensor.getMicropolarSubTensor(1).cont(strainEigenvalues);
 		cv.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, principalStress);
 
 		Tensor positiveStress = getDecomposedStress(principalStress, 1);
 		Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
 		Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
-		Tensor tStrains = compliance.ijklDOTkl(positiveStress);
-		Tensor cStrains = compliance.ijklDOTkl(negativeStress);
+		Tensor complianceA = compliance.getSubTensor1();
+		Tensor tStrains = complianceA.cont(positiveStress);
+		Tensor cStrains = complianceA.cont(negativeStress);
 		
 		double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
-		double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);
+		double dAlphaT = this.getAlphaTensionTangent(tStrains, cStrains, cv);
 		if (alphaT > 1.0) {
 			alphaT = 1.0;
 			dAlphaT = 0.0;
@@ -364,14 +397,14 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		double alphaTS = (Double) cv.get(SLFICMMicropolarMazars.ALPHA_T);
 		double alphaCS = (Double) cv.get(SLFICMMicropolarMazars.ALPHA_C);
 
-		double aT = mat.getMaterialValues(MazarsDamage.ALPHA_T);
-		double aC = mat.getMaterialValues(MazarsDamage.ALPHA_C);
-		double bT = mat.getMaterialValues(MazarsDamage.BETHA_T);
-		double bC = mat.getMaterialValues(MazarsDamage.BETHA_C);
-		double koT = mat.getMaterialValues(MazarsDamage.KAPPA_0);
+		double aT = mat.getMaterialValues(MazarsMicropolarDamage.ALPHA_T);
+		double aC = mat.getMaterialValues(MazarsMicropolarDamage.ALPHA_C);
+		double bT = mat.getMaterialValues(MazarsMicropolarDamage.BETHA_T);
+		double bC = mat.getMaterialValues(MazarsMicropolarDamage.BETHA_C);
+		double koT = mat.getMaterialValues(MazarsMicropolarDamage.KAPPA_0);
 		double koC = koT;
 
-		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
+		double k0 = ((MazarsMicropolarDamage) mat).getMaterialValues(MazarsMicropolarDamage.KAPPA_0);
 		double kcur = (Double) cv.get(SLFICMMicropolarMazars.KAPPA);
 		double kprev = (Double) previous.get(SLFICMMicropolarMazars.KAPPA);
 
@@ -385,10 +418,10 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			dST = ((MazarsDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
-			dSC = ((MazarsDamage) mat).getDamageS(curEQVStrain, aC, bC, koC);
-			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
-			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
+			dST = ((MazarsMicropolarDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
+			dSC = ((MazarsMicropolarDamage) mat).getDamageS(curEQVStrain, aC, bC, koC);
+			dTT = ((MazarsMicropolarDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
+			dTC = ((MazarsMicropolarDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
 			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP S�o Carlos)
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
@@ -400,10 +433,10 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = prevSDAMAGE;
 		} else {
-			dST = ((MazarsDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
-			dSC = ((MazarsDamage) mat).getDamageS(curEQVStrain, aC, bC, koC);
-			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
-			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
+			dST = ((MazarsMicropolarDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
+			dSC = ((MazarsMicropolarDamage) mat).getDamageS(curEQVStrain, aC, bC, koC);
+			dTT = ((MazarsMicropolarDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
+			dTC = ((MazarsMicropolarDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
 			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP S�o Carlos)
 		}
@@ -433,11 +466,11 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarMazars.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(SLFICMMicropolarMazars.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMicropolarMazars.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMMicropolarMazars.STRAIN_TENSOR, strp);
-		previous.put(SLFICMMicropolarMazars.STRESS_TENSOR, strp);
-		previous.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, strp);
-		previous.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, strp);
+		//Tensor strp = new Tensor(2);
+		previous.put(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
+		previous.put(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
+		previous.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, new Tensor(2, 3));
+		previous.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, new Tensor(2, 3));
 		previous.put(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
 		previous.put(SLFICMMicropolarMazars.ALPHA_T, 0.0);
@@ -446,17 +479,17 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarMazars.D_ALPHA_C, 0.0);
 
 		previous.put(SLFICMMicropolarMazars.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
+		double k0 = ((MazarsMicropolarDamage) mat).getMaterialValues(MazarsMicropolarDamage.KAPPA_0);
 		previous.put(SLFICMMicropolarMazars.KAPPA, k0);
 
 		cv.put(SLFICMMicropolarMazars.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFICMMicropolarMazars.SDAMAGE, new Double(0.0));
 		cv.put(SLFICMMicropolarMazars.TDAMAGE, new Double(0.0));
-		Tensor strcv = new Tensor(2);
-		cv.put(SLFICMMicropolarMazars.STRAIN_TENSOR, strcv);
-		cv.put(SLFICMMicropolarMazars.STRESS_TENSOR, strcv);
-		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, strcv);
-		cv.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, strcv);
+		//Tensor strcv = new Tensor(2);
+		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
+		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
+		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, new Tensor(2, 3));
+		cv.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, new Tensor(2, 3));
 		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
 		cv.put(SLFICMMicropolarMazars.ALPHA_T, 0.0);
@@ -480,8 +513,8 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarMazars.STRAIN_EIGENVALUES, cv.get(SLFICMMicropolarMazars.STRAIN_EIGENVALUES));
 		previous.put(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS, cv.get(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS));
 		previous.put(SLFICMMicropolarMazars.STRESS_EIGENVALUES, cv.get(SLFICMMicropolarMazars.STRESS_EIGENVALUES));
-		previous.put(SLFICMMicropolarMazars.STRAIN_TENSOR, cv.get(SLFICMMicropolarMazars.STRAIN_TENSOR));
-		previous.put(SLFICMMicropolarMazars.STRESS_TENSOR, cv.get(SLFICMMicropolarMazars.STRESS_TENSOR));
+		previous.put(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR, cv.get(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR));
+		previous.put(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR, cv.get(SLFICMMicropolarMazars.GENERALIZED_STRESS_TENSOR));
 		previous.put(SLFICMMicropolarMazars.LOADING_FUNCTION, cv.get(SLFICMMicropolarMazars.LOADING_FUNCTION));
 		previous.put(SLFICMMicropolarMazars.KAPPA, cv.get(SLFICMMicropolarMazars.KAPPA));
 	}

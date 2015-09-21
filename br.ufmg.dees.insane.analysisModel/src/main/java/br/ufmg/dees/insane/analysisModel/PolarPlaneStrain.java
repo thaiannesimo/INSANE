@@ -225,6 +225,7 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		/** {@inheritDoc} */
 		@Override
 		public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
+			
 			Tensor s = new Tensor(4, 6);
 			
 			double v = e.getElement(0, 1);
@@ -308,6 +309,34 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		/** {@inheritDoc} */
 		@Override
 		public Tensor getComplianceTensor(IMatrix e) {
+			
+			/*
+			 * Returns the compliance tensor, e.i. the tensor that 
+			 * performs the operation
+			 * 
+			 * | exx exy  0  0 0   0   |	 | sxx sxy 0  0 0   0   |
+			 * | eyx eyy  0  0 0   0   |     | syx syy 0  0 0   0   |
+			 * |  0   0   0  0 0   0   | = C |  0   0 szz 0 0   0   |
+			 * |  0   0   0  0 0 kxz*Lf|     |  0   0  0  0 0 mxz/Lf|
+			 * |  0   0   0  0 0 kyz*Lf|     |  0   0  0  0 0 myz/Lf|
+			 * |  0   0   0  0 0   0   |     |  0   0  0  0 0   0   |
+			 * 
+			 * The only non-zero components of this tensor are
+			 * C1111 = 1/E
+			 * C1122 = -v/E
+			 * C2211 = -v/E
+			 * C2222 = 1/E
+			 * C1212 = (G + a)/(4Ga)
+			 * C1221 = - (G - a)/(4Ga)
+			 * C2112 = - (G - a)/(4Ga)
+			 * C2121 = (G + a)/(4Ga)
+			 * C4646 = 1/(2G)
+			 * C5656 = 1/(2G)
+			 * 
+			 * C3311 = -v/E ???
+			 * C3322 = -v/E ???
+			 */
+			
 			Tensor c = new Tensor(4, 6);
 			
 			double v = e.getElement(0, 1);

@@ -54,7 +54,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	/**
 	 * The generalized strain tensor of the micro-polar continuum.
 	 */
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	public static final String GENERALIZED_STRAIN_TENSOR = "GENERALIZED_STRAIN_TENSOR";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMicropolarMazarsLemaitre() {
@@ -64,19 +64,19 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR)));
-		Tensor m = new Tensor(elasticTensor.cont(strainTensor)); //ijklDOTkl
+		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR)));
+		Tensor m = new Tensor(elasticTensor.cont(generalizedStrainTensor)); //ijklDOTkl
 		m.scale(-1.0);
 		return m;
 	}
 	
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainTensor = new Tensor((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR));
+		Tensor generalizedStrainTensor = new Tensor((Tensor) cv.get(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR));
 		double eqvs = (Double) cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
-			n = new Tensor(strainTensor.scale(1.0 / eqvs));
+			n = new Tensor(generalizedStrainTensor.scale(1.0 / eqvs));
 		} else {
 			n = new Tensor(2, 6);
 		}
@@ -93,10 +93,10 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	
 	/**
 	 * Evaluates and returns the equivalent strain.
-	 * @param strainTensor the generalized strain tensor
+	 * @param generalizedStrainTensor the generalized strain tensor
 	 * @return eqv the equivalent strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor) {
+	private double getEquivalentStrain(Tensor generalizedStrainTensor) {
 		
 		/*
 		 * For the Mazars-Lemaitre model extended to the micro-polar 
@@ -106,7 +106,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		 * 
 		 */
 		
-		Tensor eqvs = new Tensor(strainTensor.cont(strainTensor));
+		Tensor eqvs = new Tensor(generalizedStrainTensor.cont(generalizedStrainTensor));
 		double value = Math.sqrt(eqvs.getTensor().getElement(0, 0));
 		return value;
 	}
@@ -115,11 +115,11 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		
 		//The generalized strain tensor of the micro-polar continuum
-		Tensor strainTensor = new Tensor(2, 6);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		Tensor generalizedStrainTensor = new Tensor(2, 6);
+		generalizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
-		double eqvs = this.getEquivalentStrain(strainTensor);
-		cv.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strainTensor);
+		double eqvs = this.getEquivalentStrain(generalizedStrainTensor);
+		cv.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 		cv.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 
 		// Computing the historical variable.
@@ -200,7 +200,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		previous.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
 		previous.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
 		Tensor strp = new Tensor(2, 6);
-		previous.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strp);
+		previous.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((MazarsLemaitreMicropolarMaterial) mat).getDamageLaw().getKappa0();
@@ -210,7 +210,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		cv.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
 		cv.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
 		Tensor strcv = new Tensor(2, 6);
-		cv.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, strcv);
+		cv.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, strcv);
 
 		cv.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMicropolarMazarsLemaitre.KAPPA, k0);
@@ -225,7 +225,7 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		previous.put(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, cv.get(SLFICMMicropolarMazarsLemaitre.EQUIVALENT_STRAIN));
 		previous.put(SLFICMMicropolarMazarsLemaitre.SDAMAGE, cv.get(SLFICMMicropolarMazarsLemaitre.SDAMAGE));
 		previous.put(SLFICMMicropolarMazarsLemaitre.TDAMAGE, cv.get(SLFICMMicropolarMazarsLemaitre.TDAMAGE));
-		previous.put(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR, cv.get(SLFICMMicropolarMazarsLemaitre.STRAIN_TENSOR));
+		previous.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, cv.get(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR));
 		previous.put(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION, cv.get(SLFICMMicropolarMazarsLemaitre.LOADING_FUNCTION));
 		previous.put(SLFICMMicropolarMazarsLemaitre.KAPPA, cv.get(SLFICMMicropolarMazarsLemaitre.KAPPA));
 	}

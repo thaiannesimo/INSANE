@@ -318,7 +318,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * |  0   0   0  0 0 kyz*Lf|     |  0   0  0 0 0 myz/Lf|
 		 * |  0   0   0  0 0   0   |     |  0   0  0 0 0   0   |
 		 * 
-		 * The only non-zero components if this tensor are
+		 * The only non-zero components of this tensor are
 		 * C1111 = 1/E
 		 * C1122 = -v/E
 		 * C2211 = -v/E
@@ -329,6 +329,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * C2121 = (G + a)/(4Ga)
 		 * C4646 = 1/(2G)
 		 * C5656 = 1/(2G)
+		 * 
+		 * C3311 = -v/E ???
+		 * C3322 = -v/E ???
 		 */
 		
 		Tensor c = new Tensor(4, 6);
@@ -350,6 +353,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		c.setValue(2, 1, 2, 1, (g + a) / (4.0 * g * a));
 		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g));
 		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g));
+		
+		c.setValue(3, 3, 1, 1, -k * v); //???
+		c.setValue(3, 3, 2, 2, -k * v); //???
 		
 		return c;
 	}
@@ -561,9 +567,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
 		/*
 		 * Returns the strain transformation matrix [Te], an orthogonal matrix
-		 * allowing the transformation of the generalized strain vector G from a global 
+		 * allowing the transformation of the generalized strain vector Gamma from a global 
 		 * system (x,y) to a local system (1,2), coincident with the 
-		 * principal system of the strain tensor g (without micro-curvatures)
+		 * principal system of the strain tensor gamma (without micro-curvatures)
 		 * 	
 		 * 	{GL} = [Te] {GG} = {g11	g12	g21	g22	k13	k23}^T = [Te] {gxx	gxy	gyx	gyy	kxz	xyz}^T
 		 * 
@@ -633,7 +639,64 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		return te;
 	}
 	
-	
+	/**
+	 * Returns the transformation matrices of the strain vector and of the 
+	 * micro-curvature vector of the micro-polar plane-stress theory, from 
+	 * the global system to the local system, where the local system is 
+	 * the principal system of the strain tensor gamma.
+	 * @param eigenVectors the eigenvectors of the strain tensor gamma
+	 * @param n the index of the first or the second transformation matrix
+	 * @return the first or the second tranformation matrix
+	 */
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors, int n) {
+		
+		IMatrix te = null;
+		switch (n) {
+		case 1:
+			te = new IMatrix(4, 4);
+			
+			//First Row
+			te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+			te.setElement(0, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+			te.setElement(0, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 0));
+			te.setElement(0, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+			
+			//Second Row
+			te.setElement(1, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(1, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(1, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(1, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+			
+			//Third Row
+			te.setElement(2, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(2, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(2, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+			
+			//Fourth Row
+			te.setElement(3, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+			te.setElement(3, 1, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+			te.setElement(3, 2, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 0));
+			te.setElement(3, 3, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+			break;
+		case 2:
+			te = new IMatrix(2, 2);
+			
+			//First Row
+			te.setElement(0, 0, eigenVectors.getElement(0, 0));
+			te.setElement(0, 1, eigenVectors.getElement(0, 1));
+			
+			//Second Row
+			te.setElement(1, 0, eigenVectors.getElement(1, 0));
+			te.setElement(1, 1, eigenVectors.getElement(1, 1));
+			break;
+		default:
+			break;
+			
+		}
+		
+		return te;
+	}
 	
 	//------------------------------------------------------------------------
 }
