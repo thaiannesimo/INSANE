@@ -84,6 +84,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 		//	System.out.println(" !!!!!!!!!!!!!!!!!!!!!! area: " + area);
 		double comprimento = Math.pow(Math.pow((coordI[0] - coordJ[0]), 2) + Math.pow((coordI[1] - coordJ[1]), 2), 0.5);
 		return 2 * Math.abs(area) / comprimento;
+		//return 2 * area / comprimento;
 
 	}
 
@@ -473,7 +474,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 							
 						//	System.out.println(" *** R function ***");
 
-							//Não sei se entra aqui só se for concavo... 
+							//Nï¿½o sei se entra aqui sï¿½ se for concavo... 
 							//System.out.println(" *** CONCAVO???? ***");
 						} else {
 							epsM = eps;
@@ -1102,21 +1103,28 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
 		ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
 		ArrayList<MfreeNode> cloud = new ArrayList<MfreeNode>();
-
+		MfreeNode c = new MfreeNode();
+		
 		for (int i = 0; i < this.nodesList.size(); i++) {
 
 			IPoint3d n = this.nodesList.get(i).getPoint();
 
 			if (n.getX() == center.getX() && n.getY() == center.getY()) {
 				cloud = (ArrayList<MfreeNode>) this.nodesList.get(i).getNodeValues().get(Node.CLOUD);
+				c=this.nodesList.get(i);
 			}
 		}
-
+		
+		if (cloud.size() <= 7) {
+			//nuvem externa
+			vertices.add(c.getPoint());
+		}
+		
 		for (int i = 0; i < cloud.size(); i++) {
 			vertices.add(cloud.get(i).getPoint());
 		}
 
-		if (x.isPointInPolygon(vertices)) {
+		if (x.isPointInPolygon2(vertices)) {
 
 			isInside = true;
 
@@ -1136,15 +1144,17 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 			}
 
 		}
-		
-		
+			
 
-		/*	System.out.println(" ***************************** x X " + x.getX());
-		System.out.println(" ***************************** x Y " + x.getY());
-		System.out.println(" ***************************** center X " + center.getX());
-		System.out.println(" ***************************** center Y " + center.getY());
-		System.out.println(" ***************************** isInPoly " + x.isPointInPolygon(vertices));
-		System.out.println(" ***************************** isInside " + isInside);*/
+	//	System.out.println(" ***************************** x X " + x.getX());
+	//	System.out.println(" ***************************** x Y " + x.getY());
+	//	System.out.println(" ***************************** center X " + center.getX());
+	//	System.out.println(" ***************************** center Y " + center.getY());
+	//	System.out.println(" ***************************** isInPoly " + x.isPointInPolygon(vertices));
+	//	System.out.println(" ***************************** isInside " + isInside);
+	//	for (int i = 0; i < cloud.size(); i++) {
+	//		System.out.println(" ****** vertice " + (cloud.get(i).getLabel()));
+	//	} 		
 
 		return isInside;
 	}
