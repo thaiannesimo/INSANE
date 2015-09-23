@@ -263,7 +263,7 @@ public class Insane {
 		}
 		System.setProperty("sun.java2d.noddraw", "true");
 		System.setProperty("sun.java2d.ddforcevram", "false");
-		System.setProperty("jogamp.gluegen.UseTempJarCache", "false");		
+		//System.setProperty("jogamp.gluegen.UseTempJarCache", "false");		
 		new Insane(currentLocale);
 	}
 
@@ -316,6 +316,8 @@ public class Insane {
 		System.out.println();
 		System.out.println("OS / Platform Information.");
 		System.out.println("OS appears to be: " + System.getProperty("os.name") + " Version " + System.getProperty("os.version") + " on " + System.getProperty("os.arch") + " architechture");
+		String os = System.getProperty("os.name");
+		String arq = System.getProperty("os.arch");
 		System.out.println("Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
 		System.out.println();
 		System.out.println("User Information.");
@@ -351,15 +353,24 @@ public class Insane {
 			field.set(clazz, null);
 			try {
 				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
-
 				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
 				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre8");
 
-				// System.out.println (System.getProperty ("java.library.path"));
+				System.out.println (System.getProperty ("java.library.path"));
 				System.out.println(System.getProperty("java.class.path"));
 				System.out.println(System.getProperty("java.home"));
+
+				if (os.contains("windows") || os.contains("Windows")) {
+					if (arq.contains("64")) {
+						System.loadLibrary("jogl_desktop");// para windows 64 bits
+					}
+				}
+				if (os.contains("linux") || os.contains("Linux")) {
+					if (arq.contains("64")) {
+						System.loadLibrary("libjogl_desktop");// para linux 64 bits
+					}
+				}
 				
-				System.loadLibrary("jogl_desktop");//para windows 64 bits
 			} finally {
 				field.set(clazz, original);
 				field.setAccessible(accessible);
