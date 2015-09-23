@@ -127,8 +127,8 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			 */
 			IMatrix l = am.getStrainTransformationMatrix(eigenVectors, 1);
 			l.transpose();
-			IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
-			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
+			IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor(), 1));
+			rot.setTensor(am.getActiveInternalVariablesTensor(eg, 1));
 			Tensor nA = rot.scale(c);
 			n.setMicropolarSubTensor(nA, 1);
 		}
@@ -229,7 +229,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	}
 	
 	/**
-	 * @param tStrains tesnion strains
+	 * @param tStrains tension strains
 	 * @param cStrains compression strains
 	 * @param cv cv
 	 * @return alpha
@@ -311,6 +311,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		//The generalized strain tensor
 		Tensor generalizedStrainTensor = new Tensor(2, 6);
 		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
+		//IMatrix acv = am.getActiveInternalVariablesTensor(e);
 		generalizedStrainTensor.setTensor(acv);
 		cv.put(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);
 
@@ -344,7 +345,7 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		Tensor negativeStress = getDecomposedStress(principalStress, -1);
 
 		Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
-		Tensor complianceA = compliance.getSubTensor1();
+		Tensor complianceA = compliance.getMicropolarSubTensor(1);
 		Tensor tStrains = complianceA.cont(positiveStress);
 		Tensor cStrains = complianceA.cont(negativeStress);
 		
@@ -518,40 +519,5 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		previous.put(SLFICMMicropolarMazars.LOADING_FUNCTION, cv.get(SLFICMMicropolarMazars.LOADING_FUNCTION));
 		previous.put(SLFICMMicropolarMazars.KAPPA, cv.get(SLFICMMicropolarMazars.KAPPA));
 	}
-
-//	/**
-//	 * @param e vector.
-//	 * @param am am
-//	 * @param mat mat
-//	 * @param cv cv
-//	 * @param previous pr
-//	 * @return vector
-//	 */
-//	@SuppressWarnings("unchecked")
-//	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-//		ArrayList<Object> values = new ArrayList<Object>();
-//		ArrayList<Object> weights = new ArrayList<Object>();
-//		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-//		for (int i = 0; i < degenerations.size(); i++) {
-//			Degeneration dg = degenerations.get(i);
-//			points.add(i, dg.getRepresentation().getCartesianCoords());
-//			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.STRAINS_FOR_NON_LOCAL_VARIABLE));
-//			values.add(i, nlv);
-//			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-//			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-//			weights.add(i, w * j);
-//		}
-//		SpatialAverage nlocal = new SpatialAverage();
-//		nlocal.setPoints(points);
-//		nlocal.setValues(values);
-//		nlocal.setWeight(weights);
-//		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-//		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
-//		nlocal.setDistributionFunction(alpha);
-//		IVector enl = nlocal.getSpatialAverageVector();
-//
-//		return enl;
-//	}
 
 }

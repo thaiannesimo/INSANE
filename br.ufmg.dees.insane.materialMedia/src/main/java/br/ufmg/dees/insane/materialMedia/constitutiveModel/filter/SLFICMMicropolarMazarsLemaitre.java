@@ -116,7 +116,9 @@ public class SLFICMMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 		
 		//The generalized strain tensor of the micro-polar continuum
 		Tensor generalizedStrainTensor = new Tensor(2, 6);
-		generalizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		
+		generalizedStrainTensor.setTensor(am.getActiveInternalVariablesTensor(e)); 
+		//generalizedStrainTensor.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
 
 		double eqvs = this.getEquivalentStrain(generalizedStrainTensor);
 		cv.put(SLFICMMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, generalizedStrainTensor);

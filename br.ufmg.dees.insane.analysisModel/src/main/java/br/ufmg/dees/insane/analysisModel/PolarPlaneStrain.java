@@ -226,25 +226,54 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		@Override
 		public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) { 
 			
+			/*
+			 * Returns the fourth-order tensor with dimension 6 that performs
+			 * the operation
+			 * 
+			 * | sxx sxy 0  0 0   0   |	    | exx exy  0  0 0   0   |
+			 * | syx syy 0  0 0   0   |     | eyx eyy  0  0 0   0   | 
+			 * |  0   0 szz 0 0   0   | = E |  0   0  ezz 0 0   0   |
+			 * |  0   0  0  0 0 mxz/Lf|     |  0   0   0  0 0 kxz*Lf|
+			 * |  0   0  0  0 0 myz/Lf|     |  0   0   0  0 0 kyz*Lf|
+			 * |  0   0  0  0 0   0   |     |  0   0   0  0 0   0   |
+			 * 
+			 * The only non-zero components of this tensor are:
+			 * E1111 = E * (1 - v) / ((1 - 2*v) * (1 + v))
+			 * E1122 = E * v / ((1 - 2*v) * (1 + v))
+			 * E2211 = E * v / ((1 - 2*v) * (1 + v))
+			 * E2222 = E * (1 - v) / ((1 - 2*v) * (1 + v))
+			 * E1212 = G + a
+			 * E1221 = G - a
+			 * E2112 = G - a
+			 * E2121 = G + a
+			 * E4646 = 2G
+			 * E5656 = 2G
+			 * 
+			 * E3311 = E * v / ((1 - 2*v) * (1 + v)) ???
+			 * E3322 = E * v / ((1 - 2*v) * (1 + v)) ???
+			 */
+			
 			Tensor s = new Tensor(4, 6);
 			
+			double el = e.getElement(0, 0);
 			double v = e.getElement(0, 1);
 			double g = e.getElement(3, 3);
 			double a = e.getElement(3, 1);
 			
-			double k = 2.0 * g / (1.0 - 2.0 * v);
+			double k = el / ((1.0 - 2.0 * v) * (1.0 + v));
+			//double k = 2.0 * g / (1.0 - 2.0 * v);
 			
 			s.setValue(1, 1, 1, 1, k * (1 - v));
 			s.setValue(1, 1, 2, 2, k * v);
-			s.setValue(1, 1, 3, 3, k * v);
+			//s.setValue(1, 1, 3, 3, k * v);
 			
 			s.setValue(2, 2, 1, 1, k * v);
 			s.setValue(2, 2, 2, 2, k * (1 - v));
-			s.setValue(2, 2, 3, 3, k * v);
+			//s.setValue(2, 2, 3, 3, k * v);
 			
-			s.setValue(3, 3, 1, 1, k * v);
-			s.setValue(3, 3, 2, 2, k * v);
-			s.setValue(3, 3, 3, 3, k * (1 - v));
+			s.setValue(3, 3, 1, 1, k * v); //???
+			s.setValue(3, 3, 2, 2, k * v); //???
+			//s.setValue(3, 3, 3, 3, k * (1 - v));
 			
 			s.setValue(1, 2, 1, 2, g + a);
 			s.setValue(1, 2, 2, 1, g - a);
@@ -324,17 +353,21 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			 * The only non-zero components of this tensor are
 			 * C1111 = 1/E
 			 * C1122 = -v/E
+			 * C1133 = -v/E
+			 * 
 			 * C2211 = -v/E
 			 * C2222 = 1/E
+			 * C2233 = -v/E
+			 * 
 			 * C1212 = (G + a)/(4Ga)
 			 * C1221 = - (G - a)/(4Ga)
+			 * 
 			 * C2112 = - (G - a)/(4Ga)
 			 * C2121 = (G + a)/(4Ga)
+			 * 
 			 * C4646 = 1/(2G)
 			 * C5656 = 1/(2G)
 			 * 
-			 * C3311 = -v/E ???
-			 * C3322 = -v/E ???
 			 */
 			
 			Tensor c = new Tensor(4, 6);
@@ -347,11 +380,11 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			
 			c.setValue(1, 1, 1, 1, k);
 			c.setValue(1, 1, 2, 2, -k * v);
-			c.setValue(1, 1, 3, 3, -k * v);
+			c.setValue(1, 1, 3, 3, -k * v); //szz
 			
 			c.setValue(2, 2, 1, 1, -k * v);
 			c.setValue(2, 2, 2, 2, k);
-			c.setValue(2, 2, 3, 3, -k * v);
+			c.setValue(2, 2, 3, 3, -k * v); //szz
 			
 			c.setValue(3, 3, 1, 1, -k * v);
 			c.setValue(3, 3, 2, 2, -k * v);
@@ -372,6 +405,20 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		/** {@inheritDoc} */
 		@Override
 		public IMatrix getActiveInternalVariablesTensor(IVector a) {
+			
+			/*
+			 * Returns the 6 x 6 matrix
+			 * 
+			 * | exx exy  0  0 0   0   |
+			 * | eyx eyy  0  0 0   0   |   
+			 * |  0   0  ezz 0 0   0   | 
+			 * |  0   0   0  0 0 kxz*Lf|    
+			 * |  0   0   0  0 0 kyz*Lf|     
+			 * |  0   0   0  0 0   0   | 
+			 * 
+			 * taking he values from the vector [exx exy eyx eyy ezz kxz*Lf kyz*Lf]
+			 */
+			
 			IMatrix tn = new IMatrix(6, 6);
 			
 			tn.setElement(0, 0, a.getElement(0)); //exx
@@ -384,6 +431,58 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			tn.setElement(4, 5, a.getElement(6)); //kyz Lf
 			
 			return tn;
+		}
+		
+		/** {@inheritDoc} */
+		@Override
+		public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
+			
+			/*
+			 * For n = 1, expands the vector [exx exy eyx eyy ezz] 
+			 * to the 3x3 matrix
+			 * 
+			 * | exx exy  0   |
+			 * | eyx eyy  0   |   
+			 * |  0   0  ezz  |  
+			 * 
+			 * representing the strain tensor gamma.
+			 * 
+			 * For n = 2, expands the vector [kxz*Lf kyz*Lf]
+			 * to the 3x3 matrix
+			 * 
+			 * |  0 0 kxz*Lf|    
+			 * |  0 0 kyz*Lf|     
+			 * |  0 0   0   | 
+			 * 
+			 * representing the micro-curvature tensor kappa.
+			 */
+			
+			IMatrix tn = new IMatrix(3, 3);
+			
+			if (n == 1) {
+				
+				tn.setElement(0, 0, a.getElement(0)); //exx
+				tn.setElement(0, 1, a.getElement(1)); //exy
+				tn.setElement(1, 0, a.getElement(2)); //eyx
+				tn.setElement(1, 1, a.getElement(3)); //eyy
+				tn.setElement(2, 2, a.getElement(4)); //ezz
+				
+			} else if (n == 2) {
+				
+				tn.setElement(0, 2, a.getElement(0)); //kxz Lf
+				tn.setElement(1, 2, a.getElement(1)); //kyz Lf
+			}
+			
+			return tn;
+		}
+
+		/* (non-Javadoc)
+		 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
+		 */
+		@Override
+		public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+			
+			return getActiveInternalVariablesTensor(a);
 		}
 
 		/** {@inheritDoc} */
@@ -411,61 +510,62 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			 * to a 7 x 7 matrix
 			 */
 			IMatrix s = new IMatrix(7, 7);
+			
 			//gamma11
 			s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
-			s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
-			s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
+//			s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
+//			s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
 			s.setElement(0, 3, tn.getValue(1, 1, 2, 2));
 			s.setElement(0, 4, tn.getValue(1, 1, 3, 3));
-			s.setElement(0, 5, tn.getValue(1, 1, 4, 6));
-			s.setElement(0, 6, tn.getValue(1, 1, 5, 6));
+//			s.setElement(0, 5, tn.getValue(1, 1, 4, 6));
+//			s.setElement(0, 6, tn.getValue(1, 1, 5, 6));
 			//gamma12
-			s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
+//			s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
 			s.setElement(1, 1, tn.getValue(1, 2, 1, 2));
 			s.setElement(1, 2, tn.getValue(1, 2, 2, 1));
-			s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
-			s.setElement(1, 4, tn.getValue(1, 2, 3, 3));
-			s.setElement(1, 5, tn.getValue(1, 2, 4, 6));
-			s.setElement(1, 6, tn.getValue(1, 2, 5, 6));
+//			s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
+//			s.setElement(1, 4, tn.getValue(1, 2, 3, 3));
+//			s.setElement(1, 5, tn.getValue(1, 2, 4, 6));
+//			s.setElement(1, 6, tn.getValue(1, 2, 5, 6));
 			//gamma21
-			s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
+//			s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
 			s.setElement(2, 1, tn.getValue(2, 1, 1, 2));
 			s.setElement(2, 2, tn.getValue(2, 1, 2, 1));
-			s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
-			s.setElement(2, 4, tn.getValue(2, 1, 3, 3));
-			s.setElement(2, 5, tn.getValue(2, 1, 4, 6));
-			s.setElement(2, 6, tn.getValue(2, 1, 5, 6));
+//			s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
+//			s.setElement(2, 4, tn.getValue(2, 1, 3, 3));
+//			s.setElement(2, 5, tn.getValue(2, 1, 4, 6));
+//			s.setElement(2, 6, tn.getValue(2, 1, 5, 6));
 			//gamma22
 			s.setElement(3, 0, tn.getValue(2, 2, 1, 1));
-			s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
-			s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
+//			s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
+//			s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
 			s.setElement(3, 3, tn.getValue(2, 2, 2, 2));
 			s.setElement(3, 4, tn.getValue(2, 2, 3, 3));
-			s.setElement(3, 5, tn.getValue(2, 2, 4, 6));
-			s.setElement(3, 6, tn.getValue(2, 2, 5, 6));
+//			s.setElement(3, 5, tn.getValue(2, 2, 4, 6));
+//			s.setElement(3, 6, tn.getValue(2, 2, 5, 6));
 			//gamma33
 			s.setElement(4, 0, tn.getValue(3, 3, 1, 1));
 			s.setElement(4, 1, tn.getValue(3, 3, 1, 2));
-			s.setElement(4, 2, tn.getValue(3, 3, 2, 1));
-			s.setElement(4, 3, tn.getValue(3, 3, 2, 2));
+//			s.setElement(4, 2, tn.getValue(3, 3, 2, 1));
+//			s.setElement(4, 3, tn.getValue(3, 3, 2, 2));
 			s.setElement(4, 4, tn.getValue(3, 3, 3, 3));
-			s.setElement(4, 5, tn.getValue(3, 3, 4, 6));
-			s.setElement(4, 6, tn.getValue(3, 3, 5, 6));
+//			s.setElement(4, 5, tn.getValue(3, 3, 4, 6));
+//			s.setElement(4, 6, tn.getValue(3, 3, 5, 6));
 			//kappa13
-			s.setElement(5, 0, tn.getValue(4, 6, 1, 1));
-			s.setElement(5, 1, tn.getValue(4, 6, 1, 2));
-			s.setElement(5, 2, tn.getValue(4, 6, 2, 1));
-			s.setElement(5, 3, tn.getValue(4, 6, 2, 2));
-			s.setElement(5, 4, tn.getValue(4, 6, 3, 3));
+//			s.setElement(5, 0, tn.getValue(4, 6, 1, 1));
+//			s.setElement(5, 1, tn.getValue(4, 6, 1, 2));
+//			s.setElement(5, 2, tn.getValue(4, 6, 2, 1));
+//			s.setElement(5, 3, tn.getValue(4, 6, 2, 2));
+//			s.setElement(5, 4, tn.getValue(4, 6, 3, 3));
 			s.setElement(5, 5, tn.getValue(4, 6, 4, 6));
-			s.setElement(5, 6, tn.getValue(4, 6, 5, 6));
+//			s.setElement(5, 6, tn.getValue(4, 6, 5, 6));
 			//kappa23
-			s.setElement(6, 0, tn.getValue(5, 6, 1, 1));
-			s.setElement(6, 1, tn.getValue(5, 6, 1, 2));
-			s.setElement(6, 2, tn.getValue(5, 6, 2, 1));
-			s.setElement(6, 3, tn.getValue(5, 6, 2, 2));
-			s.setElement(6, 4, tn.getValue(5, 6, 3, 3));
-			s.setElement(6, 5, tn.getValue(5, 6, 4, 6));
+//			s.setElement(6, 0, tn.getValue(5, 6, 1, 1));
+//			s.setElement(6, 1, tn.getValue(5, 6, 1, 2));
+//			s.setElement(6, 2, tn.getValue(5, 6, 2, 1));
+//			s.setElement(6, 3, tn.getValue(5, 6, 2, 2));
+//			s.setElement(6, 4, tn.getValue(5, 6, 3, 3));
+//			s.setElement(6, 5, tn.getValue(5, 6, 4, 6));
 			s.setElement(6, 6, tn.getValue(5, 6, 5, 6));
 			
 			return s;
@@ -474,6 +574,20 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		/** {@inheritDoc} */
 		@Override
 		public IVector getActiveInternalVariablesVector(IMatrix a) {
+			
+			/*
+			 * Returns the vector [exx exy eyx eyy ezz kxz*Lf kyz*Lf] 
+			 * taking the values from the 6 x 6 matrix
+			 * 
+			 * | exx exy  0  0 0   0   |
+			 * | eyx eyy  0  0 0   0   |   
+			 * |  0   0 ezz  0 0   0   | 
+			 * |  0   0   0  0 0 kxz*Lf|    
+			 * |  0   0   0  0 0 kyz*Lf|     
+			 * |  0   0   0  0 0   0   | 
+			 * 
+			 */
+			
 			IVector vec = new IVector(7);
 			
 			vec.setElement(0, a.getElement(0, 0)); //exx
@@ -485,6 +599,52 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			vec.setElement(5, a.getElement(3, 5)); //kxz Lf
 			vec.setElement(6, a.getElement(4, 5)); //kyz Lf
 
+			return vec;
+		}
+		
+		/** {@inheritDoc} */
+		@Override
+		public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
+			
+			/*
+			 * For n = 1, returns the vector [exx exy eyx eyy ezz] 
+			 * associated to the 3x3 matrix
+			 * 
+			 * | exx exy  0   |
+			 * | eyx eyy  0   |   
+			 * |  0   0  ezz  |  
+			 * 
+			 * representing the strain tensor gamma.
+			 * 
+			 * For n = 2, returns the vector [kxz*Lf kyz*Lf]
+			 * associated to the 3x3 matrix
+			 * 
+			 * |  0 0 kxz*Lf|    
+			 * |  0 0 kyz*Lf|     
+			 * |  0 0   0   | 
+			 * 
+			 * representing the micro-curvature tensor kappa.
+			 */
+			
+			IVector vec = null;
+			
+			if (n == 1) {
+				
+				vec = new IVector(5);
+				
+				vec.setElement(0, a.getElement(0, 0)); //exx
+				vec.setElement(1, a.getElement(0, 1)); //exy
+				vec.setElement(2, a.getElement(1, 0)); //eyx
+				vec.setElement(3, a.getElement(1, 1)); //eyy
+				
+			} else if (n == 2) {
+				
+				vec = new IVector(2);
+				
+				vec.setElement(0, a.getElement(0, 2)); //kxz Lf
+				vec.setElement(1, a.getElement(1, 2)); //kyz Lf
+			}
+			
 			return vec;
 		}
 
@@ -579,6 +739,69 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 			//Seventh Row
 			te.setElement(6, 5, eigenVectors.getElement(1, 0));
 			te.setElement(6, 6, eigenVectors.getElement(1, 1));
+			
+			return te;
+		}
+		
+		/**
+		 * Returns the transformation matrices of the strain vector and of the 
+		 * micro-curvature vector of the micro-polar plane-strain theory, from 
+		 * the global system to the local system, where the local system is 
+		 * the principal system of the strain tensor gamma.
+		 * @param eigenVectors the eigenvectors of the strain tensor gamma
+		 * @param n the index of the first or the second transformation matrix
+		 * @return the first or the second tranformation matrix
+		 */
+		public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors, int n) {
+			
+			IMatrix te = null;
+			switch (n) {
+			case 1:
+				te = new IMatrix(5, 5);
+				
+				//First Row
+				te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+				te.setElement(0, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+				te.setElement(0, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 0));
+				te.setElement(0, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+				
+				//Second Row
+				te.setElement(1, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+				te.setElement(1, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+				te.setElement(1, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+				te.setElement(1, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+				
+				//Third Row
+				te.setElement(2, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+				te.setElement(2, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+				te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+				te.setElement(2, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+				
+				//Fourth Row
+				te.setElement(3, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+				te.setElement(3, 1, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+				te.setElement(3, 2, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 0));
+				te.setElement(3, 3, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+				
+				//Fifth Row
+				te.setElement(4, 4, 1);
+				
+				break;
+			case 2:
+				te = new IMatrix(2, 2);
+				
+				//First Row
+				te.setElement(0, 0, eigenVectors.getElement(0, 0));
+				te.setElement(0, 1, eigenVectors.getElement(0, 1));
+				
+				//Second Row
+				te.setElement(1, 0, eigenVectors.getElement(1, 0));
+				te.setElement(1, 1, eigenVectors.getElement(1, 1));
+				break;
+			default:
+				break;
+				
+			}
 			
 			return te;
 		}

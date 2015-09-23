@@ -2602,16 +2602,14 @@ public class Tensor implements Serializable {
 			Tensor t = null;
 			IMatrix mat;
 			if (this.order == 2) { //Second-order tensor
+				t = new Tensor(2, 3);
+				mat = new IMatrix(3, 3);
 				switch (n) {
 				case 1: //The first sub-tensor
-					t = new Tensor(2, 3);
-					mat = new IMatrix(3, 3);
 					this.getTensor().copySubMatrix(0, 0, 3, 3, 0, 0, mat);
 					t.setTensor(mat);
 					break;
 				case 2: //The second sub-tensor
-					t = new Tensor(2, 3);
-					mat = new IMatrix(3, 3);
 					this.getTensor().copySubMatrix(3, 3, 3, 3, 0, 0, mat);
 					t.setTensor(mat);
 					break;
@@ -2619,24 +2617,25 @@ public class Tensor implements Serializable {
 					break;
 				}
 			} else if (this.order == 4) { //Fourth-order tensor
+				t = new Tensor(4, 3);
+				mat = new IMatrix(9, 9);
 				switch (n) {
 				case 1: //The first sub-tensor
-					t = new Tensor(4, 3);
-					mat = new IMatrix(9, 9);
 					for (int i = 0; i < 3; i++) {
 						for (int j = 0; j < 3; j++) {
 							this.getTensor().copySubMatrix(i * 6, j * 6, 3, 3, i * 3, j * 3, mat);
 						}
 					}
+					t.setTensor(mat);
 					break;
 				case 2: //The second sub-tensor
-					t = new Tensor(4, 3);
-					mat = new IMatrix(9, 9);
 					for (int i = 0; i < 3; i++) {
 						for (int j = 0; j < 3; j++) {
 							this.getTensor().copySubMatrix(i * 6 + 21, j * 6 + 21, 3, 3, i * 3, j * 3, mat);
 						}
 					}
+					t.setTensor(mat);
+					break;
 				default:
 					break;
 				}

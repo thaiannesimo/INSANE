@@ -643,6 +643,20 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
+	
+	/**
+	 * Specific method for enhanced tensorial formulations. 
+	 * Expands the vector containing internal variables to a 
+	 * sub-tensor of a generalized tensor, only with the energetically 
+	 * active variables.
+	 * 
+	 * @param a the vector to be expanded
+	 * @param n the index of the sub-tensor
+	 * @return the sub-tensor
+	 */
+	public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Expands the vector containing internal dual variables to a tensor(3x3), only with the energetically active variables.
@@ -656,11 +670,25 @@ public abstract class AnalysisModel implements Serializable {
 
 	/**
 	 * Reduces the tensor(3x3) to a vector containing internal variables, only with the energetically active variables.
+	 * For the enhanced tensorial formulations it reduces the generalized 
+	 * tensor to a vector, according to the analysis model.
 	 * 
 	 * @param a The IMatrix containing internal variables of the point.
 	 * @return The IVector according this Analysis Model.
 	 */
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Specific method for enhanced tensorial formulations. Reduces a sub-tensor 
+	 * of a generalized tensor to a vector, according to the analysis model.
+	 * 
+	 * @param a the matrix representing a sub-tensor
+	 * @param n the index of the sub-tensor
+	 * @return the vector corresponding to the sub-tensor
+	 */
+	public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

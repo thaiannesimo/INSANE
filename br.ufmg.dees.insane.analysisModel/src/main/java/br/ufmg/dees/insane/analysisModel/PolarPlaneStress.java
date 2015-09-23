@@ -330,6 +330,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * C4646 = 1/(2G)
 		 * C5656 = 1/(2G)
 		 * 
+		 * See if ezz must be considered
 		 * C3311 = -v/E ???
 		 * C3322 = -v/E ???
 		 */
@@ -354,8 +355,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g));
 		c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g));
 		
-		c.setValue(3, 3, 1, 1, -k * v); //???
-		c.setValue(3, 3, 2, 2, -k * v); //???
+		//c.setValue(3, 3, 1, 1, -k * v); //???
+		//c.setValue(3, 3, 2, 2, -k * v); //???
 		
 		return c;
 	}
@@ -369,7 +370,7 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 * 
 		 * | exx exy  0  0 0   0   |
 		 * | eyx eyy  0  0 0   0   |   
-		 * |  0   0   0 0 0   0   | 
+		 * |  0   0   0  0 0   0   | 
 		 * |  0   0   0  0 0 kxz*Lf|    
 		 * |  0   0   0  0 0 kyz*Lf|     
 		 * |  0   0   0  0 0   0   | 
@@ -386,6 +387,48 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		
 		tn.setElement(3, 5, a.getElement(4)); //kxz Lf
 		tn.setElement(4, 5, a.getElement(5)); //kyz Lf
+		
+		return tn;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
+		
+		/*
+		 * For n = 1, expands the vector [exx exy eyx eyy] 
+		 * to the 3x3 matrix
+		 * 
+		 * | exx exy  0   |
+		 * | eyx eyy  0   |   
+		 * |  0   0   0   |  
+		 * 
+		 * representing the strain tensor gamma.
+		 * 
+		 * For n = 2, expands the vector [kxz*Lf kyz*Lf]
+		 * to the 3x3 matrix
+		 * 
+		 * |  0 0 kxz*Lf|    
+		 * |  0 0 kyz*Lf|     
+		 * |  0 0   0   | 
+		 * 
+		 * representing the micro-curvature tensor kappa.
+		 */
+		
+		IMatrix tn = new IMatrix(3, 3);
+		
+		if (n == 1) {
+			
+			tn.setElement(0, 0, a.getElement(0)); //exx
+			tn.setElement(0, 1, a.getElement(1)); //exy
+			tn.setElement(1, 0, a.getElement(2)); //eyx
+			tn.setElement(1, 1, a.getElement(3)); //eyy
+			
+		} else if (n == 2) {
+			
+			tn.setElement(0, 2, a.getElement(0)); //kxz Lf
+			tn.setElement(1, 2, a.getElement(1)); //kyz Lf
+		}
 		
 		return tn;
 	}
@@ -473,47 +516,53 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		 */
 		
 		IMatrix s = new IMatrix(6, 6);
-
-		s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
-		s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
-		s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
-		s.setElement(0, 3, tn.getValue(1, 1, 2, 2));
-		s.setElement(0, 4, tn.getValue(1, 1, 4, 6));
-		s.setElement(0, 5, tn.getValue(1, 1, 5, 6));
 		
-		s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
+		//sxx
+		s.setElement(0, 0, tn.getValue(1, 1, 1, 1));
+//		s.setElement(0, 1, tn.getValue(1, 1, 1, 2));
+//		s.setElement(0, 2, tn.getValue(1, 1, 2, 1));
+		s.setElement(0, 3, tn.getValue(1, 1, 2, 2));
+//		s.setElement(0, 4, tn.getValue(1, 1, 4, 6));
+//		s.setElement(0, 5, tn.getValue(1, 1, 5, 6));
+		
+		//sxy
+//		s.setElement(1, 0, tn.getValue(1, 2, 1, 1));
 		s.setElement(1, 1, tn.getValue(1, 2, 1, 2));
 		s.setElement(1, 2, tn.getValue(1, 2, 2, 1));
-		s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
-		s.setElement(1, 4, tn.getValue(1, 2, 4, 6));
-		s.setElement(1, 5, tn.getValue(1, 2, 5, 6));
+//		s.setElement(1, 3, tn.getValue(1, 2, 2, 2));
+//		s.setElement(1, 4, tn.getValue(1, 2, 4, 6));
+//		s.setElement(1, 5, tn.getValue(1, 2, 5, 6));
 		
-		s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
+		//syx
+//		s.setElement(2, 0, tn.getValue(2, 1, 1, 1));
 		s.setElement(2, 1, tn.getValue(2, 1, 1, 2));
 		s.setElement(2, 2, tn.getValue(2, 1, 2, 1));
-		s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
-		s.setElement(2, 4, tn.getValue(2, 1, 4, 6));
-		s.setElement(2, 5, tn.getValue(2, 1, 5, 6));
+//		s.setElement(2, 3, tn.getValue(2, 1, 2, 2));
+//		s.setElement(2, 4, tn.getValue(2, 1, 4, 6));
+//		s.setElement(2, 5, tn.getValue(2, 1, 5, 6));
 		
+		//syy
 		s.setElement(3, 0, tn.getValue(2, 2, 1, 1));
-		s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
-		s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
+//		s.setElement(3, 1, tn.getValue(2, 2, 1, 2));
+//		s.setElement(3, 2, tn.getValue(2, 2, 2, 1));
 		s.setElement(3, 3, tn.getValue(2, 2, 2, 2));
-		s.setElement(3, 4, tn.getValue(2, 2, 4, 6));
-		s.setElement(3, 5, tn.getValue(2, 2, 5, 6));
+//		s.setElement(3, 4, tn.getValue(2, 2, 4, 6));
+//		s.setElement(3, 5, tn.getValue(2, 2, 5, 6));
 		
-		s.setElement(4, 0, tn.getValue(4, 6, 1, 1));
-		s.setElement(4, 1, tn.getValue(4, 6, 1, 2));
-		s.setElement(4, 2, tn.getValue(4, 6, 2, 1));
-		s.setElement(4, 3, tn.getValue(4, 6, 2, 2));
+		//mxz
+//		s.setElement(4, 0, tn.getValue(4, 6, 1, 1));
+//		s.setElement(4, 1, tn.getValue(4, 6, 1, 2));
+//		s.setElement(4, 2, tn.getValue(4, 6, 2, 1));
+//		s.setElement(4, 3, tn.getValue(4, 6, 2, 2));
 		s.setElement(4, 4, tn.getValue(4, 6, 4, 6));
-		s.setElement(4, 5, tn.getValue(4, 6, 5, 6));
+//		s.setElement(4, 5, tn.getValue(4, 6, 5, 6));
 		
-		s.setElement(5, 0, tn.getValue(5, 6, 1, 1));
-		s.setElement(5, 1, tn.getValue(5, 6, 1, 2));
-		s.setElement(5, 2, tn.getValue(5, 6, 2, 1));
-		s.setElement(5, 3, tn.getValue(5, 6, 2, 2));
-		s.setElement(5, 4, tn.getValue(5, 6, 4, 6));
+		//myz
+//		s.setElement(5, 0, tn.getValue(5, 6, 1, 1));
+//		s.setElement(5, 1, tn.getValue(5, 6, 1, 2));
+//		s.setElement(5, 2, tn.getValue(5, 6, 2, 1));
+//		s.setElement(5, 3, tn.getValue(5, 6, 2, 2));
+//		s.setElement(5, 4, tn.getValue(5, 6, 4, 6));
 		s.setElement(5, 5, tn.getValue(5, 6, 5, 6));
 		
 		return s;
@@ -546,6 +595,52 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		vec.setElement(4, a.getElement(3, 5)); //kxz Lf
 		vec.setElement(5, a.getElement(4, 5)); //kyz Lf
 
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
+		
+		/*
+		 * For n = 1, returns the vector [exx exy eyx eyy] 
+		 * associated to the 3x3 matrix
+		 * 
+		 * | exx exy  0   |
+		 * | eyx eyy  0   |   
+		 * |  0   0   0   |  
+		 * 
+		 * representing the strain tensor gamma.
+		 * 
+		 * For n = 2, returns the vector [kxz*Lf kyz*Lf]
+		 * associated to the 3x3 matrix
+		 * 
+		 * |  0 0 kxz*Lf|    
+		 * |  0 0 kyz*Lf|     
+		 * |  0 0   0   | 
+		 * 
+		 * representing the micro-curvature tensor kappa.
+		 */
+		
+		IVector vec = null;
+		
+		if (n == 1) {
+			
+			vec = new IVector(4);
+			
+			vec.setElement(0, a.getElement(0, 0)); //exx
+			vec.setElement(1, a.getElement(0, 1)); //exy
+			vec.setElement(2, a.getElement(1, 0)); //eyx
+			vec.setElement(3, a.getElement(1, 1)); //eyy
+			
+		} else if (n == 2) {
+			
+			vec = new IVector(2);
+			
+			vec.setElement(0, a.getElement(0, 2)); //kxz Lf
+			vec.setElement(1, a.getElement(1, 2)); //kyz Lf
+		}
+		
 		return vec;
 	}
 

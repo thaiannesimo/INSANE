@@ -97,9 +97,19 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 * @throws Exception */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+		
+		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e)); 
 
 		double eqvs = this.getEquivalentStrain(strainTensor);
+		
+		/*
+		 * Test with all the components of the strain 
+		 * tensor
+		 */
+//		Tensor aux = new Tensor(2);
+//		aux.setTensor(am.getInternalVariablesTensor(e, mat.getPs()));
+//		double eqvs = this.getEquivalentStrain(aux);
+		
 		cv.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
 

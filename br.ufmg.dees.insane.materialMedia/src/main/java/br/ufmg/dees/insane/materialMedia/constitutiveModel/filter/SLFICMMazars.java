@@ -80,6 +80,27 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		return m;
 	}
 
+//	/** {@inheritDoc} */
+//	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		Tensor strainEigenvalues = (Tensor) cv.get(SLFICMMazars.STRAIN_EIGENVALUES);
+//		Tensor  pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
+//		IMatrix eigenVectors = (IMatrix) cv.get(SLFICMMazars.STRAIN_EIGENVECTORS);
+//		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
+//		Tensor n;
+//		if (eqvs != 0) {
+//			double c = 1.0 / eqvs;
+//			Tensor rot = new Tensor(2);
+//			IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
+//			l.transpose();
+//			IVector eg = l.mul(am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
+//			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
+//			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(2, 2) + pEv.getValue(3, 3)));
+//		} else {
+//			n = new Tensor(2);
+//		}
+//		return n;
+//	}
+	
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor strainEigenvalues = (Tensor) cv.get(SLFICMMazars.STRAIN_EIGENVALUES);
@@ -92,9 +113,9 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			Tensor rot = new Tensor(2);
 			IMatrix l = am.getStrainTransformationMatrix(eigenVectors);
 			l.transpose();
-			IVector eg = l.mul(am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
+			IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
 			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(2, 2) + pEv.getValue(3, 3)));
+			n = rot.scale(c);
 		} else {
 			n = new Tensor(2);
 		}
