@@ -127,10 +127,24 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			 */
 			IMatrix l = am.getStrainTransformationMatrix(eigenVectors, 1);
 			l.transpose();
+			
+			/*
+			 * Derivative of the loading function wrs to the 
+			 * strain tensor gamma
+			 */
 			IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor(), 1));
 			rot.setTensor(am.getActiveInternalVariablesTensor(eg, 1));
 			Tensor nA = rot.scale(c);
 			n.setMicropolarSubTensor(nA, 1);
+			
+			/*
+			 * Defivative of the loading function wrs to the 
+			 * micro-curvature tensor kappa
+			 */
+			Tensor kappa = ((Tensor) cv.get(SLFICMMicropolarMazars.GENERALIZED_STRAIN_TENSOR)).getMicropolarSubTensor(2);
+			Tensor nC = kappa.scale2(c);
+			n.setMicropolarSubTensor(nC, 2);
+			
 		}
 		return n;
 	}
@@ -144,10 +158,14 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	}
 
 	/**
-	 * @param strainEigenvalues strain tensor gamma in the local principal system
+	 * @param t generalized tensor containing the eigenvalues strain tensor
+	 * 			in the first sub-tensor, and the micro-curvature tensor in 
+	 * 			the second sub-tensor
 	 * @return eqv strain.
 	 */
-	protected double getEquivalentStrain(Tensor strainEigenvalues) {
+	protected double getEquivalentStrain(Tensor t) {
+		
+		Tensor strainEigenvalues = t.getMicropolarSubTensor(1);
 		double es = 0.0;
 		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
 			double aux = strainEigenvalues.getTensor().getElement(i, i);
@@ -158,6 +176,8 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 			}
 			es += aux;
 		}
+		Tensor kappa = t.getMicropolarSubTensor(2);
+		es = es + (kappa.cont(kappa)).getElement(0, 0);
 		es = Math.sqrt(es);
 		return es;
 	}
@@ -328,7 +348,10 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMMicropolarMazars.STRAIN_EIGENVECTORS, eigenvectors);
 		
 		//Equivalent strain
-		double eqvs = this.getEquivalentStrain(strainEigenvalues);
+		Tensor aux = new Tensor(2, 6);
+		aux.setTensor(generalizedStrainTensor.getTensor());
+		aux.setMicropolarSubTensor(strainEigenvalues, 1);
+		double eqvs = this.getEquivalentStrain(aux);
 		cv.put(SLFICMMicropolarMazars.EQUIVALENT_STRAIN, eqvs);
 
 		//The generalized stress tensor

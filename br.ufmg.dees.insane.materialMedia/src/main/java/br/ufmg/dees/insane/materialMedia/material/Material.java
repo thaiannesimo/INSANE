@@ -333,6 +333,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new SimoJuMaterial(20000.0, 0.2, 0.05));															// double e0, double ni, double shearFactor
 		imats.add(new IFIMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
 		imats.add(new JuMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
+		imats.add(new JuMicropolarMaterial());	
 		imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));														// double e0, double ni, double ko
 		imats.add(new ExponentialDamage(20000.0, 0.2, 0.0001, 0.05, 0.85, 5000.0));									// double e0, double ni, double ko, double bth, double alpha, double betha
 		imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));								// double elast, double hardening, double ni, double fy, double r, double s
@@ -510,6 +511,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (JuMaterial.class.getSimpleName().equals(mat)) {
 			material = new JuMaterial();
 		}
+		if (JuMicropolarMaterial.class.getSimpleName().equals(mat)) {
+			material = new JuMicropolarMaterial();
+		}
 		if (MazarsMaterial.class.getSimpleName().equals(mat)) {
 			material = new MazarsMaterial();
 		}
@@ -680,6 +684,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof JuMaterial) {
 			return JuMaterial.class.getSimpleName();
 		}
+		if (mat instanceof JuMicropolarMaterial) {
+			return JuMicropolarMaterial.class.getSimpleName();
+		}
 		if (mat instanceof MazarsMaterial) {
 			return MazarsMaterial.class.getSimpleName();
 		}
@@ -848,6 +855,9 @@ public abstract class Material implements Serializable, Documentable {
 			return true;
 		}
 		if (mat instanceof JuMaterial) {
+			return true;
+		}
+		if (mat instanceof JuMicropolarMaterial) {
 			return true;
 		}
 		if (mat instanceof MazarsMaterial) {
