@@ -1118,6 +1118,7 @@ public class CompactOutput {
 	 * @param currentStep An integer.
 	 * @param loadFactorTotal A double.
 	 */
+	@SuppressWarnings("unused")
 	private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
 		
 		double tol = 0.000001;
