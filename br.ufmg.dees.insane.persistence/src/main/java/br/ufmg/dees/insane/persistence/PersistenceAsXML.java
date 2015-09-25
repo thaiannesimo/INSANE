@@ -136,7 +136,9 @@ import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialMedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LinearBondLaw;
@@ -3349,6 +3351,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((SimoJuMaterial) mat).setDamageLaw(dl);
 						}
+						// Read "<SimoJuMicropolarDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SimoJuMicropolarDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((SimoJuMicropolarMaterial) mat).setDamageLaw(dl);
+						}
 						// Read "<JuDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -3404,6 +3413,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
 							fillInelasticLaw(ns, xmlElement, mat, dl);
 							((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
+						}
+						// Read "<LemaitreChabocheMicropolarDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheMicropolarDamageLaw"));
+						if (!(xmlElement == null)) {
+							InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+							fillInelasticLaw(ns, xmlElement, mat, dl);
+							((LemaitreChabocheMicropolarMaterial) mat).setDamageLaw(dl);
 						}
 						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));

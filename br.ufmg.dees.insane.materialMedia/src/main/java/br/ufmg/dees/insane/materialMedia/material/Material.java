@@ -328,9 +328,11 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new MazarsMicropolarDamage());	
 		imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0, 0.05));													// double e0, double ni, double kr, double shearFactor
 		imats.add(new LemaitreChabocheMaterial(20000.0, 0.2, 0.05));												// double e0, double ni, double shearFactor
+		imats.add(new LemaitreChabocheMicropolarMaterial());	
 		imats.add(new MazarsLemaitreMaterial(20000.0, 0.2, 0.05));													// double e0, double ni, double shearFactor
 		imats.add(new MazarsLemaitreMicropolarMaterial());
 		imats.add(new SimoJuMaterial(20000.0, 0.2, 0.05));															// double e0, double ni, double shearFactor
+		imats.add(new SimoJuMicropolarMaterial());	
 		imats.add(new IFIMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
 		imats.add(new JuMaterial(20000.0, 0.2, 0.05));																// double e0, double ni, double shearFactor
 		imats.add(new JuMicropolarMaterial());	
@@ -502,6 +504,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
 			material = new SimoJuMaterial();
 		}
+		if (SimoJuMicropolarMaterial.class.getSimpleName().equals(mat)) {
+			material = new SimoJuMicropolarMaterial();
+		}
 		if (LemaitreMaterial.class.getSimpleName().equals(mat)) {
 			material = new LemaitreMaterial();
 		}
@@ -531,6 +536,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (LemaitreChabocheMaterial.class.getSimpleName().equals(mat)) {
 			material = new LemaitreChabocheMaterial();
+		}
+		if (LemaitreChabocheMicropolarMaterial.class.getSimpleName().equals(mat)) {
+			material = new LemaitreChabocheMicropolarMaterial();
 		}
 		if (BidissipativeMaterial.class.getSimpleName().equals(mat)) {
 			material = new BidissipativeMaterial();
@@ -675,6 +683,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof SimoJuMaterial) {
 			return SimoJuMaterial.class.getSimpleName();
 		}
+		if (mat instanceof SimoJuMicropolarMaterial) {
+			return SimoJuMicropolarMaterial.class.getSimpleName();
+		}
 		if (mat instanceof LemaitreMaterial) {
 			return LemaitreMaterial.class.getSimpleName();
 		}
@@ -704,6 +715,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (mat instanceof LemaitreChabocheMaterial) {
 			return LemaitreChabocheMaterial.class.getSimpleName();
+		}
+		if (mat instanceof LemaitreChabocheMicropolarMaterial) {
+			return LemaitreChabocheMicropolarMaterial.class.getSimpleName();
 		}
 		if (mat instanceof BidissipativeMaterial) {
 			return BidissipativeMaterial.class.getSimpleName();
@@ -848,6 +862,9 @@ public abstract class Material implements Serializable, Documentable {
 		if (mat instanceof SimoJuMaterial) {
 			return true;
 		}
+		if (mat instanceof SimoJuMicropolarMaterial) {
+			return true;
+		}
 		if (mat instanceof LemaitreMaterial) {
 			return true;
 		}
@@ -876,6 +893,9 @@ public abstract class Material implements Serializable, Documentable {
 			return true;
 		}
 		if (mat instanceof LemaitreChabocheMaterial) {
+			return true;
+		}
+		if (mat instanceof LemaitreChabocheMicropolarMaterial) {
 			return true;
 		}
 		if (mat instanceof BidissipativeMaterial) {

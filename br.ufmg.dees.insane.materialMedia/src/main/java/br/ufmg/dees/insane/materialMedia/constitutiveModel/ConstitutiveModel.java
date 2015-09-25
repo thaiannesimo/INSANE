@@ -64,8 +64,10 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarLemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMicropolarSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMOliver;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
@@ -473,6 +475,12 @@ public abstract class ConstitutiveModel {
 			SLFICMLemaitreChaboche filter = new SLFICMLemaitreChaboche();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
+		if (constModel.equals("SLFICM_SIDamage_Micropolar_LemaitreChaboche")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_LemaitreChaboche");
+			SLFICMMicropolarLemaitreChaboche filter = new SLFICMMicropolarLemaitreChaboche();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
 		if (constModel.equals("SLFICM_NonLocal_SIDamage_LemaitreChaboche")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_SIDamage_LemaitreChaboche");
@@ -501,6 +509,12 @@ public abstract class ConstitutiveModel {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu");
 			SLFICMSimoJu filter = new SLFICMSimoJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_Micropolar_SimoJu")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Micropolar_SimoJu");
+			SLFICMMicropolarSimoJu filter = new SLFICMMicropolarSimoJu();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("SLFICM_Oliver")) {

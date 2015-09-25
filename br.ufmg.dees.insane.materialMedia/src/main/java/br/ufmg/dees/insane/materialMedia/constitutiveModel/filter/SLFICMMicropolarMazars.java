@@ -477,12 +477,12 @@ public class SLFICMMicropolarMazars extends IsotropicConstitutiveModelFilter imp
 	
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 9;
+		return 10;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 9;
+		return 10;
 	}
 
 	/** {@inheritDoc} */

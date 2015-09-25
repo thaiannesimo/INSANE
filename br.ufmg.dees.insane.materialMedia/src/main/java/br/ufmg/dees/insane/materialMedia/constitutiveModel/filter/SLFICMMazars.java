@@ -439,12 +439,12 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 9;
+		return 10;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 9;
+		return 10;
 	}
 
 	/** {@inheritDoc} */

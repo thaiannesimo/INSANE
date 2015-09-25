@@ -134,8 +134,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMSimoJu.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMSimoJu.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMSimoJu.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSimoJu.SDAMAGE);
 
 		double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();

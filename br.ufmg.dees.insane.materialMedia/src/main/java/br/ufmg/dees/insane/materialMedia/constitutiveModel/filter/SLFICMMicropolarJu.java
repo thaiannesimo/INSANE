@@ -127,8 +127,8 @@ public class SLFICMMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMMicropolarJu.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMMicropolarJu.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMMicropolarJu.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMMicropolarJu.SDAMAGE);
 
 		double k0 = ((JuMicropolarMaterial) mat).getDamageLaw().getKappa0();
