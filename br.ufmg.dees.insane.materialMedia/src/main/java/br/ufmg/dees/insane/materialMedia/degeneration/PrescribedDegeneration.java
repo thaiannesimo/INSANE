@@ -379,54 +379,54 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		HashMap<String, Double> degenerationValues = new HashMap<String, Double>();
 		if (am instanceof PlaneFrame) {
 			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
 		} else if (am instanceof PlaneTruss) {
 			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 		} else if (am instanceof Beam) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
 		} else if (am instanceof Grid) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 			degenerationValues.put(Degeneration.INERTIA_X, this.degenerationValues.get(Degeneration.INERTIA_X));
 			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
 		} else if (am instanceof SpaceFrame) {
 			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 			degenerationValues.put(Degeneration.INERTIA_X, this.degenerationValues.get(Degeneration.INERTIA_X));
 			degenerationValues.put(Degeneration.INERTIA_Y, this.degenerationValues.get(Degeneration.INERTIA_Y));
 			degenerationValues.put(Degeneration.INERTIA_Z, this.degenerationValues.get(Degeneration.INERTIA_Z));
 		}  else if (am instanceof SpaceTruss) {
 			degenerationValues.put(Degeneration.AREA, this.degenerationValues.get(Degeneration.AREA));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.HEIGHT, this.degenerationValues.get(Degeneration.HEIGHT));
 		} else if (am instanceof PlaneStress) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
 		} else if (am instanceof PlaneStrain) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
 		} else if (am instanceof Axisymmetric) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
 		} else if (am instanceof ReissnerMindlinPlate) {
-			degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
-			degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Y, this.degenerationValues.get(Degeneration.FORM_FACTOR_Y));
+			// degenerationValues.put(Degeneration.FORM_FACTOR_Z, this.degenerationValues.get(Degeneration.FORM_FACTOR_Z));
 			degenerationValues.put(Degeneration.THICKNESS, this.degenerationValues.get(Degeneration.THICKNESS));
 		} else {
 			degenerationValues = this.degenerationValues;

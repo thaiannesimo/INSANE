@@ -139,9 +139,13 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix t = new IMatrix(2, 2);
-		double a = Double.MAX_VALUE;
-		t.setElement(0, 0, a);
-		t.setElement(1, 1, a);
+		// double a = Double.MAX_VALUE;
+		double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
+		double dinit = this.getInitialCrackShearStiffness(cv);
+		double t11 = a;
+		double t22 = dinit;
+		t.setElement(0, 0, t11);
+		t.setElement(1, 1, t22);
 		return t;
 	}
 
@@ -175,8 +179,8 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 		IVector t = new IVector(2);
 		t.zero();
 
-		double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-		double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+		// double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
+		// double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		double dinit = this.getInitialCrackShearStiffness(cv);
 		double t11 = 0.0;
 		double t22 = 0.0;
@@ -190,13 +194,35 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 //			this.setKapa(providedKapa, cv);
 //		}
 		
+		if (providedKapa < 0) {
+			cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
+			cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+			cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(true));
+		} else if (providedKapa <= previousKapa) {
+			cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
+			cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(true));
+			cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
+		} else {
+			cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+			cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+			cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));			
+		}
+		
 		if (function > 0) {
 			this.setKapa(providedKapa, cv);
 		} else {
 			this.setKapa(previousKapa, cv);
 		}
 
-		t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+		// t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));
+		if (providedKapa < 0) {
+			double a = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.ELASTICITY);
+			t11 = a * providedKapa;
+		} else {
+			double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
+			double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+			t11 = (ft) * Math.exp(-(ft / gf) * this.getKapa(cv));			
+		}
 		// t22 = dinit;
 		t22 = dinit * e.getElement(1);
 

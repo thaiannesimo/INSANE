@@ -667,7 +667,7 @@ public class DiscontinuityByGFEM {
 			vertices.add(currentElementEdges.get(i).getNodes().get(0));
 		}
 		elementCentroid = ComputationalGeometry.barycentre2(vertices).getCoords();
-		directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, elementCentroid);
+		directionVector = this.getInitialSegmentDirectionByNonLocalPrincipalStrain(currentElement, elementCentroid);
 		elementDirectionPoint = new IPoint3d(elementCentroid.getX() + directionVector.getX(), elementCentroid.getY() + directionVector.getY(), elementCentroid.getZ() + directionVector.getZ());
 		for (int i = 0; i < elementEdges.size(); i++) {
 			if (foundIntersections < 2) {
@@ -688,7 +688,7 @@ public class DiscontinuityByGFEM {
 									vertices.add(currentElementEdges.get(j).getNodes().get(0));
 								}
 								centroid = ComputationalGeometry.barycentre2(vertices).getCoords();
-								directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, centroid);
+								directionVector = this.getInitialSegmentDirectionByNonLocalPrincipalStrain(currentElement, centroid);
 								directionPoint = new IPoint3d(centroid.getX() + directionVector.getX(), centroid.getY() + directionVector.getY(), centroid.getZ() + directionVector.getZ());							
 								for (int j = 0; j < currentElementEdges.size(); j++) {
 									pIni = currentElementEdges.get(j).getNodes().get(0);
@@ -765,7 +765,7 @@ public class DiscontinuityByGFEM {
 			vertices.add(currentElementEdges.get(i).getNodes().get(0));
 		}
 		centroid = ComputationalGeometry.barycentre2(vertices).getCoords();
-		directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(firstElement, centroid);
+		directionVector = this.getInitialSegmentDirectionByNonLocalPrincipalStrain(firstElement, centroid);
 		directionPoint = new IPoint3d(centroid.getX() + directionVector.getX(), centroid.getY() + directionVector.getY(), centroid.getZ() + directionVector.getZ());
 		for (int i = 0; i < currentElementEdges.size(); i++) {
 			pIni = currentElementEdges.get(i).getNodes().get(0);
@@ -1338,6 +1338,13 @@ public class DiscontinuityByGFEM {
 		
 		double length = pIni.distance(pFin);
 		
+		double e0 = 0.0;
+		if (material.materialValuesContainsKey(Material.ELASTICITY)) {
+			e0 = material.getMaterialValues(Material.ELASTICITY);
+		} else if (material.materialValuesContainsKey(Material.E0)) {
+			e0 = material.getMaterialValues(Material.E0);
+		}
+		
 		double gf;		
 		if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.GF)) {
 			gf = material.getMaterialValues(FractureMechanicsBasedMaterials.GF);
@@ -1398,11 +1405,15 @@ public class DiscontinuityByGFEM {
 			representation.setCm(this.discreteConstitutiveModel);
 			
 			double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
-						
+			
+			if (ft < 0.0) {
+				ft = 0.1 * Math.abs(ft);
+			}
+			
 			PrescribedDegeneration pdg = new PrescribedDegeneration();
 			pdg.setLabel(this.label + "-IP-" + (i + 1));
 			pdg.setOriginalLabel(pdgAux.getOriginalLabel());
-			pdg.setMaterial(new ConcreteCohesiveCrack(0.0, 0.0, 0.0, gf, ft, dinit));
+			pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit));
 			pdg.setThickness(t);
 			pdg.setRepresentation(representation);		
 			pdg.init();
@@ -1452,6 +1463,7 @@ public class DiscontinuityByGFEM {
 			// Includes restraint relating to enrichment.
 			if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
 				for (int j = 0; j < dOFLabels.size(); j++) {
+					// ((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
 					((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(((BooleanPointValues) nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
 				}
 			}
@@ -1547,6 +1559,78 @@ public class DiscontinuityByGFEM {
 	}
 	
 	/**
+	 * Defines the (IPoint3d) direction vector of the initial segment of this discontinuity by nonlocal principal strain.
+	 * 
+	 * @param initialElement The element that will be splitted by the initial segment of this discontinuity.
+	 * @param centroid The centroid of the element that will be splitted by the initial segment of this discontinuity.
+	 * 
+	 * @return The (IPoint3d) direction vector of the initial segment of this discontinuity.
+	 */
+	private IPoint3d getInitialSegmentDirectionByNonLocalPrincipalStrain(Element initialElement, IPoint3d centroid) {
+		ArrayList<ElementLine> initialElementEdges = initialElement.getShape().getLines(initialElement.getIncidence());
+		
+		IMatrix coordsVertices = new IMatrix(initialElementEdges.size() + 1, 2);
+		for (int i = 0; i < initialElementEdges.size(); i++) {
+			coordsVertices.addElement(i, 0, initialElementEdges.get(i).getNodes().get(0).getX());
+			coordsVertices.addElement(i, 1, initialElementEdges.get(i).getNodes().get(0).getY());
+		}
+		coordsVertices.addElement(initialElementEdges.size(), 0, initialElementEdges.get(0).getNodes().get(0).getX());
+		coordsVertices.addElement(initialElementEdges.size(), 1, initialElementEdges.get(0).getNodes().get(0).getY());
+		
+		double principalDiagonal = 0.0;
+		double secundaryDiagonal = 0.0;
+		for (int i = 0; i < initialElementEdges.size(); i++) {
+			principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
+			secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
+		}
+			
+		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
+		
+		double lc = Math.sqrt(area);
+		
+		double l = 1.5 * lc;
+		
+		ListIterator<Degeneration> mps = initialElement.getDegenerations().listIterator();
+		ArrayList<Double> weights = new ArrayList<Double>();
+		IPoint3d p;
+		double r;
+		while (mps.hasNext()) {
+			Degeneration degeneration = mps.next();
+			p = new IPoint3d(initialElement.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
+			r = centroid.distance(p);
+			weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+		}
+		
+		double sumW = 0.0;
+		for (int i = 0; i < weights.size(); i++) {
+			sumW += weights.get(i);
+		}
+		
+		mps = initialElement.getDegenerations().listIterator();
+		IVector eNonLocal = new IVector(initialElement.getAnalysisModel().getNumberOfInternalVariables());
+		IVector e;
+		while (mps.hasNext()) {
+			Degeneration degeneration = mps.next();
+			e = initialElement.getPointInternalVariables(degeneration);
+			e.scale(weights.get(mps.previousIndex()) / sumW);
+			eNonLocal.add(e);		
+		}
+		
+		IMatrix nonLocalStrainTensor = initialElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
+		IMatrix eigenvalues = ievd.getD();
+		IMatrix eigenvectors = ievd.getV();			
+		IPoint3d discontinuityDirection;
+		if (eigenvalues.getElement(0, 0) >= eigenvalues.getElement(1, 1)) {
+			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(1).toDoubleArray());
+		} else {
+			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
+		}
+		
+		return discontinuityDirection;
+	}
+	
+	/**
 	 * Defines the (IPoint3d) direction vector of the segment of this discontinuity in the current element by nonlocal principal strain.
 	 * 
 	 * @param currentElement The current element that will be splitted by discontinuity.
@@ -1573,12 +1657,15 @@ public class DiscontinuityByGFEM {
 		}
 			
 		double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
-		
+				
 		double lc = Math.sqrt(area);
 		
 		double l = 1.5 * lc;
 		
+		double radius = lc / 2;
+				
 		ListIterator<Degeneration> mps = currentElement.getDegenerations().listIterator();
+		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 		ArrayList<Double> weights = new ArrayList<Double>();
 		IPoint3d p;
 		double r;
@@ -1586,7 +1673,10 @@ public class DiscontinuityByGFEM {
 			Degeneration degeneration = mps.next();
 			p = new IPoint3d(currentElement.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
 			r = tip.distance(p);
-			weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+			if (r <= radius) {
+				degenerations.add(degeneration);
+				weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+			}
 		}
 		
 		double sumW = 0.0;
@@ -1594,7 +1684,7 @@ public class DiscontinuityByGFEM {
 			sumW += weights.get(i);
 		}
 		
-		mps = currentElement.getDegenerations().listIterator();
+		mps = degenerations.listIterator();
 		IVector eNonLocal = new IVector(currentElement.getAnalysisModel().getNumberOfInternalVariables());
 		IVector e;
 		while (mps.hasNext()) {
@@ -1617,7 +1707,7 @@ public class DiscontinuityByGFEM {
 		
 		return discontinuityDirection;
 	}
-
+	
 	/**
 	 * Sets nonlocal stress, referred to the global system, at the provided point.
 	 * 
