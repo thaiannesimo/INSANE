@@ -43,14 +43,10 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesComm
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessnodesCommand;
-import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.xyzPlot.view.command.LoadXYZPlotCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers interface.
@@ -70,10 +66,8 @@ public class Insane {
 	Insane(Locale currentLocale) {
 		InsaneInterface frame = new InsaneInterface(currentLocale);
 		initMenuFileCommands(frame);
-		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
-		//frame.setDesktopInterface();
 		frame.validate();
 		
 		// Centers the window
@@ -89,8 +83,8 @@ public class Insane {
 		frame.setExtendedState(InsaneInterface.MAXIMIZED_BOTH);
 		frame.setVisible(true);
 		
-//		NewStartMenuDialog dlg = new NewStartMenuDialog(frame);
-//		dlg.setVisible(true);
+		NewStartMenuDialog dlg = new NewStartMenuDialog(frame);
+		dlg.setVisible(true);
 	}
 
 	/**
@@ -121,44 +115,6 @@ public class Insane {
 	}
 
 	/**
-	 * Set initial commands.
-	 * @param frame interface.
-	 */
-	private void initInitialInterfaceCommands(InsaneInterface frame) {
-		frame.getToolLinearFrameModels().setCommand(new OpenNewFrameGeoModelCommand(frame));
-//		frame.getToolLinearFrameModels().setCommand(new NewJOGLFrameModelCommand(frame));
-		frame.getToolLinarPlaneModels().setCommand(new OpenBuildUpCommand(frame, null));
-		frame.getToolLinearPaneModels().setCommand(new OpenNewPlaneGeoModelCommand(frame));
-		frame.getToolLinearShellModels().setCommand(null);
-		frame.getToolLinearSolidModels().setCommand(null);
-
-		frame.getToolPhyNonLinearFrameModels().setCommand(null);
-		frame.getToolPhyNonLinarPlaneModels().setCommand(null);
-		frame.getToolPhyNonLinearPlateModels().setCommand(null);
-		frame.getToolPhyNonLinearShellModels().setCommand(null);
-		frame.getToolPhyNonLinearSolidModels().setCommand(null);
-
-		frame.getToolGeoNonLinearFrameModels().setCommand(null);
-		frame.getToolGeoNonLinarPlaneModels().setCommand(null);
-		frame.getToolGeoNonLinearPlateModels().setCommand(null);
-		frame.getToolGeoNonLinearShellModels().setCommand(null);
-		frame.getToolGeoNonLinearSolidModels().setCommand(null);
-
-		frame.getToolDynamicLinearFrameModels().setCommand(null);
-		frame.getToolDynamicLinearPlaneModels().setCommand(null);
-		frame.getToolDynamicLinearPlateModels().setCommand(null);
-		frame.getToolDynamicLinearShellModels().setCommand(null);
-		frame.getToolDynamicLinearSolidModels().setCommand(null);
-
-		frame.getToolSolverFromFile().setCommand(new LoadSolverCommand(frame));
-		frame.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
-		frame.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
-		frame.getToolPosFromFile().setCommand(new LoadPostpXMLCommand(frame));
-		frame.getToolXYZPlot().setCommand(new LoadXYZPlotCommand(frame));
-		frame.getToolMesh().setCommand(null);
-	}
-
-	/**
 	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
 	 */
@@ -174,7 +130,7 @@ public class Insane {
 			Font fontCurrent = UIManager.getFont("Button.font");
 			String name = fontCurrent.getName();
 
-			Thread.sleep(1000);
+			Thread.sleep(2000);
 
 			// Creates similar font with the specified style and size
 			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
@@ -261,9 +217,11 @@ public class Insane {
 			}
 		} catch (Exception e) {
 		}
+		//setting system properties
 		System.setProperty("sun.java2d.noddraw", "true");
 		System.setProperty("sun.java2d.ddforcevram", "false");
-		//System.setProperty("jogamp.gluegen.UseTempJarCache", "false");		
+		System.setProperty("jogamp.gluegen.UseTempJarCache", "false");	
+		
 		new Insane(currentLocale);
 	}
 
@@ -301,6 +259,7 @@ public class Insane {
 
 	/**
 	 * Set up Libraries.
+	 * Necessary to created a runnable jar by eclipse export
 	 */
 	public static void settingLibraryPath() {
 		System.out.println();
@@ -338,7 +297,6 @@ public class Insane {
 		System.out.println(System.getProperty("java.class.path"));
 		System.out.println(System.getProperty("os.arch"));
 		System.out.println(System.getProperty("os.name"));
-
 
 		try {
 			Class<ClassLoader> clazz = ClassLoader.class;

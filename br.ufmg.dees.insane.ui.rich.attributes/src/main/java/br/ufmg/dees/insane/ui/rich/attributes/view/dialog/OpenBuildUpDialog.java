@@ -33,7 +33,6 @@ import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.CmdButton;
@@ -41,32 +40,33 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to choose a predefined framed structure.
- * @author Rodrigo Aragao
- * @since 10 October 2012
+ * @author Rodrigo Aragao, Samuel Silva Penna
+ * @since 10 October 2012 last modification 201509225
+ * 
  */
 public class OpenBuildUpDialog extends JDialog implements ActionListener {
 
 	private InsaneInterface parent;
 	private JPanel panel = new JPanel();
-	private JFrame frame = new JFrame();
 
-	//Create the buttons
-	private static CmdButton    btnPlaneFrame           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif"))); 
-	private static CmdButton    btnSpaceFrame           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpaceFrame.gif"))); 
-	private static CmdButton    btnGrid                 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdButton    btnBeam                 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdButton    btnPrattTruss           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
-	private static CmdButton    btnRPrattTruss          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
-	private static CmdButton    btnHoweTruss            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
-	private static CmdButton    btnRHoweTruss           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
-	private static CmdButton    btnFSphericalDome       = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
-	private static CmdButton    btnFCylindricalShell    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
+	// Create the buttons
+	private static CmdButton btnPlaneFrame = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
+	private static CmdButton btnSpaceFrame = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpaceFrame.gif")));
+	private static CmdButton btnGrid = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton btnBeam = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+	private static CmdButton btnPrattTruss = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
+	private static CmdButton btnRPrattTruss = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
+	private static CmdButton btnHoweTruss = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
+	private static CmdButton btnRHoweTruss = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
+	private static CmdButton btnFSphericalDome = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
+	private static CmdButton btnFCylindricalShell = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
 
 	private static final long serialVersionUID = 1L;
 
-	/** This constructor default.
+	/**
+	 * This constructor default.
 	 * 
-	 *  @param parent the parent
+	 * @param parent the parent
 	 */
 	public OpenBuildUpDialog(InsaneInterface parent) {
 		this.parent = parent;
@@ -78,7 +78,7 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
 	 */
 	public void initComponents() {
 
-		//Creates the dialog
+		// Creates the dialog
 		panel.add(btnBeam);
 		panel.add(btnPlaneFrame);
 		panel.add(btnSpaceFrame);
@@ -96,12 +96,10 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
 		this.setSize(400, 450);
 		this.add(panel);
 		this.setLocationRelativeTo(null);
-//		this.setVisible(true);
 		this.setTitle("Modelos Pre-definidos");
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
-		//Creates the buttons
-
+		// Creates the buttons
 		btnBeam.setVisible(true);
 		btnBeam.setText("Beam");
 		btnBeam.removeListeners();
@@ -158,52 +156,52 @@ public class OpenBuildUpDialog extends JDialog implements ActionListener {
 		if (e.getSource() == btnBeam) {
 			DrawBuildUpBeamDialog deg = new DrawBuildUpBeamDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnPlaneFrame) {
 			DrawBuildUpPlaneFrameDialog deg = new DrawBuildUpPlaneFrameDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnSpaceFrame) {
 			DrawBuildUpSpaceFrameDialog deg = new DrawBuildUpSpaceFrameDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnGrid) {
 			DrawBuildUpGridDialog deg = new DrawBuildUpGridDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnPrattTruss) {
 			DrawBuildUpPrattTrussDialog deg = new DrawBuildUpPrattTrussDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnRPrattTruss) {
 			DrawBuildUpRPrattTrussDialog deg = new DrawBuildUpRPrattTrussDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnHoweTruss) {
 			DrawBuildUpHoweTrussDialog deg = new DrawBuildUpHoweTrussDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnRHoweTruss) {
 			DrawBuildUpRHoweTrussDialog deg = new DrawBuildUpRHoweTrussDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnFSphericalDome) {
 			DrawBuildUpFSphericalDomeDialog deg = new DrawBuildUpFSphericalDomeDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 		if (e.getSource() == btnFCylindricalShell) {
 			DrawBuildUpFCylindricalShellDialog deg = new DrawBuildUpFCylindricalShellDialog(parent);
 			deg.setVisible(true);
-			frame.dispose();
+			this.dispose();
 		}
 	}
 }

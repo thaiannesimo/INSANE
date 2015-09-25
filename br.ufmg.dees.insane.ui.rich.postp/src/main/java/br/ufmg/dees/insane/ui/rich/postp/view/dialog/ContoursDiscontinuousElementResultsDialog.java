@@ -267,7 +267,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * Show the results.
 	 */
 	public void view() {
-		this.state.setDeformedOn(true);
+		this.state.setDeformedOn(false);
 		if (this.openNewWindowCheckBox.isSelected()) {
 			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
@@ -292,8 +292,6 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpJOGLController)(this.intFrame).getView().getControllerJOGL()).width
-			// = 2;
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();

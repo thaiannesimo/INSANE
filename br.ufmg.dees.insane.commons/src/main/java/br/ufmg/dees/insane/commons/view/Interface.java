@@ -99,8 +99,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	protected void setFonts() {
 		try {
-			
-			
 			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 			Font fontCurrent = UIManager.getFont("Courier");
 			String name = fontCurrent.getName();
@@ -300,7 +298,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.setMaximizable(true);
 		intFrame.setClosable(true);
 		intFrame.pack();
-		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 6), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight())));
+		intFrame.setSize(this.getWidth()/2, this.getHeight()/2);
 		intFrame.addInternalFrameListener(this);
 
 		desktop.add(intFrame);
@@ -312,23 +310,16 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		desktop.setVisible(true);
 		desktop.repaint();
 		desktop.updateUI();
-
+		
 		try {
+			//this two methods should be called after the addition (see "desktop.add(intFrame);") of the internal frame on desktop
+			intFrame.setMaximum(true);  
 			intFrame.setSelected(true);
 		} catch (PropertyVetoException e) {
 			e.printStackTrace();
 		}
 
 		intFrame.toFront();
-
-//		if (this.getNumVisibleInternalFrames() <= 6) {
-//			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
-//			cmd.execute();
-//		} else {
-//			CascadeViewCommand cmd = new CascadeViewCommand(this.getDesktop().getSelectedFrame());
-//			cmd.execute();
-//		}
-
 	}
 
 	/**
@@ -413,8 +404,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		f.getOwner().setActiveInternalFrame(f);
 		f.updateOwner();
 	}
-
-
 
 	/** {@inheritDoc} */
 	@Override
@@ -559,7 +548,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	public InternalInterface[] getVisibleInternalInterfaces() {
 		JInternalFrame[] intFrames = desktop.getAllFrames();
 		InternalInterface[] visIntFrames = new InternalInterface[this.getNumVisibleInternalFrames()];
-
 		int j = 0;
 		for (int i = 0; i < intFrames.length; i++) {
 			if (intFrames[i] instanceof InternalInterface) {
@@ -569,7 +557,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 				}
 			}
 		}
-		
 		return visIntFrames;
 	}
 	
@@ -614,6 +601,5 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
-	
 	
 }

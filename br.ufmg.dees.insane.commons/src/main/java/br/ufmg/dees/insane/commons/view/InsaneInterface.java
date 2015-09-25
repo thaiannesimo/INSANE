@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -44,11 +42,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.CmdMenu;
@@ -202,8 +200,6 @@ public class InsaneInterface extends Interface {
 			}
 		});
 
-		// Insane.advanceSplashProgress();
-
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -227,7 +223,8 @@ public class InsaneInterface extends Interface {
 
 		this.setAllLabels();
 
-		//		 ToolTipManager.sharedInstance().setEnabled(false);
+		ToolTipManager.sharedInstance().setLightWeightPopupEnabled(false);
+		ToolTipManager.sharedInstance().setEnabled(true);
 	}
 
 	/** {@inheritDoc} */
@@ -275,8 +272,7 @@ public class InsaneInterface extends Interface {
 	/**
 	 * Set desktop.
 	 */
-	public void setDesktopInterface() {
-
+	public void setInitialInterface() {
 		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
 		desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
 		
@@ -288,21 +284,6 @@ public class InsaneInterface extends Interface {
 		this.getJMenuBar().add(initMenuFile());
 		this.getJMenuBar().add(initMenuHelp());
 
-		// Makes the North ToolBar
-		this.getToolPanelN().removeAll();
-		this.getToolPanelN().setLayout(new BoxLayout(this.getToolPanelN(), BoxLayout.LINE_AXIS));
-		this.getToolPanelN().setPreferredSize(new Dimension(100, 35));
-
-		// Makes the East Toolbar
-		this.getToolPanelE().removeAll();
-		this.getToolPanelE().setLayout(new BoxLayout(this.getToolPanelE(), BoxLayout.Y_AXIS));
-		this.getToolPanelE().setPreferredSize(new Dimension(35, 100));
-
-		// Makes the West Toolbar
-		this.getToolPanelW().removeAll();
-		this.getToolPanelW().setLayout(new BoxLayout(this.getToolPanelW(), BoxLayout.Y_AXIS));
-		this.getToolPanelW().setPreferredSize(new Dimension(35, 100));
-
 		// Updates the desktop
 		this.getDesktop().removeAll();
 		this.getDesktop().setBackground(Color.LIGHT_GRAY);
@@ -313,470 +294,11 @@ public class InsaneInterface extends Interface {
 
 	/** {@inheritDoc} */
 	@Override
-	public void setInitialInterface() {
-
-		// Makes the Menu Bar
-		this.getJMenuBar().updateUI();
-		this.getJMenuBar().setBackground(Color.WHITE);
-		this.getJMenuBar().setForeground(Color.BLACK);
-		this.getJMenuBar().removeAll();
-		this.getJMenuBar().add(initMenuFile());
-		this.getJMenuBar().add(initMenuHelp());
-
-		// Updates the desktop
-		Color backColor = new Color(240, 240, 240);
-		Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
-		Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
-		this.getDesktop().removeAll();
-		this.getDesktop().setBackground(backColor);
-		this.getDesktop().repaint();
-		this.getDesktop().updateUI();
-		this.repaint();
-		this.getDesktop().setLayout(null);
-
-		// Static Linear Analysis of:
-		JLabel title1 = new JLabel("Static Linear Analysis of:");
-		title1.setBounds(350, 50, 200, 20);
-		title1.setBackground(backColor);
-		title1.setFont(titleFont);
-		this.getDesktop().add(title1);
-
-		// Frames
-		ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico11 = new JLabel();
-		ico11.setIcon(img11);
-		ico11.setBounds(350, 70, 50, 50);
-		this.getDesktop().add(ico11);
-
-		this.getToolLinearFrameModels().setBounds(405, 80, 90, 30);
-		this.getToolLinearFrameModels().setBackground(backColor);
-		this.getToolLinearFrameModels().setBorderPainted(false);
-		this.getToolLinearFrameModels().setFont(toolFont);
-		this.getToolLinearFrameModels().removeListeners();
-		this.getToolLinearFrameModels().addActionListener(this);
-		this.getDesktop().add(this.getToolLinearFrameModels());
-
-		// Planes
-		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico12 = new JLabel();
-		ico12.setIcon(img12);
-		ico12.setBounds(500, 70, 50, 50);
-		this.getDesktop().add(ico12);
-
-		this.getToolLinearPlaneModels().setBounds(555, 80, 90, 30);
-		this.getToolLinearPlaneModels().setBackground(backColor);
-		this.getToolLinearPlaneModels().setBorderPainted(false);
-		this.getToolLinarPlaneModels().setFont(toolFont);
-		this.getToolLinearPlaneModels().removeListeners();
-		this.getToolLinearPlaneModels().addActionListener(this);
-		this.getToolLinearPlaneModels().setEnabled(true);
-		this.getDesktop().add(this.getToolLinearPlaneModels());
-
-		// Plates
-		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico13 = new JLabel();
-		ico13.setIcon(img13);
-		ico13.setBounds(650, 70, 50, 50);
-		this.getDesktop().add(ico13);
-
-		this.getToolLinearPaneModels().setBounds(705, 80, 90, 30);
-		this.getToolLinearPaneModels().setBackground(backColor);
-		this.getToolLinearPaneModels().setBorderPainted(false);
-		this.getToolLinearPaneModels().setFont(toolFont);
-		this.getToolLinearPaneModels().removeListeners();
-		this.getToolLinearPaneModels().addActionListener(this);
-		this.getToolLinearPaneModels().setEnabled(true);
-		this.getDesktop().add(this.getToolLinearPaneModels());
-
-		// Shells
-		ImageIcon img14 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico14 = new JLabel();
-		ico14.setIcon(img14);
-		ico14.setBounds(800, 70, 50, 50);
-		this.getDesktop().add(ico14);
-
-		this.getToolLinearShellModels().setBounds(855, 80, 90, 30);
-		this.getToolLinearShellModels().setBackground(backColor);
-		this.getToolLinearShellModels().setBorderPainted(false);
-		this.getToolLinearShellModels().setFont(toolFont);
-		this.getToolLinearShellModels().removeListeners();
-		this.getToolLinearShellModels().addActionListener(this);
-		this.getToolLinearShellModels().setEnabled(false);
-		this.getDesktop().add(this.getToolLinearShellModels());
-
-		// Solids
-		ImageIcon img15 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico15 = new JLabel();
-		ico15.setIcon(img15);
-		ico15.setBounds(950, 70, 50, 50);
-		this.getDesktop().add(ico15);
-
-		this.getToolLinearSolidModels().setBounds(1005, 80, 90, 30);
-		this.getToolLinearSolidModels().setBackground(backColor);
-		this.getToolLinearSolidModels().setBorderPainted(false);
-		this.getToolLinearSolidModels().setFont(toolFont);
-		this.getToolLinearSolidModels().removeListeners();
-		this.getToolLinearSolidModels().addActionListener(this);
-		this.getToolLinearSolidModels().setEnabled(false);
-		this.getDesktop().add(this.getToolLinearSolidModels());
-
-		// Static Physically Nonlinear Analysis of:
-		JLabel title2 = new JLabel("Static Physically Nonlinear Analysis of:");
-		title2.setBounds(350, 150, 300, 20);
-		title2.setBackground(backColor);
-		title2.setFont(titleFont);
-		this.getDesktop().add(title2);
-
-		// Frames
-		ImageIcon img21 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico21 = new JLabel();
-		ico21.setIcon(img21);
-		ico21.setBounds(350, 170, 50, 50);
-		this.getDesktop().add(ico21);
-
-		this.getToolPhyNonLinearFrameModels().setBounds(405, 180, 90, 30);
-		this.getToolPhyNonLinearFrameModels().setBackground(backColor);
-		this.getToolPhyNonLinearFrameModels().setBorderPainted(false);
-		this.getToolPhyNonLinearFrameModels().setFont(toolFont);
-		this.getToolPhyNonLinearFrameModels().removeListeners();
-		this.getToolPhyNonLinearFrameModels().addActionListener(this);
-		this.getToolPhyNonLinearFrameModels().setEnabled(false);
-		this.getDesktop().add(this.getToolPhyNonLinearFrameModels());
-
-		// Planes
-		ImageIcon img22 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico22 = new JLabel();
-		ico22.setIcon(img22);
-		ico22.setBounds(500, 170, 50, 50);
-		this.getDesktop().add(ico22);
-
-		this.getToolPhyNonLinarPlaneModels().setBounds(555, 180, 90, 30);
-		this.getToolPhyNonLinarPlaneModels().setBackground(backColor);
-		this.getToolPhyNonLinarPlaneModels().setBorderPainted(false);
-		this.getToolPhyNonLinarPlaneModels().setFont(toolFont);
-		this.getToolPhyNonLinarPlaneModels().removeListeners();
-		this.getToolPhyNonLinarPlaneModels().addActionListener(this);
-		this.getToolPhyNonLinarPlaneModels().setEnabled(false);
-		this.getDesktop().add(this.getToolPhyNonLinarPlaneModels());
-
-		// Plates
-		ImageIcon img23 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico23 = new JLabel();
-		ico23.setIcon(img23);
-		ico23.setBounds(650, 170, 50, 50);
-		this.getDesktop().add(ico23);
-
-		this.getToolPhyNonLinearPlateModels().setBounds(705, 180, 90, 30);
-		this.getToolPhyNonLinearPlateModels().setBackground(backColor);
-		this.getToolPhyNonLinearPlateModels().setBorderPainted(false);
-		this.getToolPhyNonLinearPlateModels().setFont(toolFont);
-		this.getToolPhyNonLinearPlateModels().removeListeners();
-		this.getToolPhyNonLinearPlateModels().addActionListener(this);
-		this.getToolPhyNonLinearPlateModels().setEnabled(false);
-		this.getDesktop().add(this.getToolPhyNonLinearPlateModels());
-
-		// Shells
-		ImageIcon img24 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico24 = new JLabel();
-		ico24.setIcon(img24);
-		ico24.setBounds(800, 170, 50, 50);
-		this.getDesktop().add(ico24);
-
-		this.getToolPhyNonLinearShellModels().setBounds(855, 180, 90, 30);
-		this.getToolPhyNonLinearShellModels().setBackground(backColor);
-		this.getToolPhyNonLinearShellModels().setBorderPainted(false);
-		this.getToolPhyNonLinearShellModels().setFont(toolFont);
-		this.getToolPhyNonLinearShellModels().removeListeners();
-		this.getToolPhyNonLinearShellModels().addActionListener(this);
-		this.getToolPhyNonLinearShellModels().setEnabled(false);
-		this.getDesktop().add(this.getToolPhyNonLinearShellModels());
-
-		// Solids
-		ImageIcon img25 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico25 = new JLabel();
-		ico25.setIcon(img25);
-		ico25.setBounds(950, 170, 50, 50);
-		this.getDesktop().add(ico25);
-
-		this.getToolPhyNonLinearSolidModels().setBounds(1005, 180, 90, 30);
-		this.getToolPhyNonLinearSolidModels().setBackground(backColor);
-		this.getToolPhyNonLinearSolidModels().setBorderPainted(false);
-		this.getToolPhyNonLinearSolidModels().setFont(toolFont);
-		this.getToolPhyNonLinearSolidModels().removeListeners();
-		this.getToolPhyNonLinearSolidModels().addActionListener(this);
-		this.getToolPhyNonLinearSolidModels().setEnabled(false);
-		this.getDesktop().add(this.getToolPhyNonLinearSolidModels());
-
-		// Static Geometrically Nonlinear Analysis of:
-		JLabel title3 = new JLabel("Static Geometrically Nonlinear Analysis of:");
-		title3.setBounds(350, 250, 300, 20);
-		title3.setBackground(backColor);
-		title3.setFont(titleFont);
-		this.getDesktop().add(title3);
-
-		// Frames
-		ImageIcon img31 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico31 = new JLabel();
-		ico31.setIcon(img31);
-		ico31.setBounds(350, 270, 50, 50);
-		this.getDesktop().add(ico31);
-
-		this.getToolGeoNonLinearFrameModels().setBounds(405, 280, 90, 30);
-		this.getToolGeoNonLinearFrameModels().setBackground(backColor);
-		this.getToolGeoNonLinearFrameModels().setBorderPainted(false);
-		this.getToolGeoNonLinearFrameModels().setFont(toolFont);
-		this.getToolGeoNonLinearFrameModels().removeListeners();
-		this.getToolGeoNonLinearFrameModels().addActionListener(this);
-		this.getToolGeoNonLinearFrameModels().setEnabled(false);
-		this.getDesktop().add(this.getToolGeoNonLinearFrameModels());
-
-		// Planes
-		ImageIcon img32 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico32 = new JLabel();
-		ico32.setIcon(img32);
-		ico32.setBounds(500, 270, 50, 50);
-		this.getDesktop().add(ico32);
-
-		this.getToolGeoNonLinarPlaneModels().setBounds(555, 280, 90, 30);
-		this.getToolGeoNonLinarPlaneModels().setBackground(backColor);
-		this.getToolGeoNonLinarPlaneModels().setBorderPainted(false);
-		this.getToolGeoNonLinarPlaneModels().setFont(toolFont);
-		this.getToolGeoNonLinarPlaneModels().removeListeners();
-		this.getToolGeoNonLinarPlaneModels().addActionListener(this);
-		this.getToolGeoNonLinarPlaneModels().setEnabled(false);
-		this.getDesktop().add(this.getToolGeoNonLinarPlaneModels());
-
-		// Plates
-		ImageIcon img33 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico33 = new JLabel();
-		ico33.setIcon(img33);
-		ico33.setBounds(650, 270, 50, 50);
-		this.getDesktop().add(ico33);
-
-		this.getToolGeoNonLinearPlateModels().setBounds(705, 280, 90, 30);
-		this.getToolGeoNonLinearPlateModels().setBackground(backColor);
-		this.getToolGeoNonLinearPlateModels().setBorderPainted(false);
-		this.getToolGeoNonLinearPlateModels().setFont(toolFont);
-		this.getToolGeoNonLinearPlateModels().removeListeners();
-		this.getToolGeoNonLinearPlateModels().addActionListener(this);
-		this.getToolGeoNonLinearPlateModels().setEnabled(false);
-		this.getDesktop().add(this.getToolGeoNonLinearPlateModels());
-
-		// Shells
-		ImageIcon img34 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico34 = new JLabel();
-		ico34.setIcon(img34);
-		ico34.setBounds(800, 270, 50, 50);
-		this.getDesktop().add(ico34);
-
-		this.getToolGeoNonLinearShellModels().setBounds(855, 280, 90, 30);
-		this.getToolGeoNonLinearShellModels().setBackground(backColor);
-		this.getToolGeoNonLinearShellModels().setBorderPainted(false);
-		this.getToolGeoNonLinearShellModels().setFont(toolFont);
-		this.getToolGeoNonLinearShellModels().removeListeners();
-		this.getToolGeoNonLinearShellModels().addActionListener(this);
-		this.getToolGeoNonLinearShellModels().setEnabled(false);
-		this.getDesktop().add(this.getToolGeoNonLinearShellModels());
-
-		// Solids
-		ImageIcon img35 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico35 = new JLabel();
-		ico35.setIcon(img35);
-		ico35.setBounds(950, 270, 50, 50);
-		this.getDesktop().add(ico35);
-
-		this.getToolGeoNonLinearSolidModels().setBounds(1005, 280, 90, 30);
-		this.getToolGeoNonLinearSolidModels().setBackground(backColor);
-		this.getToolGeoNonLinearSolidModels().setBorderPainted(false);
-		this.getToolGeoNonLinearSolidModels().setFont(toolFont);
-		this.getToolGeoNonLinearSolidModels().removeListeners();
-		this.getToolGeoNonLinearSolidModels().addActionListener(this);
-		this.getToolGeoNonLinearSolidModels().setEnabled(false);
-		this.getDesktop().add(this.getToolGeoNonLinearSolidModels());
-
-		// Dynamic Linear Analysis of:
-		JLabel title4 = new JLabel("Dynamic Linear Analysis of:");
-		title4.setBounds(350, 350, 300, 20);
-		title4.setBackground(backColor);
-		title4.setFont(titleFont);
-		this.getDesktop().add(title4);
-
-		// Frames
-		ImageIcon img41 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico41 = new JLabel();
-		ico41.setIcon(img41);
-		ico41.setBounds(350, 370, 50, 50);
-		this.getDesktop().add(ico41);
-
-		this.getToolDynamicLinearFrameModels().setBounds(405, 380, 90, 30);
-		this.getToolDynamicLinearFrameModels().setBackground(backColor);
-		this.getToolDynamicLinearFrameModels().setBorderPainted(false);
-		this.getToolDynamicLinearFrameModels().setFont(toolFont);
-		this.getToolDynamicLinearFrameModels().removeListeners();
-		this.getToolDynamicLinearFrameModels().addActionListener(this);
-		this.getToolDynamicLinearFrameModels().setEnabled(false);
-		this.getDesktop().add(this.getToolDynamicLinearFrameModels());
-
-		// Planes
-		ImageIcon img42 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico42 = new JLabel();
-		ico42.setIcon(img42);
-		ico42.setBounds(500, 370, 50, 50);
-		this.getDesktop().add(ico42);
-
-		this.getToolDynamicLinearPlaneModels().setBounds(555, 380, 90, 30);
-		this.getToolDynamicLinearPlaneModels().setBackground(backColor);
-		this.getToolDynamicLinearPlaneModels().setBorderPainted(false);
-		this.getToolDynamicLinearPlaneModels().setFont(toolFont);
-		this.getToolDynamicLinearPlaneModels().removeListeners();
-		this.getToolDynamicLinearPlaneModels().addActionListener(this);
-		this.getToolDynamicLinearPlaneModels().setEnabled(false);
-		this.getDesktop().add(this.getToolDynamicLinearPlaneModels());
-
-		// Plates
-		ImageIcon img43 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico43 = new JLabel();
-		ico43.setIcon(img43);
-		ico43.setBounds(650, 370, 50, 50);
-		this.getDesktop().add(ico43);
-
-		this.getToolDynamicLinearPlateModels().setBounds(705, 380, 90, 30);
-		this.getToolDynamicLinearPlateModels().setBackground(backColor);
-		this.getToolDynamicLinearPlateModels().setBorderPainted(false);
-		this.getToolDynamicLinearPlateModels().setFont(toolFont);
-		this.getToolDynamicLinearPlateModels().removeListeners();
-		this.getToolDynamicLinearPlateModels().addActionListener(this);
-		this.getToolDynamicLinearPlateModels().setEnabled(false);
-		this.getDesktop().add(this.getToolDynamicLinearPlateModels());
-
-		// Shells
-		ImageIcon img44 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico44 = new JLabel();
-		ico44.setIcon(img44);
-		ico44.setBounds(800, 370, 50, 50);
-		this.getDesktop().add(ico44);
-
-		this.getToolDynamicLinearShellModels().setBounds(855, 380, 90, 30);
-		this.getToolDynamicLinearShellModels().setBackground(backColor);
-		this.getToolDynamicLinearShellModels().setBorderPainted(false);
-		this.getToolDynamicLinearShellModels().setFont(toolFont);
-		this.getToolDynamicLinearShellModels().removeListeners();
-		this.getToolDynamicLinearShellModels().addActionListener(this);
-		this.getToolDynamicLinearShellModels().setEnabled(false);
-		this.getDesktop().add(this.getToolDynamicLinearShellModels());
-
-		// Solids
-		ImageIcon img45 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico45 = new JLabel();
-		ico45.setIcon(img45);
-		ico45.setBounds(950, 370, 50, 50);
-		this.getDesktop().add(ico45);
-
-		this.getToolDynamicLinearSolidModels().setBounds(1005, 380, 90, 30);
-		this.getToolDynamicLinearSolidModels().setBackground(backColor);
-		this.getToolDynamicLinearSolidModels().setBorderPainted(false);
-		this.getToolDynamicLinearSolidModels().setFont(toolFont);
-		this.getToolDynamicLinearSolidModels().removeListeners();
-		this.getToolDynamicLinearSolidModels().addActionListener(this);
-		this.getToolDynamicLinearSolidModels().setEnabled(false);
-		this.getDesktop().add(this.getToolDynamicLinearSolidModels());
-
-		// Others INSANE Tools:
-		JLabel title5 = new JLabel("Others INSANE Tools:");
-		title5.setBounds(350, 450, 300, 20);
-		title5.setBackground(backColor);
-		title5.setFont(titleFont);
-		this.getDesktop().add(title5);
-
-		// Cross section Editor
-		ImageIcon img51 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico51 = new JLabel();
-		ico51.setIcon(img51);
-		ico51.setBounds(350, 470, 50, 50);
-		this.getDesktop().add(ico51);
-
-		this.getToolCrossSection().setBounds(405, 480, 90, 30);
-		this.getToolCrossSection().setBackground(backColor);
-		this.getToolCrossSection().setBorderPainted(false);
-		this.getToolCrossSection().setFont(toolFont);
-		this.getToolCrossSection().removeListeners();
-		this.getToolCrossSection().addActionListener(this);
-		this.getDesktop().add(this.getToolCrossSection());
-
-		// INSANE Mesh
-		ImageIcon img52 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico52 = new JLabel();
-		ico52.setIcon(img52);
-		ico52.setBounds(500, 470, 50, 50);
-		this.getDesktop().add(ico52);
-
-		this.getToolMesh().setBounds(555, 480, 90, 30);
-		this.getToolMesh().setBackground(backColor);
-		this.getToolMesh().setBorderPainted(false);
-		this.getToolMesh().setFont(toolFont);
-		this.getToolMesh().removeListeners();
-		this.getToolMesh().addActionListener(this);
-		this.getToolMesh().setEnabled(false);
-		this.getDesktop().add(this.getToolMesh());
-
-		// Solver from File
-		ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico53 = new JLabel();
-		ico53.setIcon(img53);
-		ico53.setBounds(650, 470, 50, 50);
-		this.getDesktop().add(ico53);
-
-		this.getToolSolverFromFile().setBounds(705, 480, 90, 30);
-		this.getToolSolverFromFile().setBackground(backColor);
-		this.getToolSolverFromFile().setBorderPainted(false);
-		this.getToolSolverFromFile().setFont(toolFont);
-		this.getToolSolverFromFile().removeListeners();
-		this.getToolSolverFromFile().addActionListener(this);
-		this.getToolSolverFromFile().setEnabled(true);
-		this.getDesktop().add(this.getToolSolverFromFile());
-
-		// Post Processor from File
-		ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico54 = new JLabel();
-		ico54.setIcon(img54);
-		ico54.setBounds(800, 470, 50, 50);
-		this.getDesktop().add(ico54);
-
-		this.getToolPosFromFile().setBounds(855, 480, 90, 30);
-		this.getToolPosFromFile().setBackground(backColor);
-		this.getToolPosFromFile().setBorderPainted(false);
-		this.getToolPosFromFile().setFont(toolFont);
-		this.getToolPosFromFile().removeListeners();
-		this.getToolPosFromFile().addActionListener(this);
-		this.getToolPosFromFile().setEnabled(true);
-		this.getDesktop().add(this.getToolPosFromFile());
-
-		// XYZPlot
-		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico55 = new JLabel();
-		ico55.setIcon(img55);
-		ico55.setBounds(950, 470, 50, 50);
-		this.getDesktop().add(ico55);
-
-		this.getToolXYZPlot().setBounds(1005, 480, 90, 30);
-		this.getToolXYZPlot().setBackground(backColor);
-		this.getToolXYZPlot().setBorderPainted(false);
-		this.getToolXYZPlot().setFont(toolFont);
-		this.getToolXYZPlot().removeListeners();
-		this.getToolXYZPlot().addActionListener(this);
-		this.getToolXYZPlot().setEnabled(true);
-		this.getDesktop().add(this.getToolXYZPlot());
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public void addInternalFrame(JInternalFrame intFrame) {
 		if (!initialized) {
 			this.initialized = true;
 			desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
 			desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
-			this.setDesktopInterface();
 		}
 		super.addInternalFrame(intFrame);
 		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
