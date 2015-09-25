@@ -30,7 +30,6 @@ import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.solution.iterativeStrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
@@ -47,46 +46,44 @@ import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since March 2005, last modified August 2012
  */
-/**
- * @author FELICIO
- *
- */
 public class StandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private Assembler assembler;
-	private int numMaxIterations;
-	private int currentIteration;
-	private double currentError;
-	private IVector dx;
-	private IVector x;
-	private IVector initialX;
-	private IVector dxp;
-	private IVector dxq;
-	private IVector p;
-	private IVector r;
-	private IVector constantLoad;
-	private IMatrix cuu;
-	private IVector f;
-	private IVector q;
-	private double loadFactorTotal;
-	private double initialLoadFactor;
-	private int numEq;
-	private double tolerance;
-	private IterativeStrategy is;
-	private boolean convResult;
-	private byte convType;
-	private byte equilibriumType = 1;
-	private int label;
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
-	private ToleranceControl toleranceControl = new ToleranceControl();
-	private SolverAdapter solverAdapter;
-	private double loadFactorMultiplier;
 	
-	private int stepCount = 0;
+	protected Assembler assembler;
+	protected int numMaxIterations;
+	protected int currentIteration;
+	protected double currentError;
+	protected IVector dx;
+	protected IVector x;
+	protected IVector initialX;
+	protected IVector dxp;
+	protected IVector dxq;
+	protected IVector p;
+	protected IVector r;
+	protected IVector constantLoad;
+	protected IMatrix cuu;
+	protected IVector f;
+	protected IVector q;
+	protected double loadFactorTotal;
+	protected double initialLoadFactor;
+	protected int numEq;
+	protected double tolerance;
+	protected IterativeStrategy is;
+	protected boolean convResult;
+	protected byte convType;
+	protected byte equilibriumType = 1;
+	protected int label;
+	
+	protected ToleranceControl toleranceControl = new ToleranceControl();
+	protected SolverAdapter solverAdapter;
+	protected double loadFactorMultiplier;
+	
+	protected int stepCount = 0;
 	
 	/**
 	 * Constructor method.
@@ -115,7 +112,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public void execute() throws Exception {
-          
         int tempCount = 1;
 
 		x = assembler.getXu();
@@ -137,9 +133,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		stepCount++;
 
 		currentIteration = 1;
-
 		for (int j = 0; j < numMaxIterations; j++) {
-			
 			System.out.print(".");
 			
 			if (toleranceControl.isControled()) {
@@ -156,10 +150,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-//			String msg = String.format("%03d_%03d", this.getIs().getStep().getLabel(), this.getCurrentIteration());
-//			cuu.dump(msg);	
-			this.getXPXQ();
-//			this.getXPandXQ();
+		//	this.getXPXQ();
+			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {
@@ -171,36 +163,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			} else {
 				lf = is.getCorrector();
 			}
-
 			this.assignStepState(lf);
 
 			this.f = assembler.getFp();
 			
-			boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
-			
-			if (updatedAssembler) {
-				this.setProportionalLoad(this.getAssembler().setProportionalLoad());
-				this.setConstantLoad(this.getAssembler().setConstantLoad());
-				this.setR(p.scale2(loadFactorTotal));
-				this.setX(assembler.getXu());
-				if (r.getSize() != f.getSize()) { f.setSize(r.getSize()); }
-				if (r.getSize() != q.getSize()) { q.setSize(r.getSize()); }
-				if (x.getSize() != dx.getSize()) { dx.setSize(x.getSize()); }
-				if (x.getSize() != dxp.getSize()) { dxp.setSize(x.getSize()); }
-				if (x.getSize() != dxq.getSize()) { dxq.setSize(x.getSize()); }
-								if (is instanceof ArcLengthControl) {
-					if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
-						((ArcLengthControl) is).getIncX().setSize(x.getSize());
-					}
-					if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
-						((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
-					}
-				}
-				this.f = assembler.getFp();
-			}
-			
 			q.sub(r, this.f);
-
 			setConvergence();
 			this.hasChanged();
 			this.setChanged();
@@ -223,26 +190,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** Evaluates XP and XQ. */
-	private void getXPXQ() {
-
+	protected void getXPXQ() {
 		Thread[] threads = new Thread[2];
-
 		threads[0] = new Thread() {
-
 			@Override
 			public void run() {
 				dxp = solverAdapter.getXP(cuu, p);
 			}
-
 		};
 
 		threads[1] = new Thread() {
-
 			@Override
 			public void run() {
 				dxq = solverAdapter.getXQ(cuu, q);
 			}
-
 		};
 
 		try {
@@ -253,9 +214,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** Evaluates XP and XQ. */
-	@SuppressWarnings("unused")
-	private void getXPandXQ() {
-
+	protected void getXPandXQ() {
 		if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
 			IVector x = new IVector(p);
 			dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
@@ -318,17 +277,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public void assignStepState(double lambda) {
-
 		solverAdapter.assignAndUpdateSolverVariables(lambda);
-
 		dx.add(dxp.scale2(lambda), dxq);
 		x.add(dx);
 		assembler.setXu(x);
-
 		r.add(p.scale2(lambda));
-
 		loadFactorTotal += lambda;
-
 	}
 
 	/** {@inheritDoc} */
@@ -596,8 +550,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return this.is;
 	}
 
-
-
 	/** {@inheritDoc} */
 	public int getLabel() {
 		return this.label;
@@ -738,5 +690,5 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setLoadFactorMultiplier(double loadFactorMultiplier) {
 		this.loadFactorMultiplier = loadFactorMultiplier;
 	}
-
+	
 }
