@@ -37,13 +37,18 @@ import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 
-/** This class interprets some sequences and creates PlotModels. 
+/**
+ * This class interprets some sequences and creates PlotModels.
+ * 
  * @author Samuel Penna, Filipe Emanuel.
- * @since October 2012. */
+ * @since October 2012.
+ */
 public class PlotModelCreator {
 
-	/**@param s A String.
-	 * @return A PlotModel. */
+	/**
+	 * @param s A String.
+	 * @return A PlotModel.
+	 */
 	public static PlotModel createPlotModelSequences(String s) {
 
 		DecimalFormat exp = new DecimalFormat("0.00E00");
@@ -59,11 +64,11 @@ public class PlotModelCreator {
 		IPoint3d endY = new IPoint3d(0.0, 150.0);
 		Axis y = new Axis("Sequences", originY, endY);
 		y.setMainMark(21.0);
-		y.setSecondaryMark(6.0);		
+		y.setSecondaryMark(6.0);
 		y.setNumberFormat(exp);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
-		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();				
+		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();
 
 		try {
 
@@ -71,26 +76,32 @@ public class PlotModelCreator {
 			BufferedReader reader = new BufferedReader(new StringReader(s));
 
 			int l = 0;
-			while ((line = reader.readLine()) != null) {			
+			while ((line = reader.readLine()) != null) {
 
 				String[] dataValue = null;
 
-				dataValue = line.split("\t");					
+				dataValue = line.split("\t");
 				sequenceList.add(new ISequence());
 				sequenceList.get(l).setLabel(dataValue[0]);
 
-				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>(); 
-
-				line = reader.readLine();
-				dataValue = line.split("\t");			
-				for (int i = 0; i < dataValue.length; i++) { pointsList.add(new IPoint3d()); }				
-				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setX(Double.parseDouble(dataValue[i])); }
+				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 
 				line = reader.readLine();
 				dataValue = line.split("\t");
-				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setY(Double.parseDouble(dataValue[i])); }
+				for (int i = 0; i < dataValue.length; i++) {
+					pointsList.add(new IPoint3d());
+				}
+				for (int i = 0; i < dataValue.length; i++) {
+					pointsList.get(i).setX(Double.parseDouble(dataValue[i]));
+				}
 
-				sequenceList.get(l).setPointsList(pointsList);				
+				line = reader.readLine();
+				dataValue = line.split("\t");
+				for (int i = 0; i < dataValue.length; i++) {
+					pointsList.get(i).setY(Double.parseDouble(dataValue[i]));
+				}
+
+				sequenceList.get(l).setPointsList(pointsList);
 				sequenceList.get(l).setInfLimit(sequenceList.get(l).getPointsList().get(0));
 				sequenceList.get(l).setSupLimit(sequenceList.get(l).getPointsList().get(sequenceList.get(l).getPointsList().size() - 1));
 
@@ -109,9 +120,11 @@ public class PlotModelCreator {
 		return graphicTest;
 
 	}
-	
-	/**@param sequenceList A array of isequences.
-	 * @return A PlotModel. */
+
+	/**
+	 * @param sequenceList A array of isequences.
+	 * @return A PlotModel.
+	 */
 	public static PlotModel createPlotModelSequences(ArrayList<ISequence> sequenceList) {
 
 		DecimalFormat exp = new DecimalFormat("0.00E00");
@@ -127,51 +140,51 @@ public class PlotModelCreator {
 		IPoint3d endY = new IPoint3d(0.0, 150.0);
 		Axis y = new Axis("Sequences", originY, endY);
 		y.setMainMark(21.0);
-		y.setSecondaryMark(6.0);		
+		y.setSecondaryMark(6.0);
 		y.setNumberFormat(exp);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
-//		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();				
-//		sequenceList.add(s);
-		
-//		try {
-//
-//			String line = "";
-//			BufferedReader reader = new BufferedReader(new StringReader(s));
-//
-//			int l = 0;
-//			while ((line = reader.readLine()) != null) {			
-//
-//				String[] dataValue = null;
-//
-//				dataValue = line.split("\t");					
-//				sequenceList.add(new ISequence());
-//				sequenceList.get(l).setLabel(dataValue[0]);
-//
-//				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>(); 
-//
-//				line = reader.readLine();
-//				dataValue = line.split("\t");			
-//				for (int i = 0; i < dataValue.length; i++) { pointsList.add(new IPoint3d()); }				
-//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setX(Double.parseDouble(dataValue[i])); }
-//
-//				line = reader.readLine();
-//				dataValue = line.split("\t");
-//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setY(Double.parseDouble(dataValue[i])); }
-//
-//				sequenceList.get(l).setPointsList(pointsList);				
-//				sequenceList.get(l).setInfLimit(sequenceList.get(l).getPointsList().get(0));
-//				sequenceList.get(l).setSupLimit(sequenceList.get(l).getPointsList().get(sequenceList.get(l).getPointsList().size() - 1));
-//
-//				line = reader.readLine();
-//
-//				l++;
-//
-//			}
-//
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		}
+		//		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();				
+		//		sequenceList.add(s);
+
+		//		try {
+		//
+		//			String line = "";
+		//			BufferedReader reader = new BufferedReader(new StringReader(s));
+		//
+		//			int l = 0;
+		//			while ((line = reader.readLine()) != null) {			
+		//
+		//				String[] dataValue = null;
+		//
+		//				dataValue = line.split("\t");					
+		//				sequenceList.add(new ISequence());
+		//				sequenceList.get(l).setLabel(dataValue[0]);
+		//
+		//				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>(); 
+		//
+		//				line = reader.readLine();
+		//				dataValue = line.split("\t");			
+		//				for (int i = 0; i < dataValue.length; i++) { pointsList.add(new IPoint3d()); }				
+		//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setX(Double.parseDouble(dataValue[i])); }
+		//
+		//				line = reader.readLine();
+		//				dataValue = line.split("\t");
+		//				for (int i = 0; i < dataValue.length; i++) { pointsList.get(i).setY(Double.parseDouble(dataValue[i])); }
+		//
+		//				sequenceList.get(l).setPointsList(pointsList);				
+		//				sequenceList.get(l).setInfLimit(sequenceList.get(l).getPointsList().get(0));
+		//				sequenceList.get(l).setSupLimit(sequenceList.get(l).getPointsList().get(sequenceList.get(l).getPointsList().size() - 1));
+		//
+		//				line = reader.readLine();
+		//
+		//				l++;
+		//
+		//			}
+		//
+		//		} catch (IOException e) {
+		//			e.printStackTrace();
+		//		}
 
 		PlotModel graphicTest = new PlotModel("Sequences", "Sequences", axisList, sequenceList);
 
@@ -179,8 +192,10 @@ public class PlotModelCreator {
 
 	}
 
-	/**@param s A String.
-	 * @return A PlotModel. */
+	/**
+	 * @param s A String.
+	 * @return A PlotModel.
+	 */
 	public static PlotModel createPlotModelMaxValues(String s) {
 
 		DecimalFormat exp = new DecimalFormat("0.00E00");
@@ -196,11 +211,11 @@ public class PlotModelCreator {
 		IPoint3d endY = new IPoint3d(0.0, 150.0);
 		Axis y = new Axis("Sequences", originY, endY);
 		y.setMainMark(21.0);
-		y.setSecondaryMark(6.0);		
+		y.setSecondaryMark(6.0);
 		y.setNumberFormat(exp);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
-		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();				
+		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();
 
 		try {
 
@@ -212,26 +227,28 @@ public class PlotModelCreator {
 			int l = 0;
 			while ((line = reader.readLine()) != null) {
 
-				dataValue = line.split("\t");					
+				dataValue = line.split("\t");
 				sequenceList.add(new ISequence());
 				sequenceList.get(l).setLabel(dataValue[0]);
 
-				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();			
+				ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
 				sequenceList.get(l).setPointsList(pointsList);
 
 				int i = 0;
 				boolean stillPoints = true;
 				line = reader.readLine();
-						
+
 				while (stillPoints) {
 					dataValue = line.split("\t");
 					pointsList.add(new IPoint3d());
 					pointsList.get(i).setX(Double.parseDouble(dataValue[0]));
-					pointsList.get(i).setY(Double.parseDouble(dataValue[1]));				
+					pointsList.get(i).setY(Double.parseDouble(dataValue[1]));
 					i++;
 					line = reader.readLine();
-					if (line == null || line.equals("")) { stillPoints = false; }
-				}				
+					if (line == null || line.equals("")) {
+						stillPoints = false;
+					}
+				}
 				l++;
 			}
 		} catch (IOException e) {

@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 /**
  * A dialog to Grid Command.
+ * 
  * @author Samuel Penna, Debora Cordeiro, Roque Pitangueira,
  * @since 22/06/2007
  * @version 16/10/2009
@@ -87,6 +88,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent A JInternalFrame.
 	 */
 	public GridSettingsDialog(JInternalFrame parent) {
@@ -113,18 +115,18 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		this.setIconImage(ico);
 
 		this.setAlwaysOnTop(true);
-		
+
 		Dimension dimTxtFields = new Dimension(45, 25);
-		
-		txtfW = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getXGridMax()+"");
+
+		txtfW = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getXGridMax() + "");
 		this.setDimensionComponent(txtfW, dimTxtFields);
-		txtfH = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getYGridMax()+"");
+		txtfH = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getYGridMax() + "");
 		this.setDimensionComponent(txtfH, dimTxtFields);
-		txtfDX = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncX()+"");
+		txtfDX = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncX() + "");
 		this.setDimensionComponent(txtfDX, dimTxtFields);
-		txtfDY = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncY()+"");
+		txtfDY = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncY() + "");
 		this.setDimensionComponent(txtfDY, dimTxtFields);
-				
+
 		txtfGridColor = new JTextField();
 		txtfGridColor.setEditable(false);
 		txtfGridColor.setBackground(state.getGridColor());
@@ -140,7 +142,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 		lblH = new JLabel("Height");
 		this.setDimensionComponent(lblH, new Dimension(55, 25));
-		
+
 		lblDX = new JLabel("DX");
 		this.setDimensionComponent(lblDX, new Dimension(55, 25));
 
@@ -158,12 +160,12 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Buttons
-		Dimension dimButtons = new Dimension(85, 25);		
+		Dimension dimButtons = new Dimension(85, 25);
 
 		btnApply = new JButton("Apply");
 		this.setDimensionComponent(btnApply, dimButtons);
 		btnApply.addActionListener(this);
-		
+
 		btnOk = new JButton(bundle.getString("btnOk2"));
 		this.setDimensionComponent(btnOk, dimButtons);
 		btnOk.addActionListener(this);
@@ -180,7 +182,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		btnGridColor = new JButton(bundle.getString("btnGridColorChoose"));
 		this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
 		btnGridColor.addActionListener(this);
-		
+
 		// ----------------------------------------------------------------------
 		// panel GridSpacing
 		FlowLayout layout1 = new FlowLayout(FlowLayout.CENTER);
@@ -256,6 +258,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Sets the dimensions for the components.
+	 * 
 	 * @param comp The Component.
 	 * @param dim The Dimension.
 	 */
@@ -268,6 +271,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Returns the option_button.
+	 * 
 	 * @return optionButton
 	 */
 	public int getOptionButton() {
@@ -299,15 +303,15 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 	}
 
 	/** Apply the chooses. */
-	private void applySettings() {			
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncX(Double.parseDouble(this.txtfDX.getText()));
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncY(Double.parseDouble(this.txtfDY.getText()));			
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMax(Double.parseDouble(this.txtfW.getText()));			
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));			
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMax(Double.parseDouble(this.txtfH.getText()));			
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));		
+	private void applySettings() {
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncX(Double.parseDouble(this.txtfDX.getText()));
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncY(Double.parseDouble(this.txtfDY.getText()));
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMax(Double.parseDouble(this.txtfW.getText()));
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMax(Double.parseDouble(this.txtfH.getText()));
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));
 		//	((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** Apply the colors. */
@@ -317,7 +321,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		state.setBgcolor(txtfBackground.getBackground());
 		//((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-	}	
+	}
 
 	/**
 	 * Sets the number format.
@@ -330,6 +334,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the gridw the double.
 	 */
 	public double getGridw() {
@@ -338,6 +343,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Set the double to gridw.
+	 * 
 	 * @param gridw the gridw to set
 	 */
 	public void setGridw(double gridw) {
@@ -346,6 +352,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the gridh the double.
 	 */
 	public double getGridh() {
@@ -354,6 +361,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Set the double to gridh.
+	 * 
 	 * @param gridh the gridh to set
 	 */
 	public void setGridh(double gridh) {
@@ -361,4 +369,3 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 	}
 
 } // end
-

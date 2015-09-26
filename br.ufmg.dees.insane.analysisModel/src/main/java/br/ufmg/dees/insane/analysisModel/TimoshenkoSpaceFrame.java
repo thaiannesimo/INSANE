@@ -467,16 +467,16 @@ public class TimoshenkoSpaceFrame extends AnalysisModel implements Serializable 
 		return 6 * n;
 	}
 	
-	public BooleanPointValues getTemperatureAffectedInternalVariables(){
-		BooleanPointValues TemperatureAffectedInternalVariables = new BooleanPointValues();
-		TemperatureAffectedInternalVariables.addPointValue(true);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		return TemperatureAffectedInternalVariables;
-
+	/** {@inheritDoc} */
+	public BooleanPointValues getTemperatureAffectedInternalVariables() {
+		BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
+		temperatureAffectedInternalVariables.addPointValue(true);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		return temperatureAffectedInternalVariables;
 	}
 }
 

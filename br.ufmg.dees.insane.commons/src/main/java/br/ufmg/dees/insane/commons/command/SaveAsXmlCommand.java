@@ -39,8 +39,11 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
+ *         & Bernis, Anna.
  * @since 2015
  */
 
@@ -55,6 +58,7 @@ public class SaveAsXmlCommand implements Command {
 
 	/**
 	 * the {@link Constructor#}.
+	 * 
 	 * @param parent the internal interface
 	 */
 	public SaveAsXmlCommand(InsaneInternalInterface parent) {
@@ -68,7 +72,7 @@ public class SaveAsXmlCommand implements Command {
 
 		boolean aux = false;
 
-		while (aux == false) {
+		while (aux) {
 
 			chooser.setFileFilter(filter);
 			int returnVal = chooser.showSaveDialog(parent);
@@ -77,25 +81,23 @@ public class SaveAsXmlCommand implements Command {
 				parentPath = chooser.getSelectedFile().getParent();
 				fileName = chooser.getSelectedFile().getName();
 				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
-	
-				
 
-				boolean extentionDEG = fileName.endsWith("-DEG.xml");	
+				boolean extentionDEG = fileName.endsWith("-DEG.xml");
 				boolean extension = fileName.endsWith(".xml");
 
-				if (extentionDEG == true) {
+				if (extentionDEG) {
 					int i = fileName.lastIndexOf('-');
 
 					if (i > 0 && i < fileName.length() - 1) {
 						fileName = fileName.substring(0, i);
 					}
-				} else { 
+				} else {
 
-					if (extension == true) {
+					if (extension) {
 						int i = fileName.lastIndexOf('.');
 
 						if (i > 0 && i < fileName.length() - 1) {
-							fileName = fileName.substring(0, i);						
+							fileName = fileName.substring(0, i);
 						}
 					}
 				}
@@ -105,56 +107,67 @@ public class SaveAsXmlCommand implements Command {
 
 				boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-				if  (ifFileExistsDEG == false){
+				if (ifFileExistsDEG) {
 					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "-DEG.xml");
 					boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
-					if (ifFileExists == false){
-						p.fillFile();	
+					if (ifFileExists) {
+						p.fillFile();
 						aux = true;
 					} else {
-						Object[] options = {"Yes", "No"};
-						int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists" , JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
+						Object[] options = { "Yes", "No" };
+						int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
 
 						if (answer == 0) {
 							p.fillFile();
 							aux = true;
-						} else { 
+						} else {
 							answer = -1;
 							aux = false;
 						}
 					}
-				} else {  
-					Object[] options = {"Yes", "No"};
-					int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists" , JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
+				} else {
+					Object[] options = { "Yes", "No" };
+					int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
 
 					if (answer == 0) {
 						p.fillFile();
 						aux = true;
-					} else { 
+					} else {
 						answer = -1;
 						aux = false;
 					}
-				}					
+				}
 			} else {
 				aux = true;
 			}
 		}
 	}
-	
 
+	/**
+	 * @return parent
+	 */
 	public InsaneInternalInterface getParent() {
 		return parent;
 	}
 
+	/**
+	 * @return chooser
+	 */
 	public JFileChooser getChooser() {
 		return chooser;
 	}
 
+	/**
+	 * @return fileName
+	 */
 	public String getFileName() {
 		return fileName;
 	}
 
+	/**
+	 * @return parentPath
+	 */
 	public String getParentPath() {
 		return parentPath;
 	}

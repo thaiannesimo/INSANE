@@ -314,21 +314,21 @@ public class Insane {
 				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre8" + File.separator + "bin");
 				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre8");
 
-				System.out.println (System.getProperty ("java.library.path"));
+				System.out.println(System.getProperty("java.library.path"));
 				System.out.println(System.getProperty("java.class.path"));
 				System.out.println(System.getProperty("java.home"));
 
 				if (os.contains("windows") || os.contains("Windows")) {
 					if (arq.contains("64")) {
-						System.loadLibrary("jogl_desktop");// para windows 64 bits
+						System.loadLibrary("jogl_desktop"); // para windows 64 bits
 					}
 				}
 				if (os.contains("linux") || os.contains("Linux")) {
 					if (arq.contains("64")) {
-						System.loadLibrary("libjogl_desktop");// para linux 64 bits
+						System.loadLibrary("libjogl_desktop"); // para linux 64 bits
 					}
 				}
-				
+
 			} finally {
 				field.set(clazz, original);
 				field.setAccessible(accessible);

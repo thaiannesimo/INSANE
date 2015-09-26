@@ -37,10 +37,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class delete a vertex, face and solid.
- * 
- * @author Ferreira, Reginaldo
- * @since 14/02/2007
- * @version 12/11/2007
  */
 public class DeleteVertex {
 

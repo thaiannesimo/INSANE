@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 /**
  * Command that makes only the vertices visible.
@@ -46,8 +45,6 @@ public class ShowVerticesCommand implements Command {
 		this.parent = parent;
 		
 	}
-	
-
 
 	/**
 	 * Sets the {@link VertexVisualizable} true, and the other ones false.
@@ -58,23 +55,18 @@ public class ShowVerticesCommand implements Command {
 		} else {
 			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		}
-		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();	
-		
 	}
 
 	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
-		
 	}
-
 
 	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

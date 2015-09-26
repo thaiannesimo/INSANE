@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.commons.command;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -41,17 +39,16 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHol
 
 /**
  * A command to add cubic edges.
+ * 
  * @author Gabriel Neves A. Ferreira, Roque Pitangueira, Samuel Silva Penna
  * @since 18 dez 2008
  */
 public class MakeHoleCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private boolean hasFaces;
+	private InternalInterface intFrame;
 	private ControllerJOGL controller;
 
-
-// *****************************************************************************
+	// *****************************************************************************
 
 	/** This constructor default. */
 	public MakeHoleCommand() {
@@ -60,63 +57,62 @@ public class MakeHoleCommand implements Command {
 	/**
 	 * 
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
-	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
 	public MakeHoleCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.hasFaces = hasFaces;
 		this.controller = intFrame.getView().getControllerJOGL();
 	}
 
-// ***************************************************************************
+	// ***************************************************************************
 
 	/**
 	 * The execute method.<br>
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		
+
 		ArrayList<Edge> eList = controller.getSelectedEdgesList();
 		Face faceOriginal = controller.getSelectedFacesList().get(0);
 		HalfEdgeDataStructure dataStructure = controller.getModel();
-		
-			if (eList.size() > 2) {
-				LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-				heList = dataStructure.getHalfEdgesToFace(eList);
-				
-				ConstructFace opMF = new ConstructFace(dataStructure);
-				opMF.addFace(heList);
-				Face faceHole = dataStructure.getFacesList().getLast();
-				
-				// kills the internal face and creates the hole on the original face
-				CreateHole opKFMH = new CreateHole(dataStructure);
-				opKFMH.makeHole(faceOriginal, faceHole);
 
-				controller.setModel(dataStructure);
-				controller.getView().getDrawingAreaJOGL().recompose();
-				controller.getView().getDrawingAreaJOGL().display();
-				
-				controller.deSelectAll();
-				heList.clear();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMPHMsg"), "Ooops...", 1);
-			}
-		
+		if (eList.size() > 2) {
+			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+			heList = dataStructure.getHalfEdgesToFace(eList);
+
+			ConstructFace opMF = new ConstructFace(dataStructure);
+			opMF.addFace(heList);
+			Face faceHole = dataStructure.getFacesList().getLast();
+
+			// kills the internal face and creates the hole on the original face
+			CreateHole opKFMH = new CreateHole(dataStructure);
+			opKFMH.makeHole(faceOriginal, faceHole);
+
+			controller.setModel(dataStructure);
+			controller.getView().getDrawingAreaJOGL().recompose();
+			controller.getView().getDrawingAreaJOGL().display();
+
+			controller.deSelectAll();
+			heList.clear();
+		} else {
+			//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMPHMsg"), "Ooops...", 1);
+		}
+
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 } // end of this class

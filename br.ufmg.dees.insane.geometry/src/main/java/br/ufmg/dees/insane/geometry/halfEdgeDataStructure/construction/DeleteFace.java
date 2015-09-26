@@ -33,9 +33,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
  * This class delete a face.
- * @author Ferreira, Reginaldo & Pitangueira, Roque.
- * @since 14/04/2007
- * @version 02/10/2007
  */
 public class DeleteFace {
 
@@ -43,9 +40,9 @@ public class DeleteFace {
 	private Face face;
 	private ArrayList<Object> objectsRemoved;
 
-
-	/** 
+	/**
 	 * This operator removes one face of the model.
+	 * 
 	 * @param mdlHE the half-edge data structure of the model.
 	 */
 	public DeleteFace(HalfEdgeDataStructure mdlHE) {
@@ -53,8 +50,9 @@ public class DeleteFace {
 		this.objectsRemoved = new ArrayList<Object>();
 	}
 
-	/** 
-	 * Removes the face from the Planar Subdivision. 
+	/**
+	 * Removes the face from the Planar Subdivision.
+	 * 
 	 * @param fc The face
 	 */
 	public void removeFace(Face fc) {
@@ -63,12 +61,13 @@ public class DeleteFace {
 		dataStructure.removeFace(face);
 	}
 
-	/** 
-	 * Returns a list with the objects that was removed. 
+	/**
+	 * Returns a list with the objects that was removed.
+	 * 
 	 * @return The list of objects
 	 */
 	public ArrayList<Object> getObjectsRemoved() {
 		return this.objectsRemoved;
 	}
 
-} 
+}

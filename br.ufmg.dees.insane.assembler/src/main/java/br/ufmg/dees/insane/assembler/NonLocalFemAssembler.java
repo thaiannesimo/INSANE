@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since October 2010, (13/10/2010)
  * @see FemAssembler
  */
-public class NonLocalFemAssembler extends FemAssembler{
+public class NonLocalFemAssembler extends FemAssembler {
 
 	private static final long serialVersionUID = 1L;
 
@@ -55,7 +55,7 @@ public class NonLocalFemAssembler extends FemAssembler{
 	}
 
 	/**
-	 * @throws Exception
+	 * @throws Exception e
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.nonLocal.NonLocalApproach#updateNonLocalVariables()
 	 */
 	public void updateLocalVariables() throws Exception {
@@ -70,11 +70,11 @@ public class NonLocalFemAssembler extends FemAssembler{
 				IVector intVar = element.getPointInternalVariables(dgn);
 				UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
 				UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
-				((NonLocalApproach)filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
+				((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
 			}
 		}
 	}
-		
+
 	/**
 	 * Compute the non local variables.
 	 * 
@@ -91,13 +91,7 @@ public class NonLocalFemAssembler extends FemAssembler{
 
 	/**
 	 * Compute the non local variables.
-	 * 
-	 * @param e IVector.
-	 * @param am AnalysisModel
-	 * @param mat Material
-	 * @param cv Constitutive variables.
-	 * @param previous Constitutive variables.
-	 * @return return a vector.
+	 * @throws Exception e
 	 */
 	public void updateNonLocalVariables() throws Exception {
 		throw new UnsupportedOperationException("Operation not supported");

@@ -57,13 +57,16 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
+ * partitioned in the form. <br>
  * 
- * | Auu | Aup | |X"u|   | Buu | Bup | |X'u|   | Cuu | Cup | |Xu|   |Rp|   |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
- * | Apu | App | |X"p|   | Bpu | Bpp | |X'p|   | Cpu | Cpp | |Xp|   |Ru|   |Fu| <br>
+ * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|
+ * <br>
+ * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * 
- * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
+ * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca,
+ *         Jamile Fuina, Guilherme Botelho
  * @since July 2005, last modified June 2015
  */
 public class FemAssembler implements Assembler, Serializable {
@@ -74,17 +77,20 @@ public class FemAssembler implements Assembler, Serializable {
 	private Model femModel;
 
 	/**
-	 * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
+	 * The size of the vector Xu It is the same of the number of unknown degrees
+	 * of freedom of the FemModel.
 	 */
 	private int sizeOfXu;
 
 	/**
-	 * The size of the vector X It is the same of the number of total degrees of freedom of the FemModel.
+	 * The size of the vector X It is the same of the number of total degrees of
+	 * freedom of the FemModel.
 	 */
 	private int sizeOfX;
 
 	/**
-	 * The size of the vector Xp It is the same of the number of prescribed degrees of freedom of the FemModel.
+	 * The size of the vector Xp It is the same of the number of prescribed
+	 * degrees of freedom of the FemModel.
 	 */
 	private int sizeOfXp;
 
@@ -335,9 +341,9 @@ public class FemAssembler implements Assembler, Serializable {
 					k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (k > 0) {
 						aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-//					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {						
-//						aux.setElement(j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-//						j++;
+						//					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {						
+						//						aux.setElement(j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+						//						j++;
 					}
 				}
 			}
@@ -747,7 +753,7 @@ public class FemAssembler implements Assembler, Serializable {
 	/** {@inheritDoc} */
 	public void numberEquations() {
 		initEquations();
-		
+
 		Node node;
 		ArrayList<Node> listNodes = femModel.getNodesList();
 		for (int k = 0; k < listNodes.size(); k++) {
@@ -764,7 +770,7 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public void initEquations() {
 		this.setSizeOfX(0);
@@ -863,11 +869,15 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/**
-	 * Numbers the equations of an Element.<p>
-	 * <b><i>Method numberNodeEquations() must have been previously called.</i></b><p>
+	 * Numbers the equations of an Element.
+	 * <p>
+	 * <b><i>Method numberNodeEquations() must have been previously
+	 * called.</i></b>
+	 * <p>
 	 * Positive numbers are related to possible displacements.<br>
 	 * Negative numbers are related to restraints to that displacement.<br>
 	 * Zero is related to invalid displacement to that type of AnalysisModel.
+	 * 
 	 * @see #numberNodeEquations
 	 * @param e The element
 	 * @return The element's equations
@@ -986,7 +996,7 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 			}
-			
+
 			// Setting element line initial internal variable loads
 			HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.getModel().getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
 			Set<Element> elmLineIniIntVarKeys = eliivlmap.keySet();
@@ -1010,7 +1020,7 @@ public class FemAssembler implements Assembler, Serializable {
 			Iterator<Element> elmAreaIniIntVarIter = elmAreaIniIntVarKeys.iterator();
 			while (elmAreaIniIntVarIter.hasNext()) {
 				Element elm = elmAreaIniIntVarIter.next();
-				ArrayList<ElementLoad> elList =eaiivlmap.get(elm);
+				ArrayList<ElementLoad> elList = eaiivlmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elAreaIniIntVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
@@ -1020,14 +1030,14 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.AREA_INITIAL_INTERNAL_VARIABLE, elAreaIniIntVarList);
 			}
-			
+
 			// Setting element line initial internal variable loads
 			HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
 			Set<Element> elmVolumeIniIntVarKeys = eviivlmap.keySet();
 			Iterator<Element> elmVolumeIniIntVarIter = elmVolumeIniIntVarKeys.iterator();
 			while (elmVolumeIniIntVarIter.hasNext()) {
 				Element elm = elmVolumeIniIntVarIter.next();
-				ArrayList<ElementLoad> elList =eviivlmap.get(elm);
+				ArrayList<ElementLoad> elList = eviivlmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elVolumeIniIntVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
@@ -1037,14 +1047,14 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.VOLUME_INITIAL_INTERNAL_VARIABLE, elVolumeIniIntVarList);
 			}
-	
+
 			// Setting line element temperature variation loads
 			HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmLineTempVarLoads();
 			Set<Element> elmLineTempVarKeys = eltvmap.keySet();
 			Iterator<Element> elmLineTempVarIter = elmLineTempVarKeys.iterator();
 			while (elmLineTempVarIter.hasNext()) {
 				Element elm = elmLineTempVarIter.next();
-				ArrayList<ElementLoad> elList =eltvmap.get(elm);
+				ArrayList<ElementLoad> elList = eltvmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elLineTempVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
@@ -1054,14 +1064,14 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.LINE_TEMPERATURE_VARIATION, elLineTempVarList);
 			}
-			
+
 			// Setting area element temperature variation loads
 			HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
 			Set<Element> elmAreaTempVarKeys = eatvmap.keySet();
 			Iterator<Element> elmAreaTempVarIter = elmAreaTempVarKeys.iterator();
 			while (elmAreaTempVarIter.hasNext()) {
 				Element elm = elmAreaTempVarIter.next();
-				ArrayList<ElementLoad> elList =eatvmap.get(elm);
+				ArrayList<ElementLoad> elList = eatvmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elAreaTempVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
@@ -1071,14 +1081,14 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.AREA_TEMPERATURE_VARIATION, elAreaTempVarList);
 			}
-			
+
 			// Setting volume element temperature variation loads
 			HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
 			Set<Element> elmVolumeTempVarKeys = evtvmap.keySet();
 			Iterator<Element> elmVolumeTempVarIter = elmVolumeTempVarKeys.iterator();
 			while (elmVolumeTempVarIter.hasNext()) {
 				Element elm = elmVolumeTempVarIter.next();
-				ArrayList<ElementLoad> elList =evtvmap.get(elm);
+				ArrayList<ElementLoad> elList = evtvmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elVolumeTempVarList = new ArrayList<ElementLoad>();
 				while (elIter.hasNext()) {
@@ -1088,7 +1098,7 @@ public class FemAssembler implements Assembler, Serializable {
 				}
 				elm.getElementValues().put(Element.VOLUME_TEMPERATURE_VARIATION, elVolumeTempVarList);
 			}
-						
+
 			// Setting thermal loads
 			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 			Set<Element> tlKeys = tlmap.keySet();
@@ -1195,9 +1205,9 @@ public class FemAssembler implements Assembler, Serializable {
 				el.scale(lcase.getValue(time));
 				elVolumeList.add(el);
 			}
-			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);	
+			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 		}
-		
+
 		// Setting line element initial internal variable loads
 		HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.getModel().getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
 		Set<Element> elmLineIniIntVarKeys = eliivlmap.keySet();
@@ -1208,13 +1218,13 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elLineIniIntVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
-				ElementLineInitialStrainLoad el = new ElementLineInitialStrainLoad(elIter.next());				
+				ElementLineInitialStrainLoad el = new ElementLineInitialStrainLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 				elLineIniIntVarList.add(el);
 			}
-			elm.getElementValues().put(Element.LINE_INITIAL_INTERNAL_VARIABLE, elLineIniIntVarList);	
+			elm.getElementValues().put(Element.LINE_INITIAL_INTERNAL_VARIABLE, elLineIniIntVarList);
 		}
-		
+
 		// Setting area element initial internal variable loads
 		HashMap<Element, ArrayList<ElementLoad>> eaiivlmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaIniIntVarLoads();
 		Set<Element> elmAreaIniIntVarKeys = eaiivlmap.keySet();
@@ -1225,13 +1235,13 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elAreaIniIntVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
-				ElementAreaInitialStrainLoad el = new ElementAreaInitialStrainLoad(elIter.next());				
+				ElementAreaInitialStrainLoad el = new ElementAreaInitialStrainLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 				elAreaIniIntVarList.add(el);
 			}
-			elm.getElementValues().put(Element.AREA_INITIAL_INTERNAL_VARIABLE, elAreaIniIntVarList);	
+			elm.getElementValues().put(Element.AREA_INITIAL_INTERNAL_VARIABLE, elAreaIniIntVarList);
 		}
-		
+
 		// Setting volume element initial internal variable loads
 		HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
 		Set<Element> elmVolumeIniIntVarKeys = eviivlmap.keySet();
@@ -1242,20 +1252,20 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elVolumeIniIntVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
-				ElementVolumeInitialStrainLoad el = new ElementVolumeInitialStrainLoad(elIter.next());				
+				ElementVolumeInitialStrainLoad el = new ElementVolumeInitialStrainLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 				elVolumeIniIntVarList.add(el);
 			}
-			elm.getElementValues().put(Element.VOLUME_INITIAL_INTERNAL_VARIABLE, elVolumeIniIntVarList);	
+			elm.getElementValues().put(Element.VOLUME_INITIAL_INTERNAL_VARIABLE, elVolumeIniIntVarList);
 		}
-		
+
 		// Setting element line temperature variation loads
 		HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmLineTempVarLoads();
 		Set<Element> elmLineTempVarKeys = eltvmap.keySet();
 		Iterator<Element> elmLineTempVarIter = elmLineTempVarKeys.iterator();
 		while (elmLineTempVarIter.hasNext()) {
 			Element elm = elmLineTempVarIter.next();
-			ArrayList<ElementLoad> elList =eltvmap.get(elm);
+			ArrayList<ElementLoad> elList = eltvmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elLineTempVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
@@ -1265,14 +1275,14 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 			elm.getElementValues().put(Element.LINE_TEMPERATURE_VARIATION, elLineTempVarList);
 		}
-		
+
 		// Setting element area temperature variation loads
 		HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.getModel().getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
 		Set<Element> elmAreaTempVarKeys = eatvmap.keySet();
 		Iterator<Element> elmAreaTempVarIter = elmAreaTempVarKeys.iterator();
 		while (elmAreaTempVarIter.hasNext()) {
 			Element elm = elmAreaTempVarIter.next();
-			ArrayList<ElementLoad> elList =eatvmap.get(elm);
+			ArrayList<ElementLoad> elList = eatvmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elAreaTempVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
@@ -1282,14 +1292,14 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 			elm.getElementValues().put(Element.AREA_TEMPERATURE_VARIATION, elAreaTempVarList);
 		}
-		
+
 		// Setting element volume temperature variation loads
 		HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
 		Set<Element> elmVolumeTempVarKeys = evtvmap.keySet();
 		Iterator<Element> elmVolumeTempVarIter = elmVolumeTempVarKeys.iterator();
 		while (elmVolumeTempVarIter.hasNext()) {
 			Element elm = elmVolumeTempVarIter.next();
-			ArrayList<ElementLoad> elList =evtvmap.get(elm);
+			ArrayList<ElementLoad> elList = evtvmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elVolumeTempVarList = new ArrayList<ElementLoad>();
 			while (elIter.hasNext()) {
@@ -1299,7 +1309,7 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 			elm.getElementValues().put(Element.VOLUME_TEMPERATURE_VARIATION, elVolumeTempVarList);
 		}
-		
+
 		// Setting thermal loads
 		HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 		Set<Element> tlKeys = tlmap.keySet();
@@ -1367,7 +1377,9 @@ public class FemAssembler implements Assembler, Serializable {
 	 * Ex.: CupXp[0] is related to equation -1.
 	 * 
 	 * @return The Cup*Xp of this Assembler FemModel.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	protected IVector getCupXp() throws Exception {
 		IMatrix cup = this.getCup();
@@ -2154,7 +2166,7 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		return (kr);
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getTotalApp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());

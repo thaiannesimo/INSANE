@@ -23,6 +23,14 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+package br.ufmg.dees.insane.util.linearAlgebra;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Random;
+
 
 /**
  * A collection of mathematical utility functions
@@ -47,30 +55,24 @@
  * 
  * @version 0.1
  *
- */
-
-package br.ufmg.dees.insane.util.linearAlgebra;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Random;
-
-/**
- * Implements the reverse Cuthill-Mckee reordering algorithm. 
+ * Implements the reverse Cuthill-Mckee reordering algorithm.
+ * 
  * @author Adapted by Ramon P Silva, 2014
  */
 public class SymmRCM {
 
-	/** Runs the reverse Cuthill-McKee algorithm on the adjacency lists
-	 * to provide an efficient ordering of the vertices.
+	/**
+	 * Runs the reverse Cuthill-McKee algorithm on the adjacency lists to
+	 * provide an efficient ordering of the vertices.
+	 * 
 	 * @param adjacencyLists a list of the adjacency lists of the graph
-	 * @param runTwiceForOptimalResult whether to run the algorithm twice to get the optimal result 
-	 * @return a permutation of the vertices that is efficient for a sparse matrix
+	 * @param runTwiceForOptimalResult whether to run the algorithm twice to get
+	 *        the optimal result
+	 * @return a permutation of the vertices that is efficient for a sparse
+	 *         matrix
 	 */
 	public int[] reverseCuthillMcKee(int[][] adjacencyLists, boolean runTwiceForOptimalResult) {
-		
+
 		// find a vertex with the smallest branching factor and start there
 		int minBranchingFactor = Integer.MAX_VALUE;
 		int minBranchingFactorVertex = -1;
@@ -81,55 +83,59 @@ public class SymmRCM {
 				minBranchingFactorVertex = v;
 			}
 		}
-		
+
 		// first run of RCM
 		int[] permutation = reverseCuthillMcKee(adjacencyLists, minBranchingFactorVertex);
-		
+
 		if (!runTwiceForOptimalResult) {
 			return permutation;
 		}
-		
+
 		// second run of RCM, starting at optimal first vertex
 		return reverseCuthillMcKee(adjacencyLists, permutation[0]);
 	}
-	
-	
-	/** Runs the reverse Cuthill-McKee algorithm on the adjacency lists
-	 * to provide an efficient ordering of the vertices.
-	 * @param adjacencyLists a list of the adjacency lists of the graph 
+
+	/**
+	 * Runs the reverse Cuthill-McKee algorithm on the adjacency lists to
+	 * provide an efficient ordering of the vertices.
+	 * 
+	 * @param adjacencyLists a list of the adjacency lists of the graph
 	 * @param startingVertex the vertex to start in the ordering
-	 * @return a permutation of the vertices that is efficient for a sparse matrix
+	 * @return a permutation of the vertices that is efficient for a sparse
+	 *         matrix
 	 */
 	private static int[] reverseCuthillMcKee(int[][] adjacencyLists, int startingVertex) {
-		
+
 		// error check args
 		if (startingVertex < 0 || startingVertex >= adjacencyLists.length) {
 			throw new IllegalArgumentException("startingVertex must be in [0," + adjacencyLists.length + ").");
 		}
-		
+
 		int numVertices = adjacencyLists.length;
 		HashSet<Integer> unvisitedVertices = new HashSet<Integer>();
-		
+
 		// determine the branching factors of each vertex
 		int[] branchingFactors = new int[numVertices];
 		for (int v = 0; v < numVertices; v++) {
 			branchingFactors[v] = adjacencyLists[v].length;
 			unvisitedVertices.add(v);
 		}
-		
+
 		ArrayList<Integer> ordering = new ArrayList<Integer>();
-		
+
 		// start at the given vertex
 		ordering.add(startingVertex);
 		unvisitedVertices.remove(startingVertex);
-		
+
 		int i = 0;
 		// keep looping until all vertices have been explored
 		while (ordering.size() < numVertices) {
-			
-			// if we've reached the end of one component of the graph, start another
+
+			// if we've reached the end of one component of the graph, start
+			// another
 			if (i == ordering.size()) {
-				// determine the lowest branching factor of the unvisitedVertices
+				// determine the lowest branching factor of the
+				// unvisitedVertices
 				int minBranchingFactor = Integer.MAX_VALUE;
 				int minBranchingFactorVertex = -1;
 				for (int v : unvisitedVertices) {
@@ -144,7 +150,7 @@ public class SymmRCM {
 			}
 
 			int currVertex = ordering.get(i++);
-			
+
 			// sort the neighbors in increasing order
 			int[] neighborDegrees = new int[adjacencyLists[currVertex].length];
 			for (int nIdx = 0; nIdx < adjacencyLists[currVertex].length; nIdx++) {
@@ -152,7 +158,7 @@ public class SymmRCM {
 				neighborDegrees[nIdx] = branchingFactors[neighbor];
 			}
 			int[] neighborOrder = sortOrder(neighborDegrees);
-			
+
 			// append unvisited neighbors to the ordering
 			for (int nIdx : neighborOrder) {
 				int neighbor = adjacencyLists[currVertex][nIdx];
@@ -162,7 +168,7 @@ public class SymmRCM {
 				}
 			}
 		}
-		
+
 		// return the reverse ordering
 		int[] permutation = new int[ordering.size()];
 		i = ordering.size() - 1;
@@ -171,25 +177,33 @@ public class SymmRCM {
 		}
 		return permutation;
 	}
-	
+
 	private static Random randGenerator = new Random(System.currentTimeMillis());
-	
-	/** Retrieves the initialized random number generator.  Use of this
-	 * rand generator allows an entire program to use a single rand generator.
+
+	/**
+	 * Retrieves the initialized random number generator. Use of this rand
+	 * generator allows an entire program to use a single rand generator.
+	 * 
 	 * @return the initialized random number generator.
 	 */
-	public static Random getRandomGenerator() { return randGenerator; }
-	
-	/** Initializes a random number generator with the given seed.  Repeated
-	 * calls to this initialize function create a new random generator.
+	public static Random getRandomGenerator() {
+		return randGenerator;
+	}
+
+	/**
+	 * Initializes a random number generator with the given seed. Repeated calls
+	 * to this initialize function create a new random generator.
+	 * 
 	 * @param seed the seed for the random generator.
 	 */
 	public static void initializeRandomGenerator(long seed) {
 		randGenerator = new Random(seed);
 	}
-	
-	/** Gets a random number from a one dimensional Gaussian
-	 * distribution with the given mean and variance.
+
+	/**
+	 * Gets a random number from a one dimensional Gaussian distribution with
+	 * the given mean and variance.
+	 * 
 	 * @param mean the mean of the Gaussian
 	 * @param stdev the standard deviation of the Gaussian
 	 * @return a random number from the specified distribution
@@ -197,10 +211,11 @@ public class SymmRCM {
 	public static double nextRandomGaussian(double mean, double stdev) {
 		return nextRandomGaussian(getRandomGenerator(), mean, stdev);
 	}
-	
-	
-	/** Gets a random number from a one dimensional Gaussian
-	 * distribution with the given mean and variance.
+
+	/**
+	 * Gets a random number from a one dimensional Gaussian distribution with
+	 * the given mean and variance.
+	 * 
 	 * @param randGenerator the random generator.
 	 * @param mean the mean of the Gaussian
 	 * @param stdev the standard deviation of the Gaussian
@@ -209,11 +224,13 @@ public class SymmRCM {
 	public static double nextRandomGaussian(Random randGenerator, double mean, double stdev) {
 		return mean + stdev * randGenerator.nextGaussian();
 	}
-	
 
-	/** Sorts the given values and returns the order of the original indices.
+	/**
+	 * Sorts the given values and returns the order of the original indices.
+	 * 
 	 * @param values the values to sort
-	 * @return an array of the original indices of values reordered according to the sort.
+	 * @return an array of the original indices of values reordered according to
+	 *         the sort.
 	 */
 	@SuppressWarnings("rawtypes")
 	public static int[] sortOrder(int[] values) {
@@ -230,10 +247,13 @@ public class SymmRCM {
 		}
 		return order;
 	}
-	
-	/** Sorts the given values and returns the order of the original indices.
+
+	/**
+	 * Sorts the given values and returns the order of the original indices.
+	 * 
 	 * @param values the values to sort
-	 * @return an array of the original indices of values reordered according to the sort.
+	 * @return an array of the original indices of values reordered according to
+	 *         the sort.
 	 */
 	@SuppressWarnings("rawtypes")
 	public static int[] sortOrder(double[] values) {
@@ -250,14 +270,18 @@ public class SymmRCM {
 		}
 		return order;
 	}
-	
-	/** Private class used by sortOrder. */
+
+	/** 
+	 * Private class used by sortOrder. 
+	 * @param <T>
+	 */
 	static class SortOrder<T extends Comparable<T>> implements Comparable<SortOrder<T>> {
 		private T mObject;
 		private int mIndex;
 
 		/**
 		 * Sort order.
+		 * 
 		 * @param o input array.
 		 * @param index to start with.
 		 */
@@ -265,28 +289,36 @@ public class SymmRCM {
 			mObject = o;
 			mIndex = index;
 		}
-		
+
 		/**
 		 * .
+		 * 
 		 * @return m_object.
 		 */
-		public T getObject() { return mObject; }
-		
+		public T getObject() {
+			return mObject;
+		}
+
 		/**
 		 * .
+		 * 
 		 * @return m_index.
 		 */
-		public int getIndex() { return mIndex; }
-		
+		public int getIndex() {
+			return mIndex;
+		}
+
 		/**
 		 * Comparares this object to object o.
+		 * 
 		 * @param o ordering list.
 		 * @return index.
 		 */
 		public int compareTo(SortOrder<T> o) {
-			//if (!(o instanceof SortOrder))
-			//	throw new IllegalArgumentException("Incomparable types of objects.");
-			//return m_object.compareTo(((SortOrder)o).m_object);
+			// if (!(o instanceof SortOrder))
+			// throw new IllegalArgumentException("Incomparable types of
+			// objects.");
+			// return m_object.compareTo(((SortOrder)o).m_object);
 			return mObject.compareTo(o.mObject);
 		}
 	}

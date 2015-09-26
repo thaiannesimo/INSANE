@@ -61,7 +61,7 @@ public class DrawMultilineMouseCommand implements Command {
 	private Vertex oldP;
 	private int clicks = 0;
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
-	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+	//private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 
 
 	/**

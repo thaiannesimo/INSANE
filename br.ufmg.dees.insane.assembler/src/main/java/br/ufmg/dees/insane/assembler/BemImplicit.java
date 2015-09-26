@@ -41,8 +41,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemElementWithEmbeddedDiscont;
-import br.ufmg.dees.insane.model.bemModel.element.CellActivatorCriteria;
-import br.ufmg.dees.insane.model.bemModel.element.CellGenerationCriteria;
 import br.ufmg.dees.insane.model.bemModel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -52,9 +50,12 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing an implicit assembler for a getModel().
+/**
+ * A class representing an implicit assembler for a getModel().
+ * 
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011 */
+ * @since June 2011
+ */
 public class BemImplicit extends BemAssembler {
 
 	private final String mAdisp = "mAdisp";
@@ -68,208 +69,435 @@ public class BemImplicit extends BemAssembler {
 	private final String mAs = "mAs";
 	private final String mBs = "mBs";
 	private final String mQs = "mQs";
-	
+
 	/** The size of the vector S. */
 	private int sizeOfS;
-	
+
 	/** The additional size of the vector S. */
 	private int iAddsizeOfS;
-	
+
 	/** The additional number of internal DOF equations. */
 	private int iAddNumOfEqInternalDoF;
-	
+
 	/** The additional number of expanded element nodes DOF equations. */
 	private int iAddNumExpEqElementNodesDoF;
-	
+
 	/** Represents the current vector of initial stress. */
 	private IVector vInitStress;
-	
-	/** Represents the inverse of the elastic constitutive matrix of the system. */
+
+	/**
+	 * Represents the inverse of the elastic constitutive matrix of the system.
+	 */
 	private IMatrix mCinv;
 
-	/** Represents the matrix Nx in the equation: {X} = [Nx]{y} + [Mx]{So}, derived from the state variable boundary integral equation. */
+	/**
+	 * Represents the matrix Nx in the equation: {X} = [Nx]{y} + [Mx]{So},
+	 * derived from the state variable boundary integral equation.
+	 */
 	private IMatrix mNx;
 
-	/** Represents the matrix Mx in the equation: {X} = [Nx]{y} + [Mx]{So}, derived from the state variable boundary integral equation. */
+	/**
+	 * Represents the matrix Mx in the equation: {X} = [Nx]{y} + [Mx]{So},
+	 * derived from the state variable boundary integral equation.
+	 */
 	private IMatrix mMx;
 
-	/** Represents the matrix Nid in the equation: {iD} = [Nid]{y} + [Mid]{So}, derived from the state variable boundary integral equation. */
+	/**
+	 * Represents the matrix Nid in the equation: {iD} = [Nid]{y} + [Mid]{So},
+	 * derived from the state variable boundary integral equation.
+	 */
 	private IMatrix mNui;
 
-	/** Represents the matrix Mid in the equation: {iD} = [Nid]{y} + [Mid]{So}, derived from the state variable boundary integral equation. */
+	/**
+	 * Represents the matrix Mid in the equation: {iD} = [Nid]{y} + [Mid]{So},
+	 * derived from the state variable boundary integral equation.
+	 */
 	private IMatrix mMui;
 
-	/** Represents the matrix Ns in the equation: {S} = [Ns]{y} + [Ms]{So}, derived from second boundary integral equation used for implicit formulation. */
+	/**
+	 * Represents the matrix Ns in the equation: {S} = [Ns]{y} + [Ms]{So},
+	 * derived from second boundary integral equation used for implicit
+	 * formulation.
+	 */
 	private IMatrix mNs;
 
-	/** Represents the matrix Ms in the equation: {S} = [Ns]{y} + [Ms]{So}, derived from second boundary integral equation used for implicit formulation. */
+	/**
+	 * Represents the matrix Ms in the equation: {S} = [Ns]{y} + [Ms]{So},
+	 * derived from second boundary integral equation used for implicit
+	 * formulation.
+	 */
 	private IMatrix mMs;
-	
-	/** Represents the inverse of matrix A in the equation [A]{x} = [B]{y} + [Q]{So}, the state variable boundary integral equation. */
+
+	/**
+	 * Represents the inverse of matrix A in the equation [A]{x} = [B]{y} +
+	 * [Q]{So}, the state variable boundary integral equation.
+	 */
 	private IMatrix mAinv;
-	
-	/** Represents the matrix B in the equation [A]{x} = [B]{y} + [Q]{So}, the state variable boundary integral equation. */
+
+	/**
+	 * Represents the matrix B in the equation [A]{x} = [B]{y} + [Q]{So}, the
+	 * state variable boundary integral equation.
+	 */
 	private IMatrix mB;
-	
-	/** Represents the matrix Q in the equation [A]{x} = [B]{y} + [Q]{So}, the state variable boundary integral equation. */
+
+	/**
+	 * Represents the matrix Q in the equation [A]{x} = [B]{y} + [Q]{So}, the
+	 * state variable boundary integral equation.
+	 */
 	private IMatrix mQ;
-	
-	/** Represents the matrix Au in the equation {iD} = [Au]{x} + [Bu]{y} + [Qu]{So}, the internal state variable boundary integral equation (Somigliana's identity). */
+
+	/**
+	 * Represents the matrix Au in the equation {iD} = [Au]{x} + [Bu]{y} +
+	 * [Qu]{So}, the internal state variable boundary integral equation
+	 * (Somigliana's identity).
+	 */
 	private IMatrix mAu;
-	
-	/** Represents the matrix Bu in the equation {iD} = [Au]{x} + [Bu]{y} + [Qu]{So}, the internal state variable boundary integral equation (Somigliana's identity). */
+
+	/**
+	 * Represents the matrix Bu in the equation {iD} = [Au]{x} + [Bu]{y} +
+	 * [Qu]{So}, the internal state variable boundary integral equation
+	 * (Somigliana's identity).
+	 */
 	private IMatrix mBu;
-	
-	/** Represents the matrix Qu in the equation {iD} = [Au]{x} + [Bu]{y} + [Qu]{So}, the internal state variable boundary integral equation (Somigliana's identity). */
+
+	/**
+	 * Represents the matrix Qu in the equation {iD} = [Au]{x} + [Bu]{y} +
+	 * [Qu]{So}, the internal state variable boundary integral equation
+	 * (Somigliana's identity).
+	 */
 	private IMatrix mQu;
-	
-	/** Represents the matrix As in the equation {S} = [As]{x} + [Bs]{y} + [Qs]{So}, the second boundary integral equation used for implicit formulation. */
+
+	/**
+	 * Represents the matrix As in the equation {S} = [As]{x} + [Bs]{y} +
+	 * [Qs]{So}, the second boundary integral equation used for implicit
+	 * formulation.
+	 */
 	private IMatrix mAif;
-	
-	/** Represents the matrix Bs in the equation {S} = [As]{x} + [Bs]{y} + [Qs]{So}, the second boundary integral equation used for implicit formulation. */
+
+	/**
+	 * Represents the matrix Bs in the equation {S} = [As]{x} + [Bs]{y} +
+	 * [Qs]{So}, the second boundary integral equation used for implicit
+	 * formulation.
+	 */
 	private IMatrix mBif;
-	
-	/** Represents the matrix Qs in the equation {S} = [As]{x} + [Bs]{y} + [Qs]{So}, the second boundary integral equation used for implicit formulation. */
+
+	/**
+	 * Represents the matrix Qs in the equation {S} = [As]{x} + [Bs]{y} +
+	 * [Qs]{So}, the second boundary integral equation used for implicit
+	 * formulation.
+	 */
 	private IMatrix mQif;
 
 	private BemImplicitAdapter iAdapter;
 
 	/** The standard BemImplicit constructor. */
 	public BemImplicit() {
-		iAdapter =  new BemImplicitAdapterMukherjee();
+		iAdapter = new BemImplicitAdapterMukherjee();
 	}
 
-	/** A BemImplicit constructor which defines the BemImplicitAdapter to be used.
-	 * @param a The BemImplicitAdapter to be used. */
+	/**
+	 * A BemImplicit constructor which defines the BemImplicitAdapter to be
+	 * used.
+	 * 
+	 * @param a The BemImplicitAdapter to be used.
+	 */
 	public BemImplicit(BemImplicitAdapter a) {
 		iAdapter = a;
 	}
 
-	/** @return The sizeOfS.*/
-	public int getSizeOfS() { return sizeOfS; }
-	
-	/** @return The iAddsizeOfS.*/
-	public int getiAddsizeOfS() { return iAddsizeOfS; }
-	
-	/** @return The iAddNumOfEqInternalDoF.*/
-	public int getiAddNumOfEqInternalDoF() { return iAddNumOfEqInternalDoF; }
-	
-	/** @return The iAddNumExpEqElementNodesDoF.*/
-	public int getiAddNumExpEqElementNodesDoF() { return iAddNumExpEqElementNodesDoF; }
-	
-	/** @return The vector vInitStress.*/
-	public IVector getvInitialStress() { return vInitStress; }
-	
-	/** @return The matrix mCinv.*/
-	public IMatrix getmCinv() { return mCinv; }
+	/**
+	 * @return The sizeOfS.
+	 */
+	public int getSizeOfS() {
+		return sizeOfS;
+	}
 
-	/** @return The matrix mNx.*/
-	public IMatrix getmNx() { return mNx; }
+	/**
+	 * @return The iAddsizeOfS.
+	 */
+	public int getiAddsizeOfS() {
+		return iAddsizeOfS;
+	}
 
-	/** @return The matrix mMx.*/
-	public IMatrix getmMx() { return mMx; }
+	/**
+	 * @return The iAddNumOfEqInternalDoF.
+	 */
+	public int getiAddNumOfEqInternalDoF() {
+		return iAddNumOfEqInternalDoF;
+	}
 
-	/** @return The matrix mNui.*/
-	public IMatrix getmNui() { return mNui; }
+	/**
+	 * @return The iAddNumExpEqElementNodesDoF.
+	 */
+	public int getiAddNumExpEqElementNodesDoF() {
+		return iAddNumExpEqElementNodesDoF;
+	}
 
-	/** @return The matrix mMui.*/
-	public IMatrix getmMui() { return mMui; }
+	/**
+	 * @return The vector vInitStress.
+	 */
+	public IVector getvInitialStress() {
+		return vInitStress;
+	}
 
-	/** @return The matrix mNs.*/
-	public IMatrix getmNs() { return mNs; }
+	/**
+	 * @return The matrix mCinv.
+	 */
+	public IMatrix getmCinv() {
+		return mCinv;
+	}
 
-	/** @return The matrix mMs.*/
-	public IMatrix getmMs() { return mMs; }
-	
-	/** @return The matrix mAinv.*/
-	public IMatrix getmAinv() { return mAinv; }
-	
-	/** @return The matrix mB.*/
-	public IMatrix getmB() { return mB; }
-	
-	/** @return The matrix mQ.*/
-	public IMatrix getmQ() { return mQ; }
-	
-	/** @return The matrix mAu.*/
-	public IMatrix getmAu() { return mAu; }
-	
-	/** @return The matrix mBu.*/
-	public IMatrix getmBu() { return mBu; }
-	
-	/** @return The matrix mQu.*/
-	public IMatrix getmQu() { return mQu; }
-	
-	/** @return The matrix mAif.*/
-	public IMatrix getmAif() { return mAif; }
-	
-	/** @return The matrix mBif.*/
-	public IMatrix getmBif() { return mBif; }
-	
-	/** @return The matrix mQif.*/
-	public IMatrix getmQif() { return mQif; }
+	/**
+	 * @return The matrix mNx.
+	 */
+	public IMatrix getmNx() {
+		return mNx;
+	}
 
-	/** @param sizeOfS A int.*/
-	public void setSizeOfS(int sizeOfS) { this.sizeOfS = sizeOfS; }
-	
-	/** @param iAddsizeOfS A int.*/
-	public void setiAddsizeOfS(int iAddsizeOfS) { this.iAddsizeOfS = iAddsizeOfS; }
-	
-	/** @param iAddNumOfEqInternalDoF A int.*/
-	public void setiAddNumOfEqInternalDoF(int iAddNumOfEqInternalDoF) { this.iAddNumOfEqInternalDoF = iAddNumOfEqInternalDoF; }
-	
-	/** @param iAddNumExpEqElementNodesDoF A int.*/
-	public void setiAddNumExpEqElementNodesDoF(int iAddNumExpEqElementNodesDoF) { this.iAddNumExpEqElementNodesDoF = iAddNumExpEqElementNodesDoF; }
-	
-	/** @param vInitialStress A vector.*/
-	public void setvInitialstress(IVector vInitialStress) { this.vInitStress = vInitialStress; }
-	
-	/** @param mCinv A matrix.*/
-	public void setmCinv(IMatrix mCinv) { this.mCinv = mCinv; }
+	/**
+	 * @return The matrix mMx.
+	 */
+	public IMatrix getmMx() {
+		return mMx;
+	}
 
-	/** @param mNx A matrix.*/
-	public void setmNx(IMatrix mNx) { this.mNx = mNx; }
+	/**
+	 * @return The matrix mNui.
+	 */
+	public IMatrix getmNui() {
+		return mNui;
+	}
 
-	/** @param mMx A matrix.*/
-	public void setmMx(IMatrix mMx) { this.mMx = mMx; }
+	/**
+	 * @return The matrix mMui.
+	 */
+	public IMatrix getmMui() {
+		return mMui;
+	}
 
-	/** @param mNui A matrix.*/
-	public void setmNui(IMatrix mNui) { this.mNui = mNui; }
+	/**
+	 * @return The matrix mNs.
+	 */
+	public IMatrix getmNs() {
+		return mNs;
+	}
 
-	/** @param mMui A matrix.*/
-	public void setmMui(IMatrix mMui) { this.mMui = mMui; }
+	/**
+	 * @return The matrix mMs.
+	 */
+	public IMatrix getmMs() {
+		return mMs;
+	}
 
-	/** @param mNs A matrix.*/
-	public void setmNs(IMatrix mNs) { this.mNs = mNs; }
+	/**
+	 * @return The matrix mAinv.
+	 */
+	public IMatrix getmAinv() {
+		return mAinv;
+	}
 
-	/** @param mMs A matrix.*/
-	public void setmMs(IMatrix mMs) { this.mMs = mMs; }
-	
-	/** @param mAinv A matrix.*/
-	public void setmAinv(IMatrix mAinv) { this.mAinv = mAinv; }
-	
-	/** @param mB A matrix.*/
-	public void setmB(IMatrix mB) { this.mB = mB; }
-	
-	/** @param mQ A matrix.*/
-	public void setmQ(IMatrix mQ) { this.mQ = mQ; }
-	
-	/** @param mAu A matrix.*/
-	public void setmAu(IMatrix mAu) { this.mAu = mAu; }
-	
-	/** @param mBu A matrix.*/
-	public void setmBu(IMatrix mBu) { this.mBu = mBu; }
-	
-	/** @param mQu A matrix.*/
-	public void setmQu(IMatrix mQu) { this.mQu = mQu; }
-	
-	/** @param mAif A matrix.*/
-	public void setmAif(IMatrix mAif) { this.mAif = mAif; }
-	
-	/** @param mBif A matrix.*/
-	public void setmBif(IMatrix mBif) { this.mBif = mBif; }
-	
-	/** @param mQif A matrix.*/
-	public void setmQif(IMatrix mQif) { this.mQif = mQif; }
+	/**
+	 * @return The matrix mB.
+	 */
+	public IMatrix getmB() {
+		return mB;
+	}
+
+	/**
+	 * @return The matrix mQ.
+	 */
+	public IMatrix getmQ() {
+		return mQ;
+	}
+
+	/**
+	 * @return The matrix mAu.
+	 */
+	public IMatrix getmAu() {
+		return mAu;
+	}
+
+	/**
+	 * @return The matrix mBu.
+	 */
+	public IMatrix getmBu() {
+		return mBu;
+	}
+
+	/**
+	 * @return The matrix mQu.
+	 */
+	public IMatrix getmQu() {
+		return mQu;
+	}
+
+	/**
+	 * @return The matrix mAif.
+	 */
+	public IMatrix getmAif() {
+		return mAif;
+	}
+
+	/**
+	 * @return The matrix mBif.
+	 */
+	public IMatrix getmBif() {
+		return mBif;
+	}
+
+	/**
+	 * @return The matrix mQif.
+	 */
+	public IMatrix getmQif() {
+		return mQif;
+	}
+
+	/**
+	 * @param sizeOfS A int.
+	 */
+	public void setSizeOfS(int sizeOfS) {
+		this.sizeOfS = sizeOfS;
+	}
+
+	/**
+	 * @param iAddsizeOfS A int.
+	 */
+	public void setiAddsizeOfS(int iAddsizeOfS) {
+		this.iAddsizeOfS = iAddsizeOfS;
+	}
+
+	/**
+	 * @param iAddNumOfEqInternalDoF A int.
+	 */
+	public void setiAddNumOfEqInternalDoF(int iAddNumOfEqInternalDoF) {
+		this.iAddNumOfEqInternalDoF = iAddNumOfEqInternalDoF;
+	}
+
+	/**
+	 * @param iAddNumExpEqElementNodesDoF A int.
+	 */
+	public void setiAddNumExpEqElementNodesDoF(int iAddNumExpEqElementNodesDoF) {
+		this.iAddNumExpEqElementNodesDoF = iAddNumExpEqElementNodesDoF;
+	}
+
+	/**
+	 * @param vInitialStress A vector.
+	 */
+	public void setvInitialstress(IVector vInitialStress) {
+		this.vInitStress = vInitialStress;
+	}
+
+	/**
+	 * @param mCinv A matrix.
+	 */
+	public void setmCinv(IMatrix mCinv) {
+		this.mCinv = mCinv;
+	}
+
+	/**
+	 * @param mNx A matrix.
+	 */
+	public void setmNx(IMatrix mNx) {
+		this.mNx = mNx;
+	}
+
+	/**
+	 * @param mMx A matrix.
+	 */
+	public void setmMx(IMatrix mMx) {
+		this.mMx = mMx;
+	}
+
+	/**
+	 * @param mNui A matrix.
+	 */
+	public void setmNui(IMatrix mNui) {
+		this.mNui = mNui;
+	}
+
+	/**
+	 * @param mMui A matrix.
+	 */
+	public void setmMui(IMatrix mMui) {
+		this.mMui = mMui;
+	}
+
+	/**
+	 * @param mNs A matrix.
+	 */
+	public void setmNs(IMatrix mNs) {
+		this.mNs = mNs;
+	}
+
+	/**
+	 * @param mMs A matrix.
+	 */
+	public void setmMs(IMatrix mMs) {
+		this.mMs = mMs;
+	}
+
+	/**
+	 * @param mAinv A matrix.
+	 */
+	public void setmAinv(IMatrix mAinv) {
+		this.mAinv = mAinv;
+	}
+
+	/**
+	 * @param mB A matrix.
+	 */
+	public void setmB(IMatrix mB) {
+		this.mB = mB;
+	}
+
+	/**
+	 * @param mQ A matrix.
+	 */
+	public void setmQ(IMatrix mQ) {
+		this.mQ = mQ;
+	}
+
+	/**
+	 * @param mAu A matrix.
+	 */
+	public void setmAu(IMatrix mAu) {
+		this.mAu = mAu;
+	}
+
+	/**
+	 * @param mBu A matrix.
+	 */
+	public void setmBu(IMatrix mBu) {
+		this.mBu = mBu;
+	}
+
+	/**
+	 * @param mQu A matrix.
+	 */
+	public void setmQu(IMatrix mQu) {
+		this.mQu = mQu;
+	}
+
+	/**
+	 * @param mAif A matrix.
+	 */
+	public void setmAif(IMatrix mAif) {
+		this.mAif = mAif;
+	}
+
+	/**
+	 * @param mBif A matrix.
+	 */
+	public void setmBif(IMatrix mBif) {
+		this.mBif = mBif;
+	}
+
+	/**
+	 * @param mQif A matrix.
+	 */
+	public void setmQif(IMatrix mQif) {
+		this.mQif = mQif;
+	}
 
 	/** {@inheritDoc} */
 	public IMatrix getCuu() {
@@ -305,7 +533,6 @@ public class BemImplicit extends BemAssembler {
 		return mNs;
 
 	}
-
 
 	/** {@inheritDoc} */
 	public void evaluateVariables(double f1, double f2) {
@@ -353,65 +580,89 @@ public class BemImplicit extends BemAssembler {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/**@param a A BemImplicitAdapter. */
+	/**
+	 * @param a A BemImplicitAdapter.
+	 */
 	public void setBemImplicitAdapter(BemImplicitAdapter a) {
 		iAdapter = a;
 	}
 
-	/**@return A BemImplicitAdapter. */
+	/**
+	 * @return A BemImplicitAdapter.
+	 */
 	public BemImplicitAdapter getBemImplicitAdapter() {
 		return iAdapter;
 	}
 
-	/**@param x A IVector. */
+	/**
+	 * @param x A IVector.
+	 */
 	public void setBoundarySolutionOnNodes(IVector x) {
 		((BemModel) getModel()).setBoundarySolutionOnNodes(x);
 	}
 
-	/**@param u A IVector. */
+	/**
+	 * @param u A IVector.
+	 */
 	public void setInternalDisplacementSolutionOnNodes(IVector u) {
 		((BemModel) getModel()).setInternalDisplacementSolutionOnNodes(u);
 	}
 
-	/**@param e A IVector. */
+	/**
+	 * @param e A IVector.
+	 */
 	public void setStrainSolutionOnNodes(IVector e) {
 		((BemModel) getModel()).setSecondVariableSolutionOnNodes(e, Degeneration.IVAR);
 	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getBoundarySolutionVector() {
 		return ((BemModel) getModel()).getBoundarySolutionFromNodesAsVector();
 	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getInternalDisplacementSolutionVector() {
 		return ((BemModel) getModel()).getInternalDisplacementSolutionFromNodesAsVector();
 	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getBoundaryDisplacementSolutionVector() {
 		return ((BemModel) getModel()).getBoundaryDisplacementFromNodes();
-	}	
+	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getDisplacementSolutionVector() {
 		return ((BemModel) getModel()).getDisplacementSolutionFromNodesAsVector();
 	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getStrainSolutionVector() {
 		return ((BemModel) getModel()).getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 	}
 
-	/**@param boundarySolution A IVector.
-	 * @return A IVector. */
+	/**
+	 * @param boundarySolution A IVector.
+	 * @return A IVector.
+	 */
 	public IVector collectBoundaryDisplacementSolutionVector(IVector boundarySolution) {
 		return ((BemModel) getModel()).collectBoundaryDisplacementFromVectorAndFromNodes(boundarySolution);
 	}
 
-	/**@param boundarySolution A IVector.
+	/**
+	 * @param boundarySolution A IVector.
 	 * @param internalSolution A IVector.
-	 * @return A IVector. */
+	 * @return A IVector.
+	 */
 	public IVector collectDisplacementSolutionVector(IVector boundarySolution, IVector internalSolution) {
 		return ((BemModel) getModel()).collectDisplacementSolutionFromNodesAsVector(boundarySolution, internalSolution);
 	}
@@ -420,12 +671,15 @@ public class BemImplicit extends BemAssembler {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/** Evaluate the result vector for the given matrix system.
+	/**
+	 * Evaluate the result vector for the given matrix system.
+	 * 
 	 * @param mN Matrix mN.
 	 * @param vY Prescribed values.
 	 * @param mM Matrix mM.
 	 * @param vS Initial field values.
-	 * @return A vector with the solution. */
+	 * @return A vector with the solution.
+	 */
 	public IVector evaluateSolutionVector(IMatrix mN, IVector vY, IMatrix mM, IVector vS) {
 
 		IVector vSol = new IVector(mN.getNumRow());
@@ -440,15 +694,19 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/**@param m A coefficient matrix.
+	/**
+	 * @param m A coefficient matrix.
 	 * @param v A vector with field values.
-	 * @return A vector with the solution. */
+	 * @return A vector with the solution.
+	 */
 	public IVector evaluateSolutionVector(IMatrix m, IVector v) {
 		return m.mul(v);
 	}
 
-	/**@param var String.
-	 * @param tol A double. */
+	/**
+	 * @param var String.
+	 * @param tol A double.
+	 */
 	public void normalizeSecondVariable(String var, double tol) {
 
 		BemModel model = ((BemModel) getModel());
@@ -486,8 +744,6 @@ public class BemImplicit extends BemAssembler {
 			}
 		}
 	}
-
-
 
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -543,7 +799,7 @@ public class BemImplicit extends BemAssembler {
 
 		// ----------------------
 		// ATTENTION! YET TO CLARIFY NEED FOR THIS. //TODO
-//		normalizeSecondVariable(Degeneration.IVAR, 1E-4);
+		//		normalizeSecondVariable(Degeneration.IVAR, 1E-4);
 		// ----------------------
 
 		//		print("     - Getting [Enn] vector. \n");
@@ -551,7 +807,7 @@ public class BemImplicit extends BemAssembler {
 
 		//		print("     - Getting {So} vector (may use a return algorithm). \n");
 		IVector vSo = getSo();
-		
+
 		setvInitialstress(vSo);
 
 		//		print("     - Getting [Ms] matrix. \n");
@@ -575,7 +831,9 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/**@return A IVector. */
+	/**
+	 * @return A IVector.
+	 */
 	public IVector getSo() {
 
 		BemModel model = ((BemModel) getModel());
@@ -590,41 +848,40 @@ public class BemImplicit extends BemAssembler {
 
 					IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
 					IVector nodalE = new IVector((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-					IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-					
+					IVector nodalS = new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
+
 					// ------------------
-					
+
 					ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-					
-					if (nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont
-							&& !((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
-						
+
+					if (nodeElements.size() == 1 && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont && !((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
+
 						((BEMDegenerationForCSDA) bn.getDgn()).checkAndActivateDiscontinuity();
-						
+
 						if (((BEMDegenerationForCSDA) bn.getDgn()).getDiscontActiveStatus()) {
 							System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " + nodeElements.get(0).getLabel() + " ***");
 							((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(((BEMDegenerationForCSDA) bn.getDgn()).getDiscontinuityNormalVector());
 							((BEMDegenerationForCSDA) bn.getDgn()).setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector());
-//							nodalS.set(bn.getDgn().mountDualInternalVariableVector(nodalE));
-							
+							//							nodalS.set(bn.getDgn().mountDualInternalVariableVector(nodalE));
+
 							//---------------------------------------------------------
-							
+
 							// (* Temporary normal vector change for symmetric formulation. *)
-							
-//							IVector vNormal = new IVector(((BEMDegenerationForCSDA) bn.getDgn()).getGeometricGradientVector());
-//							double norm = vNormal.norm();
-//							vNormal.scale(1.0 / norm);
-//							((BEMDegenerationForCSDA) bn.getDgn()).setDiscontinuityNormalVector(vNormal);
-							
+
+							//							IVector vNormal = new IVector(((BEMDegenerationForCSDA) bn.getDgn()).getGeometricGradientVector());
+							//							double norm = vNormal.norm();
+							//							vNormal.scale(1.0 / norm);
+							//							((BEMDegenerationForCSDA) bn.getDgn()).setDiscontinuityNormalVector(vNormal);
+
 							//---------------------------------------------------------
-							
+
 						}
-						
+
 					}
 
 					// ------------------
 
-					vSo.add2((nodalC.mul(nodalE)).sub2(nodalS) , bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+					vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
 				}
 
@@ -638,7 +895,10 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix. */
+	/**
+	 * @return The matrix (mC - mdSde). The elastic matrix minus the tangent
+	 *         operator matrix.
+	 */
 	public IMatrix getmCdSde() {
 
 		BemModel model = ((BemModel) getModel());
@@ -658,14 +918,18 @@ public class BemImplicit extends BemAssembler {
 				}
 			}
 
-		} catch (Exception e) { e.printStackTrace(); }
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		return mCdSde;
 	}
 
 	/**
 	 * This method returns the assembler mC matrix (initial stiffness matrix).
-	 * @return mC Matrix. */
+	 * 
+	 * @return mC Matrix.
+	 */
 	public IMatrix getmC() {
 
 		BemModel model = ((BemModel) getModel());
@@ -689,41 +953,51 @@ public class BemImplicit extends BemAssembler {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/**@param deq A IVector.
-	 * @return A IVector. */
+	/**
+	 * @param deq A IVector.
+	 * @return A IVector.
+	 */
 	public IVector evaluateBoundarySolutionVectorDueToQ(IVector deq) {
 		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMx, getmC().mul(deq));
 		//return this.evaluateSolutionVector(mMx.mul2(getmCdSde()), deq);
 	}
 
-	/**@param deq A IVector.
-	 * @return A IVector. */
+	/**
+	 * @param deq A IVector.
+	 * @return A IVector.
+	 */
 	public IVector evaluateInternalDisplacementSolutionVectorDueToQ(IVector deq) {
 		//print("         - Evaluating {mM * vS} vector. \n");
 		return this.evaluateSolutionVector(mMui, getmC().mul(deq));
 		//return this.evaluateSolutionVector(mMui.mul2(getmCdSde()), deq);
 	}
 
-	/**@param iCuu A IMatrix.
+	/**
+	 * @param iCuu A IMatrix.
 	 * @param ep A IVector.
-	 * @return A IVector. */
+	 * @return A IVector.
+	 */
 	public IVector evaluateBoundarySolutionVectorDueToP(IMatrix iCuu, IVector ep) {
 		return this.evaluateSolutionVector(mNx, getXp(), mMx, getInitalStressDueToP(iCuu, ep));
 		//return this.evaluateSolutionVector(mNx, getXp(), mMx.mul2(getmCdSde()), ep);
 	}
 
-	/**@param iCuu A IMatrix.
+	/**
+	 * @param iCuu A IMatrix.
 	 * @param ep A IVector.
-	 * @return A IVector. */
+	 * @return A IVector.
+	 */
 	public IVector evaluateInternalDisplacementSolutionVectorDueToP(IMatrix iCuu, IVector ep) {
 		return this.evaluateSolutionVector(mNui, getXp(), mMui, getInitalStressDueToP(iCuu, ep));
 		//return this.evaluateSolutionVector(mNui, getXp(), mMui.mul2(getmCdSde()), ep);
 	}
 
-	/**@param iCuu A IMatrix.
+	/**
+	 * @param iCuu A IMatrix.
 	 * @param ep A IVector.
-	 * @return A IVector. */
+	 * @return A IVector.
+	 */
 	public IVector getInitalStressDueToP(IMatrix iCuu, IVector ep) {
 		return iAdapter.getInitalStressDueToP(this, iCuu, ep);
 	}
@@ -800,7 +1074,7 @@ public class BemImplicit extends BemAssembler {
 		final IMatrix mAs = matrices.get(this.mAs);
 		final IMatrix mBs = matrices.get(this.mBs);
 		final IMatrix mQs = matrices.get(this.mQs);
-		
+
 		setmB(mBdisp);
 		setmQ(mQdisp);
 		setmAu(mAidisp);
@@ -813,7 +1087,7 @@ public class BemImplicit extends BemAssembler {
 		startSecondTimer("Inverting matrix Adisp...");
 		final IMatrix ai = mAdisp.inverse();
 		endSecondTimer();
-		
+
 		setmAinv(ai);
 
 		startSecondTimer("Allocating boundary values' Nx matrix...");
@@ -866,15 +1140,14 @@ public class BemImplicit extends BemAssembler {
 		setmMs(mMs);
 		endSecondTimer();
 
-		if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null
-				&& ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
+		if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
 
 			print("\n");
 
 			startSecondTimer("Evaluating [C-1] matrix... (IVAR as initial field)");
 			IMatrix ic = getmC().inverse();
 			endSecondTimer();
-			
+
 			setmCinv(ic);
 
 			startSecondTimer("Evaluating [Mx.C-1] matrix... (IVAR as initial field)");
@@ -931,12 +1204,16 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the matrix system of the first BIE for the boundary nodes.
+	/**
+	 * Assemble the matrix system of the first BIE for the boundary nodes.
+	 * 
 	 * @param matrices A map with the system matrices.
 	 * @param ccp Current collocation point.
 	 * @param element Current integration element.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param coefficients A matrix which holds the coefficients with the collocation point at cp. */
+	 * @param coefficients A matrix which holds the coefficients with the
+	 *        collocation point at cp.
+	 */
 	public void assembleFirstBIE(HashMap<String, IMatrix> matrices, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
 
 		if (!ccp.isInternal()) {
@@ -949,11 +1226,13 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-
-	/** Adds the contribution of the free terms of the first BIE.
+	/**
+	 * Adds the contribution of the free terms of the first BIE.
+	 * 
 	 * @param matrices A map with the system matrices.
 	 * @param ccp A BemNode.
-	 * @param ccpElements An ArrayList with BemElements. */
+	 * @param ccpElements An ArrayList with BemElements.
+	 */
 	public void assembleFirstBIEFreeTerms(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> ccpElements) {
 
 		if (!ccp.isInternal()) {
@@ -965,14 +1244,19 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the matrix system of the second BIE. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	/**
+	 * Assemble the matrix system of the second BIE. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param matrices A map with the system matrices.
 	 * @param ccp Current collocation point.
 	 * @param element Current integration element.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param coefficients A matrix which holds the coefficients with the collocation point at cp.
-	 * @param formulation A string. */
+	 * @param coefficients A matrix which holds the coefficients with the
+	 *        collocation point at cp.
+	 * @param formulation A string.
+	 */
 	public void assembleSecondBIE(HashMap<String, IMatrix> matrices, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, String formulation) {
 
 		if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
@@ -985,12 +1269,16 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the matrix system of the second BIE. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	/**
+	 * Assemble the matrix system of the second BIE. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param matrices A map with the system matrices.
 	 * @param ccp Current collocation point.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param formulation A string. */
+	 * @param formulation A string.
+	 */
 	public void assembleSecondBIEFreeTerms(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> ccpElements, String formulation) {
 
 		if (formulation.equals(BemProblemDriver.CLASSICAL) || formulation.equals(BemProblemDriver.SELFREGULAR)) {
@@ -1007,14 +1295,19 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the matrix system of the second BIE. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	/**
+	 * Assemble the matrix system of the second BIE. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param mAs A IMatrix.
 	 * @param mBs A IMatrix.
 	 * @param ccp Current collocation point.
 	 * @param element Current integration element.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param coefficients A matrix which holds the coefficients with the collocation point at cp. */
+	 * @param coefficients A matrix which holds the coefficients with the
+	 *        collocation point at cp.
+	 */
 	public void assembleSecondBIEBSelfRegularTerms(IMatrix mAs, IMatrix mBs, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients) {
 
 		//---------------------------------------------------------
@@ -1166,11 +1459,15 @@ public class BemImplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the matrix system of the second BIE. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	/**
+	 * Assemble the matrix system of the second BIE. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param mAs A IMatrix.
 	 * @param mBs A IMatrix.
-	 * @param ccp Current collocation point.*/
+	 * @param ccp Current collocation point.
+	 */
 	public void assembleSecondBIEBoundaryRecoveryTerms(IMatrix mAs, IMatrix mBs, BemNode ccp) {
 
 		//---------------------------------------------------------
@@ -1263,16 +1560,19 @@ public class BemImplicit extends BemAssembler {
 			}
 		}
 
-
 	}
 
-	/** Assemble the matrix system of the second BIE. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	/**
+	 * Assemble the matrix system of the second BIE. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param mAs A IMatrix.
 	 * @param mBs A IMatrix.
 	 * @param mQs A IMatrix.
 	 * @param ccp Current collocation point.
-	 * @param ccpElements A list with all the boundary elements which share ccp.*/
+	 * @param ccpElements A list with all the boundary elements which share ccp.
+	 */
 	public void assembleSecondBIEDomainRecoveryTerms(IMatrix mAs, IMatrix mBs, IMatrix mQs, BemNode ccp, ArrayList<BemElement> ccpElements) {
 
 		//---------------------------------------------------------
@@ -1299,14 +1599,12 @@ public class BemImplicit extends BemAssembler {
 
 					if (((BemProblemDriver) e.getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 						if (mCmn.getNumRow() == mCmn.getNumCol()) {
-							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD))
-									|| (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) || (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
 								for (int q = 0; q < mCmn.getNumRow(); q++) {
 									mCmn.addElement(q, q, 1.0);
 								}
 							}
-							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD))
-									|| ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
+							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) || ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
 								IMatrix mE = e.getAnalysisModel().getDualInternalVariablesOperator(ccp.getDgn().getMaterial().getPs());
 								mCmn.add(mE);
 							}
@@ -1353,10 +1651,13 @@ public class BemImplicit extends BemAssembler {
 		}
 	}
 
-	/** Adds the contribution of the free terms of the second BIE.
+	/**
+	 * Adds the contribution of the free terms of the second BIE.
+	 * 
 	 * @param mBs A IMatrix.
 	 * @param mQs A IMatrix.
-	 * @param ccp Current collocation point. */
+	 * @param ccp Current collocation point.
+	 */
 	public void assembleSecondBIEClassicalFreeTerms(IMatrix mBs, IMatrix mQs, BemNode ccp) {
 
 		//---------------------------------------------------------
@@ -1375,7 +1676,11 @@ public class BemImplicit extends BemAssembler {
 			if (e.isActive()) {
 
 				double aux = 0.0;
-				if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
+				if (ccp.isInternal()) {
+					aux = 1.0;
+				} else {
+					aux = 0.5;
+				}
 
 				ElementNode cen = cppInternalElements.get(j).getIncidence().get(cppInternalElements.get(j).coincidesWithWhichIncidence(ccp));
 
@@ -1386,14 +1691,12 @@ public class BemImplicit extends BemAssembler {
 
 				if (((BemProblemDriver) e.getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 					if (mFreeTerm.getNumRow() == mFreeTerm.getNumCol()) {
-						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD))
-								|| (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) || (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
 							for (int q = 0; q < mFreeTerm.getNumRow(); q++) {
 								mFreeTerm.addElement(q, q, 1.0);
 							}
 						}
-						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD))
-								|| ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
+						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) || ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
 							IMatrix mE = e.getAnalysisModel().getDualInternalVariablesOperator(ccp.getDgn().getMaterial().getPs());
 							mFreeTerm.add(mE);
 						}
@@ -1512,8 +1815,7 @@ public class BemImplicit extends BemAssembler {
 		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
 
 	}
-	
-	
+
 	/** {@inheritDoc} */
 	public IVector getNu() {
 
@@ -1539,32 +1841,33 @@ public class BemImplicit extends BemAssembler {
 		if (pd.getSecondBieKey() != BemProblemDriver.NONE && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
 			model.extrapolateToBoundaryNodesSecondAndThirdBIE();
 		}
-		
+
 		if (model.getGeometricNodesList().size() != 0) {
 			model.extrapolateToGeometricNodesSecondAndThirdBIE();
 			model.extrapolateToGeometricNodesStateVariables();
-					}
-	
+		}
+
 		// ---------------------------------------------------------------------------------------------
 
 		getModel().update();
 
 	}
-	
-	/** Update this assembler for new nodes given as a list.
+
+	/**
+	 * Update this assembler for new nodes given as a list.
 	 * 
 	 * @param model A BemModel.
 	 * @param factor A double.
 	 * @return updated A boolean.
 	 */
 	public boolean updateAssemblerForNewInternalElements(BemModel model, double factor) {
-		
+
 		boolean updated = false;
-		
-//		ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);		
+
+		//		ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);		
 		ArrayList<BemElement> newbes = CellWithEmbeddedDiscontinuityGenerationCriteria.check(model);
-		
-		if (newbes.size() != 0) {		
+
+		if (newbes.size() != 0) {
 			((BemModel) getModel()).activateGivenInternalElements(newbes);
 			numberEquationsForNewNodes(newbes);
 			assembleMatricesForNewNodes(newbes);
@@ -1572,37 +1875,38 @@ public class BemImplicit extends BemAssembler {
 			setStrainSolutionOnNewNodes(newbes, factor);
 			updated = true;
 		}
-		
+
 		return updated;
-		
+
 	}
-	
+
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-	/** Initiate and set equations numbers for new nodes.
+	/**
+	 * Initiate and set equations numbers for new nodes.
 	 * 
-	 *  @param newbes An ArrayList of BemElements.
+	 * @param newbes An ArrayList of BemElements.
 	 */
 	public void numberEquationsForNewNodes(ArrayList<BemElement> newbes) {
-		
+
 		setiAddsizeOfS(0);
 		setiAddNumOfEqInternalDoF(0);
 		setiAddNumExpEqElementNodesDoF(0);
-		
+
 		BemModel model = (BemModel) getModel();
-		
+
 		int nunExpEqElementNodesDoF = getiSizeExpEqElementNodesDoF();
 		int nunEqInternalDoF = getiSizeEqInternalDoF();
 		int nunBoundaryAndInternalDIV = getSizeOfS();
-		
+
 		for (BemElement be : newbes) {
-			
+
 			be.init();
-			
+
 			for (ElementNode en : be.getIncidence()) {
-				
+
 				if (be.isInternal() && !be.getFieldLabel().equals(BemElement.INITIAL_FIELD)) {
 					for (int j = 0; j < en.getElementNodeValues(ElementNode.EQUATIONS).getSize(); j++) {
 						nunExpEqElementNodesDoF++;
@@ -1610,13 +1914,13 @@ public class BemImplicit extends BemAssembler {
 						en.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqElementNodesDoF);
 					}
 				}
-				
+
 				BemNode bn = (BemNode) en.getNode();
-				
+
 				if (bn.isInternal() && bn.getNodeValues(Node.EQUATIONS).getIntPointValue(0) == 0 && model.nodeActiveInitialField(bn)) {
-					
-//					bn.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
-					
+
+					//					bn.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
+
 					for (int i = 0; i < bn.getNodeValues(Node.EQUATIONS).getSize(); i++) {
 						nunEqInternalDoF++;
 						setiAddNumOfEqInternalDoF(getiAddNumOfEqInternalDoF() + 1);
@@ -1628,40 +1932,44 @@ public class BemImplicit extends BemAssembler {
 						setiAddsizeOfS(getiAddsizeOfS() + 1);
 						bn.getNodeValues(Node.DIVEQUATIONS).setPointValueAsInt(j, nunBoundaryAndInternalDIV);
 					}
-					
+
 				}
-				
+
 			}
-			
+
 		}
-		
+
 		setiSizeEqInternalDoF(nunEqInternalDoF);
 		setSizeOfS(nunBoundaryAndInternalDIV);
 		setiSizeExpEqElementNodesDoF(nunExpEqElementNodesDoF);
-		
+
 	}
-	
-	/** Verifies if the given node is new for the model.
+
+	/**
+	 * Verifies if the given node is new for the model.
 	 * 
 	 * @param newbes The list of new elements.
 	 * @param n The given node.
 	 * @return A boolean.
 	 */
 	public boolean isNewNode(ArrayList<BemElement> newbes, BemNode n) {
-		
+
 		BemModel model = ((BemModel) getModel());
-		
+
 		ArrayList<BemElement> ne = model.getNodeElements(n);
 
 		for (BemElement be : ne) {
-			if (be.isActive() && !newbes.contains(be)) { return false; }
+			if (be.isActive() && !newbes.contains(be)) {
+				return false;
+			}
 		}
-		
-		return true;		
-		
+
+		return true;
+
 	}
-	
-	/** Assemble matrices for new nodes.
+
+	/**
+	 * Assemble matrices for new nodes.
 	 * 
 	 * @param newbes An ArrayList of BemElements.
 	 */
@@ -1675,19 +1983,19 @@ public class BemImplicit extends BemAssembler {
 		for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
 			final BemNode ccp = (BemNode) nl.next();
 			if (getCollocationPointCondition(ccp)) {
-				
+
 				ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
-				
+
 				if (pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
 					assembleSecondBIEDomainRecoveryTermsForNewNodes(matrices.get(mBs), matrices.get(mQs), ccp, ccpElements, newbes);
 				}
-				
+
 				if (pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.CLASSICAL) || pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.SELFREGULAR)) {
 					assembleSecondBIEClassicalFreeTermsForNewNodes(matrices.get(mBs), matrices.get(mQs), ccp, newbes);
 				}
-				
+
 				assembleNewElementsForGivenOldOrNewNode(matrices, ccp, newbes);
-				
+
 				if (isNewNode(newbes, ccp)) {
 					assembleOldElementsForGivenNewNode(matrices, ccp, newbes);
 				}
@@ -1698,7 +2006,7 @@ public class BemImplicit extends BemAssembler {
 		updateMatrices(matrices);
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void assembleNewElementsForGivenOldOrNewNode(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> newbes) {
 
@@ -1721,7 +2029,7 @@ public class BemImplicit extends BemAssembler {
 		}
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void assembleOldElementsForGivenNewNode(HashMap<String, IMatrix> matrices, BemNode ccp, ArrayList<BemElement> newbes) {
 
@@ -1744,62 +2052,62 @@ public class BemImplicit extends BemAssembler {
 		}
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public HashMap<String, IMatrix> expandMatricesSizesForNewNodes() {
-		
-		HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();	
-		
+
+		HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
+
 		if (getiAddNumExpEqElementNodesDoF() != 0) {
-			
+
 			IMatrix b = new IMatrix(mB.getNumRow(), getiAddNumExpEqElementNodesDoF());
 			mB.followedByAtRight(b);
-//			matrices.put(mBdisp, mB);
-			
+			//			matrices.put(mBdisp, mB);
+
 		}
-		
+
 		if (getiAddNumOfEqInternalDoF() != 0) {
-			
+
 			IMatrix au = new IMatrix(getiAddNumOfEqInternalDoF(), mAu.getNumCol());
 			mAu.followedByBottom(au);
-//			matrices.put(mAidisp, mAu);
-			
+			//			matrices.put(mAidisp, mAu);
+
 			IMatrix bu = new IMatrix(getiAddNumOfEqInternalDoF(), mBu.getNumCol());
 			mBu.followedByBottom(bu);
-//			matrices.put(mBidisp, mBu);
-			
+			//			matrices.put(mBidisp, mBu);
+
 			IMatrix quR = new IMatrix(getiAddNumOfEqInternalDoF(), mQu.getNumCol());
 			mQu.followedByBottom(quR);
-//			matrices.put(mQidisp, mQu);
-			
+			//			matrices.put(mQidisp, mQu);
+
 		}
-		
+
 		if (getiAddsizeOfS() != 0) {
-			
+
 			IMatrix quC = new IMatrix(mQu.getNumRow(), getiAddsizeOfS());
 			mQu.followedByAtRight(quC);
-//			matrices.put(mQidisp, mQu);
-			
+			//			matrices.put(mQidisp, mQu);
+
 			IMatrix q = new IMatrix(mQ.getNumRow(), getiAddsizeOfS());
 			mQ.followedByAtRight(q);
-//			matrices.put(mQdisp, mQ);
-			
+			//			matrices.put(mQdisp, mQ);
+
 			IMatrix aif = new IMatrix(getiAddsizeOfS(), mAif.getNumCol());
 			mAif.followedByBottom(aif);
-//			matrices.put(mAs, mAif);
-			
+			//			matrices.put(mAs, mAif);
+
 			IMatrix bif = new IMatrix(getiAddsizeOfS(), mBif.getNumCol());
 			mBif.followedByBottom(bif);
-//			matrices.put(mBs, mBif);
-			
+			//			matrices.put(mBs, mBif);
+
 			IMatrix qifR = new IMatrix(getiAddsizeOfS(), mQif.getNumCol());
-			mQif.followedByBottom(qifR);			
+			mQif.followedByBottom(qifR);
 			IMatrix qifC = new IMatrix(mQif.getNumRow(), getiAddsizeOfS());
 			mQif.followedByAtRight(qifC);
-//			matrices.put(mQs, mQif);
-			
+			//			matrices.put(mQs, mQif);
+
 		}
-		
+
 		matrices.put(mBdisp, mB);
 		matrices.put(mQdisp, mQ);
 		matrices.put(mAidisp, mAu);
@@ -1812,39 +2120,38 @@ public class BemImplicit extends BemAssembler {
 		return matrices;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void updateMatrices(HashMap<String, IMatrix> matrices) {
-		
+
 		boolean isStrainInitialField = false;
-		
+
 		IMatrix iSubCnodesNew = null;
 		IMatrix iSubCnodesOld = null;
-		
-		if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null
-		&& ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
-			
+
+		if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)) {
+
 			isStrainInitialField = true;
-			
+
 			IMatrix c = getmC();
-			
+
 			iSubCnodesOld = getmCinv();
 			IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
 			startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
 			iSubCnodesNew = subCnodesNew.inverse();
-			endSecondTimer();			
-			
+			endSecondTimer();
+
 			IMatrix ic = new IMatrix(iSubCnodesOld.getNumRow(), iSubCnodesOld.getNumRow());
 			ic.set(iSubCnodesOld);
 			IMatrix zeroRows = new IMatrix(getiAddsizeOfS(), iSubCnodesOld.getNumCol());
-			IMatrix zeroCols = new IMatrix(iSubCnodesOld.getNumRow(), getiAddsizeOfS());			
+			IMatrix zeroCols = new IMatrix(iSubCnodesOld.getNumRow(), getiAddsizeOfS());
 			zeroCols.followedByBottom(iSubCnodesNew);
 			ic.followedByBottom(zeroRows);
 			ic.followedByAtRight(zeroCols);
-			setmCinv(ic);				
-						
+			setmCinv(ic);
+
 		}
-		
+
 		final IMatrix ai = getmAinv();
 		final IMatrix mBdisp = matrices.get(this.mBdisp);
 		final IMatrix mQdisp = matrices.get(this.mQdisp);
@@ -1853,8 +2160,8 @@ public class BemImplicit extends BemAssembler {
 		final IMatrix mQidisp = matrices.get(this.mQidisp);
 		final IMatrix mAs = matrices.get(this.mAs);
 		final IMatrix mBs = matrices.get(this.mBs);
-		final IMatrix mQs = matrices.get(this.mQs);		
-				
+		final IMatrix mQs = matrices.get(this.mQs);
+
 		setmB(mBdisp);
 		setmQ(mQdisp);
 		setmAu(mAidisp);
@@ -1863,14 +2170,14 @@ public class BemImplicit extends BemAssembler {
 		setmAif(mAs);
 		setmBif(mBs);
 		setmQif(mQs);
-		
+
 		if (getiAddNumExpEqElementNodesDoF() != 0) {
-			
+
 			int bInitCol = mBdisp.getNumCol() - getiAddNumExpEqElementNodesDoF();
-			
+
 			IMatrix b = mBdisp.getMatrix(0, bInitCol, mBdisp.getNumRow(), mBdisp.getNumCol());
-			
-			startSecondTimer("\nUpdating boundary values' Nx matrix...");			
+
+			startSecondTimer("\nUpdating boundary values' Nx matrix...");
 			IMatrix nx = new IMatrix(ai.getNumRow(), ai.getNumCol());
 			nx.set(ai);
 			nx.mulInMultipleThreads(b);
@@ -1878,37 +2185,36 @@ public class BemImplicit extends BemAssembler {
 			mNx.followedByAtRight(nx);
 			setmNx(mNx);
 			endSecondTimer();
-			
+
 		}
-		
 
 		int qInitCol = mQdisp.getNumCol() - getiAddsizeOfS();
-		
+
 		int auInitRow = mAidisp.getNumRow() - getiAddNumOfEqInternalDoF();
 		int buInitRow = mBidisp.getNumRow() - getiAddNumOfEqInternalDoF();
 		int quRInitRow = mQidisp.getNumRow() - getiAddNumOfEqInternalDoF();
 		int quCInitCol = mQidisp.getNumCol() - getiAddsizeOfS();
-		
+
 		int asInitRow = mAs.getNumRow() - getiAddsizeOfS();
 		int bsInitRow = mBs.getNumRow() - getiAddsizeOfS();
 		int qsRInitRow = mQs.getNumRow() - getiAddsizeOfS();
 		int qsCInitCol = mQs.getNumCol() - getiAddsizeOfS();
-		
-		IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);		
+
+		IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);
 		IMatrix q = mQdisp.getMatrix(0, qInitCol, mQdisp.getNumRow(), mQdisp.getNumCol());
-		
+
 		IMatrix mAidispOld = mAidisp.getMatrix(0, 0, auInitRow, mAidisp.getNumCol());
 		IMatrix au = mAidisp.getMatrix(auInitRow, 0, mAidisp.getNumRow(), mAidisp.getNumCol());
 		IMatrix bu = mBidisp.getMatrix(buInitRow, 0, mBidisp.getNumRow(), mBidisp.getNumCol());
-		
+
 		IMatrix quR = mQidisp.getMatrix(quRInitRow, 0, mQidisp.getNumRow(), quCInitCol);
 		IMatrix quC = mQidisp.getMatrix(0, quCInitCol, quRInitRow, mQidisp.getNumCol());
 		IMatrix quRC = mQidisp.getMatrix(quRInitRow, quCInitCol, mQidisp.getNumRow(), mQidisp.getNumCol());
-		
+
 		IMatrix mAsOld = mAs.getMatrix(0, 0, asInitRow, mAs.getNumCol());
 		IMatrix as = mAs.getMatrix(asInitRow, 0, mAs.getNumRow(), mAs.getNumCol());
 		IMatrix bs = mBs.getMatrix(bsInitRow, 0, mBs.getNumRow(), mBs.getNumCol());
-		
+
 		IMatrix mQsOld = mQs.getMatrix(0, 0, qsRInitRow, qsCInitCol);
 		IMatrix qsR = mQs.getMatrix(qsRInitRow, 0, mQs.getNumRow(), qsCInitCol);
 		IMatrix qsC = mQs.getMatrix(0, qsCInitCol, qsRInitRow, mQs.getNumCol());
@@ -1918,11 +2224,15 @@ public class BemImplicit extends BemAssembler {
 		IMatrix mx = new IMatrix(ai.getNumRow(), ai.getNumCol());
 		mx.set(ai);
 		mx.mulInMultipleThreads(q);
-		if (isStrainInitialField) { mx.mulInMultipleThreads(iSubCnodesNew); }
+		if (isStrainInitialField) {
+			mx.mulInMultipleThreads(iSubCnodesNew);
+		}
 		IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
 		mMx.set(ai);
 		mMx.mulInMultipleThreads(mQdispOld);
-		if (isStrainInitialField) { mMx.mulInMultipleThreads(iSubCnodesOld); }
+		if (isStrainInitialField) {
+			mMx.mulInMultipleThreads(iSubCnodesOld);
+		}
 		mMx.followedByAtRight(mx);
 		setmMx(mMx);
 		endSecondTimer();
@@ -1937,30 +2247,36 @@ public class BemImplicit extends BemAssembler {
 		mNui.followedByBottom(nui);
 		setmNui(mNui);
 		endSecondTimer();
-		
+
 		startSecondTimer("Updating internal displacements' Mui matrix...");
 		IMatrix muiR = new IMatrix(au.getNumRow(), au.getNumCol());
 		muiR.set(au);
 		muiR.mulInMultipleThreads(ai);
 		muiR.mulInMultipleThreads(mQdispOld);
 		muiR.add(quR);
-		if (isStrainInitialField) { muiR.mulInMultipleThreads(iSubCnodesOld); }
+		if (isStrainInitialField) {
+			muiR.mulInMultipleThreads(iSubCnodesOld);
+		}
 		IMatrix muiC = new IMatrix(mAidispOld.getNumRow(), mAidispOld.getNumCol());
 		muiC.set(mAidispOld);
 		muiC.mulInMultipleThreads(ai);
 		muiC.mulInMultipleThreads(q);
 		muiC.add(quC);
-		if (isStrainInitialField) { muiC.mulInMultipleThreads(iSubCnodesNew); }
+		if (isStrainInitialField) {
+			muiC.mulInMultipleThreads(iSubCnodesNew);
+		}
 		IMatrix muiRC = new IMatrix(au.getNumRow(), au.getNumCol());
 		muiRC.set(au);
 		muiRC.mulInMultipleThreads(ai);
 		muiRC.mulInMultipleThreads(q);
 		muiRC.add(quRC);
-		if (isStrainInitialField) { muiRC.mulInMultipleThreads(iSubCnodesNew); }
+		if (isStrainInitialField) {
+			muiRC.mulInMultipleThreads(iSubCnodesNew);
+		}
 		IMatrix mMui = getmMui();
 		mMui.followedByBottom(muiR);
 		muiC.followedByBottom(muiRC);
-		mMui.followedByAtRight(muiC);		
+		mMui.followedByAtRight(muiC);
 		setmMui(mMui);
 		endSecondTimer();
 
@@ -1981,132 +2297,147 @@ public class BemImplicit extends BemAssembler {
 		msR.mulInMultipleThreads(ai);
 		msR.mulInMultipleThreads(mQdispOld);
 		msR.add(qsR);
-		if (isStrainInitialField) { msR.mulInMultipleThreads(iSubCnodesOld); }
+		if (isStrainInitialField) {
+			msR.mulInMultipleThreads(iSubCnodesOld);
+		}
 		IMatrix msC = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
 		msC.set(mAsOld);
 		msC.mulInMultipleThreads(ai);
 		msC.mulInMultipleThreads(q);
 		msC.add(qsC);
-		if (isStrainInitialField) { msC.mulInMultipleThreads(iSubCnodesNew); }
+		if (isStrainInitialField) {
+			msC.mulInMultipleThreads(iSubCnodesNew);
+		}
 		IMatrix msRC = new IMatrix(as.getNumRow(), as.getNumCol());
 		msRC.set(as);
 		msRC.mulInMultipleThreads(ai);
 		msRC.mulInMultipleThreads(q);
 		msRC.add(qsRC);
-		if (isStrainInitialField) { msRC.mulInMultipleThreads(iSubCnodesNew); }
+		if (isStrainInitialField) {
+			msRC.mulInMultipleThreads(iSubCnodesNew);
+		}
 		IMatrix mMs = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
 		mMs.set(mAsOld);
 		mMs.mulInMultipleThreads(ai);
 		mMs.mulInMultipleThreads(mQdispOld);
 		mMs.add(mQsOld);
-		if (isStrainInitialField) { mMs.mulInMultipleThreads(iSubCnodesOld); }
+		if (isStrainInitialField) {
+			mMs.mulInMultipleThreads(iSubCnodesOld);
+		}
 		mMs.followedByBottom(msR);
 		msC.followedByBottom(msRC);
-		mMs.followedByAtRight(msC);		
+		mMs.followedByAtRight(msC);
 		setmMs(mMs);
 		endSecondTimer();
 
 		print("\n");
 
 	}
-	
-	/** Returns a list of new nodes.
+
+	/**
+	 * Returns a list of new nodes.
 	 * 
 	 * @param newbes A list of new elements.
 	 * @return newNodes A list of new nodes.
 	 */
 	public ArrayList<BemNode> getNewNodesList(ArrayList<BemElement> newbes) {
-		
+
 		ArrayList<BemNode> newNodes = new ArrayList<BemNode>();
-		
+
 		BemModel model = ((BemModel) getModel());
-		
+
 		for (Node n : model.getNodesList()) {
 			BemNode bn = (BemNode) n;
 			if (isNewNode(newbes, bn)) {
 				newNodes.add(bn);
 			}
 		}
-		
+
 		return newNodes;
-		
+
 	}
-	
-	/** Set displacements values on new nodes.
+
+	/**
+	 * Set displacements values on new nodes.
 	 * 
 	 * @param factor A double.
 	 * @param newbes The list of new elements.
 	 */
 	public void setInternalDisplacementSolutionOnNewNodes(ArrayList<BemElement> newbes, double factor) {
-		
+
 		IVector vDisp = getInternalDisplacementSolutionVector();
-		
+
 		IMatrix mNu = getmNui();
 		IMatrix mMu = getmMui();
-		
+
 		IVector vY = getXp();
 		IVector vSo = getvInitialStress();
-		
+
 		IMatrix nu = mNu.getMatrix(mNu.getNumRow() - getiAddNumOfEqInternalDoF(), 0, mNu.getNumRow(), mNu.getNumCol());
 		IMatrix muR = mMu.getMatrix(mMu.getNumRow() - getiAddNumOfEqInternalDoF(), 0, mMu.getNumRow(), mMu.getNumCol() - getiAddsizeOfS());
-		
+
 		nu.scale(factor);
-		
+
 		IVector vNewDisp = evaluateSolutionVector(nu, vY, muR, vSo);
-		
+
 		int difSize = vDisp.getSize() - vNewDisp.getSize();
-		
+
 		for (int i = difSize; i < vDisp.getSize(); i++) {
 			vDisp.setElement(i, vNewDisp.getElement(i - difSize));
 		}
-		
+
 		ArrayList<BemNode> newNodes = getNewNodesList(newbes);
-		
+
 		((BemModel) getModel()).setInternalDisplacementSolutionOnNewNodes(vDisp, newNodes);
-		
+
 	}
-	
-	/** Set strain values on new nodes.
+
+	/**
+	 * Set strain values on new nodes.
 	 * 
 	 * @param factor A double.
 	 * @param newbes The list of new elements.
 	 */
 	public void setStrainSolutionOnNewNodes(ArrayList<BemElement> newbes, double factor) {
-		
+
 		IVector vEnn = getStrainSolutionVector();
-		
+
 		IMatrix mNs = getmNs();
 		IMatrix mMs = getmMs();
-		
+
 		IVector vY = getXp();
 		IVector vSo = getvInitialStress();
-		
+
 		IMatrix ns = mNs.getMatrix(mNs.getNumRow() - getiAddsizeOfS(), 0, mNs.getNumRow(), mNs.getNumCol());
 		IMatrix msR = mMs.getMatrix(mMs.getNumRow() - getiAddsizeOfS(), 0, mMs.getNumRow(), mMs.getNumCol() - getiAddsizeOfS());
-		
+
 		ns.scale(factor);
-		
+
 		IVector vNewEnn = evaluateSolutionVector(ns, vY, msR, vSo);
-		
+
 		int difSize = vEnn.getSize() - vNewEnn.getSize();
-		
+
 		for (int i = difSize; i < vEnn.getSize(); i++) {
 			vEnn.setElement(i, vNewEnn.getElement(i - difSize));
 		}
-		
+
 		ArrayList<BemNode> newNodes = getNewNodesList(newbes);
-		
+
 		((BemModel) getModel()).setSecondVariableSolutionOnNewNodes(vEnn, Degeneration.IVAR, newNodes);
-		
+
 	}
-	
-	/** Assemble the matrix system of the second BIE for new nodes. As:
-	<p> {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+
+	/**
+	 * Assemble the matrix system of the second BIE for new nodes. As:
+	 * <p>
+	 * {Second Variable} = [As]{X} + [Bs]{Y} + [Qs]{So}
+	 * 
 	 * @param mBs A IMatrix.
 	 * @param mQs A IMatrix.
 	 * @param ccp Current collocation point.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param newbes A list with the new internal elements.*/
+	 * @param newbes A list with the new internal elements.
+	 */
 	public void assembleSecondBIEDomainRecoveryTermsForNewNodes(IMatrix mBs, IMatrix mQs, BemNode ccp, ArrayList<BemElement> ccpElements, ArrayList<BemElement> newbes) {
 
 		//---------------------------------------------------------
@@ -2121,13 +2452,15 @@ public class BemImplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		// (* The list of old active internal elements sharing ccp. *)
-		
+
 		ArrayList<BemElement> ccpOldDomainActiveElements = new ArrayList<BemElement>();
-		
+
 		for (BemElement be : ccpDomainActiveElements) {
-			if (!newbes.contains(be)) { ccpOldDomainActiveElements.add(be); }
+			if (!newbes.contains(be)) {
+				ccpOldDomainActiveElements.add(be);
+			}
 		}
-		
+
 		//---------------------------------------------------------
 
 		for (int eln = 0; eln < ccpDomainActiveElements.size(); eln++) {
@@ -2142,14 +2475,12 @@ public class BemImplicit extends BemAssembler {
 
 					if (((BemProblemDriver) e.getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 						if (mCmn.getNumRow() == mCmn.getNumCol()) {
-							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD))
-									|| (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) || (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
 								for (int q = 0; q < mCmn.getNumRow(); q++) {
 									mCmn.addElement(q, q, 1.0);
 								}
 							}
-							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD))
-									|| ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
+							if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) || ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
 								IMatrix mE = e.getAnalysisModel().getDualInternalVariablesOperator(ccp.getDgn().getMaterial().getPs());
 								mCmn.add(mE);
 							}
@@ -2177,7 +2508,7 @@ public class BemImplicit extends BemAssembler {
 							for (int k = 0; k < ccpExpEquations.size(); k++) {
 								if (ccpOldDomainActiveElements.contains(e)) {
 									mBs.addElement(ccpDIVEquations.get(i) - 1, ccpExpEquations.get(k) - 1, (-1.0 * mCmn.getElement(i, k)) / ccpOldDomainActiveElements.size());
-								}						
+								}
 								mBs.addElement(ccpDIVEquations.get(i) - 1, ccpExpEquations.get(k) - 1, mCmn.getElement(i, k) / ccpDomainActiveElements.size());
 							}
 
@@ -2201,13 +2532,15 @@ public class BemImplicit extends BemAssembler {
 			}
 		}
 	}
-	
-	/** Adds the contribution of the free terms of the second BIE for new nodes.
+
+	/**
+	 * Adds the contribution of the free terms of the second BIE for new nodes.
+	 * 
 	 * @param mBs A IMatrix.
 	 * @param mQs A IMatrix.
 	 * @param ccp Current collocation point.
 	 * @param newbes A list of new elements.
-	 *  */
+	 */
 	public void assembleSecondBIEClassicalFreeTermsForNewNodes(IMatrix mBs, IMatrix mQs, BemNode ccp, ArrayList<BemElement> newbes) {
 
 		//-----------------------------------------------------------
@@ -2222,15 +2555,17 @@ public class BemImplicit extends BemAssembler {
 
 		//---------------------------------------------------------
 		// (* The list of old active internal elements sharing ccp. *)
-		
+
 		ArrayList<BemElement> ccpOldDomainActiveElements = new ArrayList<BemElement>();
-		
+
 		for (BemElement be : ccpDomainActiveElements) {
-			if (!newbes.contains(be)) { ccpOldDomainActiveElements.add(be); }
+			if (!newbes.contains(be)) {
+				ccpOldDomainActiveElements.add(be);
+			}
 		}
-		
+
 		//---------------------------------------------------------
-		
+
 		for (int j = 0; j < ccpDomainActiveElements.size(); j++) {
 
 			BemElement e = ccpDomainActiveElements.get(j);
@@ -2238,7 +2573,11 @@ public class BemImplicit extends BemAssembler {
 			if (e.isActive()) {
 
 				double aux = 0.0;
-				if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
+				if (ccp.isInternal()) {
+					aux = 1.0;
+				} else {
+					aux = 0.5;
+				}
 
 				ElementNode cen = ccpDomainActiveElements.get(j).getIncidence().get(ccpDomainActiveElements.get(j).coincidesWithWhichIncidence(ccp));
 
@@ -2249,14 +2588,12 @@ public class BemImplicit extends BemAssembler {
 
 				if (((BemProblemDriver) e.getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
 					if (mFreeTerm.getNumRow() == mFreeTerm.getNumCol()) {
-						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD))
-								|| (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
+						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD)) || (e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.DIVAR))) {
 							for (int q = 0; q < mFreeTerm.getNumRow(); q++) {
 								mFreeTerm.addElement(q, q, 1.0);
 							}
 						}
-						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD))
-								|| ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
+						if ((e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) || ((e.getFieldLabel().equals(BemElement.INITIAL_FIELD) && ((BemProblemDriver) e.getProblemDriver()).getInitialFieldLabel().equals(Degeneration.IVAR)))) {
 							IMatrix mE = e.getAnalysisModel().getDualInternalVariablesOperator(ccp.getDgn().getMaterial().getPs());
 							mFreeTerm.add(mE);
 						}
@@ -2274,7 +2611,7 @@ public class BemImplicit extends BemAssembler {
 
 						ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 						for (int k = 0; k < cenExpEquations.size(); k++) {
-							
+
 							if (ccpOldDomainActiveElements.contains(e)) {
 								mBs.addElement(ccpDIVEquations.get(i) - 1, cenExpEquations.get(k) - 1, (-1.0 * aux * mFreeTerm.getElement(i, k)) / ccpOldDomainActiveElements.size());
 							}
@@ -2291,7 +2628,7 @@ public class BemImplicit extends BemAssembler {
 
 						ArrayList<Integer> cenDIVEquations = cen.getNodeValues(ElementNode.DIVEQUATIONS).getIntPointValue();
 						for (int k = 0; k < cenDIVEquations.size(); k++) {
-							
+
 							if (ccpOldDomainActiveElements.contains(e)) {
 								mQs.addElement(ccpDIVEquations.get(i) - 1, cenDIVEquations.get(k) - 1, (-1.0 * aux * mFreeTerm.getElement(i, k)) / ccpOldDomainActiveElements.size());
 							}
@@ -2305,17 +2642,21 @@ public class BemImplicit extends BemAssembler {
 			}
 		}
 	}
-	
+
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	
-	/**This method returns a new matrix which is the multiplication of the two given matrices.
-	 * The first matrix is considered to be full, the second matrix is considered to be composed by blocks in the diagonal.
+
+	/**
+	 * This method returns a new matrix which is the multiplication of the two
+	 * given matrices. The first matrix is considered to be full, the second
+	 * matrix is considered to be composed by blocks in the diagonal.
+	 * 
 	 * @param full A IMatrix.
 	 * @param diagonal A IMatrix.
 	 * @param blockSize An int.
-	 * @return A matrix. */
+	 * @return A matrix.
+	 */
 	public IMatrix specialMatrixReducedMultiplicationFullByDiagonal(IMatrix full, IMatrix diagonal, int blockSize) {
 
 		IMatrix toReturn = new IMatrix(full.getNumRow(), diagonal.getNumCol());
@@ -2325,9 +2666,7 @@ public class BemImplicit extends BemAssembler {
 				for (int i = 0; i < blockSize; i++) {
 					for (int j = 0; j < blockSize; j++) {
 
-						toReturn.getMatrix()[i1][n * blockSize + j]
-								+= full.getMatrix()[i1][n * blockSize + i]
-										* diagonal.getMatrix()[n * blockSize + i][n * blockSize + j];
+						toReturn.getMatrix()[i1][n * blockSize + j] += full.getMatrix()[i1][n * blockSize + i] * diagonal.getMatrix()[n * blockSize + i][n * blockSize + j];
 
 					}
 				}

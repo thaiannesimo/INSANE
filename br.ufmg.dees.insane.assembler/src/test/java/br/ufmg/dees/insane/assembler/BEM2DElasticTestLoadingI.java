@@ -63,10 +63,13 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 import junit.framework.TestCase;
 
-/** A test for the BemAssembler classes.
- * Tests the results of a problem with prescribed displacement different from zero and with a domain load.
- * With the three formulations: ICPV, DCPV and SR.
- * @since October 2012 */
+/**
+ * A test for the BemAssembler classes. Tests the results of a problem with
+ * prescribed displacement different from zero and with a domain load. With the
+ * three formulations: ICPV, DCPV and SR.
+ * 
+ * @since October 2012
+ */
 public class BEM2DElasticTestLoadingI extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -102,17 +105,47 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		// ------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(0, 500)); n1.setLabel("N1"); n1.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n1);
-		BemNode n2 = new BemNode(new IPoint3d(0, 250)); n2.setLabel("N2"); n2.setNodeValues(Node.RESTRAINTS, bpvtt); model.add(n2);
-		BemNode n3 = new BemNode(new IPoint3d(0, 0)); n3.setLabel("N3"); n3.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n3);
-		BemNode n4 = new BemNode(new IPoint3d(500, 0)); n4.setLabel("N4"); n4.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n4);
-		BemNode n5 = new BemNode(new IPoint3d(1000, 0)); n5.setLabel("N5"); n5.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n5);
-		BemNode n6 = new BemNode(new IPoint3d(1000, 250)); n6.setLabel("N6"); n6.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n6);
-		BemNode n7 = new BemNode(new IPoint3d(1000, 500)); n7.setLabel("N7"); n7.setNodeValues(Node.RESTRAINTS, bpvtf); model.add(n7);
-		BemNode n8 = new BemNode(new IPoint3d(500, 500)); n8.setLabel("N8"); n8.setNodeValues(Node.RESTRAINTS, bpvff); model.add(n8);
+		BemNode n1 = new BemNode(new IPoint3d(0, 500));
+		n1.setLabel("N1");
+		n1.setNodeValues(Node.RESTRAINTS, bpvtf);
+		model.add(n1);
+		BemNode n2 = new BemNode(new IPoint3d(0, 250));
+		n2.setLabel("N2");
+		n2.setNodeValues(Node.RESTRAINTS, bpvtt);
+		model.add(n2);
+		BemNode n3 = new BemNode(new IPoint3d(0, 0));
+		n3.setLabel("N3");
+		n3.setNodeValues(Node.RESTRAINTS, bpvtf);
+		model.add(n3);
+		BemNode n4 = new BemNode(new IPoint3d(500, 0));
+		n4.setLabel("N4");
+		n4.setNodeValues(Node.RESTRAINTS, bpvff);
+		model.add(n4);
+		BemNode n5 = new BemNode(new IPoint3d(1000, 0));
+		n5.setLabel("N5");
+		n5.setNodeValues(Node.RESTRAINTS, bpvtf);
+		model.add(n5);
+		BemNode n6 = new BemNode(new IPoint3d(1000, 250));
+		n6.setLabel("N6");
+		n6.setNodeValues(Node.RESTRAINTS, bpvtf);
+		model.add(n6);
+		BemNode n7 = new BemNode(new IPoint3d(1000, 500));
+		n7.setLabel("N7");
+		n7.setNodeValues(Node.RESTRAINTS, bpvtf);
+		model.add(n7);
+		BemNode n8 = new BemNode(new IPoint3d(500, 500));
+		n8.setLabel("N8");
+		n8.setNodeValues(Node.RESTRAINTS, bpvff);
+		model.add(n8);
 
-		BemNode ni1 = new BemNode(new IPoint3d(700, 275)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
-		BemNode ni2 = new BemNode(new IPoint3d(700, 225)); ni2.setLabel("Ni2"); ni2.setInternal(true); model.add(ni2);
+		BemNode ni1 = new BemNode(new IPoint3d(700, 275));
+		ni1.setLabel("Ni1");
+		ni1.setInternal(true);
+		model.add(ni1);
+		BemNode ni2 = new BemNode(new IPoint3d(700, 225));
+		ni2.setLabel("Ni2");
+		ni2.setInternal(true);
+		model.add(ni2);
 
 		ni1.setActive(false);
 		ni2.setActive(false);
@@ -146,19 +179,46 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		// ------------------------------------
 
-		BemElement el1 = new BemElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n3); el1.addNode(n2); model.add(el1);
-		BemElement el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n3); el2.addNode(n5); el2.addNode(n4); model.add(el2);
-		BemElement el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n5); el3.addNode(n7); el3.addNode(n6); model.add(el3);
-		BemElement el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n1); el4.addNode(n8); model.add(el4);
+		BemElement el1 = new BemElement();
+		el1.setLabel("E1");
+		el1.addNode(n1);
+		el1.addNode(n3);
+		el1.addNode(n2);
+		model.add(el1);
+		BemElement el2 = new BemElement();
+		el2.setLabel("E2");
+		el2.addNode(n3);
+		el2.addNode(n5);
+		el2.addNode(n4);
+		model.add(el2);
+		BemElement el3 = new BemElement();
+		el3.setLabel("E3");
+		el3.addNode(n5);
+		el3.addNode(n7);
+		el3.addNode(n6);
+		model.add(el3);
+		BemElement el4 = new BemElement();
+		el4.setLabel("E4");
+		el4.addNode(n7);
+		el4.addNode(n1);
+		el4.addNode(n8);
+		model.add(el4);
 
 		// ------------------------------------
 
-		BemElement cell1 = new BemElement(); cell1.setLabel("C1"); cell1.addNode(ni1); cell1.setInternal(true); model.add(cell1);
-		BemElement cell2 = new BemElement(); cell2.setLabel("C2"); cell2.addNode(ni2); cell2.setInternal(true); model.add(cell2);
+		BemElement cell1 = new BemElement();
+		cell1.setLabel("C1");
+		cell1.addNode(ni1);
+		cell1.setInternal(true);
+		model.add(cell1);
+		BemElement cell2 = new BemElement();
+		cell2.setLabel("C2");
+		cell2.addNode(ni2);
+		cell2.setInternal(true);
+		model.add(cell2);
 
 		cell1.setFieldLabel(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
 		cell2.setFieldLabel(BemElement.PRESCRIBED_DUAL_VARIABLE_FIELD);
-
 
 		// ------------------------------------
 
@@ -170,8 +230,12 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 			be.setProblemDriver(problemDriver);
 			model.getElementsList().get(i).setAnalysisModel(am);
 
-			if (!be.isInternal()) { be.setShape(shapeL3); }
-			if (be.isInternal()) { be.setShape(shapeU1); }
+			if (!be.isInternal()) {
+				be.setShape(shapeL3);
+			}
+			if (be.isInternal()) {
+				be.setShape(shapeU1);
+			}
 
 			for (int j = 0; j < be.getIncidence().size(); j++) {
 
@@ -210,7 +274,9 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		// ------------------------------------
 
-		DoublePointValues dpvF = new DoublePointValues(); dpvF.addPointValue(80000.0); dpvF.addPointValue(0.0);
+		DoublePointValues dpvF = new DoublePointValues();
+		dpvF.addPointValue(80000.0);
+		dpvF.addPointValue(0.0);
 
 		// ------------------------------------
 
@@ -246,7 +312,7 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		eAssembler.setModel(model);
 		iAssembler.setModel(model);
 
-		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12); 
+		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenVeryClose(12);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenClose(12);
 		BemIntegrationCriterionBeer.setNumberOfGaussPointsWhenDistant(4);
 
@@ -270,7 +336,9 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
-		if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print)); }
+		if (print) {
+			System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+		}
 
 		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
 
@@ -285,18 +353,38 @@ public class BEM2DElasticTestLoadingI extends TestCase {
 
 		ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
-		Object[] setA = new Object[7]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; sets.add(setA);
-		Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
-		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
-		Object[] setF = new Object[7]; setF[0] = iAssembler; setF[1] = BemProblemDriver.INDIRECTCPV; sets.add(setF);
-		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.CLASSICAL; sets.add(setB);
-		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.CLASSICAL; sets.add(setE);
+		Object[] setA = new Object[7];
+		setA[0] = eAssembler;
+		setA[1] = BemProblemDriver.SELFREGULAR;
+		sets.add(setA);
+		Object[] setD = new Object[7];
+		setD[0] = iAssembler;
+		setD[1] = BemProblemDriver.SELFREGULAR;
+		sets.add(setD);
+		Object[] setC = new Object[7];
+		setC[0] = eAssembler;
+		setC[1] = BemProblemDriver.INDIRECTCPV;
+		sets.add(setC);
+		Object[] setF = new Object[7];
+		setF[0] = iAssembler;
+		setF[1] = BemProblemDriver.INDIRECTCPV;
+		sets.add(setF);
+		Object[] setB = new Object[7];
+		setB[0] = eAssembler;
+		setB[1] = BemProblemDriver.CLASSICAL;
+		sets.add(setB);
+		Object[] setE = new Object[7];
+		setE[0] = iAssembler;
+		setE[1] = BemProblemDriver.CLASSICAL;
+		sets.add(setE);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-5, print);
 
 	}
 
-	/**@return A vector.  */
+	/**
+	 * @return A vector.
+	 */
 	private IVector getBoundarySolutionReference() {
 
 		IVector v = new IVector(16);

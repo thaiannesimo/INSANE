@@ -34,9 +34,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import junit.framework.TestCase;
 
-/** A test of class Kelvin3D.
+/**
+ * A test of class Kelvin3D.
+ * 
  * @author Luiza Barroso, Carolina Resende, Rodrigo Peixoto.
- * @since July 2011. */
+ * @since July 2011.
+ */
 public class Kelvin3DTest extends TestCase {
 
 	private double diff = 1e-9;
@@ -88,7 +91,9 @@ public class Kelvin3DTest extends TestCase {
 		residualStrain.setElement(4, -0.05038754056196494);
 		residualStrain.setElement(5, 0.01591538793829598);
 
-		if (print) { System.out.print("3D-residualStress-residualStrain:"); }
+		if (print) {
+			System.out.print("3D-residualStress-residualStrain:");
+		}
 		check3DElasticStressStrainRelation(residualStress, residualStrain);
 
 	}
@@ -211,7 +216,6 @@ public class Kelvin3DTest extends TestCase {
 		assertEquals("error", 1.0, 2 * -0.000218646775635 / m.getElement(0, 4), diff);
 		assertEquals("error", 1.0, 2 * 0.000002102999514 / m.getElement(0, 5), diff);
 
-
 		assertEquals("error", 1.0, -0.000008741901789 / m.getElement(1, 0), diff);
 		assertEquals("error", 1.0, -0.000001877459902 / m.getElement(1, 1), diff);
 		assertEquals("error", 1.0, 0.000001459580128 / m.getElement(1, 2), diff);
@@ -327,7 +331,7 @@ public class Kelvin3DTest extends TestCase {
 		IMatrix m = mSekij;
 
 		assertEquals("error", 1.0, -0.511390526694970e-004 / m.getElement(0, 0), diff);
-		assertEquals("error", 1.0, 0.246682799300097e-004  / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, 0.246682799300097e-004 / m.getElement(0, 1), diff);
 		assertEquals("error", 1.0, 0.099994951051162e-004 / m.getElement(0, 2), diff);
 
 		assertEquals("error", 1.0, 0.186174915983212e-004 / m.getElement(1, 0), diff);
@@ -348,7 +352,7 @@ public class Kelvin3DTest extends TestCase {
 
 		assertEquals("error", 1.0, -0.036439760095767e-004 / m.getElement(5, 0), diff);
 		assertEquals("error", 1.0, -0.036793344685228e-004 / m.getElement(5, 1), diff);
-		assertEquals("error", 1.0,  0.132655453203323e-004 / m.getElement(5, 2), diff);
+		assertEquals("error", 1.0, 0.132655453203323e-004 / m.getElement(5, 2), diff);
 
 	}
 
@@ -728,7 +732,9 @@ public class Kelvin3DTest extends TestCase {
 				strain.addElement(i, arbitraryTraction.getElement(j) * mDekij.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Dijk-Deijk:"); }
+		if (print) {
+			System.out.print("3D-Dijk-Deijk:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -740,7 +746,9 @@ public class Kelvin3DTest extends TestCase {
 				strain.addElement(i, arbitraryDisplacement.getElement(j) * mSekij.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Sijk-Seijk:"); }
+		if (print) {
+			System.out.print("3D-Sijk-Seijk:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -754,7 +762,9 @@ public class Kelvin3DTest extends TestCase {
 			stress.addElement(i, residualStress.getElement(i));
 			//strain.addElement(i, -residualStrain.getElement(i));
 		}
-		if (print) { System.out.print("3D-Fijkl-Feijkl:"); }
+		if (print) {
+			System.out.print("3D-Fijkl-Feijkl:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -768,7 +778,9 @@ public class Kelvin3DTest extends TestCase {
 			//stress.addElement(i, residualStress.getElement(i));
 			strain.addElement(i, -residualStrain.getElement(i));
 		}
-		if (print) { System.out.print("3D-Hijkl-Heijkl:"); }
+		if (print) {
+			System.out.print("3D-Hijkl-Heijkl:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -780,7 +792,9 @@ public class Kelvin3DTest extends TestCase {
 				strain.addElement(i, residualStress.getElement(j) * mWeijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Wijkl-Weijkl:"); }
+		if (print) {
+			System.out.print("3D-Wijkl-Weijkl:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -792,7 +806,9 @@ public class Kelvin3DTest extends TestCase {
 				strain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Vijkl-Veijkl:"); }
+		if (print) {
+			System.out.print("3D-Vijkl-Veijkl:");
+		}
 		check3DElasticStressStrainRelation(stress, strain);
 	}
 
@@ -804,7 +820,9 @@ public class Kelvin3DTest extends TestCase {
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Weijkl-Veijkl:"); }
+		if (print) {
+			System.out.print("3D-Weijkl-Veijkl:");
+		}
 		assertVectors(strainDueInitialStress, strainDueInitialStrain);
 	}
 
@@ -816,7 +834,9 @@ public class Kelvin3DTest extends TestCase {
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Wijkl-Vijkl:"); }
+		if (print) {
+			System.out.print("3D-Wijkl-Vijkl:");
+		}
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
 	}
 
@@ -828,7 +848,9 @@ public class Kelvin3DTest extends TestCase {
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHeijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Feijkl-Heijkl:"); }
+		if (print) {
+			System.out.print("3D-Feijkl-Heijkl:");
+		}
 		assertVectors(strainDueInitialStress, strainDueInitialStrain);
 	}
 
@@ -840,7 +862,9 @@ public class Kelvin3DTest extends TestCase {
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHijkl.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Fijkl-Hijkl:"); }
+		if (print) {
+			System.out.print("3D-Fijkl-Hijkl:");
+		}
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
 	}
 
@@ -852,12 +876,16 @@ public class Kelvin3DTest extends TestCase {
 				dispDueInitialStrain.addElement(i, residualStrain.getElement(j) * mRijk.getElement(i, j));
 			}
 		}
-		if (print) { System.out.print("3D-Eijk-Rijk:"); }
+		if (print) {
+			System.out.print("3D-Eijk-Rijk:");
+		}
 		assertVectors(dispDueInitialStress, dispDueInitialStrain);
 	}
 
-	/** @param v1 The first vector.
-	 * @param v2 The second vector. */
+	/**
+	 * @param v1 The first vector.
+	 * @param v2 The second vector.
+	 */
 	private void assertVectors(IVector v1, IVector v2) {
 
 		assertEquals("error", v1.getSize(), v2.getSize());
@@ -880,8 +908,10 @@ public class Kelvin3DTest extends TestCase {
 
 	}
 
-	/** @param stress A vector containing the (6) stress components.
-	 * @param strain A vector containing the (6) strain components.*/
+	/**
+	 * @param stress A vector containing the (6) stress components.
+	 * @param strain A vector containing the (6) strain components.
+	 */
 	private static void check3DElasticStressStrainRelation(IVector stress, IVector strain) {
 
 		double dE = matValues.get("ELASTICITY");
@@ -903,7 +933,6 @@ public class Kelvin3DTest extends TestCase {
 		double d12 = strain.getElement(3);
 		double d13 = strain.getElement(4);
 		double d23 = strain.getElement(5);
-
 
 		if (print) {
 

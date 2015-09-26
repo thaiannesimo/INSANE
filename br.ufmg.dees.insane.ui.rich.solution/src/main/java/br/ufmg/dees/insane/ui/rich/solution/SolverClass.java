@@ -68,11 +68,12 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * This Class starts the solver in case of non-synchronized process.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
 public class SolverClass implements Runnable {
-	
+
 	private final PersistenceAsXML p;
 	private final Interface parent;
 	private boolean isSynchSolver;
@@ -80,6 +81,7 @@ public class SolverClass implements Runnable {
 
 	/**
 	 * Constructor method.
+	 * 
 	 * @param parent The parent interface
 	 * @param p PersistenceAsXML
 	 */
@@ -103,9 +105,7 @@ public class SolverClass implements Runnable {
 				a = new NonLocalFemAssembler();
 			} else if (p.getModel() instanceof GFemModel) {
 				if (p.getSolution() instanceof GlobalLocal) {
-					if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201 || 
-							p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201 ||
-							p.getSolution().getGlobalLocalSolverType() == 200 || p.getSolution().getGlobalLocalSolverType() == 201) {
+					if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201 || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201 || p.getSolution().getGlobalLocalSolverType() == 200 || p.getSolution().getGlobalLocalSolverType() == 201) {
 						a = new GFemAssemblerSparse();
 					} else {
 						a = new GFemAssembler();
@@ -128,11 +128,11 @@ public class SolverClass implements Runnable {
 					a = new MfreeAssemblerSkyline();
 				} else if (p.getSolution().getSolverType() == 100) {
 					a = new MfreeAssemblerFlameMatrix();
-					} else if (p.getSolution().getSolverType() == 200) {
+				} else if (p.getSolution().getSolverType() == 200) {
 					a = new MfreeAssemblerSparse();
 				} else {
 					a = new MfreeAssembler();
-				}	
+				}
 			} else if (p.getModel() instanceof BemModel) {
 				if (p.getSolution() instanceof BemSteadyState) {
 					a = new BemExplicit();
@@ -193,8 +193,8 @@ public class SolverClass implements Runnable {
 						if (p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201) {
 							currentLocalAssembler = new GFemAssemblerSparse();
 						} else {
-						currentLocalAssembler = new GFemAssembler();
-					} 
+							currentLocalAssembler = new GFemAssembler();
+						}
 					} else {
 						currentLocalAssembler = new FemAssembler();
 					}

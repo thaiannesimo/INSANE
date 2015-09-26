@@ -43,16 +43,22 @@ import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
 import br.ufmg.dees.insane.xyzPlot.view.dialog.PlotModelCreator;
 
-/** This class is an implementation of the interface Command.
+/**
+ * This class is an implementation of the interface Command.
+ * 
  * @author Samuel Penna, Filipe Emanuel.
- * @since October 2012. */
+ * @since October 2012.
+ */
 public class OpenMaxValuesCommand implements Command {
 
 	private InternalInterfaceXYZPlotJOGL intFrame;
 	private static String mainFolderM = "D:\\INSANE\\ARQUIVOS\\";
 
-	/** The constructor of this class.
-	 * @param parent parent interface. */
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param parent parent interface.
+	 */
 	public OpenMaxValuesCommand(JInternalFrame parent) {
 		this.intFrame = (InternalInterfaceXYZPlotJOGL) parent;
 	}
@@ -83,7 +89,9 @@ public class OpenMaxValuesCommand implements Command {
 				StringBuffer contents = new StringBuffer();
 
 				String text = "";
-				while ((text = br.readLine()) != null) { contents.append(text).append(System.getProperty("line.separator")); }
+				while ((text = br.readLine()) != null) {
+					contents.append(text).append(System.getProperty("line.separator"));
+				}
 				in.close();
 
 				// Creating a XYPLot

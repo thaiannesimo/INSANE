@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.commons.command.SnapCommand;
 
 /**
  * Class representing the status bar.
+ * 
  * @author Flavio Fonseca
  *
  */
@@ -85,6 +86,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	/**
 	 * Constructor for the StatusBar.
+	 * 
 	 * @param parent This status bar parent
 	 */
 	public StatusBar(InsaneInterface parent) {
@@ -143,12 +145,12 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		mesh.setCommand(modMeshCmd);
 		mesh.addActionListener(parent);
 		modules.add(mesh);
-		
+
 		attb.setMargin(new Insets(0, 1, 0, 1));
 		attb.setCommand(modAttbCmd);
 		attb.addActionListener(parent);
 		modules.add(attb);
-		
+
 		proc.setMargin(new Insets(0, 1, 0, 1));
 		proc.setCommand(modProcCmd);
 		proc.addActionListener(parent);
@@ -170,7 +172,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		this.disableStateButtons();
 
 		this.add(BorderLayout.SOUTH, statusBar);
-//		this.add(BorderLayout.NORTH, textArea);
+		//		this.add(BorderLayout.NORTH, textArea);
 	}
 
 	/** {@inheritDoc} */
@@ -197,24 +199,26 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		return this.textArea;
 	}
 
-	/** 
+	/**
 	 * Appends a text to the TextAreaPanel.
-	 * @param str The text to append. 
+	 * 
+	 * @param str The text to append.
 	 */
 	public void addText(String str) {
 		textArea.addText(str);
 	}
 
-	/** 
+	/**
 	 * Sets the text to appear in the TextAreaPanel.
-	 * @param str The text to be set. 
+	 * 
+	 * @param str The text to be set.
 	 */
 	public void setText(String str) {
 		textArea.setText(str);
 	}
 
-	/** 
-	 * Sets the StateButtons of this StatusBar. 
+	/**
+	 * Sets the StateButtons of this StatusBar.
 	 */
 	public void setStateButtons() {
 		InternalInterface intFrame = parent.getActiveInternalFrame();
@@ -249,8 +253,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	}
 
-	/** 
-	 * Enables all StateButtons of this StatusBar. 
+	/**
+	 * Enables all StateButtons of this StatusBar.
 	 */
 	public void enableStateButtons() {
 		grid.setEnabled(true);
@@ -258,8 +262,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		kbd.setEnabled(true);
 	}
 
-	/** 
-	 * Disables all StateButtons of this StatusBar. 
+	/**
+	 * Disables all StateButtons of this StatusBar.
 	 */
 	public void disableStateButtons() {
 		grid.setEnabled(false);
@@ -272,16 +276,18 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
 	/**
 	 * Sets the Status Bar coord text.
+	 * 
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
 	 * @param z The third "Z" coordinate.
 	 */
 	public void setCoord(String x, String y, String z) {
-		this.coordField.setText("Coordinates:"+" [  " + x + " " + y + " " + z + "  ]");
+		this.coordField.setText("Coordinates:" + " [  " + x + " " + y + " " + z + "  ]");
 	}
 
-	/** 
+	/**
 	 * Sets the ModuleButtons of this StatusBar.
+	 * 
 	 * @param module module
 	 */
 	public void setModuleButtons(int module) {
@@ -292,7 +298,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
 			this.attb.setEnabled(false);
-			this.attb.setSelected(false);	
+			this.attb.setSelected(false);
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
 			this.post.setEnabled(false);
@@ -315,8 +321,8 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.mesh.setSelected(true);
 			this.attb.setEnabled(true);
 			this.attb.setSelected(false);
-			this.proc.setEnabled(false);	// REVISÃO: true --> false	
-			this.proc.setSelected(false);	// REVISÃO: true --> false
+			this.proc.setEnabled(false); // REVISÃO: true --> false	
+			this.proc.setSelected(false); // REVISÃO: true --> false
 			this.post.setEnabled(false);
 			this.post.setSelected(false);
 		} else if (module == InsaneConstants.MODULE_ATTRIBUTES) {
@@ -325,7 +331,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.mesh.setEnabled(false);
 			this.mesh.setSelected(false);
 			this.attb.setEnabled(true);
-			this.attb.setSelected(true);			
+			this.attb.setSelected(true);
 			this.proc.setEnabled(true);
 			this.proc.setSelected(false);
 			this.post.setEnabled(false);
@@ -350,46 +356,47 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			this.attb.setSelected(false);
 			this.proc.setEnabled(false);
 			this.proc.setSelected(false);
-			this.post.setEnabled(false);	// REVISÃO: true --> false
-			this.post.setSelected(false);	// REVISÃO: true --> false
+			this.post.setEnabled(false); // REVISÃO: true --> false
+			this.post.setSelected(false); // REVISÃO: true --> false
 		}
 
 	}
 
-	/** 
+	/**
 	 * Returns attributes button.
+	 * 
 	 * @return attb button
 	 */
 	public CmdToggleButton getAttributesBtn() {
 		return this.attb;
 	}
-	
-	/** 
+
+	/**
 	 * Returns mesh button.
+	 * 
 	 * @return mesh button
 	 */
 	public CmdToggleButton getMeshBtn() {
 		return this.mesh;
 	}
-	
-	
-	/** 
+
+	/**
 	 * Returns processor button.
+	 * 
 	 * @return proc button
 	 */
 	public CmdToggleButton getProcessorBtn() {
 		return this.proc;
-	}	
-	
-	
-	/** 
+	}
+
+	/**
 	 * Returns post-processor button.
+	 * 
 	 * @return post button
 	 */
 	public CmdToggleButton getPostBtn() {
 		return this.post;
-	}	
-	
+	}
 
 	/**
 	 * @return the grid

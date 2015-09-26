@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Map;
@@ -617,7 +616,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 	public IVector getXuFromMLS(IVector xu) {
 		//int equacoesContorno = xu.getSize() - Math.abs(this.getSizeOfXu() - ((HpCloudModel) getModel()).getMfreeBoundaryNodesList(HpCloudModel.ESSENTIAL_BOUNDARIES).size() * this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1));
 		//int dominion = this.getModel().getGlobalAnalysisModel().getDominion();				
-		int numberNodes = this.getModel().getNumberOfNodes();
+		//int numberNodes = this.getModel().getNumberOfNodes();
 		//int problemDimension = (this.getModel().getGlobalAnalysisModel().getNumberOfDOF(numberNodes) / numberNodes);	
 		IVector mlsDisplacement = new IVector(xu.getSize());
 		mlsDisplacement.zero();
@@ -641,7 +640,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 
 			//N�o � poss�vel enrquecer as dire��es do n�, apenas o n� como um todo
 			int originalDOFs = node.getDofLables().getSize();
-			int multiplicador = node.getNumberOfDegreesOfFreedom() / originalDOFs;
+		//	int multiplicador = node.getNumberOfDegreesOfFreedom() / originalDOFs;
 
 			//IVector phi = new IVector(aux.getNumCol());
 			IMatrix phi = new IMatrix(originalDOFs, aux.getNumCol()); //12/01/2015
@@ -693,7 +692,7 @@ public class HpCloudAssembler extends MfreeAssembler {
 			//StringPointValues newDOFs = new StringPointValues();
 			Iterator<MfreeNode> sdNodes = node.getSupportDomain().iterator();
 
-			ArrayList<Double> xuTestDOF = new ArrayList<Double>();
+			//ArrayList<Double> xuTestDOF = new ArrayList<Double>();
 
 			MfreeNode suppNode;
 

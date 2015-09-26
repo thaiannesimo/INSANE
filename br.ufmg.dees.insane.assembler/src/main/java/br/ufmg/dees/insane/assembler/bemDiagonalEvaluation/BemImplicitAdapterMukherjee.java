@@ -35,8 +35,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** A BemImplicitAdapter.
- * @since January 2014 */
+/**
+ * A BemImplicitAdapter.
+ * 
+ * @since January 2014
+ */
 public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
 	@Override
@@ -149,10 +152,13 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 	//-----------------------------------------------------------------------------------------------------------------------------------------------------
 
-
-	/** This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to elastic nodes.
+	/**
+	 * This method returns an array of integers containing the DIVEQUATIONS
+	 * numbers corresponding to elastic nodes.
+	 * 
 	 * @param assembler A BemImplicit.
-	 * @return eqNumE An array with DIVEQUATIONS numbers of elastic nodes. */
+	 * @return eqNumE An array with DIVEQUATIONS numbers of elastic nodes.
+	 */
 	public int[] getElasticDIVEqNum(BemImplicit assembler) {
 
 		BemModel model = ((BemModel) assembler.getModel());
@@ -182,20 +188,26 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 			int[] eqNumE = new int[size];
 
 			for (int i = 0; i < size; i++) {
-				eqNumE[i] = equations [i];
+				eqNumE[i] = equations[i];
 			}
 
 			return eqNumE;
 
-		} catch (Exception e) { e.printStackTrace(); }
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		return null;
 
 	}
 
-	/** This method returns an array of integers containing the DIVEQUATIONS numbers corresponding to non-elastic nodes.
+	/**
+	 * This method returns an array of integers containing the DIVEQUATIONS
+	 * numbers corresponding to non-elastic nodes.
+	 * 
 	 * @param assembler A BemImplicit.
-	 * @return eqNumI An array with DIVEQUATIONS numbers of elastic nodes. */
+	 * @return eqNumI An array with DIVEQUATIONS numbers of elastic nodes.
+	 */
 	public int[] getInelasticDIVEqNum(BemImplicit assembler) {
 
 		BemModel model = ((BemModel) assembler.getModel());
@@ -226,21 +238,28 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 			int[] eqNumI = new int[size];
 
 			for (int i = 0; i < size; i++) {
-				eqNumI[i] = equations [i];
+				eqNumI[i] = equations[i];
 			}
 
 			return eqNumI;
 
-		} catch (Exception e) { e.printStackTrace(); }
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		return null;
 
 	}
 
-	/** This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to the same set nodes.
+	/**
+	 * This method returns a square sub-matrix of an DIV-based square matrix,
+	 * which rows and columns corresponds to the same set nodes.
+	 * 
 	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-	 * @param eqNum An array of integers with DIV-equation numbers of the set of nodes, e.g., elastic nodes or non-elastic nodes.
-	 * @return mDxx The sub-matrix. */
+	 * @param eqNum An array of integers with DIV-equation numbers of the set of
+	 *        nodes, e.g., elastic nodes or non-elastic nodes.
+	 * @return mDxx The sub-matrix.
+	 */
 	public IMatrix getD(IMatrix iCuu, int[] eqNum) {
 
 		IMatrix mDxx = new IMatrix(eqNum.length, eqNum.length);
@@ -255,11 +274,17 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
 	}
 
-	/** This method returns a square sub-matrix of an DIV-based square matrix, which rows and columns corresponds to different set nodes.
+	/**
+	 * This method returns a square sub-matrix of an DIV-based square matrix,
+	 * which rows and columns corresponds to different set nodes.
+	 * 
 	 * @param iCuu The DIV-based square matrix, e.g., IncrementalCuu.
-	 * @param eqNumE An array of integers with DIV-equation numbers of the row's set of nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of the columns's set of nodes.
-	 * @return mDei The sub-matrix. */
+	 * @param eqNumE An array of integers with DIV-equation numbers of the row's
+	 *        set of nodes.
+	 * @param eqNumI An array of integers with DIV-equation numbers of the
+	 *        columns's set of nodes.
+	 * @return mDei The sub-matrix.
+	 */
 	public IMatrix getDei(IMatrix iCuu, int[] eqNumE, int[] eqNumI) {
 
 		IMatrix mDei = new IMatrix(eqNumE.length, eqNumI.length);
@@ -274,12 +299,18 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
 	}
 
-
-	/** This method returns an array of two vectors which represents the elastic and the non-elastic parts of a DIV-based vector.
+	/**
+	 * This method returns an array of two vectors which represents the elastic
+	 * and the non-elastic parts of a DIV-based vector.
+	 * 
 	 * @param div An IVector with complete set of Dual Internal Variables.
-	 * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
-	 * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1], parts of div. */
+	 * @param eqNumE An array of integers with DIV-equation numbers of elastic
+	 *        nodes.
+	 * @param eqNumI An array of integers with DIV-equation numbers of
+	 *        non-elastic nodes.
+	 * @return p An IVector[] with the non-elastic, p[0], and the elastic, p[1],
+	 *         parts of div.
+	 */
 	public IVector[] getInelasticAndElasticVectorsOfDIV(IVector div, int[] eqNumE, int[] eqNumI) {
 
 		IVector[] p = new IVector[2];
@@ -299,13 +330,19 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
 	}
 
-	/** This method returns a complete DIV vector from its elastic and non-elastic parts.
+	/**
+	 * This method returns a complete DIV vector from its elastic and
+	 * non-elastic parts.
+	 * 
 	 * @param assembler A BemImplicit.
 	 * @param pi An IVector with the non-elastic part of DIV vector.
 	 * @param pe An IVector with the elastic part of DIV vector.
-	 * @param eqNumE An array of integers with DIV-equation numbers of elastic nodes.
-	 * @param eqNumI An array of integers with DIV-equation numbers of non-elastic nodes.
-	 * @return div The complete DIV vector. */
+	 * @param eqNumE An array of integers with DIV-equation numbers of elastic
+	 *        nodes.
+	 * @param eqNumI An array of integers with DIV-equation numbers of
+	 *        non-elastic nodes.
+	 * @return div The complete DIV vector.
+	 */
 	public IVector getDIVFromElasticAndInelasticParts(BemImplicit assembler, IVector pi, IVector pe, int[] eqNumE, int[] eqNumI) {
 
 		IVector div = new IVector(assembler.getSizeOfS());

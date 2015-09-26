@@ -29,8 +29,9 @@ import br.ufmg.dees.insane.commons.dialogs.SettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 dez 2008
  */
@@ -49,24 +50,24 @@ public class SettingsCommand implements Command {
 	}
 
 	/**
-	 * 	The execute method.
+	 * The execute method.
 	 */
 	public void execute() {
-		Thread t = new Thread(){
-			public void run(){
+		Thread t = new Thread() {
+			public void run() {
 				SettingsDialog dlg = new SettingsDialog(parent, false, hasFaces);
 				dlg.setVisible(true);
 			}
 		};
 		t.start();
-		
+
 	}
 
 	/**
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-		
+
 	}
 
 	/**

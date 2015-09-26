@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.util;
 
 import junit.framework.TestCase;
-import br.ufmg.dees.insane.util.linearAlgebra.SparseMatrix;
 
 /**
  * A class representing sparse data structure test

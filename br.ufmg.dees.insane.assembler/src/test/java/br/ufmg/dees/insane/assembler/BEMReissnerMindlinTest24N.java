@@ -61,9 +61,12 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 import junit.framework.TestCase;
 
-/** A test for some BemAssembler classes.
+/**
+ * A test for some BemAssembler classes.
+ * 
  * @author Adimar Fernandes Maia.
- * @since September 2012. */
+ * @since September 2012.
+ */
 public class BEMReissnerMindlinTest24N extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -95,30 +98,102 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 
 		// ------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0)); n1.setLabel("N1"); n1.setNodeValues(Node.RESTRAINTS,  bpvtruetruetrue); model.add(n1);
-		BemNode n2 = new BemNode(new IPoint3d(0.5, 0.0)); n2.setLabel("N2"); n2.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n2);
-		BemNode n3 = new BemNode(new IPoint3d(1.0, 0.0)); n3.setLabel("N3"); n3.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n3);
-		BemNode n4 = new BemNode(new IPoint3d(1.5, 0.0)); n4.setLabel("N4"); n4.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n4);
-		BemNode n5 = new BemNode(new IPoint3d(2.0, 0.0)); n5.setLabel("N5"); n5.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n5);
-		BemNode n6 = new BemNode(new IPoint3d(2.5, 0.0)); n6.setLabel("N6"); n6.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n6);
-		BemNode n7 = new BemNode(new IPoint3d(3.0, 0.0)); n7.setLabel("N7"); n7.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n7);
-		BemNode n8 = new BemNode(new IPoint3d(3.5, 0.0)); n8.setLabel("N8"); n8.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n8);
-		BemNode n9 = new BemNode(new IPoint3d(4.0, 0.0)); n9.setLabel("N9"); n9.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n9);
-		BemNode n10 = new BemNode(new IPoint3d(4.0, 0.5)); n10.setLabel("N10"); n10.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n10);
-		BemNode n11 = new BemNode(new IPoint3d(4.0, 1.0)); n11.setLabel("N11"); n11.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n11);
-		BemNode n12 = new BemNode(new IPoint3d(4.0, 1.5)); n12.setLabel("N12"); n12.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n12);
-		BemNode n13 = new BemNode(new IPoint3d(4.0, 2.0)); n13.setLabel("N13"); n13.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n13);
-		BemNode n14 = new BemNode(new IPoint3d(3.5, 2.0)); n14.setLabel("N14"); n14.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n14);
-		BemNode n15 = new BemNode(new IPoint3d(3.0, 2.0)); n15.setLabel("N15"); n15.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n15);
-		BemNode n16 = new BemNode(new IPoint3d(2.5, 2.0)); n16.setLabel("N16"); n16.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n16);
-		BemNode n17 = new BemNode(new IPoint3d(2.0, 2.0)); n17.setLabel("N17"); n17.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n17);
-		BemNode n18 = new BemNode(new IPoint3d(1.5, 2.0)); n18.setLabel("N18"); n18.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n18);
-		BemNode n19 = new BemNode(new IPoint3d(1.0, 2.0)); n19.setLabel("N19"); n19.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n19);
-		BemNode n20 = new BemNode(new IPoint3d(0.5, 2.0)); n20.setLabel("N20"); n20.setNodeValues(Node.RESTRAINTS,  bpvfalsefalsefalse); model.add(n20);
-		BemNode n21 = new BemNode(new IPoint3d(0.0, 2.0)); n21.setLabel("N21"); n21.setNodeValues(Node.RESTRAINTS,  bpvtruetruetrue); model.add(n21);
-		BemNode n22 = new BemNode(new IPoint3d(0.0, 1.5)); n22.setLabel("N22"); n22.setNodeValues(Node.RESTRAINTS,  bpvtruetruetrue); model.add(n22);
-		BemNode n23 = new BemNode(new IPoint3d(0.0, 1.0)); n23.setLabel("N23"); n23.setNodeValues(Node.RESTRAINTS,  bpvtruetruetrue); model.add(n23);
-		BemNode n24 = new BemNode(new IPoint3d(0.0, 0.5)); n24.setLabel("N24"); n24.setNodeValues(Node.RESTRAINTS,  bpvtruetruetrue); model.add(n24);
+		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0));
+		n1.setLabel("N1");
+		n1.setNodeValues(Node.RESTRAINTS, bpvtruetruetrue);
+		model.add(n1);
+		BemNode n2 = new BemNode(new IPoint3d(0.5, 0.0));
+		n2.setLabel("N2");
+		n2.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n2);
+		BemNode n3 = new BemNode(new IPoint3d(1.0, 0.0));
+		n3.setLabel("N3");
+		n3.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n3);
+		BemNode n4 = new BemNode(new IPoint3d(1.5, 0.0));
+		n4.setLabel("N4");
+		n4.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n4);
+		BemNode n5 = new BemNode(new IPoint3d(2.0, 0.0));
+		n5.setLabel("N5");
+		n5.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n5);
+		BemNode n6 = new BemNode(new IPoint3d(2.5, 0.0));
+		n6.setLabel("N6");
+		n6.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n6);
+		BemNode n7 = new BemNode(new IPoint3d(3.0, 0.0));
+		n7.setLabel("N7");
+		n7.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n7);
+		BemNode n8 = new BemNode(new IPoint3d(3.5, 0.0));
+		n8.setLabel("N8");
+		n8.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n8);
+		BemNode n9 = new BemNode(new IPoint3d(4.0, 0.0));
+		n9.setLabel("N9");
+		n9.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n9);
+		BemNode n10 = new BemNode(new IPoint3d(4.0, 0.5));
+		n10.setLabel("N10");
+		n10.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n10);
+		BemNode n11 = new BemNode(new IPoint3d(4.0, 1.0));
+		n11.setLabel("N11");
+		n11.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n11);
+		BemNode n12 = new BemNode(new IPoint3d(4.0, 1.5));
+		n12.setLabel("N12");
+		n12.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n12);
+		BemNode n13 = new BemNode(new IPoint3d(4.0, 2.0));
+		n13.setLabel("N13");
+		n13.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n13);
+		BemNode n14 = new BemNode(new IPoint3d(3.5, 2.0));
+		n14.setLabel("N14");
+		n14.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n14);
+		BemNode n15 = new BemNode(new IPoint3d(3.0, 2.0));
+		n15.setLabel("N15");
+		n15.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n15);
+		BemNode n16 = new BemNode(new IPoint3d(2.5, 2.0));
+		n16.setLabel("N16");
+		n16.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n16);
+		BemNode n17 = new BemNode(new IPoint3d(2.0, 2.0));
+		n17.setLabel("N17");
+		n17.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n17);
+		BemNode n18 = new BemNode(new IPoint3d(1.5, 2.0));
+		n18.setLabel("N18");
+		n18.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n18);
+		BemNode n19 = new BemNode(new IPoint3d(1.0, 2.0));
+		n19.setLabel("N19");
+		n19.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n19);
+		BemNode n20 = new BemNode(new IPoint3d(0.5, 2.0));
+		n20.setLabel("N20");
+		n20.setNodeValues(Node.RESTRAINTS, bpvfalsefalsefalse);
+		model.add(n20);
+		BemNode n21 = new BemNode(new IPoint3d(0.0, 2.0));
+		n21.setLabel("N21");
+		n21.setNodeValues(Node.RESTRAINTS, bpvtruetruetrue);
+		model.add(n21);
+		BemNode n22 = new BemNode(new IPoint3d(0.0, 1.5));
+		n22.setLabel("N22");
+		n22.setNodeValues(Node.RESTRAINTS, bpvtruetruetrue);
+		model.add(n22);
+		BemNode n23 = new BemNode(new IPoint3d(0.0, 1.0));
+		n23.setLabel("N23");
+		n23.setNodeValues(Node.RESTRAINTS, bpvtruetruetrue);
+		model.add(n23);
+		BemNode n24 = new BemNode(new IPoint3d(0.0, 0.5));
+		n24.setLabel("N24");
+		n24.setNodeValues(Node.RESTRAINTS, bpvtruetruetrue);
+		model.add(n24);
 
 		// ------------------------------------
 
@@ -138,18 +213,78 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 
 		// ------------------------------------
 
-		BemElement el1 = new BemElement();	el1.setLabel("E1");	el1.addNode(n1);  el1.addNode(n3);  el1.addNode(n2);  model.add(el1);
-		BemElement el2 = new BemElement();	el2.setLabel("E2");	el2.addNode(n3);  el2.addNode(n5);  el2.addNode(n4);  model.add(el2);
-		BemElement el3 = new BemElement();	el3.setLabel("E3");	el3.addNode(n5);  el3.addNode(n7);  el3.addNode(n6);  model.add(el3);
-		BemElement el4 = new BemElement();	el4.setLabel("E4");	el4.addNode(n7);  el4.addNode(n9);  el4.addNode(n8);  model.add(el4);
-		BemElement el5 = new BemElement();	el5.setLabel("E5");	el5.addNode(n9);  el5.addNode(n11); el5.addNode(n10); model.add(el5);
-		BemElement el6 = new BemElement(); el6.setLabel("E6");	el6.addNode(n11); el6.addNode(n13); el6.addNode(n12); model.add(el6);
-		BemElement el7 = new BemElement(); el7.setLabel("E7");	el7.addNode(n13); el7.addNode(n15); el7.addNode(n14); model.add(el7);
-		BemElement el8 = new BemElement();	el8.setLabel("E8");	el8.addNode(n15); el8.addNode(n17); el8.addNode(n16);  model.add(el8);
-		BemElement el9 = new BemElement();	el9.setLabel("E9");	el9.addNode(n17);  el9.addNode(n19); el9.addNode(n18); model.add(el9);
-		BemElement el10 = new BemElement(); el10.setLabel("E10"); el10.addNode(n19); el10.addNode(n21); el10.addNode(n20); model.add(el10);
-		BemElement el11 = new BemElement(); el11.setLabel("E11"); el11.addNode(n21); el11.addNode(n23); el11.addNode(n22); model.add(el11);
-		BemElement el12 = new BemElement(); el12.setLabel("E12"); el12.addNode(n23); el12.addNode(n1); el12.addNode(n24); model.add(el12);
+		BemElement el1 = new BemElement();
+		el1.setLabel("E1");
+		el1.addNode(n1);
+		el1.addNode(n3);
+		el1.addNode(n2);
+		model.add(el1);
+		BemElement el2 = new BemElement();
+		el2.setLabel("E2");
+		el2.addNode(n3);
+		el2.addNode(n5);
+		el2.addNode(n4);
+		model.add(el2);
+		BemElement el3 = new BemElement();
+		el3.setLabel("E3");
+		el3.addNode(n5);
+		el3.addNode(n7);
+		el3.addNode(n6);
+		model.add(el3);
+		BemElement el4 = new BemElement();
+		el4.setLabel("E4");
+		el4.addNode(n7);
+		el4.addNode(n9);
+		el4.addNode(n8);
+		model.add(el4);
+		BemElement el5 = new BemElement();
+		el5.setLabel("E5");
+		el5.addNode(n9);
+		el5.addNode(n11);
+		el5.addNode(n10);
+		model.add(el5);
+		BemElement el6 = new BemElement();
+		el6.setLabel("E6");
+		el6.addNode(n11);
+		el6.addNode(n13);
+		el6.addNode(n12);
+		model.add(el6);
+		BemElement el7 = new BemElement();
+		el7.setLabel("E7");
+		el7.addNode(n13);
+		el7.addNode(n15);
+		el7.addNode(n14);
+		model.add(el7);
+		BemElement el8 = new BemElement();
+		el8.setLabel("E8");
+		el8.addNode(n15);
+		el8.addNode(n17);
+		el8.addNode(n16);
+		model.add(el8);
+		BemElement el9 = new BemElement();
+		el9.setLabel("E9");
+		el9.addNode(n17);
+		el9.addNode(n19);
+		el9.addNode(n18);
+		model.add(el9);
+		BemElement el10 = new BemElement();
+		el10.setLabel("E10");
+		el10.addNode(n19);
+		el10.addNode(n21);
+		el10.addNode(n20);
+		model.add(el10);
+		BemElement el11 = new BemElement();
+		el11.setLabel("E11");
+		el11.addNode(n21);
+		el11.addNode(n23);
+		el11.addNode(n22);
+		model.add(el11);
+		BemElement el12 = new BemElement();
+		el12.setLabel("E12");
+		el12.addNode(n23);
+		el12.addNode(n1);
+		el12.addNode(n24);
+		model.add(el12);
 
 		// ------------------------------------
 
@@ -164,10 +299,12 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {
 				if (e == "E11" || e == "E12") {
-					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);
+					HashMap<String, Object> hash = new HashMap<String, Object>();
+					hash.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalsefalse);
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hash);
 				} else {
-					HashMap<String, Object> hash = new HashMap<String, Object>(); hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);
+					HashMap<String, Object> hash = new HashMap<String, Object>();
+					hash.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hash);
 				}
 			}
@@ -180,12 +317,21 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 
 		// ------------------------------------
 
-		DoublePointValues dpv = new DoublePointValues(); dpv.addPointValue(0.0); dpv.addPointValue(0.0); dpv.addPointValue(-10.0);
+		DoublePointValues dpv = new DoublePointValues();
+		dpv.addPointValue(0.0);
+		dpv.addPointValue(0.0);
+		dpv.addPointValue(-10.0);
 
 		ElementLoad elmLoad = new ElementLineLoad();
-		PointLoad ptLoad1 = new PointLoad(); ptLoad1.setLoad(dpv); elmLoad.add(ptLoad1);
-		PointLoad ptLoad2 = new PointLoad(); ptLoad2.setLoad(dpv); elmLoad.add(ptLoad2);
-		PointLoad ptLoad3 = new PointLoad(); ptLoad3.setLoad(dpv); elmLoad.add(ptLoad3);
+		PointLoad ptLoad1 = new PointLoad();
+		ptLoad1.setLoad(dpv);
+		elmLoad.add(ptLoad1);
+		PointLoad ptLoad2 = new PointLoad();
+		ptLoad2.setLoad(dpv);
+		elmLoad.add(ptLoad2);
+		PointLoad ptLoad3 = new PointLoad();
+		ptLoad3.setLoad(dpv);
+		elmLoad.add(ptLoad3);
 		elmLoad.initShape();
 		load.addLineLoad(model.getElement("E5"), elmLoad);
 		load.addLineLoad(model.getElement("E6"), elmLoad);
@@ -239,13 +385,17 @@ public class BEMReissnerMindlinTest24N extends TestCase {
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 
-		if (print) { System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print)); }
+		if (print) {
+			System.out.print(BEMTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+		}
 
 		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
 
 	}
 
-	/**@return A vector.  */
+	/**
+	 * @return A vector.
+	 */
 	private IVector getBoundarySolutionReference() {
 
 		IVector v = new IVector(72);

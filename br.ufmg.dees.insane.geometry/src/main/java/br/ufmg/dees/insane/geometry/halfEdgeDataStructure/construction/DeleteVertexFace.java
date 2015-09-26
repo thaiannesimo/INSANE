@@ -38,9 +38,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class delete a vertex and a face.
- * @author Ferreira, Reginaldo
- * @since 17/12/2007
- * @version 17/12/2007
  */
 public class DeleteVertexFace {
 
@@ -51,6 +48,7 @@ public class DeleteVertexFace {
 
 	/**
 	 * This operator remove one vertex of the model.
+	 * 
 	 * @param mdlHE the half-edge data structure of the model.
 	 */
 	public DeleteVertexFace(HalfEdgeDataStructure mdlHE) {
@@ -61,6 +59,7 @@ public class DeleteVertexFace {
 
 	/**
 	 * Removes the vertex from the Planar Subdivision.
+	 * 
 	 * @param v The vertex that will be removed.
 	 */
 	public void removeVertex(Vertex v) {
@@ -124,6 +123,7 @@ public class DeleteVertexFace {
 
 	/**
 	 * Makes a list of edges that contains a specified vertex.
+	 * 
 	 * @param id The vertex id that will be removed.
 	 */
 	private void verifyEdgesToRemove(String id) {
@@ -141,6 +141,7 @@ public class DeleteVertexFace {
 
 	/**
 	 * Verify if some face contains the edge removed and remove it.
+	 * 
 	 * @param edge The edge that will be removed.
 	 */
 	private void verifyFacesToRemove(Edge edge) {
@@ -203,6 +204,7 @@ public class DeleteVertexFace {
 
 	/**
 	 * Its search by the internal vertex of a face.
+	 * 
 	 * @param face The face to be searched.
 	 * @return internalVertex The list of face's internal vertex.
 	 */
@@ -223,10 +225,11 @@ public class DeleteVertexFace {
 
 	/**
 	 * Returns a list with the objects that was removed.
+	 * 
 	 * @return objectsRemoved The list of objects that will be removed.
 	 */
 	public ArrayList<Object> getObjectsRemoved() {
 		return this.objectsRemoved;
 	}
 
-} 
+}

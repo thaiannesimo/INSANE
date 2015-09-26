@@ -37,9 +37,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
  * This class delete an edge.
- * @author Ferreira, Reginaldo
- * @since 19/02/2007
- * @version 11/09/2007
  */
 public class DeleteEdge {
 

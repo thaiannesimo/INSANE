@@ -36,8 +36,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
+ *         & Bernis, Anna.
  * @since 2015
  */
 public class LoadXmlCommand implements Command {
@@ -47,10 +50,11 @@ public class LoadXmlCommand implements Command {
 	private JFileChooser chooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private HalfEdgeDataStructure heds;
-	private File newdirPath;
+	//private File newdirPath;
 
 	/**
 	 * the {@link Constructor#}.
+	 * 
 	 * @param parent the internal interface
 	 */
 

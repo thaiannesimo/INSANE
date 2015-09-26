@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes every thing visible.
@@ -40,6 +39,7 @@ public class ShowAllCommand implements Command {
 
 	/**
 	 * The constructor.
+	 * 
 	 * @param parent1 the InternalInterfaceCrossSection
 	 */
 	public ShowAllCommand(InternalInterface parent1) {
@@ -51,25 +51,18 @@ public class ShowAllCommand implements Command {
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().getInvisibleList().clear();
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().getInvisibleList().clear();
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().getInvisibleList().clear();
-
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-
 	}
 
 	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc} */

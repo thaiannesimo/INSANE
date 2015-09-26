@@ -54,12 +54,15 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
-/** A abstract class representing an assembler for a BemModel.
+/**
+ * A abstract class representing an assembler for a BemModel.
+ * 
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since October 2012 */
+ * @since October 2012
+ */
 public abstract class BemAssembler implements Assembler {
 
-	/**The BemModel of this Assembler.*/
+	/** The BemModel of this Assembler. */
 	private BemModel bemModel;
 
 	/** The number of EqBoundaryDoF. */
@@ -77,97 +80,147 @@ public abstract class BemAssembler implements Assembler {
 	/** The size of the vector Xp. */
 	private int sizeOfXp;
 
-	/** For multiThreading.*/
+	/** For multiThreading. */
 	private int numberOfThreads = 3;
 
-	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
+	/**
+	 * For the diagonal terms evaluation. It is defined and set in init()
+	 * method.
+	 */
 	private DiagonalTerms firstBIEformulationBoundary;
 
-	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
+	/**
+	 * For the diagonal terms evaluation. It is defined and set in init()
+	 * method.
+	 */
 	private DiagonalTerms firstBIEformulationDomain;
 
-	/** Temporary. For timing tests.*/
+	/** Temporary. For timing tests. */
 	private boolean print = false;
 
-	/** Temporary. For timing tests.*/
+	/** Temporary. For timing tests. */
 	private long firstStartingTime;
 
-	/** Temporary. For timing tests.*/
+	/** Temporary. For timing tests. */
 	private long secondStartingTime;
 
-	/** Indicates if the equation system is singular or not.*/
+	/** Indicates if the equation system is singular or not. */
 	private boolean isSingular = false;
 
 	/** The vector vXp. */
 	private IVector vXp;
 
-
-
+	/** {@inheritDoc} */
+	public boolean isSingular() {
+		return isSingular;
+	}
 
 	/** {@inheritDoc} */
-	public boolean isSingular() { return isSingular; }
+	public int getSizeOfXu() {
+		return sizeOfXu;
+	}
 
 	/** {@inheritDoc} */
-	public int getSizeOfXu() { return sizeOfXu; }
+	public int getSizeOfXp() {
+		return sizeOfXp;
+	}
 
 	/** {@inheritDoc} */
-	public int getSizeOfXp() { return sizeOfXp; }
+	public void setSingular(boolean a) {
+		isSingular = a;
+	}
 
 	/** {@inheritDoc} */
-	public void setSingular(boolean a) { isSingular = a; }
+	public void setSizeOfXu(int a) {
+		sizeOfXu = a;
+	}
 
 	/** {@inheritDoc} */
-	public void setSizeOfXu(int a) { sizeOfXu = a; }
+	public void setSizeOfXp(int a) {
+		sizeOfXp = a;
+	}
 
 	/** {@inheritDoc} */
-	public void setSizeOfXp(int a) { sizeOfXp = a; }
+	public void setModel(Model a) {
+		bemModel = (BemModel) a;
+	}
 
 	/** {@inheritDoc} */
-	public void setModel(Model a) { bemModel = (BemModel) a; }
+	public Model getModel() {
+		return bemModel;
+	}
 
 	/** {@inheritDoc} */
-	public Model getModel() { return bemModel; }
+	public IMatrix getCpu() {
+		return null;
+	}
 
 	/** {@inheritDoc} */
-	public IMatrix getCpu() { return null; }
+	public IMatrix getCpp() {
+		return null;
+	}
 
 	/** {@inheritDoc} */
-	public IMatrix getCpp() { return null; }
+	public IVector getEp() {
+		return null;
+	}
 
 	/** {@inheritDoc} */
-	public IVector getEp() { return null; }
+	public IVector getNp() {
+		return null;
+	}
 
 	/** {@inheritDoc} */
-	public IVector getNp() { return null; }
-
-	/** {@inheritDoc} */
-	public IVector getEu() { return null; }
+	public IVector getEu() {
+		return null;
+	}
 
 	/** {@inheritDoc} */
 	public void update() throws Exception {
 		getModel().update();
 	}
 
+	/**
+	 * @return The matrix iSizeEqBoundaryDoF.
+	 */
+	public int getiSizeEqBoundaryDoF() {
+		return iSizeEqBoundaryDoF;
+	}
 
-	/** @return The matrix iSizeEqBoundaryDoF.*/
-	public int getiSizeEqBoundaryDoF() { return iSizeEqBoundaryDoF; }
+	/**
+	 * @return The matrix iSizeEqInternalDoF.
+	 */
+	public int getiSizeEqInternalDoF() {
+		return iSizeEqInternalDoF;
+	}
 
-	/** @return The matrix iSizeEqInternalDoF.*/
-	public int getiSizeEqInternalDoF() { return iSizeEqInternalDoF; }
+	/**
+	 * @return The matrix iSizeExpEqBoundaryElementNodesDoF.
+	 */
+	public int getiSizeExpEqElementNodesDoF() {
+		return iSizeExpEqBoundaryElementNodesDoF;
+	}
 
-	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
-	public int getiSizeExpEqElementNodesDoF() { return iSizeExpEqBoundaryElementNodesDoF; }
+	/**
+	 * @param iSizeEqBoundaryDoF The number of equations.
+	 */
+	public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
+		this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF;
+	}
 
+	/**
+	 * @param iSizeEqInternalDoF The number of equations.
+	 */
+	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
+		this.iSizeEqInternalDoF = iSizeEqInternalDoF;
+	}
 
-
-	/** @param iSizeEqBoundaryDoF The number of equations.*/
-	public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) { this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF; }
-
-	/** @param iSizeEqInternalDoF The number of equations.*/
-	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) { this.iSizeEqInternalDoF = iSizeEqInternalDoF; }
-
-	/** @param iSizeExpEqBoundaryElementNodesDoF The number of equations.*/
-	public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }
+	/**
+	 * @param iSizeExpEqBoundaryElementNodesDoF The number of equations.
+	 */
+	public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
+		this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
+	}
 
 	/** {@inheritDoc} */
 	public void init() {
@@ -226,7 +279,6 @@ public abstract class BemAssembler implements Assembler {
 
 				threads[n] = new Thread() {
 
-
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = BemAssembler.this.getModel().getNodesList().iterator(); nl.hasNext();) {
@@ -251,9 +303,15 @@ public abstract class BemAssembler implements Assembler {
 			}
 
 			try {
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].start(); }
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].join(); }
-			} catch (Exception e) { e.printStackTrace(); }
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].start();
+				}
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].join();
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 
 		}
 
@@ -263,26 +321,36 @@ public abstract class BemAssembler implements Assembler {
 
 	}
 
-	/**@return A HashMap<String, IMatrix>. */
+	/**
+	 * @return A HashMap<String, IMatrix>.
+	 */
 	public abstract HashMap<String, IMatrix> initMatrices();
 
-	/**@param matrices A map with the system matrices. */
+	/**
+	 * @param matrices A map with the system matrices.
+	 */
 	public abstract void prepareMatrices(HashMap<String, IMatrix> matrices);
 
-	/**@return The number of collocation nodes. */
+	/**
+	 * @return The number of collocation nodes.
+	 */
 	public abstract int getNumberOfCollocationNodes();
 
-	/**@param ccp A BemNode.
-	 * @return A boolean.*/
+	/**
+	 * @param ccp A BemNode.
+	 * @return A boolean.
+	 */
 	public abstract boolean getCollocationPointCondition(BemNode ccp);
 
-
-
-	/**@param matrices A map with the system matrices.
-	 * @param ccp Current collocation point. */
+	/**
+	 * @param matrices A map with the system matrices.
+	 * @param ccp Current collocation point.
+	 */
 	public abstract void assembleMatricesRowsForGivenNode(HashMap<String, IMatrix> matrices, BemNode ccp);
 
-	/** Assemble the matrix system of the first BIE for the boundary nodes.
+	/**
+	 * Assemble the matrix system of the first BIE for the boundary nodes.
+	 * 
 	 * @param bieKey The current BIE key.
 	 * @param eqs The eqs key.
 	 * @param mA A IMatrix.
@@ -291,8 +359,10 @@ public abstract class BemAssembler implements Assembler {
 	 * @param ccp Current collocation point.
 	 * @param element Current integration element.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * @param coefficients A matrix which holds the coefficients with the collocation point at cp.
-	 * @param sign A double. */
+	 * @param coefficients A matrix which holds the coefficients with the
+	 *        collocation point at cp.
+	 * @param sign A double.
+	 */
 	public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
 
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
@@ -398,11 +468,21 @@ public abstract class BemAssembler implements Assembler {
 		return vXp;
 	}
 
-	/** This method sets up the assembler Xp vector which holds all prescribed boundary and domain values.
-	 <p> Also sets up:
-	 <p> - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
-	 <p> - the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
-	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system. */
+	/**
+	 * This method sets up the assembler Xp vector which holds all prescribed
+	 * boundary and domain values.
+	 * <p>
+	 * Also sets up:
+	 * <p>
+	 * - the prescribed displacements values in the correspondent NODE'S map
+	 * with the key "STATE VARIABLE".
+	 * <p>
+	 * - the prescribed boundary tractions and body forces values in the
+	 * correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+	 * <p>
+	 * OBS. this procedure is done for the model unknowns values in the sister
+	 * method setXu(), after the solving of the system.
+	 */
 	public void mountXp() {
 
 		IVector vXp = new IVector(getiSizeExpEqElementNodesDoF());
@@ -464,9 +544,10 @@ public abstract class BemAssembler implements Assembler {
 
 	}
 
-
-	/** @param n A BemNode.
-	 *  @return The firstBIEformulationBoundary attribute.*/
+	/**
+	 * @param n A BemNode.
+	 * @return The firstBIEformulationBoundary attribute.
+	 */
 	public DiagonalTerms getFirstBIEFormulation(BemNode n) {
 		if (!n.isInternal()) {
 			return firstBIEformulationBoundary;
@@ -475,30 +556,54 @@ public abstract class BemAssembler implements Assembler {
 		}
 	}
 
-	/** @param firstBIEformulationBoundary The firstBIEformulationBoundary to be set as attribute.*/
-	public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) { this.firstBIEformulationBoundary = firstBIEformulationBoundary; }
+	/**
+	 * @param firstBIEformulationBoundary The firstBIEformulationBoundary to be
+	 *        set as attribute.
+	 */
+	public void setFirstBIEFormulationBoundary(DiagonalTerms firstBIEformulationBoundary) {
+		this.firstBIEformulationBoundary = firstBIEformulationBoundary;
+	}
 
-	/** @param firstBIEformulationDomain The firstBIEformulationDomain to be set as attribute.*/
-	public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) { this.firstBIEformulationDomain = firstBIEformulationDomain; }
+	/**
+	 * @param firstBIEformulationDomain The firstBIEformulationDomain to be set
+	 *        as attribute.
+	 */
+	public void setFirstBIEFormulationDomain(DiagonalTerms firstBIEformulationDomain) {
+		this.firstBIEformulationDomain = firstBIEformulationDomain;
+	}
 
-	/** @return The print variable current value.*/
-	public boolean getPrintStatus() { return print; }
+	/**
+	 * @return The print variable current value.
+	 */
+	public boolean getPrintStatus() {
+		return print;
+	}
 
-	/** @return The numberOfThreads.*/
-	public int getNumberOfThreads() { return numberOfThreads; }
+	/**
+	 * @return The numberOfThreads.
+	 */
+	public int getNumberOfThreads() {
+		return numberOfThreads;
+	}
 
-	/** @param print The boolean to be set as attribute. */
-	public void setPrint(boolean print) { this.print = print; }
+	/**
+	 * @param print The boolean to be set as attribute.
+	 */
+	public void setPrint(boolean print) {
+		this.print = print;
+	}
 
-	/** @param numberOfThreads The int to be set as attribute. */
-	public void setNumberOfThreads(int numberOfThreads) { this.numberOfThreads = numberOfThreads; }
+	/**
+	 * @param numberOfThreads The int to be set as attribute.
+	 */
+	public void setNumberOfThreads(int numberOfThreads) {
+		this.numberOfThreads = numberOfThreads;
+	}
 
-
-
-
-
-	/**@param f1 A double.
-	 * @param f2 A double. */
+	/**
+	 * @param f1 A double.
+	 * @param f2 A double.
+	 */
 	public abstract void evaluateVariables(double f1, double f2);
 
 	/** Instantiate the diagonal term of this assembler. */
@@ -537,38 +642,54 @@ public abstract class BemAssembler implements Assembler {
 		firstStartingTime = System.currentTimeMillis();
 	}
 
-	/** End timer (and print the time spent (difference) if variable print is true).
-	 * @param s A string containing the header to be printed. */
+	/**
+	 * End timer (and print the time spent (difference) if variable print is
+	 * true).
+	 * 
+	 * @param s A string containing the header to be printed.
+	 */
 	public void endFirstTimer(String s) {
 		long end = System.currentTimeMillis();
 		float seconds = (end - firstStartingTime) / 1000F;
-		if (print) { System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n"); }
+		if (print) {
+			System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n");
+		}
 	}
 
-	/** Start timer (and print a heading if variable print is true).
-	 * @param s A string containing the header to be printed. */
+	/**
+	 * Start timer (and print a heading if variable print is true).
+	 * 
+	 * @param s A string containing the header to be printed.
+	 */
 	public void startSecondTimer(String s) {
 		secondStartingTime = System.currentTimeMillis();
-		if (print) { System.out.print(s); }
+		if (print) {
+			System.out.print(s);
+		}
 	}
 
-	/** End timer (and print the time spent (difference) if variable print is true). */
+	/**
+	 * End timer (and print the time spent (difference) if variable print is
+	 * true).
+	 */
 	public void endSecondTimer() {
 		long end = System.currentTimeMillis();
 		float seconds = (end - secondStartingTime) / 1000F;
-		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
+		if (print) {
+			System.out.print(" [" + Float.toString(seconds) + " seconds]\n");
+		}
 	}
 
-	/** Just to organize printing while verifying code.
-	 * @param s A string to be printed. */
+	/**
+	 * Just to organize printing while verifying code.
+	 * 
+	 * @param s A string to be printed.
+	 */
 	public void print(String s) {
-		if (print) { System.out.print(s); }
+		if (print) {
+			System.out.print(s);
+		}
 	}
-
-
-
-
-
 
 	/** {@inheritDoc} */
 	public int getSizeOfX() {

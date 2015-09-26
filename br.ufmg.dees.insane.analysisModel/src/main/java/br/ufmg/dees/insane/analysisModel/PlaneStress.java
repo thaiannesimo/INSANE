@@ -576,12 +576,13 @@ public class PlaneStress extends Plane implements Serializable {
 		return mat;
 	}
 	
-	public BooleanPointValues getTemperatureAffectedInternalVariables(){
-		BooleanPointValues TemperatureAffectedInternalVariables = new BooleanPointValues();
-		TemperatureAffectedInternalVariables.addPointValue(true);
-		TemperatureAffectedInternalVariables.addPointValue(true);
-		TemperatureAffectedInternalVariables.addPointValue(false);
-		return TemperatureAffectedInternalVariables;
-
+	/** {@inheritDoc} */
+	public BooleanPointValues getTemperatureAffectedInternalVariables() {
+		BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
+		temperatureAffectedInternalVariables.addPointValue(true);
+		temperatureAffectedInternalVariables.addPointValue(true);
+		temperatureAffectedInternalVariables.addPointValue(false);
+		return temperatureAffectedInternalVariables;
 	}
+	
 }

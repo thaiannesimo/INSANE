@@ -44,45 +44,70 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing an explicit assembler for a getModel(). Assemble first BIE as:
-	 <p> |  Cuu  |  Cup  | |Xu|   |--|
-	 <p> |-------|-------| |--| = |--|
-	 <p> |  ---  |  ---  | |Xp|   |--|
+/**
+ * A class representing an explicit assembler for a getModel(). Assemble first
+ * BIE as:
+ * <p>
+ * | Cuu | Cup | |Xu| |--|
+ * <p>
+ * |-------|-------| |--| = |--|
+ * <p>
+ * | --- | --- | |Xp| |--|
+ * 
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011 */
+ * @since June 2011
+ */
 public class BemExplicit extends BemAssembler {
 
-	/** Represents the matrix Cuu in the smaller equation: CuuXu + CupXp = 0, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the UNKNOWN state variable and dual variable at the boundary of the model
-	 * for the boundary nodes. */
+	/**
+	 * Represents the matrix Cuu in the smaller equation: CuuXu + CupXp = 0,
+	 * derived from the state variable boundary integral equation. Holds the
+	 * coefficients relatives to the UNKNOWN state variable and dual variable at
+	 * the boundary of the model for the boundary nodes.
+	 */
 	private IMatrix mCuu;
 
-	/** Represents the matrix Cup in the smaller equation: CuuXu + CupXp = 0, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the KNOWN state variable and dual variable at the boundary of the model
-	 * for the boundary nodes. */
+	/**
+	 * Represents the matrix Cup in the smaller equation: CuuXu + CupXp = 0,
+	 * derived from the state variable boundary integral equation. Holds the
+	 * coefficients relatives to the KNOWN state variable and dual variable at
+	 * the boundary of the model for the boundary nodes.
+	 */
 	private IMatrix mCup;
 
-	/** Represents the vector Xu in the smaller equation: CpuXu + CppXp = 0, derived from the state
-	 * variable boundary integral equation. May hold the values of the UNKNOWN boundary values after the solution
-	 * of this assembler for the state variable and dual variable at the boundary of the model. */
+	/**
+	 * Represents the vector Xu in the smaller equation: CpuXu + CppXp = 0,
+	 * derived from the state variable boundary integral equation. May hold the
+	 * values of the UNKNOWN boundary values after the solution of this
+	 * assembler for the state variable and dual variable at the boundary of the
+	 * model.
+	 */
 	private IVector vXu;
 
 	/** {@inheritDoc} */
-	public IMatrix getCuu() { return mCuu; }
+	public IMatrix getCuu() {
+		return mCuu;
+	}
 
 	/** {@inheritDoc} */
-	public IMatrix getCup() { return mCup; }
+	public IMatrix getCup() {
+		return mCup;
+	}
 
 	/** {@inheritDoc} */
-	public IVector getXu() { return vXu; }
+	public IVector getXu() {
+		return vXu;
+	}
 
 	/** {@inheritDoc} */
-	public void setCuu(IMatrix mCuu) { this.mCuu = mCuu; }
+	public void setCuu(IMatrix mCuu) {
+		this.mCuu = mCuu;
+	}
 
 	/** {@inheritDoc} */
-	public void setCup(IMatrix mCup) { this.mCup = mCup; }
+	public void setCup(IMatrix mCup) {
+		this.mCup = mCup;
+	}
 
 	/** {@inheritDoc} */
 	public void setXu(IVector vXu) {
@@ -123,7 +148,6 @@ public class BemExplicit extends BemAssembler {
 		}
 
 	}
-
 
 	/** Evaluate the displacements at internal nodes. */
 	public void evaluateInternalDisplacements() {
@@ -175,7 +199,6 @@ public class BemExplicit extends BemAssembler {
 
 				threads[n] = new Thread() {
 
-
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
@@ -198,16 +221,25 @@ public class BemExplicit extends BemAssembler {
 				};
 			}
 			try {
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].start(); }
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].join(); }
-			} catch (Exception e) { e.printStackTrace(); }
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].start();
+				}
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].join();
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
 
 		endFirstTimer("Internal displacements evaluated in ");
 
 	}
 
-	/** Evaluate the second variable at all nodes through the use of the respective integral equation. */
+	/**
+	 * Evaluate the second variable at all nodes through the use of the
+	 * respective integral equation.
+	 */
 	public void evaluateSecondBIE() {
 
 		startFirstTimer();
@@ -257,7 +289,6 @@ public class BemExplicit extends BemAssembler {
 
 				threads[n] = new Thread() {
 
-
 					public void run() {
 						int check = 0;
 						for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
@@ -280,17 +311,25 @@ public class BemExplicit extends BemAssembler {
 				};
 			}
 			try {
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].start(); }
-				for (int i = 0; i < numberOfThreads; i++) { threads[i].join(); }
-			} catch (Exception e) { e.printStackTrace(); }
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].start();
+				}
+				for (int i = 0; i < numberOfThreads; i++) {
+					threads[i].join();
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
 
 		endFirstTimer("SecondBIE evaluated in ");
 
 	}
 
-	/** @param ccp A node.
-	 * @return A vector with the requested variable evaluated.*/
+	/**
+	 * @param ccp A node.
+	 * @return A vector with the requested variable evaluated.
+	 */
 	private IVector evaluateInternalDisplacements(BemNode ccp) {
 
 		BemModel model = ((BemModel) getModel());
@@ -336,9 +375,12 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Evaluate the requested variable at given node.
+	/**
+	 * Evaluate the requested variable at given node.
+	 * 
 	 * @param ccp A node.
-	 * @return A vector with the requested variable evaluated.*/
+	 * @return A vector with the requested variable evaluated.
+	 */
 	private IVector evaluateSecondBIE(BemNode ccp) {
 
 		BemAnalysisModel am = (BemAnalysisModel) getModel().getGlobalAnalysisModel();
@@ -483,7 +525,11 @@ public class BemExplicit extends BemAssembler {
 					if (e.getFieldLabel().equals(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD) || e.getFieldLabel().equals(BemElement.PRESCRIBED_INTERNAL_VARIABLE_FIELD)) {
 
 						double aux = 0.0;
-						if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
+						if (ccp.isInternal()) {
+							aux = 1.0;
+						} else {
+							aux = 0.5;
+						}
 
 						ElementNode elmNode = e.getIncidence().get(e.coincidesWithWhichIncidence(ccp));
 						ArrayList<Double> dpv = e.getElementNodeInternalElementField(elmNode);
@@ -527,14 +573,13 @@ public class BemExplicit extends BemAssembler {
 			}
 		}
 
-
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 		// BOUNDARY RECOVERY - BOUNDARY FIELD CONTRIBUTION
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 
-		IVector recoveredBoundaryValues  = new IVector(nSBVar);
+		IVector recoveredBoundaryValues = new IVector(nSBVar);
 
 		if (formulation.equals(BemProblemDriver.SELFREGULAR) || formulation.equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
 
@@ -573,7 +618,7 @@ public class BemExplicit extends BemAssembler {
 		//---------------------------------------------------------
 		//---------------------------------------------------------
 
-		IVector recoveredDomainField  = new IVector(nSBVar);
+		IVector recoveredDomainField = new IVector(nSBVar);
 
 		if (formulation.equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
 
@@ -635,11 +680,15 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Gets the contribution of a (boundary) element.
+	/**
+	 * Gets the contribution of a (boundary) element.
+	 * 
 	 * @param e The internal element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param coefficients A matrix to hold the coefficients with the
+	 *        collocation point at cp.
 	 * @param bieKey The current BIE key.
-	 * @return The contribution of this (internal) element. */
+	 * @return The contribution of this (internal) element.
+	 */
 	private IVector getBoundaryElementContribution(BemElement e, HashMap<String, IMatrix> coefficients, String bieKey) {
 
 		IMatrix m1 = coefficients.get(bieKey + BemElement.FIRST_KERNEL);
@@ -668,11 +717,15 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Gets the contribution of a (internal) element.
+	/**
+	 * Gets the contribution of a (internal) element.
+	 * 
 	 * @param e The internal element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param coefficients A matrix to hold the coefficients with the
+	 *        collocation point at cp.
 	 * @param matrixKey The current matrix key.
-	 * @return The contribution of this (internal) element. */
+	 * @return The contribution of this (internal) element.
+	 */
 	private IVector getInternalElementContribution(BemElement e, HashMap<String, IMatrix> coefficients, String matrixKey) {
 
 		IMatrix m = coefficients.get(matrixKey);
@@ -697,11 +750,15 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Gets the contribution of a (boundary) element if a constant load is applied over all domain.
+	/**
+	 * Gets the contribution of a (boundary) element if a constant load is
+	 * applied over all domain.
+	 * 
 	 * @param ccp The collocation point.
 	 * @param e The element to be integrated.
 	 * @param v A IVector.
-	 * @param bieKey The current matrix key. */
+	 * @param bieKey The current matrix key.
+	 */
 	private void getBoundaryElementContributionConstantDomainLoad(BemNode ccp, BemElement e, IVector v, String bieKey) {
 
 		BemModel model = ((BemModel) getModel());
@@ -722,11 +779,17 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Evaluate the requested variable at all nodes.
+	/**
+	 * Evaluate the requested variable at all nodes.
+	 * 
 	 * @param element A BemElement that is being integrated.
-	 * @param nbnElements An ArrayList with all the elements which share the current collocation point.
-	 * @param nodalDisplacementGradient A HashMap with the displacement gradient evaluated for each element which share the current collocation point and also the average.
-	 * @return A vector with the correct displacement gradient to be considered.*/
+	 * @param nbnElements An ArrayList with all the elements which share the
+	 *        current collocation point.
+	 * @param nodalDisplacementGradient A HashMap with the displacement gradient
+	 *        evaluated for each element which share the current collocation
+	 *        point and also the average.
+	 * @return A vector with the correct displacement gradient to be considered.
+	 */
 	private IVector checkWhichDisplacementGradient(BemElement element, ArrayList<BemElement> nbnElements, HashMap<String, IVector> nodalDisplacementGradient) {
 		IVector dGrad = null;
 		boolean currentElement = false;
@@ -734,9 +797,10 @@ public class BemExplicit extends BemAssembler {
 			if (nbnElements.get(j).getLabel().equals(element.getLabel())) {
 				dGrad = nodalDisplacementGradient.get(element.getLabel());
 				currentElement = true;
-			} else { if (!currentElement) {
-				dGrad = nodalDisplacementGradient.get("AVERAGE");
-			}
+			} else {
+				if (!currentElement) {
+					dGrad = nodalDisplacementGradient.get("AVERAGE");
+				}
 			}
 		}
 		return dGrad;
@@ -787,11 +851,13 @@ public class BemExplicit extends BemAssembler {
 
 	}
 
-	/** Assemble the system matrices for a given boundary node.
+	/**
+	 * Assemble the system matrices for a given boundary node.
+	 * 
 	 * @param ccp Current collocation point.
 	 * @param element Current integration element.
 	 * @param ccpElements A list with all the boundary elements which share ccp.
-	 * */
+	 */
 	private void assembleFirstBIE(BemNode ccp, BemElement element, ArrayList<BemElement> ccpElements) {
 
 		// (* Evaluating the boundary coefficients of the first integral equation. *)

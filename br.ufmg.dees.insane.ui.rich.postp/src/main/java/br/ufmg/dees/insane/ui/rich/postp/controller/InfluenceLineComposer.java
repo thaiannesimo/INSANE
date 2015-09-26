@@ -74,7 +74,6 @@ public class InfluenceLineComposer implements Composable {
 
 	/* Jogl Variables */
 	private int startList;
-	private GLU glu;
 
 	/**
 	 * The Constructor method for this class.
@@ -85,6 +84,7 @@ public class InfluenceLineComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param view iview
 	 * @param postpModel heds
 	 */
@@ -116,17 +116,16 @@ public class InfluenceLineComposer implements Composable {
 		String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
 
 		influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
-		
-		
+
 		for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
 			String key = influenceLineVisualizable.getKeyValues().get(k);
 
-//			ISequence[] influenceLine = null;
-//			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
-//
-//			String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
-//
-//			influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
+			//			ISequence[] influenceLine = null;
+			//			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
+			//
+			//			String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
+			//
+			//			influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
 			for (int i = 0; i < influenceLine.length; i++) {
 				influenceLine[i] = new ISequence();
 			}
@@ -145,68 +144,57 @@ public class InfluenceLineComposer implements Composable {
 				Solid solidAux = this.getSolid(solids, elm);
 				int index = this.getIndexOf(loadingPath, solidAux.getId());
 
-				
 				IPoint3d[] points = this.getEffort(diagram.getPointsList(), xs);
-				
-//				
-//				IPoint3d newPi = new IPoint3d(x, points.get(0).getY(), 0.0);
-//				influenceLine[index].add(newPi);
-				
+
+				//				
+				//				IPoint3d newPi = new IPoint3d(x, points.get(0).getY(), 0.0);
+				//				influenceLine[index].add(newPi);
+
 				IPoint3d newP = new IPoint3d(x, points[1].getY(), 0.0);
 				influenceLine[index].add(newP);
-				
-				
-				
-				
-//				IPoint3d newPf = new IPoint3d(x, points.get(2).getY(), 0.0);
-//				influenceLine[index].add(newPf);
-				
-//				for (int j = 0; j < diagram.getPointsList().size(); j++) {
-//					
-//					
-//					
-//					//IPoint3d p = diagram.getPointsList().get(j);
-////					if (Math.abs(p.getX() - xs) < 0.0001) {
-////						ys = p.getY();
-////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
-////						influenceLine[index].add(newP);
-////					} 
-////					else {
-////						IPoint3d pi = null;
-////						IPoint3d pf = null;
-////						if (xs > p.getX()) {
-////							pi = new IPoint3d(p.getCoords());
-////
-////							pf = new IPoint3d(diagram.getPointsList().get(j + 1));
-////
-////						} else if (xs < p.getX()) {
-////
-////							pi = new IPoint3d(diagram.getPointsList().get(j - 1));
-////
-////							pf = new IPoint3d(p.getCoords());
-////						}
-////						
-////						
-////						ys = xs * pi.getY() / pi.getX();
-////						
-////						
-////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
-////						influenceLine[index].add(newP);
-////					}
-//	
-//					
-//					
-//				}
+
+				//				IPoint3d newPf = new IPoint3d(x, points.get(2).getY(), 0.0);
+				//				influenceLine[index].add(newPf);
+
+				//				for (int j = 0; j < diagram.getPointsList().size(); j++) {
+				//					
+				//					
+				//					
+				//					//IPoint3d p = diagram.getPointsList().get(j);
+				////					if (Math.abs(p.getX() - xs) < 0.0001) {
+				////						ys = p.getY();
+				////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
+				////						influenceLine[index].add(newP);
+				////					} 
+				////					else {
+				////						IPoint3d pi = null;
+				////						IPoint3d pf = null;
+				////						if (xs > p.getX()) {
+				////							pi = new IPoint3d(p.getCoords());
+				////
+				////							pf = new IPoint3d(diagram.getPointsList().get(j + 1));
+				////
+				////						} else if (xs < p.getX()) {
+				////
+				////							pi = new IPoint3d(diagram.getPointsList().get(j - 1));
+				////
+				////							pf = new IPoint3d(p.getCoords());
+				////						}
+				////						
+				////						
+				////						ys = xs * pi.getY() / pi.getX();
+				////						
+				////						
+				////						IPoint3d newP = new IPoint3d(x, ys, 0.0);
+				////						influenceLine[index].add(newP);
+				////					}
+				//	
+				//					
+				//					
+				//				}
 
 			}
 
-			
-			
-			
-			
-			
-			
-			
 			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
 				Solid solid = stepAux.getModel().getSolid(solidLabel);
@@ -218,13 +206,12 @@ public class InfluenceLineComposer implements Composable {
 
 				Color color = influenceLineVisualizable.getColorsMap().get(key);
 				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
-				
+
 				IPoint3d pmax = influenceLine[i].computeMaxY();
 				draw.getValues().add(pmax);
 				IPoint3d pmin = influenceLine[i].computeMinY();
 				draw.getValues().add(pmin);
-				
-				
+
 				draw.setWidth(influenceLineVisualizable.getWidth());
 				draw.setColor(color);
 				draw.setLineOnOff(influenceLineVisualizable.isLineOn());
@@ -243,7 +230,7 @@ public class InfluenceLineComposer implements Composable {
 		}
 
 	}
-	
+
 	/**
 	 * @param list pointsList
 	 * @param xs xs
@@ -258,11 +245,11 @@ public class InfluenceLineComposer implements Composable {
 			if (aux < dist) {
 				dist = aux;
 				points[1] = list.get(i);
-			} 
+			}
 		}
 		return points;
 	}
-	
+
 	/**
 	 * Returns an specified solid from a list passed as parameter.
 	 * 
@@ -384,14 +371,13 @@ public class InfluenceLineComposer implements Composable {
 		GL2 gl = dr.getGL().getGL2();
 		float[] colorsB = new float[3];
 
-		glu = new GLU();
 		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
 		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 		startList = gl.glGenLists(diagramDraw.size());
 		GLUtessellator tobj;
 
 		for (int i = 0; i < diagramDraw.size(); i++) {
-			tobj = glu.gluNewTess();
+			tobj = GLU.gluNewTess();
 			DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
 			// Face f = (Face) fD.getRepresents();
 
@@ -417,31 +403,31 @@ public class InfluenceLineComposer implements Composable {
 			temp[2] = fD.getVf().getZ();
 			coordsList.add(temp);
 
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+			GLU.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
 
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_ABS_GEQ_TWO, GLU.GLU_TESS_WINDING_ODD);
+			GLU.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_ABS_GEQ_TWO, GLU.GLU_TESS_WINDING_ODD);
 
 			gl.glNewList(startList + i, GL2.GL_COMPILE);
 			gl.glShadeModel(GL2.GL_FLAT);
 
 			// start the face
-			glu.gluTessBeginPolygon(tobj, null);
+			GLU.gluTessBeginPolygon(tobj, null);
 
 			// draw the outer contour
-			glu.gluTessBeginContour(tobj);
+			GLU.gluTessBeginContour(tobj);
 			for (int a = 0; a < coordsList.size(); a++) {
-				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+				GLU.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
 			}
-			glu.gluTessEndContour(tobj);
+			GLU.gluTessEndContour(tobj);
 
 			// finish the face
-			glu.gluTessEndPolygon(tobj);
+			GLU.gluTessEndPolygon(tobj);
 			gl.glEndList();
-			glu.gluDeleteTess(tobj);
+			GLU.gluDeleteTess(tobj);
 
 			fD.getColor().getRGBColorComponents(colorsB);
 

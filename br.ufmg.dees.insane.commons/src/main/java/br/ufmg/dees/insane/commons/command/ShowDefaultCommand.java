@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes every thing visible.
@@ -44,43 +43,30 @@ public class ShowDefaultCommand implements Command {
 	 */
 	public ShowDefaultCommand(InternalInterface parent1) {
 		this.parent = parent1;
-		
 	}
-
-
 
 	/**
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-			
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(false);
-					
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
-				
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(false);
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(false);
-			
-			
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			
-		
 	}
 
 	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
-		
 	}
-
 
 	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

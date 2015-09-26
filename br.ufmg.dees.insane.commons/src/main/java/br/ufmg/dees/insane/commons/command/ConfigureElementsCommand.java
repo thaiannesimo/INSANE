@@ -29,8 +29,9 @@ import br.ufmg.dees.insane.commons.dialogs.ConfigureElementsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 dez 2008
  */
@@ -43,15 +44,15 @@ public class ConfigureElementsCommand implements Command {
 	 */
 	public ConfigureElementsCommand(InternalInterface parent) {
 		this.parent = parent;
-	
+
 	}
 
 	/**
-	 * 	The execute method.
+	 * The execute method.
 	 */
 	public void execute() {
-		Thread t  = new Thread(){
-			public void run(){
+		Thread t = new Thread() {
+			public void run() {
 				ConfigureElementsDialog dlg = new ConfigureElementsDialog(parent, false);
 				dlg.setVisible(true);
 			}
@@ -63,7 +64,7 @@ public class ConfigureElementsCommand implements Command {
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-		
+
 	}
 
 	/**
