@@ -143,7 +143,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
+ * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
  * @since 17 out 2008
  */
 public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener {
@@ -529,6 +529,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
+	 * 
 	 * @throws Exception an exception
 	 */
 	private void init() throws Exception {
@@ -932,6 +933,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Models menu with its components.
+	 * 
 	 * @return menuInquiry
 	 */
 	private JMenu getMenuInquiry() {
@@ -961,6 +963,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Break menu with its components.
+	 * 
 	 * @return menuBreak
 	 */
 	private JMenu getMenuBreak() {
@@ -987,6 +990,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Models menu with its components.
+	 * 
 	 * @return menuModify
 	 */
 	private JMenu getMenuModify() {
@@ -1102,6 +1106,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Window menu with its components.
+	 * 
 	 * @return menuWindow
 	 */
 	private JMenu getMenuWindow() {
@@ -1125,6 +1130,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Settings menu with its components.
+	 * 
 	 * @return menuSettings
 	 */
 	private JMenu getMenuSettings() {
@@ -1165,6 +1171,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the View menu with its components.
+	 * 
 	 * @return menuView
 	 */
 	private JMenu getMenuView() {
@@ -1310,6 +1317,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Draw menu with its components.
+	 * 
 	 * @return menuDraw
 	 */
 	private JMenu getMenuDraw() {
@@ -1413,6 +1421,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Edit menu with its components.
+	 * 
 	 * @return menuEdit
 	 */
 	private JMenu getMenuEdit() {
@@ -1465,6 +1474,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Select menu.
+	 * 
 	 * @return menuSelect
 	 */
 	private JMenu getMenuSelect() {
@@ -1539,6 +1549,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar File with its components.
+	 * 
 	 * @return fileToolBar
 	 */
 	private JToolBar getToolBarFile() {
@@ -1607,6 +1618,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Zoom with its components.
+	 * 
 	 * @return settingsToolBar
 	 */
 	private JToolBar getToolBarSettings() {
@@ -1637,6 +1649,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Zoom with its components.
+	 * 
 	 * @return zoomToolBar
 	 */
 	private JToolBar getToolBarZoom() {
@@ -1690,6 +1703,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar MouseMotion with its components.
+	 * 
 	 * @return mouseToolBar
 	 */
 	private JToolBar getToolBarMouse() {
@@ -1728,6 +1742,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar GeoTransform with its components.
+	 * 
 	 * @return viewToolBar
 	 */
 	private JToolBar getToolBarView() {
@@ -1810,6 +1825,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Draw with its components.
+	 * 
 	 * @return drawToolBar
 	 */
 	private JToolBar getToolBarDraw() {
@@ -1917,6 +1933,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Select with its components.
+	 * 
 	 * @return selectToolBar
 	 */
 	private JToolBar getToolBarSelect() {
@@ -1958,6 +1975,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Modify with its components.
+	 * 
 	 * @return inquiryToolBar
 	 */
 	private JToolBar getToolBarInquiry() {
@@ -1980,6 +1998,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the Show/Hide Element ToolBar with its components.
+	 * 
 	 * @return showElemToolBar
 	 */
 	private JToolBar getToolBarShowElement() {
@@ -2009,6 +2028,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Makes the ToolBar Modify with its components.
+	 * 
 	 * @return modifyToolBar
 	 */
 	private JToolBar getToolBarModify() {
@@ -2111,6 +2131,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Adds a Command to the undoList.
+	 * 
 	 * @param cmd a the desired command
 	 **/
 	public void addToUndo(Command cmd) {
@@ -2119,6 +2140,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Adds a Command to the redoList.
+	 * 
 	 * @param cmd a the desired command
 	 */
 	public void addToRedo(Command cmd) {
@@ -2137,17 +2159,19 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * Sets the Status Bar coord text.
+	 * 
 	 * @param x The "X" coord
 	 * @param y The "Y" coord
 	 */
 	public void setCoord(String x, String y) {
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		IPoint3d po = this.view.getDrawingAreaJOGL().getWorldPoint();
-		owner.setCoord(""+po.getX(), ""+po.getX(), ""+po.getX());
+		owner.setCoord("" + po.getX(), "" + po.getX(), "" + po.getX());
 	}
 
 	/**
 	 * Sets the Status Bar message.
+	 * 
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
@@ -2202,6 +2226,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	/**
 	 * This class adds an internal frame listener on this internal interface.
+	 * 
 	 * @author Penna, Samuel
 	 * 
 	 */
@@ -2373,7 +2398,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	@Override
 	public void setModel(HalfEdgeDataStructure model) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 } // end of this class

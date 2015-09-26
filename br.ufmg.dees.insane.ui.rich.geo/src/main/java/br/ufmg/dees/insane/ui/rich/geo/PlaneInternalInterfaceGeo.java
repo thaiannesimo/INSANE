@@ -141,7 +141,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
 
 /**
- * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
+ * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
  * @since 17 out 2008
  */
 public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implements InternalFrameListener {
@@ -164,13 +164,11 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private Command cmdSaveFileAs = new SaveFileAsGeoCommand(this);
 	private Command cmdClose; // = new CloseCommand(this);
 	private Command cmdExit; // = new ExitCommand(this);
-	private Command cmdNewModel; // = new NewGeoModelCommand((InsaneInterface)
-	// this.getOwner());
+	private Command cmdNewModel; // = new NewGeoModelCommand((InsaneInterface)this.getOwner());
 
-	//Command Save As Xml
+	// Command Save As Xml
 	private Command addCmdSaveXml = new SaveAsXmlCommand(this);
 	private Command addCmdLoadXml = new LoadXmlCommand(this);
-
 
 	// Windows Commands
 	private Command cmdTileView; // = new TileViewCommand(this);
@@ -398,8 +396,8 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 
-	//ToolBar Xml
-	private static JToolBar XmlToolBar = new JToolBar();
+	// ToolBar Xml
+	private static JToolBar xmlToolBar = new JToolBar();
 	private static CmdButton saveAsXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton loadXmlCommand = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 
@@ -519,6 +517,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
+	 * 
 	 * @throws Exception an exception
 	 */
 	private void init() throws Exception {
@@ -557,8 +556,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
 
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
-		// ((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
-		// ((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
 	}
 
 	/**
@@ -641,7 +638,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
 
-		this.setTitle(bundle.getString("geometry") + ": " + this.getModelName());	
+		this.setTitle(bundle.getString("geometry") + ": " + this.getModelName());
 
 		// ToolBar File
 		fileToolBar.setName(bundle.getString("uiFileToolBar"));
@@ -780,7 +777,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		btnL3Curve.setToolTipText(bundle.getString("uiL3Curve"));
 
 		itemL4.setText(bundle.getString("uiL4Curve"));
-		btnL4Curve.setToolTipText(bundle.getString("uiL4Curve"));		
+		btnL4Curve.setToolTipText(bundle.getString("uiL4Curve"));
 
 		// Menu Edit
 		menuEdit.setText(bundle.getString("uiMnuEdit"));
@@ -909,6 +906,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Models menu with its components.
+	 * 
 	 * @return menuInquiry
 	 */
 	private JMenu getMenuInquiry() {
@@ -938,6 +936,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Break menu with its components.
+	 * 
 	 * @return menuBreak
 	 */
 	private JMenu getMenuBreak() {
@@ -964,6 +963,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Models menu with its components.
+	 * 
 	 * @return menuModify
 	 */
 	private JMenu getMenuModify() {
@@ -1079,6 +1079,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Window menu with its components.
+	 * 
 	 * @return menuWindow
 	 */
 	private JMenu getMenuWindow() {
@@ -1102,6 +1103,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Settings menu with its components.
+	 * 
 	 * @return menuSettings
 	 */
 	private JMenu getMenuSettings() {
@@ -1142,6 +1144,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the View menu with its components.
+	 * 
 	 * @return menuView
 	 */
 	private JMenu getMenuView() {
@@ -1287,6 +1290,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Draw menu with its components.
+	 * 
 	 * @return menuDraw
 	 */
 	private JMenu getMenuDraw() {
@@ -1365,13 +1369,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		menuDraw.add(itemDrawFaceC);
 		itemDrawFaceC.removeListeners();
 		itemDrawFaceC.setCommand(cmdDrawCircularFace);
-		itemDrawFaceC.addActionListener(this);		
+		itemDrawFaceC.addActionListener(this);
 
 		return menuDraw;
 	}
 
 	/**
 	 * Makes the Edit menu with its components.
+	 * 
 	 * @return menuEdit
 	 */
 	private JMenu getMenuEdit() {
@@ -1424,6 +1429,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Select menu.
+	 * 
 	 * @return menuSelect
 	 */
 	private JMenu getMenuSelect() {
@@ -1498,6 +1504,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar File with its components.
+	 * 
 	 * @return fileToolBar
 	 */
 	private JToolBar getToolBarFile() {
@@ -1566,30 +1573,32 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Xml with its components.
+	 * 
 	 * @return XmlToolBar
-	 */	
-	//Get Xml Tool Bar
+	 */
+	// Get Xml Tool Bar
 	private JToolBar getToolBarXml() {
-		XmlToolBar.removeAll();
-		XmlToolBar.setFloatable(true);
-		
-		XmlToolBar.add(saveAsXmlCommand);
+		xmlToolBar.removeAll();
+		xmlToolBar.setFloatable(true);
+
+		xmlToolBar.add(saveAsXmlCommand);
 		setDimensionButtons(saveAsXmlCommand);
 		saveAsXmlCommand.setCommand(addCmdSaveXml);
 		saveAsXmlCommand.removeListeners();
-		saveAsXmlCommand.addActionListener(this);	
-		
-		XmlToolBar.add(loadXmlCommand);
+		saveAsXmlCommand.addActionListener(this);
+
+		xmlToolBar.add(loadXmlCommand);
 		setDimensionButtons(loadXmlCommand);
 		loadXmlCommand.setCommand(addCmdLoadXml);
 		loadXmlCommand.removeListeners();
-		loadXmlCommand.addActionListener(this);	
-		
-		return XmlToolBar;
+		loadXmlCommand.addActionListener(this);
+
+		return xmlToolBar;
 	}
-	
+
 	/**
 	 * Makes the ToolBar Zoom with its components.
+	 * 
 	 * @return settingsToolBar
 	 */
 	private JToolBar getToolBarSettings() {
@@ -1620,6 +1629,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Zoom with its components.
+	 * 
 	 * @return zoomToolBar
 	 */
 	private JToolBar getToolBarZoom() {
@@ -1673,6 +1683,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar MouseMotion with its components.
+	 * 
 	 * @return mouseToolBar
 	 */
 	private JToolBar getToolBarMouse() {
@@ -1711,6 +1722,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar GeoTransform with its components.
+	 * 
 	 * @return viewToolBar
 	 */
 	private JToolBar getToolBarView() {
@@ -1761,7 +1773,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		dcfAngIncr.setAlignmentX(0.0F);
 		dcfAngIncr.setAlignmentY(0.0F);
 		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-		//		viewToolBar.add(dcfAngIncr);	//REVIS���O: Conversado!
+		// viewToolBar.add(dcfAngIncr); //REVIS���O: Conversado!
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -1793,6 +1805,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Draw with its components.
+	 * 
 	 * @return drawToolBar
 	 */
 	private JToolBar getToolBarDraw() {
@@ -1876,6 +1889,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Select with its components.
+	 * 
 	 * @return selectToolBar
 	 */
 	private JToolBar getToolBarSelect() {
@@ -1917,6 +1931,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Modify with its components.
+	 * 
 	 * @return inquiryToolBar
 	 */
 	private JToolBar getToolBarInquiry() {
@@ -1939,6 +1954,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the Show/Hide Element ToolBar with its components.
+	 * 
 	 * @return showElemToolBar
 	 */
 	private JToolBar getToolBarShowElement() {
@@ -1968,6 +1984,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Makes the ToolBar Modify with its components.
+	 * 
 	 * @return modifyToolBar
 	 */
 	private JToolBar getToolBarModify() {
@@ -2070,6 +2087,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Adds a Command to the undoList.
+	 * 
 	 * @param cmd a the desired command
 	 **/
 	public void addToUndo(Command cmd) {
@@ -2078,6 +2096,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Adds a Command to the redoList.
+	 * 
 	 * @param cmd a the desired command
 	 */
 	public void addToRedo(Command cmd) {
@@ -2096,6 +2115,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Sets the Status Bar coord text.
+	 * 
 	 * @param x The "X" coord
 	 * @param y The "Y" coord
 	 */
@@ -2106,6 +2126,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * Sets the Status Bar message.
+	 * 
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
@@ -2134,10 +2155,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
 
-		frame.getStatusBar().getGridButton().setEnabled(true);	// REVIS���O: false --> true
+		frame.getStatusBar().getGridButton().setEnabled(true); // REVIS���O:
+																// false -->
+																// true
 		frame.getStatusBar().getGridButton().setSelected(false);
 
-		frame.getStatusBar().getSnapButton().setEnabled(true);	// REVIS���O: false --> true
+		frame.getStatusBar().getSnapButton().setEnabled(true); // REVIS���O:
+																// false -->
+																// true
 		frame.getStatusBar().getSnapButton().setSelected(false);
 
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
@@ -2160,6 +2185,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
 	/**
 	 * This class adds an internal frame listener on this internal interface.
+	 * 
 	 * @author Penna, Samuel
 	 * 
 	 */
