@@ -216,7 +216,7 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(this.getToolPanelW(), BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
 
-		this.initInitialDesktopPane();
+		initDesktopPane();
 		this.getContentPane().add(this.getDesktop(), BorderLayout.CENTER);
 
 		this.addInterfaceComponent(status);
@@ -230,6 +230,21 @@ public class InsaneInterface extends Interface {
 	/** {@inheritDoc} */
 	@Override
 	public void initDesktopPane() {
+		this.setDesktop(desktopPane);
+		this.getDesktop().setLayout(null);
+		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
+		this.getDesktop().setOpaque(true);
+		this.getDesktop().removeAll();
+		this.getDesktop().setBackground(Color.LIGHT_GRAY);
+		this.getDesktop().repaint();
+		this.getDesktop().updateUI();
+		this.repaint();
+	}
+
+	/**
+	 *  Initial desktop pane.
+	 */
+	public void setDesktopPane() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 		desktopPane.setImage(background);
 		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
@@ -238,35 +253,11 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().setLayout(null);
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
-	}
-
-	/**
-	 *  Initial desktop pane.
-	 */
-	public void initInitialDesktopPane() {
-		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
-		desktopPane.setImage(background);
-		desktopPane.setPositionX(InsaneDesktopPane.LEFT + 25);
-		desktopPane.setPositionY(InsaneDesktopPane.TOP + 35);
-		this.setDesktop(desktopPane);
-		this.getDesktop().setLayout(null);
-		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
-		this.getDesktop().setOpaque(true);
-	}
-
-	/**
-	 * @param label the internal interface label's
-	 * @return the internal interface.
-	 */
-	public JInternalFrame getInternalFrame(String label) {
-		JInternalFrame[] intFrames = this.getDesktop().getAllFrames();
-		for (int i = 0; i < intFrames.length; i++) {
-			InternalInterface aux = (InternalInterface) intFrames[i];
-			if (aux.getLabel().equals(label)) {
-				return aux;
-			}
-		}
-		return null;
+		this.getDesktop().removeAll();
+		this.getDesktop().setBackground(Color.LIGHT_GRAY);
+		this.getDesktop().repaint();
+		this.getDesktop().updateUI();
+		this.repaint();
 	}
 
 	/**
@@ -286,7 +277,7 @@ public class InsaneInterface extends Interface {
 
 		// Updates the desktop
 		this.getDesktop().removeAll();
-		this.getDesktop().setBackground(Color.LIGHT_GRAY);
+		this.getDesktop().setBackground(Color.GRAY);
 		this.getDesktop().repaint();
 		this.getDesktop().updateUI();
 		this.repaint();
@@ -299,12 +290,28 @@ public class InsaneInterface extends Interface {
 			this.initialized = true;
 			desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
 			desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
+			setDesktopPane();
 		}
 		super.addInternalFrame(intFrame);
 		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
 		intFrame.setFrameIcon(ico);
 	}
 
+	/**
+	 * @param label the internal interface label's
+	 * @return the internal interface.
+	 */
+	public JInternalFrame getInternalFrame(String label) {
+		JInternalFrame[] intFrames = this.getDesktop().getAllFrames();
+		for (int i = 0; i < intFrames.length; i++) {
+			InternalInterface aux = (InternalInterface) intFrames[i];
+			if (aux.getLabel().equals(label)) {
+				return aux;
+			}
+		}
+		return null;
+	}	
+	
 	/**
 	 * Returns the cmdUndo.
 	 * @return cmdUndo

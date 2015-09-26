@@ -82,7 +82,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	private double oX;
 	private double oY;
 	private double oZ;
-	
+
 	// World max and min grid ;
 	private double xGridMin = -10.0;
 	private double xGridMax = 10.0;
@@ -96,6 +96,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param caps the jogl capabilities.
 	 * @param view the view.
 	 */
@@ -117,13 +118,15 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	}
 
 	/**
-	 * This method will be executed on any trasform change, it must be implemented by inherited
-	 * classes in order to adjust its drawing to the new trasform.
+	 * This method will be executed on any trasform change, it must be
+	 * implemented by inherited classes in order to adjust its drawing to the
+	 * new trasform.
 	 */
 	public abstract void recompose();
 
 	/**
 	 * Snaps point to Grid.
+	 * 
 	 * @param po the view point.
 	 * @return the point.
 	 */
@@ -134,15 +137,15 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		double x = (p.getX() / inc.getX());
 		double y = (p.getY() / inc.getY());
 		double z = (p.getZ() / inc.getZ());
-	
+
 		x = Math.round(x);
 		y = Math.round(y);
 		z = Math.round(z);
-		
+
 		p.setX(x * inc.getX());
 		p.setY(y * inc.getY());
 		p.setZ(z * inc.getZ());
-		
+
 		return p;
 	}
 
@@ -165,52 +168,51 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 			gl.glLineWidth(1f);
 			gl.glEnable(GL.GL_BLEND);
 			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-			
-			//desenha grid do plano XY com z=0
+
+			// desenha grid do plano XY com z=0
 			float[] colors = new float[3];
 			this.view.getViewStateJOGL().getGridColor().getRGBColorComponents(colors);
 			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
-			//gl.glColor4d(0.0, 0.0, 0.3, 0.7);
+			// gl.glColor4d(0.0, 0.0, 0.3, 0.7);
 			int cont = 0;
 			for (double i = 0.0; i <= xGridMax; i += gridIncX) {
 				gl.glBegin(GL.GL_LINES);
 				gl.glVertex3d(0.0 + (gridIncX * cont), yGridMin, 0.0);
 				gl.glVertex3d(0.0 + (gridIncX * cont), yGridMax, 0.0);
-				
+
 				gl.glVertex3d(0.0 - (gridIncX * cont), yGridMin, 0.0);
 				gl.glVertex3d(0.0 - (gridIncX * cont), yGridMax, 0.0);
 				gl.glEnd();
 				cont++;
 			}
-			
+
 			cont = 0;
 			for (double i = 0.0; i <= yGridMax; i += gridIncY) {
 				gl.glBegin(GL.GL_LINES);
-				gl.glVertex3d(xGridMin , 0.0+ (gridIncY * cont), 0.0);
-				gl.glVertex3d(xGridMax , 0.0 + (gridIncY * cont), 0.0);
-				
-				gl.glVertex3d(xGridMin , 0.0- (gridIncY * cont), 0.0);
-				gl.glVertex3d(xGridMax , 0.0 - (gridIncY * cont), 0.0);
+				gl.glVertex3d(xGridMin, 0.0 + (gridIncY * cont), 0.0);
+				gl.glVertex3d(xGridMax, 0.0 + (gridIncY * cont), 0.0);
+
+				gl.glVertex3d(xGridMin, 0.0 - (gridIncY * cont), 0.0);
+				gl.glVertex3d(xGridMax, 0.0 - (gridIncY * cont), 0.0);
 				gl.glEnd();
 				cont++;
 			}
 
-			//gl.glColor4d(0.0, 0.0, 1.0, 0.3);
+			// gl.glColor4d(0.0, 0.0, 1.0, 0.3);
 			gl.glBegin(GL.GL_LINES);
-			gl.glVertex3d(xGridMin , yGridMin, 0.0);
-			gl.glVertex3d(xGridMax , yGridMin, 0.0);
-			
-			gl.glVertex3d(xGridMax , yGridMin, 0.0);
-			gl.glVertex3d(xGridMax , yGridMax, 0.0);
-			
-			gl.glVertex3d(xGridMax , yGridMax, 0.0);
-			gl.glVertex3d(xGridMin , yGridMax, 0.0);
-			
-			gl.glVertex3d(xGridMin , yGridMax, 0.0);
-			gl.glVertex3d(xGridMin , yGridMin, 0.0);
+			gl.glVertex3d(xGridMin, yGridMin, 0.0);
+			gl.glVertex3d(xGridMax, yGridMin, 0.0);
+
+			gl.glVertex3d(xGridMax, yGridMin, 0.0);
+			gl.glVertex3d(xGridMax, yGridMax, 0.0);
+
+			gl.glVertex3d(xGridMax, yGridMax, 0.0);
+			gl.glVertex3d(xGridMin, yGridMax, 0.0);
+
+			gl.glVertex3d(xGridMin, yGridMax, 0.0);
+			gl.glVertex3d(xGridMin, yGridMin, 0.0);
 			gl.glEnd();
-			
-			
+
 //			//desenha grid do plano XZ com z=0
 //			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
 //			//gl.glColor4d(0.0, 1.0, 0.0, 0.3);
@@ -295,20 +297,18 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 //			gl.glVertex3d(0.0, yGridMin , zGridMax);
 //			gl.glVertex3d(0.0, yGridMin , zGridMin);
 //			gl.glEnd();			
-			
-			gl.glDisable(GL.GL_BLEND);
-			
+
 			colors = new float[3];
-			Color c = new Color(50,0,0);
+			Color c = new Color(100, 0, 0);
 			c.getRGBColorComponents(colors);
 			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
 			gl.glBegin(GL.GL_LINES);
 			gl.glVertex3d(0.0, yGridMin, 0.0);
 			gl.glVertex3d(0.0, yGridMax, 0.0);
 			gl.glEnd();
-			
+
 			colors = new float[3];
-			c = new Color(0,0,50);
+			c = new Color(0, 0, 100);
 			c.getRGBColorComponents(colors);
 			gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
 			gl.glBegin(GL.GL_LINES);
@@ -316,21 +316,23 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 			gl.glVertex3d(xGridMax, 0.0, 0.0);
 			gl.glEnd();
 			
+			gl.glDisable(GL.GL_BLEND);
+
 		}
 
 	}
-	
+
 	/**
 	 * @param gl graphic library.
 	 */
 	protected void drawGrid3D(GL2 gl) {
-		
+
 		if (isGridOn()) {
 			gl.glColor4d(0.3, 0.3, 0.3, 0.7);
 			gl.glLineWidth(1f);
 			gl.glEnable(GL.GL_BLEND);
 			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-			
+
 			int zCont = 0;
 			for (double j = zGridMin; j <= zGridMax; j += gridIncZ) {
 				int cont = 0;
@@ -373,10 +375,10 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		}
 
 	}
-	
-	
+
 	/**
 	 * Compute a standard unity of world in view space.
+	 * 
 	 * @param pw world point.
 	 * @return view point.
 	 */
@@ -409,6 +411,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Compute a standard unity of view in world space.
+	 * 
 	 * @param p view point.
 	 * @return world point.
 	 */
@@ -427,6 +430,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Setup limits.
+	 * 
 	 * @param gl gl
 	 * @param glu glu.
 	 */
@@ -581,6 +585,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the isGridOn the boolean.
 	 */
 	public boolean isGridOn() {
@@ -589,6 +594,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the boolean to isGridOn.
+	 * 
 	 * @param isGridOn the isGridOn to set
 	 */
 	public void setGridOn(boolean isGridOn) {
@@ -597,6 +603,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the Color.
+	 * 
 	 * @return the gridColor the Color.
 	 */
 	public Color getGridColor() {
@@ -605,6 +612,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the Color to gridColor.
+	 * 
 	 * @param gridColor the gridColor to set
 	 */
 	public void setGridColor(Color gridColor) {
@@ -613,6 +621,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the gridIncX the double.
 	 */
 	public double getGridIncX() {
@@ -621,6 +630,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to gridIncX.
+	 * 
 	 * @param gridIncX the gridIncX to set
 	 */
 	public void setGridIncX(double gridIncX) {
@@ -629,6 +639,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the gridIncY the double.
 	 */
 	public double getGridIncY() {
@@ -637,6 +648,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to gridIncY.
+	 * 
 	 * @param gridIncY the gridIncY to set
 	 */
 	public void setGridIncY(double gridIncY) {
@@ -645,6 +657,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the gridIncZ the double.
 	 */
 	public double getGridIncZ() {
@@ -653,6 +666,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to gridIncZ.
+	 * 
 	 * @param gridIncZ the gridIncZ to set
 	 */
 	public void setGridIncZ(double gridIncZ) {
@@ -661,6 +675,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the xGridMax the double.
 	 */
 	public double getXGridMax() {
@@ -669,14 +684,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to gridIncX.
+	 * 
 	 * @param xGridMax the xGridMax to set
 	 */
 	public void setXGridMax(double xGridMax) {
 		this.xGridMax = xGridMax;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the yGridMax the double.
 	 */
 	public double getYGridMax() {
@@ -685,14 +702,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to yGridMax.
+	 * 
 	 * @param yGridMax the yGridMax to set
 	 */
 	public void setYGridMax(double yGridMax) {
 		this.yGridMax = yGridMax;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the zGridMax the double.
 	 */
 	public double getZGridMax() {
@@ -701,14 +720,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to zGridMax.
+	 * 
 	 * @param zGridMax the zGridMax to set
 	 */
 	public void setZGridMax(double zGridMax) {
 		this.zGridMax = zGridMax;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the xGridMin the double.
 	 */
 	public double getXGridMin() {
@@ -717,14 +738,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to gridIncX.
+	 * 
 	 * @param xGridMin the xGridMin to set
 	 */
 	public void setXGridMin(double xGridMin) {
 		this.xGridMin = xGridMin;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the yGridMin the double.
 	 */
 	public double getYGridMin() {
@@ -733,14 +756,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to yGridMin.
+	 * 
 	 * @param yGridMin the yGridMin to set
 	 */
 	public void setYGridMin(double yGridMin) {
 		this.yGridMin = yGridMin;
 	}
-	
+
 	/**
 	 * Return the double.
+	 * 
 	 * @return the zGridMin the double.
 	 */
 	public double getZGridMin() {
@@ -749,15 +774,16 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to zGridMin.
+	 * 
 	 * @param zGridMin the zGridMin to set
 	 */
 	public void setZGridMin(double zGridMin) {
 		this.zGridMin = zGridMin;
 	}
 
-	
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the isSnapOn the boolean.
 	 */
 	public boolean isSnapOn() {
@@ -766,6 +792,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the boolean to isSnapOn.
+	 * 
 	 * @param isSnapOn the isSnapOn to set
 	 */
 	public void setSnapOn(boolean isSnapOn) {
@@ -774,6 +801,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double[].
+	 * 
 	 * @return the zoom the double[].
 	 */
 	public double[] getZoom() {
@@ -782,6 +810,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double[] to zoom.
+	 * 
 	 * @param zoom the zoom to set
 	 */
 	public void setZoom(double[] zoom) {
@@ -790,6 +819,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the firstZoom the boolean.
 	 */
 	public boolean isFirstZoom() {
@@ -798,6 +828,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the boolean to firstZoom.
+	 * 
 	 * @param firstZoom the firstZoom to set
 	 */
 	public void setFirstZoom(boolean firstZoom) {
@@ -806,6 +837,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the drawRect the boolean.
 	 */
 	public boolean isDrawRect() {
@@ -814,6 +846,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the boolean to drawRect.
+	 * 
 	 * @param drawRect the drawRect to set
 	 */
 	public void setDrawRect(boolean drawRect) {
@@ -822,6 +855,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the IViewJOGL.
+	 * 
 	 * @return the view the IViewJOGL.
 	 */
 	public IViewJOGL getView() {
@@ -830,6 +864,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the IViewJOGL to view.
+	 * 
 	 * @param view the view to set
 	 */
 	public void setView(IViewJOGL view) {
@@ -838,6 +873,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the xMin the double.
 	 */
 	public double getXMin() {
@@ -846,6 +882,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to min.
+	 * 
 	 * @param min the xMin to set
 	 */
 	public void setXMin(double min) {
@@ -854,6 +891,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the xMax the double.
 	 */
 	public double getXMax() {
@@ -862,6 +900,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to max.
+	 * 
 	 * @param max the xMax to set
 	 */
 	public void setXMax(double max) {
@@ -870,6 +909,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the yMin the double.
 	 */
 	public double getYMin() {
@@ -878,6 +918,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to min.
+	 * 
 	 * @param min the yMin to set
 	 */
 	public void setYMin(double min) {
@@ -886,6 +927,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the yMax the double.
 	 */
 	public double getYMax() {
@@ -894,6 +936,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to max.
+	 * 
 	 * @param max the yMax to set
 	 */
 	public void setYMax(double max) {
@@ -902,6 +945,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the zMin the double.
 	 */
 	public double getZMin() {
@@ -910,6 +954,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to min.
+	 * 
 	 * @param min the zMin to set
 	 */
 	public void setZMin(double min) {
@@ -918,6 +963,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the zMax the double.
 	 */
 	public double getZMax() {
@@ -926,6 +972,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to max.
+	 * 
 	 * @param max the zMax to set
 	 */
 	public void setZMax(double max) {
@@ -934,6 +981,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the yDim the double.
 	 */
 	public double getYDim() {
@@ -942,6 +990,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to dim.
+	 * 
 	 * @param dim the yDim to set
 	 */
 	public void setYDim(double dim) {
@@ -950,6 +999,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the zDim the double.
 	 */
 	public double getZDim() {
@@ -958,6 +1008,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the double to dim.
+	 * 
 	 * @param dim the zDim to set
 	 */
 	public void setZDim(double dim) {
@@ -966,6 +1017,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the distort the boolean.
 	 */
 	public boolean isDistort() {
@@ -974,6 +1026,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 	/**
 	 * Set the boolean to distort.
+	 * 
 	 * @param distort the distort to set
 	 */
 	public void setDistort(boolean distort) {

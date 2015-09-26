@@ -149,7 +149,7 @@ public class ViewStateJOGL implements Serializable {
 	private Color bgcolor = Color.BLACK;
 
 	// The grid and boundary color
-	private Color gridColor = Color.darkGray;
+	private Color gridColor = new Color(60, 60, 60);
 	private Color boundaryColor = gridColor;
 
 	// The position of Axis XYZ and its properties
