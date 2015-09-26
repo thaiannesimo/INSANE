@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.awt.Color;
@@ -39,7 +38,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.CmdMenu;
+import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
@@ -54,16 +53,16 @@ public class NewStartMenuDialog extends JFrame {
 	private static final long serialVersionUID = 1L;
 
 	private Color background = new Color(245, 245, 245);
-	
+
 	// INSANE Models
-	private final CmdMenu toolLinearFrameModels = new CmdMenu("");
-	private final CmdMenu toolLinearPlaneModels = new CmdMenu("Planes");
-	private final CmdMenu toolLinarPreDefModels = new CmdMenu("Predefined Models");
-	
+	private final CmdButton toolLinearFrameModels = new CmdButton();
+	private final CmdButton toolLinearPlaneModels = new CmdButton();
+	private final CmdButton toolLinarPreDefModels = new CmdButton();
+
 	// INSANE tools
-	private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
-	private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
-	private final CmdMenu toolXYZPlot = new CmdMenu("XYZPlot");
+	private final CmdButton toolSolverFromFile = new CmdButton();
+	private final CmdButton toolPosFromFile = new CmdButton();
+	private final CmdButton toolXYZPlot = new CmdButton();
 
 	private InsaneInterface frame;
 	private ResourceBundle bundle;
@@ -71,6 +70,7 @@ public class NewStartMenuDialog extends JFrame {
 
 	/**
 	 * The default constructor.
+	 * 
 	 * @param frame the InsaneInterface.
 	 */
 	public NewStartMenuDialog(InsaneInterface frame) {
@@ -85,7 +85,7 @@ public class NewStartMenuDialog extends JFrame {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(500, 210);
+		Dimension dim = new Dimension(550, 300);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -102,13 +102,13 @@ public class NewStartMenuDialog extends JFrame {
 		// panel
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBounds(15, 5, 740, 490);
+		panel.setBounds(0, 0, 740, 490);
 		getContentPane().add(panel);
 		panel.setBackground(background);
 
 		// Static Linear Analysis of:
 		JLabel title1 = new JLabel("Analysis Options:");
-		title1.setBounds(5, 5, 200, 20);
+		title1.setBounds(10, 5, 200, 20);
 		Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
 		title1.setBackground(background);
 		Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
@@ -117,15 +117,12 @@ public class NewStartMenuDialog extends JFrame {
 
 		// Frames
 		ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/frames.gif")));
-		JLabel ico11 = new JLabel();
-		ico11.setIcon(img11);
-		ico11.setBounds(5, 30, 50, 50);
-		this.panel.add(ico11);
-
-		this.toolLinearFrameModels.setBounds(60, 30, 90, 30);
-		this.toolLinearFrameModels.setText("Frames");
+		this.toolLinearFrameModels.setIcon(img11);
+		this.toolLinearFrameModels.setToolTipText("Framed Structures");
+		this.toolLinearFrameModels.setBounds(10, 30, 70, 70);
 		this.toolLinearFrameModels.setBackground(background);
-		this.toolLinearFrameModels.setBorderPainted(false);
+		this.toolLinearFrameModels.setBorderPainted(true);
+		// this.toolLinearFrameModels.setFocusable(false);
 		this.toolLinearFrameModels.setFont(toolFont);
 		this.toolLinearFrameModels.removeListeners();
 		this.toolLinearFrameModels.addActionListener(this.frame);
@@ -134,57 +131,49 @@ public class NewStartMenuDialog extends JFrame {
 
 		// Planes
 		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/Planes.gif")));
-		JLabel ico13 = new JLabel();
-		ico13.setIcon(img13);
-		ico13.setBounds(155, 30, 50, 50);
-		this.panel.add(ico13);
-		
-		this.toolLinearPlaneModels.setBounds(210, 30, 90, 30);
-		this.toolLinearPlaneModels.setText("Planes");
+		this.toolLinearPlaneModels.setIcon(img13);
+		this.toolLinearPlaneModels.setToolTipText("Plane Structures");
+		this.toolLinearPlaneModels.setBounds(100, 30, 70, 70);
 		this.toolLinearPlaneModels.setBackground(background);
-		this.toolLinearPlaneModels.setBorderPainted(false);
+		this.toolLinearPlaneModels.setBorderPainted(true);
+		// this.toolLinearFrameModels.setFocusable(false);
 		this.toolLinearPlaneModels.setFont(toolFont);
 		this.toolLinearPlaneModels.removeListeners();
 		this.toolLinearPlaneModels.addActionListener(frame);
-		this.toolSolverFromFile.setEnabled(true);
+		this.toolLinearPlaneModels.setEnabled(true);
 		this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame));
 		this.panel.add(this.toolLinearPlaneModels);
 
 		// Pre defined Models
 		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
-		JLabel ico12 = new JLabel();
-		ico12.setIcon(img12);
-		ico12.setBounds(305, 30, 50, 50);
-		this.panel.add(ico12);
-
-		this.toolLinarPreDefModels.setBounds(360, 30, 95, 30);
-		this.toolLinearPlaneModels.setText("Planes");
+		this.toolLinarPreDefModels.setIcon(img12);
+		this.toolLinarPreDefModels.setToolTipText("Pre-Definied Models");
+		this.toolLinarPreDefModels.setBounds(190, 30, 70, 70);
 		this.toolLinarPreDefModels.setBackground(background);
-		this.toolLinarPreDefModels.setBorderPainted(false);
+		this.toolLinarPreDefModels.setBorderPainted(true);
+		// this.toolLinarPreDefModels.setFocusable(false);
 		this.toolLinarPreDefModels.setFont(toolFont);
 		this.toolLinarPreDefModels.removeListeners();
 		this.toolLinarPreDefModels.addActionListener(frame);
-		this.toolSolverFromFile.setEnabled(true);
+		this.toolLinarPreDefModels.setEnabled(true);
 		this.toolLinarPreDefModels.setCommand(new OpenBuildUpCommand(frame, this));
 		this.panel.add(this.toolLinarPreDefModels);
-		
+
 		// Others INSANE Tools:
 		JLabel title5 = new JLabel("Tools:");
-		title5.setBounds(5, 90, 300, 20);
+		title5.setBounds(5, 120, 300, 20);
 		title5.setBackground(background);
 		title5.setFont(titleFont);
 		this.panel.add(title5);
 
 		// Solver from File
 		ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ConsoleSolver.gif")));
-		JLabel ico53 = new JLabel();
-		ico53.setIcon(img53);
-		ico53.setBounds(5, 115, 70, 50);
-		this.panel.add(ico53);
-
-		this.toolSolverFromFile.setBounds(60, 115, 90, 30);
+		this.toolSolverFromFile.setIcon(img53);
+		this.toolSolverFromFile.setToolTipText("Load Solver by File");
+		this.toolSolverFromFile.setBounds(5, 150, 70, 70);
 		this.toolSolverFromFile.setBackground(background);
-		this.toolSolverFromFile.setBorderPainted(false);
+		this.toolSolverFromFile.setBorderPainted(true);
+		// this.toolSolverFromFile.setFocusable(false);
 		this.toolSolverFromFile.setFont(toolFont);
 		this.toolSolverFromFile.removeListeners();
 		this.toolSolverFromFile.addActionListener(frame);
@@ -194,14 +183,12 @@ public class NewStartMenuDialog extends JFrame {
 
 		// Post Processor from File
 		ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/ViewRes.gif")));
-		JLabel ico54 = new JLabel();
-		ico54.setIcon(img54);
-		ico54.setBounds(155, 115, 50, 50);
-		this.panel.add(ico54);
-
-		this.toolPosFromFile.setBounds(210, 115, 90, 30);
+		this.toolPosFromFile.setIcon(img54);
+		this.toolPosFromFile.setToolTipText("Load Results");
+		this.toolPosFromFile.setBounds(100, 150, 70, 70);
 		this.toolPosFromFile.setBackground(background);
-		this.toolPosFromFile.setBorderPainted(false);
+		this.toolPosFromFile.setBorderPainted(true);
+		// this.toolPosFromFile.setFocusable(false);
 		this.toolPosFromFile.setFont(toolFont);
 		this.toolPosFromFile.removeListeners();
 		this.toolPosFromFile.addActionListener(frame);
@@ -211,14 +198,12 @@ public class NewStartMenuDialog extends JFrame {
 
 		// XYZPlot
 		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/XYZPlotTool.gif")));
-		JLabel ico55 = new JLabel();
-		ico55.setIcon(img55);
-		ico55.setBounds(305, 115, 50, 50);
-		this.panel.add(ico55);
-
-		this.toolXYZPlot.setBounds(360, 115, 90, 30);
+		this.toolXYZPlot.setIcon(img55);
+		this.toolXYZPlot.setToolTipText("XYZPlot");
+		this.toolXYZPlot.setBounds(190, 150, 70, 70);
 		this.toolXYZPlot.setBackground(background);
-		this.toolXYZPlot.setBorderPainted(false);
+		this.toolXYZPlot.setBorderPainted(true);
+		// this.toolXYZPlot.setFocusable(false);
 		this.toolXYZPlot.setFont(toolFont);
 		this.toolXYZPlot.removeListeners();
 		this.toolXYZPlot.addActionListener(frame);
@@ -228,5 +213,4 @@ public class NewStartMenuDialog extends JFrame {
 
 	}
 
-	
 }
