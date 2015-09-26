@@ -52,16 +52,22 @@ import br.ufmg.dees.insane.commons.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSettingsCommand;
 import br.ufmg.dees.insane.commons.command.GridSettingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
+import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.commons.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.MoveVertexCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
+import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
@@ -171,12 +177,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	private Command cmdShowAll = new ShowAllCommand(this);
 
 	// Modify Commands
-//	private Command cmdCopyObj = new CopyObjectsCommand(this, true);
-//	private Command cmdMoveObj = new MoveObjectsCommand(this, true);
-//	private Command cmdMirror = new MirrorObjectCommand(this);
-//	private Command cmdRotate = new RotateObjectCommand(this);
-//	private Command cmdScale = new ScaleObjectCommand(this);
-//	private Command cmdOffset = new OffsetObjectCommand(this);
+	private Command cmdCopyObj = new CopyObjectsCommand(this, true);
+	private Command cmdMoveObj = new MoveObjectsCommand(this, true);
+	private Command cmdMirror = new MirrorObjectCommand(this);
+	private Command cmdRotate = new RotateObjectCommand(this);
+	private Command cmdScale = new ScaleObjectCommand(this);
+	private Command cmdOffset = new OffsetObjectCommand(this);
 	private Command cmdMoveEdge = new MoveEdgeCommand(this);
 	private Command cmdMoveVertex = new MoveVertexCommand(this);
 //	private Command cmdBreakAt = new BreakEdgeUsingVertexCommand(this);
@@ -355,7 +361,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 	// ToolBar Mouse Motion
 	private static JToolBar mouseToolBar = new JToolBar();
 	private static CmdButton btnPan = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdButton btnViewScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
 	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
@@ -383,22 +389,21 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 
 	// ToolBar Modify
 	private static JToolBar modifyToolBar = new JToolBar();
-//	private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-//	private static CmdButton btnCopyObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
-//	private static CmdButton btnMoveObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
+	private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private static CmdButton btnCopyObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
+	private static CmdButton btnMoveObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
 	private static CmdButton btnMoveV = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
 	private static CmdButton btnMoveE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
-//	private static CmdButton btnStretch = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
-//	private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
-//	private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
-//	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdButton btnStretch = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
+	private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
+	private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
+	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
 //	private static CmdButton btnBreakRelative = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 //	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
 //	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
 //	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-//	private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
+	private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
 //	private static CmdButton btnMakeHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-	private static CmdButton btnRemoveElem = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	// ToolBar Inquiry
 	private static JToolBar inquiryToolBar = new JToolBar();
@@ -733,9 +738,6 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
 
-		itemRemoveElem.setText(bundle.getString("uiErase"));
-		btnRemoveElem.setToolTipText(bundle.getString("uiErase"));
-
 		itemDivideAndCreateMesh.setText(bundle.getString("uiIsoMapping"));
 		btnDivideAndCreateMesh.setToolTipText(bundle.getString("uiIsoMapping"));
 
@@ -796,16 +798,16 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 
 		// Menu and Toolbar Modify
 //		menuModify.setText(bundle.getString("uiMnuModify"));
-//		modifyToolBar.setName(bundle.getString("uiModifyToolBar"));
+		modifyToolBar.setName(bundle.getString("uiModifyToolBar"));
 //
 //		itemOffset.setText(bundle.getString("uiParallel"));
 //		btnParalela.setToolTipText(bundle.getString("uiParallel"));
 //
 //		itemCopyObj.setText(bundle.getString("uiCopyObj"));
-//		btnCopyObj.setToolTipText(bundle.getString("uiCopyObj"));
+		btnCopyObj.setToolTipText(bundle.getString("uiCopyObj"));
 //
 //		itemMoveObj.setText(bundle.getString("uiMoveObj"));
-//		btnMoveObj.setToolTipText(bundle.getString("uiMoveObj"));
+		btnMoveObj.setToolTipText(bundle.getString("uiMoveObj"));
 //
 //		itemMoveEdge.setText(bundle.getString("uiMove"));
 		btnMoveE.setToolTipText(bundle.getString("uiMove"));
@@ -814,19 +816,19 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnMoveV.setToolTipText(bundle.getString("uiMoveNodes"));
 //
 //		itemStretch.setText(bundle.getString("uiStretch"));
-//		btnStretch.setToolTipText(bundle.getString("uiStretch"));
+		btnStretch.setToolTipText(bundle.getString("uiStretch"));
 //
 //		itemJoinFrames.setText(bundle.getString("uiJoin"));
 //		itemDivide.setText(bundle.getString("uiDivide"));
 //
 //		itemMirror.setText(bundle.getString("uiReflexion"));
-//		btnMirror.setToolTipText(bundle.getString("uiReflexion"));
+		btnMirror.setToolTipText(bundle.getString("uiReflexion"));
 //
 //		itemRotate.setText(bundle.getString("uiRotation"));
-//		btnRotate.setToolTipText(bundle.getString("uiRotation"));
+		btnRotate.setToolTipText(bundle.getString("uiRotation"));
 //
 //		itemScale.setText(bundle.getString("uiScale"));
-//		btnScale.setToolTipText(bundle.getString("uiScale"));
+		btnScale.setToolTipText(bundle.getString("uiScale"));
 //
 //		itemMakeHole.setText(bundle.getString("uiMakeHole"));
 //		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
@@ -883,7 +885,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnPan.setToolTipText(bundle.getString("uiPan"));
 
 		itemScale.setText(bundle.getString("uiViewScale"));
-		btnScale.setToolTipText(bundle.getString("uiViewScale"));
+		btnViewScale.setToolTipText(bundle.getString("uiViewScale"));
 
 		itemSpin.setText(bundle.getString("uiViewSpin"));
 		btnSpin.setToolTipText(bundle.getString("uiViewSpin"));
@@ -1587,12 +1589,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnPan.addActionListener(this);
 		btnPan.setEnabled(true);
 
-		mouseToolBar.add(btnScale);
-		setDimensionButtons(btnScale);
-		btnScale.removeListeners();
-		btnScale.setCommand(setScaleMouseCmd);
-		btnScale.addActionListener(this);
-		btnScale.setEnabled(false);
+		mouseToolBar.add(btnViewScale);
+		setDimensionButtons(btnViewScale);
+		btnViewScale.removeListeners();
+		btnViewScale.setCommand(setScaleMouseCmd);
+		btnViewScale.addActionListener(this);
+		btnViewScale.setEnabled(false);
 
 		mouseToolBar.add(btnSpin);
 		setDimensionButtons(btnSpin);
@@ -1718,39 +1720,30 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		modifyToolBar.removeAll();
 		modifyToolBar.setFloatable(true);
 
-		modifyToolBar.add(btnRemoveElem);
-		setDimensionButtons(btnRemoveElem);
-		btnRemoveElem.removeListeners();
-		btnRemoveElem.setCommand(cmdDelete);
-		btnRemoveElem.addActionListener(this);
+		modifyToolBar.add(btnDelete);
+		setDimensionButtons(btnDelete);
+		btnDelete.removeListeners();
+		btnDelete.setCommand(cmdDelete);
+		btnDelete.addActionListener(this);
 
-//		modifyToolBar.removeAll();
-//		modifyToolBar.setFloatable(true);
-//
-//		modifyToolBar.add(btnDelete);
-//		setDimensionButtons(btnDelete);
-//		btnDelete.removeListeners();
-//		btnDelete.setCommand(cmdDelete);
-//		btnDelete.addActionListener(this);
-//
-//		modifyToolBar.add(btnCopyObj);
-//		setDimensionButtons(btnCopyObj);
-//		btnCopyObj.removeListeners();
-//		btnCopyObj.setCommand(cmdCopyObj);
-//		btnCopyObj.addActionListener(this);
-//
-//		modifyToolBar.add(btnParalela);
-//		setDimensionButtons(btnParalela);
-//		btnParalela.removeListeners();
-//		btnParalela.setCommand(cmdOffset);
-//		btnParalela.addActionListener(this);
-//
-//		modifyToolBar.add(btnMoveObj);
-//		setDimensionButtons(btnMoveObj);
-//		btnMoveObj.removeListeners();
-//		btnMoveObj.setCommand(cmdMoveObj);
-//		btnMoveObj.addActionListener(this);
-//
+		modifyToolBar.add(btnCopyObj);
+		setDimensionButtons(btnCopyObj);
+		btnCopyObj.removeListeners();
+		btnCopyObj.setCommand(cmdCopyObj);
+		btnCopyObj.addActionListener(this);
+
+		modifyToolBar.add(btnParalela);
+		setDimensionButtons(btnParalela);
+		btnParalela.removeListeners();
+		btnParalela.setCommand(cmdOffset);
+		btnParalela.addActionListener(this);
+
+		modifyToolBar.add(btnMoveObj);
+		setDimensionButtons(btnMoveObj);
+		btnMoveObj.removeListeners();
+		btnMoveObj.setCommand(cmdMoveObj);
+		btnMoveObj.addActionListener(this);
+
 		modifyToolBar.add(btnMoveV);
 		setDimensionButtons(btnMoveV);
 		btnMoveV.removeListeners();
@@ -1762,25 +1755,25 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMeshJOGL implem
 		btnMoveE.removeListeners();
 		btnMoveE.setCommand(cmdMoveEdge);
 		btnMoveE.addActionListener(this);
-//
-//		modifyToolBar.add(btnMirror);
-//		setDimensionButtons(btnMirror);
-//		btnMirror.removeListeners();
-//		btnMirror.setCommand(this.cmdMirror);
-//		btnMirror.addActionListener(this);
-//
-//		modifyToolBar.add(btnRotate);
-//		setDimensionButtons(btnRotate);
-//		btnRotate.removeListeners();
-//		btnRotate.setCommand(cmdRotate);
-//		btnRotate.addActionListener(this);
-//
-//		modifyToolBar.add(btnScale);
-//		setDimensionButtons(btnScale);
-//		btnScale.removeListeners();
-//		btnScale.setCommand(cmdScale);
-//		btnScale.addActionListener(this);
-//
+
+		modifyToolBar.add(btnMirror);
+		setDimensionButtons(btnMirror);
+		btnMirror.removeListeners();
+		btnMirror.setCommand(this.cmdMirror);
+		btnMirror.addActionListener(this);
+
+		modifyToolBar.add(btnRotate);
+		setDimensionButtons(btnRotate);
+		btnRotate.removeListeners();
+		btnRotate.setCommand(cmdRotate);
+		btnRotate.addActionListener(this);
+
+		modifyToolBar.add(btnScale);
+		setDimensionButtons(btnScale);
+		btnScale.removeListeners();
+		btnScale.setCommand(cmdScale);
+		btnScale.addActionListener(this);
+
 //		modifyToolBar.add(btnDivide);
 //		setDimensionButtons(btnDivide);
 //		btnDivide.removeListeners();
