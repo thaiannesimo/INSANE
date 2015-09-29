@@ -43,6 +43,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -1065,6 +1067,13 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 				text = xmlElement.getText().trim();
 				solution.setGlobalLocalSolverType(Integer.parseInt(text));
 			}
+
+			// Read "<GlobalLocalIterations ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				solution.setGlobalLocalIterations(Integer.parseInt(text));
+			}			
 
 			// Read "<GlobalEnrichedNodes ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalEnrichedNodes"));
@@ -5261,6 +5270,8 @@ text = internalXMLElement.getText().trim();
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							elm.setElementValues("GLOBAL_ELEMENT", text);
+							String elmLabel = (String) xmlElement.getText().trim();
+							elm.setElementValues("GLOBAL_ELEMENT_LABEL", elmLabel);
 						} // end of Read "<GlobalElement ...>"
 
 						// Read <ElementNodeValues>
@@ -7498,21 +7509,21 @@ text = internalXMLElement.getText().trim();
 			}
 
 			//Information for Global-Local Analysis
-			if (solution.getSolverType() != 0) {
+			if (solution.getGlobalSolverType() != 0) {
 				// Creating element "GlobalSolverType"
 				OMElement elmSolverType = fac.createOMElement("GlobalSolverType", "http://www.dees.ufmg.br", null);
 				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
 				elmSolution.addChild(elmSolverType);
 			}
 			
-			if (solution.getSolverType() != 0) {
+			if (solution.getLocalSolverType() != 0) {
 				// Creating element "LocalSolverType"
 				OMElement elmSolverType = fac.createOMElement("LocalSolverType", "http://www.dees.ufmg.br", null);
 				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
 				elmSolution.addChild(elmSolverType);
 			}
 			
-			if (solution.getSolverType() != 0) {
+			if (solution.getGlobalLocalSolverType() != 0) {
 				// Creating element "GlobalLocalSolverType"
 				OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", "http://www.dees.ufmg.br", null);
 				elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
