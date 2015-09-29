@@ -93,19 +93,19 @@ public class GFemParametric extends SolidMech {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
-			e = le.next();
-			ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-			GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+			Element aux = le.next();
+			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+			GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
 			// ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
 			// incidence = e.getIncidence();
-			EnrichedShape shape = (EnrichedShape) e.getShape();
-			IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+			EnrichedShape shape = (EnrichedShape) aux.getShape();
+			IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
 			while (gns.hasNext()) {
 				Degeneration degeneration = gns.next();
 				double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-				IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e);
+				IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
 				IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
 				IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 				IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
@@ -117,7 +117,7 @@ public class GFemParametric extends SolidMech {
 				double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 				double weight = degeneration.getRepresentation().getWeight();
 				double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-				double coeff = e.getElmCoefficient();
+				double coeff = aux.getElmCoefficient();
 				stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
 				IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				stiffnessMatrix.mul(matrixT);
