@@ -39,6 +39,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuildUpCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
@@ -63,6 +64,7 @@ public class NewStartMenuDialog extends JFrame {
 	private final CmdButton toolSolverFromFile = new CmdButton();
 	private final CmdButton toolPosFromFile = new CmdButton();
 	private final CmdButton toolXYZPlot = new CmdButton();
+	private final CmdButton logoAbout = new CmdButton();
 
 	private InsaneInterface frame;
 	private ResourceBundle bundle;
@@ -235,6 +237,27 @@ public class NewStartMenuDialog extends JFrame {
 		lb6.setBounds(275, 215, 150, 70);
 		this.panel.add(lb6);
 
+//		Font font = new Font(Font.MONOSPACED, Font.PLAIN, 10);
+//		JLabel lb7 = new JLabel("Universidade Federal de Minas Gerias");
+//		lb7.setFont(font);
+//		lb7.setBounds(340, 15, 250, 70);
+//		this.panel.add(lb7);
+		
+		ImageIcon img56 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/InitialDialog/logoInit.gif")));
+		this.logoAbout.setIcon(img56);
+		//this.logoAbout.setToolTipText("About");
+		this.logoAbout.setBounds(400, 75, 90, 90);
+		this.logoAbout.setBackground(background);
+		this.logoAbout.setBorderPainted(false);
+		this.logoAbout.setFocusable(false);
+		this.logoAbout.setFont(toolFont);
+		this.logoAbout.removeListeners();
+		this.logoAbout.addActionListener(frame);
+		this.logoAbout.setEnabled(true);
+		this.logoAbout.setCommand(new DoesNothingCommand());
+		this.panel.add(this.logoAbout);
+		
+		
 	}
 
 }
