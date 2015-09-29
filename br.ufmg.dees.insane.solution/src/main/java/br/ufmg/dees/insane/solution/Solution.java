@@ -45,7 +45,8 @@ public abstract class Solution extends Observable {
 	private int GlobalSolverType;
 	private int LocalSolverType;
 	private int GlobalLocalSolverType;
-	
+	private int GlobalLocalIterations;
+
 	/** 
 	 * Solves the discretized equation Ax" + Bx' + Cx = R - F.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -202,5 +203,19 @@ public abstract class Solution extends Observable {
 	 */
 	public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
 		this.GlobalLocalSolverType = GlobalLocalSolverType;
+	}
+	
+	/**
+	 * @return GlobalLocalIterations
+	 */
+	public int getGlobalLocalIterations() {
+		return GlobalLocalIterations;
+	}
+
+	/**
+	 * @param globalLocalIterations globalLocalIterations
+	 */
+	public void setGlobalLocalIterations(int globalLocalIterations) {
+		GlobalLocalIterations = globalLocalIterations;
 	}
 }

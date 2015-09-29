@@ -57,9 +57,12 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpCloudModel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -217,6 +220,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			endTime = System.currentTimeMillis();
 			System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
+			System.out.println("Condition number is: " + cuu.cond());
 			
 			IVector xuEn = sel.getXVector();
 			assembler.setXu(sel.getXVector());
@@ -253,6 +257,20 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				System.out.println(" Strain Energy = " + strainEnergy);
 				System.out.println("Degrees of freedom = " + nGL);
 			}
+			
+			 GFemElement e1 = ((GFemElement) assembler.getModel().getElement("E46"));
+			 double[] b = {8, 0, 0};
+			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+			 b[0] = 9.0;
+			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+			 b[0] = 10.0;
+			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+			 
+			 e1 = ((GFemElement) assembler.getModel().getElement("E21"));
+			 b[0] = 9.0;
+			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+			 b[0] = 10.0;
+			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
 
 		} else {
 //			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
@@ -360,4 +378,23 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		return sel;
 	}
 
+	// b is global coordinate and e1 is the element that b lies on it.
+	/**
+	 * @param b global coordinate
+	 * @param e1 is the element that b lies on it
+	 * @return Ivector.
+	 */
+	public IVector giveMeDisplacement(double[] b, GFemElement e1) {
+		double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+		double[] nodalDisplacementOnDouble = e1.getStateVariables();
+		IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+		for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+			nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+			nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+		}
+		IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+		IVector desloca = shapeF.mulDiagonal(nodalDisplacement);
+		return desloca;
+	}
+	
 }
