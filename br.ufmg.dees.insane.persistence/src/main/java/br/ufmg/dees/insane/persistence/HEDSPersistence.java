@@ -49,13 +49,17 @@ import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 
+import com.sun.corba.se.spi.ior.MakeImmutable;
+
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHole;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -222,6 +226,7 @@ public class HEDSPersistence implements Serializable {
 		OMElement elmVertexList = fac.createOMElement("VertexList", "http://www.dees.ufmg.br", null);
 		OMElement elmEdgesList = fac.createOMElement("EdgesList", "http://www.dees.ufmg.br", null);
 		OMElement elmFacesList = fac.createOMElement("FacesList", "http://www.dees.ufmg.br", null);
+		OMElement elmHolesList = fac.createOMElement("HolesList", "http://www.dees.ufmg.br", null);
 
 		for (int i = 0; i < heds.getVerticesList().size(); i++) {
 			Vertex vertex = (Vertex) heds.getVerticesList().get(i);
@@ -242,39 +247,40 @@ public class HEDSPersistence implements Serializable {
 			Vertex vE = edge.getVEnd();
 			String incidence = "";
 			//getLength() == Math.sqrt(Math.pow(vS.getCoords().getX() - vE.getCoords().getX(), 2) + Math.pow(vS.getCoords().getY() - vE.getCoords().getY(), 2))
-					if (edge.getShapeCurve() == null) {
-						shape = "Edge";
-						incidence = vS.getId() + " " + vE.getId() + " ";
-					} else if (edge.getShapeCurve() instanceof Circle) {				
-						Vertex vC = edge.getCenter();
-						incidence = vS.getId() + " " + vE.getId() + " " + vC.getId() + " ";
-						shape = "Circle";
-					} else	if (edge.getShapeCurve() instanceof Arc) {
-						Vertex vC = edge.getCenter();
-//						Vertex vAux = edge.getControl2();
-						incidence = vS.getId() + " " + vE.getId() + " " + vC.getId() + " ";
-						shape = "Arc";
-					} else if (edge.getShapeCurve() instanceof L3Curve) {
-						Vertex vCtrl1 = edge.getCenter();
-						incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " ";
-						shape = "L3Curve";
-					} else if (edge.getShapeCurve() instanceof QuadraticCurve) {
-						Vertex vCtrl1 = edge.getControl1();
-						shape = "QuadraticCurve";
-						incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " ";
-					} else if (edge.getShapeCurve() instanceof CubicCurve) {
-						Vertex vCtrl1 = edge.getControl1();
-						Vertex vCtrl2 = edge.getControl2();
-						shape = "CubicCurve";
-						incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " " + vCtrl2.getId() + " ";						
-					} else if (edge.getShapeCurve() instanceof L4Curve) {
-						Vertex vCtrl1 = edge.getControl1();
-						Vertex vCtrl2 = edge.getControl2();
-						shape = "L4Curve";
-						incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " " + vCtrl2.getId() + " ";
-					}
+			if (edge.getShapeCurve() == null) {
+				shape = "Edge";
+				incidence = vS.getId() + " " + vE.getId() + " ";
+			} else if (edge.getShapeCurve() instanceof Circle) {				
+				Vertex vC = edge.getCenter();
+				incidence = vS.getId() + " " + vE.getId() + " " + vC.getId() + " ";
+				//										incidence = vS.getId() + " " + vE.getId() + " ";
+				shape = "Circle";
+			} else	if (edge.getShapeCurve() instanceof Arc) {
+				Vertex vC = edge.getCenter();
+				//						Vertex vAux = edge.getControl2();
+				incidence = vS.getId() + " " + vE.getId() + " " + vC.getId() + " ";
+				shape = "Arc";
+			} else if (edge.getShapeCurve() instanceof L3Curve) {
+				Vertex vCtrl1 = edge.getCenter();
+				incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " ";
+				shape = "L3Curve";
+			} else if (edge.getShapeCurve() instanceof QuadraticCurve) {
+				Vertex vCtrl1 = edge.getControl1();
+				shape = "QuadraticCurve";
+				incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " ";
+			} else if (edge.getShapeCurve() instanceof CubicCurve) {
+				Vertex vCtrl1 = edge.getControl1();
+				Vertex vCtrl2 = edge.getControl2();
+				shape = "CubicCurve";
+				incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " " + vCtrl2.getId() + " ";						
+			} else if (edge.getShapeCurve() instanceof L4Curve) {
+				Vertex vCtrl1 = edge.getControl1();
+				Vertex vCtrl2 = edge.getControl2();
+				shape = "L4Curve";
+				incidence = vS.getId() + " " + vE.getId() + " " + vCtrl1.getId() + " " + vCtrl2.getId() + " ";
+			}
 
-		
+
 
 			// Creating elements "Edge"
 			OMElement elmEdge = fac.createOMElement("Edge", "http://www.dees.ufmg.br", null);
@@ -287,20 +293,51 @@ public class HEDSPersistence implements Serializable {
 		for (int i = 0; i < heds.getFacesList().size(); i++) {
 			Face face = (Face) heds.getFacesList().get(i);
 			String label = heds.getFacesList().get(i).getId();
-			
-			
+
 			// Creating elements "Face"
 			OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
 			String facesIncidence = "";
 			String auxFacesIncidence;
 
-			for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-				auxFacesIncidence = face.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getId();
-				facesIncidence = facesIncidence + " " + auxFacesIncidence;
+			LinkedList<Edge> edgesForHoleList = new LinkedList<Edge>();
+
+
+			for (int countHELSize = 0; countHELSize < face.getLoopList().get(0).getHalfEdgeList().size(); countHELSize++) {
+				auxFacesIncidence = face.getLoopList().get(0).getHalfEdgeList().get(countHELSize).getEdge().getId();
+
+				if (face.getLoopList().get(0).getHalfEdgeList().get(countHELSize).getEdge().getShapeCurve() instanceof Circle) {
+					facesIncidence = " " + auxFacesIncidence;
+				} else {
+					facesIncidence = facesIncidence + " " + auxFacesIncidence;
+				}
 			}
+
+			for (int k = 1; k < face.getLoopList().size(); k++){
+				String incidenceEdgesHole = " ";
+				for (int countHELSize = 0; countHELSize < face.getLoopList().get(k).getHalfEdgeList().size(); countHELSize++) {
+					Edge e = face.getLoopList().get(k).getHalfEdgeList().get(countHELSize).getEdge();
+
+					if (!edgesForHoleList.contains(e)) {					
+						edgesForHoleList.add(e);
+						if (e.getShapeCurve() instanceof Circle) {
+							incidenceEdgesHole = " " + e.getId() + " ";
+						} else {
+							incidenceEdgesHole = incidenceEdgesHole + e.getId() + " ";
+						}
+					}
+				}
+
+				OMElement elmHole = fac.createOMElement("hole", "http://www.dees.ufmg.br", null);
+				elmHole.setText("" + incidenceEdgesHole);
+				elmFace.addChild(elmHole);
+
+			}
+
 
 			elmFace.addAttribute("Incidence", "" + facesIncidence + " ", null);			
 			elmFace.addAttribute("label", "" + label, null);
+
+
 			elmFacesList.addChild(elmFace);
 		}
 
@@ -430,12 +467,12 @@ public class HEDSPersistence implements Serializable {
 	 */
 
 	public static HalfEdgeDataStructure fillInsaneFromFile(File newdirPath) {
-		
+
 		heds = new HalfEdgeDataStructure();		//Sujeito a mudancas.
-//		ConstructVertex opMV = new ConstructVertex(heds);
+		//		ConstructVertex opMV = new ConstructVertex(heds);
 		ConstructEdge opME = new ConstructEdge(heds);
 		ConstructFace opMF = new ConstructFace(heds);
-		
+
 		try {
 			fi = new FileReader(newdirPath);
 		} catch (Exception e) {
@@ -475,15 +512,15 @@ public class HEDSPersistence implements Serializable {
 						line = reader.readLine();
 						Vertex v = new Vertex(id, p);
 						verticesList.add(v);
-						
+
 					}
 					heds.setVerticesList(verticesList);
 				}	
 
 				if (line.startsWith("      <Edge Incidence=\"")) {
 					LinkedList<Edge> edgesList = new LinkedList<Edge>();
-//					LinkedLis <Curve> curveslist = new
-							
+					//					LinkedLis <Curve> curveslist = new
+
 					while (line.startsWith("      <Edge Incidence=\"")) {
 
 						String lineAux = line.substring(24);
@@ -495,91 +532,91 @@ public class HEDSPersistence implements Serializable {
 						String idEdge = rt.nextToken();	
 						String discardShape = rt.nextToken();
 						String shape = rt.nextToken();
-						
+
 						StringTokenizer st = new StringTokenizer(incidences, " ");
-						
+
 						int i = st.countTokens();
 						String[] vertices = new String[i];
 						for (int j = 0; j < i; j++) {
 							vertices[j] = st.nextToken();
 						}
-						
+
 						if (shape.equals("Edge")) {
 
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
-							
+
 							Edge edge = new Edge(idEdge, start, end);
-							opME.addEdge(start, end);
-							
+							opME.addEdge(start, end, idEdge);
+
 						} else if (shape.equals("Circle")) {
 
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex center = heds.getVertex(vertices[2]);
 							center.setCtrlVertex(true);
-							
+
 							Circle circle = new Circle(center.getCoords(), start.getCoords());
-							opME.addEdge(center, start, circle);
-							
+							opME.addEdge(center, start, circle, idEdge);
+
 						} else if (shape.equals("Arc")) {
-							
+
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
 							Vertex center = heds.getVertex(vertices[2]);
 							IPoint3d aux1 = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
 							center.setCtrlVertex(true);
-							
+
 							Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux1);
 							opME.addEdge(start, end, center, arc);
-							
+
 						} else if (shape.equals("L3Curve")) {
 
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
 							Vertex ctrl = heds.getVertex(vertices[2]);
 							ctrl.setCtrlVertex(true);
-							
+
 							L3Curve l3curve = new L3Curve(start.getCoords(), ctrl.getCoords(), end.getCoords());
 							opME.addEdge(start, end, ctrl, l3curve);
-							
+
 						} else if (shape.equals("QuadraticCurve")) {
-							
+
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
 							Vertex ctrl = heds.getVertex(vertices[2]);
 							ctrl.setCtrlVertex(true);
-							
+
 							QuadraticCurve qcurve = new QuadraticCurve(start.getCoords(), ctrl.getCoords(), end.getCoords());
 							opME.addEdge(start, end, ctrl, qcurve);
 
-							
+
 						} else if (shape.equals("L4Curve")) {
-							
+
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
 							Vertex ctrl1 = heds.getVertex(vertices[2]);
 							Vertex ctrl2 = heds.getVertex(vertices[3]);
 							ctrl1.setCtrlVertex(true);
 							ctrl2.setCtrlVertex(true);
-							
+
 							L4Curve l4curve = new L4Curve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
 							opME.addEdge(start, end, ctrl1, ctrl2, l4curve);
-							
-							
+
+
 						} else if (shape.equals("CubicCurve")) {
-							
+
 							Vertex start = heds.getVertex(vertices[0]);
 							Vertex end = heds.getVertex(vertices[1]);
 							Vertex ctrl1 = heds.getVertex(vertices[2]);
 							Vertex ctrl2 = heds.getVertex(vertices[3]);
 							ctrl1.setCtrlVertex(true);
 							ctrl2.setCtrlVertex(true);
-							
+
 							CubicCurve cubiccurve = new CubicCurve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
 							opME.addEdge(start, end, ctrl1, ctrl2, cubiccurve);
 
 						}
-						
+
 						line = reader.readLine();
 					}
 				}	
@@ -591,29 +628,98 @@ public class HEDSPersistence implements Serializable {
 						int h = lineAux.indexOf("\"");
 						String lineAux2 = lineAux.substring(0, h);
 
-						StringTokenizer st = new StringTokenizer(lineAux2, " ");
-
-						ArrayList<Edge> edgesList = new ArrayList<Edge>(); 
-						int i = st.countTokens();
-						int j = 0;
-
-						while (j < i) {
-							String auxEdgeString = st.nextToken();
-							Edge edge = heds.getEdge(auxEdgeString);
-							edgesList.add(edge);
-							j++;
-						}
-						LinkedList<HalfEdge> HedgesList = heds.getHalfEdgesToFace(edgesList);
 						StringTokenizer rt = new StringTokenizer(lineAux, "\"");
 
 						String incidences = rt.nextToken();
 						String discard = rt.nextToken();							
-						String idFace = rt.nextToken();				
-						opMF.addFace(HedgesList);
+						String idFace = rt.nextToken();		
+						String discar2 = rt.nextToken();
+
+						//Creates the original face.
+						StringTokenizer st = new StringTokenizer(lineAux2, " ");
+						ArrayList<Edge> edgesList = new ArrayList<Edge>(); 
+
+						if (st.countTokens() == 1) { // if circle
+							String auxEdgeString = st.nextToken();
+							Edge edge = heds.getEdge(auxEdgeString);
+							edgesList.add(edge);
+							opMF.addCircularFace(edge);
+
+						} else {
+
+							int i = st.countTokens();
+							int j = 0;
+
+							while (j < i) {
+								String auxEdgeString = st.nextToken();
+								Edge edge = heds.getEdge(auxEdgeString);
+								edgesList.add(edge);
+								j++;
+							}
+						}
+
+						LinkedList<HalfEdge> hEdgesOriginalFaceList = heds.getHalfEdgesToFace(edgesList);
+
+
+						try {
+							String holeIncidence = rt.nextToken();
+							StringTokenizer lt = new StringTokenizer(holeIncidence, " ");
+							ArrayList<Edge> holeEdgeList = new ArrayList<Edge>(); 
+
+							int hIncidenceLenght = lt.countTokens();
+							int m = 0;
+
+							opMF.addFace(hEdgesOriginalFaceList); //Adds the original face to the HEDS.
+							Face originalFace = heds.getFacesList().getLast();
+
+							//							HOLE
+							if (hIncidenceLenght != 1) {
+
+								while (m < hIncidenceLenght) {
+									String auxEdgeString = lt.nextToken();
+									Edge edge = heds.getEdge(auxEdgeString);
+									holeEdgeList.add(edge);
+									m++;
+								}
+
+								LinkedList<HalfEdge> holeHEdgesList = heds.getHalfEdgesToFace(holeEdgeList);
+
+								opMF.addFace(holeHEdgesList); //Adds the face of the hole to the HEDS.
+								Face faceHole = heds.getFacesList().getLast();
+
+								CreateHole opKFME = new CreateHole(heds); // Kills the internal face and creates the hole on the original face
+								opKFME.makeHole(originalFace, faceHole);
+
+							} else {
+
+								String auxEdgeString = lt.nextToken();
+								Edge edge = heds.getEdge(auxEdgeString);
+
+								if (edge.getShapeCurve() instanceof Circle) {
+
+									CreateHole opKFME = new CreateHole(heds); // Kills the internal face and creates the hole on the original face
+									opKFME.makeCircularHole(originalFace, edge);
+
+								}
+							}
+
+						} catch (Exception e) {
+							// TODO: handle exception
+
+							if (incidences.length() == 1) {								
+								opMF.addCircularFace(edgesList.get(0));								
+							} else {
+								opMF.addFace(hEdgesOriginalFaceList); //Adds just the original face to the HEDS.
+							}
+
+						}
+
+
+
 
 						line = reader.readLine();
 					}
-					
+
 					aux = true;
 				}
 			} catch (Exception e) {

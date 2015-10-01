@@ -72,7 +72,7 @@ public class SaveAsXmlCommand implements Command {
 
 		boolean aux = false;
 
-		while (aux) {
+		while (aux == false) {
 
 			chooser.setFileFilter(filter);
 			int returnVal = chooser.showSaveDialog(parent);
@@ -80,7 +80,6 @@ public class SaveAsXmlCommand implements Command {
 			if (returnVal == JFileChooser.APPROVE_OPTION) {
 				parentPath = chooser.getSelectedFile().getParent();
 				fileName = chooser.getSelectedFile().getName();
-				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
 
 				boolean extentionDEG = fileName.endsWith("-DEG.xml");
 				boolean extension = fileName.endsWith(".xml");
@@ -101,17 +100,18 @@ public class SaveAsXmlCommand implements Command {
 						}
 					}
 				}
-
+				
+				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
 				HEDSPersistence p = new HEDSPersistence(parent.getView().getControllerJOGL().getModel(), parentPath + File.separator + fileName);
 				p.setName(fileName);
 
 				boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
-				if (ifFileExistsDEG) {
-					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "-DEG.xml");
+				if (!ifFileExistsDEG) {
+					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".xml");
 					boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
-					if (ifFileExists) {
+					if (!ifFileExists) {
 						p.fillFile();
 						aux = true;
 					} else {
