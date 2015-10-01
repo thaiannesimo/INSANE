@@ -514,6 +514,7 @@ public class HEDSPersistence implements Serializable {
 						verticesList.add(v);
 
 					}
+					
 					heds.setVerticesList(verticesList);
 				}	
 
