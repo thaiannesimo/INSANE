@@ -258,19 +258,19 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				System.out.println("Degrees of freedom = " + nGL);
 			}
 			
-			 GFemElement e1 = ((GFemElement) assembler.getModel().getElement("E46"));
-			 double[] b = {8, 0, 0};
-			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
-			 b[0] = 9.0;
-			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
-			 b[0] = 10.0;
-			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
-			 
-			 e1 = ((GFemElement) assembler.getModel().getElement("E21"));
-			 b[0] = 9.0;
-			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
-			 b[0] = 10.0;
-			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+//			 GFemElement e1 = ((GFemElement) assembler.getModel().getElement("E46"));
+//			 double[] b = {8, 0, 0};
+//			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+//			 b[0] = 9.0;
+//			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+//			 b[0] = 10.0;
+//			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+//			 
+//			 e1 = ((GFemElement) assembler.getModel().getElement("E21"));
+//			 b[0] = 9.0;
+//			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
+//			 b[0] = 10.0;
+//			 System.out.println("Displacement at, (x, y) = (" + b[0] + ", " + b[1] + ") is:---> " + this.giveMeDisplacement(b, e1));
 
 		} else {
 //			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
