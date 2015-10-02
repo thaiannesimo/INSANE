@@ -1018,7 +1018,7 @@ public class DiscontinuityByGFEM {
 					
 				} else {
 					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, firstPoint);
+					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, this.getAllPoints().get(1), firstPoint);
 					firstElementPoint = new IPoint3d(firstPoint.getX() + directionVector.getX(), firstPoint.getY() + directionVector.getY(), firstPoint.getZ() + directionVector.getZ());
 					secondElementPoint = firstPoint;
 					edgeDiscontinuityTip = null;
@@ -1196,7 +1196,7 @@ public class DiscontinuityByGFEM {
 					
 				} else {
 					currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
-					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, lastPoint);
+					directionVector = this.getDiscontinuityDirectionByNonLocalPrincipalStrain(currentElement, this.getAllPoints().get(this.getAllPoints().size() - 2), lastPoint);
 					firstElementPoint = lastPoint;
 					secondElementPoint = new IPoint3d(lastPoint.getX() + directionVector.getX(), lastPoint.getY() + directionVector.getY(), lastPoint.getZ() + directionVector.getZ());
 					edgeDiscontinuityTip = null;
@@ -1633,12 +1633,15 @@ public class DiscontinuityByGFEM {
 	/**
 	 * Defines the (IPoint3d) direction vector of the segment of this discontinuity in the current element by nonlocal principal strain.
 	 * 
+	 * Note: The change in direction of the previous segment to the current segment is limited to 30 degrees.
+	 * 
 	 * @param currentElement The current element that will be splitted by discontinuity.
+	 * @param previousPoint The previous point of the discontinuity's segment that contains the tip that will propagate.
 	 * @param tip The discontinuity's tip that will propagate.
 	 * 
 	 * @return The (IPoint3d) direction vector of the segment of this discontinuity in the current element.
 	 */
-	private IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d tip) {
+	private IPoint3d getDiscontinuityDirectionByNonLocalPrincipalStrain(Element currentElement, IPoint3d previousPoint, IPoint3d tip) {
 		ArrayList<ElementLine> currentElementEdges = currentElement.getShape().getLines(currentElement.getIncidence());
 		
 		IMatrix coordsVertices = new IMatrix(currentElementEdges.size() + 1, 2);
@@ -1662,23 +1665,30 @@ public class DiscontinuityByGFEM {
 		
 		double l = 1.5 * lc;
 		
-		double radius = lc / 2;
-				
-		ListIterator<Degeneration> mps = currentElement.getDegenerations().listIterator();
+		double radius = 2 * lc;
+		
 		ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 		ArrayList<Double> weights = new ArrayList<Double>();
+		
+		ListIterator<Element> elms = this.elements.listIterator();
+		Element element;		
+		ListIterator<Degeneration> mps;
 		IPoint3d p;
 		double r;
-		while (mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			p = new IPoint3d(currentElement.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
-			r = tip.distance(p);
-			if (r <= radius) {
-				degenerations.add(degeneration);
-				weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+		while (elms.hasNext()) {
+			element = elms.next();
+			mps = element.getDegenerations().listIterator();
+			while (mps.hasNext()) {
+				Degeneration degeneration = mps.next();
+				p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
+				r = tip.distance(p);
+				if (r <= radius) {
+					degenerations.add(degeneration);
+					weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
+				}
 			}
 		}
-		
+			
 		double sumW = 0.0;
 		for (int i = 0; i < weights.size(); i++) {
 			sumW += weights.get(i);
@@ -1689,7 +1699,7 @@ public class DiscontinuityByGFEM {
 		IVector e;
 		while (mps.hasNext()) {
 			Degeneration degeneration = mps.next();
-			e = currentElement.getPointInternalVariables(degeneration);
+			e = (IVector) degeneration.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
 			e.scale(weights.get(mps.previousIndex()) / sumW);
 			eNonLocal.add(e);		
 		}
@@ -1705,6 +1715,42 @@ public class DiscontinuityByGFEM {
 			discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
 		}
 		
+		// The change in direction of the previous segment to the current segment is limited to 30 degrees.
+		IPoint3d previousDirection = new IPoint3d(tip.getX() - previousPoint.getX(), tip.getY() - previousPoint.getY(), tip.getZ() - previousPoint.getZ());
+		double scale = 1.0 / (tip.distance(previousPoint));
+		previousDirection.scale(scale);
+		
+		IMatrix t = new IMatrix(3, 3);
+		double cos = previousDirection.getX();
+		double sin = previousDirection.getY();
+		t.setElement(0, 0, cos);
+		t.setElement(0, 1, sin);
+		t.setElement(1, 0, -sin);
+		t.setElement(1, 1, cos);
+		t.setElement(2, 2, 1.0);
+		
+		IMatrix tt = t.transpose3();
+		
+		IVector globalCurrentDirection = new IVector(discontinuityDirection);
+		IVector localCurrentDirection = t.mul(globalCurrentDirection);
+		
+		if (localCurrentDirection.getElement(0) < 0.0 || localCurrentDirection.getElement(1) == -1.0) {
+			localCurrentDirection.scale(-1.0);
+		}
+		
+		double limit = Math.sqrt(3.0) / 2.0;
+		if (localCurrentDirection.getElement(0) < limit) {
+			localCurrentDirection.setElement(0, limit);
+			if (localCurrentDirection.getElement(1) >= 0.0) {
+				localCurrentDirection.setElement(1, 0.5);		
+			} else {
+				localCurrentDirection.setElement(1, -0.5);
+			}
+			
+			globalCurrentDirection = tt.mul(localCurrentDirection);
+			discontinuityDirection = new IPoint3d(globalCurrentDirection.getVector());
+		}
+			
 		return discontinuityDirection;
 	}
 	
