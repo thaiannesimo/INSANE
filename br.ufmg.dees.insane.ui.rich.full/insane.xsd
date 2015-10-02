@@ -467,13 +467,16 @@
 				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
 				<xs:element minOccurs="0" ref="IFIDamageLaw"/>
 				<xs:element minOccurs="0" ref="SimoJuDamageLaw"/>
+				<xs:element minOccurs="0" ref="SimoJuMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="JuDamageLaw"/>
+				<xs:element minOccurs="0" ref="JuMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw"/>
 				<xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="MazarsDamageLaw"/>
 				<xs:element minOccurs="0" ref="DeVreeDamageLaw"/>
 				<xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw"/>
+				<xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw"/>
 				<xs:element minOccurs="0" ref="VolumetricTensionEvolution"/>
 				<xs:element minOccurs="0" ref="VolumetricCompressionEvolution"/>
 				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
@@ -682,7 +685,25 @@
 		</xs:complexType>
 	</xs:element>
 	
+	<xs:element name="SimoJuMicropolarDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
 	<xs:element name="JuDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="JuMicropolarDamageLaw">
 		<xs:complexType>
 			<xs:all>
 				<xs:element minOccurs="0" ref="DamageLawVariables"/>
@@ -737,6 +758,15 @@
 	</xs:element>
 		
 	<xs:element name="LemaitreChabocheDamageLaw">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="DamageLawVariables"/>
+			</xs:all>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="LemaitreChabocheMicropolarDamageLaw">
 		<xs:complexType>
 			<xs:all>
 				<xs:element minOccurs="0" ref="DamageLawVariables"/>
