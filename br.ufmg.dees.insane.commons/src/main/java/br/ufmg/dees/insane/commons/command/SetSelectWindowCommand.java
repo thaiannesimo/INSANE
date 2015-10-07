@@ -73,7 +73,7 @@ public class SetSelectWindowCommand implements Command {
 		IPoint3d[] shp = new IPoint3d[4];
 		if (click % 2 != 0) {
 			po = point;
-			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
+			PreviewSelectionBoxCommand pz = new PreviewSelectionBoxCommand(parent);
 			pz.setInitialPoint(po);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
 
@@ -148,7 +148,7 @@ public class SetSelectWindowCommand implements Command {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
+			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shp);
 
 		}
 
