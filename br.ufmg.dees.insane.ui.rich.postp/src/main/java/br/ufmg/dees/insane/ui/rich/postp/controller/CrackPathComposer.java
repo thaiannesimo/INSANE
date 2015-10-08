@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class CrackPathComposer implements Composable {
 
-	private PostpJOGLView view;
+	private PostpView view;
 	private ArrayList<LineDraw> crackPathDraw = new ArrayList<LineDraw>();
 	private LinkedList<Solid> solidsList;
 	private LinkedList<Edge> cracks = new LinkedList<Edge>();
@@ -73,7 +73,7 @@ public class CrackPathComposer implements Composable {
 	 * @param model model.
 	 */
 	@SuppressWarnings("unchecked")
-	public CrackPathComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
+	public CrackPathComposer(PostpView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.solidsList = model.getSolidsList();
 		for (int i = 0; i < solidsList.size(); i++) {	
@@ -92,7 +92,7 @@ public class CrackPathComposer implements Composable {
 				}		
 			}			
 		}
-		this.crackPathVisualizable = view.getViewStateJOGL().getCrackPathVisualizable();
+		this.crackPathVisualizable = view.getViewState().getCrackPathVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -122,7 +122,7 @@ public class CrackPathComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL2 gl = drawable.getGL().getGL2();
-		if (this.crackPathVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (this.crackPathVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			LineDraw draw;
 			ListIterator<LineDraw> sts = crackPathDraw.listIterator();
 			while (sts.hasNext()) {
@@ -139,15 +139,15 @@ public class CrackPathComposer implements Composable {
 		if (crackPathVisualizable.isSelectable()) {
 			for (int i = 0; i < crackPathDraw.size(); i++) {
 				LineDraw draw = crackPathDraw.get(i);
-				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
-				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getController().getSelection().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getController().getSelection().remove((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 
@@ -156,15 +156,15 @@ public class CrackPathComposer implements Composable {
 		if (crackPathVisualizable.isSelectable()) {
 			for (int i = 0; i < crackPathDraw.size(); i++) {
 				LineDraw draw = crackPathDraw.get(i);
-				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
-				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getController().getSelection().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getController().getSelection().remove((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 
@@ -173,11 +173,11 @@ public class CrackPathComposer implements Composable {
 		if (crackPathVisualizable.isSelectable()) {
 			for (int i = 0; i < crackPathDraw.size(); i++) {
 				LineDraw draw = crackPathDraw.get(i);
-				if (!this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
+				if (!this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 

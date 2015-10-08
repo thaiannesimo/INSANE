@@ -41,12 +41,12 @@ import java.util.Locale;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
 import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since 21 out 2008 
  */
 
-public class GeoJOGLPrepController extends ControllerJOGL {
+public class GeoJOGLPrepController extends Controller {
 	
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
@@ -123,7 +123,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	 * The method gets the GeoJOGLView.
 	 * @return the GeoJOGLView 
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return this.view;
 	}
 	
@@ -449,7 +449,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	}
 
 	/** {@inheritDoc} */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = (GeoJOGLView) view;
 	}
 

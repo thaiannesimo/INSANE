@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to write the data of the current model in a txt document.
@@ -37,14 +37,14 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
  */
 public class ListDataCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
 	public ListDataCommand(JInternalFrame parent) {
-		this.intFrame = (GeneralInternalInterfacePostpJOGL) parent;
+		this.intFrame = (GeneralInternalInterfacePostp) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -139,14 +139,14 @@ public class ListDataCommand implements Command {
 	/**The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

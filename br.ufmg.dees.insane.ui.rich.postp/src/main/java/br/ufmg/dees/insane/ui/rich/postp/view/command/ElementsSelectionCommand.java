@@ -29,10 +29,10 @@ import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Commad to to control the elements selection.
@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class ElementsSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp parent;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ElementsSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ElementsSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -61,17 +61,17 @@ public class ElementsSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		this.state = (PostpViewStateJOGL) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+		this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
 		this.state.getFaceVisualizable().setSelectable(true);
 		this.state.getEdgeVisualizable().setSelectable(false);
 		this.state.getVertexVisualizable().setSelectable(false);
 		this.state.getDegenerationVisualizable().setSelectable(false);
 
-		GeneralInternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
-		GeneralInternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
-		GeneralInternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.CYAN);
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		GeneralInternalInterfacePostp.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostp.getElementSelectButton().setBackground(Color.CYAN);
+		((IView) this.parent.getView()).getDrawingArea().setClickedCommand(new SelectCommand(parent));
+		((IView) this.parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 	}
 
@@ -89,7 +89,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -97,7 +97,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -105,7 +105,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -113,7 +113,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method sets the PostpViewStateJOGL.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

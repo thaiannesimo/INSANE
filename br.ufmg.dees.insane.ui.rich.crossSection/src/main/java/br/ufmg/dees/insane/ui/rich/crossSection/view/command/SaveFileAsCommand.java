@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionFile;
@@ -81,7 +81,7 @@ public class SaveFileAsCommand implements Command {
 	public void execute() {
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
 		if (this.parent instanceof InternalInterfaceCrossSection) {
-			if (((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection() != null) {
+			if (((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getController()).getCrossSection() != null) {
 				validFile = false;
 				while (!validFile) {
 					fileChooser.setDialogTitle("Save as");
@@ -139,8 +139,8 @@ public class SaveFileAsCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
-				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
+				CrossSectionGeometricModel model = ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getController()).getCrossSection();
+				CrossSectionViewState viewState = ((CrossSectionViewState) ((IView) ((InternalInterfaceCrossSection) parent).getView()).getViewState());
 				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
 
 				stream.writeObject(file);

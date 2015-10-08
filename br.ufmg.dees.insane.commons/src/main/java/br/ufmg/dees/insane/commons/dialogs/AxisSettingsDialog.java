@@ -48,8 +48,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -68,7 +68,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 	private final InsaneInterface		frame;
 	private final InternalInterface		intFrame;
 	private final ResourceBundle		bundle;
-	private final ViewStateJOGL			state;
+	private final ViewState			state;
 	private JCheckBox					chkVisible, chkBaricenter;
 	private JTextField					txtfCoordX, txtfCoordY, txtfCoordZ, txtfSize;
 	private JLabel						lblsize;
@@ -83,7 +83,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 	public AxisSettingsDialog(InternalInterface parent) {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		this.setTitle(bundle.getString("dlgAxis_msg1"));
 		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
@@ -327,7 +327,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 	 */
 	private void setPosition() {
 		if (chkBaricenter.isSelected()) {
-			IPoint3d p3d = ((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter().getCoords();
+			IPoint3d p3d = ((IView) intFrame.getView()).getController().computeBarycenter().getCoords();
 			txtfCoordX.setEnabled(false);
 			txtfCoordY.setEnabled(false);
 			txtfCoordZ.setEnabled(false);
@@ -357,7 +357,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 			state.setAxisYPosition(Double./*valueOf*/parseDouble(this.txtfCoordY.getText()));
 			state.setAxisZPosition(Double./*valueOf*/parseDouble(this.txtfCoordZ.getText()));
 			state.setAxisMarkSize(Double./*valueOf*/parseDouble(this.txtfSize.getText()));
-			intFrame.getView().getDrawingAreaJOGL().display();
+			intFrame.getView().getDrawingArea().display();
 		} catch (Exception exc) {
 			String msg = bundle.getString("dlgAlertMsg2");
 			JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);

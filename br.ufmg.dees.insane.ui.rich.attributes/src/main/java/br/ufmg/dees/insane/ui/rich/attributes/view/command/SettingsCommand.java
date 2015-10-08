@@ -51,7 +51,7 @@ public class SettingsCommand implements Command {
 	 */
 	public void execute() {
 		boolean hasFace;
-		if (parent.getView().getControllerJOGL().getModel().getFacesList().size() == 0) {
+		if (parent.getView().getController().getModel().getFacesList().size() == 0) {
 			hasFace = false;
 		} else {
 			hasFace = true;

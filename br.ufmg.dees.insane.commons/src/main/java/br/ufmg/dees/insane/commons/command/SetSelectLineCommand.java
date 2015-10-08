@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -62,20 +62,20 @@ public class SetSelectLineCommand implements Command {
 		click++;
 		
 		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+		IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 		IPoint3d[] shp = new IPoint3d[4];
 		
 		if (click % 2 != 0) {
 			po = point;
 			PreviewEdgeCommand pe = new PreviewEdgeCommand(parent);
 			pe.setInitialPoint(po);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pe);
+			((IView) parent.getView()).getDrawingArea().setMovedCommand(pe);
 			//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		} 
 		
 		if (click % 2 == 0) {
 			
-			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 			IPoint3d p1 = new IPoint3d(po.getX() + 0.5, po.getY() + 0.5, 0.0);
 			IPoint3d p2 = new IPoint3d(po.getX() - 0.5, po.getY() - 0.5, 0.0);
 			IPoint3d p3 = new IPoint3d(fin.getX() - 0.5, fin.getY() - 0.5, 0.0);
@@ -93,32 +93,32 @@ public class SetSelectLineCommand implements Command {
 			poly.lineTo(shp[3].getX(), shp[3].getY());
 			poly.closePath();
 			
-			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
+			HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
 			//DrawingAreaJOGL da = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 			//ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
 			
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();
 				if (poly.contains(p.getX(), p.getY())) {
-					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
-						if (((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().isSelectable()) {
-							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					if (!((IView) parent.getView()).getController().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
+						if (((IView) parent.getView()).getViewState().getVertexVisualizable().isSelectable()) {
+							((IView) parent.getView()).getController().getSelectedVerticesList().add(ds.getVerticesList().get(k));
 						}
 					}
 
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
 					for (int j = 0; j < eList.size(); j++) {
-							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
-								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
-									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+							if (!((IView) parent.getView()).getController().getSelectedEdgesList().contains(eList.get(j))) {
+								if (((IView) parent.getView()).getViewState().getEdgeVisualizable().isSelectable()) {
+									((IView) parent.getView()).getController().getSelectedEdgesList().add(eList.get(j));
 								}
 							}
 
 							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
 							for (int i = 0; i < fList.size(); i++) {
-								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
-									if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
-										((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+								if (!((IView) parent.getView()).getController().getSelectedFacesList().contains(fList.get(i))) {
+									if (((IView) parent.getView()).getViewState().getFaceVisualizable().isSelectable()) {
+										((IView) parent.getView()).getController().getSelectedFacesList().add(fList.get(i));
 									}
 								}
 							}	
@@ -126,13 +126,13 @@ public class SetSelectLineCommand implements Command {
 				}
 			}
 			
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
+			((IView) parent.getView()).getDrawingArea().recompose();
+			((IView) parent.getView()).getDrawingArea().removeAllCommands();
+			((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectLineCommand(parent));
+			((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
+			((IView) parent.getView()).getDrawingArea().setCursor();
+			((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
+			((IView) parent.getView()).getDrawingArea().setBox(null);
 		}
 	}
 

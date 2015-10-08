@@ -36,7 +36,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.ReleaseDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class ReleasesComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<ReleaseDraw> releasesDraw = new ArrayList<ReleaseDraw>();
 	public static final String RELEASES_COMPOSER = "RELEASES_COMPOSER";
 	private LinkedList<Edge> edges;
@@ -75,14 +75,14 @@ public class ReleasesComposer implements Composable {
 	 * @param view The view
 	 * @param model the model
 	 */
-	public ReleasesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public ReleasesComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
-			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.meshViewState = ((AttributesViewState) view.getViewState());
 			this.releasesVisualizable = meshViewState.getReleasesVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.releasesVisualizable = attributesViewState.getReleasesVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		}
@@ -299,7 +299,7 @@ public class ReleasesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();

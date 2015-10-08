@@ -34,7 +34,7 @@ import java.util.ArrayList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -56,7 +56,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DXP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -66,7 +66,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -156,7 +156,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DXN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -166,7 +166,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -256,7 +256,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DYP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -266,7 +266,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -356,7 +356,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DYN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -366,7 +366,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -456,7 +456,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DZP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -466,7 +466,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -556,7 +556,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DZN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -566,7 +566,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -656,7 +656,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -665,7 +665,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -735,7 +735,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -744,7 +744,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -813,7 +813,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXPlateP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXPlateP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -822,7 +822,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -891,7 +891,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXPlateN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXPlateN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -900,7 +900,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -970,7 +970,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RYP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -979,7 +979,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1049,7 +1049,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RYN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1058,7 +1058,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1127,7 +1127,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYPlateP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RYPlateP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1136,7 +1136,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1206,7 +1206,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYPlateN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RYPlateN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1215,7 +1215,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1284,7 +1284,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZP(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RZP(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1293,7 +1293,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {
@@ -1363,7 +1363,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZN(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RZN(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1372,7 +1372,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		/** {@inheritDoc} */
 		@Override
 		public void draw(GL2 gl) {
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 4.0; i += delta / 50) {

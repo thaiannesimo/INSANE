@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 
 /**
@@ -52,12 +52,12 @@ public class ShowNodalLoadsCommand implements Command {
 	 * Sets the {@link NodalLoadVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getNodalLoadVisualizable().isOn()) {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(false);
+		if ((((IView) parent.getView()).getViewState()).getNodalLoadVisualizable().isOn()) {
+			(((IView) parent.getView()).getViewState()).getNodalLoadVisualizable().setIsOn(false);
 		} else {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(true);
+			(((IView) parent.getView()).getViewState()).getNodalLoadVisualizable().setIsOn(true);
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IView) parent.getView()).getDrawingArea().recompose();	
 	}
 
 	/** {@inheritDoc} */

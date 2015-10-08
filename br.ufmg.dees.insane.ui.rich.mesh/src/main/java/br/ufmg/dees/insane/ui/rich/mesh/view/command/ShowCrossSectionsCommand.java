@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
@@ -52,12 +52,12 @@ public class ShowCrossSectionsCommand implements Command {
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().isCrossSectionOn()) {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setCrossSectionOn(false);
+		if ((((IView) parent.getView()).getViewState()).getEdgeVisualizable().isCrossSectionOn()) {
+			(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setCrossSectionOn(false);
 		} else {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setCrossSectionOn(true);
+			(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setCrossSectionOn(true);
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IView) parent.getView()).getDrawingArea().recompose();	
 	}
 
 	/** {@inheritDoc} */

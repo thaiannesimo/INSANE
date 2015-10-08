@@ -40,11 +40,11 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -64,9 +64,9 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -87,8 +87,8 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private Edge edge;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private ResourceBundle bundle;
 	private int nDivisions;
 
@@ -167,7 +167,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 					for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
 						Divisions.setNumberOfDivisions(controller.getSelectedEdgesList().get(i), nDivisions);
 					}
-					intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(true);
+					intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(true);
 					controller.deSelectAll();
 					da.recompose();
 					da.display();

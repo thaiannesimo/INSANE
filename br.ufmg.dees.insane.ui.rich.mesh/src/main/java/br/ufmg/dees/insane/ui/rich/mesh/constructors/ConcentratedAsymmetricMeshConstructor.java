@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.ConcentratedAsymmetricMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
  */
 public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure;
 	private HalfEdgeDataStructure newDataStructure;
 	private double smoothLevel;
@@ -52,7 +52,7 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
 	 * @param exp The boolean to set the refining method.
 	 * @param smoothLevel The smooth level.
 	 */
-	public ConcentratedAsymmetricMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
+	public ConcentratedAsymmetricMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, boolean exp, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
@@ -116,8 +116,8 @@ Thread threadDlg = new Thread(dlg);
 			controller.getModel().setValue("smooth", smoothLevel);
 
 			controller.deSelectAll();
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 			
 
 

@@ -34,7 +34,7 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursElementsResultsVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -56,13 +56,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class ContoursElementResultsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	public static final String CONTOURS_ELMENTS_RESULTS = "CONTOURS_ELMENTS_RESULTS";
 	private HalfEdgeDataStructure modelFemMesh;
 	private String key = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 	private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
-	private PostpViewStateJOGL postpViewState;
+	private PostpViewState postpViewState;
 	private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
 	private ScaleColorsVisualizable scaleColorsVisualizable;
 
@@ -78,17 +78,17 @@ public class ContoursElementResultsComposer implements Composable {
 	 * @param view The view.
 	 * @param modelFemMesh The model mesh.
 	 */
-	public ContoursElementResultsComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh) {
+	public ContoursElementResultsComposer(IView view, HalfEdgeDataStructure modelFemMesh) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
-		this.scaleColorsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getScaleColorsViewState();
-		this.elementsPlotContoursVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getElementsPlotContoursViewState();
+		this.postpViewState = ((PostpViewState) view.getViewState());
+		this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
+		this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState()).getElementsPlotContoursViewState();
 		this.modelFemMesh = modelFemMesh;
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()) {
 			if (this.elementsPlotContoursVisualizable.isOn()) {
 				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
 				contourElementsDiscontinuousCompose();
@@ -186,7 +186,7 @@ public class ContoursElementResultsComposer implements Composable {
 					}
 
 					Loop loop = t.getLoopList().get(0);
-					ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
+					ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
 					ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
 					resLimits = calc.getRespLimits();
 					for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -204,7 +204,7 @@ public class ContoursElementResultsComposer implements Composable {
 					contours.add(contoursList);
 
 				}
-				((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
+				((PostpController) ((IView) this.view).getController()).setResLimits(resLimits);
 			}
 
 		}
@@ -214,7 +214,7 @@ public class ContoursElementResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL2 gl = drawable.getGL().getGL2();
-		if (!this.view.getViewStateJOGL().isInAction()) {
+		if (!this.view.getViewState().isInAction()) {
 			if (this.elementsPlotContoursVisualizable.isOn()) {
 				drawDiscontinuousContours(gl);
 			}
@@ -262,7 +262,7 @@ public class ContoursElementResultsComposer implements Composable {
 					gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
 					gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
 					gl.glPolygonOffset(inc, inc);
-					gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
+					gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
 					gl.glBegin(GL2.GL_LINES);
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);

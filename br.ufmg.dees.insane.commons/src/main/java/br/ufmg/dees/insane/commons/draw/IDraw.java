@@ -34,8 +34,8 @@ import java.util.LinkedList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -119,7 +119,7 @@ public class IDraw extends CrossSectionDraw {
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
-			DrawingAreaJOGL da = ((IViewJOGL) this.getView()).getDrawingAreaJOGL();
+			DrawingArea da = ((IView) this.getView()).getDrawingArea();
 			boolean isPointInPolygon = false;
 	
 			Point pv1 = da.getViewPoint(this.getPointsList().get(1));

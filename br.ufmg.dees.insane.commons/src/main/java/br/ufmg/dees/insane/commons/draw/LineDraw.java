@@ -34,7 +34,7 @@ import java.util.LinkedList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -73,7 +73,7 @@ public class LineDraw extends Draw {
 	 * @param view the view.
 	 * @param represents the represents.
 	 */
-	public LineDraw(IPoint3d pi, IPoint3d pf, IViewJOGL view, Object represents) {
+	public LineDraw(IPoint3d pi, IPoint3d pf, IView view, Object represents) {
 		this.pi = pi;
 		this.pf = pf;
 		this.setView(view);
@@ -140,8 +140,8 @@ public class LineDraw extends Draw {
 
 		LinkedList<Point> pList = new LinkedList<Point>();
 
-		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pi);
-		Point pEnd = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pf);
+		Point pIni = ((IView) this.getView()).getDrawingArea().getViewPoint(this.pi);
+		Point pEnd = ((IView) this.getView()).getDrawingArea().getViewPoint(this.pf);
 		Point pCen = new Point((pIni.x + pEnd.x) / 2, (pIni.y + pEnd.y) / 2);
 		Point pAux1 = new Point((pIni.x + pCen.x) / 2, (pIni.y + pCen.y) / 2);
 		Point pAux2 = new Point((pEnd.x + pCen.x) / 2, (pEnd.y + pCen.y) / 2);
@@ -196,9 +196,9 @@ public class LineDraw extends Draw {
 		boolean control = false;
 
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(((IView) this.getView()).getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2); // / 2.0;
 
 		double iFx = pf.getX() - pi.getX();

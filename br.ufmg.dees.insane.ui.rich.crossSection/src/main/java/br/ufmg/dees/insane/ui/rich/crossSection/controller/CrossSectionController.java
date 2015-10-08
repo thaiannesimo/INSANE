@@ -37,8 +37,8 @@ import java.util.Locale;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since April 2008
  */
 
-public class CrossSectionController extends ControllerJOGL {
+public class CrossSectionController extends Controller {
 
 	private CrossSectionView view;
 
@@ -133,7 +133,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public IViewJOGL getView() {
+	public IView getView() {
 		return this.view;
 	}
 
@@ -275,7 +275,7 @@ public class CrossSectionController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = (CrossSectionView) view;
 	}
 

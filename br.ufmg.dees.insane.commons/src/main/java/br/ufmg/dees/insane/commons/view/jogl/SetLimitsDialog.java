@@ -39,8 +39,8 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private InternalInterface intFrame;
-	private IViewJOGL view;
-	private ViewStateJOGL state;
+	private IView view;
+	private ViewState state;
 	
 	// Variables declaration - do not modify
 	private javax.swing.JButton jButton1;
@@ -65,10 +65,10 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 	 * @param intFrame internal frame.
 	 * @param view the view.
 	 */
-	public SetLimitsDialog(InternalInterface intFrame, IViewJOGL view) {
+	public SetLimitsDialog(InternalInterface intFrame, IView view) {
 		this.intFrame = intFrame;
 		this.view = view;
-		this.state = view.getViewStateJOGL();
+		this.state = view.getViewState();
 		initComponents();
 	}
 
@@ -111,27 +111,27 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		setDefaultCloseOperation(close());
 		this.getContentPane().setLayout(null);
 
-		jTextField1.setText("" + view.getDrawingAreaJOGL().getXMin());
+		jTextField1.setText("" + view.getDrawingArea().getXMin());
 		getContentPane().add(jTextField1);
 		jTextField1.setBounds(70, 10, 75, 25);
 
-		jTextField2.setText("" + view.getDrawingAreaJOGL().getXMax());
+		jTextField2.setText("" + view.getDrawingArea().getXMax());
 		getContentPane().add(jTextField2);
 		jTextField2.setBounds(70, 50, 75, 25);
 
-		jTextField3.setText("" + view.getDrawingAreaJOGL().getYMin());
+		jTextField3.setText("" + view.getDrawingArea().getYMin());
 		getContentPane().add(jTextField3);
 		jTextField3.setBounds(220, 10, 75, 25);
 
-		jTextField4.setText("" + view.getDrawingAreaJOGL().getYMax());
+		jTextField4.setText("" + view.getDrawingArea().getYMax());
 		getContentPane().add(jTextField4);
 		jTextField4.setBounds(220, 50, 75, 25);
 
-		jTextField5.setText("" + view.getDrawingAreaJOGL().getZMin());
+		jTextField5.setText("" + view.getDrawingArea().getZMin());
 		getContentPane().add(jTextField5);
 		jTextField5.setBounds(360, 10, 75, 25);
 
-		jTextField6.setText("" + view.getDrawingAreaJOGL().getZMax());
+		jTextField6.setText("" + view.getDrawingArea().getZMax());
 		getContentPane().add(jTextField6);
 		jTextField6.setBounds(360, 50, 75, 25);
 
@@ -139,13 +139,13 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton1.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				view.getViewStateJOGL().setLimits(Double.parseDouble((jTextField1.getText())),
+				view.getViewState().setLimits(Double.parseDouble((jTextField1.getText())),
 						Double.parseDouble((jTextField2.getText())), Double.parseDouble((jTextField3.getText())),
 						Double.parseDouble((jTextField4.getText())), Double.parseDouble((jTextField5.getText())),
 						Double.parseDouble((jTextField6.getText())));
-				view.getViewStateJOGL().setLimitsHasChanged(true);
-				view.getDrawingAreaJOGL().display();
-				view.getDrawingAreaJOGL().recompose();
+				view.getViewState().setLimitsHasChanged(true);
+				view.getDrawingArea().display();
+				view.getDrawingArea().recompose();
 				close();
 			}
 		});
@@ -156,13 +156,13 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton2.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				view.getViewStateJOGL().setLimits(Double.parseDouble((jTextField1.getText())),
+				view.getViewState().setLimits(Double.parseDouble((jTextField1.getText())),
 						Double.parseDouble((jTextField2.getText())), Double.parseDouble((jTextField3.getText())),
 						Double.parseDouble((jTextField4.getText())), Double.parseDouble((jTextField5.getText())),
 						Double.parseDouble((jTextField6.getText())));
-				view.getViewStateJOGL().setLimitsHasChanged(true);
-				view.getDrawingAreaJOGL().display();
-				view.getDrawingAreaJOGL().recompose();
+				view.getViewState().setLimitsHasChanged(true);
+				view.getDrawingArea().display();
+				view.getDrawingArea().recompose();
 			}
 		});
 
@@ -172,8 +172,8 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 		jButton3.setText("Cancel");
 		jButton3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				view.getDrawingAreaJOGL().display();
-				view.getDrawingAreaJOGL().recompose();
+				view.getDrawingArea().display();
+				view.getDrawingArea().recompose();
 				close();
 			}
 		});
@@ -246,7 +246,7 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 	 * Return the IViewJOGL.
 	 * @return the view the IViewJOGL.
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
@@ -254,7 +254,7 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 	 * Set the IViewJOGL to view.
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 
@@ -262,7 +262,7 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 	 * Return the ViewStateJOGL.
 	 * @return the state the ViewStateJOGL.
 	 */
-	public ViewStateJOGL getViewState() {
+	public ViewState getViewState() {
 		return state;
 	}
 
@@ -270,7 +270,7 @@ public class SetLimitsDialog extends javax.swing.JFrame {
 	 * Set the ViewStateJOGL to state.
 	 * @param state the state to set
 	 */
-	public void setState(ViewStateJOGL state) {
+	public void setState(ViewState state) {
 		this.state = state;
 	}
 

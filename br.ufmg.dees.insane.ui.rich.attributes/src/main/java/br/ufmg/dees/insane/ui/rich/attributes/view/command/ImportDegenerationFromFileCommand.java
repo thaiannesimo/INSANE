@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -113,9 +113,9 @@ public class ImportDegenerationFromFileCommand implements Command {
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
 				intFrame.validate();
-				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
+				((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).setCrossSection(model);
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
 				intFrame.setTitle(model.getLabel());
 				intFrame.setCombinable(parent.getCombinable());
 				ArrayList<String> keys = ((CrossSectionFile) objAux).getCombinable().getMaterialsKeys();
@@ -141,7 +141,7 @@ public class ImportDegenerationFromFileCommand implements Command {
 				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
 				intFrame.validate();
 				
-				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
+				((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
 				intFrame.setTitle(model.getLabel());
 				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());

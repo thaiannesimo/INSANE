@@ -31,11 +31,11 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to control the animation interaction.
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class AnimationStartStepCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private Thread thread;
 	private StepForwardCommand sf = new StepForwardCommand();
 
@@ -55,7 +55,7 @@ public class AnimationStartStepCommand implements Command {
 	 * @param parent The parent interface.
 	 */
 	public AnimationStartStepCommand(JInternalFrame parent) {
-		this.parent = (GeneralInternalInterfacePostpJOGL) parent;
+		this.parent = (GeneralInternalInterfacePostp) parent;
 	}
 
 	/**
@@ -116,7 +116,7 @@ public class AnimationStartStepCommand implements Command {
 		// JOptionPane.ERROR_MESSAGE);
 		// }
 
-		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+		((PostpViewState) ((IView) this.parent.getView()).getViewState()).setAnimationActiveted(true);
 		StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(parent);
 		start.setSF(sf);
 		thread = new Thread(start);
@@ -137,7 +137,7 @@ public class AnimationStartStepCommand implements Command {
 	 * 
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -146,7 +146,7 @@ public class AnimationStartStepCommand implements Command {
 	 * 
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -178,7 +178,7 @@ public class AnimationStartStepCommand implements Command {
  */
 class StartStaticEquilibriumPath extends Thread {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private DecimalFormat fmt = new DecimalFormat();
@@ -191,27 +191,27 @@ class StartStaticEquilibriumPath extends Thread {
 	 * 
 	 * @param parent The parent interface
 	 */
-	public StartStaticEquilibriumPath(GeneralInternalInterfacePostpJOGL parent) {
+	public StartStaticEquilibriumPath(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void run() {
-		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			int index = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
-			int cont = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
+		while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
+			int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
+			int cont = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
 			if (index == this.parent.getPostpModel().getModelList().size() - 1) {
 				cont = 0;
-				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getModelList().get(index)).getModel());
 			} else {
 				cont += 1;
-				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 			}
-			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText("" + cont);
-			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+			GeneralInternalInterfacePostp.getCurrentStepField().setText("" + cont);
+			((IView) this.parent.getView()).getController().compose();
+			((IView) this.parent.getView()).getDrawingArea().display();
 
 			try {
 				Thread.sleep(100);
@@ -292,7 +292,7 @@ class StartStaticEquilibriumPath extends Thread {
 	 * 
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -301,7 +301,7 @@ class StartStaticEquilibriumPath extends Thread {
 	 * 
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -423,7 +423,7 @@ class StartStaticEquilibriumPath extends Thread {
  */
 class StartModalVibration extends Thread {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private boolean isRunning = false;
 
 	/**
@@ -431,22 +431,22 @@ class StartModalVibration extends Thread {
 	 * 
 	 * @param parent The parent interface
 	 */
-	public StartModalVibration(GeneralInternalInterfacePostpJOGL parent) {
+	public StartModalVibration(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public synchronized void run() {
-		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			parent.getView().getControllerJOGL().compose();
-			parent.getView().getDrawingAreaJOGL().display();
+		while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().display();
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			if (!((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+			if (!((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
 				this.isRunning = false;
 			}
 		}
@@ -464,7 +464,7 @@ class StartModalVibration extends Thread {
 	 * 
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -473,7 +473,7 @@ class StartModalVibration extends Thread {
 	 * 
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -501,7 +501,7 @@ class StartModalVibration extends Thread {
  */
 class StartNonLinearAnalysis extends Thread {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private boolean isRunning = false;
 
 	/**
@@ -509,22 +509,22 @@ class StartNonLinearAnalysis extends Thread {
 	 * 
 	 * @param parent The parent interface
 	 */
-	public StartNonLinearAnalysis(GeneralInternalInterfacePostpJOGL parent) {
+	public StartNonLinearAnalysis(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public synchronized void run() {
-		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			parent.getView().getControllerJOGL().compose();
-			parent.getView().getDrawingAreaJOGL().display();
+		while (((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().display();
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			if (!((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+			if (!((PostpViewState) ((IView) this.parent.getView()).getViewState()).isAnimationActiveted()) {
 				this.isRunning = false;
 			}
 		}
@@ -542,7 +542,7 @@ class StartNonLinearAnalysis extends Thread {
 	 * 
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -551,7 +551,7 @@ class StartNonLinearAnalysis extends Thread {
 	 * 
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.MeshStateScalesDialog;
 
 /**
@@ -38,19 +38,19 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.MeshStateScalesDialog;
  */
 public class MeshStateScaleCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public MeshStateScaleCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public MeshStateScaleCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void execute() {
-		MeshStateScalesDialog dlg = new MeshStateScalesDialog((InsaneInterface) parent.getOwner(), ((IViewJOGL) parent.getView()).getViewStateJOGL());
+		MeshStateScalesDialog dlg = new MeshStateScalesDialog((InsaneInterface) parent.getOwner(), ((IView) parent.getView()).getViewState());
 		dlg.setVisible(true);
 	}
 
@@ -68,7 +68,7 @@ public class MeshStateScaleCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -76,7 +76,7 @@ public class MeshStateScaleCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

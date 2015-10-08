@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the vertices.
@@ -38,25 +38,25 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class VertexCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public VertexCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public VertexCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().isOn()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(false);
+		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isOn()) {
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setIsOn(false);
 		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -75,7 +75,7 @@ public class VertexCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -83,7 +83,7 @@ public class VertexCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

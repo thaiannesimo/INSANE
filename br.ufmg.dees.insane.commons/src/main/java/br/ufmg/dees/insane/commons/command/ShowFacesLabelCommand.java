@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 	/**
 	 * Command to show or hide the edges label.
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 	public class ShowFacesLabelCommand implements Command {
 
 		private InternalInterface parent;
-		private ViewStateJOGL state;
+		private ViewState state;
 
 		/**
 		 * The Constructor method for this class.
@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+			this.state =  (((IView) this.parent.getView()).getViewState());
 			state.getFaceVisualizable().setIsOn(true);
 			
 			if (this.state.getFaceVisualizable().isLabelOn()) {
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 			} else {
 				this.state.getFaceVisualizable().setLabelOn(true);
 			}
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+			((IView) this.parent.getView()).getDrawingArea().recompose();
 		}
 
 		/** {@inheritDoc} */

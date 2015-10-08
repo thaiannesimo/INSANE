@@ -38,9 +38,9 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.GLAutoDrawable;
 import com.jogamp.opengl.util.gl2.GLUT;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.MarkDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -52,10 +52,10 @@ import br.ufmg.dees.insane.xyzPlot.view.ColorSelection;
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since April 2005, last modified October 2007
  */
-public class XYZPlotControllerJOGL extends ControllerJOGL {
+public class XYZPlotControllerJOGL extends Controller {
 
 	private PlotModel xyzPlotModel;
-	private IViewJOGL view;
+	private IView view;
 
 	private GLUT glut = new GLUT();
 
@@ -81,7 +81,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	 * The constructor of this class.
 	 * @param view view.
 	 */
-	public XYZPlotControllerJOGL(IViewJOGL view) {
+	public XYZPlotControllerJOGL(IView view) {
 		this.view = view;
 	}
 
@@ -189,7 +189,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		limits[4] = -1.0;
 		limits[5] = 1.0;
 
-		this.getView().getDrawingAreaJOGL().setLimits(limits);
+		this.getView().getDrawingArea().setLimits(limits);
 
 		return new Rectangle2D.Double(limits[0], limits[2], limits[1], limits[3]);
 	}
@@ -199,8 +199,8 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	 * @return vp
 	 */
 	public IPoint3d toView(IPoint3d wp) {
-		double w = (double) this.getView().getDrawingAreaJOGL().getWidth();
-		double h = (double) this.getView().getDrawingAreaJOGL().getHeight();
+		double w = (double) this.getView().getDrawingArea().getWidth();
+		double h = (double) this.getView().getDrawingArea().getHeight();
 		if (w > h) {
 			scaleX = h / w;
 			scaleY = 1.0;
@@ -743,14 +743,14 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	/**
 	 * @return the view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 

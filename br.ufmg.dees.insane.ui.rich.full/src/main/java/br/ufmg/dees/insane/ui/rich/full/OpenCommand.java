@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
@@ -131,9 +131,9 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
+				((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).setCrossSection(model);
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
 				intFrame.setTitle(model.getLabel());
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -151,9 +151,9 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
-				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
+				((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).setCrossSection(model);
+				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
 				intFrame.setTitle(model.getLabel());
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -175,7 +175,7 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				
-				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
+				((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
 				intFrame.setTitle(model.getLabel());
 				parent.addInternalFrame(intFrame);
@@ -195,7 +195,7 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				
-				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
+				((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
 				intFrame.setTitle(model.getLabel());
 				
@@ -221,7 +221,7 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
 				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				parent.addInternalFrame(intFrame);
 				parent.getItemSave().setVisible(true);
@@ -239,7 +239,7 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
 				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setTitle(dataStructure.getId());
 				parent.getItemSave().setVisible(true);
@@ -262,8 +262,8 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
+				((IView) intFrame.getView()).setViewState(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				parent.addInternalFrame(intFrame);
 				parent.getItemSave().setVisible(true);
@@ -281,8 +281,8 @@ public class OpenCommand implements Command {
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
+				((IView) intFrame.getView()).setViewState(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());
 				parent.getItemSave().setVisible(true);
@@ -306,9 +306,9 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				((IView) intFrame.getView()).setViewState(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
+				(((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController()).init();
 				parent.addInternalFrame(intFrame);
 				parent.getItemSave().setVisible(true);
 				parent.getItemSaveAs().setVisible(true);
@@ -326,9 +326,9 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				((IView) intFrame.getView()).setViewState(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
+				(((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController()).init();
 				
 				intFrame.setTitle(dataStructure.getId());
 				parent.addInternalFrame(intFrame);

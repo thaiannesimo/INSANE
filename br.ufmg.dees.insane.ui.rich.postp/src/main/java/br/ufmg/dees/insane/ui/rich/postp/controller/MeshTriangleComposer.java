@@ -32,7 +32,7 @@ import java.util.LinkedList;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class MeshTriangleComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	public static final String CONTOURS_ELMENTS_RESULTS = "CONTOURS_ELMENTS_RESULTS";
 	private LinkedList<HalfEdgeDataStructure> trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
 	private MeshTriangleVisualizable meshTriangleVisualizable;
@@ -65,7 +65,7 @@ public class MeshTriangleComposer implements Composable {
 	 * @param modelFemMesh The model mesh.
 	 * @param modelDegenerationMesh the degeneration mesh.
 	 */
-	public MeshTriangleComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh, HalfEdgeDataStructure modelDegenerationMesh) {
+	public MeshTriangleComposer(IView view, HalfEdgeDataStructure modelFemMesh, HalfEdgeDataStructure modelDegenerationMesh) {
 		this.view = view;
 		//this.meshTriangleVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshTriangleVisualizable();
 	}
@@ -77,7 +77,7 @@ public class MeshTriangleComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!this.view.getViewStateJOGL().isInAction()) {
+		if (!this.view.getViewState().isInAction()) {
 			drawTriangulation(drawable);
 		}
 	}

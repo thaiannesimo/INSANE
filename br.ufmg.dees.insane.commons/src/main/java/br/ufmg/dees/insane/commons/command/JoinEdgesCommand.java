@@ -31,10 +31,10 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -53,8 +53,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVer
 public class JoinEdgesCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private ResourceBundle bundle;
 
 	/**
@@ -64,8 +64,8 @@ public class JoinEdgesCommand implements Command {
 	 */
 	public JoinEdgesCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
@@ -99,7 +99,7 @@ public class JoinEdgesCommand implements Command {
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdJEMsg3"), "Ooops...", 1);
 		}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setRightClickedCommand(new CancelCommand(intFrame));
 		da.setCursor();
 		da.setShape(null);
 		da.setMovedCommand(new DoesNothingCommand());

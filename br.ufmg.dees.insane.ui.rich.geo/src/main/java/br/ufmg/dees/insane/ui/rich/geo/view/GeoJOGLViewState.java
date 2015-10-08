@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
  * @see postp.DrawingArea
  * @since 17 October 2008
  */
-public class GeoJOGLViewState extends ViewStateJOGL implements Serializable {
+public class GeoJOGLViewState extends ViewState implements Serializable {
 
 	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();

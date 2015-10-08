@@ -50,8 +50,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class MaterialsComposer implements Composable {
 
 	/* The view */
-	private PostpJOGLView view;
+	private PostpView view;
 
 	/* Halfedge model data */
 	private HalfEdgeDataStructure modelFemMesh;
@@ -95,18 +95,18 @@ public class MaterialsComposer implements Composable {
 	 * @param view The view
 	 * @param model The model
 	 */
-	public MaterialsComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
+	public MaterialsComposer(PostpView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.modelFemMesh = model;
 		this.faces = model.getFacesList();
-		this.materialsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMaterialsVisualizable();
-		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.materialsVisualizable = ((PostpViewState) view.getViewState()).getMaterialsVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
 				facesComposeSelection();
@@ -165,9 +165,9 @@ public class MaterialsComposer implements Composable {
 					draw.setNormal(normal);
 					
 					String degLabel = (String) face.getPlanarSubdivision().getValue("ElmDegenerations");
-					this.view.getViewStateJOGL().getMaterialsVisualizable().addColor(degLabel);
+					this.view.getViewState().getMaterialsVisualizable().addColor(degLabel);
 									
-					draw.setColor(this.view.getViewStateJOGL().getMaterialsVisualizable().getColor(degLabel));
+					draw.setColor(this.view.getViewState().getMaterialsVisualizable().getColor(degLabel));
 					
 					
 					this.facesDraw.add(draw);
@@ -193,7 +193,7 @@ public class MaterialsComposer implements Composable {
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
+			if (((PostpController) view.getController()).getVisibleFacesList().contains(face)) {
 				LinkedList<Vertex> verticesList = this.modelFemMesh.getVertices(face);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
@@ -203,7 +203,7 @@ public class MaterialsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (materialsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (materialsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			facesDraw(dr);
 		}
 	}
@@ -213,7 +213,7 @@ public class MaterialsComposer implements Composable {
 	 * @param dr the jogl drawable.
 	 */
 	public void facesDrawT(GLAutoDrawable dr) {
-		SelectionVisualizable selectionVisualizable = view.getViewStateJOGL().getSelectionVisualizable();
+		SelectionVisualizable selectionVisualizable = view.getViewState().getSelectionVisualizable();
 
 		GL2 gl = dr.getGL().getGL2();
 		float[] colorsB = new float[3];
@@ -241,9 +241,9 @@ public class MaterialsComposer implements Composable {
 			for (int j = 0; j < faceVList.size(); j++) {
 
 				double[] temp = new double[3];
-				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getX();
-				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getY();
-				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getZ();
+				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpView) this.view).getController().getBarycenter().getCoords().getX();
+				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpView) this.view).getController().getBarycenter().getCoords().getY();
+				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpView) this.view).getController().getBarycenter().getCoords().getZ();
 
 				coordsList.add(temp);
 			}
@@ -378,11 +378,11 @@ public class MaterialsComposer implements Composable {
 
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((PostpJOGLView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = ((PostpView) this.view).getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(((PostpJOGLView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux);
-		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
+		((PostpViewState) ((PostpView) this.view).getViewState()).setDelta(delta);
 
 		// drawing the faces labels
 		if (this.materialsVisualizable.isLabelOn()) {
@@ -417,7 +417,7 @@ public class MaterialsComposer implements Composable {
 		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IMatrix m = new IMatrix(4, 4);
-			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			m = this.view.getViewState().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
@@ -438,7 +438,7 @@ public class MaterialsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		Draw draw;
-		if (((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable().isSelectable()) {
+		if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while (fcs.hasNext()) {
 				draw = fcs.next();
@@ -453,7 +453,7 @@ public class MaterialsComposer implements Composable {
 					}
 				}
 			}
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		}
 	}
 
@@ -464,7 +464,7 @@ public class MaterialsComposer implements Composable {
 			Face aux = fcs.next();
 			selectedFaces.add(aux);
 		}
-		this.view.getDrawingAreaJOGL().recompose();
+		this.view.getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */

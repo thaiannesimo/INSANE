@@ -25,137 +25,86 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-//import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMeshJOGL;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
-
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" opens a stored model calling a file chooser to get the file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
+ * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem
  * @since 5 August 2009
  */
 public class OpenMeshCommand implements Command {
 
-	private InternalInterfaceMeshJOGL parent;
+	private InsaneInterface owner;
+	private InsaneInternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
-	private boolean validFile;
-	private ResourceBundle bundle;
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" }, "XML Files");
+	private HalfEdgeDataStructure heds;
 
-	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-//	public OpenMeshCommand(InternalInterfaceUnidimensionalMesh parent) {
-//		this.parent = parent;
-//		fileChooser.setFileFilter(filter);
-//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
-//	}
-
-	
 	/**
 	 * @param parent parent interface.
 	 */
-//	public OpenMeshCommand(InternalInterfaceFramedStaticLinearMesh parent) {
-//		this.parent = parent;
-//		fileChooser.setFileFilter(filter);
-//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
-//	}
-
-	
-	/**
-	 * @param parent parent interface.
-	 */
-	public OpenMeshCommand(InternalInterfaceMeshJOGL parent) {
+	public OpenMeshCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
+		this.owner = (InsaneInterface)this.parent.getOwner();
 		fileChooser.setFileFilter(filter);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
-	
-	
+
+	/**
+	 * @param owner insane interface
+	 */
+	public OpenMeshCommand(InsaneInterface owner) {
+		this.owner = owner;
+		fileChooser.setFileFilter(filter);
+	}
+
 	/**
 	 * Calls the file chooser and opens a stored model.
+	 * 
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" " + bundle.getString("doesntExist") + ".", bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
+		fileChooser.setFileFilter(filter);
+		if (parent != null && parent.isVisible()) {
+			int returnVal = fileChooser.showOpenDialog(parent);
+			if (returnVal == JFileChooser.APPROVE_OPTION) {
+				File newdirPath = fileChooser.getSelectedFile();
+
+				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
+
+				(((IView) parent.getView()).getController()).setModel(heds);
+				(((IView) parent.getView()).getController()).fit();
+				((IView) parent.getView()).getDrawingArea().recompose();
+				((IView) parent.getView()).getDrawingArea().display();
+
 			}
-		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
-		}
+		} else {
+			int returnVal = fileChooser.showOpenDialog(owner);
+			if (returnVal == JFileChooser.APPROVE_OPTION) {
+				File newdirPath = fileChooser.getSelectedFile();
 
-		if (objAux instanceof MeshJOGLFile) {
-			MeshJOGLFile file = (MeshJOGLFile) objAux;
+				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
 
-			HalfEdgeDataStructure dataStructure = file.getDataStructure();
-			
-			dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
-			
-			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
-				ModelList.getModelList().remove(dataStructure.getId());
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				intFrame.setCombinable(file.getCombinable());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-
-				String message = bundle.getString("fileOverrided");
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, bundle.getString("warning"), JOptionPane.INFORMATION_MESSAGE);
-
-			} else {
-				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				intFrame.setCombinable(file.getCombinable());
-				intFrame.setTitle(dataStructure.getId());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				//intFrame.getView().getController().fit();
+				this.parent = new InternalInterfacePlaneMesh();
+				this.owner.addInternalFrame(parent);
+				(((IView) parent.getView()).getController()).setModel(heds);
+				(((IView) parent.getView()).getController()).fit();
+				((IView) parent.getView()).getDrawingArea().recompose();
+				((IView) parent.getView()).getDrawingArea().display();
 			}
-
 		}
 	}
 

@@ -50,8 +50,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * A dialog to Grid Command.
@@ -79,7 +79,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 	private JLabel lblW, lblH, lblDX, lblDY, lblD, lblColor1, lblColor2;
 	private double gridw;
 	private double gridh;
-	private final ViewStateJOGL state;
+	private final ViewState state;
 	private NumberFormat numberFormat;
 
 	// -----------------------------------------------------------------------------
@@ -94,7 +94,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 	public GridSettingsDialog(JInternalFrame parent) {
 		this.intFrame = (InternalInterface) parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = ((IView) this.intFrame.getView()).getViewState();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", frame.getLocale());
 		this.setTitle("Grid");
 
@@ -118,13 +118,13 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 		Dimension dimTxtFields = new Dimension(45, 25);
 
-		txtfW = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getXGridMax() + "");
+		txtfW = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getXGridMax() + "");
 		this.setDimensionComponent(txtfW, dimTxtFields);
-		txtfH = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getYGridMax() + "");
+		txtfH = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getYGridMax() + "");
 		this.setDimensionComponent(txtfH, dimTxtFields);
-		txtfDX = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncX() + "");
+		txtfDX = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncX() + "");
 		this.setDimensionComponent(txtfDX, dimTxtFields);
-		txtfDY = new JTextField(((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().getGridIncY() + "");
+		txtfDY = new JTextField(((IView) this.intFrame.getView()).getDrawingArea().getGridIncY() + "");
 		this.setDimensionComponent(txtfDY, dimTxtFields);
 
 		txtfGridColor = new JTextField();
@@ -304,14 +304,14 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 
 	/** Apply the chooses. */
 	private void applySettings() {
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncX(Double.parseDouble(this.txtfDX.getText()));
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setGridIncY(Double.parseDouble(this.txtfDY.getText()));
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMax(Double.parseDouble(this.txtfW.getText()));
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMax(Double.parseDouble(this.txtfH.getText()));
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));
+		((IView) this.intFrame.getView()).getDrawingArea().setGridIncX(Double.parseDouble(this.txtfDX.getText()));
+		((IView) this.intFrame.getView()).getDrawingArea().setGridIncY(Double.parseDouble(this.txtfDY.getText()));
+		((IView) this.intFrame.getView()).getDrawingArea().setXGridMax(Double.parseDouble(this.txtfW.getText()));
+		((IView) this.intFrame.getView()).getDrawingArea().setXGridMin((-1.0) * (Double.parseDouble(this.txtfW.getText())));
+		((IView) this.intFrame.getView()).getDrawingArea().setYGridMax(Double.parseDouble(this.txtfH.getText()));
+		((IView) this.intFrame.getView()).getDrawingArea().setYGridMin((-1.0) * (Double.parseDouble(this.txtfH.getText())));
 		//	((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) this.intFrame.getView()).getDrawingArea().display();
 	}
 
 	/** Apply the colors. */
@@ -320,7 +320,7 @@ public class GridSettingsDialog extends JDialog implements ActionListener {
 		state.setGridColor(txtfGridColor.getBackground());
 		state.setBgcolor(txtfBackground.getBackground());
 		//((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
+		((IView) intF.getView()).getDrawingArea().display();
 	}
 
 	/**

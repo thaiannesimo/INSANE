@@ -37,7 +37,6 @@ import com.jogamp.opengl.util.gl2.GLUT;
  * 
  * @author Samuel Penna, Roque Pitangueira & Belem, Carlos
  * @since October 2007
- * @version 03/10/2007 (RLF)
  */
 public class VertexVisualizable implements Visualizable, Serializable {
 

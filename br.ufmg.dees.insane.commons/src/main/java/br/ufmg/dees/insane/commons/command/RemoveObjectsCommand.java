@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to remove objects.
@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class RemoveObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
+	private Controller		controller;
+	private DrawingArea		da;
 	private boolean hasFaces;
 
 	/**
@@ -50,8 +50,8 @@ public class RemoveObjectsCommand implements Command {
 	 */
 	public RemoveObjectsCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.hasFaces = hasFaces;	
 	}
 	/**
@@ -70,7 +70,7 @@ public class RemoveObjectsCommand implements Command {
 			da.setClickedCommand(new RemoveObjectsSelectedCommand(intFrame));
 		}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setRightClickedCommand(new CancelCommand(intFrame));
 		da.setCursor();
 		da.setShape(null);
 		da.setMovedCommand(new DoesNothingCommand());

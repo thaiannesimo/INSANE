@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the vertices coordinates.
@@ -38,25 +38,25 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class VertexCoordsCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public VertexCoordsCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public VertexCoordsCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().isCoordsOn()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(false);
+		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isCoordsOn()) {
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setCoordsOn(false);
 		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(true);
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setCoordsOn(true);
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -75,7 +75,7 @@ public class VertexCoordsCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -83,7 +83,7 @@ public class VertexCoordsCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

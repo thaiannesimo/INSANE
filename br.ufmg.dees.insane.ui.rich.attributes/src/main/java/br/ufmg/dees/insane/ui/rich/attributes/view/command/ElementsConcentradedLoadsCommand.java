@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
@@ -59,7 +59,7 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {		
-		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 		this.selected = controller.getSelectedEdgesList();
 	
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
@@ -69,8 +69,8 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 			new LoadingElementsConcentratedDialog(intFrame, selected);
 		} else {
 			controller.getSelectedEdgesList().addAll(edgesList);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
+			((IView) intFrame.getView()).getDrawingArea().display();
 			
 			new LoadingElementsConcentratedDialog(intFrame, edgesList);
 		}

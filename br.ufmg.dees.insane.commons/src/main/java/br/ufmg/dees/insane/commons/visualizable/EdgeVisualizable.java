@@ -38,7 +38,6 @@ import com.jogamp.opengl.util.gl2.GLUT;
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
- * @version 03/10/2007 (RLF)
  */
 public class EdgeVisualizable implements Visualizable, Serializable {
 	/**

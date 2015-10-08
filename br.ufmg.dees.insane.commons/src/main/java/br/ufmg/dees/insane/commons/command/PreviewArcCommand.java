@@ -30,8 +30,8 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class PreviewArcCommand implements Command {
     
     private InternalInterface       	intFrame;
-    private DrawingAreaJOGL				da;
+    private DrawingArea				da;
     private IPoint3d					center;
     private IPoint3d					aux;
     private IPoint3d					start;
@@ -59,7 +59,7 @@ public class PreviewArcCommand implements Command {
      */
     public PreviewArcCommand(InternalInterface parent) {
         this.intFrame = parent;
-        this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+        this.da = ((IView) intFrame.getView()).getDrawingArea();
     }
     
     /**

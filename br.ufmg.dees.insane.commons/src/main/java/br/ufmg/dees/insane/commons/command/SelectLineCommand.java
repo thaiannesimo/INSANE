@@ -33,7 +33,7 @@ import java.awt.Toolkit;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * This class is a implementation of the interface Command.
@@ -67,19 +67,19 @@ public class SelectLineCommand implements Command {
 			System.out.println(obe.toString());
 		}*/
 
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setSelectable(true);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setSelectable(true);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setSelectable(true);
+		((IView) parent.getView()).getDrawingArea().removeAllCommands();
+		((IView) parent.getView()).getViewState().getVertexVisualizable().setSelectable(true);
+		((IView) parent.getView()).getViewState().getEdgeVisualizable().setSelectable(true);
+		((IView) parent.getView()).getViewState().getFaceVisualizable().setSelectable(true);
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		
 		try {
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
+		((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectLineCommand(parent));
+		((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 		
 		
 		

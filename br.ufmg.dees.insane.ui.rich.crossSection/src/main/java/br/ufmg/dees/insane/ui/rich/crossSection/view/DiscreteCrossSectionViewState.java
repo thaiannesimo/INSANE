@@ -27,13 +27,13 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * @author deboracordeiro
  *
  */
-public class DiscreteCrossSectionViewState extends ViewStateJOGL implements Serializable {
+public class DiscreteCrossSectionViewState extends ViewState implements Serializable {
 
 	 private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
 	 private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();

@@ -55,16 +55,16 @@ import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -94,7 +94,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	private String path = null;
 	private String name = null;
 	private NumberFormat numberFormat;
-	private PostpViewStateJOGL viewState;
+	private PostpViewState viewState;
 	private int step = 1;
 	private int iniStep = 0;
 	private int finStep = 0;
@@ -108,7 +108,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	 */
 	public LoadXMLFileDialog(InsaneInterface parent) {
 		this.owner = parent;
-		viewState = new PostpViewStateJOGL();
+		viewState = new PostpViewState();
 		this.thisDialog = this;
 		setPath = new SetPathLoadingFilesCommand(owner);
 		this.init();
@@ -122,7 +122,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	 */
 	public LoadXMLFileDialog(InsaneInterface parent, String path, String modelName) {
 		this.owner = parent;
-		viewState = new PostpViewStateJOGL();
+		viewState = new PostpViewState();
 		this.thisDialog = this;
 		setPath = new SetPathLoadingFilesCommand(owner);
 		this.path = path;
@@ -490,7 +490,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	 * The method return the state.
 	 * @return Returns The state.
 	 */
-	public ViewStateJOGL getViewState() {
+	public ViewState getViewState() {
 		return viewState;
 	}
 
@@ -498,7 +498,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	 * The method set the field state from the parameter state.
 	 * @param state The state to set.
 	 */
-	public void setViewState(PostpViewStateJOGL state) {
+	public void setViewState(PostpViewState state) {
 		this.viewState = state;
 	}
 
@@ -540,7 +540,7 @@ public final class LoadXMLFileDialog extends JDialog {
 			int contFiles = 0;
 
 			File file = new File("");
-			GeneralInternalInterfacePostpJOGL intFrame;
+			GeneralInternalInterfacePostp intFrame;
 
 			if (!name.contains(".xml")) {
 				name += ".xml";
@@ -633,7 +633,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			LoadingSplashScreen.getInstance().finish();
 
-			intFrame = new GeneralInternalInterfacePostpJOGL();
+			intFrame = new GeneralInternalInterfacePostp();
 			intFrame.setCombinable(getCombinable());
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
@@ -644,8 +644,8 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			loadDialog.dispose();
 
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setStepGap((int) stepField.getValue());
+			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
@@ -707,7 +707,7 @@ public final class LoadXMLFileDialog extends JDialog {
 			int contFiles = 0;
 
 			File file = new File("");
-			GeneralInternalInterfacePostpJOGL intFrame;
+			GeneralInternalInterfacePostp intFrame;
 
 			if (!name.contains(".xml")) {
 				name += ".xml";
@@ -800,7 +800,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			LoadingSplashScreen.getInstance().finish();
 
-			intFrame = new GeneralInternalInterfacePostpJOGL();
+			intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getModelList().get(0).getModel());
@@ -812,8 +812,8 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			loadDialog.dispose();
 
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setStepGap((int) stepField.getValue());
+			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
@@ -890,7 +890,7 @@ public final class LoadXMLFileDialog extends JDialog {
 			int contFiles = 0;
 
 			File file = new File("");
-			GeneralInternalInterfacePostpJOGL intFrame;
+			GeneralInternalInterfacePostp intFrame;
 
 			if (!name.contains(".xml")) {
 				name += ".xml";
@@ -983,7 +983,7 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			LoadingSplashScreen.getInstance().finish();
 
-			intFrame = new GeneralInternalInterfacePostpJOGL();
+			intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getModelList().get(0).getModel());
@@ -995,8 +995,8 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			loadDialog.dispose();
 
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) intFrame.getView().getViewStateJOGL()).setStepGap((int) stepField.getValue());
+			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {

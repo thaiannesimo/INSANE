@@ -37,7 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
@@ -110,8 +110,8 @@ public class OpenAttributesCommand implements Command {
 				intFrame.setInitialInterface();
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+				((IView) intFrame.getView()).setViewState(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
 			
 //				for (int i = 0; i < file.getCombinable().getLoadCombinations().size(); i++) {
 //					ArrayList<String> list = new ArrayList<String>();
@@ -124,7 +124,7 @@ public class OpenAttributesCommand implements Command {
 				
 				
 				
-				(((IViewJOGL) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getControllerJOGL()).init();
+				(((IView) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getController()).init();
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
@@ -139,10 +139,10 @@ public class OpenAttributesCommand implements Command {
 				intFrame.setInitialInterface();
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+				((IView) intFrame.getView()).setViewState(file.getViewState());
+				((IView) intFrame.getView()).getController().setModel(dataStructure);
 								
-				(((IViewJOGL) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getControllerJOGL()).init();
+				(((IView) (/*(GeneralInternalInterfaceAttributes)*/ intFrame).getView()).getController()).init();
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();

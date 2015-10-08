@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
 
@@ -52,7 +52,7 @@ public class InformationCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		InternalInterfaceAttributes intFrame = parent;
-		ArrayList<Object> selection = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelection();
+		ArrayList<Object> selection = ((IView) intFrame.getView()).getController().getSelection();
 		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
 	}

@@ -29,7 +29,7 @@ import java.awt.Color;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 
 /**
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
  * @author Samuel Silva Penna
  * @since 03/06/2010
  */
-public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable {
+public class XYZPlotViewStateJOGL extends ViewState implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

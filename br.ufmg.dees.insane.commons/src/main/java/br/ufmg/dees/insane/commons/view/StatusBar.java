@@ -224,7 +224,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		InternalInterface intFrame = parent.getActiveInternalFrame();
 		if (intFrame != null) {
 			// Grid state
-			if (intFrame.getView().getViewStateJOGL().isGridOn()) {
+			if (intFrame.getView().getViewState().isGridOn()) {
 				grid.setSelected(true);
 				grid.setForeground(Color.BLUE);
 			} else {
@@ -233,7 +233,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			}
 
 			// Snap state
-			if (intFrame.getView().getViewStateJOGL().isSnapOn()) {
+			if (intFrame.getView().getViewState().isSnapOn()) {
 				snap.setSelected(true);
 				snap.setForeground(Color.BLUE);
 			} else {

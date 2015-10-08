@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.TessellatorCallBackFunction;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -50,8 +50,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class FacesStateComposer implements Composable {
 
 	public static final String FACES_STATE_COMPOSER = "FACES_STATE_COMPOSER";
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> faceOnMeshStateDraw2 = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
@@ -86,19 +86,19 @@ public class FacesStateComposer implements Composable {
 	 * @param view The view.
 	 * @param model The model.
 	 */
-	public FacesStateComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
-		this.view = (PostpJOGLView) view;
+	public FacesStateComposer(PostpView view, HalfEdgeDataStructure model) {
+		this.view = (PostpView) view;
 		this.modelFemMesh = model;
-		this.faceStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceStateVisualizable();
-		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
-		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.faceStateVisualizable = ((PostpViewState) view.getViewState()).getFaceStateVisualizable();
+		this.faceVisualizable = ((PostpViewState) view.getViewState()).getFaceVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 		this.faces = model.getFacesList();
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleFacesList().size() == 0) {
+		if (meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+			if (((PostpController) ((IView) view).getController()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
 				facesComposeSelection();
@@ -292,7 +292,7 @@ public class FacesStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (faceStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (faceStateVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			facesDraw(dr);
 		}
 	}
@@ -399,7 +399,7 @@ public class FacesStateComposer implements Composable {
 		double y = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IMatrix m = new IMatrix(4, 4);
-			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			m = this.view.getViewState().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());

@@ -30,11 +30,11 @@ import java.awt.Cursor;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * This command calls the controller to unselect all elements.
@@ -42,13 +42,13 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
  */
 public class SelectClearCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public SelectClearCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public SelectClearCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -61,23 +61,23 @@ public class SelectClearCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().deSelectAll();
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+		((IView) this.parent.getView()).getController().deSelectAll();
+		((IView) this.parent.getView()).getDrawingArea().display();
 
-		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getFaceVisualizable().setSelectable(false);
-		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getEdgeVisualizable().setSelectable(false);
-		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getVertexVisualizable().setSelectable(false);
-		((IViewJOGL) this.parent.getView()).getViewStateJOGL().getDegenerationVisualizable().setSelectable(false);
+		((IView) this.parent.getView()).getViewState().getFaceVisualizable().setSelectable(false);
+		((IView) this.parent.getView()).getViewState().getEdgeVisualizable().setSelectable(false);
+		((IView) this.parent.getView()).getViewState().getVertexVisualizable().setSelectable(false);
+		((IView) this.parent.getView()).getViewState().getDegenerationVisualizable().setSelectable(false);
 
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedEdgesList(new ArrayList<Edge>());
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedFacesList(new ArrayList<Face>());
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().setSelectedVerticesList(new ArrayList<Vertex>());
+		((IView) this.parent.getView()).getController().setSelectedEdgesList(new ArrayList<Edge>());
+		((IView) this.parent.getView()).getController().setSelectedFacesList(new ArrayList<Face>());
+		((IView) this.parent.getView()).getController().setSelectedVerticesList(new ArrayList<Vertex>());
 		
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IView) this.parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
-		GeneralInternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
-		GeneralInternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
-		GeneralInternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostp.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostp.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
 	}
 
 	/** {@inheritDoc} */
@@ -93,7 +93,7 @@ public class SelectClearCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -101,7 +101,7 @@ public class SelectClearCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

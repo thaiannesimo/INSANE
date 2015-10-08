@@ -49,10 +49,10 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Silva Penna, Roque Pitangueira
@@ -84,16 +84,16 @@ public class ScaleColorsSettingsDialog extends JDialog {
 	private JPanel jPanel1;
 	private JPanel jPanel2;
 	private NumberFormat numberFormat;
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private ViewStateJOGL viewState;
+	private GeneralInternalInterfacePostp intFrame;
+	private ViewState viewState;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent dialog.
 	 */
-	public ScaleColorsSettingsDialog(GeneralInternalInterfacePostpJOGL parent) {
+	public ScaleColorsSettingsDialog(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
-		viewState = this.intFrame.getView().getViewStateJOGL();
+		viewState = this.intFrame.getView().getViewState();
 		initComponents();
 	}
 
@@ -222,8 +222,8 @@ public class ScaleColorsSettingsDialog extends JDialog {
 		rangeWidthJSlider.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				float v = (float) ((rangeWidthJSlider.getValue()) * 10.0 / 100.0);
-				((PostpViewStateJOGL) viewState).setRangeWidth(v);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((PostpViewState) viewState).setRangeWidth(v);
+				((IView) intFrame.getView()).getDrawingArea().display();
 			}
 		});
 		pnl.add(rangeWidthJSlider);
@@ -342,8 +342,8 @@ public class ScaleColorsSettingsDialog extends JDialog {
 		
 		resetButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-					double max = ((PostpViewStateJOGL) viewState).getScaleColorsViewState().getScaleMax();
-					double min = ((PostpViewStateJOGL) viewState).getScaleColorsViewState().getScaleMin();
+					double max = ((PostpViewState) viewState).getScaleColorsViewState().getScaleMax();
+					double min = ((PostpViewState) viewState).getScaleColorsViewState().getScaleMin();
 					specifiedMax.setValue(max);
 					specifiedMin.setValue(min);
 			}
@@ -372,34 +372,34 @@ public class ScaleColorsSettingsDialog extends JDialog {
 	 * Sets up the dialog values.
 	 */
 	private void setUp() {
-		this.scalePositionComboBox.setSelectedItem(((PostpViewStateJOGL) viewState).getScaleColorsViewState().getScalePosition());
-		this.infoPositionComboBox.setSelectedItem(((PostpViewStateJOGL) viewState).getScaleColorsViewState().getInfoPosition());
-		this.scaleOnOffCheckBox.setSelected(((PostpViewStateJOGL) viewState).getScaleColorsViewState().isScaleContoursOnOff());
-		this.backGroundOnOffCheckBox.setSelected(((PostpViewStateJOGL) viewState).getScaleColorsViewState().isBackgroundOnOff());
-		this.boundOnOffCheckBox.setSelected(((PostpViewStateJOGL) viewState).getScaleColorsViewState().isBoundaryOnOff());
-		this.currentStepCheckBox.setSelected(((PostpViewStateJOGL) viewState).getScaleColorsViewState().isCurrentStep());
-		this.allStepsCheckBox.setSelected(((PostpViewStateJOGL) viewState).getScaleColorsViewState().isAllSteps());
-		this.rangeWidthJSlider.setValue(((int) ((((PostpViewStateJOGL) viewState).getRangeWidth() * 100) / 10.0)));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-		specifiedMax.setValue(((PostpViewStateJOGL) viewState).getScaleColorsViewState().getScaleMax());
-		specifiedMin.setValue(((PostpViewStateJOGL) viewState).getScaleColorsViewState().getScaleMin());
+		this.scalePositionComboBox.setSelectedItem(((PostpViewState) viewState).getScaleColorsViewState().getScalePosition());
+		this.infoPositionComboBox.setSelectedItem(((PostpViewState) viewState).getScaleColorsViewState().getInfoPosition());
+		this.scaleOnOffCheckBox.setSelected(((PostpViewState) viewState).getScaleColorsViewState().isScaleContoursOnOff());
+		this.backGroundOnOffCheckBox.setSelected(((PostpViewState) viewState).getScaleColorsViewState().isBackgroundOnOff());
+		this.boundOnOffCheckBox.setSelected(((PostpViewState) viewState).getScaleColorsViewState().isBoundaryOnOff());
+		this.currentStepCheckBox.setSelected(((PostpViewState) viewState).getScaleColorsViewState().isCurrentStep());
+		this.allStepsCheckBox.setSelected(((PostpViewState) viewState).getScaleColorsViewState().isAllSteps());
+		this.rangeWidthJSlider.setValue(((int) ((((PostpViewState) viewState).getRangeWidth() * 100) / 10.0)));
+		((IView) intFrame.getView()).getDrawingArea().display();
+		specifiedMax.setValue(((PostpViewState) viewState).getScaleColorsViewState().getScaleMax());
+		specifiedMin.setValue(((PostpViewState) viewState).getScaleColorsViewState().getScaleMin());
 	}
 
 	/**
 	 * Show the new configuratiuons.
 	 */
 	private void view() {
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setScalePosition((String) this.scalePositionComboBox.getSelectedItem());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setInfoPosition((String) this.infoPositionComboBox.getSelectedItem());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setCurrentStep(this.currentStepCheckBox.isSelected());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setAllSteps(this.allStepsCheckBox.isSelected());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setSpecifiedMax(specifiedMax.getValue());
-		((PostpViewStateJOGL) viewState).getScaleColorsViewState().setSpecifiedMin(specifiedMin.getValue());
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((PostpViewState) viewState).getScaleColorsViewState().setScalePosition((String) this.scalePositionComboBox.getSelectedItem());
+		((PostpViewState) viewState).getScaleColorsViewState().setInfoPosition((String) this.infoPositionComboBox.getSelectedItem());
+		((PostpViewState) viewState).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
+		((PostpViewState) viewState).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
+		((PostpViewState) viewState).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
+		((PostpViewState) viewState).getScaleColorsViewState().setCurrentStep(this.currentStepCheckBox.isSelected());
+		((PostpViewState) viewState).getScaleColorsViewState().setAllSteps(this.allStepsCheckBox.isSelected());
+		((PostpViewState) viewState).getScaleColorsViewState().setSpecifiedMax(specifiedMax.getValue());
+		((PostpViewState) viewState).getScaleColorsViewState().setSpecifiedMin(specifiedMin.getValue());
+		((IView) intFrame.getView()).getController().compose();
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 } // end of this class

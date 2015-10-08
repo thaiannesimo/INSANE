@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
@@ -58,7 +58,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {		
-		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 		
 		ArrayList<Vertex> selected = new ArrayList<Vertex>();
 		selected.addAll(controller.getSelectedVerticesList());
@@ -70,8 +70,8 @@ public class NodalLoadsCommand implements Command, Cloneable {
 			new LoadingNodesDialog(intFrame, selected);			
 		} else {
 			controller.getSelectedVerticesList().addAll(verticesList);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
+			((IView) intFrame.getView()).getDrawingArea().display();
 			
 			new LoadingNodesDialog(intFrame, verticesList);		
 		}

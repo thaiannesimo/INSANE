@@ -45,7 +45,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -106,7 +106,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	public CrossSectionPropertiesDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -116,7 +116,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
 	 */
 	private void initComponents() {
 
-		CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
+		CrossSectionGeometricModel model = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection();
 		HashMap<String, Double> map = model.calculateProperties();
 	
 		double a = map.get("AREA");

@@ -35,12 +35,12 @@ import com.jogamp.opengl.GLAutoDrawable;
 import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.XMarkDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -64,9 +64,9 @@ public class EdgesComposer implements Composable {
 
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 	private HalfEdgeDataStructure dataStructure;
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
-	private ControllerJOGL controller;
+	private DrawingArea da;
+	private IView view;
+	private Controller controller;
 	private EdgeVisualizable edgeVisualizable;
 	private ArrayList<LineDraw> edgesList;
 	private ArrayList<XMarkDraw> verticesList;
@@ -77,11 +77,11 @@ public class EdgesComposer implements Composable {
 	 * @param view the view
 	 * @param dataStructure the data structure
 	 */
-	public EdgesComposer(IViewJOGL view, HalfEdgeDataStructure dataStructure) {
+	public EdgesComposer(IView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.edgeVisualizable = ((ViewStateJOGL) view.getViewStateJOGL()).getEdgeVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
-		this.controller = (ControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL();
+		this.edgeVisualizable = ((ViewState) view.getViewState()).getEdgeVisualizable();
+		this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
+		this.controller = (Controller) ((IView) this.view).getController();
 		this.dataStructure = dataStructure;
 	}
 
@@ -94,8 +94,8 @@ public class EdgesComposer implements Composable {
 
 		double size = 0;
 		if (((EdgeVisualizable) this.getVisualizable()).isMarkOn()) {
-			double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
-			double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
+			double w = ((IView) this.view).getViewState().getWidth();
+			double h = ((IView) this.view).getViewState().getHeight();
 			double d;
 			if (w > h) {
 				d = w;
@@ -249,7 +249,7 @@ public class EdgesComposer implements Composable {
 
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
+				lD.setColor(view.getViewState().getSelectionVisualizable().getEdgeSelectedColor());
 				lD.setWidth(edgeVisualizable.getWidth());
 			} else {
 				lD.setColor(edgeVisualizable.getColor());
@@ -389,12 +389,12 @@ public class EdgesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
+		return this.view.getViewState().getEdgeVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(isOn);
+		this.view.getViewState().getEdgeVisualizable().setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */

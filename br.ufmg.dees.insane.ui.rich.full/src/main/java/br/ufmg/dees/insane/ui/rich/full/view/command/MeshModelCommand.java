@@ -32,8 +32,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseCombinableDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineMeshTypeDialog;
 
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision from the Geometric Model
@@ -66,7 +67,7 @@ public class MeshModelCommand implements Command {
 			this.makeMeshModel();
 		} else if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
 			this.makeMeshModel();
-		} else if (intFrame instanceof InternalInterfaceMeshJOGL) {
+		} else if (intFrame instanceof InternalInterfaceMesh) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 		} else if (intFrame instanceof PlaneInternalInterfaceGeo) {
 			this.makeMeshModel();
@@ -77,9 +78,13 @@ public class MeshModelCommand implements Command {
 	 * Makes a mesh model.
 	 */
 	private void makeMeshModel() {
+		
 		// Opening a dialog to choose the combinable.
 		ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame, false);
 		combDialog.setVisible(true);
+		
+//		DefineMeshTypeDialog dlg = new DefineMeshTypeDialog(this.intFrame, true);
+//		dlg.setVisible(true);
 
 	}
 

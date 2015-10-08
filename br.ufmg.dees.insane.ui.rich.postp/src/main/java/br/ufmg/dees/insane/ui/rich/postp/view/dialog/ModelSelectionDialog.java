@@ -48,10 +48,10 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -156,14 +156,14 @@ public class ModelSelectionDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
 					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
-					GeneralInternalInterfacePostpJOGL newIntFrame = new GeneralInternalInterfacePostpJOGL();
+					GeneralInternalInterfacePostp newIntFrame = new GeneralInternalInterfacePostp();
 					newIntFrame.validate();
 					newIntFrame.setPostpModel(postpModel);
 					newIntFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
 					newIntFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();
-					((IViewJOGL) newIntFrame.getView()).getControllerJOGL().fit();
+					((IView) newIntFrame.getView()).getController().fit();
 				} else {
 					String message = bundle.getString("dlgError4");
 					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
@@ -178,7 +178,7 @@ public class ModelSelectionDialog extends JDialog {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
 					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						if (!((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
+						if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}
@@ -201,9 +201,9 @@ public class ModelSelectionDialog extends JDialog {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
 					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						System.out.println(((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
+						System.out.println(((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
 						System.out.println(((String) panelList.getSelectedValues()[0]));
-						if (!((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
+						if (!((GeneralInternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}

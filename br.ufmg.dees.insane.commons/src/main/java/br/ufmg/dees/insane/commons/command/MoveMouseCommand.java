@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -56,50 +56,50 @@ public class MoveMouseCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().setInAction(true);
+		((IView) this.intFrame.getView()).getViewState().setInAction(true);
 		IPoint3d p = new IPoint3d();
 		double th = p.getX();
 		double tv = p.getY();
 
 		if (first) {
 
-			IPoint3d pIni = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getPCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getPCY())));
+			IPoint3d pIni = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getPCX(), ((IView) intFrame.getView()).getDrawingArea().getPCY())));
 
 			iniX = pIni.getX();
 			iniY = pIni.getY();
 
-			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
 
 			iniX = p.getX();
 			iniY = p.getY();
 			
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslating(true);
+			((IView) intFrame.getView()).getViewState().setTranslating(true);
 			first = false;
 		} else {
-			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			double movX = -iniX + th + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationX();
-			double movY = -iniY + tv + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationY();
+			double movX = -iniX + th + ((IView) intFrame.getView()).getViewState().getTranslationX();
+			double movY = -iniY + tv + ((IView) intFrame.getView()).getViewState().getTranslationY();
 			// Using limits and reseting zoom
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(movX);
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(movY);
+			((IView) intFrame.getView()).getViewState().setTranslationX(movX);
+			((IView) intFrame.getView()).getViewState().setTranslationY(movY);
 
-			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
+			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
 			iniX = p.getX();
 			iniY = p.getY();
 
-			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslating(false);
+			((IView) intFrame.getView()).getViewState().setTranslating(false);
 		}
 		
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 	/**

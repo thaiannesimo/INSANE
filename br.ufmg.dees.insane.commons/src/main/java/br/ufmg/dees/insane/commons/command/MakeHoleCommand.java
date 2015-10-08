@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.CreateHol
 public class MakeHoleCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 
 	// *****************************************************************************
 
@@ -62,7 +62,7 @@ public class MakeHoleCommand implements Command {
 	 */
 	public MakeHoleCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = intFrame.getView().getControllerJOGL();
+		this.controller = intFrame.getView().getController();
 	}
 
 	// ***************************************************************************
@@ -90,8 +90,8 @@ public class MakeHoleCommand implements Command {
 			opKFMH.makeHole(faceOriginal, faceHole);
 
 			controller.setModel(dataStructure);
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 
 			controller.deSelectAll();
 			heList.clear();

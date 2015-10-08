@@ -31,10 +31,10 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -51,8 +51,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 public class DrawRegionSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
+	private Controller				controller;
+	private DrawingArea				da;
 	private HalfEdgeDataStructure		dataStructure;
 	private ResourceBundle				bundle;
 	private LinkedList<Vertex>			verticesList;
@@ -66,9 +66,9 @@ public class DrawRegionSelectedCommand implements Command {
 	 */
 	public DrawRegionSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 	}
 

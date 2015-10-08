@@ -41,9 +41,9 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Silva Penna
@@ -53,8 +53,8 @@ public class DisplayDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private ResourceBundle bundle;
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp intFrame;
+	private PostpViewState state;
 	private JButton viewButton;
 	private JButton okButton;
 	private JCheckBox meshOnOffCheckBox;
@@ -92,9 +92,9 @@ public class DisplayDialog extends JDialog {
 	 * The Constructor method for this class.
 	 * @param parent the parent.
 	 */
-	public DisplayDialog(GeneralInternalInterfacePostpJOGL parent) {
+	public DisplayDialog(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -392,8 +392,8 @@ public class DisplayDialog extends JDialog {
 //		}
 
 		// Setar os atributos nodais
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) this.intFrame.getView()).getDrawingArea().recompose();
+		((IView) this.intFrame.getView()).getDrawingArea().display();
 		this.intFrame.setInternalFrame();
 	}
 

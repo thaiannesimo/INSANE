@@ -30,10 +30,10 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to back to the previous step.
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
  */
 public class StepBackwardCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList<String> steps;
@@ -52,7 +52,7 @@ public class StepBackwardCommand implements Command {
 	 * @param parent The parent interface.
 	 */
 	public StepBackwardCommand(JInternalFrame parent) {
-		this.parent = (GeneralInternalInterfacePostpJOGL) parent;
+		this.parent = (GeneralInternalInterfacePostp) parent;
 	}
 
 	/**
@@ -65,20 +65,20 @@ public class StepBackwardCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {
-		int index = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
-		int cont = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
+		int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
+		int cont = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
 		if (index == 0) {
 			cont = this.parent.getPostpModel().getModelList().size() - 1;
-			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+			GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 		} else {
 			cont -= 1;
-			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+			GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 		}
-		GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText("" + cont);
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+		GeneralInternalInterfacePostp.getCurrentStepField().setText("" + cont);
+		((IView) this.parent.getView()).getController().compose();
+		((IView) this.parent.getView()).getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */
@@ -97,7 +97,7 @@ public class StepBackwardCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -105,7 +105,7 @@ public class StepBackwardCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

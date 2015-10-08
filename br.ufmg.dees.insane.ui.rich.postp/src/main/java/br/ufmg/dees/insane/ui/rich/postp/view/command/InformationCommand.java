@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.InformationDialog;
 
 /**
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.InformationDialog;
  */
 public class InformationCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -49,14 +49,14 @@ public class InformationCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public InformationCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public InformationCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		GeneralInternalInterfacePostpJOGL intFrame = parent;
-		ArrayList<Object> selection = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelection();
+		GeneralInternalInterfacePostp intFrame = parent;
+		ArrayList<Object> selection = ((IView) intFrame.getView()).getController().getSelection();
 		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
 	}
@@ -122,7 +122,7 @@ public class InformationCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -130,7 +130,7 @@ public class InformationCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

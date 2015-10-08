@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
@@ -66,18 +66,18 @@ import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
 import br.ufmg.dees.insane.commons.command.SelectClearCommand;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationZCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.SettingsCommand;
@@ -89,14 +89,14 @@ import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
@@ -104,7 +104,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsMeshCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveMeshCommand;
 
 
 /** 
@@ -113,13 +113,13 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileMeshCommand;
  * @since  March 2010
  */
 
-public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMeshJOGL implements InternalFrameListener {
+public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMesh implements InternalFrameListener {
 
 	private static final long	serialVersionUID		= 1L;
 
 	private Locale				currentLocale;
 	
-	private IViewJOGL	 			view					= new MeshJOGLView(this);
+	private IView	 			view					= new MeshJOGLView(this);
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
@@ -127,7 +127,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 
 	// File Commands
 	private Command				cmdOpenMesh				= new OpenMeshCommand(this);
-	private Command				cmdSaveFile				= new SaveFileMeshCommand(this);
+	private Command				cmdSaveFile				= new SaveMeshCommand(this);
 	private Command				cmdSaveFileAs			= new SaveFileAsMeshCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
 	private Command				cmdExit;				//= new ExitCommand(this);
@@ -139,33 +139,33 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private Command				cmdModelsAndViews;		//= new MeshModelListCommand(this);
 
 	// View Commands
-	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
+	private Command				cmdPan					= new SetMoveMouseCommand(this);
 	private Command				cmdZoom					= new ZoomCommand(this);
-	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
-	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
+	private Command				cmdZoomIn				= new ZoomInCommand(this);
+	private Command				cmdZoomOut				= new ZoomOutCommand(this);
 	private Command				cmdZoomWheel			= new ZoomWheelCommand(this);
-	private Command				cmdZoomFit				= new ZoomExtentsCommandJOGL(this);
+	private Command				cmdZoomFit				= new ZoomExtentsCommand(this);
 	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
-	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
+	private Command				cmdRedraw				= new RedrawCommand(this);
 	private Command				setScaleMouseCmd;		//= new SetScaleMouseCommand(this);
-	private Command				setRotationMouseCmd		= new SetRotationMouseCommandJOGL(this);
+	private Command				setRotationMouseCmd		= new SetRotationMouseCommand(this);
 	private Command				setSpinMouseCmd;		//= new SetSpinMouseCommand(this);
 
-	private Command				cmdSetPlanXY			= new SetPlanXYCommandJOGL(this);
-	private Command				cmdSetPlanXZ			= new SetPlanXZCommandJOGL(this);
-	private Command				cmdSetPlanYZ			= new SetPlanYZCommandJOGL(this);
-	private Command				cmdRotationX			= new SetRotationXCommandJOGL(this);
-	private Command				cmdRotationY			= new SetRotationYCommandJOGL(this);
-	private Command				cmdRotationZ			= new SetRotationZCommandJOGL(this);
-	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommandJOGL(this);
-	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommandJOGL(this);
+	private Command				cmdSetPlanXY			= new SetPlanXYCommand(this);
+	private Command				cmdSetPlanXZ			= new SetPlanXZCommand(this);
+	private Command				cmdSetPlanYZ			= new SetPlanYZCommand(this);
+	private Command				cmdRotationX			= new SetRotationXCommand(this);
+	private Command				cmdRotationY			= new SetRotationYCommand(this);
+	private Command				cmdRotationZ			= new SetRotationZCommand(this);
+	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommand(this);
+	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommand(this);
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
 
 	// Select Commands
-	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
+	private Command				cmdSelectObj			= new SelectMouseCommand(this);
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
 	private Command				cmdSelectByName			= new SelectByNameCommand(this, false);
@@ -428,40 +428,40 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		// Makes the panelDraw
 		this.getDrawArea().setLayout(new BorderLayout());
 		this.getDrawArea().removeAll();
-		this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingArea(), BorderLayout.CENTER);
 		this.getDrawArea().repaint();
 		this.getDrawArea().updateUI();
 
 		// Updates the DrawingArea
-		DrawingAreaJOGL da = ((MeshJOGLView) this.view).getDrawingAreaJOGL();
+		DrawingArea da = ((MeshJOGLView) this.view).getDrawingArea();
 
-		da.setBackground(((IViewJOGL) this.view).getViewStateJOGL().getBgcolor());
-		da.setGridColor(((IViewJOGL) this.view).getViewStateJOGL().getGridColor());
+		da.setBackground(((IView) this.view).getViewState().getBgcolor());
+		da.setGridColor(((IView) this.view).getViewState().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		//da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 		da.setCursor();
 		da.setClickedCommand(null);
 				
-		((MeshJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((MeshJOGLController) ((IView) this.view).getController()).init();
 		//Setting the initial limits to use at the zoom commands...
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 9.0);
+		((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 9.0);
 	
 		double[] initialLimits = new double[6];
 		
-		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		initialLimits[0] =  (((IView) this.view).getViewState().getLimits())[0];
+		initialLimits[1] =  (((IView) this.view).getViewState().getLimits())[1];
+		initialLimits[2] =  (((IView) this.view).getViewState().getLimits())[2];
+		initialLimits[3] =  (((IView) this.view).getViewState().getLimits())[3];
+		initialLimits[4] =  (((IView) this.view).getViewState().getLimits())[4];
+		initialLimits[5] =  (((IView) this.view).getViewState().getLimits())[5];
 		
-		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+		((IView) this.view).getViewState().setFirstLimits(initialLimits);		
 				
-		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		((IView) this.view).getViewState().getPreviousLimits().add(initialLimits); 
 		
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
+		((IView) this.view).getDrawingArea().setView((IView) view);
+		((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
 	}
 
 // ****************************************************************************
@@ -489,9 +489,9 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 * @param dataStructure the half-edge data structure
 	 */
 	public void setMeshModel(HalfEdgeDataStructure dataStructure) {
-		((IViewJOGL) this.view).getControllerJOGL().setModel(dataStructure);
-		((IViewJOGL) this.view).getControllerJOGL().init();
-		((IViewJOGL) this.view).getControllerJOGL().compose();
+		((IView) this.view).getController().setModel(dataStructure);
+		((IView) this.view).getController().init();
+		((IView) this.view).getController().compose();
 	}
 
 // ****************************************************************************
@@ -500,9 +500,9 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 * sets Defaults.
 	 */
 	public void setDefault() {
-		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);		
-		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);		
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
+		((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
 	}
 
 	// ****************************************************************************
@@ -512,7 +512,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 */
 	public HalfEdgeDataStructure getModel() {
 		HalfEdgeDataStructure dataStructure;
-		dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL()).getModel();
+		dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getController()).getModel();
 		return dataStructure;
 	}
 
@@ -523,16 +523,16 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	 * @return The current controller.
 	 */
 	public MeshJOGLController getController() {
-		return (MeshJOGLController) ((MeshJOGLView) this.getView()).getControllerJOGL();
+		return (MeshJOGLController) ((MeshJOGLView) this.getView()).getController();
 	}
 
 // ****************************************************************************
 	
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
-		this.getView().getDrawingAreaJOGL().recompose();
+		this.getView().getDrawingArea().recompose();
 		//this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + 	((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
 	}
 
@@ -570,7 +570,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		itemDivideFramed.setEnabled(true);
 		itemBreak.setEnabled(true);
 
-		((IViewJOGL) this.view).getDrawingAreaJOGL().removeAllCommands();
+		((IView) this.view).getDrawingArea().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -1809,37 +1809,37 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private void updateShowButtons() {
 		
 		Color c = new Color(238, 238, 238);
-		if (this.getView().getViewStateJOGL().getNodalLoadVisualizable().isOn()) {
+		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodalLoadsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getElementLoadVisualizable().isOn()) {
+		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementLoadsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
+		if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodesLabelButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodesLabelButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getVertexVisualizable().isCoordsOn()) {
+		if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodesCoordsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodesCoordsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+		if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementsLabelsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewStateJOGL().getFaceVisualizable().isSectionIdOn()) {
+		if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementsSectionButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementsSectionButton().setBackground(c);
@@ -1852,14 +1852,14 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	/**
 	 * @return the view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 

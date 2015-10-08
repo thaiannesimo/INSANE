@@ -43,7 +43,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.TCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLViewState;
@@ -102,7 +102,7 @@ public class DrawTBeamDialog extends JDialog {
 	public DrawTBeamDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (GeoJOGLViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (GeoJOGLViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -207,7 +207,7 @@ public class DrawTBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-				((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearComposers();
+				((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).clearComposers();
 								
 				TCrossSectionGeometricModel cS = new TCrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 				
@@ -217,12 +217,12 @@ public class DrawTBeamDialog extends JDialog {
 					}					
 				}				
 				
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setModel(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setDataStructure(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setDataStructure(cS.getDataStructure());
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setDataStructure(cS.getDataStructure());			
-			((GeoJOGLPrepController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).setModel(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getEdgesComposer().setDataStructure(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getFacesComposer().setDataStructure(cS.getDataStructure());
+			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).getVertexComposer().setDataStructure(cS.getDataStructure());			
+			((GeoJOGLPrepController) ((IView) intFrame.getView()).getController()).fit();
+			 ((IView) intFrame.getView()).getDrawingArea().recompose();
 						
 			close();
 			

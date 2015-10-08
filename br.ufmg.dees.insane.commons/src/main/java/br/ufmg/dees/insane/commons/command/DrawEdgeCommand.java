@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add edges.
@@ -59,18 +59,18 @@ public class DrawEdgeCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
 			new DrawEdgeKeyboardCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawEdgeMouseCommand(intFrame));
+			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawEdgeMouseCommand(intFrame));
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		((IView) intFrame.getView()).getDrawingArea().setCursor();
+		((IView) intFrame.getView()).getDrawingArea().setShape(null);
+		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
 	}
 
 // ****************************************************************************

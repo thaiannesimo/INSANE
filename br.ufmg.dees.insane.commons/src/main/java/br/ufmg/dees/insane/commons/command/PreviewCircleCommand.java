@@ -30,8 +30,8 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class PreviewCircleCommand implements Command {
     
     private InternalInterface       	intFrame;
-    private DrawingAreaJOGL				da;
+    private DrawingArea				da;
     private IPoint3d					center;
     private IPoint3d					point;
     private IPoint3d[] 					auxiliarPoints;
@@ -56,7 +56,7 @@ public class PreviewCircleCommand implements Command {
      */
     public PreviewCircleCommand(InternalInterface parent) {
         this.intFrame = parent;
-        this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+        this.da = ((IView) intFrame.getView()).getDrawingArea();
     }
 	
 	/**
@@ -66,12 +66,12 @@ public class PreviewCircleCommand implements Command {
         try {
         	point = new IPoint3d(da.getWorldPoint().getX(), da.getWorldPoint().getY(), da.getWorldPoint().getZ());
         	//if Z is locked, get its value;
-			if (((IViewJOGL) intFrame.getView()).getViewStateJOGL().isZLocked()) {
-					point.setZ((((IViewJOGL) intFrame.getView()).getViewStateJOGL().getZ()));
+			if (((IView) intFrame.getView()).getViewState().isZLocked()) {
+					point.setZ((((IView) intFrame.getView()).getViewState().getZ()));
 			}
 			
-			if (((IViewJOGL) intFrame.getView()).getViewStateJOGL().isZLocked()) {
-				center.setZ((((IViewJOGL) intFrame.getView()).getViewStateJOGL().getZ()));
+			if (((IView) intFrame.getView()).getViewState().isZLocked()) {
+				center.setZ((((IView) intFrame.getView()).getViewState().getZ()));
 			}
            		
     		int count = 0;

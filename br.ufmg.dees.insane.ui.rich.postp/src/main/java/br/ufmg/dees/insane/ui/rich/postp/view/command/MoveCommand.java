@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TranslationDialog;
 
 /**
@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TranslationDialog;
  */
 public class MoveCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 
 	/**
 	 * Creates new ExitCommand.
 	 * @param parent The JFrame parent.
 	 */
-	public MoveCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public MoveCommand(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 

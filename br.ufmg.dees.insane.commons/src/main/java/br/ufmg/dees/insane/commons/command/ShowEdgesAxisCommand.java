@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 	/**
 	 * Command to show or hide the edges label.
@@ -54,12 +54,12 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 		/** {@inheritDoc} */
 		public void execute() {
-			if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().isAxisOn()) {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setAxisOn(false);
+			if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isAxisOn()) {
+				(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(false);
 			} else {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setAxisOn(true);
+				(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(true);
 			}
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+			((IView) parent.getView()).getDrawingArea().recompose();	
 		}
 
 		/** {@inheritDoc} */

@@ -36,7 +36,7 @@ import com.jogamp.opengl.GL;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 2008
  *
  */
-public class DiscreteCrossSectionController extends ControllerJOGL {
+public class DiscreteCrossSectionController extends Controller {
 
 	private DiscreteCrossSectionView view;
 
@@ -169,8 +169,8 @@ public class DiscreteCrossSectionController extends ControllerJOGL {
 		double oY = 1.05 * maxX - limY / 2;
 		double oZ = 0.0;
 
-		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		this.view.getViewState().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewState().setLimitsHasChanged(true);
 
 	}
 

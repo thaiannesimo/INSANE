@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -78,19 +78,19 @@ public class ClearSelectionCommand implements Command {
 			ArrayList<Edge> newEmptylistE = new ArrayList <Edge>();
 			ArrayList<Face> newEmptylistF = new ArrayList <Face>();
 			
-			((CrossSectionController) ((IViewJOGL) parent1.getView()).getControllerJOGL()).setSelectedVerticesList(newEmptylistV);
-			((CrossSectionController) ((IViewJOGL) parent1.getView()).getControllerJOGL()).setSelectedEdgesList(newEmptylistE);
-			((CrossSectionController) ((IViewJOGL) parent1.getView()).getControllerJOGL()).setSelectedFacesList(newEmptylistF);
+			((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedVerticesList(newEmptylistV);
+			((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedEdgesList(newEmptylistE);
+			((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedFacesList(newEmptylistF);
 			
-			((IViewJOGL) parent1.getView()).getDrawingAreaJOGL().setClickedCommand(null);
-			((IViewJOGL) parent1.getView()).getDrawingAreaJOGL().recompose();
+			((IView) parent1.getView()).getDrawingArea().setClickedCommand(null);
+			((IView) parent1.getView()).getDrawingArea().recompose();
 			
 		} else {
 			ArrayList<Face> newEmptylist = new ArrayList<Face>();
-			((DiscreteCrossSectionController) ((IViewJOGL) parent2.getView()).getControllerJOGL()).setSelectedFacesList(newEmptylist);
+			((DiscreteCrossSectionController) ((IView) parent2.getView()).getController()).setSelectedFacesList(newEmptylist);
 
-			((IViewJOGL) parent2.getView()).getDrawingAreaJOGL().setClickedCommand(null);
-			((IViewJOGL) parent2.getView()).getDrawingAreaJOGL().recompose();
+			((IView) parent2.getView()).getDrawingArea().setClickedCommand(null);
+			((IView) parent2.getView()).getDrawingArea().recompose();
 			
 		}
 			

@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the global axis of the current model.
@@ -41,28 +41,28 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class BackgroundCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public BackgroundCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public BackgroundCommand(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
 	/** {@inheritDoc} */
 
 	public void execute() {
-		PostpViewStateJOGL state = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL());
+		PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
 		if (!state.isBackgroundDefault()) {
 			state.setBackgroundDefault(true);
-			GeneralInternalInterfacePostpJOGL.getItemBackgroundDefault().setSelected(true);
-			GeneralInternalInterfacePostpJOGL.getItemBackground().setSelected(false);
+			GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(true);
+			GeneralInternalInterfacePostp.getItemBackground().setSelected(false);
 
 			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
-					PostpViewStateJOGL currentState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL());
+				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+					PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
 
 					currentState.getEdgeVisualizable().setColor(Color.WHITE);
 					currentState.getEdgeVisualizable().setLabelColor(Color.WHITE);
@@ -72,19 +72,19 @@ public class BackgroundCommand implements Command {
 
 					currentState.setBgcolor(Color.BLACK);
 				}
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState().setLimitsHasChanged(true);
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().display();
 			}
 
 		} else {
 			state.setBackgroundDefault(false);
-			GeneralInternalInterfacePostpJOGL.getItemBackgroundDefault().setSelected(false);
-			GeneralInternalInterfacePostpJOGL.getItemBackground().setSelected(true);
+			GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(false);
+			GeneralInternalInterfacePostp.getItemBackground().setSelected(true);
 
 			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
-					PostpViewStateJOGL currentState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL());
+				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+					PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
 
 					currentState.getEdgeVisualizable().setColor(Color.BLACK);
 					currentState.getEdgeVisualizable().setLabelColor(Color.BLACK);
@@ -94,9 +94,9 @@ public class BackgroundCommand implements Command {
 
 					currentState.setBgcolor(Color.WHITE);
 				}
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState().setLimitsHasChanged(true);
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
+				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().display();
 			}
 		}
 	}
@@ -118,7 +118,7 @@ public class BackgroundCommand implements Command {
 	 * 
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
@@ -127,7 +127,7 @@ public class BackgroundCommand implements Command {
 	 * 
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

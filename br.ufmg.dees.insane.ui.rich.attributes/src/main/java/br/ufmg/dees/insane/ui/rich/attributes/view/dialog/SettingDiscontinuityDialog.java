@@ -58,7 +58,7 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
@@ -436,8 +436,8 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
 				listPanel.repaint();
 				listPanel.setSelectedIndex(0);
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 				
 				if (discontinuityList.size() == 0) {
 					updateDiscontinuityPropertiesPanel(listPanel.getSelectedValue());
@@ -537,8 +537,8 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
 					cmbDiscontType.setEnabled(true);
 					listPanel.setEnabled(true);
 					
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();					
+					((IView) intFrame.getView()).getDrawingArea().recompose();
+					((IView) intFrame.getView()).getDrawingArea().display();					
 				} else {
 					JOptionPane.showMessageDialog(propertiesPanel, "The first point may not be equal to the last.");
 				}

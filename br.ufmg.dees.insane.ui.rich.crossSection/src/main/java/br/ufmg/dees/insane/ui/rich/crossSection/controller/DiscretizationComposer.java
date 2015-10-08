@@ -36,8 +36,8 @@ import com.jogamp.opengl.util.gl2.GLUT;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -59,8 +59,8 @@ public class DiscretizationComposer implements Composable {
 	private ArrayList<LineDraw> lineList;
 	private DiscretizationVisualizable discretizationVisualizable;
 	private DiscreteCrossSectionModel discreteCrossSection;
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
+	private DrawingArea da;
+	private IView view;
 	private GLUT glut = new GLUT();
 
 	/**
@@ -68,11 +68,11 @@ public class DiscretizationComposer implements Composable {
 	 * @param view the view
 	 * @param discreteCrossSection the discrete cross section model
 	 */
-	public DiscretizationComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
-		this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getDiscretizationVisualizable();
+	public DiscretizationComposer(IView view, DiscreteCrossSectionModel discreteCrossSection) {
+		this.discretizationVisualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getDiscretizationVisualizable();
 		this.discreteCrossSection = discreteCrossSection;
 		this.view = view;
-		this.da = view.getDrawingAreaJOGL();
+		this.da = view.getDrawingArea();
 	}
 
 	/** {@inheritDoc} */
@@ -124,8 +124,8 @@ public class DiscretizationComposer implements Composable {
 		for (int l = 0; l < faceList.size(); l++) {
 			FaceDraw fD = faceList.get(l);
 			Face face = (Face) fD.getRepresents();
-			if (((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(face)) {
-				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+			if (((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList().contains(face)) {
+				fD.setColor(view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
 				fD.draw(gl);
 			} else {
 				if (face.getValue("materialLabel") != null) {
@@ -199,7 +199,7 @@ public class DiscretizationComposer implements Composable {
 			for (int i = 0; i < faceList.size(); i++) {
 				FaceDraw draw = faceList.get(i);
 				if (draw.contains(p)) {
-					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
+					((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList().add((Face) draw.getRepresents());
 				}
 			}
 			da.display();
@@ -214,7 +214,7 @@ public class DiscretizationComposer implements Composable {
 			for (int i = 0; i < faceList.size(); i++) {
 				FaceDraw draw = faceList.get(i);
 				if (draw.contains(p)) {
-					((DiscreteCrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().add((Face) draw.getRepresents());
+					((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList().add((Face) draw.getRepresents());
 				}
 			}
 			da.display();

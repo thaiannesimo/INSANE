@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * This class is a implementation of the interface Command.
@@ -41,7 +41,7 @@ public class ScaleContourCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ScaleContourCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ScaleContourCommand(GeneralInternalInterfacePostp parent) {
 //		this.parent = parent;
 	}
 

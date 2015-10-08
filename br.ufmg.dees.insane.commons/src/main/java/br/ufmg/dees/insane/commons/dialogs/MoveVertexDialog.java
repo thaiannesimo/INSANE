@@ -44,10 +44,10 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -87,8 +87,8 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	private JPanel panel;
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 
@@ -104,8 +104,8 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 	public MoveVertexDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
 		this.dataStructure = controller.getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		vList = controller.getSelectedVerticesList();

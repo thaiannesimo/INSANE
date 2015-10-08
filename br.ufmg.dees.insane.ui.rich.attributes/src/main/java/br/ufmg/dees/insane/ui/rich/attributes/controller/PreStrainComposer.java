@@ -36,7 +36,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.PreStrainDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.PreStrainVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class PreStrainComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<PreStrainDraw> preStrainDraw = new ArrayList<PreStrainDraw>();
 	public static final String PRE_STRAIN_COMPOSER = "PRE_STRAIN_COMPOSER";
 	private LinkedList<Edge> edges;
@@ -72,14 +72,14 @@ public class PreStrainComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public PreStrainComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public PreStrainComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
-			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.meshViewState = ((AttributesViewState) view.getViewState());
 			this.preStrainVisualizable = meshViewState.getPreStrainVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.preStrainVisualizable = attributesViewState.getPreStrainVisualizable();
 			this.combinable = ((AttributesView) view).getParent().getCombinable();
 		}
@@ -421,7 +421,7 @@ public class PreStrainComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			PreStrainDraw draw;
 			ListIterator<PreStrainDraw> sts = preStrainDraw.listIterator();

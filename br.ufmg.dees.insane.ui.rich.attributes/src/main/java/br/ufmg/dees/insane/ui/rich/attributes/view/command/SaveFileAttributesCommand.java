@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -76,7 +76,7 @@ public class SaveFileAttributesCommand implements Command {
 	 */
 	public void execute() {
 		if (this.parent instanceof GeneralInternalInterfaceAttributes) {
-			if (((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getModel() != null) {
+			if (((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getController().getModel() != null) {
 				if (((GeneralInternalInterfaceAttributes) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
@@ -121,7 +121,7 @@ public class SaveFileAttributesCommand implements Command {
 					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
-				((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getDrawingAreaJOGL().display();
+				((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getDrawingArea().display();
 			}
 		}
 	}
@@ -135,8 +135,8 @@ public class SaveFileAttributesCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getModel();
-				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
+				HalfEdgeDataStructure dataStructure = ((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getController().getModel();
+				AttributesViewState viewState = (AttributesViewState) ((IView) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewState();
 				Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
 
 				AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);

@@ -54,9 +54,9 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
@@ -74,7 +74,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 	private InternalInterface intFrame;
 	private ResourceBundle bundle;
-	private ViewStateJOGL state;
+	private ViewState state;
 
 	private int width, height;
 	private JTabbedPane tabbedPane;
@@ -111,7 +111,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 
 		this.vertexVisualizable = state.getVertexVisualizable();
@@ -231,7 +231,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					fontSize.setEnabled(false);
 					fontSizeOptions.setEnabled(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vOnFINAL = show.isSelected();
 				setVisible(true);
 			}
@@ -252,7 +252,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					vertexVisualizable.setSelectable(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vSelFINAL = selectable.isSelected();
 				setVisible(true);
 			}
@@ -286,7 +286,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		markSizeValues.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				vertexVisualizable.setMarkSize(markSizeValues.getSelectedIndex() + 1);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
 				setVisible(true);
 			}
@@ -310,7 +310,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					vertexVisualizable.setCoordsOn(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vCoordsFINAL = coords.isSelected();
 				setVisible(true);
 			}
@@ -346,7 +346,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
 				vertexVisualizable.setColor(unselectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vColorUSFINAL = unselectedColor.getBackground();
 				setVisible(true);
 			}
@@ -376,7 +376,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
 				selectionVisualizable.setVertexSelectedColor(selectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vColorSFINAL = selectedColor.getBackground();
 				setVisible(true);
 			}
@@ -404,7 +404,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					vertexVisualizable.setLabelOn(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				vIDFINAL = idOn.isSelected();
 				setVisible(true);
 			}
@@ -447,7 +447,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					vertexVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
 					vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				setVisible(true);
 			}
 		});
@@ -546,7 +546,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					fontSize.setEnabled(false);
 					fontSizeOptions.setEnabled(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eOnFINAL = show.isSelected();
 				setVisible(true);
 			}
@@ -567,7 +567,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					edgeVisualizable.setSelectable(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eSelFINAL = selectable.isSelected();
 				setVisible(true);
 			}
@@ -601,7 +601,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		thicknessValues.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				edgeVisualizable.setWidth(thicknessValues.getSelectedIndex() + 1);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
 				setVisible(true);
 			}
@@ -625,7 +625,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					vertexVisualizable.setCtrlPtsOn(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eControlFINAL = ctrlPts.isSelected();
 				setVisible(true);
 			}
@@ -661,7 +661,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
 				edgeVisualizable.setColor(unselectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eColorUSFINAL = unselectedColor.getBackground();
 				setVisible(true);
 			}
@@ -691,7 +691,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
 				selectionVisualizable.setEdgeSelectedColor(selectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eColorSFINAL = selectedColor.getBackground();
 				setVisible(true);
 			}
@@ -719,7 +719,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					edgeVisualizable.setLabelOn(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				eIDFINAL = idOn.isSelected();
 				setVisible(true);
 			}
@@ -762,7 +762,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
 					eFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				setVisible(true);
 			}
 		});
@@ -866,7 +866,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					fontSize.setEnabled(false);
 					fontSizeOptions.setEnabled(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fOnFINAL = show.isSelected();
 				setVisible(true);
 			}
@@ -887,7 +887,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					faceVisualizable.setSelectable(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fSelFINAL = selectable.isSelected();
 				setVisible(true);
 			}
@@ -917,7 +917,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					transparencyValues.setEnabled(true);
 					faceVisualizable.setOpaqueColors(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fOpaqueFINAL = opaqueColors.isSelected();
 				setVisible(true);
 			}
@@ -959,7 +959,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				float opacity = (transparencyValues.getSelectedIndex() + 1.0f) / 10.0f;
 				faceVisualizable.setIntensity(1.0f - opacity);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fTransparencyValueFINAL = 1.0f - opacity;
 				setVisible(true);
 			}
@@ -1002,7 +1002,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
 				faceVisualizable.setColor(unselectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fColorUSFINAL = unselectedColor.getBackground();
 				setVisible(true);
 			}
@@ -1032,7 +1032,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
 				selectionVisualizable.setFaceSelectedColor(selectedColor.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fColorSFINAL = selectedColor.getBackground();
 				setVisible(true);
 			}
@@ -1060,7 +1060,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				} else {
 					faceVisualizable.setLabelOn(false);
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				fIDFINAL = idOn.isSelected();
 				setVisible(true);
 			}
@@ -1103,7 +1103,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					faceVisualizable.setFontOpenGL(GLUT.BITMAP_HELVETICA_18);
 					fFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 				}
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				setVisible(true);
 			}
 		});
@@ -1155,10 +1155,10 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < nViewsDtk; i++) {
 						InternalInterface intF = (InternalInterface) desktopViews[i];
 
-						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
-						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
-						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
-						SelectionVisualizable seleV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSelectionVisualizable();
+						VertexVisualizable vertV = ((IView) intF.getView()).getViewState().getVertexVisualizable();
+						EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
+						FaceVisualizable faceV = ((IView) intF.getView()).getViewState().getFaceVisualizable();
+						SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
 
 						vertV.setIsOn(vOnFINAL);
 						vertV.setLabelOn(vIDFINAL);
@@ -1187,7 +1187,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						faceV.setColor(fColorUSFINAL);
 						seleV.setFaceSelectedColor(fColorSFINAL);
 
-						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
+						DrawingArea da = ((IView) intF.getView()).getDrawingArea();
 						da.recompose();
 						da.display();
 					}
@@ -1219,7 +1219,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					faceVisualizable.setColor(fColorUSFINAL);
 					selectionVisualizable.setFaceSelectedColor(fColorSFINAL);
 
-					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+					DrawingArea da = ((IView) intFrame.getView()).getDrawingArea();
 					da.recompose();
 					da.display();
 				}
@@ -1241,10 +1241,10 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < nViewsDtk; i++) {
 						InternalInterface intF = (InternalInterface) desktopViews[i];
 
-						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
-						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
-						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
-						SelectionVisualizable seleV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getSelectionVisualizable();
+						VertexVisualizable vertV = ((IView) intF.getView()).getViewState().getVertexVisualizable();
+						EdgeVisualizable edgeV = ((IView) intF.getView()).getViewState().getEdgeVisualizable();
+						FaceVisualizable faceV = ((IView) intF.getView()).getViewState().getFaceVisualizable();
+						SelectionVisualizable seleV = ((IView) intF.getView()).getViewState().getSelectionVisualizable();
 
 						vertV.setIsOn(vOn);
 						vertV.setLabelOn(vID);
@@ -1273,7 +1273,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						faceV.setColor(fColorUS);
 						seleV.setFaceSelectedColor(fColorS);
 
-						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
+						DrawingArea da = ((IView) intF.getView()).getDrawingArea();
 						da.recompose();
 						da.display();
 					}
@@ -1305,7 +1305,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					faceVisualizable.setColor(fColorUS);
 					selectionVisualizable.setFaceSelectedColor(fColorS);
 
-					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+					DrawingArea da = ((IView) intFrame.getView()).getDrawingArea();
 					da.recompose();
 					da.display();
 				}

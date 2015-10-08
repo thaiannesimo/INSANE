@@ -33,10 +33,10 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.pdfReport.PDFReport;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * A command to break edges into smaller edges.
@@ -68,8 +68,8 @@ public class GenerateReportCommand implements Command {
 	 */
 	public void execute() {
 		String path = "";
-		dataStructure = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getModel();
-		if (intFrame instanceof GeneralInternalInterfacePostpJOGL) {
+		dataStructure = ((IView) ((GeneralInternalInterfacePostp) intFrame).getView()).getController().getModel();
+		if (intFrame instanceof GeneralInternalInterfacePostp) {
 			if (dataStructure != null) {
 				validFile = false;
 				while (!validFile) {
@@ -93,7 +93,7 @@ public class GenerateReportCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((GeneralInternalInterfacePostpJOGL) intFrame).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((GeneralInternalInterfacePostp) intFrame).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -114,7 +114,7 @@ public class GenerateReportCommand implements Command {
 		}
 
 		/*******************************************************************************/
-		String xmlFile = ((GeneralInternalInterfacePostpJOGL) intFrame).getPath();
+		String xmlFile = ((GeneralInternalInterfacePostp) intFrame).getPath();
 
 		// Teste da classe BarDiagramsFromXML
 		// BarDiagramsFromXML bd = new BarDiagramsFromXML(XMLFile);
@@ -132,7 +132,7 @@ public class GenerateReportCommand implements Command {
 		try {
 			report.create();
 			//File tempFile = new File(path.split(path.split("/")[path.split("/").length - 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length - 1].split(".pdf")[0] + "-temp.pdf");
-			File tempFile = new File(path+"-temp.pdf");
+			File tempFile = new File(path + "-temp.pdf");
 			tempFile.delete();
 		} catch (Exception e) {
 			System.out.println("ERROR: RELATÓRIO NÃO GERADO!");

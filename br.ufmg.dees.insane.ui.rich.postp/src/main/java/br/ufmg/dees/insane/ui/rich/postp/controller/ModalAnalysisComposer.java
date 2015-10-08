@@ -34,13 +34,13 @@ import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class ModalAnalysisComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
@@ -77,12 +77,12 @@ public class ModalAnalysisComposer implements Composable {
 	 * @param view the view
 	 * @param model the mopdel
 	 */
-	public ModalAnalysisComposer(IViewJOGL view, HalfEdgeDataStructure model) {
-		this.view = (IViewJOGL) view;
+	public ModalAnalysisComposer(IView view, HalfEdgeDataStructure model) {
+		this.view = (IView) view;
 		this.edges = model.getEdgesList();
 		this.vertices = model.getVerticesList();
 		// this.postpViewState = ((PostpViewState) view.getViewState());
-		this.meshVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getMeshVisualizable();
+		this.meshVisualizable = ((PostpViewState) this.view.getViewState()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -100,7 +100,7 @@ public class ModalAnalysisComposer implements Composable {
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		verticesStateDraw = new ArrayList<Draw>();
-		IMatrix m = view.getViewStateJOGL().getGeoTransform().getMatrix();
+		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
 
@@ -189,7 +189,7 @@ public class ModalAnalysisComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void display(GLAutoDrawable drawable) {
-		if (((PostpViewStateJOGL) this.view.getViewStateJOGL()).isAnimationActiveted()) {
+		if (((PostpViewState) this.view.getViewState()).isAnimationActiveted()) {
 			composeVertices(param);
 			composeEdges(param);
 			drawEdges(drawable);

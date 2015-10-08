@@ -52,7 +52,7 @@ public class SaveAsXmlCommand implements Command {
 	private InsaneInternalInterface parent;
 
 	private JFileChooser chooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
 	private String fileName;
 	private String parentPath;
 
@@ -72,7 +72,7 @@ public class SaveAsXmlCommand implements Command {
 
 		boolean aux = false;
 
-		while (aux == false) {
+		while (!aux) {
 
 			chooser.setFileFilter(filter);
 			int returnVal = chooser.showSaveDialog(parent);
@@ -82,7 +82,7 @@ public class SaveAsXmlCommand implements Command {
 				fileName = chooser.getSelectedFile().getName();
 
 				boolean extentionDEG = fileName.endsWith("-DEG.xml");
-				boolean extension = fileName.endsWith(".xml");
+				boolean extension = fileName.endsWith(".igeo");
 
 				if (extentionDEG) {
 					int i = fileName.lastIndexOf('-');
@@ -102,13 +102,14 @@ public class SaveAsXmlCommand implements Command {
 				}
 				
 				Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName);
-				HEDSPersistence p = new HEDSPersistence(parent.getView().getControllerJOGL().getModel(), parentPath + File.separator + fileName);
+				HEDSPersistence p = new HEDSPersistence(parent.getView().getController().getModel(), parentPath + File.separator + fileName);
+				p.setExtension(".igeo");
 				p.setName(fileName);
 
 				boolean ifFileExistsDEG = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
 				if (!ifFileExistsDEG) {
-					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".xml");
+					Path auxPath = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + ".igeo");
 					boolean ifFileExists = Files.exists(auxPath, LinkOption.NOFOLLOW_LINKS);
 
 					if (!ifFileExists) {

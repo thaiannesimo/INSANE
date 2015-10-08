@@ -43,8 +43,8 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**This is the dialog box to set limits. 
  * @author Debora Cordeiro, Carlos Belem
@@ -70,7 +70,7 @@ public class LimitsSettingsDialog extends JDialog {
 	
 	private JPanel panel;
 	private InternalInterface intFrame;
-	private ViewStateJOGL state;
+	private ViewState state;
 
 	/**
 	 * The Constructor method for this class. This Dialog allows the user to change the limits. 
@@ -80,7 +80,7 @@ public class LimitsSettingsDialog extends JDialog {
 	public LimitsSettingsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -131,19 +131,19 @@ public class LimitsSettingsDialog extends JDialog {
 
 		//fields
 		fieldForX = new TextField();
-		fieldForX.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[3]);
+		fieldForX.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[3]);
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
 		fieldForX.setBounds(110, 20, 50, 25);
 
 		fieldForY = new TextField();
-		fieldForY.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[4]);
+		fieldForY.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[4]);
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
 		fieldForY.setBounds(110, 50, 50, 25);
 
 		fieldForZ = new TextField();
-		fieldForZ.setText("" + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5]);
+		fieldForZ.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[5]);
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(110, 80, 50, 25);
@@ -162,9 +162,9 @@ public class LimitsSettingsDialog extends JDialog {
 				double limY = Double.parseDouble(fieldForY.getText());
 				double limZ = Double.parseDouble(fieldForZ.getText());
 				
-				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(limX, limY, limZ);
-				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getViewState().setLimits(limX, limY, limZ);
+				((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 			
 				close();
 			}
@@ -194,14 +194,14 @@ public class LimitsSettingsDialog extends JDialog {
 	/**
 	 * @return the state
 	 */
-	public ViewStateJOGL getState() {
+	public ViewState getState() {
 		return state;
 	}
 
 	/**
 	 * @param state the state to set
 	 */
-	public void setState(ViewStateJOGL state) {
+	public void setState(ViewState state) {
 		this.state = state;
 	}
 

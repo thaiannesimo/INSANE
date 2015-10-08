@@ -25,10 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class SelectAllFacesCommand implements Command {
 
 	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
+	private Controller		controller;
+	private DrawingArea		da;
 	private static final String FACES_COMPOSER = "FACES_COMPOSER";
 	private int clicks = 0;
 
@@ -50,8 +50,8 @@ public class SelectAllFacesCommand implements Command {
 	 */
 	public SelectAllFacesCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 	}
 
 // ****************************************************************************

@@ -37,7 +37,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.SpringDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class SpringsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<SpringDraw> springsDraw = new ArrayList<SpringDraw>();
 	public static final String SPRINGS_COMPOSER = "SPRINGS_COMPOSER";
 	private LinkedList<Vertex> vertices;
@@ -72,13 +72,13 @@ public class SpringsComposer implements Composable {
 	 * @param view The view
 	 * @param model the model
 	 */
-	public SpringsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public SpringsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
-			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.meshViewState = ((AttributesViewState) view.getViewState());
 			this.springsVisualizable = meshViewState.getSpringsVisualizable();
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.springsVisualizable = attributesViewState.getSpringsVisualizable();
 		}
 		this.vertices = model.getVerticesList();
@@ -172,7 +172,7 @@ public class SpringsComposer implements Composable {
 			// SPRING RX
 			if (rrx != 0.0) {
 				SpringDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new SpringDraw.RXPlate(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new SpringDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -184,7 +184,7 @@ public class SpringsComposer implements Composable {
 			// SPRING RY
 			if (rry != 0.0) {
 				SpringDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new SpringDraw.RYPlate(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new SpringDraw.RY(vertex.getCoords(), this.view, vertex);
@@ -206,7 +206,7 @@ public class SpringsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			SpringDraw draw;

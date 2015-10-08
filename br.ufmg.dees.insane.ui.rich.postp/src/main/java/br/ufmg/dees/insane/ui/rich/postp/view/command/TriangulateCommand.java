@@ -30,15 +30,15 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.controller.PostpJOGLController;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class TriangulateCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private LinkedList<HalfEdgeDataStructure> hedts = new LinkedList<HalfEdgeDataStructure>();;
 	private HalfEdgeDataStructure heModel;
 	private LinkedList<Face> faces;
@@ -65,7 +65,7 @@ public class TriangulateCommand implements Command {
 	 * Creates new ExitCommand.
 	 * @param parent The JFrame parent.
 	 */
-	public TriangulateCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public TriangulateCommand(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
@@ -74,8 +74,8 @@ public class TriangulateCommand implements Command {
 	 */
 	public void execute() {
 		check = true;
-		Face face = ((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL()).getFacesComposer().getSelectedFaces().get(0);
-		faces = ((PostpJOGLController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL()).getFacesComposer().getSelectedFaces();
+		Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer().getSelectedFaces().get(0);
+		faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer().getSelectedFaces();
 
 		Iterator<Face> it = faces.iterator();
 		while (it.hasNext()) {

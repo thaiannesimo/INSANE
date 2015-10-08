@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.commons.command;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.RemoveVer
 public class RemoveObjectsSelectedCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private ArrayList<Vertex> vList;
@@ -63,8 +63,8 @@ public class RemoveObjectsSelectedCommand implements Command {
 	 */
 	public RemoveObjectsSelectedCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.execute();
 	}
@@ -103,8 +103,8 @@ public class RemoveObjectsSelectedCommand implements Command {
 
 		controller.setModel(dataStructure);
 		controller.deSelectAll();
-		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) controller.getView()).getDrawingAreaJOGL().display();
+		((IView) controller.getView()).getDrawingArea().recompose();
+		((IView) controller.getView()).getDrawingArea().display();
 
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdROSMsg"));
 	}

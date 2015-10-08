@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the gauss mesh.
@@ -37,27 +37,27 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class GaussMeshCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public GaussMeshCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public GaussMeshCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getDegenerationVisualizable().isMeshOn()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getDegenerationVisualizable().setMeshOn(false);
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().isMeshOn()) {
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().setMeshOn(false);
+			((IView) this.parent.getView()).getDrawingArea().display();
 		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getDegenerationVisualizable().setMeshOn(true);
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getDegenerationVisualizable().setMeshOn(true);
+			((IView) this.parent.getView()).getDrawingArea().display();
 		}
 		//((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getContoursElementResultsComposer().triangulate();
-		parent.getView().getDrawingAreaJOGL().display();
+		parent.getView().getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */
@@ -73,7 +73,7 @@ public class GaussMeshCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -81,7 +81,7 @@ public class GaussMeshCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

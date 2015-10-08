@@ -28,13 +28,13 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.controller.PostpJOGLController;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to show or ride the selected objects.
@@ -43,14 +43,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class ShowRestoreSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp parent;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowRestoreSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ShowRestoreSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -64,16 +64,16 @@ public class ShowRestoreSelectionCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {
-		state = (PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL();
+		state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
 		state.getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
 		state.getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
 		state.getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
 		state.getDegenerationVisualizable().setInvisibleList(new ArrayList<Object>());
-		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setSelections(new ArrayList<Object>());
-		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleVerticesList(new ArrayList<Vertex>());
-		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleFacesList(new ArrayList<Face>());
-		((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).setVisibleEdgesList(new ArrayList<Edge>());
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((PostpController) ((IView) parent.getView()).getController()).setSelections(new ArrayList<Object>());
+		((PostpController) ((IView) parent.getView()).getController()).setVisibleVerticesList(new ArrayList<Vertex>());
+		((PostpController) ((IView) parent.getView()).getController()).setVisibleFacesList(new ArrayList<Face>());
+		((PostpController) ((IView) parent.getView()).getController()).setVisibleEdgesList(new ArrayList<Edge>());
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -92,7 +92,7 @@ public class ShowRestoreSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -100,7 +100,7 @@ public class ShowRestoreSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -108,7 +108,7 @@ public class ShowRestoreSelectionCommand implements Command {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -116,7 +116,7 @@ public class ShowRestoreSelectionCommand implements Command {
 	 * The method sets the PostpViewStateJOGL.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

@@ -44,13 +44,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -62,7 +62,7 @@ public class InformationDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private ArrayList<Object> selection;
 	private JTabbedPane jTabbedPane;
 	private JScrollPane scroll;
@@ -77,7 +77,7 @@ public class InformationDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param selection The objects selected.
 	 */
-	public InformationDialog(GeneralInternalInterfacePostpJOGL parent, ArrayList<Object> selection) {
+	public InformationDialog(GeneralInternalInterfacePostp parent, ArrayList<Object> selection) {
 		this.intFrame = parent;
 		this.selection = selection;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
@@ -328,8 +328,8 @@ public class InformationDialog extends JDialog {
 	 * Closes the dialog.
 	 */
 	public void close() {
-		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.intFrame.getView()).getController().getSelection().clear();
+		((IView) this.intFrame.getView()).getDrawingArea().recompose();
 		this.dispose();
 	}
 
@@ -337,7 +337,7 @@ public class InformationDialog extends JDialog {
 	 * The method returns the intFrame.
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
@@ -345,7 +345,7 @@ public class InformationDialog extends JDialog {
 	 * Set InternalInterfacePostp to intFrame.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

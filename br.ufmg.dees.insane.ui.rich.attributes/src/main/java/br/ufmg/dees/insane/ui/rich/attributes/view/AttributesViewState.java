@@ -30,7 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
  * @author Vilela, Carlos Henrique Belem
  * @since 31 July 2009
  */
-public class AttributesViewState extends ViewStateJOGL implements Serializable {
+public class AttributesViewState extends ViewState implements Serializable {
 
 	private FaceVisualizable faceVisualizable = new FaceVisualizable();	
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();	

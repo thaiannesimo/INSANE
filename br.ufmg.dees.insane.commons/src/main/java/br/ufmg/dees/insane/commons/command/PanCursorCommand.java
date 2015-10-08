@@ -29,7 +29,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
@@ -55,7 +55,7 @@ public class PanCursorCommand implements Command {
 	 */
 	public void execute() {
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getLocation(), new String()));
+		((IView) intFrame.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, ((IView) intFrame.getView()).getDrawingArea().getLocation(), new String()));
 	}
 
 	/** Impossible to undo - not implemented. */

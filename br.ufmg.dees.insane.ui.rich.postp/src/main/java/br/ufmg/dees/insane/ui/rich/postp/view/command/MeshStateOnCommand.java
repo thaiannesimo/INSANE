@@ -28,12 +28,12 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to set the mesh state options.
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class MeshStateOnCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -50,13 +50,13 @@ public class MeshStateOnCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public MeshStateOnCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public MeshStateOnCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		PostpViewStateJOGL state = (PostpViewStateJOGL) ((PostpJOGLView) ((IViewJOGL) this.parent.getView())).getViewStateJOGL();
+		PostpViewState state = (PostpViewState) ((PostpView) ((IView) this.parent.getView())).getViewState();
 		if (state.isDeformedOn()) {
 //			state.getMeshVisualizable().setMeshOnOff(true);
 //			state.getVertexVisualizable().setIsOn(true);
@@ -70,8 +70,8 @@ public class MeshStateOnCommand implements Command {
 			state.getEdgeStateVisualizable().setIsOn(false);
 			state.getFaceStateVisualizable().setIsOn(false);
 			state.getRestraintsStateVisualizable().setIsOn(false);
-			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+			((IView) this.parent.getView()).getController().compose();
+			((IView) this.parent.getView()).getDrawingArea().display();
 		} else {
 			state.setDeformedOn(true);
 			state.getMeshVisualizable().setMeshStateOnOff(true);
@@ -89,8 +89,8 @@ public class MeshStateOnCommand implements Command {
 			state.getMeshVisualizable().setXKey("Displacements-Dx");
 			state.getMeshVisualizable().setYKey("Displacements-Dy");
 			state.getMeshVisualizable().setZKey("Displacements-Dz");
-			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+			((IView) this.parent.getView()).getController().compose();
+			((IView) this.parent.getView()).getDrawingArea().display();
 		}
 	}
 
@@ -154,14 +154,14 @@ public class MeshStateOnCommand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostpJOGL.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

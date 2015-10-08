@@ -53,13 +53,13 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.InfluenceLineVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Silva Penna.
@@ -70,11 +70,11 @@ public class InfluenceLineSelectionDialog extends JFrame {
 	private static final long serialVersionUID = 1L;
 
 	// private ResourceBundle bundle;
-	private PostpViewStateJOGL state;
+	private PostpViewState state;
 	private PostpModel postpModel;
 	private HalfEdgeDataStructure model;
 	private DiagramVisualizable visualizable;
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private String[] keysEffortsList;
 	private String[] keysElmLabelsList;
 	private String[] keysNodesList;
@@ -96,11 +96,11 @@ public class InfluenceLineSelectionDialog extends JFrame {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public InfluenceLineSelectionDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+	public InfluenceLineSelectionDialog(GeneralInternalInterfacePostp parent, String[] keys) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
-		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.model = ((GeneralInternalInterfacePostp) this.intFrame).getModel();
+		this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 		visualizable = this.state.getDiagramViewState();
 		this.setTitle("Influence Line View Dialog");
 		this.keysEffortsList = new String[keys.length + 1];
@@ -109,7 +109,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 		}
 		this.keysEffortsList[keysEffortsList.length - 1] = "";
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
 		// this.bundle =
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// parent.getOwner().getLocale());
@@ -286,8 +286,8 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			public void stateChanged(ChangeEvent e) {
 				pixelSize = influenceLineScaleSliderder.getValue();
 				state.getInfluenceLineViewState().setDiagramSize(pixelSize);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 			}
 		});
 		influenceLineScaleSliderder.setValue(visualizable.getDiagramSize());
@@ -399,7 +399,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 	 */
 	public void view() {
 		if (this.openNewWindowJCheckBox.isSelected()) {
-			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.model);
@@ -409,16 +409,16 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
 
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 
 			visualizable.setIsOn(true);
 			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		} else {
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 
 			visualizable.setElementLabel((String) comboBox4.getSelectedItem());
@@ -428,7 +428,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
 			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		}
 	}
 

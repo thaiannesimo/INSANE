@@ -57,26 +57,26 @@ import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
 import br.ufmg.dees.insane.commons.command.SelectClearCommand;
-import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationZCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
@@ -89,14 +89,14 @@ import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
@@ -132,7 +132,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 	private static final long serialVersionUID = 1L;
 	private Locale currentLocale;
-	private IViewJOGL view = new AttributesView(this);
+	private IView view = new AttributesView(this);
 	private static DecimalField dcfAngIncr = new DecimalField();
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private GFEMInternalInterfaceAttributes intFrame = this;
@@ -155,31 +155,31 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	// View Commands
 	private Command cmdPan; // = new SetMoveMouseCommand(this);
 	private Command cmdZoom = new ZoomCommand(this);
-	private Command cmdZoomIn = new ZoomInJOGLCommand(this);
-	private Command cmdZoomOut = new ZoomOutJOGLCommand(this);
+	private Command cmdZoomIn = new ZoomInCommand(this);
+	private Command cmdZoomOut = new ZoomOutCommand(this);
 	private Command cmdZoomWheel = new ZoomWheelCommand(this);
-	private Command cmdZoomFit = new ZoomExtentsCommandJOGL(this);
+	private Command cmdZoomFit = new ZoomExtentsCommand(this);
 	private Command cmdZoomAll = new ZoomAllCommand(this);
 	private Command cmdLastZoom = new LastZoomCommand(this);
-	private Command cmdRedraw = new RedrawCommandJOGL(this);
+	private Command cmdRedraw = new RedrawCommand(this);
 	private Command setScaleMouseCmd; // = new SetScaleMouseCommand(this);
-	private Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 	private Command setSpinMouseCmd; // = new SetSpinMouseCommand(this);
 
-	private Command cmdSetPlanXY = new SetPlanXYCommandJOGL(this);
-	private Command cmdSetPlanXZ = new SetPlanXZCommandJOGL(this);
-	private Command cmdSetPlanYZ = new SetPlanYZCommandJOGL(this);
-	private Command cmdRotationX = new SetRotationXCommandJOGL(this);
-	private Command cmdRotationY = new SetRotationYCommandJOGL(this);
-	private Command cmdRotationZ = new SetRotationZCommandJOGL(this);
-	private Command cmdPerspectiveSE = new SetPerspectiveSECommandJOGL(this);
-	private Command cmdPerspectiveSW = new SetPerspectiveSWCommandJOGL(this);
+	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
+	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
+	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+	private Command cmdRotationX = new SetRotationXCommand(this);
+	private Command cmdRotationY = new SetRotationYCommand(this);
+	private Command cmdRotationZ = new SetRotationZCommand(this);
+	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
+	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
 	private Command cmdHideSelected = new HideSelectionCommand(this);
 	private Command cmdShowSelected = new ShowSelectionCommand(this);
 	private Command cmdShowAll = new ShowAllCommand(this);
 
 	// Select Commands
-	private Command cmdSelectObj = new SelectMouseCommandJOGL(this);
+	private Command cmdSelectObj = new SelectMouseCommand(this);
 	private Command cmdSelectByLine = new SelectLineCommand(this);
 	private Command cmdSelectByWindow = new SelectWindowCommand(this);
 	private Command cmdSelectByName = new SelectByNameCommand(this, true);
@@ -499,43 +499,43 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		// Makes the panelDraw
 		this.getDrawArea().setLayout(new BorderLayout());
 		this.getDrawArea().removeAll();
-		this.getDrawArea().add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getDrawArea().add(((IView) this.view).getDrawingArea(), BorderLayout.CENTER);
 		this.getDrawArea().repaint();
 		this.getDrawArea().updateUI();
 
 		// Updates the DrawingArea
-		DrawingAreaJOGL da = ((IViewJOGL) this.view).getDrawingAreaJOGL();
+		DrawingArea da = ((IView) this.view).getDrawingArea();
 
-		da.setBackground(((IViewJOGL) this.view).getViewStateJOGL().getBgcolor());
-		da.setGridColor(((IViewJOGL) this.view).getViewStateJOGL().getGridColor());
+		da.setBackground(((IView) this.view).getViewState().getBgcolor());
+		da.setGridColor(((IView) this.view).getViewState().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		// da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 		da.setCursor();
 		da.setClickedCommand(null);
 
-		((AttributesController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((AttributesController) ((IView) this.view).getController()).init();
 		// Setting the initial limits to use at the zoom commands...
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 9.0);
+		((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 9.0);
 
 		double[] initialLimits = new double[6];
 
-		initialLimits[0] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] = (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		initialLimits[0] = (((IView) this.view).getViewState().getLimits())[0];
+		initialLimits[1] = (((IView) this.view).getViewState().getLimits())[1];
+		initialLimits[2] = (((IView) this.view).getViewState().getLimits())[2];
+		initialLimits[3] = (((IView) this.view).getViewState().getLimits())[3];
+		initialLimits[4] = (((IView) this.view).getViewState().getLimits())[4];
+		initialLimits[5] = (((IView) this.view).getViewState().getLimits())[5];
 
-		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);
+		((IView) this.view).getViewState().setFirstLimits(initialLimits);
 
-		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits);
+		((IView) this.view).getViewState().getPreviousLimits().add(initialLimits);
 
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
+		((IView) this.view).getDrawingArea().setView((IView) view);
+		((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
 
-		double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
-		double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
+		double w = ((IView) this.view).getViewState().getWidth();
+		double h = ((IView) this.view).getViewState().getHeight();
 		double d;
 		if (w > h) {
 			d = w;
@@ -543,12 +543,12 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 			d = h;
 		}
 
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 100.0);
+		((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 100.0);
 
 		// Setting visible the defaut load combination
-		if (!((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {
-			((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
-			((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).setVisibleLoadCombination("LoadCombination1");
+		if (!((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().containsKey("LoadCombination1")) {
+			((AttributesViewState) ((IView) this.view).getViewState()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
+			((AttributesViewState) ((IView) this.view).getViewState()).setVisibleLoadCombination("LoadCombination1");
 		}
 
 	}
@@ -578,16 +578,16 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	public void setModel(HalfEdgeDataStructure model) {
 		this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
 		this.halfEdgeModelList.add(model);
-		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setModel(model);
-		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setVertices(model.getVerticesList());
-		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setIntFrame(this);
-		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setView(((AttributesView) this.view));
-		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).init();
+		((AttributesController) ((AttributesView) this.view).getController()).setModel(model);
+		((AttributesController) ((AttributesView) this.view).getController()).setVertices(model.getVerticesList());
+		((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
+		((AttributesController) ((AttributesView) this.view).getController()).setView(((AttributesView) this.view));
+		((AttributesController) ((AttributesView) this.view).getController()).init();
 		setDefault();
 
-		((AttributesView) this.view).getDrawingAreaJOGL().setRightClickedCommand(new PopUpCommand(this));
-		((AttributesView) this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
-		((AttributesView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+		((AttributesView) this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+		((AttributesView) this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		((AttributesView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 
@@ -596,19 +596,19 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		// ((PostpJOGLView) this.view).getViewStateJOGL()).getPrecision());
 
 		// this.view).getControllerJOGL().getBarycenter().getCoords());
-		((AttributesView) this.view).getDrawingAreaJOGL().setSnapOn(false);
-		((AttributesView) this.view).getDrawingAreaJOGL().setGridColor(((AttributesView) this.view).getViewStateJOGL().getGridColor());
-		((AttributesView) this.view).getDrawingAreaJOGL().setGridOn(false);
+		((AttributesView) this.view).getDrawingArea().setSnapOn(false);
+		((AttributesView) this.view).getDrawingArea().setGridColor(((AttributesView) this.view).getViewState().getGridColor());
+		((AttributesView) this.view).getDrawingArea().setGridOn(false);
 		// ((PostpJOGLView)
 		// this.view).getDrawingAreaJOGL().setGridIncs(((PostpJOGLView)
 		// this.view).getViewStateJOGL().getGridXInc(), ((PostpJOGLView)
 		// this.view).getViewState().getGridYInc());
-		((AttributesView) this.view).getDrawingAreaJOGL().setBackground(((AttributesView) this.view).getViewStateJOGL().getBgcolor());
-		((AttributesView) this.view).getControllerJOGL().compose();
+		((AttributesView) this.view).getDrawingArea().setBackground(((AttributesView) this.view).getViewState().getBgcolor());
+		((AttributesView) this.view).getController().compose();
 
-		((IViewJOGL) this.view).getControllerJOGL().init();
+		((IView) this.view).getController().init();
 
-		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
+		Rectangle2D.Double limits = ((IView) this.view).getController().findMinMax();
 		double w = Math.abs(limits.width - limits.x);
 		double h = Math.abs(limits.height - limits.y);
 		double d = 0.0;
@@ -617,38 +617,38 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		} else {
 			d = h;
 		}
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 100.0);
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
+		((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 100.0);
+		((IView) this.view).getViewState().setLimits(1.0 * w, 1.0 * h, 10 * d);
+		((IView) this.view).getDrawingArea().setLimits(1.0 * w, 1.0 * h, 10 * d);
 
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
-		((AttributesView) this.view).getControllerJOGL().fit();
-		((AttributesView) this.view).getControllerJOGL().compose();
-		((AttributesView) this.view).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getController().computeBarycenter();
+		((IView) intFrame.getView()).getViewState().setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
+		((AttributesView) this.view).getController().fit();
+		((AttributesView) this.view).getController().compose();
+		((AttributesView) this.view).getDrawingArea().display();
 	}
 
 	/**
 	 * Default.
 	 */
 	public void setDefault() {
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getRestraintsVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getRestraintsVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getNodalLoadVisualizable().setIsOn(true);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getNodalLoadVisualizable().setIsOn(true);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getElementLoadVisualizable().setIsOn(false);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(false);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getDegenerationVisualizable().setIsOn(false);
 
-		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getMaterialsVisualizable().setIsOn(false);
+		((AttributesViewState) ((AttributesView) this.view).getViewState()).getMaterialsVisualizable().setIsOn(false);
 	}
 
 	/**
@@ -657,7 +657,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	 * @return MeshPrepModel
 	 */
 	public HalfEdgeDataStructure getModel() {
-		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getModel();
+		return ((AttributesController) ((AttributesView) this.getView()).getController()).getModel();
 	}
 
 	/**
@@ -666,14 +666,14 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	 * @return The current controller.
 	 */
 	public AttributesController getController() {
-		return (AttributesController) ((AttributesView) this.getView()).getControllerJOGL();
+		return (AttributesController) ((AttributesView) this.getView()).getController();
 	}
 
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
-		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.getView()).getDrawingArea().recompose();
 		// this.getModel().setIsModified(true);
-		this.setTitle("<+>  " + ((IViewJOGL) this.view).getControllerJOGL().getModel().getId() + " - " + this.getName());
+		this.setTitle("<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
 	}
 
@@ -705,7 +705,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		menus.add(getMenuElement());
 		menus.add(getMenuWindow());
 
-		((IViewJOGL) this.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IView) this.getView()).getDrawingArea().removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -2094,7 +2094,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	 * @return dcfAngIncr
 	 */
 	public double getAngIncr() {
-		((IViewJOGL) this.view).getViewStateJOGL().setAngleStep(Double.valueOf(dcfAngIncr.getText()));
+		((IView) this.view).getViewState().setAngleStep(Double.valueOf(dcfAngIncr.getText()));
 		return Double.valueOf(dcfAngIncr.getText());
 	}
 
@@ -2127,14 +2127,14 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	/**
 	 * @return the view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 
@@ -2267,37 +2267,37 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private void updateShowButtons() {
 
 		Color c = new Color(238, 238, 238);
-		if (this.getView().getViewStateJOGL().getNodalLoadVisualizable().isOn()) {
+		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
 			GFEMInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getElementLoadVisualizable().isOn()) {
+		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
 			GFEMInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
+		if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
 			GFEMInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getVertexVisualizable().isCoordsOn()) {
+		if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
 			GFEMInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+		if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
 			GFEMInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
 		}
 
-		if (this.getView().getViewStateJOGL().getFaceVisualizable().isSectionIdOn()) {
+		if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
 			GFEMInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(Color.cyan);
 		} else {
 			GFEMInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(c);

@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionC
  * @author Debora Cordeiro
  *
  */
-public class DiscreteCrossSectionView extends IViewJOGL {
+public class DiscreteCrossSectionView extends IView {
 
 	private InternalInterfaceDiscreteCrossSection parent;
 	
@@ -48,7 +48,7 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 	 */
 	public DiscreteCrossSectionView(InternalInterfaceDiscreteCrossSection parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new DiscreteCrossSectionViewState());
+		super.setViewState(new DiscreteCrossSectionViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -59,10 +59,10 @@ public class DiscreteCrossSectionView extends IViewJOGL {
 		caps.setHardwareAccelerated(true);
 		caps.setPBuffer(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new DiscreteCrossSectionController(this));
+		super.setDrawingArea(canvas);
+		super.setController(new DiscreteCrossSectionController(this));
 				
 	}
 

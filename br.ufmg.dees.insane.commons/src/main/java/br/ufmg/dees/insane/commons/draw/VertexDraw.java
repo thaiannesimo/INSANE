@@ -33,7 +33,7 @@ import java.awt.geom.GeneralPath;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -64,11 +64,11 @@ public class VertexDraw extends Draw {
 	 * @param view the view.
 	 * @param represents the represents.
 	 */
-	public VertexDraw(IPoint3d point, IViewJOGL view, Object represents) {
+	public VertexDraw(IPoint3d point, IView view, Object represents) {
 		this.point = point;
 		this.setView(view);
 		this.setRepresents(represents);
-		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
+		this.size = view.getViewState().getVertexVisualizable().getMarkSize();
 		this.setLabel(((Vertex) represents).getId());
 	}
 	
@@ -111,7 +111,7 @@ public class VertexDraw extends Draw {
 	@Override
 	public boolean contains(Point p) {
 		shape = new Polygon();
-		Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(point);
+		Point pv = ((IView) this.getView()).getDrawingArea().getViewPoint(point);
 		shape.addPoint(pv.x + tol, pv.y + tol);
 		shape.addPoint(pv.x + tol, pv.y - tol);
 		shape.addPoint(pv.x - tol, pv.y - tol);
@@ -123,9 +123,9 @@ public class VertexDraw extends Draw {
 	
 	public boolean contains(IPoint3d p) {
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(((IView) this.getView()).getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2) / 2.0;
 		
 		GeneralPath gp = new GeneralPath();

@@ -38,8 +38,8 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class VertexComposerCS implements Composable {
 
 	private CrossSectionGeometricModel crossSection;
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
+	private DrawingArea da;
+	private IView view;
 	private CrossSectionController controller;
 	private VertexVisualizable vertexVisualizable;
 	private ArrayList<PointDraw> vertexList;
@@ -72,11 +72,11 @@ public class VertexComposerCS implements Composable {
 	 * @param view the view
 	 * @param crossSection the crossSection
 	 */
-	public VertexComposerCS(IViewJOGL view, CrossSectionGeometricModel crossSection) {
+	public VertexComposerCS(IView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.vertexVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getVertexVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
-		this.controller = (CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL();
+		this.vertexVisualizable = ((CrossSectionViewState) view.getViewState()).getVertexVisualizable();
+		this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
+		this.controller = (CrossSectionController) ((IView) this.view).getController();
 		this.crossSection = crossSection;
 		vertexVisualizable.setSelectable(true);
 	}
@@ -177,7 +177,7 @@ public class VertexComposerCS implements Composable {
 
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
-				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+				pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
 			} else if (vertexVisualizable.isCtrlPtsOn()) {
 				if (v.isCtrlVertex() && this.crossSection.getDataStructure().getEdges(v).isEmpty()) {
 					pD.setSize(1);

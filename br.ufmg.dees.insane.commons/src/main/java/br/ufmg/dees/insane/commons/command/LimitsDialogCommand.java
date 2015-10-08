@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.SetLimitsDialog;
 
 /**
@@ -59,7 +59,7 @@ public class LimitsDialogCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		SetLimitsDialog dlg = new SetLimitsDialog(parent, (IViewJOGL) parent.getView());
+		SetLimitsDialog dlg = new SetLimitsDialog(parent, (IView) parent.getView());
 		dlg.setVisible(true);
 	}
 

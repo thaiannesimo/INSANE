@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
 /**
@@ -59,9 +59,9 @@ public class IsCrossSectionValidCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", parent.getLocale());
 		
-		int size = ((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFacesList().size();
+		int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().getDataStructure().getFacesList().size();
 		if (size != 0) {
-			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid()) {
+			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid()) {
 				msg1 += bundle.getString("intersectionWarning1");
 			
 			} else {
@@ -69,7 +69,7 @@ public class IsCrossSectionValidCommand implements Command {
 				
 			}
 			
-			if (!((CrossSectionController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getCrossSection().isModelValid2()) {
+			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid2()) {
 				msg1 += bundle.getString("intersectionWarning3");
 				
 			} else {

@@ -30,11 +30,11 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class MakeRectangularHoleMouseCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
@@ -74,9 +74,9 @@ public class MakeRectangularHoleMouseCommand implements Command {
 	 */
 	public MakeRectangularHoleMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
 	}
@@ -114,8 +114,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
 				opMVFS.addVertex(point);
 
 				// if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (((IView) controller.getView()).getViewState().isZLocked()) {
+					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
 				}
 
 				controller.setModel(dataStructure);
@@ -129,8 +129,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
 				}
 
 				// if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (((IView) controller.getView()).getViewState().isZLocked()) {
+					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
 				}
 
 				ConstructVertex opMV = new ConstructVertex(dataStructure);

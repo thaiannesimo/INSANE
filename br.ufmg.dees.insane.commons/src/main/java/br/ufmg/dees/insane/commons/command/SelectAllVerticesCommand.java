@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -38,10 +38,10 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 public class SelectAllVerticesCommand implements Command {
 
 	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
-	private IViewJOGL 			view;
-	private ViewStateJOGL		viewState;
+	private Controller		controller;
+	private DrawingArea		da;
+	private IView 			view;
+	private ViewState		viewState;
 	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 	private int clicks = 0;
 // ****************************************************************************
@@ -52,10 +52,10 @@ public class SelectAllVerticesCommand implements Command {
 	 */
 	public SelectAllVerticesCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.view = (IViewJOGL) intFrame.getView();
-		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.view = (IView) intFrame.getView();
+		this.viewState = (ViewState) view.getViewState();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 	}
 
 // ****************************************************************************

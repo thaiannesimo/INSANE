@@ -40,14 +40,14 @@ import com.jogamp.opengl.util.gl2.GLUT;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.VertexDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -57,9 +57,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class DegenerationComposer implements Composable {
 
-	private IViewJOGL view;
-	private DrawingAreaJOGL da;
-	private PostpJOGLController controller;
+	private IView view;
+	private DrawingArea da;
+	private PostpController controller;
 	private ArrayList<Draw> degenerationDraw = new ArrayList<Draw>();
 	public static final String DEGENERATION_COMPOSER = "DEGENERATION_COMPOSER";
 	private LinkedList<Solid> solidsList;
@@ -78,18 +78,18 @@ public class DegenerationComposer implements Composable {
 	 * @param view The view of this controller
 	 * @param model model..
 	 */
-	public DegenerationComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public DegenerationComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		da = this.view.getDrawingAreaJOGL();
-		controller = (PostpJOGLController) this.view.getControllerJOGL();
+		da = this.view.getDrawingArea();
+		controller = (PostpController) this.view.getController();
 		this.solidsList = model.getSolidsList();
-		this.degenerationVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getDegenerationVisualizable();
+		this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
 		if (degenerationVisualizable.isOn()) {
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+			if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
 				composeDegenenrationDraw();
 			} else {
 				composeDegenenrationSelection();
@@ -125,7 +125,7 @@ public class DegenerationComposer implements Composable {
 			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 			for (int j = 0; j < vList.size(); j++) {
 				Vertex v = vList.get(j);
-				if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(v)) {
+				if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(v)) {
 					VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
 					degenerationDraw.add(point);
 				}
@@ -135,7 +135,7 @@ public class DegenerationComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (this.degenerationVisualizable.isOn() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			degenerationsDraw(dr);
 		}
 	}
@@ -145,7 +145,7 @@ public class DegenerationComposer implements Composable {
 	 * @param drawable drawable.
 	 */
 	private void degenerationsDraw(GLAutoDrawable drawable) {
-		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
+		double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit() / 2.0;
 		GL2 gl = drawable.getGL().getGL2();
 		for (int i = 0; i < degenerationDraw.size(); i++) {
 			VertexDraw pD = (VertexDraw) degenerationDraw.get(i);
@@ -153,7 +153,7 @@ public class DegenerationComposer implements Composable {
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
 				pD.setSize(5);
-				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+				pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
 				pD.draw(gl);
 			} else {
 				pD.setColor(degenerationVisualizable.getColor());
@@ -236,7 +236,7 @@ public class DegenerationComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void deSelectAll() {
-		ArrayList<Object> selections = ((IViewJOGL) this.view).getControllerJOGL().getSelection();
+		ArrayList<Object> selections = ((IView) this.view).getController().getSelection();
 		ListIterator<Draw> pts = degenerationDraw.listIterator();
 		while (pts.hasNext()) {
 			Draw draw = pts.next();

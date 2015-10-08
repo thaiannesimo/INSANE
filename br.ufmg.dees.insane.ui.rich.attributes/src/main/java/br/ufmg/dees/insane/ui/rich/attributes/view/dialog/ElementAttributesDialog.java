@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -136,7 +136,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 		this.edgeList = edgeList;
 		this.faceList = faceList;
 		this.combinable = intFrame.getCombinable();
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel();
+		this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.loadingsID = combinable.getLoadingsLabels();
@@ -834,12 +834,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 					}					
 				}
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 
 				this.dispose();
 				
-				this.intFrame.getView().getControllerJOGL().deSelectAll();
+				this.intFrame.getView().getController().deSelectAll();
 
 				// } catch (NullPointerException exc) {
 				// JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning2")
@@ -851,7 +851,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
-			this.intFrame.getView().getControllerJOGL().deSelectAll();
+			this.intFrame.getView().getController().deSelectAll();
 		} else if (e.getSource() == loadingsEN) {
 			btnModifyEN.setEnabled(true);
 		} else if (e.getSource() == loadingsPS) {

@@ -36,8 +36,8 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -52,8 +52,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class EdegesComposer implements Composable {
 
 	private HalfEdgeDataStructure meshModel;
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
+	private DrawingArea da;
+	private IView view;
 	private AttributesController controller;
 	private EdgeVisualizable edgeVisualizable;
 	private ArrayList<LineDraw> edgesList;
@@ -65,11 +65,11 @@ public class EdegesComposer implements Composable {
 	 * @param view the view
 	 * @param meshModel the data structure
 	 */
-	public EdegesComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
+	public EdegesComposer(IView view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
-		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
-		this.controller = (AttributesController) ((IViewJOGL) this.view).getControllerJOGL();
+		this.edgeVisualizable = (view.getViewState()).getEdgeVisualizable();
+		this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
+		this.controller = (AttributesController) ((IView) this.view).getController();
 		this.meshModel = meshModel;
 	}
 
@@ -162,7 +162,7 @@ public class EdegesComposer implements Composable {
 
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
+				lD.setColor(view.getViewState().getSelectionVisualizable().getEdgeSelectedColor());
 				lD.setWidth(edgeVisualizable.getWidth());
 			} else {
 				lD.setColor(edgeVisualizable.getColor());

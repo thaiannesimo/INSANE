@@ -93,7 +93,7 @@ import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
 import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
 import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
@@ -102,21 +102,21 @@ import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
 import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
 import br.ufmg.dees.insane.commons.command.SelectClearCommand;
-import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetMoveWheelCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveWheelCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationZCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.SettingsCommand;
@@ -125,24 +125,24 @@ import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
 import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.CloseFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ExitGeoFrameCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenFrameGeoCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileAsGeoCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveAsGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 
 /**
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
@@ -153,7 +153,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static final long 	serialVersionUID		= 1L;
 	private Locale				currentLocale;
 
-	private IViewJOGL	 		view					= new GeoJOGLView(this);
+	private IView	 		view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
 	private JPanel 				drawArea				= new JPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
@@ -165,32 +165,32 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	// File Commands
 	private Command				cmdOpen					=  new OpenFrameGeoCommand(this);
-	private Command				cmdSaveFile				=  new SaveFileGeoCommand(this);
-	private Command				cmdSaveFileAs			=  new SaveFileAsGeoCommand(this);
+	private Command				cmdSaveFile				=  new SaveGeoCommand(this);
+	private Command				cmdSaveFileAs			=  new SaveAsGeoCommand(this);
 	private Command				cmdClose				=  new CloseFrameGeoCommand(this);
 	private Command				cmdExit  				=  new ExitGeoFrameCommand(this);
 
 	// View Commands
-	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
+	private Command				cmdPan					= new SetMoveMouseCommand(this);
 	private Command				cmdZoom					= new ZoomCommand(this);
-	private Command				cmdZoomIn				= new ZoomInJOGLCommand(this);
-	private Command				cmdZoomOut				= new ZoomOutJOGLCommand(this);
-	private Command				cmdZoomFit				= new ZoomExtentsCommandJOGL(this);
+	private Command				cmdZoomIn				= new ZoomInCommand(this);
+	private Command				cmdZoomOut				= new ZoomOutCommand(this);
+	private Command				cmdZoomFit				= new ZoomExtentsCommand(this);
 	private Command				cmdZoomAll				= new ZoomAllCommand(this);
 	private Command				cmdLastZoom				= new LastZoomCommand(this);
-	private Command				cmdRedraw				= new RedrawCommandJOGL(this);
-	private Command				cmdSetPlanXY			= new SetPlanXYCommandJOGL(this);
-	private Command				cmdSetPlanXZ			= new SetPlanXZCommandJOGL(this);
-	private Command				cmdSetPlanYZ			= new SetPlanYZCommandJOGL(this);
-	private Command				cmdRotationX			= new SetRotationXCommandJOGL(this);
-	private Command				cmdRotationY			= new SetRotationYCommandJOGL(this);
-	private Command				cmdRotationZ			= new SetRotationZCommandJOGL(this);
-	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommandJOGL(this);
-	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommandJOGL(this);
+	private Command				cmdRedraw				= new RedrawCommand(this);
+	private Command				cmdSetPlanXY			= new SetPlanXYCommand(this);
+	private Command				cmdSetPlanXZ			= new SetPlanXZCommand(this);
+	private Command				cmdSetPlanYZ			= new SetPlanYZCommand(this);
+	private Command				cmdRotationX			= new SetRotationXCommand(this);
+	private Command				cmdRotationY			= new SetRotationYCommand(this);
+	private Command				cmdRotationZ			= new SetRotationZCommand(this);
+	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommand(this);
+	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommand(this);
 	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
-	private Command				setRotationMouseCmd		= new SetRotationMouseCommandJOGL(this);
+	private Command				setRotationMouseCmd		= new SetRotationMouseCommand(this);
 
 	// Modify Commands
 	private Command				cmdCopyObj				= new CopyObjectsCommand(this, false);
@@ -224,7 +224,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
 	// Select Commands
-	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
+	private Command				cmdSelectObj			= new SelectMouseCommand(this);
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
@@ -554,35 +554,35 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IView) this.view).getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 
-		((GeoJOGLPrepController) ((GeoJOGLView) this.view).getControllerJOGL()).init();
-		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 9);
+		((GeoJOGLPrepController) ((GeoJOGLView) this.view).getController()).init();
+		((GeoJOGLView) this.view).getViewState().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(), ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
 
 		double[] initialLimits = new double[6];
 
-		initialLimits[0] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[5];
+		initialLimits[0] =  (((GeoJOGLView) this.view).getViewState().getLimits())[0];
+		initialLimits[1] =  (((GeoJOGLView) this.view).getViewState().getLimits())[1];
+		initialLimits[2] =  (((GeoJOGLView) this.view).getViewState().getLimits())[2];
+		initialLimits[3] =  (((GeoJOGLView) this.view).getViewState().getLimits())[3];
+		initialLimits[4] =  (((GeoJOGLView) this.view).getViewState().getLimits())[4];
+		initialLimits[5] =  (((GeoJOGLView) this.view).getViewState().getLimits())[5];
 
-		((GeoJOGLView) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+		((GeoJOGLView) this.view).getViewState().setFirstLimits(initialLimits);		
 
-		((GeoJOGLView) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		((GeoJOGLView) this.view).getViewState().getPreviousLimits().add(initialLimits); 
 
-		((GeoJOGLView) this.view).getDrawingAreaJOGL().setView((GeoJOGLView) view);
-		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
+		((GeoJOGLView) this.view).getDrawingArea().setView((GeoJOGLView) view);
+		((GeoJOGLView) this.view).getDrawingArea().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(), ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
 
-		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
-		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelMousePressedCommand(new SetMoveWheelCommandJOGL(this));
+		((GeoJOGLView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		((GeoJOGLView) this.view).getDrawingArea().setWheelMousePressedCommand(new SetMoveWheelCommand(this));
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
-		((GeoJOGLView) this.view).getControllerJOGL().setVertices(this.view.getControllerJOGL().getModel().getVerticesList());
+		((GeoJOGLView) this.view).getController().setVertices(this.view.getController().getModel().getVerticesList());
 
 	}
 
@@ -591,7 +591,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	 */
 	public HalfEdgeDataStructure getModel() {	
 		HalfEdgeDataStructure dataStructure;
-		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getModel();
+		dataStructure = ((Controller) ((IView) this.getView()).getController()).getModel();
 		return dataStructure;
 	}
 
@@ -600,10 +600,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	 * @param dataStructure the half-edge data structure
 	 */
 	public void setModel(HalfEdgeDataStructure dataStructure) {
-		((GeoJOGLView) this.view).getControllerJOGL().setModel(dataStructure);
-		((GeoJOGLView) this.view).getControllerJOGL().setVertices(dataStructure.getVerticesList());
-		((GeoJOGLView) this.view).getControllerJOGL().init();
-		((GeoJOGLView) this.view).getControllerJOGL().compose();
+		((GeoJOGLView) this.view).getController().setModel(dataStructure);
+		((GeoJOGLView) this.view).getController().setVertices(dataStructure.getVerticesList());
+		((GeoJOGLView) this.view).getController().init();
+		((GeoJOGLView) this.view).getController().compose();
 	}
 
 	/** {@inheritDoc} */
@@ -625,7 +625,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		menus.add(getMenuDraw());
 		menus.add(getMenuModify());
 
-		((DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL()).removeAllCommands();
+		((DrawingArea) ((GeoJOGLView) this.view).getDrawingArea()).removeAllCommands();
 		this.setMenuFile();
 		this.setStateButtons();
 
@@ -1491,15 +1491,15 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		btnLockZ.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (zLockField.isEnabled()) {
-					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZLocked(false);
+					((ViewState) ((IView) view).getViewState()).setZLocked(false);
 					zLockField.setEnabled(false);
 				} else {
-					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZLocked(true);
+					((ViewState) ((IView) view).getViewState()).setZLocked(true);
 					zLockField.setEnabled(true);
 					try {
-						((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(zLockField.getValue());
+						((ViewState) ((IView) view).getViewState()).setZ(zLockField.getValue());
 					} catch (Exception exc) {
-						((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(0);
+						((ViewState) ((IView) view).getViewState()).setZ(0);
 					}
 				}
 			}
@@ -1511,15 +1511,15 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		Dimension dim = new Dimension(50, 30);
 		zLockField.setFormat(numberFormat);
 		zLockField.setColumns(4);
-		zLockField.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getZ());
+		zLockField.setValue(((ViewState) ((IView) this.view).getViewState()).getZ());
 		zLockField.setSize(dim);
 		zLockField.setPreferredSize(dim);
 		zLockField.setMinimumSize(dim);
 		zLockField.setMaximumSize(dim);
 		zLockField.setHorizontalAlignment(JTextField.CENTER);
 		zLockField.setFormat(numberFormat);
-		if (((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).isZLocked()) {
-			zLockField.setText(String.valueOf(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getZ()));
+		if (((ViewState) ((IView) view).getViewState()).isZLocked()) {
+			zLockField.setText(String.valueOf(((ViewState) ((IView) this.view).getViewState()).getZ()));
 		} else {
 			zLockField.setText("0");
 		}
@@ -1527,10 +1527,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		zLockField.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(Double.parseDouble(zLockField.getText()));
+					((ViewState) ((IView) view).getViewState()).setZ(Double.parseDouble(zLockField.getText()));
 				} catch (NumberFormatException ex) {
 					Toolkit.getDefaultToolkit().beep();
-					zLockField.setText(String.valueOf(((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).getZ()));
+					zLockField.setText(String.valueOf(((ViewState) ((IView) view).getViewState()).getZ()));
 				}
 			}
 		});
@@ -1672,7 +1672,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		Dimension dim = new Dimension(30, 30);
 		dcfAngIncr.setFormat(numberFormat);
 		dcfAngIncr.setColumns(4);
-		dcfAngIncr.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getAngleStep());
+		dcfAngIncr.setValue(((ViewState) ((IView) this.view).getViewState()).getAngleStep());
 		dcfAngIncr.setSize(dim);
 		dcfAngIncr.setPreferredSize(dim);
 		dcfAngIncr.setMinimumSize(dim);
@@ -1684,7 +1684,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		dcfAngIncr.removeListeners();
 		dcfAngIncr.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setAngleStep(dcfAngIncr.getValue());
+				((ViewState) ((IView) view).getViewState()).setAngleStep(dcfAngIncr.getValue());
 			}
 		});
 		dcfAngIncr.setEditable(false);
@@ -1994,12 +1994,12 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	/** {@inheritDoc} */
 	public void setInitialInterface() {
-		((GeoJOGLView) view).getDrawingAreaJOGL().recompose();
+		((GeoJOGLView) view).getDrawingArea().recompose();
 		drawArea.removeAll();
-		drawArea.add(((GeoJOGLView) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
-		((GeoJOGLView) view).getDrawingAreaJOGL().removeAllCommands();
-		((GeoJOGLView) view).getDrawingAreaJOGL().setCursor();
-		((GeoJOGLView) view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
+		drawArea.add(((GeoJOGLView) view).getDrawingArea(), BorderLayout.CENTER);
+		((GeoJOGLView) view).getDrawingArea().removeAllCommands();
+		((GeoJOGLView) view).getDrawingArea().setCursor();
+		((GeoJOGLView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		drawArea.repaint();
 		drawArea.updateUI();
 		this.repaint();
@@ -2154,7 +2154,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	/**
 	 * @return view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 

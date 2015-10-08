@@ -48,9 +48,9 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
@@ -99,7 +99,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionGeometricModel crossSection;
-	private ViewStateJOGL state;
+	private ViewState state;
 	private Combinable combinable;
 	private ArrayList<String> materialsAvailable;
 	private ArrayList<Face> selectedFacesList;
@@ -119,10 +119,10 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	public ChooseFacesMaterialDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
-		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
+		this.selectedFacesList = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getSelectedFacesList();
+		this.crossSection = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection();
 		this.combinable = intFrame.getCombinable();
 		this.materialsAvailable = this.getExistingMaterialsList();
 
@@ -136,9 +136,9 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private void initComponents() {
 
 		// Redraws the discretized cross section with each face's label.
-		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setIsOn(true);
-		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setLabelOn(true);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		((CrossSectionController) ((IView) intFrame.getView()).getController()).getFacesComposer().getVisualizable().setIsOn(true);
+		((CrossSectionController) ((IView) intFrame.getView()).getController()).getFacesComposer().getVisualizable().setLabelOn(true);
+		((IView) intFrame.getView()).getDrawingArea().recompose();
 
 		int size1 = crossSection.getDataStructure().getFacesList().size();
 		facesLabelList = new String[size1];
@@ -216,7 +216,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 
-				Command commandSelection = new SelectMouseCommandJOGL(intFrame);
+				Command commandSelection = new SelectMouseCommand(intFrame);
 				commandSelection.execute();
 
 			}
@@ -311,7 +311,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 				apply();
 				clearSelectionList();
 				clearSelection();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 
 			}
 		});
@@ -330,7 +330,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 					apply();
 				}
 				clearSelection();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				close();
 			}
 		});
@@ -358,7 +358,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		this.dispose();
 		clearSelection();
 		state.getFaceVisualizable().setLabelOn(false);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
+		((IView) intFrame.getView()).getDrawingArea().setClickedCommand(null);
 
 	}
 
@@ -389,7 +389,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		String[] choices = new String[selectedFaces.length];
 		for (int i = 0; i < selectedFaces.length; i++) {
 			choices[i] = (String) selectedFaces[i];
-			selectedFacesList.add(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(((String) selectedFaces[i])));
+			selectedFacesList.add(((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().getDataStructure().getFace(((String) selectedFaces[i])));
 		}
 
 		listModel = new InnerListModel();
@@ -431,7 +431,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	private void clearSelection() {
 		ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
 		clear.execute();
-		selectedFacesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList();
+		selectedFacesList = ((IView) intFrame.getView()).getController().getSelectedFacesList();
 	}
 
 	/**
@@ -443,7 +443,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		int index = materialsList.getSelectedIndex();
 		String materialLabel = materialsAvailable.get(index);
 		for (int i = 0; i < selectedFacesLabelList.length; i++) {
-			Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
+			Face f = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
 			f.setValue("materialLabel", materialLabel);
 
 		}

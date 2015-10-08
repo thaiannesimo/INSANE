@@ -41,8 +41,8 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.GridBasedMeshConstructor;
@@ -65,7 +65,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.elementSize = elementSize;
 		initComponents();
 	}
@@ -84,7 +84,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
 
 
 		private InternalInterfacePlaneMesh intFrame;
-		private ControllerJOGL controller;
+		private Controller controller;
 
 		/**
 		 * 

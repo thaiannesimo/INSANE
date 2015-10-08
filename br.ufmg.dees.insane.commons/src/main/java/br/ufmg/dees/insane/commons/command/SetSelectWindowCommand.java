@@ -35,7 +35,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -69,20 +69,20 @@ public class SetSelectWindowCommand implements Command {
 		click++;
 
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+		IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 		IPoint3d[] shp = new IPoint3d[4];
 		if (click % 2 != 0) {
 			po = point;
 			PreviewSelectionBoxCommand pz = new PreviewSelectionBoxCommand(parent);
 			pz.setInitialPoint(po);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
+			((IView) parent.getView()).getDrawingArea().setMovedCommand(pz);
 
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		}
 
 		if (click % 2 == 0) {
 
-			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 			IPoint3d p1 = po;
 			IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
 			IPoint3d p3 = new IPoint3d(fin);
@@ -100,32 +100,32 @@ public class SetSelectWindowCommand implements Command {
 			poly.lineTo(shp[3].getX(), shp[3].getY());
 			poly.closePath();
 
-			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
+			HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
 			System.out.println("SetSelectWindow  VerticesList.size(): " + ds.getVerticesList().size());
 			for (int k = 0; k < ds.getVerticesList().size(); k++) {
 				IPoint3d p = ds.getVerticesList().get(k).getCoords();
 				if (poly.contains(p.getX(), p.getY())) {
-					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
-						if (((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().isSelectable()) {
-							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+					if (!((IView) parent.getView()).getController().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
+						if (((IView) parent.getView()).getViewState().getVertexVisualizable().isSelectable()) {
+							((IView) parent.getView()).getController().getSelectedVerticesList().add(ds.getVerticesList().get(k));
 						}
 					}
 
 					LinkedList<Edge> eList = ds.getEdges(ds.getVerticesList().get(k));
 					for (int j = 0; j < eList.size(); j++) {
 						if ((poly.contains(eList.get(j).getVStart().getCoords().getX(), eList.get(j).getVStart().getCoords().getY())) && (poly.contains(eList.get(j).getVEnd().getCoords().getX(), eList.get(j).getVEnd().getCoords().getY()))) {
-							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
-								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
-									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+							if (!((IView) parent.getView()).getController().getSelectedEdgesList().contains(eList.get(j))) {
+								if (((IView) parent.getView()).getViewState().getEdgeVisualizable().isSelectable()) {
+									((IView) parent.getView()).getController().getSelectedEdgesList().add(eList.get(j));
 								}
 							}
 
 							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));
 							for (int i = 0; i < fList.size(); i++) {
 								if (verifyIfInside(poly, fList.get(i))) {
-									if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
-										if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
-											((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+									if (!((IView) parent.getView()).getController().getSelectedFacesList().contains(fList.get(i))) {
+										if (((IView) parent.getView()).getViewState().getFaceVisualizable().isSelectable()) {
+											((IView) parent.getView()).getController().getSelectedFacesList().add(fList.get(i));
 										}
 									}
 
@@ -137,17 +137,17 @@ public class SetSelectWindowCommand implements Command {
 				}
 			}
 
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+			((IView) parent.getView()).getDrawingArea().recompose();
 
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+			((IView) parent.getView()).getDrawingArea().removeAllCommands();
 			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectWindowCommand(parent));
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
+			((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
+			((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 			// ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
+			((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
 			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shp);
 
 		}

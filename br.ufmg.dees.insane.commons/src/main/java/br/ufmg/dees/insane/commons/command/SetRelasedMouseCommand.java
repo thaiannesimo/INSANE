@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
@@ -53,10 +53,10 @@ public class SetRelasedMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setReleasedCommand(cmd);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(false);
+		((IView) intFrame.getView()).getDrawingArea().setReleasedCommand(cmd);
+		((IView) intFrame.getView()).getViewState().setInAction(false);
 //		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 	/** Impossible to undo - not implemented. */

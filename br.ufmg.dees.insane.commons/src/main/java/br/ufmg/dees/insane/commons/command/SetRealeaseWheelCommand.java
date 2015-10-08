@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command.
@@ -50,10 +50,10 @@ public class SetRealeaseWheelCommand implements Command {
 
 	/** The execute method.<br> */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMouseWheelReleasedCmd(cmd);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(false);
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getDrawingArea().setMouseWheelReleasedCmd(cmd);
+		((IView) intFrame.getView()).getViewState().setInAction(false);
+		((IView) intFrame.getView()).getController().compose();
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 	/** Impossible to undo - not implemented. */

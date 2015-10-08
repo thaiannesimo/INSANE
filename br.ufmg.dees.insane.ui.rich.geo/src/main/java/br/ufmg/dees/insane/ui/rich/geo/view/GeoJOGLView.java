@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.geo.view;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
 
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.geo.controller.GeoJOGLPrepController;
  * @author Vilela, Carlos Henrique Belem
  * @since 22 October 2008
  */
-public class GeoJOGLView extends IViewJOGL {
+public class GeoJOGLView extends IView {
 
 	private InternalInterfaceGeoJOGL parent; 
 
@@ -46,7 +46,7 @@ public class GeoJOGLView extends IViewJOGL {
 	 */
 	public GeoJOGLView(InternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new GeoJOGLViewState());
+		super.setViewState(new GeoJOGLViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -55,10 +55,10 @@ public class GeoJOGLView extends IViewJOGL {
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new GeoJOGLPrepController(this));
+		super.setDrawingArea(canvas);
+		super.setController(new GeoJOGLPrepController(this));
 	}
 
 	/**

@@ -26,10 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineRefiningGenerateMeshDialog;
 
@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineRefiningGenerateMeshDi
 public class GenerateRandomMeshVariableDistanceCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	DrawingAreaJOGL da;
+	private Controller controller;
+	DrawingArea da;
 
 
 	/**
@@ -49,8 +49,8 @@ public class GenerateRandomMeshVariableDistanceCommand implements Command {
 	 */
 	public GenerateRandomMeshVariableDistanceCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
@@ -60,8 +60,8 @@ public class GenerateRandomMeshVariableDistanceCommand implements Command {
 	 */
 	public void execute() {
 
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		da = ((IView) intFrame.getView()).getDrawingArea();
 		
 		DefineRefiningGenerateMeshDialog dlg = new DefineRefiningGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame, false);
 		dlg.setVisible(true);

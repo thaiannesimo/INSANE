@@ -38,7 +38,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingFilesCommand;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlot.view.FileSave;
@@ -120,7 +120,7 @@ public class AddSequencesCommand implements Command {
 			parent.setPlotModel(parent.getPlotModel());
 			
 			for (int i = 0; i < seqList.size(); i++) {
-				((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
+				((XYZPlotViewStateJOGL) (parent).getView().getViewState()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
 			}
 			
 //			InternalInterfaceXYZPlotJOGL xyPlotIntFrame = new InternalInterfaceXYZPlotJOGL();
@@ -153,8 +153,8 @@ public class AddSequencesCommand implements Command {
 			parent.getOwner().addInternalFrame(xyPlotIntFrame);
 		}
 
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) parent.getView()).getDrawingArea().display();
+		((IView) parent.getView()).getDrawingArea().recompose();
 
 	}
 

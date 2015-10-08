@@ -44,12 +44,12 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -98,10 +98,10 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private ResourceBundle bundle;
-	private ViewStateJOGL state;
+	private ViewState state;
 	
 	private VertexVisualizable vertexVisualizable;
 	private EdgeVisualizable edgeVisualizable;
@@ -121,10 +121,10 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 	public ConfigureMeshElementsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
-		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
+		this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
 		
 		this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
 		this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
@@ -182,7 +182,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 			public void actionPerformed(ActionEvent e) {
 				vColorButton.setBackground(JColorChooser.showDialog(intFrame, "", vColorButton.getBackground()));
 				state.getVertexVisualizable().setColor(vColorButton.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				setVisible(true);
 			}
 		});
@@ -268,7 +268,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
 			public void actionPerformed(ActionEvent e) {
 				eColorButton.setBackground(JColorChooser.showDialog(intFrame, "", eColorButton.getBackground()));
 				state.getEdgeVisualizable().setColor(eColorButton.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				setVisible(true);
 			}
 		});

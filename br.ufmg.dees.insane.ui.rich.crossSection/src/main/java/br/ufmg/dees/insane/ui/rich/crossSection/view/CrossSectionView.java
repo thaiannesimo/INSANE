@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionControlle
  * @author Roque TODO To change the template for this generated type comment go
  *         to Window - Preferences - Java - Code Style - Code Templates
  */
-public class CrossSectionView extends IViewJOGL {
+public class CrossSectionView extends IView {
 
 	private InternalInterfaceCrossSection parent;
 
@@ -47,7 +47,7 @@ public class CrossSectionView extends IViewJOGL {
 	 */
 	public CrossSectionView(InternalInterfaceCrossSection parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new CrossSectionViewState());
+		super.setViewState(new CrossSectionViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -56,10 +56,10 @@ public class CrossSectionView extends IViewJOGL {
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new CrossSectionController(this));
+		super.setDrawingArea(canvas);
+		super.setController(new CrossSectionController(this));
 	}
 	
 	/**

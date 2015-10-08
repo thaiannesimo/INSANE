@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
@@ -121,8 +121,8 @@ public class NewJOGLModelCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
-				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+				HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
+				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
 				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 
 				stream.writeObject(geofile);

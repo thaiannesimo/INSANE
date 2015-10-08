@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
@@ -59,7 +59,7 @@ public class ElementsAreaLoadsCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {	
-		this.controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		this.controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 		this.selected = controller.getSelectedFacesList();
 	
 		ArrayList<Face> facesList = new ArrayList<Face>();
@@ -69,8 +69,8 @@ public class ElementsAreaLoadsCommand implements Command, Cloneable {
 			new LoadingElementsAreaDialog(intFrame, selected);
 		} else {
 			controller.getSelectedFacesList().addAll(facesList);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
+			((IView) intFrame.getView()).getDrawingArea().display();
 			
 			new LoadingElementsAreaDialog(intFrame, facesList);
 		}

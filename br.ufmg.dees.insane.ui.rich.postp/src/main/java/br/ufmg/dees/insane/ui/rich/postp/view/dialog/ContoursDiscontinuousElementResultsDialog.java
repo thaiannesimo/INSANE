@@ -51,12 +51,12 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.controller.PostpJOGLController;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A dialog to select element discontinuous results contours to show.
@@ -68,8 +68,8 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp intFrame;
+	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 	private JList<String> panelList;
@@ -92,14 +92,14 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public ContoursDiscontinuousElementResultsDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+	public ContoursDiscontinuousElementResultsDialog(GeneralInternalInterfacePostp parent, String[] keys) {
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];
 		}
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 
 		new Thread(new Runnable() {
@@ -269,14 +269,14 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	public void view() {
 		this.state.setDeformedOn(false);
 		if (this.openNewWindowCheckBox.isSelected()) {
-			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
@@ -288,13 +288,13 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 
 			this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
-			((PostpJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setKey(this.textField1.getText());
+			((PostpController) ((IView) intFrame.getView()).getController()).setKey(this.textField1.getText());
 
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		} else {
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
@@ -306,14 +306,14 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 
 			this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
-			((PostpJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setKey(this.textField1.getText());
+			((PostpController) ((IView) intFrame.getView()).getController()).setKey(this.textField1.getText());
 
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		}
 		this.state.getScaleColorsViewState().setIsOn(true);
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) this.intFrame.getView()).getDrawingArea().display();
 	}
 
 	/**
@@ -328,7 +328,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method set the field intFrame from the parameter intFrame.
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

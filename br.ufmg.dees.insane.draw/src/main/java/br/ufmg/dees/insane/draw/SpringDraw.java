@@ -34,7 +34,7 @@ import java.util.ArrayList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -56,7 +56,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DX(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DX(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -66,7 +66,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -145,7 +145,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DY(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DY(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -155,7 +155,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -232,7 +232,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZ(IPoint3d vo, IViewJOGL view, Object represents) {
+		public DZ(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -242,7 +242,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = (3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -320,7 +320,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RX(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RX(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -330,7 +330,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			
 			// computing the points of this draw
 	
@@ -409,7 +409,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RXPlate(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -419,7 +419,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			
 			// computing the points of this draw
 	
@@ -497,7 +497,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RY(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RY(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -507,7 +507,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			
 			// computing the points of this draw
 	
@@ -585,7 +585,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYPlate(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RYPlate(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -595,7 +595,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			
 			// computing the points of this draw
 	
@@ -674,7 +674,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZ(IPoint3d vo, IViewJOGL view, Object represents) {
+		public RZ(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -684,7 +684,7 @@ public abstract class SpringDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			
 			// computing the points of this draw
 	

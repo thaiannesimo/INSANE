@@ -53,19 +53,19 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvasJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvas;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotControllerJOGL;
@@ -85,7 +85,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 
 	private Locale currentLocale;
 	private InsaneProperties properties = new InsaneProperties();
-	private IViewJOGL view = new XYZPlotViewJOGL(this);
+	private IView view = new XYZPlotViewJOGL(this);
 	private JPanel drawArea = new JPanel();
 	private PlotModel model;
 	private NumberFormat numberFormat;
@@ -99,18 +99,18 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private final Command openMaxValuesCmd = new OpenMaxValuesCommand(this);
 
 	// Command Zoom
-	private Command redrawCmd = new RedrawCommandJOGL(this);
+	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
-	private Command zoomInCmd = new ZoomInJOGLCommand(this);
-	private Command zoomOutCmd = new ZoomOutJOGLCommand(this);
-	private Command fitCmd = new ZoomExtentsCommandJOGL(this);
+	private Command zoomInCmd = new ZoomInCommand(this);
+	private Command zoomOutCmd = new ZoomOutCommand(this);
+	private Command fitCmd = new ZoomExtentsCommand(this);
 	private Command zoomAllCmd = new ZoomAllCommand(this);
 	private Command lastZoomCmd = new LastZoomCommand(this);
 	
 //	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-	private Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
 //	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-	private Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
+	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 	
 	
 	private static JToolBar settingsBar = new JToolBar();
@@ -171,11 +171,11 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		this.getContentPane().setLayout(new BorderLayout());
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
-		this.view.getViewStateJOGL().setBgcolor(Color.BLACK);
+		this.drawArea.add(((IView) this.view).getDrawingArea(), BorderLayout.CENTER);
+		this.view.getViewState().setBgcolor(Color.BLACK);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.setInitialInterface();
-		((XYZPlotControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((XYZPlotControllerJOGL) ((IView) this.view).getController()).init();
 		
 	}
 
@@ -186,10 +186,10 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	public void setPlotModel(PlotModel mdl) {
 		
 		this.model = mdl;
-		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setPlotModel(mdl);
-		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setView(view);
-		((IViewJOGL) this.view).getControllerJOGL().init();
-		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
+		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getController()).setPlotModel(mdl);
+		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getController()).setView(view);
+		((IView) this.view).getController().init();
+		Rectangle2D.Double limits = ((IView) this.view).getController().findMinMax();
 		double w = Math.abs(limits.width - limits.x);
 		double h = Math.abs(limits.height - limits.y);
 		double d = 0.0;
@@ -198,15 +198,15 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		} else {
 			d = h;
 		}
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		((IView) this.view).getViewState().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		((IView) this.view).getDrawingArea().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 800.0);
+		((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 800.0);
 
-		this.view.getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		
-		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setDistort(true);
-		((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL().display();
+		((PrintableGridCanvas) ((XYZPlotViewJOGL) this.view).getDrawingArea()).setDistort(true);
+		((XYZPlotViewJOGL) this.view).getDrawingArea().display();
 		
 
 	}
@@ -220,7 +220,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	}
 
 	/** {@inheritDoc} */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return (XYZPlotViewJOGL) this.view;
 	}
 
@@ -304,7 +304,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-			this.getView().getControllerJOGL().fit();
+			this.getView().getController().fit();
 		} catch (Exception e) {
 
 		}
@@ -533,7 +533,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameActivated(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -541,7 +541,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameClosed(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -549,7 +549,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameClosing(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -557,7 +557,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameDeactivated(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -565,7 +565,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameDeiconified(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -573,7 +573,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameIconified(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 	/**(non-Javadoc).
@@ -581,7 +581,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 * @param arg0 arg.
 	 */
 	public void internalFrameOpened(InternalFrameEvent arg0) {
-		this.getView().getDrawingAreaJOGL().display();
+		this.getView().getDrawingArea().display();
 	}
 
 

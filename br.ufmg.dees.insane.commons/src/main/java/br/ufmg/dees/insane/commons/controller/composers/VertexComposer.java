@@ -37,11 +37,11 @@ import com.jogamp.opengl.GLAutoDrawable;
 import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -57,9 +57,9 @@ public class VertexComposer implements Composable {
 
 	public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 	private HalfEdgeDataStructure dataStructure;
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
-	private ControllerJOGL controller;
+	private DrawingArea da;
+	private IView view;
+	private Controller controller;
 	private VertexVisualizable vertexVisualizable;
 	private ArrayList<PointDraw> vertexList;
 	private LinkedList<Vertex> vList;
@@ -70,11 +70,11 @@ public class VertexComposer implements Composable {
 	 * @param view the view
 	 * @param dataStructure the Data Structure
 	 */
-	public VertexComposer(IViewJOGL view, HalfEdgeDataStructure dataStructure) {
+	public VertexComposer(IView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.vertexVisualizable = ((ViewStateJOGL) view.getViewStateJOGL()).getVertexVisualizable();
-		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
-		this.controller = (ControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL();
+		this.vertexVisualizable = ((ViewState) view.getViewState()).getVertexVisualizable();
+		this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
+		this.controller = (Controller) ((IView) this.view).getController();
 		this.dataStructure = dataStructure;
 	}
 
@@ -101,7 +101,7 @@ public class VertexComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {			
+		if (!(this.view.getViewState().isInAction())) {			
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 			Point auxView = da.getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
@@ -116,7 +116,7 @@ public class VertexComposer implements Composable {
 
 				if (controller.getSelectedVerticesList().contains(v)) {
 					pD.setSelected(true);
-					pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+					pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
 				} else if (vertexVisualizable.isCtrlPtsOn()) {
 					if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
 						pD.setSize(1);
@@ -205,12 +205,12 @@ public class VertexComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.view.getViewStateJOGL().getVertexVisualizable().isOn();
+		return this.view.getViewState().getVertexVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.view.getViewStateJOGL().getVertexVisualizable().setIsOn(isOn);
+		this.view.getViewState().getVertexVisualizable().setIsOn(isOn);
 
 	}
 

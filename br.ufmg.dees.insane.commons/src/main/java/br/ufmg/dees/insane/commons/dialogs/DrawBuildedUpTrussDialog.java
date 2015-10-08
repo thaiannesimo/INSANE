@@ -47,13 +47,13 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -113,9 +113,9 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 	private InsaneInterface frame;
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
-	private ViewStateJOGL state;
+	private Controller controller;
+	private DrawingArea da;
+	private ViewState state;
 	private ResourceBundle bundle;
 	private boolean owner = false;
 	private boolean accepted = false;
@@ -140,12 +140,12 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 	public DrawBuildedUpTrussDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
-		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+		this.state = ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		cmdExtents = new ZoomExtentsCommandJOGL(parent);
+		cmdExtents = new ZoomExtentsCommand(parent);
 		cmdOffSet = new OffsetObjectCommand(parent);
 		initComponents();
 	}
@@ -160,9 +160,9 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 		this.owner = true;
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
-		this.controller = ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getModel();
-		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.controller = ((IView) intFrame.getView()).getController();
+		this.dataStructure = ((Controller) ((IView) intFrame.getView()).getController()).getModel();
+		this.state = ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		initComponents();
 		this.setLocationRelativeTo(frame);
@@ -170,7 +170,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener 
 		this.setModal(true);
 		this.validate();
 		this.setVisible(true);
-		cmdExtents = new ZoomExtentsCommandJOGL(intFrame);
+		cmdExtents = new ZoomExtentsCommand(intFrame);
 
 	}
 

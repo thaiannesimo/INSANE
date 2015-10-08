@@ -31,7 +31,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * @author Samuel Penna, Debora Cordeiro
@@ -59,22 +59,22 @@ public class LastZoomCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
 	
-		if (count < (((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 1)) {
-			double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().get(((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 2 - count);
+		if (count < (((IView) parent.getView()).getViewState().getPreviousLimits().size() - 1)) {
+			double[] limits = ((IView) parent.getView()).getViewState().getPreviousLimits().get(((IView) parent.getView()).getViewState().getPreviousLimits().size() - 2 - count);
 		
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(limits);
+		((IView) parent.getView()).getDrawingArea().setLimits(limits[3], limits[4], limits[5]);
+		((IView) parent.getView()).getViewState().setLimits(limits);
 		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setLastZoom(true);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		((IView) parent.getView()).getViewState().setLastZoom(true);
+		((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
+		((IView) parent.getView()).getDrawingArea().recompose();
+		((IView) parent.getView()).getDrawingArea().display();
 		count++;
 		} else {
 			count = 0;
 			
-			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().clear();
-			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().add(((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits());
+			((IView) parent.getView()).getViewState().getPreviousLimits().clear();
+			((IView) parent.getView()).getViewState().getPreviousLimits().add(((IView) parent.getView()).getViewState().getLimits());
 			
 		}
 		

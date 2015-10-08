@@ -31,7 +31,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
@@ -61,7 +61,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {
-		AttributesController controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 		LinkedList<Vertex> selected = new LinkedList<Vertex>();
 		
 		for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
@@ -74,8 +74,8 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				selected.add(controller.getSelectedVerticesList().get(i));
 			}
 			
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
+			((IView) intFrame.getView()).getDrawingArea().display();
 		}
 
 		if (!selected.isEmpty()) {

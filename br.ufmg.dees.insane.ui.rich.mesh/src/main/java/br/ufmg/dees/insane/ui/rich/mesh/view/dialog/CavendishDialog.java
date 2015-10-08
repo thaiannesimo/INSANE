@@ -41,10 +41,10 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.RandomMeshConstructor;
 
@@ -68,7 +68,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 	private JButton closeButton;
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 	private ResourceBundle bundle;
 	private double elementSize;
 
@@ -82,7 +82,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}

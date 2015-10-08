@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
@@ -152,11 +152,11 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 						ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 						FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 						intFrame.validate();
-						((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+						((IView) intFrame.getView()).getController().setModel(dataStructure);
 						// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
 						// .getViewState());
 						intFrame.toFront();
-						intFrame.getView().getControllerJOGL().fit();
+						intFrame.getView().getController().fit();
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
 						intFrame.setPath(path);
@@ -172,7 +172,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 						ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 						FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 						intFrame.validate();
-						((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+						((IView) intFrame.getView()).getController().setModel(dataStructure);
 						// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
 						// .getViewState());
 						//intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
@@ -183,7 +183,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 						intFrame.setPath(path);
 						// frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 						intFrame.toFront();
-						((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+						((IView) intFrame.getView()).getController().fit();
 					}
 				} else {
 					JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg6"), bundle.getString("dlgErrorMsg"), JOptionPane.ERROR_MESSAGE);
@@ -209,8 +209,8 @@ public class OpenNewPlaneGeoModelCommand implements Command {
 //					parent.setPath(path + File.separator + label + ".igeo");
 					ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-					HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
-					GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+					HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
+					GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
 					GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 
 					stream.writeObject(geofile);

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJOGL;
@@ -139,8 +139,8 @@ public class BuildedUpChooseCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();
-				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+				HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
+				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IView) parent.getView()).getViewState();
 				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
 
 				stream.writeObject(geofile);
@@ -158,9 +158,9 @@ public class BuildedUpChooseCommand implements Command {
 	 * @param intFrame internal frame
 	 */
 	public void centralize(FramedStaticLinearInternalInterfaceGeoJOGL intFrame) {
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
+		((IView) intFrame.getView()).getController().fit();
+		((IView) intFrame.getView()).getController().computeBarycenter();
+		((IView) intFrame.getView()).getViewState().setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
 
 	}
 

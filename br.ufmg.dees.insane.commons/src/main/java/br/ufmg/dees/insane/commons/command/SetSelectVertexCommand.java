@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * Command which prepares the Interface to select only vertex / nodes.
@@ -40,9 +40,9 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 public class SetSelectVertexCommand implements Command {
 	
 	private InternalInterface	intFrame;
-	private DrawingAreaJOGL		da;
-	private IViewJOGL 			view;
-	private ViewStateJOGL		viewState;
+	private DrawingArea		da;
+	private IView 			view;
+	private ViewState		viewState;
 
 // *****************************************************************************
 
@@ -52,9 +52,9 @@ public class SetSelectVertexCommand implements Command {
 	 */
 	public SetSelectVertexCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.view = (IViewJOGL) intFrame.getView();
-		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
-		this.da = (DrawingAreaJOGL) view.getDrawingAreaJOGL();
+		this.view = (IView) intFrame.getView();
+		this.viewState = (ViewState) view.getViewState();
+		this.da = (DrawingArea) view.getDrawingArea();
 	}
 
 // ***************************************************************************
@@ -63,7 +63,7 @@ public class SetSelectVertexCommand implements Command {
 	public void execute() {
 		if (intFrame.isKeyboardOn()) {
 			boolean hasFace;
-			if (intFrame.getView().getControllerJOGL().getModel().getFacesList().size() == 0) {
+			if (intFrame.getView().getController().getModel().getFacesList().size() == 0) {
 				hasFace = false;
 			} else {
 				hasFace = true;
@@ -72,11 +72,11 @@ public class SetSelectVertexCommand implements Command {
 		} else {
 			da.removeAllCommands();
 			try {
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+				((IView) intFrame.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 			} catch (IndexOutOfBoundsException obe) {
 				System.out.println(obe.toString());
 			}
-			da.setClickedCommand(new SelectCommandJOGL(intFrame));
+			da.setClickedCommand(new SelectCommand(intFrame));
 			da.setRightClickedCommand(new SelectClearCommand(intFrame));
 			da.setShape(null);
 			

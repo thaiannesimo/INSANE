@@ -33,7 +33,7 @@ import java.util.ArrayList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -59,7 +59,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXP(Edge e, IViewJOGL view, Object represents) {
+		public DXP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -73,7 +73,7 @@ public abstract class PreStrainDraw extends Draw {
 						IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -163,7 +163,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXN(Edge e, IViewJOGL view, Object represents) {
+		public DXN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -177,7 +177,7 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -267,7 +267,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYP(Edge e, IViewJOGL view, Object represents) {
+		public DYP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -281,7 +281,7 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -371,7 +371,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYN(Edge e, IViewJOGL view, Object represents) {
+		public DYN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -385,7 +385,7 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -475,7 +475,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZP(Edge e, IViewJOGL view, Object represents) {
+		public DZP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -489,7 +489,7 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -579,7 +579,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZN(Edge e, IViewJOGL view, Object represents) {
+		public DZN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -593,7 +593,7 @@ public abstract class PreStrainDraw extends Draw {
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
 			// delta value;
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = this.toGlobalI(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -683,7 +683,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXP(Edge e, IViewJOGL view, Object represents) {
+		public RXP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -696,7 +696,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -754,7 +754,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXN(Edge e, IViewJOGL view, Object represents) {
+		public RXN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -767,7 +767,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -824,7 +824,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYN(Edge e, IViewJOGL view, Object represents) {
+		public RYN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -837,7 +837,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -894,7 +894,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYP(Edge e, IViewJOGL view, Object represents) {
+		public RYP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -907,7 +907,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -965,7 +965,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZP(Edge e, IViewJOGL view, Object represents) {
+		public RZP(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -978,7 +978,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -1036,7 +1036,7 @@ public abstract class PreStrainDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZN(Edge e, IViewJOGL view, Object represents) {
+		public RZN(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1049,7 +1049,7 @@ public abstract class PreStrainDraw extends Draw {
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
 			
-			double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 		
 			for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -1105,7 +1105,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DXPF(Edge e, IViewJOGL view, Object represents) {
+			public DXPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1119,7 +1119,7 @@ public abstract class PreStrainDraw extends Draw {
 							IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1209,7 +1209,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DXNF(Edge e, IViewJOGL view, Object represents) {
+			public DXNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1223,7 +1223,7 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1313,7 +1313,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DYPF(Edge e, IViewJOGL view, Object represents) {
+			public DYPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1327,7 +1327,7 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1417,7 +1417,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DYNF(Edge e, IViewJOGL view, Object represents) {
+			public DYNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1431,7 +1431,7 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1521,7 +1521,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DZPF(Edge e, IViewJOGL view, Object represents) {
+			public DZPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1535,7 +1535,7 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1625,7 +1625,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public DZNF(Edge e, IViewJOGL view, Object represents) {
+			public DZNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1639,7 +1639,7 @@ public abstract class PreStrainDraw extends Draw {
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
 				// delta value;
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				// delta = 1;
 				// computing the points of this draw
 				IPoint3d p0 = this.toGlobalF(new IPoint3d(vo.getX(), vo.getY(), vo.getZ()), false);
@@ -1729,7 +1729,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RXPF(Edge e, IViewJOGL view, Object represents) {
+			public RXPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1742,7 +1742,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -1800,7 +1800,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RXNF(Edge e, IViewJOGL view, Object represents) {
+			public RXNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1813,7 +1813,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -1870,7 +1870,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RYNF(Edge e, IViewJOGL view, Object represents) {
+			public RYNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1883,7 +1883,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -1940,7 +1940,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RYPF(Edge e, IViewJOGL view, Object represents) {
+			public RYPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -1953,7 +1953,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 			
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -2011,7 +2011,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RZPF(Edge e, IViewJOGL view, Object represents) {
+			public RZPF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -2024,7 +2024,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 			
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {
@@ -2082,7 +2082,7 @@ public abstract class PreStrainDraw extends Draw {
 			 * @param view view
 			 * @param represents represents
 			 */
-			public RZNF(Edge e, IViewJOGL view, Object represents) {
+			public RZNF(Edge e, IView view, Object represents) {
 				this.setE(e);
 				this.setView(view);
 				this.setRepresents(represents);
@@ -2095,7 +2095,7 @@ public abstract class PreStrainDraw extends Draw {
 				// origin point
 				IPoint3d vo = this.getE().getVEnd().getCoords();
 				
-				double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+				double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 				ArrayList<IPoint3d> plist = new ArrayList<IPoint3d>();
 			
 				for (double i = 0.0; i < Math.PI / 8.0; i += delta / 50) {

@@ -56,7 +56,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -595,8 +595,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 						for (int k = 0; k < leftList.size(); k++) {
 							valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
 							valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
-							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
-							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
+							((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
+							((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
 						}
 
 						// Point Load A
@@ -640,8 +640,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 					fieldDistA.setEnabled(false);
 					fieldDistB.setEnabled(false);
 					
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+					((IView) intFrame.getView()).getDrawingArea().recompose();
+					((IView) intFrame.getView()).getDrawingArea().display();
 				} else {
 					boolean control = false;
 					
@@ -663,8 +663,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 						for (int k = 0; k < leftList.size(); k++) {
 							valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
 							valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
-							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
-							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
+							((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
+							((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
 						}
 
 						// Point Load A
@@ -711,8 +711,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
 						fieldDistA.setEnabled(false);
 						fieldDistB.setEnabled(false);
 						
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-						((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+						((IView) intFrame.getView()).getDrawingArea().recompose();
+						((IView) intFrame.getView()).getDrawingArea().display();
 					} else {
 						fieldDistA.setText("0.0");
 						fieldDistB.setText("" + length);

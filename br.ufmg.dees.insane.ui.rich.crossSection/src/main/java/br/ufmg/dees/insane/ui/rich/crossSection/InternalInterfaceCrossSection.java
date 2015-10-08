@@ -76,7 +76,7 @@ import br.ufmg.dees.insane.commons.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.MoveVertexCommand;
 import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
 import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
 import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
@@ -84,10 +84,10 @@ import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
@@ -104,12 +104,12 @@ import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
@@ -144,7 +144,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private CrossSectionGeometricModel model = new GenericPolygonCrossSectionGeometricModel();
 	private Locale currentLocale;
 	private ResourceBundle bundle;
-	private IViewJOGL view = new CrossSectionView(this);
+	private IView view = new CrossSectionView(this);
 	private InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private JPanel drawArea = new JPanel();
@@ -397,20 +397,20 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command exportModelCmd = new ExportPrescribedDegenerationCommand(this);
 		
 	// Command Zoom
-	private Command redrawCmd = new RedrawCommandJOGL(this);
+	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
-	private Command addCmdZI = new ZoomInJOGLCommand(this);
-	private Command addCmdZO = new ZoomOutJOGLCommand(this);
+	private Command addCmdZI = new ZoomInCommand(this);
+	private Command addCmdZO = new ZoomOutCommand(this);
 	private Command zoomAllCdm = new ZoomAllCommand(this); 
-	private Command addCmdZE = new ZoomExtentsCommandJOGL(this);
+	private Command addCmdZE = new ZoomExtentsCommand(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
-	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
-	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
 	// Command Select
 	private Command cmdSelectwindow = new SelectWindowCommand(this);
-	private Command addCmdSel = new SelectMouseCommandJOGL(this);
+	private Command addCmdSel = new SelectMouseCommand(this);
 	private Command addCmdVSel = new SetSelectVertexCommand(this);
 	private Command addCmdESel = new SetSelectEdgeCommand(this);
 	private Command addCmdFSel = new SetSelectFaceCommand(this);
@@ -505,32 +505,32 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 		this.drawArea.setLayout(new GridLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IView) this.view).getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 
-		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).setCrossSection(model);
-		((CrossSectionController) ((IViewJOGL) this.view).getControllerJOGL()).init();
+		((CrossSectionController) ((IView) this.view).getController()).setCrossSection(model);
+		((CrossSectionController) ((IView) this.view).getController()).init();
 	
 		//Setting the initial limits to use at the zoom commands...
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 3.0);
+		((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 3.0);
 	
 		double[] initialLimits = new double[6];
 		
-		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		initialLimits[0] =  (((IView) this.view).getViewState().getLimits())[0];
+		initialLimits[1] =  (((IView) this.view).getViewState().getLimits())[1];
+		initialLimits[2] =  (((IView) this.view).getViewState().getLimits())[2];
+		initialLimits[3] =  (((IView) this.view).getViewState().getLimits())[3];
+		initialLimits[4] =  (((IView) this.view).getViewState().getLimits())[4];
+		initialLimits[5] =  (((IView) this.view).getViewState().getLimits())[5];
 		
-		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+		((IView) this.view).getViewState().setFirstLimits(initialLimits);		
 				
-		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		((IView) this.view).getViewState().getPreviousLimits().add(initialLimits); 
 		
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
+		((IView) this.view).getDrawingArea().setView((IView) view);
+		((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
 						
 	}
 
@@ -1802,27 +1802,27 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 				showFacesLabelM.setSelected(false);
 			}
 			
-			if (view.getViewStateJOGL().getEdgeVisualizable().isOn()) {
+			if (view.getViewState().getEdgeVisualizable().isOn()) {
 				showEdgesM.setSelected(true);				
 			}
-			if (view.getViewStateJOGL().getEdgeVisualizable().isLabelOn()) {
+			if (view.getViewState().getEdgeVisualizable().isLabelOn()) {
 				showEdgesLabelM.setSelected(true);				
 			}
 			
-			if (view.getViewStateJOGL().getFaceVisualizable().isOn()) {
+			if (view.getViewState().getFaceVisualizable().isOn()) {
 				showFacesM.setSelected(true);				
 			}
-			if (view.getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+			if (view.getViewState().getFaceVisualizable().isLabelOn()) {
 				showFacesLabelM.setSelected(true);				
 			}
 			
-			if (view.getViewStateJOGL().getVertexVisualizable().isOn()) {
+			if (view.getViewState().getVertexVisualizable().isOn()) {
 				showVerticesM.setSelected(true);				
 			}
-			if (view.getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
+			if (view.getViewState().getVertexVisualizable().isLabelOn()) {
 				showVerticesLabelM.setSelected(true);				
 			}
-			if (view.getViewStateJOGL().getVertexVisualizable().isCoordsOn()) {
+			if (view.getViewState().getVertexVisualizable().isCoordsOn()) {
 				showVerticesCoordsM.setSelected(true);				
 			}
 					
@@ -1859,14 +1859,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	}
 
 	/** {@inheritDoc} */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 	
 	/** 
 	 * @param viewGL the view
 	 */
-	public void setViewL(IViewJOGL viewGL) {
+	public void setViewL(IView viewGL) {
 		this.view = viewGL;
 	}
 

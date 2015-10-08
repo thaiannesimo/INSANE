@@ -75,7 +75,7 @@ public class SaveSequencesAsCommand implements Command {
 			if (this.parent.getPlotModel() != null) {
 				validFile = false;
 				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewStateJOGL().getPath()));
+					fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -96,7 +96,7 @@ public class SaveSequencesAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if ((this.parent).getView().getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if ((this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -131,7 +131,7 @@ public class SaveSequencesAsCommand implements Command {
 
 				FileSave file = new FileSave();
 				file.setModel((this.parent).getPlotModel());
-				file.setState((XYZPlotViewStateJOGL) (this.parent).getView().getViewStateJOGL());
+				file.setState((XYZPlotViewStateJOGL) (this.parent).getView().getViewState());
 				
 				stream.writeObject(file);
 				serialStream.flush();

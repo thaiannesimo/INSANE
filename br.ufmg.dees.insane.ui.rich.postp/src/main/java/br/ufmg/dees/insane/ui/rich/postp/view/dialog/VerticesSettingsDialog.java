@@ -49,11 +49,11 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * This class represents a dialog to set the vertices properties.
@@ -100,8 +100,8 @@ public class VerticesSettingsDialog extends JDialog {
 	private JTextField fontColorField;
 	// End of variables declaration
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp intFrame;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
@@ -119,10 +119,10 @@ public class VerticesSettingsDialog extends JDialog {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public VerticesSettingsDialog(GeneralInternalInterfacePostpJOGL parent, boolean modal) {
+	public VerticesSettingsDialog(GeneralInternalInterfacePostp parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -531,9 +531,9 @@ public class VerticesSettingsDialog extends JDialog {
 	private void approvedPerform() {
 		if (allWindowsCheckBox.isSelected()) {
 			for (int i = 0; i < (this.intFrame.getOwner().getDesktop()).getAllFrames().length; i++) {
-				if ((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
-					VertexVisualizable vertexVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewStateJOGL()).getVertexVisualizable();
-					VertexStateVisualizable vertexStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewStateJOGL()).getVertexStateVisualizable();
+				if ((this.intFrame.getOwner().getDesktop()).getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+					VertexVisualizable vertexVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewState()).getVertexVisualizable();
+					VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView()).getViewState()).getVertexStateVisualizable();
 					vertexVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 					vertexVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
 					if (plainRadioButton.isSelected()) {
@@ -560,15 +560,15 @@ public class VerticesSettingsDialog extends JDialog {
 					vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 					vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
-					((GeneralInternalInterfacePostpJOGL) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingAreaJOGL().repaint();
+					((GeneralInternalInterfacePostp) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingArea().repaint();
 					this.intFrame.repaint();
 
 				}
 			}
 
 		} else if (selectedWindowCheckBox.isSelected()) {
-			VertexVisualizable vertexVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).getVertexVisualizable();
-			VertexStateVisualizable vertexStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).getVertexStateVisualizable();
+			VertexVisualizable vertexVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState()).getVertexVisualizable();
+			VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState()).getVertexStateVisualizable();
 
 			vertexVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 			vertexVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -596,7 +596,7 @@ public class VerticesSettingsDialog extends JDialog {
 			vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 			vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) this.intFrame.getView()).getDrawingArea().display();
 			this.intFrame.repaint();
 		}
 

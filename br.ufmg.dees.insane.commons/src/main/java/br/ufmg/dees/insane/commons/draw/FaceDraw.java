@@ -37,7 +37,7 @@ import java.util.LinkedList;
 import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.util.texture.TextureData;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -73,7 +73,7 @@ public class FaceDraw extends Draw {
 	 * @param view the view.
 	 * @param represents the represents.
 	 */
-	public FaceDraw(LinkedList<Vertex> verticesList, IViewJOGL view, Object represents) {
+	public FaceDraw(LinkedList<Vertex> verticesList, IView view, Object represents) {
 		this.verticesList = verticesList;
 		this.setView(view);
 		this.setRepresents(represents);

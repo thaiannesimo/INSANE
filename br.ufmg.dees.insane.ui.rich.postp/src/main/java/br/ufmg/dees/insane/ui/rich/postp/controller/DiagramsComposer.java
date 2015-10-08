@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.commons.draw.DeformedShapeDraw;
 import br.ufmg.dees.insane.commons.draw.DiagramDraw;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.TessellatorCallBackFunction;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  */
 public class DiagramsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> diagramDraw = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
 	private DiagramVisualizable diagramVisualizable;
@@ -82,15 +82,15 @@ public class DiagramsComposer implements Composable {
 	 * @param view The view.
 	 * @param model The model
 	 */
-	public DiagramsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public DiagramsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.modelFemMesh = model;
-		this.diagramVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getDiagramViewState();
+		this.diagramVisualizable = ((PostpViewState) view.getViewState()).getDiagramViewState();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			diagramCompose();
 		}
 	}
@@ -181,7 +181,7 @@ public class DiagramsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			diagramDraw(dr);
 			//diagramDrawT(dr);
 		}
@@ -193,7 +193,7 @@ public class DiagramsComposer implements Composable {
 	 */
 	private void diagramDraw(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
-		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			Iterator<Draw> it = diagramDraw.iterator();
 			while (it.hasNext()) {
 				Draw draw = it.next();

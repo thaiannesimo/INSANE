@@ -46,7 +46,7 @@ import javax.swing.JScrollPane;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
@@ -103,7 +103,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 	public ShowMaterialInformationDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
 		this.instanciables = this.getExistingMaterialsList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.dataStructure = intFrame.getModelCrossSection().getDiscreteDataStructure();						
@@ -120,9 +120,9 @@ public class ShowMaterialInformationDialog extends JDialog {
 		DiscreteCrossSectionModel model = intFrame.getModelCrossSection();
 		state.getMaterialPointVisualizable().setIsOn(true);
 		state.getMaterialPointVisualizable().setLabelOn(true);
-		((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getMaterialPointComposer().setModel(model);
+		((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController()).getMaterialPointComposer().setModel(model);
 						
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
+		((IView) intFrame.getView()).getDrawingArea().recompose();	
 		
 		int size1 = dataStructure.getFacesList().size();
 		pointsLabelList = new String[size1];
@@ -229,7 +229,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 								
 				apply();
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 								
 			}
 		});
@@ -255,7 +255,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 	private void close() {
 		this.dispose();
 		state.getMaterialPointVisualizable().setIsOn(false);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
+		((IView) intFrame.getView()).getDrawingArea().setClickedCommand(null);
 		
 	}
 

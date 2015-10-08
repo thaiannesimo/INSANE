@@ -46,7 +46,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -140,8 +140,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					combinable.getLoadCases().add(loadCase);
 
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
-					((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((AttributesViewState) ((IView) intFrame.getView()).getViewState()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((IView) intFrame.getView()).getDrawingArea().recompose();
 					for (int i = 0; i < loadings.length; i++) {
 
 						loadings[i].removeAllItems();

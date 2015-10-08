@@ -45,11 +45,11 @@ import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -80,7 +80,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 	 * @param parent The parent of the class.
 	 * @param vs The view state
 	 */
-	public DeformedShapeScalesDialog(InsaneInterface parent, ViewStateJOGL vs) {
+	public DeformedShapeScalesDialog(InsaneInterface parent, ViewState vs) {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 
@@ -88,7 +88,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 		this.setIconImage(ico);
 
 		this.parent = parent;
-		diagramVisualizable = ((PostpViewStateJOGL) vs).getDiagramViewState();
+		diagramVisualizable = ((PostpViewState) vs).getDiagramViewState();
 
 		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
@@ -205,7 +205,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 		deformedScale[1] = this.yScaleField.getValue();
 		deformedScale[2] = this.zScaleField.getValue();
 		diagramVisualizable.setDeformedScale(deformedScale);
-		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IView) ((GeneralInternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingArea().recompose();
 	}
 
 	/**
@@ -220,7 +220,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 		deformedScale[1] = 1.0;
 		deformedScale[2] = 1.0;
 		diagramVisualizable.setDeformedScale(deformedScale);
-		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IView) ((GeneralInternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingArea().recompose();
 	}
 
 	// /**

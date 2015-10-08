@@ -42,11 +42,11 @@ import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.ui.rich.postp.ColorsPalette;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -58,21 +58,21 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private final GeneralInternalInterfacePostpJOGL parent;
+	private final GeneralInternalInterfacePostp parent;
 	private final JPanel contentPane;
 	private final JButton okButton;
 	private final JButton cancelButton;
 	private final JCheckBox full8ColorsPaletteCheckBox = new JCheckBox("Full Palette");
 	private final JCheckBox bwr8ColorsPaletteCheckBox = new JCheckBox("BWR Palette");
 	private final JCheckBox grayScale8ColorsPaletteCheckBox = new JCheckBox("Gray Palette");
-	private final ViewStateJOGL state;
+	private final ViewState state;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
-	public ColorsPalette8ChooserDialog(GeneralInternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
+	public ColorsPalette8ChooserDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
 		this.state = vs;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
@@ -123,11 +123,11 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 		addComponent(contentPane, okButton, 110, 265, 80, 30);
 		addComponent(contentPane, cancelButton, 200, 265, 85, 30);
 
-		if (((PostpViewStateJOGL) this.state).getScaleColorsViewState().getPalette().equals("BWR8Colors")) {
+		if (((PostpViewState) this.state).getScaleColorsViewState().getPalette().equals("BWR8Colors")) {
 			this.bwr8ColorsPaletteCheckBox.setSelected(true);
-		} else if (((PostpViewStateJOGL) this.state).getScaleColorsViewState().getPalette().equals("Full8Colors")) {
+		} else if (((PostpViewState) this.state).getScaleColorsViewState().getPalette().equals("Full8Colors")) {
 			this.full8ColorsPaletteCheckBox.setSelected(true);
-		} else if (((PostpViewStateJOGL) this.state).getScaleColorsViewState().getPalette().equals("Gray8Colors")) {
+		} else if (((PostpViewState) this.state).getScaleColorsViewState().getPalette().equals("Gray8Colors")) {
 			this.grayScale8ColorsPaletteCheckBox.setSelected(true);
 		}
 		this.setVisible(true);
@@ -164,20 +164,20 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	public void approvedPerform() {
 		try {
 			if (this.bwr8ColorsPaletteCheckBox.isSelected()) {
-				((PostpViewStateJOGL) this.state).getScaleColorsViewState().setPalette("BWR8Colors");
-				((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+				((PostpViewState) this.state).getScaleColorsViewState().setPalette("BWR8Colors");
+				((IView) this.parent.getView()).getDrawingArea().recompose();
 			} else if (this.full8ColorsPaletteCheckBox.isSelected()) {
-				((PostpViewStateJOGL) this.state).getScaleColorsViewState().setPalette("Full8Colors");
-				((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+				((PostpViewState) this.state).getScaleColorsViewState().setPalette("Full8Colors");
+				((IView) this.parent.getView()).getDrawingArea().recompose();
 			} else if (this.grayScale8ColorsPaletteCheckBox.isSelected()) {
-				((PostpViewStateJOGL) this.state).getScaleColorsViewState().setPalette("Gray8Colors");
-				((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+				((PostpViewState) this.state).getScaleColorsViewState().setPalette("Gray8Colors");
+				((IView) this.parent.getView()).getDrawingArea().recompose();
 			}
 		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/**

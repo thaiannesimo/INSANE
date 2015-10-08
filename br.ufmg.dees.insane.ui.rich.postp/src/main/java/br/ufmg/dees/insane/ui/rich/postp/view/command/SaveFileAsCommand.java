@@ -37,10 +37,10 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpFile;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
 
 /**
@@ -74,8 +74,8 @@ public class SaveFileAsCommand implements Command {
 	 */
 	public void execute() {
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
-			if (((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
+		if (this.parent instanceof GeneralInternalInterfacePostp) {
+			if (((GeneralInternalInterfacePostp) this.parent).getPostpModel() != null) {
 				validFile = false;
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -100,7 +100,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((GeneralInternalInterfacePostpJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((GeneralInternalInterfacePostp) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -118,8 +118,8 @@ public class SaveFileAsCommand implements Command {
 				}
 				String modelName = fileChooser.getSelectedFile().getName();
 				String path = fileChooser.getSelectedFile().getPath();
-				((GeneralInternalInterfacePostpJOGL) this.parent).setModelName(modelName);
-				((GeneralInternalInterfacePostpJOGL) this.parent).setPath(path);
+				((GeneralInternalInterfacePostp) this.parent).setModelName(modelName);
+				((GeneralInternalInterfacePostp) this.parent).setPath(path);
 				save();
 			}
 		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
@@ -176,14 +176,14 @@ public class SaveFileAsCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
+		if (this.parent instanceof GeneralInternalInterfacePostp) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 				PostpFile file = new PostpFile();
-				file.setModel(((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel());
-				file.setViewState((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL());
+				file.setModel(((GeneralInternalInterfacePostp) this.parent).getPostpModel());
+				file.setViewState((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.parent).getView()).getViewState());
 
 				stream.writeObject(file);
 				serialStream.flush();

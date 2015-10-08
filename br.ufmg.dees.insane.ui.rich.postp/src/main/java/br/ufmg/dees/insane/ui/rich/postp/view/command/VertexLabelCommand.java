@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the vertices labels.
@@ -38,25 +38,25 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class VertexLabelCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public VertexLabelCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public VertexLabelCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 
 	public void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().isLabelOn()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(false);
+		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().isLabelOn()) {
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
 		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(true);
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(true);
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -75,7 +75,7 @@ public class VertexLabelCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -83,7 +83,7 @@ public class VertexLabelCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

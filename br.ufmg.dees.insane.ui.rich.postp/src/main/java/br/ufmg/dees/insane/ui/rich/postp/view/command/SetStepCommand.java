@@ -30,10 +30,10 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to a specified step.
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
  */
 public class SetStepCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList<String> steps;
@@ -54,7 +54,7 @@ public class SetStepCommand implements Command {
 	 * @param parent The parent interface.
 	 */
 	public SetStepCommand(JInternalFrame parent) {
-		this.parent = (GeneralInternalInterfacePostpJOGL) parent;
+		this.parent = (GeneralInternalInterfacePostp) parent;
 	}
 
 	/**
@@ -66,12 +66,12 @@ public class SetStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		int index = GeneralInternalInterfacePostpJOGL.getSetStepField().getSelectedIndex();
+		int index = GeneralInternalInterfacePostp.getSetStepField().getSelectedIndex();
 		StepPostp current = (this.parent.getPostpModel().getModelList().get(index));
 		this.parent.setStep(current.getModel());
-		GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText(current.getLabel());
-		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+		GeneralInternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
+		((IView) this.parent.getView()).getController().compose();
+		((IView) this.parent.getView()).getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */
@@ -87,14 +87,14 @@ public class SetStepCommand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

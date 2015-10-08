@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the global axis of the current model.
@@ -38,26 +38,26 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class ViewGlobalAxisCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 
 	/**
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public ViewGlobalAxisCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ViewGlobalAxisCommand(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
 	/** {@inheritDoc} */
 
 	public void execute() {
-		PostpViewStateJOGL state = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL());
+		PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
 		if (state.isGlobalAxisOn()) {
 			state.setGlobalAxisOn(false);
 		} else {
 			state.setGlobalAxisOn(true);
 		}
-		this.intFrame.getView().getDrawingAreaJOGL().display();
+		this.intFrame.getView().getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */
@@ -76,7 +76,7 @@ public class ViewGlobalAxisCommand implements Command {
 	 * The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
@@ -84,7 +84,7 @@ public class ViewGlobalAxisCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

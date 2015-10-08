@@ -46,9 +46,9 @@ import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.LBRefinementMeshConstructor;
@@ -72,7 +72,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		initComponents();
 		this.p1 = p1;
 	}
@@ -81,7 +81,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		initComponents();
 		this.p1 = p1;
 		this.p2 = p2;
@@ -91,7 +91,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		initComponents();
 		this.TESTE = TESTE;
 	}
@@ -128,7 +128,7 @@ public class RefineMeshDialog extends JDialog implements ActionListener {
 
 
 	private InternalInterfacePlaneMesh intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 
 
 	/**

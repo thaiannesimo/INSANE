@@ -38,13 +38,13 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.RestraintsDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -54,11 +54,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class RestraintsStateComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> restraintsOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_STATE_COMPOSER = "RESTRAINTS_STATE_COMPOSER";
 	private LinkedList<Vertex> vertices;
-	private PostpViewStateJOGL postpViewState;
+	private PostpViewState postpViewState;
 	private RestraintsStateVisualizable restraintsStateVisualizable;
 	private MeshVisualizable meshVisualizable;
 
@@ -74,18 +74,18 @@ public class RestraintsStateComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public RestraintsStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public RestraintsStateComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
-		this.restraintsStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getRestraintsStateVisualizable();
-		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.postpViewState = ((PostpViewState) view.getViewState());
+		this.restraintsStateVisualizable = ((PostpViewState) view.getViewState()).getRestraintsStateVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (this.meshVisualizable.isMeshStateOnOff() && this.restraintsStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+		if (this.meshVisualizable.isMeshStateOnOff() && this.restraintsStateVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
+			if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
 				restraintsOnMeshStateCompose();
 			} else {
 				restraintsOnMeshStateComposeSelection();
@@ -209,7 +209,7 @@ public class RestraintsStateComposer implements Composable {
 	private void restraintsOnMeshStateComposeSelection() {
 		restraintsOnMeshStateDraw = new ArrayList<Draw>();
 		Vertex vertex = new Vertex();
-		if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
+		if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
 			Iterator<Vertex> itr = this.vertices.iterator();
 			while (itr.hasNext()) {
 				vertex = itr.next();
@@ -315,7 +315,7 @@ public class RestraintsStateComposer implements Composable {
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
 		gl.glEnable(GL.GL_DEPTH_TEST);
-		if (this.restraintsStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (this.restraintsStateVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = restraintsOnMeshStateDraw.listIterator();

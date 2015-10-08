@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
-	private IViewJOGL view = new SolutionView(this);
+	private IView view = new SolutionView(this);
 	private Locale currentLocale;
 
 	// Commands
@@ -241,13 +241,13 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/** {@inheritDoc} */
 	@Override
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 

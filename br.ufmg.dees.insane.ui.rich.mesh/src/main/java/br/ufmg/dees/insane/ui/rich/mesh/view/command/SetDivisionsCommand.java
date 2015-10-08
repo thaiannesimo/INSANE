@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsNonSelectedDialog;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsSelectedDialog;
 
@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsSelectedDialog;
 public class SetDivisionsCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 
 	/**
 	 * @param parent 
 	 */
 	public SetDivisionsCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		controller.deSelectAll();
 	}
 

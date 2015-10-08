@@ -36,7 +36,7 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.glu.GLU;
 import com.jogamp.opengl.glu.GLUquadric;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -63,7 +63,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXI(Edge e, IViewJOGL view, Object represents) {
+		public DXI(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -73,7 +73,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
@@ -216,7 +216,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXF(Edge e, IViewJOGL view, Object represents) {
+		public DXF(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -226,7 +226,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVEnd().getCoords();
@@ -369,7 +369,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYI(Edge e, IViewJOGL view, Object represents) {
+		public DYI(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -378,7 +378,7 @@ public abstract class ReleaseDraw extends Draw {
 		/** {@inheritDoc} */
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
@@ -520,7 +520,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYF(Edge e, IViewJOGL view, Object represents) {
+		public DYF(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -529,7 +529,7 @@ public abstract class ReleaseDraw extends Draw {
 		/** {@inheritDoc} */
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVEnd().getCoords();
@@ -672,7 +672,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZI(Edge e, IViewJOGL view, Object represents) {
+		public DZI(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -682,7 +682,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVStart().getCoords();
@@ -826,7 +826,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZF(Edge e, IViewJOGL view, Object represents) {
+		public DZF(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -836,7 +836,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 
 			// origin point
 			IPoint3d vo = this.getE().getVEnd().getCoords();
@@ -981,7 +981,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXI(Edge e, IViewJOGL view, Object represents) {
+		public RXI(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -991,7 +991,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVStart().getCoords();
 
 			// computing the points of this draw
@@ -1059,7 +1059,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXF(Edge e, IViewJOGL view, Object represents) {
+		public RXF(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1069,7 +1069,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVEnd().getCoords();
 
 			// computing the points of this draw
@@ -1134,7 +1134,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param e e
 		 * @param view view
 		 */
-		public RYI(Edge e, IViewJOGL view) {
+		public RYI(Edge e, IView view) {
 			this.setE(e);
 			this.setView(view);
 
@@ -1144,7 +1144,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVStart().getCoords();
 
 			double d;
@@ -1208,7 +1208,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param e e
 		 * @param view view
 		 */
-		public RYF(Edge e, IViewJOGL view) {
+		public RYF(Edge e, IView view) {
 			this.setE(e);
 			this.setView(view);
 
@@ -1218,7 +1218,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVEnd().getCoords();
 
 			double d;
@@ -1283,7 +1283,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZI(Edge e, IViewJOGL view, Object represents) {
+		public RZI(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1293,7 +1293,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVStart().getCoords();
 
 			// computing the points of this draw
@@ -1357,7 +1357,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZF(Edge e, IViewJOGL view, Object represents) {
+		public RZF(Edge e, IView view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1367,7 +1367,7 @@ public abstract class ReleaseDraw extends Draw {
 		@Override
 		public void draw(GL2 gl) {
 			// delta value;
-			double delta = 2 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = 2 * ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit();
 			IPoint3d vo = this.getE().getVEnd().getCoords();
 
 			// computing the points of this draw

@@ -34,7 +34,7 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursNodalResultsVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -59,11 +59,11 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 
 	public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
 	private HalfEdgeDataStructure modelFemMesh;
-	private IViewJOGL view;
+	private IView view;
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 	private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
 	private ArrayList<LinkedList<Contour>> contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
-	private PostpViewStateJOGL postpViewState;
+	private PostpViewState postpViewState;
 	private ScaleColorsVisualizable scaleColorsVisualizable;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursState;
 	private String key = "";
@@ -81,23 +81,23 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 	 * @param view The view.
 	 * @param modelFemMesh The model mesh.
 	 */
-	public ContoursNodalLayersResultsComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh) {
+	public ContoursNodalLayersResultsComposer(IView view, HalfEdgeDataStructure modelFemMesh) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
-		this.scaleColorsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getScaleColorsViewState();
-		this.nodalsPlotContoursState = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalsPlotContoursViewState();
+		this.postpViewState = ((PostpViewState) view.getViewState());
+		this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
+		this.nodalsPlotContoursState = ((PostpViewState) view.getViewState()).getNodalsPlotContoursViewState();
 		this.modelFemMesh = modelFemMesh;
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
 		// drawing the nodal plot contours
-		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourElementsDiscontinuousCompose();
 		}
 		// drawing the nodal plot contours on deformed shape
-		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			contourElementsDiscontinuousCompose();
 		}
@@ -189,7 +189,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 							} 
 
 							Loop loop = t.getLoopList().get(0);
-							ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
+							ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
 							ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
 							resLimits = calc.getRespLimits();
 							for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
@@ -203,7 +203,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 							contoursList = calc.getContoursMap();
 							contours.add(contoursList);
 						}
-						((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
+						((PostpController) ((IView) this.view).getController()).setResLimits(resLimits);
 					}
 				}
 			}
@@ -254,7 +254,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 					if (contour.isLine()) {
 						Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
 						
-						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
+						gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
 						gl.glEnable(GL2.GL_LINE_SMOOTH);
 						gl.glBegin(GL2.GL_LINES);
 						gl.glEnable(GL2.GL_LINE_WIDTH);
@@ -313,7 +313,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 						gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
 						gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
 						gl.glPolygonOffset(inc, inc);
-						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
+						gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
 						gl.glBegin(GL2.GL_LINE_STRIP);
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);

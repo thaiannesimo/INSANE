@@ -27,9 +27,9 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.GeneralSettingsDialog;
 
 /**
@@ -39,17 +39,17 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.GeneralSettingsDialog;
  */
 public class GeneralSettingsCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
-	private ViewStateJOGL vs;
+	private ViewState vs;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public GeneralSettingsCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public GeneralSettingsCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
-		this.vs = ((IViewJOGL) this.parent.getView()).getViewStateJOGL();
+		this.vs = ((IView) this.parent.getView()).getViewState();
 	}
 
 	/** {@inheritDoc} */
@@ -73,7 +73,7 @@ public class GeneralSettingsCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -81,7 +81,7 @@ public class GeneralSettingsCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

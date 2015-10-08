@@ -65,7 +65,6 @@ import br.ufmg.dees.insane.commons.command.UndoCommand;
  * This class makes an Interface for INSANE.
  * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
  * @since April 2007
- * @version 08/05/2007 (RLF)
  */
 public class InsaneInterface extends Interface {
 
@@ -120,14 +119,6 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemAbout = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
 	private boolean initialized = false;
 
-	// ToolBars
-	// Add toolbars here
-
-	// Componentes JavaHelp
-	// private HelpSet helpset;
-	// private HelpBroker helpBroker;
-
-	// Initial Interface (INSANE tools + Models)
 	// INSANE tools
 	private final CmdMenu toolCrossSection = new CmdMenu("Cross Section");
 	private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");

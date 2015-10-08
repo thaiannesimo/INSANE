@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.ui.rich.mesh.view;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
 
 /**
@@ -38,17 +38,17 @@ import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
  * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 24 July 2009
  */
-public class MeshJOGLView extends IViewJOGL {
+public class MeshJOGLView extends IView {
 	
-	private InternalInterfaceMeshJOGL parent;
+	private InternalInterfaceMesh parent;
 	
 	/**
 	 * The default constructor.
 	 * @param parent A InternalInterfaceMeshJOGL.
 	 */
-	public MeshJOGLView(InternalInterfaceMeshJOGL parent) {
+	public MeshJOGLView(InternalInterfaceMesh parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new MeshJOGLViewState());
+		super.setViewState(new MeshJOGLViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -57,15 +57,15 @@ public class MeshJOGLView extends IViewJOGL {
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new MeshJOGLController(this));
+		super.setDrawingArea(canvas);
+		super.setController(new MeshJOGLController(this));
 		
 		MeshJOGLViewState meshViewState = new MeshJOGLViewState();
 		//meshViewState.setDistort(false);
 		//meshViewState.initMeshVisualizables;
-		super.setViewStateJOGL(meshViewState);
+		super.setViewState(meshViewState);
 		
 	}
 
@@ -82,7 +82,7 @@ public class MeshJOGLView extends IViewJOGL {
 	 * Return the parent.
 	 * @return the parent
 	 */
-	public InternalInterfaceMeshJOGL getParent() {
+	public InternalInterfaceMesh getParent() {
 		return parent;
 	}
 

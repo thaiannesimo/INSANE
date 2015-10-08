@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ContoursNodalResultsSelectionDialog;
 
 /**
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ContoursNodalResultsSelecti
  */
 public class NodalContourSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
@@ -51,7 +51,7 @@ public class NodalContourSelectionCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public NodalContourSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public NodalContourSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

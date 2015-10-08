@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to copy objects.
@@ -52,22 +52,22 @@ public class CopyObjectsCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		boolean v = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedVerticesList().size() == 0;
-		boolean e = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedEdgesList().size() == 0;
-		boolean f = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList().size() == 0;
+		boolean v = ((IView) intFrame.getView()).getController().getSelectedVerticesList().size() == 0;
+		boolean e = ((IView) intFrame.getView()).getController().getSelectedEdgesList().size() == 0;
+		boolean f = ((IView) intFrame.getView()).getController().getSelectedFacesList().size() == 0;
 		
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
 		if (v && e && f) {
 			new CopyObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new CopyObjectsSelectedCommand(intFrame, hasFaces));
+			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new CopyObjectsSelectedCommand(intFrame, hasFaces));
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		((IView) intFrame.getView()).getDrawingArea().setCursor();
+		((IView) intFrame.getView()).getDrawingArea().setShape(null);
+		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
 	}
 	
 	/** Impossible to undo - not implemented. */

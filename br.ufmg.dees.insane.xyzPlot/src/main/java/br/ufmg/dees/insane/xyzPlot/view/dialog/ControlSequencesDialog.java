@@ -150,7 +150,7 @@ public class ControlSequencesDialog extends JFrame {
 					}
 
 					model.setSequencesList(currentSeqs);
-					((XYZPlotViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+					((XYZPlotViewJOGL) intFrame.getView()).getDrawingArea().display();
 
 				}
 			}

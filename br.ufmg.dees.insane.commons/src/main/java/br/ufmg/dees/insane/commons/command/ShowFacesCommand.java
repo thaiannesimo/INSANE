@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command that makes only the edges visible.
@@ -52,13 +52,13 @@ public class ShowFacesCommand implements Command {
 	 */
 	public void execute() {
 		
-			if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().isOn()) {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(false);
+			if ((((IView) parent.getView()).getViewState()).getFaceVisualizable().isOn()) {
+				(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(false);
 			} else {
-				(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+				(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
 			}
 				
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+			((IView) parent.getView()).getDrawingArea().recompose();	
 		}
 		
 		

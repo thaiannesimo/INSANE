@@ -45,8 +45,8 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -88,7 +88,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 	private JPanel panel;
 	private InternalInterfaceCrossSection intFrame;
-	private ViewStateJOGL state;
+	private ViewState state;
 		
 
 	/**
@@ -99,7 +99,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	public DiscretizeCrossSectionDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -184,12 +184,12 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				
 				ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 				
-				CrossSectionGeometricModel crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
+				CrossSectionGeometricModel crossSection = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection();
 				
 				pointList = crossSection.getPointsList();			
 						
-				double maxX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMaxX(pointList);
-				double minX = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMinX(pointList);
+				double maxX = ((CrossSectionController) ((IView) intFrame.getView()).getController()).calculeMaxX(pointList);
+				double minX = ((CrossSectionController) ((IView) intFrame.getView()).getController()).calculeMinX(pointList);
 
 				double deltaX = Math.abs(maxX - minX);
 
@@ -197,8 +197,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 
 				double dx = deltaX / divX;
 
-				double maxY = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMaxY(pointList);
-				double minY = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).calculeMinY(pointList);
+				double maxY = ((CrossSectionController) ((IView) intFrame.getView()).getController()).calculeMaxY(pointList);
+				double minY = ((CrossSectionController) ((IView) intFrame.getView()).getController()).calculeMinY(pointList);
 
 				double deltaY = Math.abs(maxY - minY);
 
@@ -374,17 +374,17 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				discreteIntFrame.setCombinable(intFrame.getCombinable());	
 				discreteIntFrame.setPath(intFrame.getPath());
 				discreteIntFrame.setModelName(intFrame.getModelName());
-				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
+				((IView) discreteIntFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getLimits());
 						
 				discreteIntFrame.setModel(dCS);
 								
 				//Setting the HashMap... 
-				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorBodyList(((FaceVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable()).getColorBodyList());
+				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IView) discreteIntFrame.getView()).getController()).getDiscretizationComposer().getVisualizable()).setColorBodyList(((FaceVisualizable) ((CrossSectionController) ((IView) intFrame.getView()).getController()).getFacesComposer().getVisualizable()).getColorBodyList());
 				//Setting the line color...
-				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IViewJOGL) discreteIntFrame.getView()).getControllerJOGL()).getDiscretizationComposer().getVisualizable()).setColorLine(((EdgeVisualizable) ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().getVisualizable()).getColor());
+				((DiscretizationVisualizable) ((DiscreteCrossSectionController) ((IView) discreteIntFrame.getView()).getController()).getDiscretizationComposer().getVisualizable()).setColorLine(((EdgeVisualizable) ((CrossSectionController) ((IView) intFrame.getView()).getController()).getEdgesComposer().getVisualizable()).getColor());
 				
-				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-				((IViewJOGL) discreteIntFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) discreteIntFrame.getView()).getViewState().setLimitsHasChanged(true);
+				((IView) discreteIntFrame.getView()).getDrawingArea().recompose();
  				
 				close();
 				
@@ -418,14 +418,14 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 	/**
 	 * @return the state
 	 */
-	public ViewStateJOGL getState() {
+	public ViewState getState() {
 		return state;
 	}
 
 	/**
 	 * @param state the state to set
 	 */
-	public void setState(ViewStateJOGL state) {
+	public void setState(ViewState state) {
 		this.state = state;
 	}
 

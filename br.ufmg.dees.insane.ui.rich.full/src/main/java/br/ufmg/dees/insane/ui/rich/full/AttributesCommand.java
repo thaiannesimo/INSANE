@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.Matrix4f;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
@@ -124,16 +124,16 @@ public class AttributesCommand implements Command {
 
 		//Completion of the creation of the Internal Interface Attributes:
 		newIntFrame.validate();
-		newIntFrame.setModel(this.intFrame.getView().getControllerJOGL().getModel().clone());		
+		newIntFrame.setModel(this.intFrame.getView().getController().getModel().clone());		
 		this.intFrame.getOwner().addInternalFrame(newIntFrame);		
 		newIntFrame.toFront();	
 	
 		if (newCombinable.getAnalysisModel() instanceof Grid) {
 			RotationInX rotationX = new RotationInX(-90);
-			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationX);
+			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationX);
 			
-			Matrix4f thisRot = new Matrix4f(((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
-			((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setThisRot(thisRot);
+			Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
+			((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);
 		}
 	}
 
@@ -164,13 +164,13 @@ public class AttributesCommand implements Command {
 		
 		if (newCombinable.getAnalysisModel() instanceof Plate) {
 			RotationInX rotationX = new RotationInX(70);
-			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationX);
+			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationX);
 
 			RotationInZ rotationZ = new RotationInZ(30);
-			((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().addTransformation(rotationZ);
+			((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationZ);
 			
-			Matrix4f thisRot = new Matrix4f(((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
-			((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setThisRot(thisRot);			
+			Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
+			((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);			
 		}
 	}
 	

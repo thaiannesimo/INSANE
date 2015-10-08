@@ -38,12 +38,12 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.RestraintsDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -53,11 +53,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class RestraintsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> restraintsDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
-	private PostpViewStateJOGL postpViewState;
+	private PostpViewState postpViewState;
 	private RestraintsVisualizable restraintsVisualizable;
 
 	/**
@@ -72,18 +72,18 @@ public class RestraintsComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public RestraintsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public RestraintsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
-		this.restraintsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getRestraintsVisualizable();
+		this.postpViewState = ((PostpViewState) view.getViewState());
+		this.restraintsVisualizable = ((PostpViewState) view.getViewState()).getRestraintsVisualizable();
 		this.vertices = model.getVerticesList();
 	}
 
 	/** {@inheritDoc} */
 
 	public void compose() {
-		if (this.restraintsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+		if (this.restraintsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
+			if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
 				restraintsCompose();
 			} else {
 				restraintsComposeSelection();
@@ -155,7 +155,7 @@ public class RestraintsComposer implements Composable {
 				// Restraint RX
 				if (rrx) {
 					Draw draw;					
-					if (((String) this.view.getControllerJOGL().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
+					if (((String) this.view.getController().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
 						draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);	
 					} else {
 						draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -167,7 +167,7 @@ public class RestraintsComposer implements Composable {
 				// Restraint RY
 				if (rry) {
 					Draw draw;
-					if (((String) this.view.getControllerJOGL().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
+					if (((String) this.view.getController().getModel().getValue("GlobalAnalysisModel")).equals("ReissnerMindlinPlate")) {
 						draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);						
 					} else {
 						draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);						
@@ -197,7 +197,7 @@ public class RestraintsComposer implements Composable {
 		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
+			if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(vertex)) {
 				boolean rdx = false;
 				boolean rdy = false;
 				boolean rdz = false;
@@ -277,7 +277,7 @@ public class RestraintsComposer implements Composable {
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
 		gl.glEnable(GL.GL_DEPTH_TEST);
-		if (this.restraintsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (this.restraintsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = restraintsDraw.listIterator();

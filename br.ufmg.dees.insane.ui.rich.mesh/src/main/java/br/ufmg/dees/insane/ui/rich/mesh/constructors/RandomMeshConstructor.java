@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.RandomMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
  */
 public class RandomMeshConstructor implements Runnable {
 
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
 	private double elementSize;
@@ -50,7 +50,7 @@ public class RandomMeshConstructor implements Runnable {
 	 * @param controller The controller to be set.
 	 * @param elementSize The average size of the sides of the triangular elements.
 	 */
-	public RandomMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
+	public RandomMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, double elementSize) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
@@ -98,8 +98,8 @@ public class RandomMeshConstructor implements Runnable {
 			controller.getModel().setValue("originalDataStructure", originalDataStructure);	
 
 			controller.deSelectAll();
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 
 
 			try {

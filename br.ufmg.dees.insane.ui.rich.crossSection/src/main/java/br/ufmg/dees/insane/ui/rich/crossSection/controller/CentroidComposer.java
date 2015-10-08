@@ -36,9 +36,9 @@ import com.jogamp.opengl.GLAutoDrawable;
 import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -57,8 +57,8 @@ public class CentroidComposer implements Composable {
 	private int control;
 	private CrossSectionGeometricModel crossSection;
 	private DiscreteCrossSectionModel discreteCrossSection;
-	private IViewJOGL view;
-	private ControllerJOGL controller;
+	private IView view;
+	private Controller controller;
 	private CentroidVisualizable visualizable;
 	private ArrayList<PointDraw> pList;
 	private GLUT glut = new GLUT();
@@ -71,10 +71,10 @@ public class CentroidComposer implements Composable {
 	 * @param view the view
 	 * @param crossSection the crossSection
 	 */
-	public CentroidComposer(IViewJOGL view, CrossSectionGeometricModel crossSection) {
+	public CentroidComposer(IView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getCentroidVisualizable();
-		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
+		this.visualizable = ((CrossSectionViewState) view.getViewState()).getCentroidVisualizable();
+		this.controller = ((IView) this.view).getController();
 		this.crossSection = crossSection;
 		this.control = 1;
 
@@ -85,10 +85,10 @@ public class CentroidComposer implements Composable {
 	 * @param view the view
 	 * @param discreteCrossSection the discreteCrossSection
 	 */
-	public CentroidComposer(IViewJOGL view, DiscreteCrossSectionModel discreteCrossSection) {
+	public CentroidComposer(IView view, DiscreteCrossSectionModel discreteCrossSection) {
 		this.view = view;
-		this.visualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getCentroidVisualizable();
-		this.controller = ((IViewJOGL) this.view).getControllerJOGL();
+		this.visualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getCentroidVisualizable();
+		this.controller = ((IView) this.view).getController();
 		this.discreteCrossSection = discreteCrossSection;
 		this.control = 2;
 
@@ -141,9 +141,9 @@ public class CentroidComposer implements Composable {
 
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = this.view.getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2);
 
 		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -249,14 +249,14 @@ public class CentroidComposer implements Composable {
 	/**
 	 * @return the controller
 	 */
-	public ControllerJOGL getController() {
+	public Controller getController() {
 		return controller;
 	}
 
 	/**
 	 * @param controller the controller to set
 	 */
-	public void setController(ControllerJOGL controller) {
+	public void setController(Controller controller) {
 		this.controller = controller;
 	}
 

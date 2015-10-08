@@ -31,7 +31,7 @@ import javax.swing.JFileChooser;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.HEDSPersistence;
 
@@ -46,41 +46,36 @@ import br.ufmg.dees.insane.persistence.HEDSPersistence;
 public class LoadXmlCommand implements Command {
 
 	private InsaneInternalInterface parent;
-
-	private JFileChooser chooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private HalfEdgeDataStructure heds;
-	//private File newdirPath;
+	
+	private JFileChooser chooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
 
 	/**
 	 * the {@link Constructor#}.
-	 * 
 	 * @param parent the internal interface
 	 */
 
 	public LoadXmlCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
 	}
-
+	
 	/**
 	 * Open and draw the elements described on a XML file.
 	 */
 
 	public void execute() {
-
 		chooser.setFileFilter(filter);
 		int returnVal = chooser.showOpenDialog(parent);
-
 		if (returnVal == JFileChooser.APPROVE_OPTION) {
 			File newdirPath = chooser.getSelectedFile();
 
 			heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
 
-			(((IViewJOGL) parent.getView()).getControllerJOGL()).setModel(heds);
-			(((IViewJOGL) parent.getView()).getControllerJOGL()).fit();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
-
+			(((IView) parent.getView()).getController()).setModel(heds);
+			(((IView) parent.getView()).getController()).fit();
+			((IView) parent.getView()).getDrawingArea().recompose();
+			((IView) parent.getView()).getDrawingArea().display();
 		}
 	}
 

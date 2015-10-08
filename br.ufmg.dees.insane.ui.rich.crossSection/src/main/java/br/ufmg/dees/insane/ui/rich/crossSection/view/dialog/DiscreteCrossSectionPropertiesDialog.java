@@ -45,7 +45,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
@@ -113,7 +113,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	public DiscreteCrossSectionPropertiesDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (DiscreteCrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -123,7 +123,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 	 */
 	private void initComponents() {
 
-	DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDiscreteCrossSectionModel(); 
+	DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController()).getDiscreteCrossSectionModel(); 
 	
 	HalfEdgeDataStructure data = model.getDiscreteDataStructure();	
 	

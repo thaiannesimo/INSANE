@@ -42,7 +42,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CircularCrossSectionGeometricModel;
@@ -86,7 +86,7 @@ public class DrawCircleDialog extends JDialog {
 		public DrawCircleDialog(InternalInterfaceCrossSection parent, boolean modal) {
 			super(parent.getOwner(), modal);
 			this.intFrame = parent;
-			this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (CrossSectionViewState) ((IView) intFrame.getView()).getViewState();
 			this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 			initComponents();
 		}
@@ -187,7 +187,7 @@ public class DrawCircleDialog extends JDialog {
 
 				public void actionPerformed(ActionEvent event) {
 					
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCS();
 				
 				//center
 				IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()),
@@ -203,12 +203,12 @@ public class DrawCircleDialog extends JDialog {
 					}					
 				}
 				
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();	
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
-				((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).compose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).setCrossSection(cS);
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();	
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).getFacesComposer().setCrossSection(cS);
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).getEdgesComposer().setCrossSection(cS);
+				((CrossSectionController) ((IView) intFrame.getView()).getController()).compose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 	    		System.out.println(" I draw polygons!");
 	    					
 				close();

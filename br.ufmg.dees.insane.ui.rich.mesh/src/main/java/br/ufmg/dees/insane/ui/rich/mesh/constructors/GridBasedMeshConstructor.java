@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodeGeneration.GridBasedMesh;
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
  */
 public class GridBasedMeshConstructor implements Runnable {
 
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure newDataStructure = null;
 	private Face initial;
@@ -55,7 +55,7 @@ public class GridBasedMeshConstructor implements Runnable {
 	 * @param elementSize The average size of the sides of the triangular elements.
 	 * @param hex The boolean that defines the grid type.
 	 */
-	public GridBasedMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure, Face initial, double elementSize, boolean hex) {
+	public GridBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure, Face initial, double elementSize, boolean hex) {
 		super();
 		this.controller = controller;
 		this.originalDataStructure = originalDataStructure;
@@ -105,8 +105,8 @@ public class GridBasedMeshConstructor implements Runnable {
 			controller.getModel().setValue("originalDataStructure", originalDataStructure);	
 
 			controller.deSelectAll();
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 
 
 			try {

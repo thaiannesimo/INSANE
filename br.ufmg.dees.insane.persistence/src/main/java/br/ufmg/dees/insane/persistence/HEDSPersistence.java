@@ -38,8 +38,6 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamWriter;
 
@@ -49,13 +47,10 @@ import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 
-import com.sun.corba.se.spi.ior.MakeImmutable;
-
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructFace;
@@ -67,6 +62,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle XML files.
@@ -84,6 +80,7 @@ public class HEDSPersistence implements Serializable {
 	private static HalfEdgeDataStructure heds;
 	private String path;
 	private String name;
+	private String extension = ".xml";
 	private static FileReader fi;
 
 	/** creating the axiom factory. */
@@ -103,13 +100,13 @@ public class HEDSPersistence implements Serializable {
 
 
 	/**
-	 * Default Constructor
+	 * Default Constructor.
 	 */
 	public HEDSPersistence() {
 	}
 
 	/**
-	 * Constructor
+	 * Constructor.
 	 * @param heds the dataStructure
 	 * @param path the name of the file
 	 */
@@ -446,7 +443,7 @@ public class HEDSPersistence implements Serializable {
 		init();
 		File newdirPath = new File(path);
 		fillFileFromHEDS(heds);
-		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + ".xml");
+		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
 	}	
 
 	/**
@@ -458,7 +455,7 @@ public class HEDSPersistence implements Serializable {
 		initDegeneration();
 		File newdirPath = new File(path);
 		fillDegenerationFileFromHEDS(heds);
-		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + ".xml");
+		serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
 	}	
 
 	/**
@@ -728,5 +725,13 @@ public class HEDSPersistence implements Serializable {
 			}
 		}
 		return heds;
+	}
+
+	public String getExtension() {
+		return extension;
+	}
+
+	public void setExtension(String extension) {
+		this.extension = extension;
 	}
 }

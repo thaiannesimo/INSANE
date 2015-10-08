@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command that makes every thing visible.
@@ -49,14 +49,14 @@ public class ShowDefaultCommand implements Command {
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(false);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(false);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(false);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
+		(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setLabelOn(false);
+		(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
+		(((IView) parent.getView()).getViewState()).getFaceVisualizable().setLabelOn(false);
+		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
+		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setLabelOn(false);
+		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setCoordsOn(false);
+		((IView) parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */

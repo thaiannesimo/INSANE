@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -63,7 +63,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 
 	/** Execute method. */
 	public void execute() {
-		AttributesController controller = (AttributesController) ((IViewJOGL) this.intFrame.getView()).getControllerJOGL();
+		AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
 		LinkedList<Edge> selectedEdge = null;
 		LinkedList<Face> selectedFace = null;
 		
@@ -124,8 +124,8 @@ public class ElementAttributesCommand implements Command, Cloneable {
 					selectedEdge.add(controller.getSelectedEdgesList().get(i));
 				}
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 			}			
 		}
 		

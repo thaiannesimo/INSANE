@@ -53,7 +53,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -340,7 +340,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 					DoublePointValues values = new DoublePointValues();
 					for (int k = 0; k < leftList.size(); k++) {
 						values.addPointValue((Double) tableLoads.getComponentValue(k));
-						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
+						((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(k));
 					}
 					this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
 				}
@@ -352,8 +352,8 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 				btnAccept.setEnabled(false);
 				btnNewLoading.setEnabled(true);
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
@@ -367,7 +367,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
 				btnModify.setEnabled(false);
 			}
 		}
-		this.intFrame.getView().getDrawingAreaJOGL().recompose();
+		this.intFrame.getView().getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */

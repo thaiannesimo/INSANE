@@ -42,14 +42,14 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.LoadXmlCommand;
 import br.ufmg.dees.insane.commons.command.SaveAsXmlCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawCBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawLBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.DrawUniversalBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveFileGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveGeoCommand;
 
 /**
  * The Internal Interface CrossSection.
@@ -100,7 +100,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
 		menus = super.getMenuList();
 		menus.add(getMenuDrawB());
 		
-		((DrawingAreaJOGL) ((GeoJOGLView) this.getView()).getDrawingAreaJOGL()).removeAllCommands();
+		((DrawingArea) ((GeoJOGLView) this.getView()).getDrawingArea()).removeAllCommands();
 		this.setStateButtons();
 		
 		return menus;

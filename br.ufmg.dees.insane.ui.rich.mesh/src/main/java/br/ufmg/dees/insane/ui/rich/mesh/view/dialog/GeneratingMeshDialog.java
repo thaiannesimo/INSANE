@@ -77,7 +77,7 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
 			setEnabled(true);
 			setVisible(true);
 			this.setAlwaysOnTop(true);
-			intFrame.getView().getViewStateJOGL().getVertexStateVisualizable().setIsOn(false);
+			intFrame.getView().getViewState().getVertexStateVisualizable().setIsOn(false);
 			throw new RuntimeException();
 		}		
 	}

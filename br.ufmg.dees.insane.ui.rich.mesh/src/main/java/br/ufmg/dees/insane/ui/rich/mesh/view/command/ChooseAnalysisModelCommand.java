@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseAnalysisModelDialog;
 
 /**
@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ChooseAnalysisModelDialog;
  */
 public class ChooseAnalysisModelCommand implements Command {
 	
-	private InternalInterfaceMeshJOGL	intFrame;
+	private InternalInterfaceMesh	intFrame;
 
     
     /**
      *  @param parent The parent InternalInterface
      */
-    public ChooseAnalysisModelCommand(InternalInterfaceMeshJOGL parent) {
+    public ChooseAnalysisModelCommand(InternalInterfaceMesh parent) {
     	this.intFrame = parent;
 	
     }

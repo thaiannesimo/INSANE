@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import java.util.LinkedList;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.transfiniteMapping.mesh.TransfiniteMapping;
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
  */
 public class TransfiniteMeshConstructor implements Runnable {
 
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure newDataStructure = null;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private LinkedList<Edge> outerEdges = null;
@@ -53,7 +53,7 @@ public class TransfiniteMeshConstructor implements Runnable {
 	 * @param originalDataStructure The originalDataStructure to be set.
 	 * @param controller The controller to be set.
 	 */
-	public TransfiniteMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalDataStructure) {
+	public TransfiniteMeshConstructor(Controller controller, HalfEdgeDataStructure originalDataStructure) {
 		super();
 		this.controller = controller;
 		this.newDataStructure = new HalfEdgeDataStructure();
@@ -129,8 +129,8 @@ public class TransfiniteMeshConstructor implements Runnable {
 			controller.setModel(newDataStructure);
 
 			controller.deSelectAll();
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 
 
 			try {

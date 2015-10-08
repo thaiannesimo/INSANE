@@ -34,7 +34,7 @@ import java.util.LinkedList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -71,7 +71,7 @@ public class PolygonDraw extends CrossSectionDraw {
 	 * @param pointsList the list of points.
 	 * @param view the view.
 	 */
-	public PolygonDraw(ArrayList<IPoint3d> pointsList, IViewJOGL view) {
+	public PolygonDraw(ArrayList<IPoint3d> pointsList, IView view) {
 		this.setPointsList(pointsList);
 		this.setView(view);
 	}
@@ -155,7 +155,7 @@ public class PolygonDraw extends CrossSectionDraw {
 		shape = new Polygon();
 			
 			for (int i = 0; i < this.getPointsList().size(); i++) {
-				Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.getPointsList().get(i));
+				Point pv = ((IView) this.getView()).getDrawingArea().getViewPoint(this.getPointsList().get(i));
 				shape.addPoint(pv.x, pv.y);	
 			} 
 		

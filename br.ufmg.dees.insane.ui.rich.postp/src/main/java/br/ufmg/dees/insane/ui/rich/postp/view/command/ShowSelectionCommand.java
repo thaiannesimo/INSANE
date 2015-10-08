@@ -30,14 +30,14 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.controller.PostpJOGLController;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to show or ride the selected objects.
@@ -46,14 +46,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class ShowSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp parent;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ShowSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -67,29 +67,29 @@ public class ShowSelectionCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {
-		state = (PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL();
-		ArrayList<Object> selections = ((IViewJOGL) this.parent.getView()).getControllerJOGL().getSelection();
+		state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
+		ArrayList<Object> selections = ((IView) this.parent.getView()).getController().getSelection();
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();
 			if (obj instanceof Vertex) {
 				state.getVertexVisualizable().getInvisibleList().add(obj);
-				if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().contains(obj)) {
-					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertex) obj);
+				if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList().contains(obj)) {
+					((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList().add((Vertex) obj);
 				}
 			}
 			if (obj instanceof Face) {
 				state.getFaceVisualizable().getInvisibleList().add(obj);
-				if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleFacesList().contains(obj)) {
-					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleFacesList().add((Face) obj);
+				if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList().contains(obj)) {
+					((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList().add((Face) obj);
 				}
 				HalfEdgeDataStructure dtSt = new HalfEdgeDataStructure();
 				LinkedList<Edge> edges = dtSt.getEdges((Face) obj);
 				for (Iterator<Edge> iterator = edges.iterator(); iterator.hasNext();) {
 					Edge ed = (Edge) iterator.next();
 					state.getEdgeVisualizable().getInvisibleList().add(ed);
-					if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleEdgesList().contains(ed)) {
-						((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleEdgesList().add((Edge) ed);
+					if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList().contains(ed)) {
+						((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList().add((Edge) ed);
 					}
 				}
 
@@ -104,7 +104,7 @@ public class ShowSelectionCommand implements Command {
 
 			}
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 
 	}
 
@@ -124,7 +124,7 @@ public class ShowSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -132,7 +132,7 @@ public class ShowSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -140,7 +140,7 @@ public class ShowSelectionCommand implements Command {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -148,7 +148,7 @@ public class ShowSelectionCommand implements Command {
 	 * The method sets the PostpViewStateJOGL.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

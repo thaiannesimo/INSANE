@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
@@ -53,7 +53,7 @@ public class VerifyDataConsistenceCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		String msg = intFrame.getCombinable().verifyDataConsistency(((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel());
+		String msg = intFrame.getCombinable().verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
 		
 		if (msg.equals(""))	{
 			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!", JOptionPane.INFORMATION_MESSAGE);

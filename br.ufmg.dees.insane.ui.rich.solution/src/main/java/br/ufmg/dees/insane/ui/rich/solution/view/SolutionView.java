@@ -25,13 +25,13 @@
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
  */
-public class SolutionView extends IViewJOGL {
+public class SolutionView extends IView {
 
 	private InternalInterfaceSolution parent;
 
@@ -41,9 +41,9 @@ public class SolutionView extends IViewJOGL {
 	 */
 	public SolutionView(InternalInterfaceSolution parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new SolutionViewState());
-		super.setDrawingAreaJOGL(this.getDrawingAreaJOGL());
-		super.setControllerJOGL(null);
+		super.setViewState(new SolutionViewState());
+		super.setDrawingArea(this.getDrawingArea());
+		super.setController(null);
 	}
 
 	/**

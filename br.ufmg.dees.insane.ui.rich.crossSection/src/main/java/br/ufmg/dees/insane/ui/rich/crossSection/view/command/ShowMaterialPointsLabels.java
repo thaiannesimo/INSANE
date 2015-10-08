@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
@@ -54,15 +54,15 @@ public class ShowMaterialPointsLabels implements Command {
 		show++;
 		//if show is odd...
 		if (show % 2 != 0) {
-			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
-			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setLabelOn(true);
+			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setIsOn(true);
+			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setLabelOn(true);
 		//if show is even...
 		} else { 
-			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setIsOn(true);
-			((DiscreteCrossSectionViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL()).getMaterialPointVisualizable().setLabelOn(false);
+			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setIsOn(true);
+			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setLabelOn(false);
 		}
 		
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IView) parent.getView()).getDrawingArea().recompose();	
 
 	}
 

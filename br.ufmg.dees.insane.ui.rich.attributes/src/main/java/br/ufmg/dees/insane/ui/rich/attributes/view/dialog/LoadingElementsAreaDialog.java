@@ -55,7 +55,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -404,7 +404,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
 					for (int j = 0; j < leftList.size(); j++) {
 						values.addPointValue((Double) tableLoads.getComponentValue(j));
-						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+						((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(j));
 					}				
 					
 					for (int j = 0; j < faceList.get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
@@ -440,8 +440,8 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 				btnNewLoading.setEnabled(true);
 				btnNewAreaLoad.setEnabled(true);
 				
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}

@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * This class is a implementation of the interface Command.
@@ -47,7 +47,7 @@ public class VectorResultsNodalsCommand implements Command {
 	 * The constructor of this class.
 	 * @param parent The parent interface.
 	 */
-	public VectorResultsNodalsCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public VectorResultsNodalsCommand(GeneralInternalInterfacePostp parent) {
 //		this.parent = parent;
 	}
 

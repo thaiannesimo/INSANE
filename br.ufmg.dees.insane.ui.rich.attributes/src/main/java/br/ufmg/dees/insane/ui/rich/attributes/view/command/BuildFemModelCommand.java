@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
@@ -50,7 +50,7 @@ public class BuildFemModelCommand implements Command {
 	public void execute() {
 		intFrame.getBtnExportXMLFem().setEnabled(true);
 		intFrame.getItemExportFEM().setEnabled(true);
-		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel()));		
+		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IView) intFrame.getView()).getController().getModel()));		
 	}
 
 	/** Impossible to redo - Not implemented. */

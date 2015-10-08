@@ -40,10 +40,10 @@ import com.jogamp.opengl.glu.GLUtessellatorCallback;
 import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -71,8 +71,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class FacesComposer implements Composable {
 
 	private HalfEdgeDataStructure dataStructure;
-	private IViewJOGL view;
-	private ControllerJOGL controller;
+	private IView view;
+	private Controller controller;
 	private FaceVisualizable faceVisualizable;
 	private ArrayList<FaceDraw> facesDrawList;
 	private ArrayList<FaceDraw> holesList;
@@ -88,10 +88,10 @@ public class FacesComposer implements Composable {
 	 * @param view the view
 	 * @param dataStructure the data structure
 	 */
-	public FacesComposer(IViewJOGL view, HalfEdgeDataStructure dataStructure) {
+	public FacesComposer(IView view, HalfEdgeDataStructure dataStructure) {
 		this.view = view;
-		this.faceVisualizable = ((ViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
-		this.controller = (ControllerJOGL) ((IViewJOGL) this.view).getControllerJOGL();
+		this.faceVisualizable = ((ViewState) view.getViewState()).getFaceVisualizable();
+		this.controller = (Controller) ((IView) this.view).getController();
 		this.dataStructure = dataStructure;
 	}
 
@@ -166,7 +166,7 @@ public class FacesComposer implements Composable {
 	 * @param drawable the jogl drawable.
 	 */
 	public void facesDrawT(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {		
+		if (!(this.view.getViewState().isInAction())) {		
 			GL2 gl = drawable.getGL().getGL2();
 
 			glu = new GLU();
@@ -184,7 +184,7 @@ public class FacesComposer implements Composable {
 
 				if (controller.getSelectedFacesList().contains(f)) {
 					fD.setSelected(true);
-					fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+					fD.setColor(view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
 				} else {
 					fD.setColor(faceVisualizable.getColor());
 				}
@@ -290,9 +290,9 @@ public class FacesComposer implements Composable {
 
 					// getting delta value
 					IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-					Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+					Point auxView = this.view.getDrawingArea().getViewUnity(aux);
 					Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-					IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+					IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
 					double delta = aux2.distance(aux) * 2;
 
 					this.getVisualizable().setLabelColor(faceVisualizable.getColor());
@@ -338,7 +338,7 @@ public class FacesComposer implements Composable {
 	 * @param drawable the jogl drawable.
 	 */
 	public void facesDraw(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {		
+		if (!(this.view.getViewState().isInAction())) {		
 			GL2 gl = drawable.getGL().getGL2();
 
 			gl.glEnable(GL2.GL_DEPTH_TEST);
@@ -347,7 +347,7 @@ public class FacesComposer implements Composable {
 				Face f = (Face) face.getRepresents();
 
 				if (controller.getSelectedFacesList().contains(f)) {
-					face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+					face.setColor(this.view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
 				} else {
 					face.setColor(faceVisualizable.getColor());
 				}
@@ -450,7 +450,7 @@ public class FacesComposer implements Composable {
 		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IMatrix m = new IMatrix(4, 4);
-			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			m = this.view.getViewState().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
@@ -470,12 +470,12 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.view.getViewStateJOGL().getFaceVisualizable().isOn();
+		return this.view.getViewState().getFaceVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.view.getViewStateJOGL().getFaceVisualizable().setIsOn(isOn);
+		this.view.getViewState().getFaceVisualizable().setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */

@@ -36,7 +36,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class EdgesStateComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
 	private LinkedList<Edge> edges;
 	private EdgeStateVisualizable edgeStateVisualizable;
@@ -75,18 +75,18 @@ public class EdgesStateComposer implements Composable {
 	 * @param view The view of this controller.
 	 * @param model model.
 	 */
-	public EdgesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public EdgesStateComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.edges = model.getEdgesList();
-		this.edgeStateVisualizable = view.getViewStateJOGL().getEdgeStateVisualizable();
-		this.edgeVisualizable = view.getViewStateJOGL().getEdgeVisualizable();
-		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.edgeStateVisualizable = view.getViewState().getEdgeStateVisualizable();
+		this.edgeVisualizable = view.getViewState().getEdgeVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().size() == 0) {
+		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+			if (((PostpController) view.getController()).getVisibleEdgesList().size() == 0) {
 				edgesCompose();
 			} else {
 				edgesComposeSelection();
@@ -161,7 +161,7 @@ public class EdgesStateComposer implements Composable {
 
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().contains(edge)) {
+			if (((PostpController) view.getController()).getVisibleEdgesList().contains(edge)) {
 				Vertex v1 = edge.getVStart();
 				Vertex v2 = edge.getVEnd();
 
@@ -209,7 +209,7 @@ public class EdgesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
-		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
 			Draw draw;
 			ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
 			while (sts.hasNext()) {
@@ -262,12 +262,12 @@ public class EdgesStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		return this.view.getViewStateJOGL().getEdgeStateVisualizable().isOn();
+		return this.view.getViewState().getEdgeStateVisualizable().isOn();
 	}
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		this.view.getViewStateJOGL().getEdgeStateVisualizable().setIsOn(isOn);
+		this.view.getViewState().getEdgeStateVisualizable().setIsOn(isOn);
 	}
 
 	/** {@inheritDoc} */

@@ -27,12 +27,12 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.ResourceBundle;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.construction.ConstructEdge;
@@ -50,8 +50,8 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class DrawQuadMouseCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 	private IPoint3d point;
@@ -67,9 +67,9 @@ public class DrawQuadMouseCommand implements Command {
 	 */
 	public DrawQuadMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1"));
@@ -80,7 +80,7 @@ public class DrawQuadMouseCommand implements Command {
 	 */
 	public void execute() {
 		
-		((ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVertexVisualizable().setSelectable(true);
+		((ViewState) ((IView) intFrame.getView()).getViewState()).getVertexVisualizable().setSelectable(true);
 		clicks++;
 		countClicks();
 
@@ -98,8 +98,8 @@ public class DrawQuadMouseCommand implements Command {
 	private void getVertex() {
 		point = da.getWorldPoint();
 		// if Z is locked, get its value;
-		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		if (((IView) controller.getView()).getViewState().isZLocked()) {
+			point.setZ(((IView) controller.getView()).getViewState().getZ());
 		}
 		controller.select(point);
 

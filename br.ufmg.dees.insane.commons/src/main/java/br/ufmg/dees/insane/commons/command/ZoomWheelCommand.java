@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * @author Samuel Silva Penna
@@ -47,12 +47,12 @@ public class ZoomWheelCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
-		if (((IViewJOGL) parent.getView()).getDrawingAreaJOGL().isDistort()) {
-			double[] limits = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getLimitsDistort();
+		if (((IView) parent.getView()).getDrawingArea().isDistort()) {
+			double[] limits = ((IView) parent.getView()).getDrawingArea().getLimitsDistort();
 			double w = Math.abs(limits[1] - limits[0]);
 			double[] newLimits = limits;
 
-			int wheelRotantion = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWheelRotation();
+			int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
 			if (wheelRotantion == 1) {
 				newLimits[0] = limits[0] - (w * 0.03);
 				newLimits[1] = limits[1] + (w * 0.03);
@@ -64,16 +64,16 @@ public class ZoomWheelCommand implements Command {
 				newLimits[2] = limits[2] + (w * 0.03);
 				newLimits[3] = limits[3] - (w * 0.03);
 			}
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits);
+			((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
+			((IView) parent.getView()).getDrawingArea().setLimits(newLimits);
 		} else {
-			double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits();
+			double[] limits = ((IView) parent.getView()).getViewState().getLimits();
 			double w = limits[3];
 			double h = limits[4];
 			double d = limits[5];
 			double[] newLimits = limits;
 
-			int wheelRotantion = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWheelRotation();
+			int wheelRotantion = ((IView) parent.getView()).getDrawingArea().getWheelRotation();
 			if (wheelRotantion == 1) {
 				newLimits[3] = w + (w * 0.3);
 				newLimits[4] = h + (h * 0.3);
@@ -83,11 +83,11 @@ public class ZoomWheelCommand implements Command {
 				newLimits[4] = h - (h * 0.3);
 				newLimits[5] = d - (d * 0.3);
 			}
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
-			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
+			((IView) parent.getView()).getViewState().setLimits(newLimits);
+			((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
+			((IView) parent.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		((IView) parent.getView()).getDrawingArea().display();
 		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
 
 	}

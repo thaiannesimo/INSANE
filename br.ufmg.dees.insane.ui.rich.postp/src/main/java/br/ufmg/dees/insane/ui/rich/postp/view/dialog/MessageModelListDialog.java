@@ -42,7 +42,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
 public class MessageModelListDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private final GeneralInternalInterfacePostpJOGL parent;
+	private final GeneralInternalInterfacePostp parent;
 	private JTextArea messageField = new JTextArea();
 	private final JButton yesButton;
 	private final JButton noButton;
@@ -65,7 +65,7 @@ public class MessageModelListDialog extends JDialog {
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public MessageModelListDialog(GeneralInternalInterfacePostpJOGL parent) {
+	public MessageModelListDialog(GeneralInternalInterfacePostp parent) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.parent = parent;

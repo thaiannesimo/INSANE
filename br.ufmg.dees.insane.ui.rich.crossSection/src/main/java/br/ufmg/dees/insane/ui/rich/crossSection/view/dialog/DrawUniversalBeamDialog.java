@@ -42,7 +42,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.ICrossSectionGeometricModel;
@@ -89,7 +89,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 	public DrawUniversalBeamDialog(InternalInterfaceCrossSection parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (CrossSectionViewState) ((IView) intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -193,7 +193,7 @@ public class DrawUniversalBeamDialog extends JDialog {
 				double wLen = Double.parseDouble(fieldForWebLength.getText());
 				double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 				
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).clearCS();
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCS();
 				
 			ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 			
@@ -203,14 +203,14 @@ public class DrawUniversalBeamDialog extends JDialog {
 				}					
 			}
 			
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getEdgesComposer().setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getVertexComposer().setCrossSection(cS);
-			((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
-			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			 ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
-			 ((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).setCrossSection(cS);
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).getEdgesComposer().setCrossSection(cS);
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).getFacesComposer().setCrossSection(cS);
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).getVertexComposer().setCrossSection(cS);
+			((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();
+			 ((IView) intFrame.getView()).getDrawingArea().recompose();
+			 ((IView) intFrame.getView()).getDrawingArea().display();
+			 ((IView) intFrame.getView()).getController().setModel(((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection().getDataStructure());
 						
 			close();
 					

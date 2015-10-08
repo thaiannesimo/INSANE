@@ -44,7 +44,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -267,8 +267,8 @@ public class InformationDialog extends JDialog {
 	 * Closes the dialog.
 	 */
 	public void close() {
-		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
-		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.intFrame.getView()).getController().getSelection().clear();
+		((IView) this.intFrame.getView()).getDrawingArea().recompose();
 		this.dispose();
 	}
 

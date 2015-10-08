@@ -45,11 +45,11 @@ import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -80,7 +80,7 @@ public final class MeshStateScalesDialog extends JDialog {
 	 * @param parent The parent of the class.
 	 * @param vs The view state
 	 */
-	public MeshStateScalesDialog(InsaneInterface parent, ViewStateJOGL vs) {
+	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 
@@ -88,7 +88,7 @@ public final class MeshStateScalesDialog extends JDialog {
 		this.setIconImage(ico);
 
 		this.parent = parent;
-		meshVisualizable = ((PostpViewStateJOGL) vs).getMeshVisualizable();
+		meshVisualizable = ((PostpViewState) vs).getMeshVisualizable();
 
 		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
@@ -203,7 +203,7 @@ public final class MeshStateScalesDialog extends JDialog {
 		meshVisualizable.setXScale(this.xScaleField.getValue());
 		meshVisualizable.setYScale(this.yScaleField.getValue());
 		meshVisualizable.setZScale(this.zScaleField.getValue());
-		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IView) ((GeneralInternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingArea().recompose();
 	}
 
 	/**
@@ -216,7 +216,7 @@ public final class MeshStateScalesDialog extends JDialog {
 		meshVisualizable.setXScale(1);
 		meshVisualizable.setYScale(1);
 		meshVisualizable.setZScale(1);
-		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IView) ((GeneralInternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingArea().recompose();
 	}
 
 	/**

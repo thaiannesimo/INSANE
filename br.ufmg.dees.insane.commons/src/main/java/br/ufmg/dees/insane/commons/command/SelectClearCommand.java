@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
  * This command calls the controller to deselect all elements.
@@ -40,9 +40,9 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 public class SelectClearCommand implements Command {
 
 	private InternalInterface	intFrame;
-	private DrawingAreaJOGL		da;
-	private IViewJOGL			view;
-	private ViewStateJOGL		viewState;
+	private DrawingArea		da;
+	private IView			view;
+	private ViewState		viewState;
 
 // *****************************************************************************
 
@@ -52,9 +52,9 @@ public class SelectClearCommand implements Command {
 	 */
 	public SelectClearCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.view = (IViewJOGL) intFrame.getView();
-		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
-		this.da = (DrawingAreaJOGL) view.getDrawingAreaJOGL();
+		this.view = (IView) intFrame.getView();
+		this.viewState = (ViewState) view.getViewState();
+		this.da = (DrawingArea) view.getDrawingArea();
 	}
 
 	/**
@@ -68,7 +68,7 @@ public class SelectClearCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		view.getControllerJOGL().deSelectAll();
+		view.getController().deSelectAll();
 		da.recompose();
 		da.display();
 
@@ -81,7 +81,7 @@ public class SelectClearCommand implements Command {
 		//intFrame.getBtnSelectFace().setBackground(new Color(238, 238, 238));
 		
 		da.removeAllCommands();
-		da.setClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setClickedCommand(new CancelCommand(intFrame));
 		da.setRightClickedCommand(new SelectClearCommand(intFrame));
 		da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		da.setShape(null);
@@ -91,7 +91,7 @@ public class SelectClearCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void undo() {
-		view.getControllerJOGL().selectAll();
+		view.getController().selectAll();
 		da.recompose();
 		da.display();
 	}

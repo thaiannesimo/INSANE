@@ -25,43 +25,49 @@
  */
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
  * "execute" opens a stored model calling a file chooser to get the file.
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem
- * @since 23 July 2009
+ * @since 23 July 2009; last modification 08/10/2015
  * @see gui.command.Command
  */
 public class OpenGeoCommand implements Command {
 
-	private InsaneInterface parent;
+	private InsaneInterface owner;
+	private InsaneInternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
-	private boolean validFile;
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "igeo" }, "XML Files");
+	private HalfEdgeDataStructure heds;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenGeoCommand(InsaneInterface parent) {
+	public OpenGeoCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
+		this.owner = (InsaneInterface)this.parent.getOwner();
+		fileChooser.setFileFilter(filter);
+	}
+	
+	/**
+	 * @param owner insane interface
+	 */
+	public OpenGeoCommand(InsaneInterface owner) {
+		this.owner = owner;
 		fileChooser.setFileFilter(filter);
 	}
 
@@ -70,69 +76,34 @@ public class OpenGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
+		fileChooser.setFileFilter(filter);
+		if (parent != null && parent.isVisible()) {
+			int returnVal = fileChooser.showOpenDialog(parent);
+			if (returnVal == JFileChooser.APPROVE_OPTION) {
+				File newdirPath = fileChooser.getSelectedFile();
+
+				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
+
+				(((IView) parent.getView()).getController()).setModel(heds);
+				(((IView) parent.getView()).getController()).fit();
+				((IView) parent.getView()).getDrawingArea().recompose();
+				((IView) parent.getView()).getDrawingArea().display();
+
 			}
-		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+		} else {
+			int returnVal = fileChooser.showOpenDialog(owner);
+			if (returnVal == JFileChooser.APPROVE_OPTION) {
+				File newdirPath = fileChooser.getSelectedFile();
 
-		if (objAux instanceof GeoJOGLFile) {
-			GeoJOGLFile file = (GeoJOGLFile) objAux;
+				heds = HEDSPersistence.fillInsaneFromFile(newdirPath);
 
-			HalfEdgeDataStructure dataStructure = file.getDataStructure();
-			
-			dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
-			
-			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
-				ModelList.getModelList().remove(dataStructure.getId());
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				parent.addInternalFrame(intFrame);
-				parent.getItemSave().setVisible(true);
-				parent.getItemSaveAs().setVisible(true);
-				intFrame.toFront();
-				intFrame.getView().getControllerJOGL().fit();
-
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
-			} else {
-				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
-				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				intFrame.setTitle(dataStructure.getId());
-				parent.addInternalFrame(intFrame);
-				parent.getItemSave().setVisible(true);
-				parent.getItemSaveAs().setVisible(true);
-				intFrame.toFront();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				this.parent = new PlaneInternalInterfaceGeo();
+				this.owner.addInternalFrame(parent);
+				(((IView) parent.getView()).getController()).setModel(heds);
+				(((IView) parent.getView()).getController()).fit();
+				((IView) parent.getView()).getDrawingArea().recompose();
+				((IView) parent.getView()).getDrawingArea().display();
 			}
-
 		}
 	}
 

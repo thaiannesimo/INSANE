@@ -49,10 +49,10 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A dialog to set the z coordinate of the drawings.
@@ -82,8 +82,8 @@ public class LockZDialog extends JDialog implements ActionListener {
 	private JPanel panel;
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	private ResourceBundle bundle;
 	private double z = 0.0;
 	
@@ -95,8 +95,8 @@ public class LockZDialog extends JDialog implements ActionListener {
 	public LockZDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -143,8 +143,8 @@ public class LockZDialog extends JDialog implements ActionListener {
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
-		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-			fieldForZ.setText("" + ((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		if (((IView) controller.getView()).getViewState().isZLocked()) {
+			fieldForZ.setText("" + ((IView) controller.getView()).getViewState().getZ());
 		}
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
@@ -217,7 +217,7 @@ public class LockZDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				z = fieldForZ.getValue();
-				((IViewJOGL) controller.getView()).getViewStateJOGL().setZ(z);			
+				((IView) controller.getView()).getViewState().setZ(z);			
 			}
 		});	
 				
@@ -242,7 +242,7 @@ public class LockZDialog extends JDialog implements ActionListener {
 		checkBoxLockZ.setBounds(30, 10, 150, 25);
 		
 		//initializes the  
-		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+		if (((IView) controller.getView()).getViewState().isZLocked()) {
 			checkBoxLockZ.setSelected(true);
 			fieldForZ.setEnabled(true);
 			pickPointButton.setEnabled(true);
@@ -266,13 +266,13 @@ public class LockZDialog extends JDialog implements ActionListener {
 					pickPointButton.setEnabled(false);
 					usePickPointButton.setEnabled(false);
 					applyButton.setEnabled(false);
-					((IViewJOGL) controller.getView()).getViewStateJOGL().setZLocked(false);			
+					((IView) controller.getView()).getViewState().setZLocked(false);			
 				} else {
 					fieldForZ.setEnabled(true);
 					pickPointButton.setEnabled(true);
 					usePickPointButton.setEnabled(true);
 					applyButton.setEnabled(true);
-					((IViewJOGL) controller.getView()).getViewStateJOGL().setZLocked(true);			
+					((IView) controller.getView()).getViewState().setZLocked(true);			
 				}
 								
 			}
@@ -293,14 +293,14 @@ public class LockZDialog extends JDialog implements ActionListener {
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) { 
-		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+		if (((IView) controller.getView()).getViewState().isZLocked()) {
 			checkBoxLockZ.setSelected(true);			
 		} else {
 			checkBoxLockZ.setSelected(false);	
 		}
 		
 		if (!checkBoxLockZ.isSelected()) {
-			((IViewJOGL) controller.getView()).getViewStateJOGL().setZLocked(false);
+			((IView) controller.getView()).getViewState().setZLocked(false);
 		}
 	}
 

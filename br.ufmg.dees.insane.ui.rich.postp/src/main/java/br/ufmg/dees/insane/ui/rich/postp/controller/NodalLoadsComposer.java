@@ -38,12 +38,12 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.NodalLoadDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -55,11 +55,11 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  */
 public class NodalLoadsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
 	private LinkedList<Vertex> vertices;
-	private PostpViewStateJOGL postpViewState;
+	private PostpViewState postpViewState;
 	private NodalLoadVisualizable nodalLoadsVisualizable;
 	private HalfEdgeDataStructure model;
 
@@ -75,10 +75,10 @@ public class NodalLoadsComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public NodalLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public NodalLoadsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
-		this.nodalLoadsVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalLoadVisualizable();
+		this.postpViewState = ((PostpViewState) view.getViewState());
+		this.nodalLoadsVisualizable = ((PostpViewState) view.getViewState()).getNodalLoadVisualizable();
 		this.model = model;
 		this.vertices = model.getVerticesList();
 	}
@@ -310,7 +310,7 @@ public class NodalLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
-		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = nodalLoadsDraw.listIterator();

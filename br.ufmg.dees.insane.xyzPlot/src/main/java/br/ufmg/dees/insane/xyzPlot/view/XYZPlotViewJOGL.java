@@ -32,15 +32,15 @@ import javax.swing.JInternalFrame;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.xyzPlot.controller.XYZPlotControllerJOGL;
 
 /**
  * XYPlotView.
  * @author Samuel Penna, Roque Pitangueira
  */
-public class XYZPlotViewJOGL extends IViewJOGL implements Serializable {
+public class XYZPlotViewJOGL extends IView implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -53,7 +53,7 @@ public class XYZPlotViewJOGL extends IViewJOGL implements Serializable {
 	 */
 	public XYZPlotViewJOGL(InternalInterfaceXYZPlotJOGL parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new XYZPlotViewStateJOGL());
+		super.setViewState(new XYZPlotViewStateJOGL());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -62,10 +62,10 @@ public class XYZPlotViewJOGL extends IViewJOGL implements Serializable {
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new XYZPlotControllerJOGL(this));
+		super.setDrawingArea(canvas);
+		super.setController(new XYZPlotControllerJOGL(this));
 	}
 	
 	/**

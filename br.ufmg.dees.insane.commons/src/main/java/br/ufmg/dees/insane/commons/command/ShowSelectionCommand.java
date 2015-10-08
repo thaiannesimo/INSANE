@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -61,15 +61,15 @@ public class ShowSelectionCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {		
-		HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getModel();		
+		HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();		
 		
-		ArrayList<Vertex> selectedVList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList();
-		ArrayList<Edge> selectedEList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList();
-		ArrayList<Face> selectedFList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList();
+		ArrayList<Vertex> selectedVList = ((IView) parent.getView()).getController().getSelectedVerticesList();
+		ArrayList<Edge> selectedEList = ((IView) parent.getView()).getController().getSelectedEdgesList();
+		ArrayList<Face> selectedFList = ((IView) parent.getView()).getController().getSelectedFacesList();
 		
-		ArrayList<Object> invisibleVList = ((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().getInvisibleList();
-		ArrayList<Object> invisibleEList = ((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().getInvisibleList();
-		ArrayList<Object> invisibleFList = ((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().getInvisibleList();
+		ArrayList<Object> invisibleVList = ((IView) parent.getView()).getViewState().getVertexVisualizable().getInvisibleList();
+		ArrayList<Object> invisibleEList = ((IView) parent.getView()).getViewState().getEdgeVisualizable().getInvisibleList();
+		ArrayList<Object> invisibleFList = ((IView) parent.getView()).getViewState().getFaceVisualizable().getInvisibleList();
 		
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			if (!selectedVList.contains(dataStructure.getVerticesList().get(i))) {
@@ -101,10 +101,10 @@ public class ShowSelectionCommand implements Command {
 			}
 		}
 		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setInvisibleList(invisibleVList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setInvisibleList(invisibleEList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setInvisibleList(invisibleFList);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) parent.getView()).getViewState().getVertexVisualizable().setInvisibleList(invisibleVList);
+		((IView) parent.getView()).getViewState().getEdgeVisualizable().setInvisibleList(invisibleEList);
+		((IView) parent.getView()).getViewState().getFaceVisualizable().setInvisibleList(invisibleFList);
+		((IView) parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */

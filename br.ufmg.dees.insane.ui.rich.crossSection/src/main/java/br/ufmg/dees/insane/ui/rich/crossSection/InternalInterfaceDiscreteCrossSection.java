@@ -48,17 +48,17 @@ import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
-import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
@@ -86,7 +86,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static final long serialVersionUID = 1L;
 	private Locale currentLocale;
 	private ResourceBundle bundle;
-	private IViewJOGL view = new DiscreteCrossSectionView(this);
+	private IView view = new DiscreteCrossSectionView(this);
 	private JPanel drawArea = new JPanel();
 	private static JToolBar toolBar = new JToolBar();
 	private NumberFormat numberFormat;
@@ -172,19 +172,19 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	// Commands
 	private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
 	private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
-	private Command addCmdSel = new SelectMouseCommandJOGL(this);
+	private Command addCmdSel = new SelectMouseCommand(this);
 	private Command addCmdClearSelection = new ClearSelectionCommand(this);
 	private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
 	private Command cdmShowVerticesCoords = new ShowMaterialPointsCoords(this);	
 	private Command cmdShowMatInfo = new ShowMaterialInformationCommand(this);
 	private Command addCmdL = new SetLimitsCommand(this);
-	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
-	private Command redrawCmd = new RedrawCommandJOGL(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
-	private Command addCmdZI = new ZoomInJOGLCommand(this);
-	private Command addCmdZO = new ZoomOutJOGLCommand(this);
+	private Command addCmdZI = new ZoomInCommand(this);
+	private Command addCmdZO = new ZoomOutCommand(this);
 	private Command zoomAllCmd = new ZoomAllCommand(this); 
-	private Command addCmdZE = new ZoomExtentsCommandJOGL(this);
+	private Command addCmdZE = new ZoomExtentsCommand(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	private Command exportModelCmd = new ExportCrossSectionCommand(this);
@@ -228,7 +228,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IView) view).getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
 		this.addInternalFrameListener(new IntFrameListner());
@@ -250,31 +250,31 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		this.drawArea.add(((IViewJOGL) view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.drawArea.add(((IView) view).getDrawingArea(), BorderLayout.CENTER);
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 
-		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).setModel(model);
-		((DiscreteCrossSectionController) ((IViewJOGL) view).getControllerJOGL()).init();
+		((DiscreteCrossSectionController) ((IView) view).getController()).setModel(model);
+		((DiscreteCrossSectionController) ((IView) view).getController()).init();
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 		//(((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
 		
 		double[] initialLimits = new double[6];
 		
-		initialLimits[0] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[0];
-		initialLimits[1] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[1];
-		initialLimits[2] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[2];
-		initialLimits[3] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[3];
-		initialLimits[4] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[4];
-		initialLimits[5] =  (((IViewJOGL) this.view).getViewStateJOGL().getLimits())[5];
+		initialLimits[0] =  (((IView) this.view).getViewState().getLimits())[0];
+		initialLimits[1] =  (((IView) this.view).getViewState().getLimits())[1];
+		initialLimits[2] =  (((IView) this.view).getViewState().getLimits())[2];
+		initialLimits[3] =  (((IView) this.view).getViewState().getLimits())[3];
+		initialLimits[4] =  (((IView) this.view).getViewState().getLimits())[4];
+		initialLimits[5] =  (((IView) this.view).getViewState().getLimits())[5];
 		
-		((IViewJOGL) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
+		((IView) this.view).getViewState().setFirstLimits(initialLimits);		
 		System.out.println("initialLimits" + "w: " + initialLimits[3] + " h:" + initialLimits[4]);
 		
-		((IViewJOGL) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
+		((IView) this.view).getViewState().getPreviousLimits().add(initialLimits); 
 		
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth());
+		((IView) this.view).getDrawingArea().setView((IView) view);
+		((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(), ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth());
 
 		this.model = model;
 	}
@@ -686,14 +686,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	/**
 	 * @return the view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 

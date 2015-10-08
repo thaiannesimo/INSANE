@@ -41,9 +41,9 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 /**
@@ -51,21 +51,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
  * 
  */
 public class DefineMeshTypeDialog extends JDialog implements ActionListener {
-
-
-	/**
-	 * @param parent 
-	 * @param modal 
-	 */
-	public DefineMeshTypeDialog(InternalInterfacePlaneMesh parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		initComponents();
-	}
 
 	private static final long serialVersionUID = 1L;
 
@@ -79,13 +64,25 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 
 	// panel
 	private JPanel panelCenterDecision;
-
-
 	private InternalInterfacePlaneMesh intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 	//private ResourceBundle bundle;
-
+	
+	/**
+	 * @param parent 
+	 * @param modal 
+	 */
+	public DefineMeshTypeDialog(InternalInterfacePlaneMesh parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		clearAll();
+		this.intFrame = parent;
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
+		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		initComponents();
+	}
+	
 	/**
 	 * 
 	 */
@@ -234,7 +231,7 @@ public class DefineMeshTypeDialog extends JDialog implements ActionListener {
 				//				intFrame.getMenuList();
 				//				intFrame.getNorthToolBarList();
 
-				intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
+				intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
 				controller.deSelectAll();
 				da.recompose();
 				da.display();

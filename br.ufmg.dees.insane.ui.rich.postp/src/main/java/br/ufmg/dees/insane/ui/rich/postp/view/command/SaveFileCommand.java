@@ -37,8 +37,8 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.xyzPlot.view.InternalInterfaceXYZPlotJOGL;
 
 /**
@@ -68,9 +68,9 @@ public class SaveFileCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
-			if (((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
-				if (((GeneralInternalInterfacePostpJOGL) this.parent).getModelName() == "untitled.ipp") {
+		if (this.parent instanceof GeneralInternalInterfacePostp) {
+			if (((GeneralInternalInterfacePostp) this.parent).getPostpModel() != null) {
+				if (((GeneralInternalInterfacePostp) this.parent).getModelName() == "untitled.ipp") {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -105,14 +105,14 @@ public class SaveFileCommand implements Command {
 							return;
 						}
 					}
-					((GeneralInternalInterfacePostpJOGL) this.parent).setModelName(fileChooser.getSelectedFile().getName());
-					((GeneralInternalInterfacePostpJOGL) this.parent).setPath(fileChooser.getSelectedFile().getPath());
+					((GeneralInternalInterfacePostp) this.parent).setModelName(fileChooser.getSelectedFile().getName());
+					((GeneralInternalInterfacePostp) this.parent).setPath(fileChooser.getSelectedFile().getPath());
 					save();
 				} else {
-					fileChooser.setSelectedFile(new File(((GeneralInternalInterfacePostpJOGL) this.parent).getPath()));
+					fileChooser.setSelectedFile(new File(((GeneralInternalInterfacePostp) this.parent).getPath()));
 					save();
 				}
-				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
+				((IView) ((GeneralInternalInterfacePostp) this.parent).getView()).getDrawingArea().display();
 			}
 		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
 			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
@@ -159,7 +159,7 @@ public class SaveFileCommand implements Command {
 					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getPath()));
 					save();
 				}
-				((InternalInterfaceXYZPlotJOGL) this.parent).getView().getDrawingAreaJOGL().display();
+				((InternalInterfaceXYZPlotJOGL) this.parent).getView().getDrawingArea().display();
 			}
 
 		}
@@ -169,7 +169,7 @@ public class SaveFileCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (parent instanceof GeneralInternalInterfacePostpJOGL) {
+		if (parent instanceof GeneralInternalInterfacePostp) {
 			try {
 				// ((IViewJOGL) ((InternalInterfacePostpJOGL)
 				// this.parent).getView()).getViewStateJOGL().setCurrentZoom(((IViewJOGL)
@@ -177,9 +177,9 @@ public class SaveFileCommand implements Command {
 				// this.parent).getView()).getDrawingAreaJOGL().getCurrentZoom());
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel());
+				stream.writeObject(((GeneralInternalInterfacePostp) this.parent).getPostpModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfacePostpJOGL) this.parent).getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfacePostp) this.parent).getName());
 				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();

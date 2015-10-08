@@ -30,13 +30,13 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to show or ride the selected objects.
@@ -45,14 +45,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class RideSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp parent;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public RideSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public RideSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -65,8 +65,8 @@ public class RideSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		state = (PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL();
-		ArrayList<Object> selections = ((IViewJOGL) this.parent.getView()).getControllerJOGL().getSelection();
+		state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
+		ArrayList<Object> selections = ((IView) this.parent.getView()).getController().getSelection();
 		Iterator<Object> it = selections.iterator();
 		while (it.hasNext()) {
 			Object obj = it.next();
@@ -98,7 +98,7 @@ public class RideSelectionCommand implements Command {
 
 			}
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -115,7 +115,7 @@ public class RideSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -123,7 +123,7 @@ public class RideSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -131,7 +131,7 @@ public class RideSelectionCommand implements Command {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -139,7 +139,7 @@ public class RideSelectionCommand implements Command {
 	 * The method sets the PostpViewStateJOGL.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
  * @author Vilela, Carlos Henrique Belem
  * @since 28 July 2009
  */
-public class MeshJOGLViewState extends ViewStateJOGL implements Serializable {
+public class MeshJOGLViewState extends ViewState implements Serializable {
 
 	private VertexVisualizable vertexVisualizable = new VertexVisualizable();
 	private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();

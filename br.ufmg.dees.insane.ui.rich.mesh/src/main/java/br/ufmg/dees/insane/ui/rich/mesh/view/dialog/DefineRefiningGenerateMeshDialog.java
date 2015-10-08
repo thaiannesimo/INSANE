@@ -47,9 +47,9 @@ import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.ConcentratedAsymmetricMeshConstructor;
@@ -70,7 +70,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 		super(parent.getOwner(), modal);
 		clearAll();
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
 		initComponents();
 	}
 
@@ -101,7 +101,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
 
 
 	private InternalInterfacePlaneMesh intFrame;
-	private ControllerJOGL controller;
+	private Controller controller;
 
 
 	/**

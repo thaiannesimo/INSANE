@@ -35,7 +35,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.CrackPathVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class DiscontinuityComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<LineDraw> discontinuityDraw = new ArrayList<LineDraw>();
 	private LinkedList<Edge> discontinuities = new LinkedList<Edge>();
 	private CrackPathVisualizable discontinuityVisualizable;
@@ -72,10 +72,10 @@ public class DiscontinuityComposer implements Composable {
 	 * @param view The view of this controller.
 	 * @param model model.
 	 */
-	public DiscontinuityComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public DiscontinuityComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
-		this.discontinuityVisualizable = view.getViewStateJOGL().getCrackPathVisualizable();
+		this.discontinuityVisualizable = view.getViewState().getCrackPathVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -112,7 +112,7 @@ public class DiscontinuityComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable gl) {
-		if (this.discontinuityVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (this.discontinuityVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			LineDraw draw;
 			ListIterator<LineDraw> sts = discontinuityDraw.listIterator();
 			while (sts.hasNext()) {
@@ -129,15 +129,15 @@ public class DiscontinuityComposer implements Composable {
 		if (discontinuityVisualizable.isSelectable()) {
 			for (int i = 0; i < discontinuityDraw.size(); i++) {
 				LineDraw draw = discontinuityDraw.get(i);
-				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
-				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getController().getSelection().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getController().getSelection().remove((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 
@@ -146,15 +146,15 @@ public class DiscontinuityComposer implements Composable {
 		if (discontinuityVisualizable.isSelectable()) {
 			for (int i = 0; i < discontinuityDraw.size(); i++) {
 				LineDraw draw = discontinuityDraw.get(i);
-				if (draw.contains(p) & !this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().add((Edge) draw.getRepresents());
-				} else if (draw.contains(p) & this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-					this.view.getControllerJOGL().getSelection().remove((Edge) draw.getRepresents());
+				if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+					this.view.getController().getSelection().add((Edge) draw.getRepresents());
+				} else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+					this.view.getController().getSelection().remove((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 
@@ -163,11 +163,11 @@ public class DiscontinuityComposer implements Composable {
 		if (discontinuityVisualizable.isSelectable()) {
 			for (int i = 0; i < discontinuityDraw.size(); i++) {
 				LineDraw draw = discontinuityDraw.get(i);
-				if (!this.view.getControllerJOGL().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-					this.view.getControllerJOGL().getSelectedEdgesList().add((Edge) draw.getRepresents());
+				if (!this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+					this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
 				}
 			} // end of "for"
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		} // end of "if"
 	}
 

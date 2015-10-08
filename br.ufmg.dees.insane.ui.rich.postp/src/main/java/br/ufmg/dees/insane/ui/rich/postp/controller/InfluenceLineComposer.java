@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.commons.draw.DiagramDraw;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.TessellatorCallBackFunction;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.InfluenceLineVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.plotModel.ISequence;
  */
 public class InfluenceLineComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> diagramDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> lineDraw = new ArrayList<Draw>();
 	private InfluenceLineVisualizable influenceLineVisualizable;
@@ -88,15 +88,15 @@ public class InfluenceLineComposer implements Composable {
 	 * @param view iview
 	 * @param postpModel heds
 	 */
-	public InfluenceLineComposer(IViewJOGL view, PostpModel postpModel) {
+	public InfluenceLineComposer(IView view, PostpModel postpModel) {
 		this.view = view;
 		this.postpModel = postpModel;
-		this.influenceLineVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getInfluenceLineViewState();
+		this.influenceLineVisualizable = ((PostpViewState) view.getViewState()).getInfluenceLineViewState();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			influenceLineCompose();
 		}
 	}
@@ -328,7 +328,7 @@ public class InfluenceLineComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			diagramDraw(dr);
 		}
 	}
@@ -340,7 +340,7 @@ public class InfluenceLineComposer implements Composable {
 	 */
 	private void diagramDraw(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
-		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
+		if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
 			Iterator<Draw> it = diagramDraw.iterator();
 			while (it.hasNext()) {
 				Draw draw = it.next();
@@ -352,7 +352,7 @@ public class InfluenceLineComposer implements Composable {
 		ListIterator<Draw> sts = lineDraw.listIterator();
 		while (sts.hasNext()) {
 			draw = (LineDraw) sts.next();
-			EdgeVisualizable edgeVisualizable = this.view.getViewStateJOGL().getEdgeVisualizable();
+			EdgeVisualizable edgeVisualizable = this.view.getViewState().getEdgeVisualizable();
 			draw.setColor(edgeVisualizable.getColor());
 			((LineDraw) draw).setWidth(edgeVisualizable.getWidth());
 			((LineDraw) draw).setIntensity(edgeVisualizable.getIntensity());

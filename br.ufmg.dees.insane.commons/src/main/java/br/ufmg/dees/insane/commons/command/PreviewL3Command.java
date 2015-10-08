@@ -30,8 +30,8 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 public class PreviewL3Command implements Command {
     
     private InternalInterface	intFrame;
-    private DrawingAreaJOGL				da;
+    private DrawingArea				da;
     private IPoint3d					start;
     private IPoint3d					end;
     private IPoint3d					control;
@@ -58,7 +58,7 @@ public class PreviewL3Command implements Command {
      */
     public PreviewL3Command(InternalInterface parent) {
         this.intFrame = parent;
-        this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+        this.da = ((IView) intFrame.getView()).getDrawingArea();
     }
     
 	

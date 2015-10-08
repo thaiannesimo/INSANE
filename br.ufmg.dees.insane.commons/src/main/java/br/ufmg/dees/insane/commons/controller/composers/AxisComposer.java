@@ -33,7 +33,7 @@ import java.awt.geom.Point2D;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */	
 public class AxisComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private AxisVisualizable axisVisualizable;
 //	private ArrayList<Draw> axis  = new ArrayList<Draw>();
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
@@ -55,9 +55,9 @@ public class AxisComposer implements Composable {
 	 * The Constructor method for this class.
 	 * @param view The view
 	 */
-	public AxisComposer(IViewJOGL view) {
+	public AxisComposer(IView view) {
 		this.view = view;
-		this.axisVisualizable = view.getViewStateJOGL().getAxisVisualizable();
+		this.axisVisualizable = view.getViewState().getAxisVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -171,7 +171,7 @@ public class AxisComposer implements Composable {
 	 * Return the IViewJOGL.
 	 * @return the view the IViewJOGL.
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
@@ -179,7 +179,7 @@ public class AxisComposer implements Composable {
 	 * Set the IViewJOGL to view.
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 }

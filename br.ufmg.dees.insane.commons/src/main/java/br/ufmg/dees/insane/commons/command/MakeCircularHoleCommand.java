@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to make circular holes.
@@ -59,18 +59,18 @@ public class MakeCircularHoleCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
 			new MakeCircularHoleKeyboardCommand(intFrame).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
 		}
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		((IView) intFrame.getView()).getDrawingArea().setCursor();
+		((IView) intFrame.getView()).getDrawingArea().setShape(null);
+		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
 	}
 
 // ****************************************************************************

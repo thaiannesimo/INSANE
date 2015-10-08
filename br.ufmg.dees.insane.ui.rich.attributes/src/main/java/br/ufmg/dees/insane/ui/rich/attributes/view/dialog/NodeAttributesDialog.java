@@ -56,7 +56,7 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
@@ -117,7 +117,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
-		this.dataStructure = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel();
+		this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
 		this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
 
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -583,11 +583,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			try {
 
 				if (panelGFEMEnrichmentName.equals(this.getTabbedPane().getSelectedComponent().getName()) && vertexList.size() > 1) {
-					this.intFrame.getView().getControllerJOGL().deSelectAll();
+					this.intFrame.getView().getController().deSelectAll();
 					vertexList.clear();
 				}
 
-				((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().getSpringsVisualizable().setIsOn(true);
+				((IView) this.intFrame.getView()).getViewState().getSpringsVisualizable().setIsOn(true);
 
 				for (int i = 0; i < vertexList.size(); i++) {
 
@@ -629,8 +629,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 				}
 
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
+				((IView) intFrame.getView()).getDrawingArea().display();
 				this.dispose();
 
 			} catch (NumberFormatException exc) {
@@ -639,8 +639,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 		} else if (e.getSource() == btnCancel) {
 
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
+			((IView) intFrame.getView()).getDrawingArea().display();
 			this.dispose();
 
 		} else if (e.getSource() == btnAcceptEnrichment) {

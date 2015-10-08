@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 
 /**
@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
  * @author Penna, Samuel & Pitangueira, Roque
  * @since april 2005
  */
-public class CrossSectionViewState extends ViewStateJOGL implements Serializable {
+public class CrossSectionViewState extends ViewState implements Serializable {
 	
 	private CentroidVisualizable centroidVisualizable = new CentroidVisualizable(); 
 	/**

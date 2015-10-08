@@ -36,10 +36,10 @@ import java.util.ListIterator;
 import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -52,9 +52,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio Antunes
  * @since 24 July 2009 Last Update: December 2012
  */
-public class AttributesController extends ControllerJOGL {
+public class AttributesController extends Controller {
 
-	private IViewJOGL view;
+	private IView view;
 	private FacesComposer facesComposer;
 	private EdegesComposer edgesComposer;
 	private VerticesComposer nodesComposer;
@@ -80,7 +80,7 @@ public class AttributesController extends ControllerJOGL {
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
-	public AttributesController(IViewJOGL vs) {
+	public AttributesController(IView vs) {
 		this.view = vs;
 		super.setView(vs);
 		// this.setSelections(new ArrayList<Object>());

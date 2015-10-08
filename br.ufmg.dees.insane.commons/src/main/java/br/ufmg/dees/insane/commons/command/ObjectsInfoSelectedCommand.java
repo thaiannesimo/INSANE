@@ -35,9 +35,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 public class ObjectsInfoSelectedCommand implements Command {
 
 	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
+	private Controller				controller;
 	private HalfEdgeDataStructure		dataStructure;
 	private ResourceBundle				bundle;
 	private ArrayList<Vertex>			vList;
@@ -67,8 +67,8 @@ public class ObjectsInfoSelectedCommand implements Command {
 	 */
 	public ObjectsInfoSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		this.hasFaces = hasFaces;
 		this.execute();

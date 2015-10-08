@@ -31,7 +31,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -57,17 +57,17 @@ public class ZoomAllCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(0.0);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(0.0);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationZ(0.0);
+		((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
+		((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
+		((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
 		
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[3], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[4], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[5]);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[0], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[1], ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getFirstLimits()[2])));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getFirstLimits()[3], ((IView) intFrame.getView()).getViewState().getFirstLimits()[4], ((IView) intFrame.getView()).getViewState().getFirstLimits()[5]);
+		((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+		((IView) intFrame.getView()).getViewState().setBasePoint(new Vertex("", new IPoint3d(((IView) intFrame.getView()).getViewState().getFirstLimits()[0], ((IView) intFrame.getView()).getViewState().getFirstLimits()[1], ((IView) intFrame.getView()).getViewState().getFirstLimits()[2])));
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */

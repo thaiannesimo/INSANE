@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
@@ -78,7 +78,7 @@ public class SaveFileAsMeshCommand implements Command {
 	public void execute() {
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
 		if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
-			if (((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getControllerJOGL().getModel() != null) {
+			if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel() != null) {
 				validFile = false;
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -137,8 +137,8 @@ public class SaveFileAsMeshCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getControllerJOGL().getModel();
-				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL();
+				HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel();
+				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewState();
 				Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
 		
 				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);

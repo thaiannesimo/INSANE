@@ -36,13 +36,13 @@ import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
 import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -65,9 +65,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @since 24 July 2009
  */
-public class MeshJOGLController extends ControllerJOGL {
+public class MeshJOGLController extends Controller {
 
-	private IViewJOGL view;
+	private IView view;
 	private VertexComposer vertexComposer;
 	private EdgesComposer edgesComposer;
 	private FacesComposer facesComposer;
@@ -84,7 +84,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
-	public MeshJOGLController(IViewJOGL vs) {
+	public MeshJOGLController(IView vs) {
 		this.view = vs;
 		super.setView(vs);
 		this.setSelections(new ArrayList<Object>());

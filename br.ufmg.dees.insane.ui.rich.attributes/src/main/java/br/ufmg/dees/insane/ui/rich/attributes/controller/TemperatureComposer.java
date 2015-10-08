@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.TemperatureDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.TemperatureVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.loads.Loading;
  */
 public class TemperatureComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> temperatureDraw = new ArrayList<Draw>();
 	private AttributesViewState attributesViewState;
 	private LinkedList<Edge> edges;
@@ -81,17 +81,17 @@ public class TemperatureComposer implements Composable {
 	 * @param view The view
 	 * @param model the model
 	 */
-	public TemperatureComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public TemperatureComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
 		this.edges = model.getEdgesList();
 
 		try {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.temperatureVisualizable = attributesViewState.getTemperatureVisualizable();
 
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.temperatureVisualizable = attributesViewState.getTemperatureVisualizable();
 		}
 
@@ -125,12 +125,12 @@ public class TemperatureComposer implements Composable {
 			// the directions
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
-				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewState()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					temperatureDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 						Loading loading;
-						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						if (((AttributesViewState) view.getViewState()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
 							HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
@@ -215,7 +215,7 @@ public class TemperatureComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			Draw draw;

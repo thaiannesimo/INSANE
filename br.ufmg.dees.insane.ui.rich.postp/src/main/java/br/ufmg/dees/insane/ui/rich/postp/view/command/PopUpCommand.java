@@ -35,11 +35,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to initialialize This class is a implementation of the interface Command.
@@ -48,13 +48,13 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
  */
 public class PopUpCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public PopUpCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public PopUpCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
@@ -100,7 +100,7 @@ public class PopUpCommand implements Command {
 			menuItem1.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					RedrawCommandJOGL cmd = new RedrawCommandJOGL((parent));
+					RedrawCommand cmd = new RedrawCommand((parent));
 					cmd.execute();
 				}
 			});
@@ -124,7 +124,7 @@ public class PopUpCommand implements Command {
 			menuItem3.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					SetMoveMouseCommandJOGL cmd = new SetMoveMouseCommandJOGL((parent));
+					SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
 					cmd.execute();
 				}
 			});
@@ -146,7 +146,7 @@ public class PopUpCommand implements Command {
 			menuItem5.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					SetRotationMouseCommandJOGL cmd = new SetRotationMouseCommandJOGL((parent));
+					SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
 					cmd.execute();
 				}
 			});
@@ -162,7 +162,7 @@ public class PopUpCommand implements Command {
 			// popup.add(menuItem2);
 
 			MouseListener popupListener = new PopupListener(popup);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().addMouseListener(popupListener);
+			((IView) parent.getView()).getDrawingArea().addMouseListener(popupListener);
 		}
 
 		/**
@@ -225,7 +225,7 @@ public class PopUpCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -233,7 +233,7 @@ public class PopUpCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

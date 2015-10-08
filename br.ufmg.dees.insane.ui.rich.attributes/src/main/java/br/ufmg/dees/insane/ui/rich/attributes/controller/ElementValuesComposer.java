@@ -33,7 +33,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.scalarFunction.IValue;
  */
 public class ElementValuesComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
 	private ElementLoadVisualizable elementLoadVisualizable;
@@ -66,15 +66,15 @@ public class ElementValuesComposer implements Composable {
 	 * @param view The view.
 	 * @param model The model
 	 */
-	public ElementValuesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public ElementValuesComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.modelFemMesh = model;
-		this.elementLoadVisualizable = view.getViewStateJOGL().getElementLoadVisualizable();
+		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (this.view.getViewStateJOGL().getElementLoadVisualizable().isOn() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
 			elementValueCompose();
 		}
 	}
@@ -218,7 +218,7 @@ public class ElementValuesComposer implements Composable {
 	 * @param drawable The jogl drawable.
 	 */
 	private void elementValuesDraw(GLAutoDrawable drawable) {
-		if (this.view.getViewStateJOGL().getElementLoadVisualizable().isOn() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
 			// Draw draw;
 			for (int k = 0; k < this.elementValuesDraw.size(); k++) {
 				// draw = (ElementLoadDraw) elementValuesDraw.get(k);

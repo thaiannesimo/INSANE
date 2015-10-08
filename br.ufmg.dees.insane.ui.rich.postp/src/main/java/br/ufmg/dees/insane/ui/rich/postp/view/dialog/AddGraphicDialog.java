@@ -54,13 +54,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -78,7 +78,7 @@ public class AddGraphicDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private ResourceBundle bundle;
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private XYZPlotViewStateJOGL xyPlotViewState;
 	private PostpModel postpModel;
 	private JList<String> createdSequencesList;
@@ -117,7 +117,7 @@ public class AddGraphicDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
-	public AddGraphicDialog(GeneralInternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
+	public AddGraphicDialog(GeneralInternalInterfacePostp parent, ViewState vs) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
 		this.xyPlotViewState = new XYZPlotViewStateJOGL();
@@ -707,7 +707,7 @@ public class AddGraphicDialog extends JDialog {
 
 			// xyPlotIntFrame.getView().getDrawingAreaJOGL().recompose();
 		}
-		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
+		((IView) this.intFrame.getView()).getController().getSelection().clear();
 	}
 
 	/**
@@ -769,7 +769,7 @@ public class AddGraphicDialog extends JDialog {
 		xyPlotIntFrame.setPlotModel(graphicTest);
 		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 
-		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
+		((IView) this.intFrame.getView()).getController().getSelection().clear();
 
 	}
 
@@ -965,7 +965,7 @@ public class AddGraphicDialog extends JDialog {
 	 * 
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 

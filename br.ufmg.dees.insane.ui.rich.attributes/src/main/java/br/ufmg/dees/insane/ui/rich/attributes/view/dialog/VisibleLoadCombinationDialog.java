@@ -48,7 +48,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -91,7 +91,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 	public VisibleLoadCombinationDialog(/*General*/InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.viewState = ((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL());
+		this.viewState = ((AttributesViewState) ((IView) intFrame.getView()).getViewState());
 		this.combinable = intFrame.getCombinable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
@@ -308,7 +308,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 					}
 
 					notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((IView) intFrame.getView()).getDrawingArea().recompose();
 					scrollPane1.repaint();
 					scrollPane2.repaint();
 					scrollPane3.repaint();
@@ -480,7 +480,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 				dispose();
 			}
 		});

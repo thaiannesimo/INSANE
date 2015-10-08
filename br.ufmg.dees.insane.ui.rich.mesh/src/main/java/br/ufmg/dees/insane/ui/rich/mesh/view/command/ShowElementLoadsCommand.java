@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 
 /**
@@ -52,12 +52,12 @@ public class ShowElementLoadsCommand implements Command {
 	 * Sets the {@link ElementLoadVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-		if ((((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().isOn()) {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(false);
+		if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isOn()) {
+			(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(false);
 		} else {
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getElementLoadVisualizable().setIsOn(true);
+			(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(true);
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IView) parent.getView()).getDrawingArea().recompose();	
 	}
 
 	/** {@inheritDoc} */

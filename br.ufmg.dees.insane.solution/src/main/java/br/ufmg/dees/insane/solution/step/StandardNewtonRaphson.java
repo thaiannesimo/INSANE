@@ -150,8 +150,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-		//	this.getXPXQ();
-			this.getXPandXQ();
+			this.getXPXQ();
+//			this.getXPandXQ();
 
 			double lf;
 			if (currentIteration == 1) {
@@ -207,9 +207,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		};
 
 		try {
-			for (int i = 0; i < 2; i++) { threads[i].start(); }
-			for (int i = 0; i < 2; i++) { threads[i].join(); }
-		} catch (Exception e) { e.printStackTrace(); }
+			for (int i = 0; i < 2; i++) {
+				threads[i].start();
+			}
+			for (int i = 0; i < 2; i++) {
+				threads[i].join();
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 	}
 

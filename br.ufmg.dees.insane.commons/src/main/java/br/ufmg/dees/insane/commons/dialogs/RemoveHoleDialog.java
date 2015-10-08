@@ -47,10 +47,10 @@ import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
@@ -101,8 +101,8 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 
 	/**
 	 * The Constructor method for this class.
@@ -113,9 +113,9 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	public RemoveHoleDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getModel();
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = ((IView) parent.getView()).getDrawingArea();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		facesList = dataStructure.getFacesList();
 		initComponents();
@@ -144,15 +144,15 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 
 		controller.deSelectAll();
 
-		if (controller.getView().getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
+		if (controller.getView().getViewState().getVertexVisualizable().isLabelOn()) {
 			vertexID = true;
 		} else {
-			controller.getView().getViewStateJOGL().getVertexVisualizable().setLabelOn(true);
+			controller.getView().getViewState().getVertexVisualizable().setLabelOn(true);
 		}
-		if (controller.getView().getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
+		if (controller.getView().getViewState().getFaceVisualizable().isLabelOn()) {
 			faceID = true;
 		} else {
-			controller.getView().getViewStateJOGL().getFaceVisualizable().setLabelOn(true);
+			controller.getView().getViewState().getFaceVisualizable().setLabelOn(true);
 		}
 
 		// panel faces
@@ -286,11 +286,11 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	 */
 	private void close() {
 		if (!vertexID) {
-			controller.getView().getViewStateJOGL().getVertexVisualizable().setLabelOn(false);
+			controller.getView().getViewState().getVertexVisualizable().setLabelOn(false);
 		}
 
 		if (!faceID) {
-			controller.getView().getViewStateJOGL().getFaceVisualizable().setLabelOn(false);
+			controller.getView().getViewState().getFaceVisualizable().setLabelOn(false);
 		}
 
 		this.dispose();

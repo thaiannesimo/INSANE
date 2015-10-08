@@ -41,7 +41,7 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -69,7 +69,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class FacesComposerCS implements Composable {
 
 	private CrossSectionGeometricModel crossSection;
-	private DrawingAreaJOGL da;
+	private DrawingArea da;
 	private CrossSectionView view;
 	private CrossSectionController controller;
 	private FaceVisualizable faceVisualizable;
@@ -91,9 +91,9 @@ public class FacesComposerCS implements Composable {
 	 */
 	public FacesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.faceVisualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getFaceVisualizable();
-		this.da = (DrawingAreaJOGL) ((CrossSectionView) this.view).getDrawingAreaJOGL();
-		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
+		this.faceVisualizable = ((CrossSectionViewState) view.getViewState()).getFaceVisualizable();
+		this.da = (DrawingArea) ((CrossSectionView) this.view).getDrawingArea();
+		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getController();
 		this.crossSection = crossSection;
 
 	}
@@ -244,9 +244,9 @@ public class FacesComposerCS implements Composable {
 
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = this.view.getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux) * 2;
 
 		gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -256,9 +256,9 @@ public class FacesComposerCS implements Composable {
 			FaceDraw fD = facesList.get(i);
 			f = (Face) fD.getRepresents();
 
-			if (((CrossSectionController) this.view.getControllerJOGL()).getSelectedFacesList().contains(f)) {
+			if (((CrossSectionController) this.view.getController()).getSelectedFacesList().contains(f)) {
 				fD.setSelected(true);
-				fD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+				fD.setColor(view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
 				if (f.getValue("materialLabel") != null) {
 					fD.setColor(faceVisualizable.getColorBodyList().get(f.getValue("materialLabel")));

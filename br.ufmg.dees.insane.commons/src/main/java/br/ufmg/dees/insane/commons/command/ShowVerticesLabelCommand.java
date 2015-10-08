@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 	/**
 	 * Command to show or hide the vertices label.
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 	public class ShowVerticesLabelCommand implements Command {
 
 		private InternalInterface parent;
-		private ViewStateJOGL state;
+		private ViewState state;
 
 
 		/**
@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 		/** {@inheritDoc} */
 		public void execute() {
 			
-			this.state =  (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+			this.state =  (((IView) this.parent.getView()).getViewState());
 			state.getVertexVisualizable().setIsOn(true);
 			
 			if (this.state.getVertexVisualizable().isLabelOn()) {
@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 			} else {
 				this.state.getVertexVisualizable().setLabelOn(true);
 			}
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+			((IView) this.parent.getView()).getDrawingArea().recompose();
 		}
 
 		/** {@inheritDoc} */

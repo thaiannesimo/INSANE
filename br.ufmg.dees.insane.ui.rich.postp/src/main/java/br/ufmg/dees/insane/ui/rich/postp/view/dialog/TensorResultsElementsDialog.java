@@ -51,12 +51,12 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
@@ -65,9 +65,9 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
 public class TensorResultsElementsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private PostpModel postpModel;
-	private PostpViewStateJOGL state;
+	private PostpViewState state;
 
 	// Variables declaration - do not modify
 	private JButton copyButton1;
@@ -108,9 +108,9 @@ public class TensorResultsElementsDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys of the element values.
 	 */
-	public TensorResultsElementsDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+	public TensorResultsElementsDialog(GeneralInternalInterfacePostp parent, String[] keys) {
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
 		this.keysValues = new String[keys.length + 1];
 		for (int i = 0; i < this.keysValues.length - 1; i++) {
 			this.keysValues[i] = keys[i];
@@ -596,14 +596,14 @@ public class TensorResultsElementsDialog extends JDialog {
 	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openInANewWindowCheckBox.isSelected()) {
-			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
@@ -631,9 +631,9 @@ public class TensorResultsElementsDialog extends JDialog {
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		} else {
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
@@ -661,7 +661,7 @@ public class TensorResultsElementsDialog extends JDialog {
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		}
 		this.state.getScaleColorsViewState().setIsOn(true);
 	}

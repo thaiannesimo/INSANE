@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to show or ride the nodes.
@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class ShowNodesLabelsCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp parent;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowNodesLabelsCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ShowNodesLabelsCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -61,15 +61,15 @@ public class ShowNodesLabelsCommand implements Command {
 
 	public void execute() {
 		Color c = new Color(238, 238, 238);
-		this.state = (PostpViewStateJOGL) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
+		this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
 		if (this.state.getVertexVisualizable().isLabelOn()) {
 			this.state.getVertexVisualizable().setLabelOn(false);
-			GeneralInternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(c);
+			GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(c);
 		} else {
 			this.state.getVertexVisualizable().setLabelOn(true);
-			GeneralInternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(Color.cyan);
+			GeneralInternalInterfacePostp.getShowNodesLabelButton().setBackground(Color.cyan);
 		}
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IView) this.parent.getView()).getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */
@@ -88,7 +88,7 @@ public class ShowNodesLabelsCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -96,7 +96,7 @@ public class ShowNodesLabelsCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -104,7 +104,7 @@ public class ShowNodesLabelsCommand implements Command {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -112,7 +112,7 @@ public class ShowNodesLabelsCommand implements Command {
 	 * The method sets the PostpViewStateJOGL.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

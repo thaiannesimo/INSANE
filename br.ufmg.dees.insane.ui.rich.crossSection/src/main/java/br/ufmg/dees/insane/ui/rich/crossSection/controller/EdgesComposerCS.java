@@ -36,7 +36,7 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class EdgesComposerCS implements Composable {
 
 	private CrossSectionGeometricModel crossSection;
-	private DrawingAreaJOGL da;
+	private DrawingArea da;
 	private CrossSectionView view;
 	private CrossSectionController controller;
 	private EdgeVisualizable visualizable;
@@ -74,9 +74,9 @@ public class EdgesComposerCS implements Composable {
 	 */
 	public EdgesComposerCS(CrossSectionView view, CrossSectionGeometricModel crossSection) {
 		this.view = view;
-		this.visualizable = ((CrossSectionViewState) view.getViewStateJOGL()).getEdgeVisualizable();
-		this.da = (DrawingAreaJOGL) ((CrossSectionView) this.view).getDrawingAreaJOGL();
-		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getControllerJOGL();
+		this.visualizable = ((CrossSectionViewState) view.getViewState()).getEdgeVisualizable();
+		this.da = (DrawingArea) ((CrossSectionView) this.view).getDrawingArea();
+		this.controller = (CrossSectionController) ((CrossSectionView) this.view).getController();
 		this.crossSection = crossSection;
 
 		visualizable.setSelectable(true);
@@ -228,9 +228,9 @@ public class EdgesComposerCS implements Composable {
 
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = this.view.getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(this.view.getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2);
 
 		for (int i = 0; i < edgesList.size(); i++) {
@@ -239,7 +239,7 @@ public class EdgesComposerCS implements Composable {
 
 			if (controller.getSelectedEdgesList().contains(edge)) {
 				lD.setSelected(true);
-				lD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getEdgeSelectedColor());
+				lD.setColor(view.getViewState().getSelectionVisualizable().getEdgeSelectedColor());
 			} else {
 				lD.setColor(this.controller.getEdgesComposer().getVisualizable().getColor());
 			}

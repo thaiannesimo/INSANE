@@ -36,7 +36,7 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -55,7 +55,7 @@ public class MaterialPointComposer implements Composable {
 	private ArrayList<PointDraw> pointDrawList;
 	private MaterialPointVisualizable materialPointVisualizable;
 	private DiscreteCrossSectionModel model;
-	private IViewJOGL view;
+	private IView view;
 	private GLUT glut = new GLUT();
 
 	/**
@@ -65,7 +65,7 @@ public class MaterialPointComposer implements Composable {
 	 */
 	public MaterialPointComposer(DiscreteCrossSectionView view, DiscreteCrossSectionModel model) {
 		this.view = view;
-		this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewStateJOGL()).getMaterialPointVisualizable();
+		this.materialPointVisualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getMaterialPointVisualizable();
 		this.model = model;
 	}
 
@@ -226,14 +226,14 @@ public class MaterialPointComposer implements Composable {
 	/**
 	 * @return the view
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 

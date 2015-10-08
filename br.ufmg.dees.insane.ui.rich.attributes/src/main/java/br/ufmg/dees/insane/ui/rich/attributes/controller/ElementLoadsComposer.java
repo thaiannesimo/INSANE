@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.ElementLineLoadDraw;
 import br.ufmg.dees.insane.commons.draw.LoadDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -69,7 +69,7 @@ import br.ufmg.dees.insane.util.loads.Loading;
  */
 public class ElementLoadsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> loadDraw = new ArrayList<Draw>();
 	private AttributesViewState attributesViewState;
 	private LinkedList<Edge> edges;
@@ -89,17 +89,17 @@ public class ElementLoadsComposer implements Composable {
 	 * @param view The view
 	 * @param model the model
 	 */
-	public ElementLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public ElementLoadsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
 		this.edges = model.getEdgesList();
 		this.faces = model.getFacesList();
 
 		try {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.elementLoadVisualizable = attributesViewState.getElementLoadVisualizable();
 		}
 	}
@@ -158,12 +158,12 @@ public class ElementLoadsComposer implements Composable {
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
-				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewState()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 						Loading loading;
-						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						if (((AttributesViewState) view.getViewState()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
 							HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
@@ -174,8 +174,8 @@ public class ElementLoadsComposer implements Composable {
 							Face face = new Face();
 
 							// scale factor
-							double delta = 2 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-							double max = ((AttributesViewState) view.getViewStateJOGL()).getAbsMaxLoadValue();
+							double delta = 2 * ((IView) view).getViewState().getGeneralVisualizable().getDrawUnit();
+							double max = ((AttributesViewState) view.getViewState()).getAbsMaxLoadValue();
 							double scaleFactor = 2 * delta / max;
 
 							Iterator<Edge> edgeIterator = this.edges.iterator();
@@ -290,7 +290,7 @@ public class ElementLoadsComposer implements Composable {
 											// Restraint RX
 											if (rrx != 0.0) {
 												LoadDraw draw;
-												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+												if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 													draw = new LoadDraw.RXPlate(vo, view, null, rot);
 												} else {
 													draw = new LoadDraw.RX(vo, view, null, rot);
@@ -312,7 +312,7 @@ public class ElementLoadsComposer implements Composable {
 											// Restraint RY
 											if (rry != 0.0) {
 												LoadDraw draw;
-												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+												if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 													draw = new LoadDraw.RYPlate(vo, view, null, rot);
 												} else {
 													draw = new LoadDraw.RY(vo, view, null, rot);
@@ -484,7 +484,7 @@ public class ElementLoadsComposer implements Composable {
 											// Restraint RX
 											if (rrxa != 0.0 || rrxb != 0.0) {
 												ElementLineLoadDraw draw;
-												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+												if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 													draw = new ElementLineLoadDraw.RXPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
 												} else {
 													draw = new ElementLineLoadDraw.RX(listVo, listXLocal, view, null, rot, scaleFactor, rrxa, rrxb, length);
@@ -505,7 +505,7 @@ public class ElementLoadsComposer implements Composable {
 											// Restraint RY
 											if (rrya != 0.0 || rryb != 0.0) {
 												ElementLineLoadDraw draw;
-												if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+												if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 													draw = new ElementLineLoadDraw.RYPlate(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
 												} else {
 													draw = new ElementLineLoadDraw.RY(listVo, listXLocal, view, null, rot, scaleFactor, rrya, rryb, length);
@@ -545,7 +545,7 @@ public class ElementLoadsComposer implements Composable {
 							while (faceIterator.hasNext()) {
 								face = faceIterator.next();
 								double delta1 = delta;
-								double heigth = 3 * ((IViewJOGL) view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+								double heigth = 3 * ((IView) view).getViewState().getGeneralVisualizable().getDrawUnit();
 
 								// Calculating the area of the face - Only one point Gauss is
 								// required
@@ -751,7 +751,7 @@ public class ElementLoadsComposer implements Composable {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
 														LoadDraw draw;
-														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+														if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 															draw = new LoadDraw.RXPlate(vo, view, null, rot);
 														} else {
 															draw = new LoadDraw.RX(vo, view, null, rot);
@@ -780,7 +780,7 @@ public class ElementLoadsComposer implements Composable {
 														IPoint3d vo = new IPoint3d(vi.getX() + i * delta1, vi.getY() + j * delta1, vi.getZ());
 
 														LoadDraw draw;
-														if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+														if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 															draw = new LoadDraw.RYPlate(vo, view, null, rot);
 														} else {
 															draw = new LoadDraw.RY(vo, view, null, rot);
@@ -839,7 +839,7 @@ public class ElementLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			// Draws supports
 			Draw draw;

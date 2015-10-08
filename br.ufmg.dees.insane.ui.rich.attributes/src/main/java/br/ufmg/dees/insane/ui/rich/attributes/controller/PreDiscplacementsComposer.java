@@ -37,7 +37,7 @@ import com.jogamp.opengl.GLAutoDrawable;
 import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.PreDisplacementDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class PreDiscplacementsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<PreDisplacementDraw> preDisplacementsDraw = new ArrayList<PreDisplacementDraw>();
 	public static final String PREDISPLACEMENTS_COMPOSER = "PREDISPLACEMENTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
@@ -72,13 +72,13 @@ public class PreDiscplacementsComposer implements Composable {
 	 * @param view The view
 	 * @param model the model
 	 */
-	public PreDiscplacementsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public PreDiscplacementsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		try {
-			this.meshViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.meshViewState = ((AttributesViewState) view.getViewState());
 			this.preDisplacementsVisualizable = meshViewState.getPreDisplacementsVisualizable();
 		} catch (ClassCastException e) {
-			this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+			this.attributesViewState = ((AttributesViewState) view.getViewState());
 			this.preDisplacementsVisualizable = attributesViewState.getPreDisplacementsVisualizable();
 		}
 		this.vertices = model.getVerticesList();
@@ -189,7 +189,7 @@ public class PreDiscplacementsComposer implements Composable {
 			// PREDISPLACEMENT RX
 			if (rrx > 0.0) {
 				PreDisplacementDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new PreDisplacementDraw.RXPlateP(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new PreDisplacementDraw.RXP(vertex.getCoords(), this.view, vertex);
@@ -200,7 +200,7 @@ public class PreDiscplacementsComposer implements Composable {
 
 			if (rrx < 0.0) {
 				PreDisplacementDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new PreDisplacementDraw.RXPlateN(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new PreDisplacementDraw.RXN(vertex.getCoords(), this.view, vertex);
@@ -212,7 +212,7 @@ public class PreDiscplacementsComposer implements Composable {
 			// PREDISPLACEMENT RY
 			if (rry > 0.0) {
 				PreDisplacementDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new PreDisplacementDraw.RYPlateP(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new PreDisplacementDraw.RYP(vertex.getCoords(), this.view, vertex);
@@ -223,7 +223,7 @@ public class PreDiscplacementsComposer implements Composable {
 
 			if (rry < 0.0) {
 				PreDisplacementDraw draw;
-				if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+				if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 					draw = new PreDisplacementDraw.RYPlateN(vertex.getCoords(), this.view, vertex);
 				} else {
 					draw = new PreDisplacementDraw.RYN(vertex.getCoords(), this.view, vertex);
@@ -251,7 +251,7 @@ public class PreDiscplacementsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			GL2 gl = dr.getGL().getGL2();
 			PreDisplacementDraw draw;
 			ListIterator<PreDisplacementDraw> sts = preDisplacementsDraw.listIterator();

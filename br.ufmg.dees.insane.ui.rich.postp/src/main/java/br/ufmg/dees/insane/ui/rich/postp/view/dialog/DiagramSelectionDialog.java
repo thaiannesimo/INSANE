@@ -51,12 +51,12 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A dialog to select diagrams to show.
@@ -89,10 +89,10 @@ public class DiagramSelectionDialog extends JDialog {
 	private JCheckBox lineOnOffJCheckBox;
 	private JCheckBox openNewWindowJCheckBox;
 	// End of variables declaration
-	private PostpViewStateJOGL state;
+	private PostpViewState state;
 	private PostpModel postpModel;
 	// private StepPostp stepPostp;
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private String[] keysList;
 	private int pixelSize;
 	private InnerListModel listModel = new InnerListModel();
@@ -105,10 +105,10 @@ public class DiagramSelectionDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public DiagramSelectionDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+	public DiagramSelectionDialog(GeneralInternalInterfacePostp parent, String[] keys) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
-		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
+		this.model = ((GeneralInternalInterfacePostp) this.intFrame).getModel();
 
 		this.setTitle("Contours Range");
 		this.keysList = new String[keys.length + 1];
@@ -117,7 +117,7 @@ public class DiagramSelectionDialog extends JDialog {
 		}
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
 		// this.bundle =
 		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// parent.getOwner().getLocale());
@@ -283,7 +283,7 @@ public class DiagramSelectionDialog extends JDialog {
 				pixelSize = diagramSizeSlider.getValue();
 
 				state.getDiagramViewState().setDiagramSize(pixelSize);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IView) intFrame.getView()).getDrawingArea().recompose();
 			}
 		});
 
@@ -406,7 +406,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 */
 	public void view() {
 		if (this.openNewWindowJCheckBox.isSelected()) {
-			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.model);
@@ -416,7 +416,7 @@ public class DiagramSelectionDialog extends JDialog {
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
 
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 			DiagramVisualizable visualizable = this.state.getDiagramViewState();
 			// InfluenceLineVisualizable visualizable =
 			// this.state.getInfluenceLineViewState();
@@ -426,9 +426,9 @@ public class DiagramSelectionDialog extends JDialog {
 			visualizable.setDiagramOnOff(true);
 			visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
 			visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		} else {
-			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 			DiagramVisualizable visualizable = this.state.getDiagramViewState();
 
 			// InfluenceLineVisualizable visualizable =
@@ -439,7 +439,7 @@ public class DiagramSelectionDialog extends JDialog {
 			visualizable.setDiagramOnOff(true);
 			visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
 			visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			((IView) intFrame.getView()).getDrawingArea().recompose();
 		}
 	}
 
@@ -447,7 +447,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * Show the results.
 	 */
 	private void setUp() {
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
 		DiagramVisualizable visualizable = this.state.getDiagramViewState();
 		pixelSize = visualizable.getDiagramSize();
 		diagramSizeSlider.setValue(pixelSize);
@@ -465,7 +465,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * 
 	 * @return the state.
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -474,7 +474,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * 
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

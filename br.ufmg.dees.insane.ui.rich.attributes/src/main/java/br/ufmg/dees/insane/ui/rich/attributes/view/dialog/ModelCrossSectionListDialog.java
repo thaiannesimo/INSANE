@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -478,8 +478,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	 */
 	@SuppressWarnings("deprecation")
 	private void removeDegeneration() {
-		LinkedList<Edge> edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getEdgesList();
-		LinkedList<Face> facesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getFacesList();
+		LinkedList<Edge> edgesList = ((IView) intFrame.getView()).getController().getModel().getEdgesList();
+		LinkedList<Face> facesList = ((IView) intFrame.getView()).getController().getModel().getFacesList();
 		
 		if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
 			if (listPanel.getSelectedValues().length != 0) {

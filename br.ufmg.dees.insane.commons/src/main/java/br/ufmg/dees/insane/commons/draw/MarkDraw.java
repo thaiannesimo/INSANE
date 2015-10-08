@@ -34,7 +34,7 @@ import java.awt.geom.GeneralPath;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -97,7 +97,7 @@ public class MarkDraw extends Draw {
 	 * @param scaleY double
 	 * @param type byte
 	 */
-	public MarkDraw(IPoint3d point, double scaleX, double scaleY, byte type, IViewJOGL view, Object represents) {
+	public MarkDraw(IPoint3d point, double scaleX, double scaleY, byte type, IView view, Object represents) {
 		this.point = point;
 		this.type = type;
 		this.setView(view);
@@ -109,8 +109,8 @@ public class MarkDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL2 gl) {
-		double deltaX = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * size * scaleX;
-		double deltaY = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * size * scaleY;
+		double deltaX = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * size * scaleX;
+		double deltaY = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * size * scaleY;
 		float[] colors = new float[3];
 		gl.glLineWidth(this.width);
 		// drawing the mark
@@ -284,7 +284,7 @@ public class MarkDraw extends Draw {
 	public boolean contains(Point p) {
 		shape = new Polygon();
 
-		Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(point);
+		Point pv = ((IView) this.getView()).getDrawingArea().getViewPoint(point);
 
 		shape.addPoint(pv.x + tol, pv.y + tol);
 		shape.addPoint(pv.x + tol, pv.y - tol);
@@ -300,9 +300,9 @@ public class MarkDraw extends Draw {
 		boolean control = false;
 
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 1, auxView.y + tol);
-		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(((IView) this.getView()).getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2) / 2.0;
 
 		GeneralPath gp = new GeneralPath();

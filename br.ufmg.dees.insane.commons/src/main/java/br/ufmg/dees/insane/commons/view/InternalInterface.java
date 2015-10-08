@@ -42,7 +42,7 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
@@ -56,7 +56,7 @@ public abstract class InternalInterface extends JInternalFrame implements  Actio
 	private static final long serialVersionUID = 1L;
 	
 	private Interface owner;
-	private IViewJOGL view;
+	private IView view;
 	private JPanel drawArea = new JPanel();
 	private boolean keyboardState = false;
 	private boolean isGhost = false;
@@ -146,7 +146,7 @@ public abstract class InternalInterface extends JInternalFrame implements  Actio
 	 * Returns the current view.
 	 * @return The current view.
 	 */
-	public IViewJOGL getView() {
+	public IView getView() {
 		return this.view;
 	}
 
@@ -278,7 +278,7 @@ public abstract class InternalInterface extends JInternalFrame implements  Actio
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IViewJOGL view) {
+	public void setView(IView view) {
 		this.view = view;
 	}
 	

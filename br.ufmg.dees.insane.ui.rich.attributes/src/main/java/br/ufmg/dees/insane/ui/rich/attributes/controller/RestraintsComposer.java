@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.analysisModel.Plate;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.RestraintsDraw;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class RestraintsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> restraintsDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
@@ -72,10 +72,10 @@ public class RestraintsComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public RestraintsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public RestraintsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
-		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
-		this.restraintsVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getRestraintsVisualizable();
+		this.attributesViewState = ((AttributesViewState) view.getViewState());
+		this.restraintsVisualizable = ((AttributesViewState) view.getViewState()).getRestraintsVisualizable();
 		this.vertices = model.getVerticesList();
 	}
 
@@ -159,7 +159,7 @@ public class RestraintsComposer implements Composable {
 				// Restraint RX
 				if (rrx) {
 					Draw draw;
-					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+					if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 						draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);
 					} else {
 						draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -171,7 +171,7 @@ public class RestraintsComposer implements Composable {
 				// Restraint RY
 				if (rry) {
 					Draw draw;
-					if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+					if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 						draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);
 					} else {
 						draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
@@ -195,7 +195,7 @@ public class RestraintsComposer implements Composable {
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
 		gl.glEnable(GL2.GL_DEPTH_TEST);
-		if (this.restraintsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (this.restraintsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = restraintsDraw.listIterator();

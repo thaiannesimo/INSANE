@@ -60,7 +60,7 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
@@ -757,7 +757,7 @@ public class SettingEnrichmentDialog extends JDialog implements ActionListener {
 	 */
 	@SuppressWarnings("deprecation")
 	private void removeEnrichment() {
-		LinkedList<Vertex> verticesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getModel().getVerticesList();
+		LinkedList<Vertex> verticesList = ((IView) intFrame.getView()).getController().getModel().getVerticesList();
 		
 		if (listPanel.getSelectedValues().length != 0) {
 			String enrName = enrichmentList.get(enrIndex);

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
@@ -120,12 +120,12 @@ public class OpenFrameGeoCommand implements Command {
 					intFrame.setPath(path);
 					intFrame.setModelName(modelName);
 					intFrame.validate();
-					((IViewJOGL) intFrame.getView()).getControllerJOGL().setModel(dataStructure);
+					((IView) intFrame.getView()).getController().setModel(dataStructure);
 					//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 					intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 					parent.getOwner().addInternalFrame(intFrame);
 					intFrame.toFront();
-					((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+					((IView) intFrame.getView()).getController().fit();
 				}
 			} else {
 				JOptionPane.showMessageDialog(parent,

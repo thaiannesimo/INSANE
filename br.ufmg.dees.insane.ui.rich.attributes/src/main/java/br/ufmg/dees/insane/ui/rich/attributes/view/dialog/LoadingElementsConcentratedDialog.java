@@ -56,7 +56,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -475,7 +475,7 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 
 						for (int j = 0; j < leftList.size(); j++) {
 							values.addPointValue((Double) tableLoads.getComponentValue(j));
-							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+							((AttributesViewState) ((IView) this.intFrame.getView()).getViewState()).setLoadValue((Double) tableLoads.getComponentValue(j));
 						}
 
 						pointLoad.setLoad(values);
@@ -505,8 +505,8 @@ public class LoadingElementsConcentratedDialog extends JDialog implements Action
 					btnNewConcLoad.setEnabled(true);
 					fieldDistA.setEnabled(false);
 					
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+					((IView) intFrame.getView()).getDrawingArea().recompose();
+					((IView) intFrame.getView()).getDrawingArea().display();
 				} else {
 					fieldDistA.setText("0.0");
 					JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

@@ -25,11 +25,11 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.MoveVertexDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to move vertices.
@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class MoveVertexCommand implements Command {
 
 	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
+	private Controller		controller;
+	private DrawingArea		da;
 
 	/**
 	 * 
@@ -49,8 +49,8 @@ public class MoveVertexCommand implements Command {
 	 */
 	public MoveVertexCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
-		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) parent.getView()).getController();
+		this.da = ((IView) intFrame.getView()).getDrawingArea();
 	}
 
 	/**
@@ -66,7 +66,7 @@ public class MoveVertexCommand implements Command {
 			dlg.setVisible(true);
 		}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setRightClickedCommand(new CancelCommand(intFrame));
 		da.setCursor();
 		da.setShape(null);
 		da.setMovedCommand(new DoesNothingCommand());

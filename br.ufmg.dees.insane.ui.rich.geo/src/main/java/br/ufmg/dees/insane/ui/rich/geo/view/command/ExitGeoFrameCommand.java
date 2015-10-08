@@ -56,7 +56,7 @@ public class ExitGeoFrameCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"), bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
 		if (result == JOptionPane.YES_OPTION) {
-			SaveFileGeoCommand saveFile = new SaveFileGeoCommand(parent);
+			SaveGeoCommand saveFile = new SaveGeoCommand(parent);
 			saveFile.execute();
 			System.exit(0);
 		} else if (result == JOptionPane.NO_OPTION) {

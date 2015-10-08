@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.attributes.view;
 import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
  * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 31 July 2009
  */
-public class AttributesView extends IViewJOGL {
+public class AttributesView extends IView {
 	
 	private InternalInterfaceAttributes parent;
 	
@@ -48,7 +48,7 @@ public class AttributesView extends IViewJOGL {
 	 */
 	public AttributesView(InternalInterfaceAttributes parent) {
 		this.parent = parent;
-		super.setViewStateJOGL(new AttributesViewState());
+		super.setViewState(new AttributesViewState());
 
 		// Get the default OpenGL profile, reflecting the best for your running platform
 		GLProfile glp = GLProfile.getDefault();
@@ -57,15 +57,15 @@ public class AttributesView extends IViewJOGL {
 		caps.setDoubleBuffered(true);
 		caps.setHardwareAccelerated(true);
 
-		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
+		DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingAreaJOGL(canvas);
-		super.setControllerJOGL(new AttributesController(this));
+		super.setDrawingArea(canvas);
+		super.setController(new AttributesController(this));
 		
 		AttributesViewState attributesViewState = new AttributesViewState();
 		//attributesViewState.setDistort(false);
 		//attributesViewState.initMeshVisualizables;
-		super.setViewStateJOGL(attributesViewState);
+		super.setViewState(attributesViewState);
 		
 	}
 	

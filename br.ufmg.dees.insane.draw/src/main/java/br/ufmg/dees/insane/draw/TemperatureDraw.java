@@ -33,7 +33,7 @@ import java.awt.Shape;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -61,13 +61,13 @@ public abstract class TemperatureDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public DXP(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public DXP(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.YELLOW);
 			this.setM(m);
-			this.setDelta(2 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(2 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */

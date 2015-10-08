@@ -30,7 +30,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -57,30 +57,30 @@ public class PreviewSelectionBoxCommand implements Command {
 	 */
 	public void execute() {
 		try {
-			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
 			
 			IPoint3d p1 = init;
 			//if Z is locked, get its value;
-			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
-					p1.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			if (((IView) parent.getView()).getViewState().isZLocked()) {
+					p1.setZ((((IView) parent.getView()).getViewState().getZ()));
 			}
 			
 			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), init.getZ());
 			//if Z is locked, get its value;
-			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
-					p2.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			if (((IView) parent.getView()).getViewState().isZLocked()) {
+					p2.setZ((((IView) parent.getView()).getViewState().getZ()));
 			}
 			
 			IPoint3d p3 = new IPoint3d(fin);
 			//if Z is locked, get its value;
-			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
-					p3.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			if (((IView) parent.getView()).getViewState().isZLocked()) {
+					p3.setZ((((IView) parent.getView()).getViewState().getZ()));
 			}
 			
 			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), fin.getZ());
 			//if Z is locked, get its value;
-			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
-					p4.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			if (((IView) parent.getView()).getViewState().isZLocked()) {
+					p4.setZ((((IView) parent.getView()).getViewState().getZ()));
 			}
 			
 			shape = new IPoint3d[4];
@@ -88,7 +88,7 @@ public class PreviewSelectionBoxCommand implements Command {
 			shape[1] = p2;
 			shape[2] = p3;
 			shape[3] = p4;
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shape);
+			((IView) parent.getView()).getDrawingArea().setBox(shape);
 		} catch (NullPointerException e) {
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());

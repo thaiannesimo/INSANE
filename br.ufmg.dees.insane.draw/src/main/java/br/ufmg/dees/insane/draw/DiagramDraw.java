@@ -34,7 +34,7 @@ import java.util.ArrayList;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -66,7 +66,7 @@ public class DiagramDraw extends Draw {
 	 * @param vf final point
 	 * @param view view
 	 */
-	public DiagramDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IViewJOGL view) {
+	public DiagramDraw(ArrayList<IPoint3d> points, IPoint3d vi, IPoint3d vf, IView view) {
 		this.setView(view);
 		this.setRepresents(points);
 		this.points = points;
@@ -168,7 +168,7 @@ public class DiagramDraw extends Draw {
 	 */
 	public IPoint3d toGlobal(IPoint3d point) {
 		// delta value;
-		double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() * pixelSize;
+		double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() * pixelSize;
 
 		double scale = 1.0;
 		if (Math.abs(factor) > 0.00000000001) {

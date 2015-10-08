@@ -49,11 +49,11 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * The class represents a face settings dialog.
@@ -101,8 +101,8 @@ public class FaceSettingsDialog extends JDialog {
 	private JTextField labelColorTextField;
 	// End of variables declaration
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp intFrame;
+	private PostpViewState state;
 
 	/**
 	 * The Constructor method for this class.
@@ -120,10 +120,10 @@ public class FaceSettingsDialog extends JDialog {
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
-	public FaceSettingsDialog(GeneralInternalInterfacePostpJOGL parent, boolean modal) {
+	public FaceSettingsDialog(GeneralInternalInterfacePostp parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -549,9 +549,9 @@ public class FaceSettingsDialog extends JDialog {
 	private void approvedPerform() {
 		if (modifyAllCheckBox.isSelected()) {
 			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
-					FaceVisualizable faceVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getFaceVisualizable();
-					FaceStateVisualizable faceStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getFaceStateVisualizable();
+				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+					FaceVisualizable faceVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getFaceVisualizable();
+					FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getFaceStateVisualizable();
 
 					faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 					faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -590,13 +590,13 @@ public class FaceSettingsDialog extends JDialog {
 					}
 					faceStateVisualizable.setIntensity(aux);
 
-					((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
+					((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
 				}
 			}
 
 		} else if (modifySelectedCheckBox.isSelected()) {
-			FaceVisualizable faceVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).getFaceVisualizable();
-			FaceStateVisualizable faceStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).getFaceStateVisualizable();
+			FaceVisualizable faceVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState()).getFaceVisualizable();
+			FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState()).getFaceStateVisualizable();
 
 			faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 			faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -637,7 +637,7 @@ public class FaceSettingsDialog extends JDialog {
 
 
 			this.intFrame.repaint();
-			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
+			((IView) this.intFrame.getView()).getDrawingArea().display();
 		}
 
 	}
@@ -670,7 +670,7 @@ public class FaceSettingsDialog extends JDialog {
 	 * The method return the getState.
 	 * @return the state
 	 */
-	public PostpViewStateJOGL getState() {
+	public PostpViewState getState() {
 		return state;
 	}
 
@@ -678,7 +678,7 @@ public class FaceSettingsDialog extends JDialog {
 	 * The method sets the PostpViewState.
 	 * @param state the state to set
 	 */
-	public void setState(PostpViewStateJOGL state) {
+	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 

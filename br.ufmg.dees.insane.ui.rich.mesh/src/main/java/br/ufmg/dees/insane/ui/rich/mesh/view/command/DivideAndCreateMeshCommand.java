@@ -26,10 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.constructors.TransfiniteMeshConstructor;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
@@ -41,8 +41,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
 public class DivideAndCreateMeshCommand implements Command {
 
 	private InternalInterface intFrame;
-	private ControllerJOGL controller;
-	private DrawingAreaJOGL da;
+	private Controller controller;
+	private DrawingArea da;
 
 
 	/**
@@ -50,8 +50,8 @@ public class DivideAndCreateMeshCommand implements Command {
 	 */
 	public DivideAndCreateMeshCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
-		da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.controller = (Controller) ((IView) intFrame.getView()).getController();
+		da = ((IView) intFrame.getView()).getDrawingArea();
 		controller.deSelectAll();
 	}
 
@@ -86,8 +86,8 @@ public class DivideAndCreateMeshCommand implements Command {
 		
 		threadMesh.start();
 		
-		intFrame.getView().getViewStateJOGL().getEdgeVisualizable().setMarkOn(false);
-		intFrame.getView().getViewStateJOGL().getFaceVisualizable().setRequiredTesselator(false);
+		intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(false);
+		intFrame.getView().getViewState().getFaceVisualizable().setRequiredTesselator(false);
 	}
 	
 	/**

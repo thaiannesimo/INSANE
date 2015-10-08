@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.constructors;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.refinement.LineBasedRefinement;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GeneratingMeshDialog;
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class LBRefinementMeshConstructor implements Runnable {
 
-	private ControllerJOGL controller;
+	private Controller controller;
 	private HalfEdgeDataStructure originalDataStructure = null;
 	private HalfEdgeDataStructure originalMesh = null;
 	private HalfEdgeDataStructure newDataStructure = null;
@@ -63,7 +63,7 @@ public class LBRefinementMeshConstructor implements Runnable {
 	 * @param rate The rate of the refinement.
 	 * @param exp The boolean to set the refining method.
 	 */
-	public LBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, IPoint3d p1, IPoint3d p2, double range, double rate, double smoothLevel) {
+	public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, IPoint3d p1, IPoint3d p2, double range, double rate, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalMesh = originalMesh;
@@ -81,7 +81,7 @@ public class LBRefinementMeshConstructor implements Runnable {
 
 	}
 	
-	public LBRefinementMeshConstructor(ControllerJOGL controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
+	public LBRefinementMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> TESTE, double range, double rate, double smoothLevel) {
 		super();
 		this.controller = controller;
 		this.originalMesh = originalMesh;
@@ -141,8 +141,8 @@ public class LBRefinementMeshConstructor implements Runnable {
 			controller.getModel().setValue("smooth", smoothLevel);
 
 			controller.deSelectAll();
-			controller.getView().getDrawingAreaJOGL().recompose();
-			controller.getView().getDrawingAreaJOGL().display();
+			controller.getView().getDrawingArea().recompose();
+			controller.getView().getDrawingArea().display();
 
 
 

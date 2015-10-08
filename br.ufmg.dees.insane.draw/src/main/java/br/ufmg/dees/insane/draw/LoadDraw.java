@@ -33,7 +33,7 @@ import java.awt.Shape;
 
 import com.jogamp.opengl.GL2;
 
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -61,13 +61,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public DX(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public DX(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.BLUE);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 
 		}
 
@@ -190,13 +190,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public DY(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public DY(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.RED);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -314,13 +314,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public DZ(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public DZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.GREEN);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -438,13 +438,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public RX(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public RX(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.BLUE);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -599,13 +599,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public RXPlate(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public RXPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.BLUE);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -762,13 +762,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public RY(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public RY(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.RED);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -925,13 +925,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public RYPlate(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public RYPlate(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.RED);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -1086,13 +1086,13 @@ public abstract class LoadDraw extends Draw {
 		 * @param m the Matrix m
 		 * @param represents represents
 		 */
-		public RZ(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+		public RZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
 			this.setColor(Color.GREEN);
 			this.setM(m);
-			this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+			this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 		}
 
 		/** {@inheritDoc} */
@@ -1245,13 +1245,13 @@ public abstract class LoadDraw extends Draw {
 			 * @param represents represents
 			 * @param m the matrix
 			 */
-			public DXA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+			public DXA(IPoint3d vo, IView view, Object represents, IMatrix m) {
 				this.setVo(vo);
 				this.setView(view);
 				this.setRepresents(represents);
 				this.setColor(Color.BLUE);
 				this.setM(m);
-				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+				this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 
 			}
 
@@ -1342,13 +1342,13 @@ public abstract class LoadDraw extends Draw {
 			 * @param m the Matrix m
 			 * @param represents represents
 			 */
-			public DYA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+			public DYA(IPoint3d vo, IView view, Object represents, IMatrix m) {
 				this.setVo(vo);
 				this.setView(view);
 				this.setRepresents(represents);
 				this.setColor(Color.RED);
 				this.setM(m);
-				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+				this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			}
 
 			/** {@inheritDoc} */
@@ -1435,13 +1435,13 @@ public abstract class LoadDraw extends Draw {
 			 * @param m the Matrix m
 			 * @param represents represents
 			 */
-			public DZA(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
+			public DZA(IPoint3d vo, IView view, Object represents, IMatrix m) {
 				this.setVo(vo);
 				this.setView(view);
 				this.setRepresents(represents);
 				this.setColor(Color.GREEN);
 				this.setM(m);
-				this.setDelta(3 * (((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()));
+				this.setDelta(3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
 			}
 
 			/** {@inheritDoc} */

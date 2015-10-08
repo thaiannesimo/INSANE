@@ -50,12 +50,12 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
@@ -66,8 +66,8 @@ public class MeshStateListDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private GeneralInternalInterfacePostpJOGL intFrame;
-	private PostpViewStateJOGL state;
+	private GeneralInternalInterfacePostp intFrame;
+	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
 
@@ -104,12 +104,12 @@ public class MeshStateListDialog extends JDialog {
 	 * @param parent the parent
 	 * @param keys the keys
 	 */
-	public MeshStateListDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+	public MeshStateListDialog(GeneralInternalInterfacePostp parent, String[] keys) {
 		this.intFrame = parent;
 		this.keysList = new String[keys.length + 1];
 		this.keysList = keys;
 		this.keysList[keysList.length - 1] = "";
-		this.state = (PostpViewStateJOGL) ((PostpJOGLView) ((IViewJOGL) this.intFrame.getView())).getViewStateJOGL();
+		this.state = (PostpViewState) ((PostpView) ((IView) this.intFrame.getView())).getViewState();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		new Thread(new Runnable() {
 			public void run() {
@@ -368,7 +368,7 @@ public class MeshStateListDialog extends JDialog {
 		this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 		this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 		this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-		((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
+		((IView) ((IView) this.intFrame.getView())).getDrawingArea().recompose();
 	}
 
 	/**
@@ -385,14 +385,14 @@ public class MeshStateListDialog extends JDialog {
 	public void approvedPerform() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
-			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
-			this.state = (PostpViewStateJOGL) ((PostpJOGLView) ((IViewJOGL) this.intFrame.getView())).getViewStateJOGL();
+			this.state = (PostpViewState) ((PostpView) ((IView) this.intFrame.getView())).getViewState();
 			this.state.setDeformedOn(true);
 			this.state.getMeshVisualizable().setMeshStateOnOff(true);
 			this.state.getEdgeStateVisualizable().setIsOn(true);
@@ -400,7 +400,7 @@ public class MeshStateListDialog extends JDialog {
 			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 			this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
+			((IView) ((IView) this.intFrame.getView())).getDrawingArea().recompose();
 		} else {
 			this.state.setDeformedOn(true);
 			this.state.getMeshVisualizable().setMeshStateOnOff(true);
@@ -409,7 +409,7 @@ public class MeshStateListDialog extends JDialog {
 			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 			this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-			((IViewJOGL) ((IViewJOGL) this.intFrame.getView())).getDrawingAreaJOGL().recompose();
+			((IView) ((IView) this.intFrame.getView())).getDrawingArea().recompose();
 		}
 	}
 

@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DiagramSelectionDialog;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  */
 public class DiagramSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
@@ -52,7 +52,7 @@ public class DiagramSelectionCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public DiagramSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public DiagramSelectionCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

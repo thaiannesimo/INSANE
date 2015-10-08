@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  */
 public class NodalLoadsComposer implements Composable {
 
-	private IViewJOGL view;
+	private IView view;
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	private AttributesViewState attributesViewState;
 	private LinkedList<Vertex> vertices;
@@ -82,12 +82,12 @@ public class NodalLoadsComposer implements Composable {
 	 * @param view The view
 	 * @param model model
 	 */
-	public NodalLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+	public NodalLoadsComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
 		this.vertices = model.getVerticesList();
 		this.edges = model.getEdgesList();
-		this.attributesViewState = ((AttributesViewState) view.getViewStateJOGL());
+		this.attributesViewState = ((AttributesViewState) view.getViewState());
 		this.nodalLoadsVisualizable = attributesViewState.getNodalLoadVisualizable();
 	}
 
@@ -110,12 +110,12 @@ public class NodalLoadsComposer implements Composable {
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();			
 			
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
-				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewStateJOGL()).getVisibleLoadCombination())) {
+				if (combinable.getLoadCombinations().get(f).getLabel().equals(((AttributesViewState) view.getViewState()).getVisibleLoadCombination())) {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					nodalLoadsDraw = new ArrayList<Draw>();					
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
 						Loading loading;					
-						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
+						if (((AttributesViewState) view.getViewState()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 							
 							HashMap<String, DoublePointValues> map = loading.getNodalLoads();
@@ -231,7 +231,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RX
 										if (rrx != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -255,7 +255,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RY
 										if (rry != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
@@ -413,7 +413,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RX
 										if (rrx != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -437,7 +437,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RY
 										if (rry != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
@@ -582,7 +582,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RX
 										if (rrx != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RXPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RX(vertex.getCoords(), this.view, vertex);
@@ -606,7 +606,7 @@ public class NodalLoadsComposer implements Composable {
 										// Restraint RY
 										if (rry != 0.0) {
 											Draw draw;
-											if (((AttributesController) this.view.getControllerJOGL()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
+											if (((AttributesController) this.view.getController()).getIntFrame().getCombinable().getAnalysisModel() instanceof Plate) {
 												draw = new NodalLoadDraw.RYPlate(vertex.getCoords(), this.view, vertex);
 											} else {
 												draw = new NodalLoadDraw.RY(vertex.getCoords(), this.view, vertex);
@@ -659,7 +659,7 @@ public class NodalLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL2 gl = dr.getGL().getGL2();
-		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewStateJOGL().isInAction()) {
+		if (this.nodalLoadsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = nodalLoadsDraw.listIterator();

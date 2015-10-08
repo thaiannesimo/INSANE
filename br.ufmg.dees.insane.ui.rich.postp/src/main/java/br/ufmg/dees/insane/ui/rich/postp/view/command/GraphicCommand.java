@@ -32,13 +32,13 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Solid;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.AddGraphicDialog;
 
 /**
@@ -48,16 +48,16 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.AddGraphicDialog;
  */
 public class GraphicCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostp intFrame;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
-	private ViewStateJOGL vs;
+	private ViewState vs;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public GraphicCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public GraphicCommand(GeneralInternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
@@ -123,9 +123,9 @@ public class GraphicCommand implements Command {
 				keysStringDG[k] = keysDG.get(k);
 			}
 
-			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+			this.vs = ((IView) this.intFrame.getView()).getViewState();
 
-			ArrayList<Object> aux = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame).getView()).getControllerJOGL().getSelection();
+			ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController().getSelection();
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for (int i = 0; i < aux.size(); i++) {
 				if (aux.get(i) instanceof Vertex) {
@@ -204,7 +204,7 @@ public class GraphicCommand implements Command {
 	 * The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
@@ -212,7 +212,7 @@ public class GraphicCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
 	}
 

@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.DrawFramePlaneShellDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add frame plane shells.
@@ -60,15 +60,15 @@ public class DrawFramePlaneShellCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
 		DrawFramePlaneShellDialog deg = new DrawFramePlaneShellDialog(intFrame, false);
 		deg.setVisible(true);
 
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
+		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+		((IView) intFrame.getView()).getDrawingArea().setCursor();
+		((IView) intFrame.getView()).getDrawingArea().setShape(null);
+		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
 	}
 
 // ****************************************************************************

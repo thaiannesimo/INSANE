@@ -38,8 +38,8 @@ import com.jogamp.opengl.util.gl2.GLUT;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -53,8 +53,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class VerticesComposer implements Composable {
 
-	private DrawingAreaJOGL da;
-	private IViewJOGL view;
+	private DrawingArea da;
+	private IView view;
 	private AttributesController controller;
 	private HalfEdgeDataStructure meshModel;
 	private ArrayList<PointDraw> pointsDrawList;
@@ -76,12 +76,12 @@ public class VerticesComposer implements Composable {
 	 * @param view The view.
 	 * @param meshModel the data structure of the model
 	 */
-	public VerticesComposer(IViewJOGL view, HalfEdgeDataStructure meshModel) {
+	public VerticesComposer(IView view, HalfEdgeDataStructure meshModel) {
 		this.view = view;
-		this.da = view.getDrawingAreaJOGL();
-		this.controller = (AttributesController) view.getControllerJOGL();
+		this.da = view.getDrawingArea();
+		this.controller = (AttributesController) view.getController();
 		this.meshModel = meshModel;
-		this.vertexVisualizable = (view.getViewStateJOGL()).getVertexVisualizable();
+		this.vertexVisualizable = (view.getViewState()).getVertexVisualizable();
 	}
 
 	// ****************************************************************************
@@ -187,7 +187,7 @@ public class VerticesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!(this.view.getViewStateJOGL().isInAction())) {
+		if (!(this.view.getViewState().isInAction())) {
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 			Point auxView = da.getViewUnity(aux);
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
@@ -202,7 +202,7 @@ public class VerticesComposer implements Composable {
 
 				if (controller.getSelectedVerticesList().contains(v)) {
 					pD.setSelected(true);
-					pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
+					pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
 				} else if (vertexVisualizable.isCtrlPtsOn()) {
 					if (v.isCtrlVertex() && meshModel.getEdges(v).isEmpty()) {
 						pD.setSize(1);

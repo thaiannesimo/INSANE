@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 
@@ -53,7 +53,7 @@ public class FitLimitsCommand implements Command {
 	 */
 	public void execute() {
 		
-		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).fit();
+		((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();
 		
 	}
 	

@@ -57,15 +57,15 @@ public class CloseFrameGeoCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdCloseFrameGeoMessage"), bundle.getString("cmdCloseFrameGeoTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
 		if (result == JOptionPane.YES_OPTION) {
-			SaveFileGeoCommand saveFile = new SaveFileGeoCommand(parent);
+			SaveGeoCommand saveFile = new SaveGeoCommand(parent);
 			saveFile.execute();
 			this.parent.setVisible(false);
 			this.parent.dispose();
-			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getModel().getId());
+			ModelList.getModelList().remove(this.parent.getView().getController().getModel().getId());
 		} else if (result == JOptionPane.NO_OPTION) {
 			this.parent.setVisible(false);
 			this.parent.dispose();
-			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getModel().getId());
+			ModelList.getModelList().remove(this.parent.getView().getController().getModel().getId());
 		}
 	}
 

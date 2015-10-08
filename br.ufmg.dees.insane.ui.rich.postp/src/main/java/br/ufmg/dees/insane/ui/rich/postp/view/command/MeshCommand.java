@@ -26,9 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to set on/off the mesh of the current model.
@@ -37,26 +37,26 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
  */
 public class MeshCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent.
 	 */
-	public MeshCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public MeshCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void execute() {
-		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().isMeshOnOff()) {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshOnOff(false);
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().isMeshOnOff()) {
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(false);
+			((IView) this.parent.getView()).getDrawingArea().display();
 		} else {
-			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshOnOff(true);
-			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(true);
+			((IView) this.parent.getView()).getDrawingArea().display();
 		}
-		parent.getView().getDrawingAreaJOGL().display();
+		parent.getView().getDrawingArea().display();
 	}
 
 	/** {@inheritDoc} */
@@ -73,7 +73,7 @@ public class MeshCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
@@ -81,7 +81,7 @@ public class MeshCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

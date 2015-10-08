@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
@@ -50,16 +50,16 @@ public class RotationMouseCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(true);
+		((IView) intFrame.getView()).getViewState().setInAction(true);
 		if (first) {
-			Point pp = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getEventMousePressed().getPoint();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().startDrag(pp);
+			Point pp = ((IView) intFrame.getView()).getDrawingArea().getEventMousePressed().getPoint();
+			((IView) intFrame.getView()).getDrawingArea().startDrag(pp);
 			first = false;
 		} else {
-			Point pd = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getEventMouseDragged().getPoint();
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().drag(pd);
+			Point pd = ((IView) intFrame.getView()).getDrawingArea().getEventMouseDragged().getPoint();
+			((IView) intFrame.getView()).getDrawingArea().drag(pd);
 		}
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+		((IView) intFrame.getView()).getDrawingArea().display();
 	}
 
 	/** Impossible to redo - Not implemented. */

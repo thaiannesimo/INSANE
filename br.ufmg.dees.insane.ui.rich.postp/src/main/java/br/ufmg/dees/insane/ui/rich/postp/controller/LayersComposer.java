@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.draw.LineDraw;
 import br.ufmg.dees.insane.commons.draw.PointDraw;
 import br.ufmg.dees.insane.commons.draw.TessellatorCallBackFunction;
-import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.LayerVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -51,8 +51,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpJOGLView;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewStateJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class LayersComposer implements Composable {
 
 	/* The view */
-	private PostpJOGLView view;
+	private PostpView view;
 
 	/* Halfedge model data */
 	private HalfEdgeDataStructure layersMesh;
@@ -99,18 +99,18 @@ public class LayersComposer implements Composable {
 	 * @param view The view
 	 * @param model The model
 	 */
-	public LayersComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
+	public LayersComposer(PostpView view, HalfEdgeDataStructure model) {
 		this.view = view;
 		this.layersMesh = model;
 		this.faces = model.getFacesList();
-		this.layerVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getLayerVisualizable();
-		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
+		this.layerVisualizable = ((PostpViewState) view.getViewState()).getLayerVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
 				facesComposeSelection();
@@ -192,8 +192,8 @@ public class LayersComposer implements Composable {
 							}
 							for (int j = 0; j < verticesList.size(); j++) {
 								Vertex v = verticesList.get(j);
-								PointDraw pD = new PointDraw(v.getCoords(), (IViewJOGL) this.view, v);
-								pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
+								PointDraw pD = new PointDraw(v.getCoords(), (IView) this.view, v);
+								pD.setSize(this.view.getViewState().getVertexVisualizable().getMarkSize());
 								pD.setColor(new Color(255, 0, 0));
 								verticesDraw.add(pD);
 							}
@@ -211,7 +211,7 @@ public class LayersComposer implements Composable {
 		facesDraw = new ArrayList<Draw>();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
+			if (((PostpController) view.getController()).getVisibleFacesList().contains(face)) {
 				LinkedList<Vertex> verticesList = this.layersMesh.getVertices(face);
 				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 				this.facesDraw.add(draw);
@@ -221,7 +221,7 @@ public class LayersComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		if (layerVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+		if (layerVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
 			facesDraw(dr);
 		}
 	}
@@ -232,7 +232,7 @@ public class LayersComposer implements Composable {
 	 * @param dr the jogl drawable.
 	 */
 	public void facesDrawT(GLAutoDrawable dr) {
-		SelectionVisualizable selectionVisualizable = view.getViewStateJOGL().getSelectionVisualizable();
+		SelectionVisualizable selectionVisualizable = view.getViewState().getSelectionVisualizable();
 
 		GL2 gl = dr.getGL().getGL2();
 		float[] colorsB = new float[3];
@@ -260,9 +260,9 @@ public class LayersComposer implements Composable {
 			for (int j = 0; j < faceVList.size(); j++) {
 
 				double[] temp = new double[3];
-				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getX();
-				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getY();
-				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpJOGLView) this.view).getControllerJOGL().getBarycenter().getCoords().getZ();
+				temp[0] = faceVList.get(j).getCoords().getCoords()[0] - ((PostpView) this.view).getController().getBarycenter().getCoords().getX();
+				temp[1] = faceVList.get(j).getCoords().getCoords()[1] - ((PostpView) this.view).getController().getBarycenter().getCoords().getY();
+				temp[2] = faceVList.get(j).getCoords().getCoords()[2] - ((PostpView) this.view).getController().getBarycenter().getCoords().getZ();
 
 				coordsList.add(temp);
 			}
@@ -343,7 +343,7 @@ public class LayersComposer implements Composable {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 
 			if (selectedFaces.contains(face.getRepresents())) {
-				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+				face.setColor(this.view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
 				face.setColor(layerVisualizable.getColor());
 			}
@@ -377,11 +377,11 @@ public class LayersComposer implements Composable {
 		
 		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((PostpJOGLView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView = ((PostpView) this.view).getDrawingArea().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(((PostpJOGLView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		IPoint3d aux2 = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux);
-		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
+		((PostpViewState) ((PostpView) this.view).getViewState()).setDelta(delta);
 
 //		// drawing the faces labels
 //		if (this.layerVisualizable.isLabelOn()) {
@@ -418,7 +418,7 @@ public class LayersComposer implements Composable {
 		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IMatrix m = new IMatrix(4, 4);
-			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			m = this.view.getViewState().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
 			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
@@ -439,7 +439,7 @@ public class LayersComposer implements Composable {
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		Draw draw;
-		if (((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable().isSelectable()) {
+		if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while (fcs.hasNext()) {
 				draw = fcs.next();
@@ -447,16 +447,16 @@ public class LayersComposer implements Composable {
 				if (((FaceDraw) draw).contains(p)) {
 					if (selectedFaces.contains(aux)) {
 						selectedFaces.remove(aux);
-						this.view.getControllerJOGL().getSelectedFacesList().remove(aux);
+						this.view.getController().getSelectedFacesList().remove(aux);
 						return;
 					} else {
 						selectedFaces.add(aux);
-						this.view.getControllerJOGL().getSelection().add(aux);
+						this.view.getController().getSelection().add(aux);
 						return;
 					}
 				}
 			}
-			this.view.getDrawingAreaJOGL().recompose();
+			this.view.getDrawingArea().recompose();
 		}
 	}
 
@@ -467,7 +467,7 @@ public class LayersComposer implements Composable {
 			Face aux = fcs.next();
 			selectedFaces.add(aux);
 		}
-		this.view.getDrawingAreaJOGL().recompose();
+		this.view.getDrawingArea().recompose();
 	}
 
 	/** {@inheritDoc} */

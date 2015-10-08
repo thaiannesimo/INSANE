@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to set the element result dialog.
@@ -47,7 +47,7 @@ public class ElementsContourSelectionCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public ElementsContourSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public ElementsContourSelectionCommand(GeneralInternalInterfacePostp parent) {
 //		this.parent = parent;
 	}
 

@@ -43,8 +43,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -138,7 +136,6 @@ import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMicropolarMaterial;
-import br.ufmg.dees.insane.materialMedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
@@ -156,6 +153,7 @@ import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialMedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
@@ -12974,9 +12972,7 @@ text = internalXMLElement.getText().trim();
 			File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
 			if (newdir.mkdir()) {
 			}
-//			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-//			if (newdir.mkdir()) {
-//			}
+			
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 
@@ -13022,30 +13018,27 @@ text = internalXMLElement.getText().trim();
 			}
 			if (newdir2.mkdir()) {
 			}
-			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "XMLs");
-			if (newdir.mkdir()) {
-			}
 			this.fillFileFromModelOutputData();
 			if (solution instanceof StaticEquilibriumPath) {
 				if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
 					fmt = new DecimalFormat();
 					fmt.applyPattern("000");
-					this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+					this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 					cont += printSteps;
 				}
 			} else if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			} else if (solution instanceof GlobalLocal) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 				fileName += "-GlobalEnriched";
 			}
 			this.setChanged();

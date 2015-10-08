@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TensorResultsNodalsDialog;
 
 /**
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.TensorResultsNodalsDialog;
  */
 public class EigenvaluesNodalsCommand implements Command {
 
-	private GeneralInternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostp parent;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
@@ -51,7 +51,7 @@ public class EigenvaluesNodalsCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public EigenvaluesNodalsCommand(GeneralInternalInterfacePostpJOGL parent) {
+	public EigenvaluesNodalsCommand(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
@@ -146,14 +146,14 @@ public class EigenvaluesNodalsCommand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostp getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
