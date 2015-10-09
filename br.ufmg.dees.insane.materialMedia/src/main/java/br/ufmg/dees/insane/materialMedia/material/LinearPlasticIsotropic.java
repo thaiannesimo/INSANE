@@ -265,6 +265,9 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
 		if (eps < -ey) {
 			x = fy / (e0 * eps * eps);
 		}
+		if (Math.abs(x) < ZERO) {
+			x = ZERO;
+		}
 		return x;
 	}
 	
