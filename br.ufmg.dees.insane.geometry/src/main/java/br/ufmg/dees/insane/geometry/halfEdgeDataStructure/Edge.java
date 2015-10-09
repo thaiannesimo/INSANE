@@ -171,7 +171,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 	public void setVStart(Vertex start) {
 		vStart = start;
 	}
-	
+
 	/**
 	 * @return Returns the center of control.
 	 */
@@ -185,7 +185,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 	public void setCenter(Vertex v) {
 		center = v;
 	}
-	
+
 	/**
 	 * @return Returns the vertex of control.
 	 */
@@ -199,7 +199,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 	public void setControl1(Vertex control) {
 		control1 = control;
 	}
-	
+
 	/**
 	 * @return Returns the vertex of control 2.
 	 */
@@ -298,7 +298,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 		}
 		return 1;
 	}
-	
+
 	// Mudanca do original.
 	/**
 	 * A method to analyze if two edges are similar.
@@ -308,9 +308,13 @@ public class Edge implements Serializable, Comparable<Edge> {
 	 * @return true if both edges have the same vertices. False otherwise.
 	 */
 	public boolean isSimilarTo(Edge edge) {
-		return (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd()
-				.isTheSame(edge.getVEnd()))
-				|| (this.getVStart().isTheSame(edge.getVEnd()) && this
-						.getVEnd().isTheSame(edge.getVStart()));
+		boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
+				|| (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
+		
+		if (this.shapeCurve != null && isSimilar) {
+			isSimilar = this.shapeCurve.isSimilar(edge.getShapeCurve());
+		}
+		
+		return isSimilar;
 	}
 }

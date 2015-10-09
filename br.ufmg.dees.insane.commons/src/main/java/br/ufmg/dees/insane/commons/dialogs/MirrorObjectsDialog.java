@@ -285,7 +285,7 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 							mirrorAndCopyEdge(edgesList.get(i));
 						}
 					}
-					
+
 					if (hasArc) {
 						JOptionPane.showMessageDialog(
 								intFrame,
@@ -446,6 +446,18 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end);
 			edge = opME.getEdge();
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}		
+
 		} else if (curve instanceof Circle) {
 			// mirror the center point
 			Vertex center = this.mirrorVertex(e.getCenter());
@@ -479,6 +491,18 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			ConstructEdge opME = new ConstructEdge(dataStructure);
 			opME.addEdge(start, end, control, null, quad);
 			edge = opME.getEdge();
+			boolean alreadyExists = false;
+			for (int i = 0; i < dataStructure.getEdgesList().size() - 1; i++) {
+				if (edge.isSimilarTo(dataStructure.getEdgesList().get(i))) {
+					edge = dataStructure.getEdgesList().get(i);
+					alreadyExists = true;
+					break;
+				}
+			}
+			if (alreadyExists) {
+				dataStructure.getEdgesList().removeLast();
+			}
+			
 		} else if (curve instanceof CubicCurve) {
 			// mirror the control point 1
 			Vertex control1 = this.mirrorVertex(e.getControl1());
@@ -498,6 +522,8 @@ public class MirrorObjectsDialog extends JDialog implements ActionListener {
 			opME.addEdge(start, end, control1, control2, cubic);
 			edge = opME.getEdge();
 		}
+
+
 
 		return edge;
 

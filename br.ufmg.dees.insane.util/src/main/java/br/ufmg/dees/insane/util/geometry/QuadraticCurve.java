@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
+import com.sun.org.apache.bcel.internal.generic.INSTANCEOF;
+
 /**
  * A class representing a quadratic curve.
  *
@@ -141,5 +143,22 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
 		pIni = (IPoint3d) pEnd.clone();
 		pEnd = (IPoint3d) aux;
 	}
+	
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isSimilar(Curve curve) {
+		boolean isSimilar;
+		if (curve instanceof QuadraticCurve) {
+			QuadraticCurve curveAux = (QuadraticCurve) curve;
+			isSimilar = (this.getPIni().isTheSame(curveAux.getPIni()) && this.getPEnd().isTheSame(curveAux.getPEnd()) && this.getControlPoint().isTheSame(curveAux.getControlPoint()))
+					|| (this.getPIni().isTheSame(curveAux.getPEnd()) && this.getPEnd().isTheSame(curveAux.getPIni()) && this.getControlPoint().isTheSame(curveAux.getControlPoint()));
+		} else {
+			isSimilar = false;
+		}
+		
+		return isSimilar;		
+	}
+
 
 }

@@ -89,7 +89,11 @@ public class Curve implements Serializable, Cloneable {
 	public IPoint3d[] getDiscrete() {
 		return discrete;
 	}
-	
+
+	public boolean isSimilar(Curve curve) {	
+		return true;	
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public Object clone() {
