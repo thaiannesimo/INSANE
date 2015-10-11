@@ -83,7 +83,7 @@ public class PostProcessorCommand implements Command {
 
 		m += "-Processing-" + String.valueOf(fmt.format(q));
 		
-		path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS" + File.separator + "XMLs";
+		path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS";
 
 		if (solution instanceof StaticEquilibriumPath) {
 			m = m + "-STEP-000";
